@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allyl Radical Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one textbook figure. A 3D stage on the left, a narrow column of
+   view controls and a plain-language readout on the right, caption underneath.
+   Stacks to a single column on a phone. */
+:root {
+  --bg: #f3f6f7;
+  --panel: #ffffff;
+  --stage: #e8eef0;
+  --ink: #17232a;
+  --muted: #55676f;
+  --line: #d3dce0;
+  --accent: #0d6e77;
+  --accent-ink: #ffffff;
+  --phase-a: #1c8a94;   /* orbital phase + */
+  --phase-b: #dd962a;   /* orbital phase - */
+  --spin-a: #b23a92;    /* unpaired-electron spin */
+  --spin-b: #5c9f4b;    /* opposite spin */
+  --atom-c: #38444a;
+  --atom-h: #fbfcfc;
+  --bond: #8d9aa0;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-read: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+    --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+    --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+    --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+  --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+  --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+  --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 15px; line-height: 1.5;
+  padding: 20px 16px 28px;
+}
+.figure { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.head h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+.head .where { color: var(--muted); font-size: 13px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.stagewrap {
+  position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; min-height: 320px; aspect-ratio: 4 / 3; align-self: start; width: 100%;
+}
+.stagewrap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stagewrap canvas:active { cursor: grabbing; }
+.atomlabel {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--line);
+  padding: 1px 6px; border-radius: 999px; transform: translate(-50%, -50%);
+}
+.atomlabel.spin-pos { border-color: var(--spin-a); }
+.atomlabel.spin-neg { border-color: var(--spin-b); }
+.stagetools { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+.stagetools button, .hint {
+  font: 500 12px var(--font-ui); color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 7px;
+}
+.stagetools button { min-width: 32px; height: 30px; padding: 0 9px; cursor: pointer; }
+.stagetools button:hover { border-color: var(--accent); }
+.hint { position: absolute; left: 8px; bottom: 8px; padding: 5px 9px; color: var(--muted); font-weight: 400; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tabs button {
+  font: 500 13.5px var(--font-ui); color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 8px; cursor: pointer; text-align: left;
+}
+.tabs button .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-size: 12px; }
+.tabs button:hover { border-color: var(--accent); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tabs button[aria-pressed="true"] .n { color: var(--accent-ink); opacity: .8; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pane { display: none; flex-direction: column; gap: 12px; }
+.pane.on { display: flex; }
+.pane p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 65ch; }
+.pane h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: .93em; }
+/* resonance form picker */
+.forms { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.forms button {
+  background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 4px 7px; cursor: pointer;
+  color: var(--ink); font: 500 12px var(--font-ui); display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.forms button svg { width: 100%; max-width: 110px; height: auto; }
+.forms button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.forms .stroke { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.forms .dash { stroke-dasharray: 3 4; }
+.forms .dot { fill: var(--spin-a); }
+/* MO ladder */
+.ladder { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: stretch; }
+.axis { grid-row: 1 / span 3; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center;
+  font-size: 11.5px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; border-left: 1px solid var(--line); padding-left: 4px; }
+.level { display: grid; grid-template-columns: 34px 62px 1fr; align-items: center; gap: 10px;
+  background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; color: var(--ink); text-align: left; font: 400 13px var(--font-ui); }
+.level:hover { border-color: var(--accent); }
+.level[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.level .psi { font-family: var(--font-read); font-style: italic; font-size: 17px; }
+.level .bar { height: 22px; border-bottom: 2px solid var(--ink); display: flex; justify-content: center; align-items: flex-end; gap: 3px; font-size: 17px; line-height: 1; padding-bottom: 1px; color: var(--spin-a); }
+.level .what { color: var(--muted); }
+.level .what b { color: var(--ink); font-weight: 500; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+table.pop { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+table.pop th, table.pop td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+table.pop th { font-weight: 500; color: var(--muted); font-size: 12px; }
+table.pop td.num { text-align: right; }
+table.pop th:last-child { text-align: right; }
+.caption { font-family: var(--font-read); font-size: 14.5px; color: var(--ink); max-width: 78ch; margin: 0; }
+.caption b { font-family: var(--font-ui); font-weight: 600; }
+details { font-size: 13px; color: var(--muted); max-width: 78ch; }
+details summary { cursor: pointer; color: var(--ink); font-weight: 500; width: fit-content; }
+details p { margin: 6px 0 0; }
+.credit { font-size: 12.5px; color: var(--muted); max-width: 78ch; margin: 0; }
+.credit a { color: var(--accent); }
+.nogl { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); }
+@media (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .stagewrap { aspect-ratio: 1 / 1; min-height: 280px; }
+}
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1>The allyl radical, computed</h1>
+    <span class="where">Live figure for Section 10.4, Stability of the Allyl Radical: Resonance Revisited</span>
+  </header>
+
+  <div class="body">
+    <div class="stagewrap" id="stage">
+      <canvas id="gl" aria-label="Rotatable three-dimensional model of the allyl radical. The panel beside it describes each view in words." role="img"></canvas>
+      <div class="nogl" id="nogl">This figure needs WebGL, which this browser has turned off. The panel beside it still describes each view.</div>
+      <div class="hint" id="hint">Drag to rotate</div>
+      <div class="stagetools">
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="tabs" role="group" aria-label="Choose a view">
+        <button type="button" data-view="res" aria-pressed="false"><span class="n">1</span>Resonance forms</button>
+        <button type="button" data-view="p" aria-pressed="true"><span class="n">2</span>p orbitals</button>
+        <button type="button" data-view="mo" aria-pressed="false"><span class="n">3</span>&pi; orbitals</button>
+        <button type="button" data-view="spin" aria-pressed="false"><span class="n">4</span>Spin density</button>
+      </div>
+
+      <section class="pane" id="pane-res">
+        <h2>Two drawings, one radical</h2>
+        <div class="forms" role="group" aria-label="Choose a resonance form">
+          <button type="button" data-form="A" aria-pressed="false">
+            <svg viewBox="0 0 120 60" aria-hidden="true"><path class="stroke" d="M20 42 L60 20 L100 42"/><path class="stroke" d="M24 49 L59 30"/><circle class="dot" cx="109" cy="47" r="4"/></svg>
+            Radical on C3
+          </button>
+          <button type="button" data-form="B" aria-pressed="false">
+            <svg viewBox="0 0 120 60" aria-hidden="true"><path class="stroke" d="M20 42 L60 20 L100 42"/><path class="stroke" d="M96 49 L61 30"/><circle class="dot" cx="11" cy="47" r="4"/></svg>
+            Radical on C1
+          </button>
+          <button type="button" data-form="H" aria-pressed="true">
+            <svg viewBox="0 0 120 60" aria-hidden="true"><path class="stroke" d="M20 42 L60 20 L100 42"/><path class="stroke dash" d="M24 49 L59 30 L96 49"/></svg>
+            The real blend
+          </button>
+        </div>
+        <p id="res-text"></p>
+        <p>Both carbon&ndash;carbon bonds come out of the calculation at <span class="num">138.0&nbsp;pm</span>. That is between a C=C double bond (about <span class="num">134&nbsp;pm</span>) and a C&ndash;C single bond (about <span class="num">153&nbsp;pm</span>). The C&ndash;C&ndash;C angle is <span class="num">125.1&deg;</span>.</p>
+      </section>
+
+      <section class="pane on" id="pane-p">
+        <h2>Three p orbitals side by side</h2>
+        <p>Each carbon is sp&sup2;-hybridized, so each has one p orbital standing straight up from the plane of the atoms.</p>
+        <p>The p orbital on C2 overlaps the one on C1 exactly as well as it overlaps the one on C3. Nothing in the structure favors one side, which is why neither resonance form alone is correct.</p>
+        <div class="legend"><span><i style="background:var(--phase-a)"></i>one phase</span><span><i style="background:var(--phase-b)"></i>opposite phase</span></div>
+      </section>
+
+      <section class="pane" id="pane-mo">
+        <h2>Three &pi; orbitals, three electrons</h2>
+        <div class="ladder">
+          <div class="axis">Energy &rarr;</div>
+          <button type="button" class="level" data-mo="3" aria-pressed="false"><span class="psi">&psi;<sub>3</sub></span><span class="bar" aria-hidden="true"></span><span class="what"><b>Empty.</b> Antibonding, two nodes</span></button>
+          <button type="button" class="level" data-mo="2" aria-pressed="true"><span class="psi">&psi;<sub>2</sub></span><span class="bar" aria-hidden="true">&uarr;</span><span class="what"><b>One electron.</b> Nonbonding, node at C2</span></button>
+          <button type="button" class="level" data-mo="1" aria-pressed="false"><span class="psi">&psi;<sub>1</sub></span><span class="bar" aria-hidden="true">&uarr;&darr;</span><span class="what"><b>Two electrons.</b> Bonding, no nodes</span></button>
+        </div>
+        <p id="mo-text"></p>
+        <div class="legend"><span><i style="background:var(--phase-a)"></i>one phase</span><span><i style="background:var(--phase-b)"></i>opposite phase</span></div>
+      </section>
+
+      <section class="pane" id="pane-spin">
+        <h2>Where the unpaired electron is</h2>
+        <p>The surface marks where the unpaired electron is found. C1 and C3 share it equally, so a reagent can bond at either end.</p>
+        <table class="pop" aria-label="Computed unpaired-electron share on each atom">
+          <thead><tr><th>Atom</th><th>Share of the unpaired electron</th></tr></thead>
+          <tbody>
+            <tr><td>C1</td><td class="num">+0.63&nbsp;e</td></tr>
+            <tr><td>C2</td><td class="num">&minus;0.20&nbsp;e</td></tr>
+            <tr><td>C3</td><td class="num">+0.63&nbsp;e</td></tr>
+            <tr><td>Five hydrogens, total</td><td class="num">&minus;0.06&nbsp;e</td></tr>
+          </tbody>
+        </table>
+        <label class="check" for="showneg"><input type="checkbox" id="showneg" checked> <span>Show the small regions of opposite spin</span></label>
+        <p>The green region goes one step past the resonance picture. The unpaired electron nudges the paired electrons nearby, leaving a little of the opposite spin on the middle carbon and a trace on the hydrogens.</p>
+        <div class="legend"><span><i style="background:var(--spin-a)"></i>unpaired-electron spin</span><span><i style="background:var(--spin-b)"></i>opposite spin</span></div>
+      </section>
+    </div>
+  </div>
+
+  <p class="caption"><b>Live figure.</b> The allyl radical, CH<sub>2</sub>=CH&ndash;CH<sub>2</sub>&middot;, shown four ways from one quantum-chemical calculation. Nothing here is drawn by hand: the atom positions, orbital shapes, and spin surface are all computed. Switching views never moves an atom.</p>
+
+  <details>
+    <summary>How this was computed</summary>
+    <p>Geometry optimized and orbitals computed with unrestricted B3LYP/def2-TZVP in PySCF. The &pi; orbitals shown are the &alpha;-spin orbitals, drawn at &plusmn;0.05&nbsp;bohr<sup>&minus;3/2</sup>. The carbon p orbitals are intrinsic atomic orbitals, drawn at &plusmn;0.08&nbsp;bohr<sup>&minus;3/2</sup>. Spin density (&alpha; minus &beta; electron density) is drawn at &plusmn;0.004&nbsp;e/bohr<sup>3</sup>. Atomic shares of the unpaired electron are intrinsic-atomic-orbital spin populations and sum to 1.00&nbsp;e.</p>
+  </details>
+
+  <p class="credit">An original companion figure for Figures 10.4 and 10.5 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), which is free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
+</main>
+
+<script id="allyl-data" type="application/json">/*DATA*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("allyl-data").textContent);
+  var stage = document.getElementById("stage");
+  var canvas = document.getElementById("gl");
+  var css = function (name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); };
+
+  // ---------- panel logic (works even without WebGL) ----------
+  var state = { view: "p", form: "H", mo: 2, showNeg: true };
+  var RES_TEXT = {
+    A: "This drawing puts the double bond between C1 and C2 and the unpaired electron on C3.",
+    B: "This drawing puts the double bond between C2 and C3 and the unpaired electron on C1.",
+    H: "The real radical is an equal blend of the two drawings. Each C–C bond is partway between single and double, and the unpaired electron is shared by C1 and C3."
+  };
+  var MO_TEXT = {
+    1: "ψ₁ spreads over all three carbons with no node between them. Its two electrons hold the whole chain together.",
+    2: "ψ₂ holds the unpaired electron. It has a node passing through C2, so the electron is found only on C1 and C3.",
+    3: "ψ₃ changes phase between every pair of neighbors. It is empty in the radical."
+  };
+  function press(sel, attr, val) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(val)));
+    });
+  }
+  function syncPanel() {
+    press(".tabs button", "data-view", state.view);
+    press(".forms button", "data-form", state.form);
+    press(".level", "data-mo", state.mo);
+    ["res", "p", "mo", "spin"].forEach(function (v) {
+      document.getElementById("pane-" + v).classList.toggle("on", v === state.view);
+    });
+    document.getElementById("res-text").textContent = RES_TEXT[state.form];
+    document.getElementById("mo-text").textContent = MO_TEXT[state.mo];
+  }
+  var sync3d = function () {};
+  function update() { syncPanel(); sync3d(); }
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
+    b.addEventListener("click", function () { state.view = b.getAttribute("data-view"); update(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".forms button"), function (b) {
+    b.addEventListener("click", function () { state.form = b.getAttribute("data-form"); update(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".level"), function (b) {
+    b.addEventListener("click", function () { state.mo = Number(b.getAttribute("data-mo")); update(); });
+  });
+  document.getElementById("showneg").addEventListener("change", function (e) { state.showNeg = e.target.checked; update(); });
+  syncPanel();
+
+  // ---------- 3D ----------
+  var renderer;
+  try {
+    if (!window.THREE) throw new Error("three.js did not load");
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+  } catch (err) {
+    document.getElementById("nogl").style.display = "flex";
+    document.getElementById("hint").style.display = "none";
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(32, 4 / 3, 0.1, 100);
+  camera.up.set(0, 0, 1);
+  var HOME = new THREE.Vector3(2.6, -9.2, 4.4);
+  var TARGET = new THREE.Vector3(0, 0.05, 0);
+  camera.position.copy(HOME);
+  var controls = new THREE.OrbitControls(camera, canvas);
+  controls.target.copy(TARGET);
+  controls.enableZoom = false;   // do not hijack page scrolling inside a course page
+  controls.enablePan = false;
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.12;
+  controls.update();
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x556066, 0.85));
+  var key = new THREE.DirectionalLight(0xffffff, 0.75);
+  camera.add(key); key.position.set(-2, 3, 4); scene.add(camera);
+
+  var mats = {
+    C: new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.0 }),
+    H: new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.0 }),
+    bond: new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.0 }),
+    phaseA: new THREE.MeshStandardMaterial({ roughness: 0.35, transparent: true, opacity: 0.82, side: THREE.FrontSide, depthWrite: true }),
+    phaseB: new THREE.MeshStandardMaterial({ roughness: 0.35, transparent: true, opacity: 0.82, side: THREE.FrontSide, depthWrite: true }),
+    spinA: new THREE.MeshStandardMaterial({ roughness: 0.35, transparent: true, opacity: 0.82, side: THREE.FrontSide, depthWrite: true }),
+    spinB: new THREE.MeshStandardMaterial({ roughness: 0.35, transparent: true, opacity: 0.82, side: THREE.FrontSide, depthWrite: true }),
+    dot: new THREE.MeshStandardMaterial({ roughness: 0.3, emissiveIntensity: 0.45 })
+  };
+  function applyTheme() {
+    renderer.setClearColor(new THREE.Color(css("--stage")), 1);
+    mats.C.color.set(css("--atom-c")); mats.H.color.set(css("--atom-h")); mats.bond.color.set(css("--bond"));
+    mats.phaseA.color.set(css("--phase-a")); mats.phaseB.color.set(css("--phase-b"));
+    mats.spinA.color.set(css("--spin-a")); mats.spinB.color.set(css("--spin-b"));
+    mats.dot.color.set(css("--spin-a")); mats.dot.emissive.set(css("--spin-a"));
+  }
+  applyTheme();
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(applyTheme);
+  }
+
+  // atoms: index 0 = C2 (middle), 1 = C1, 2 = C3, then hydrogens
+  var P = DATA.atoms.map(function (a) { return new THREE.Vector3(a.xyz[0], a.xyz[1], a.xyz[2]); });
+  var mol = new THREE.Group(); scene.add(mol);
+  var sphC = new THREE.SphereGeometry(0.30, 40, 28), sphH = new THREE.SphereGeometry(0.19, 32, 22);
+  DATA.atoms.forEach(function (a, i) {
+    var m = new THREE.Mesh(a.el === "C" ? sphC : sphH, a.el === "C" ? mats.C : mats.H);
+    m.position.copy(P[i]); mol.add(m);
+  });
+  function stick(a, b, r, mat) {
+    var d = new THREE.Vector3().subVectors(b, a), len = d.length();
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 20, 1, true), mat);
+    m.position.copy(a).addScaledVector(d, 0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+    return m;
+  }
+  function dashed(a, b, r, mat, n) {
+    var g = new THREE.Group(), d = new THREE.Vector3().subVectors(b, a);
+    for (var k = 0; k < n; k++) {
+      var t0 = (k + 0.2) / n, t1 = (k + 0.8) / n;
+      g.add(stick(a.clone().addScaledVector(d, t0), a.clone().addScaledVector(d, t1), r, mat));
+    }
+    return g;
+  }
+  // C-H bonds (always shown)
+  [[0, 3], [1, 4], [1, 5], [2, 6], [2, 7]].forEach(function (p) { mol.add(stick(P[p[0]], P[p[1]], 0.065, mats.bond)); });
+  // C-C bonds in three drawings
+  var Z = new THREE.Vector3(0, 0, 1);
+  function ccBond(i, j, kind) {
+    var g = new THREE.Group(), d = new THREE.Vector3().subVectors(P[j], P[i]).normalize();
+    var off = new THREE.Vector3().crossVectors(Z, d).normalize().multiplyScalar(0.085);
+    if (kind === "single") { g.add(stick(P[i], P[j], 0.075, mats.bond)); }
+    else if (kind === "double") {
+      g.add(stick(P[i].clone().add(off), P[j].clone().add(off), 0.06, mats.bond));
+      g.add(stick(P[i].clone().sub(off), P[j].clone().sub(off), 0.06, mats.bond));
+    } else { // partial
+      g.add(stick(P[i].clone().add(off), P[j].clone().add(off), 0.06, mats.bond));
+      g.add(dashed(P[i].clone().sub(off), P[j].clone().sub(off), 0.05, mats.bond, 5));
+    }
+    return g;
+  }
+  var cc = {
+    single: [ccBond(1, 0, "single"), ccBond(0, 2, "single")],
+    double: [ccBond(1, 0, "double"), ccBond(0, 2, "double")],
+    partial: [ccBond(1, 0, "partial"), ccBond(0, 2, "partial")]
+  };
+  Object.keys(cc).forEach(function (k) { cc[k].forEach(function (g) { mol.add(g); }); });
+  // radical dots for the two drawings, placed just outside each end carbon
+  function dotFor(ci) {
+    var out = new THREE.Vector3().subVectors(P[ci], P[0]).normalize();
+    var m = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 16), mats.dot);
+    m.position.copy(P[ci]).addScaledVector(out, 0.62); mol.add(m); return m;
+  }
+  var dotC1 = dotFor(1), dotC3 = dotFor(2);
+
+  // surfaces
+  function b64(s, Type) {
+    var bin = atob(s), buf = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    return new Type(buf.buffer);
+  }
+  var surf = {};
+  function addSurf(name, mat) {
+    var s = DATA.surfaces[name]; if (!s) return;
+    var q = b64(s.p, Int16Array), pos = new Float32Array(q.length);
+    for (var i = 0; i < q.length; i++) pos[i] = q[i] * 8 / 32767;
+    var g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setIndex(new THREE.BufferAttribute(b64(s.i, s.w === 4 ? Uint32Array : Uint16Array), 1));
+    g.computeVertexNormals();
+    var m = new THREE.Mesh(g, mat); m.renderOrder = 2; m.visible = false; scene.add(m); surf[name] = m;
+  }
+  ["psi1", "psi2", "psi3", "pz_C0", "pz_C1", "pz_C2"].forEach(function (n) { addSurf(n + "_pos", mats.phaseA); addSurf(n + "_neg", mats.phaseB); });
+  addSurf("spin_pos", mats.spinA); addSurf("spin_neg", mats.spinB);
+
+  // HTML atom labels
+  var labels = [{ i: 1, t: "C1" }, { i: 0, t: "C2" }, { i: 2, t: "C3" }].map(function (l) {
+    var el = document.createElement("div"); el.className = "atomlabel"; el.textContent = l.t; stage.appendChild(el);
+    l.el = el; return l;
+  });
+  var SPIN = { 0: "−0.20 e", 1: "+0.63 e", 2: "+0.63 e" };
+  var v = new THREE.Vector3();
+  function placeLabels() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    labels.forEach(function (l) {
+      v.copy(P[l.i]); v.z -= 0.0; v.y -= 0.0;
+      // sit the label just below the atom on screen
+      v.project(camera);
+      var x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h + 26;
+      l.el.style.transform = "translate(-50%,-50%) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+    });
+  }
+
+  sync3d = function () {
+    var view = state.view, bonds = "single";
+    if (view === "res") bonds = state.form === "H" ? "partial" : "form";
+    cc.single.forEach(function (g) { g.visible = bonds === "single"; });
+    cc.partial.forEach(function (g) { g.visible = bonds === "partial"; });
+    // drawing A: C1=C2 double, C2-C3 single. drawing B: the reverse.
+    cc.double[0].visible = bonds === "form" && state.form === "A";
+    cc.double[1].visible = bonds === "form" && state.form === "B";
+    if (bonds === "form") { cc.single[0].visible = state.form === "B"; cc.single[1].visible = state.form === "A"; }
+    dotC3.visible = view === "res" && state.form === "A";
+    dotC1.visible = view === "res" && state.form === "B";
+    Object.keys(surf).forEach(function (n) { surf[n].visible = false; });
+    function show(n) { if (surf[n]) surf[n].visible = true; }
+    if (view === "p") ["pz_C0", "pz_C1", "pz_C2"].forEach(function (n) { show(n + "_pos"); show(n + "_neg"); });
+    if (view === "mo") { show("psi" + state.mo + "_pos"); show("psi" + state.mo + "_neg"); }
+    if (view === "spin") { show("spin_pos"); if (state.showNeg) show("spin_neg"); }
+    labels.forEach(function (l) {
+      var isSpin = view === "spin";
+      l.el.textContent = isSpin ? l.t + "  " + SPIN[l.i] : l.t;
+      l.el.classList.toggle("spin-pos", isSpin && l.i !== 0);
+      l.el.classList.toggle("spin-neg", isSpin && l.i === 0);
+    });
+  };
+
+  function resize() {
+    var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    // keep the whole molecule in frame on narrow stages
+    camera.fov = w / h < 1.15 ? 40 : 32; camera.updateProjectionMatrix();
+  }
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener("resize", resize);
+  resize();
+
+  function zoom(f) {
+    var d = new THREE.Vector3().subVectors(camera.position, controls.target), len = Math.min(22, Math.max(5, d.length() * f));
+    camera.position.copy(controls.target).addScaledVector(d.normalize(), len);
+  }
+  document.getElementById("zin").addEventListener("click", function () { zoom(0.85); });
+  document.getElementById("zout").addEventListener("click", function () { zoom(1.18); });
+  document.getElementById("reset").addEventListener("click", function () { camera.position.copy(HOME); controls.target.copy(TARGET); });
+  canvas.addEventListener("pointerdown", function () { document.getElementById("hint").style.display = "none"; }, { once: true });
+
+  sync3d();
+  (function loop() {
+    controls.update(); placeLabels(); renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  })();
+  window.__allyl = { state: state, update: update, camera: camera };
+})();
+</script>
+</body>
+</html>
