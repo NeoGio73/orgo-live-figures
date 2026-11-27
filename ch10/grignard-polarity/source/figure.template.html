@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grignard Polarity Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*SHARED_CSS*/
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1>From electrophile to nucleophile, computed</h1>
+    <span class="where">Live figure for Section 10.6: the polarity of a Grignard reagent</span>
+  </header>
+
+  <div class="body">
+    <div class="stagewrap" id="stage">
+      <canvas id="gl" aria-label="Rotatable three-dimensional models of iodomethane and methylmagnesium iodide with their charge maps, drawn at one scale. The panel beside it gives the same information in words and numbers." role="img"></canvas>
+      <div class="nogl" id="nogl">This figure needs WebGL, which this browser has turned off. The panel still gives every value.</div>
+      <div class="hint" id="hint">Drag to rotate</div>
+      <div class="stagetools">
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <section class="pane on">
+        <h2>Same carbon, opposite character</h2>
+        <div class="readout">
+          <div><div class="k">Charge on CH<sub>3</sub> in CH<sub>3</sub>I</div><div class="v" id="q-rx"></div><div class="s">computed; close to neutral</div></div>
+          <div><div class="k">Charge on CH<sub>3</sub> in CH<sub>3</sub>MgI</div><div class="v" id="q-rmgx"></div><div class="s">computed</div></div>
+        </div>
+        <p>Magnesium is much less electronegative than carbon. When it slips between carbon and iodine, the electrons of the new C&ndash;Mg bond shift toward carbon. The outer face of the methyl group turns from electron-poor (blue) to electron-rich (red).</p>
+        <p>That reversal is the whole point of a Grignard reagent. Iodomethane is attacked by nucleophiles. Methylmagnesium iodide is itself a strong nucleophile and a strong base.</p>
+        <table class="pop" aria-label="Computed bond lengths">
+          <thead><tr><th>Bond</th><th>Computed length</th></tr></thead>
+          <tbody id="bonds"></tbody>
+        </table>
+        <label class="check" for="showmap"><input type="checkbox" id="showmap" checked> <span>Show the charge maps</span></label>
+        <div class="scale" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="ends"><span id="scale-neg"></span><span id="scale-pos"></span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="caption"><b>Live figure.</b> Iodomethane (top) and methylmagnesium iodide (bottom) at one scale and on one color scale, with their carbons lined up. The colored surfaces are the computed electrostatic potential on each molecule's electron-density surface. <span id="clip-note"></span></p>
+
+  <p class="caption">Real Grignard reagents carry ether solvent molecules on magnesium. This figure shows the bare CH<sub>3</sub>MgI unit so the polarity of the C&ndash;Mg bond is easy to see.</p>
+
+  <details>
+    <summary>How this was computed</summary>
+    <p>Geometries and electron densities from B3LYP/def2-TZVP in PySCF, with the def2 effective core potential on iodine, for isolated molecules with no solvent. The surface is the 0.002&nbsp;e/bohr<sup>3</sup> electron-density contour. Its color is the electrostatic potential energy of a +1 test charge at each point, on a scale from <span id="how-neg"></span> (red) to <span id="how-pos"></span> (blue). The charge on each CH<sub>3</sub> group is the sum of intrinsic-atomic-orbital partial charges on its carbon and three hydrogens.</p>
+  </details>
+
+  <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+
+  <p class="credit">An original companion figure for the electrostatic potential map of methylmagnesium iodide in Section 10.6 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), which is free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
+</main>
+
+<script id="fig-data" type="application/json">/*DATA:grignard_data.json*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/*SHARED_JS*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("fig-data").textContent);
+  var RX = DATA.CH3I, RMGX = DATA.CH3MgI;
+  var RANGE_AU = 0.02, KJ = 2625.4996, RANGE_KJ = Math.round(RANGE_AU * KJ);
+  function $(id) { return document.getElementById(id); }
+  function signed(v, n) { var s = Math.abs(v).toFixed(n); return (Number(s) === 0 ? "" : (v < 0 ? "−" : "+")) + s; }
+  // charge on the methyl group = carbon (atom 0) plus the three hydrogens (last three atoms)
+  function methylCharge(m) { var q = m.iao_charges_e; return q ? q[0] + q[q.length - 1] + q[q.length - 2] + q[q.length - 3] : null; }
+
+  // ---------- panel ----------
+  var qa = methylCharge(RX), qb = methylCharge(RMGX);
+  $("q-rx").textContent = qa === null ? "n/a" : signed(qa, 2) + " e";
+  $("q-rmgx").textContent = qb === null ? "n/a" : signed(qb, 2) + " e";
+  var rows = [["C–I in CH₃I", RX.bond_lengths_pm["C-I"]], ["C–Mg in CH₃MgI", RMGX.bond_lengths_pm["C-Mg"]], ["Mg–I in CH₃MgI", RMGX.bond_lengths_pm["Mg-I"]]];
+  rows.forEach(function (r) {
+    var tr = document.createElement("tr"); tr.innerHTML = "<td>" + r[0] + "</td><td class=\"num\">" + r[1].toFixed(1) + "&nbsp;pm</td>"; $("bonds").appendChild(tr);
+  });
+  $("scale-neg").textContent = "−" + RANGE_KJ + " kJ/mol, electron-rich";
+  $("scale-pos").textContent = "electron-poor, +" + RANGE_KJ + " kJ/mol";
+  $("how-neg").textContent = "−" + RANGE_KJ + " kJ/mol"; $("how-pos").textContent = "+" + RANGE_KJ + " kJ/mol";
+  var over = Math.max(RX.esp_max_au, RMGX.esp_max_au) > RANGE_AU * 1.15, under = Math.min(RX.esp_min_au, RMGX.esp_min_au) < -RANGE_AU * 1.15;
+  if (over || under) {
+    $("clip-note").textContent = "Regions beyond the ends of the scale are shown at full color" +
+      (over ? ". The surface around magnesium reaches +" + Math.round(RMGX.esp_max_au * KJ) + " kJ/mol." : ".");
+  }
+
+  // ---------- 3D ----------
+  var st = LiveFigure.stage({ stage: $("stage"), canvas: $("gl"), home: [3.6, -21.8, 4.2], target: [2.7, 0, 0.15], fov: 32, fovNarrow: 44 });
+  if (!st) return;
+  var mapMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, transparent: true, opacity: 0.88, side: THREE.FrontSide, depthWrite: true });
+  var ZTOP = 2.75, ZBOT = -2.75, surfs = [];
+  function place(d, bonds, z) {
+    var g = new THREE.Group(); g.add(st.molecule(d.atoms, bonds));
+    var s = new THREE.Mesh(LiveFigure.surface(d.surface, RANGE_AU), mapMat); s.renderOrder = 2; g.add(s); surfs.push(s);
+    g.position.set(0, 0, z); st.scene.add(g); return g;
+  }
+  place(RX, [[0, 1], [0, 2], [0, 3], [0, 4]], ZTOP);
+  place(RMGX, [[0, 1], [1, 2], [0, 3], [0, 4], [0, 5]], ZBOT);
+  function at(x, z) { var p = new THREE.Vector3(x, 0, z); return function () { return p; }; }
+  st.addLabel(at(0, ZTOP)).textContent = "C  δ+";
+  st.addLabel(at(RX.atoms[1].xyz[0], ZTOP)).textContent = "I";
+  st.addLabel(at(0, ZBOT)).textContent = "C  δ−";
+  st.addLabel(at(RMGX.atoms[1].xyz[0], ZBOT)).textContent = "Mg  δ+";
+  st.addLabel(at(RMGX.atoms[2].xyz[0], ZBOT)).textContent = "I";
+  var n1 = st.addLabel(at(-1.2, ZTOP + 2.35)); n1.textContent = "iodomethane, CH₃–I"; n1.classList.add("moltag");
+  var n2 = st.addLabel(at(-0.6, ZBOT + 2.2)); n2.textContent = "methylmagnesium iodide, CH₃–MgI"; n2.classList.add("moltag");
+  $("showmap").addEventListener("change", function (e) { surfs.forEach(function (s) { s.visible = e.target.checked; }); });
+  window.__fig = { surfs: surfs };
+})();
+</script>
+</body>
+</html>

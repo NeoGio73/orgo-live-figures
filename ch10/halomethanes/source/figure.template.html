@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halomethanes Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*SHARED_CSS*/
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1>The carbon&ndash;halogen bond, computed</h1>
+    <span class="where">Live figure for Section 10.1: C&ndash;X bond polarity and Table 10.1</span>
+  </header>
+
+  <div class="body">
+    <div class="stagewrap" id="stage">
+      <canvas id="gl" aria-label="Rotatable three-dimensional model of a halomethane with its charge map. The panel beside it gives the same information in words and numbers." role="img"></canvas>
+      <div class="nogl" id="nogl">This figure needs WebGL, which this browser has turned off. The panel and table still give every value.</div>
+      <div class="hint" id="hint">Drag to rotate</div>
+      <div class="stagetools">
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="tabs four" role="group" aria-label="Choose the halogen">
+        <button type="button" data-x="F" aria-pressed="false">CH<sub>3</sub>F</button>
+        <button type="button" data-x="Cl" aria-pressed="true">CH<sub>3</sub>Cl</button>
+        <button type="button" data-x="Br" aria-pressed="false">CH<sub>3</sub>Br</button>
+        <button type="button" data-x="I" aria-pressed="false">CH<sub>3</sub>I</button>
+      </div>
+
+      <section class="pane on">
+        <h2 id="molname">Chloromethane</h2>
+        <div class="readout">
+          <div><div class="k" id="k-len">C&ndash;Cl bond length</div><div class="v" id="v-len"></div><div class="s" id="s-len"></div></div>
+          <div><div class="k">Dipole moment</div><div class="v" id="v-dip"></div><div class="s" id="s-dip"></div></div>
+          <div><div class="k" id="k-str">C&ndash;Cl bond strength</div><div class="v" id="v-str"></div><div class="s">from Table 10.1</div></div>
+        </div>
+        <p>Every halogen is more electronegative than carbon, so the bond is polar. The halogen carries a band of electron-rich surface (red) and the methyl end is electron-poor (blue). That electron-poor carbon is where a nucleophile attacks.</p>
+        <p id="trend"></p>
+        <label class="check" for="showmap"><input type="checkbox" id="showmap" checked> <span>Show the charge map</span></label>
+        <label class="check" for="showdip"><input type="checkbox" id="showdip" checked> <span>Show the dipole arrow</span></label>
+        <div class="scale" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="ends"><span id="scale-neg"></span><span id="scale-pos"></span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wide">
+    <table class="cmp" id="cmp">
+      <caption>The four halomethanes: textbook values beside the computed ones</caption>
+      <thead>
+        <tr><th>Halomethane</th><th>Bond length,<br>Table 10.1</th><th>Bond length,<br>computed</th><th>Bond strength,<br>Table 10.1</th><th>Dipole moment,<br>Table 10.1</th><th>Dipole moment,<br>computed</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <p class="caption"><b>Live figure.</b> The four halomethanes, CH<sub>3</sub>X, drawn at one scale. Bond lengths are the computed ones, so the molecule visibly stretches from fluorine to iodine. The colored surface is the computed electrostatic potential on each molecule's electron-density surface, and all four share one color scale.</p>
+
+  <details>
+    <summary>How this was computed</summary>
+    <p>Geometries and electron densities from B3LYP/def2-TZVP in PySCF, with the def2 effective core potential on iodine. The surface is the 0.002&nbsp;e/bohr<sup>3</sup> electron-density contour. Its color is the electrostatic potential energy of a +1 test charge at each point, on a scale from <span id="how-neg"></span> (red) to <span id="how-pos"></span> (blue). The dipole arrow points toward the negative end and its length follows the computed dipole moment. Textbook values are from Table 10.1.</p>
+  </details>
+
+  <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+
+  <p class="credit">An original companion figure for the carbon&ndash;halogen bond polarity figure and Table 10.1 in Section 10.1 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), which is free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
+</main>
+
+<script id="fig-data" type="application/json">/*DATA:halomethanes_data.json*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/*SHARED_JS*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("fig-data").textContent);
+  var ORDER = ["F", "Cl", "Br", "I"];
+  // Textbook values, Table 10.1
+  var BOOK = {
+    F:  { name: "Fluoromethane", len: 139, str: 460, dip: 1.85 },
+    Cl: { name: "Chloromethane", len: 178, str: 350, dip: 1.87 },
+    Br: { name: "Bromomethane",  len: 193, str: 294, dip: 1.81 },
+    I:  { name: "Iodomethane",   len: 214, str: 239, dip: 1.62 }
+  };
+  var RANGE_AU = 0.04, KJ = 2625.4996;              // color scale half-width; 1 hartree per unit charge in kJ/mol
+  var RANGE_KJ = Math.round(RANGE_AU * KJ);
+  var state = { x: "Cl", map: true, dip: true };
+  function $(id) { return document.getElementById(id); }
+  function len(x) { return DATA[x].bond_lengths_pm["C-" + x]; }
+
+  // ---------- panel ----------
+  var tbody = document.querySelector("#cmp tbody");
+  ORDER.forEach(function (x) {
+    var b = BOOK[x], tr = document.createElement("tr"); tr.setAttribute("data-x", x);
+    tr.innerHTML = "<td>CH<sub>3</sub>" + x + ", " + b.name.toLowerCase() + "</td><td>" + b.len + " pm</td><td>" + len(x).toFixed(1) + " pm</td><td>" +
+      b.str + " kJ/mol</td><td>" + b.dip.toFixed(2) + " D</td><td>" + DATA[x].dipole_D.toFixed(2) + " D</td>";
+    tbody.appendChild(tr);
+  });
+  $("scale-neg").textContent = "−" + RANGE_KJ + " kJ/mol, electron-rich";
+  $("scale-pos").textContent = "electron-poor, +" + RANGE_KJ + " kJ/mol";
+  $("how-neg").textContent = "−" + RANGE_KJ + " kJ/mol"; $("how-pos").textContent = "+" + RANGE_KJ + " kJ/mol";
+  var TREND = {
+    F:  "Fluorine makes the shortest and strongest of the four bonds, and its end of the molecule is the most electron-rich.",
+    Cl: "Compare with fluoromethane: the C–Cl bond is longer and weaker, yet the dipole moment is almost the same.",
+    Br: "The C–Br bond is longer and weaker again. Look at the far tip of bromine: it is slightly electron-poor (blue). Chemists call this a sigma hole. It goes past this chapter, but the calculation shows it.",
+    I:  "Iodine makes the longest and weakest bond of the four, and the dipole moment is the smallest. The electron-poor cap on its far tip (blue), called a sigma hole, is the largest of the four."
+  };
+  function syncPanel() {
+    var x = state.x, b = BOOK[x];
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (el) { el.setAttribute("aria-pressed", String(el.getAttribute("data-x") === x)); });
+    Array.prototype.forEach.call(tbody.children, function (tr) { tr.classList.toggle("sel", tr.getAttribute("data-x") === x); });
+    $("molname").textContent = b.name;
+    $("k-len").textContent = "C–" + x + " bond length"; $("k-str").textContent = "C–" + x + " bond strength";
+    $("v-len").textContent = len(x).toFixed(1) + " pm"; $("s-len").textContent = "computed (book: " + b.len + " pm)";
+    $("v-dip").textContent = DATA[x].dipole_D.toFixed(2) + " D"; $("s-dip").textContent = "computed (book: " + b.dip.toFixed(2) + " D)";
+    $("v-str").textContent = b.str + " kJ/mol";
+    $("trend").textContent = TREND[x];
+  }
+  var sync3d = function () {};
+  function update() { syncPanel(); sync3d(); }
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (el) {
+    el.addEventListener("click", function () { state.x = el.getAttribute("data-x"); update(); });
+  });
+  $("showmap").addEventListener("change", function (e) { state.map = e.target.checked; update(); });
+  $("showdip").addEventListener("change", function (e) { state.dip = e.target.checked; update(); });
+  syncPanel();
+
+  // ---------- 3D ----------
+  var st = LiveFigure.stage({ stage: $("stage"), canvas: $("gl"), home: [1.6, -11.6, 3.3], target: [1.15, 0, 0.35], fov: 32, fovNarrow: 42 });
+  if (!st) return;
+  var mapMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, transparent: true, opacity: 0.88, side: THREE.FrontSide, depthWrite: true });
+  var mol = {};
+  ORDER.forEach(function (x) {
+    var d = DATA[x], g = new THREE.Group();
+    g.add(st.molecule(d.atoms, [[0, 1], [0, 2], [0, 3], [0, 4]]));
+    var surf = new THREE.Mesh(LiveFigure.surface(d.surface, RANGE_AU), mapMat); surf.renderOrder = 2; g.add(surf);
+    var L = d.bond_lengths_pm["C-" + x] / 100, mid = L / 2, half = d.dipole_D * 1.1 / 2, z = 3.05;
+    var arrow = LiveFigure.dipoleArrow(new THREE.Vector3(mid - half, 0, z), new THREE.Vector3(mid + half, 0, z), st.mats.ink); g.add(arrow);
+    g.visible = false; st.scene.add(g);
+    mol[x] = { group: g, surf: surf, arrow: arrow, L: L, arrowMid: new THREE.Vector3(mid, 0, z) };
+  });
+  var cLabel = st.addLabel(function () { return new THREE.Vector3(0, 0, 0); }, 0);
+  var xLabel = st.addLabel(function () { return new THREE.Vector3(mol[state.x].L, 0, 0); }, 0);
+  var dLabel = st.addLabel(function () { return state.dip ? mol[state.x].arrowMid : null; }, -20);
+  cLabel.textContent = "C  δ+";
+  sync3d = function () {
+    ORDER.forEach(function (x) { mol[x].group.visible = x === state.x; mol[x].surf.visible = state.map; mol[x].arrow.visible = state.dip; });
+    xLabel.textContent = state.x + "  δ−";
+    dLabel.textContent = "dipole " + DATA[state.x].dipole_D.toFixed(2) + " D";
+  };
+  sync3d();
+  window.__fig = { state: state, update: update };
+})();
+</script>
+</body>
+</html>

@@ -15,7 +15,9 @@ Maintained by John Picione, Daytona State College.
 
 | Chapter | Figure | Replaces | Open |
 |---|---|---|---|
+| 10 Organohalides | The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br, and CH₃I with charge maps, bond lengths to scale, and dipoles | The C–X polarity figure and Table 10.1 (Section 10.1) | [ch10/halomethanes](ch10/halomethanes/) |
 | 10 Organohalides | The allyl radical: resonance forms, p orbitals, π orbitals, spin density | Figures 10.4 and 10.5 (Section 10.4) | [ch10/allyl-radical](ch10/allyl-radical/) |
+| 10 Organohalides | From electrophile to nucleophile: CH₃I beside CH₃MgI on one charge-map scale | The methylmagnesium iodide charge map (Section 10.6) | [ch10/grignard-polarity](ch10/grignard-polarity/) |
 
 Once GitHub Pages is turned on for this repository, each figure has its own
 address, for example:
@@ -26,7 +28,7 @@ https://neogio73.github.io/orgo-live-figures/ch10/allyl-radical/
 
 ## Using a figure in a course
 
-Each figure is a single self-contained page. To place one in D2L, Canvas,
+Each figure's `index.html` is a single self-contained page. To place one in D2L, Canvas,
 LibreTexts, or any web page, embed its address in an iframe:
 
 ```html
@@ -41,38 +43,43 @@ The figures need a browser with WebGL. They load three.js from public CDNs
 ## How a figure is organized
 
 ```
-ch10/allyl-radical/
+shared/
+  base.css                    styles used by every figure
+  viewer.js                   three.js helpers used by the charge-map figures
+tools/
+  build.py                    builds every figure's index.html
+  esp_surface.py              shared charge-map calculation (PySCF)
+ch10/<figure>/
   index.html                  the figure (this is what you embed)
   source/
-    opt.py                    geometry optimization (PySCF)
-    surf.py                   orbitals, spin density, and populations -> allyl_data.json
-    allyl_data.json           computed surfaces used by the page
-    allyl_optimized.xyz       optimized geometry
-    figure.template.html      the page without its data
-    build.py                  template + data -> ../index.html
+    figure.template.html      the page without its shared parts and data
+    *_data.json               computed surfaces and values used by the page
+    compute.py or opt.py + surf.py   the calculation that produced the data
 ```
 
-To rebuild a figure after editing its template:
+To rebuild every figure after editing a template or a shared file:
 
 ```
-cd ch10/allyl-radical/source
-python3 build.py
+python3 tools/build.py
 ```
 
-To rerun the calculation from scratch (needs `pyscf`, `geometric`,
-`scikit-image`, and `numpy`):
+To rerun a calculation from scratch (needs `pyscf`, `geometric`,
+`scikit-image`, and `numpy`), then rebuild:
 
 ```
-python3 opt.py
-python3 surf.py
-python3 build.py
+python3 ch10/halomethanes/source/compute.py
+python3 ch10/grignard-polarity/source/compute.py
+(cd ch10/allyl-radical/source && python3 opt.py && python3 surf.py)
+python3 tools/build.py
 ```
 
 ## Method summary
 
 | Figure | Level of theory | Software |
 |---|---|---|
+| Halomethanes | B3LYP/def2-TZVP, def2 effective core potential on iodine | PySCF |
 | Allyl radical | Unrestricted B3LYP/def2-TZVP | PySCF |
+| Grignard polarity | B3LYP/def2-TZVP, def2 effective core potential on iodine, isolated molecules | PySCF |
 
 Details for each figure, including the surface values used, are in the
 "How this was computed" note on the figure itself.
