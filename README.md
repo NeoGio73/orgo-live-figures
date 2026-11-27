@@ -84,4 +84,18 @@ This project is not affiliated with or endorsed by OpenStax.
 
 ## License
 
-No license has been chosen yet. Until one is added, all rights are reserved.
+Copyright 2026 John Picione.
+
+- **Code** (the JavaScript, HTML, and CSS of each figure, and the Python
+  scripts) is released under the [MIT License](LICENSE).
+- **Content** (the figures as shown, their text and captions, the computed
+  data files, and this README) is released under the
+  [Creative Commons Attribution 4.0 International License](LICENSE-CC-BY-4.0).
+
+To reuse a figure, credit it like this:
+
+> "The allyl radical, computed" by John Picione, from Organic Chemistry Live
+> Figures (https://github.com/NeoGio73/orgo-live-figures), CC BY 4.0.
+
+three.js, which the figures load from a CDN and which is not included in this
+repository, is separately licensed under the MIT License by its authors.
