@@ -46,6 +46,7 @@ The figures need a browser with WebGL. They load three.js from public CDNs
 shared/
   base.css                    styles used by every figure
   viewer.js                   three.js helpers used by the charge-map figures
+  embed.js                    reports a figure's height to a page that embeds it
 tools/
   build.py                    builds every figure's index.html
   esp_surface.py              shared charge-map calculation (PySCF)

@@ -5,6 +5,7 @@ The build inlines three things so that every published figure is one
 self-contained file:
   /*SHARED_CSS*/        -> shared/base.css
   /*SHARED_JS*/         -> shared/viewer.js
+  /*SHARED_EMBED*/      -> shared/embed.js
   /*DATA:<file>.json*/  -> the named data file from the figure's source folder
 
 Run from anywhere:  python3 tools/build.py
@@ -21,6 +22,7 @@ for tpl in sorted(root.glob('ch*/*/source/figure.template.html')):
     src = tpl.parent
     html = tpl.read_text()
     html = html.replace('/*SHARED_CSS*/', css).replace('/*SHARED_JS*/', js)
+    html = html.replace('/*SHARED_EMBED*/', (root / 'shared' / 'embed.js').read_text())
 
     def data(m):
         text = (src / m.group(1)).read_text()
