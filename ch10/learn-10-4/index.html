@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.4 Stability of the Allyl Radical: Study It Your Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Shared styles for every live figure. Layout idea: one textbook figure. A 3D stage
+   on the left, a narrow column of controls and a plain-language readout on the right,
+   caption underneath. Stacks to a single column on a phone. */
+:root {
+  --bg: #f3f6f7;
+  --panel: #ffffff;
+  --stage: #e8eef0;
+  --ink: #17232a;
+  --muted: #55676f;
+  --line: #d3dce0;
+  --accent: #0d6e77;
+  --accent-ink: #ffffff;
+  --phase-a: #1c8a94;   /* orbital phase + */
+  --phase-b: #dd962a;   /* orbital phase - */
+  --spin-a: #b23a92;    /* unpaired-electron spin */
+  --spin-b: #5c9f4b;    /* opposite spin */
+  --atom-c: #38444a;
+  --atom-h: #fbfcfc;
+  --bond: #8d9aa0;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-read: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+    --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+    --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+    --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+  --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+  --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+  --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 15px; line-height: 1.5;
+  padding: 20px 16px 28px;
+}
+.figure { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.head h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+.head .where { color: var(--muted); font-size: 13px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.stagewrap {
+  position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; min-height: 320px; aspect-ratio: 4 / 3; align-self: start; width: 100%;
+}
+.stagewrap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stagewrap canvas:active { cursor: grabbing; }
+.atomlabel {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--line);
+  padding: 1px 6px; border-radius: 999px; transform: translate(-50%, -50%);
+}
+.atomlabel.spin-pos { border-color: var(--spin-a); }
+.atomlabel.spin-neg { border-color: var(--spin-b); }
+.stagetools { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+.stagetools button, .hint {
+  font: 500 12px var(--font-ui); color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 7px;
+}
+.stagetools button { min-width: 32px; height: 30px; padding: 0 9px; cursor: pointer; }
+.stagetools button:hover { border-color: var(--accent); }
+.hint { position: absolute; left: 8px; bottom: 8px; padding: 5px 9px; color: var(--muted); font-weight: 400; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tabs button {
+  font: 500 13.5px var(--font-ui); color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 8px; cursor: pointer; text-align: left;
+}
+.tabs button .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-size: 12px; }
+.tabs button:hover { border-color: var(--accent); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tabs button[aria-pressed="true"] .n { color: var(--accent-ink); opacity: .8; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pane { display: none; flex-direction: column; gap: 12px; }
+.pane.on { display: flex; }
+.pane p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 65ch; }
+.pane h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: .93em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+table.pop { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+table.pop th, table.pop td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+table.pop th { font-weight: 500; color: var(--muted); font-size: 12px; }
+table.pop td.num { text-align: right; }
+table.pop th:last-child { text-align: right; }
+.caption { font-family: var(--font-read); font-size: 14.5px; color: var(--ink); max-width: 78ch; margin: 0; }
+.caption b { font-family: var(--font-ui); font-weight: 600; }
+details { font-size: 13px; color: var(--muted); max-width: 78ch; }
+details summary { cursor: pointer; color: var(--ink); font-weight: 500; width: fit-content; }
+details p { margin: 6px 0 0; }
+.credit { font-size: 12.5px; color: var(--muted); max-width: 78ch; margin: 0; }
+.credit a { color: var(--accent); }
+.nogl { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); }
+@media (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .stagewrap { aspect-ratio: 1 / 1; min-height: 280px; }
+}
+
+/* ---- additions shared by the charge-map figures ---- */
+.tabs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tabs.four button, .tabs.center button { text-align: center; }
+.tabs button small { display: block; font-weight: 400; font-size: 11.5px; opacity: .8; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.readout > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.readout .k { font-size: 12px; color: var(--muted); }
+.readout .v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 19px; }
+.readout .s { font-size: 12px; color: var(--muted); }
+.scale { display: flex; flex-direction: column; gap: 4px; }
+.scale .bar { height: 12px; border-radius: 6px; border: 1px solid var(--line);
+  background: linear-gradient(90deg, rgb(199,41,33), rgb(242,240,230), rgb(33,84,204)); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+.scale .ends span:last-child { text-align: right; }
+.wide { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px 10px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+table.cmp caption { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; }
+table.cmp th, table.cmp td { text-align: right; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); }
+table.cmp th { font-weight: 500; color: var(--muted); font-size: 12px; vertical-align: bottom; }
+table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+table.cmp td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+table.cmp td:first-child { font-family: var(--font-ui); }
+table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+table.cmp tr:last-child td { border-bottom: 0; }
+.moltag { font-family: var(--font-ui); }
+
+/* ---- Section page ("study it your way") ---- */
+.ly { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.ly-top h1 { font-size: 22px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
+.ly-top .kicker { font-size: 13px; color: var(--muted); }
+.ly-top .kicker a { color: var(--accent); }
+.ly-prefs { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 10px; }
+.ly-prefs .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ly-prefs .lab { font-size: 13px; color: var(--muted); min-width: 172px; }
+.chip { font: 500 13px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ly-modes { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.ly-modes button { font: 500 14px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.ly-modes button:hover { border-color: var(--line); }
+.ly-modes button[aria-selected="true"] { background: var(--panel); border-color: var(--accent); color: var(--accent); }
+.ly-view { display: none; flex-direction: column; gap: 16px; }
+.ly-view.on { display: flex; }
+.ly-toc { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.ly-toc a { color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--panel); }
+.ly-toc a:hover { border-color: var(--accent); }
+.part { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 12px; }
+.part h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.part h2 .pn { font-family: var(--font-num); color: var(--muted); font-size: 13px; font-weight: 500; margin-right: 8px; }
+.prose p, .prose li { font-family: var(--font-read); font-size: 16px; line-height: 1.6; max-width: 68ch; }
+.prose p { margin: 0 0 10px; }
+.prose ul { margin: 0 0 10px; padding-left: 22px; }
+.prose li { margin-bottom: 4px; }
+.example { border-left: 4px solid var(--spin-a); background: color-mix(in srgb, var(--spin-a) 7%, var(--panel)); border-radius: 0 8px 8px 0; padding: 10px 14px; }
+.example .tag { font: 600 12px var(--font-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--spin-a); margin-bottom: 3px; }
+.example p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; }
+.figframe { width: 100%; border: 0; border-radius: 10px; display: block; min-height: 560px; background: var(--bg); }
+.figcap { font-size: 13.5px; color: var(--muted); margin: -4px 0 0; }
+.goto { align-self: flex-start; font: 500 13.5px var(--font-ui); color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.goto:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.gotos { display: flex; flex-wrap: wrap; gap: 8px; }
+.res svg { width: 100%; max-width: 640px; height: auto; display: block; }
+.res .b { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; fill: none; }
+.res .d { stroke-dasharray: 4 5; }
+.res .dot { fill: var(--spin-a); }
+.res .half { fill: var(--spin-a); opacity: .55; }
+.res text { font-family: var(--font-ui); fill: var(--muted); font-size: 13px; }
+.res .num { font-family: var(--font-num); font-size: 11px; fill: var(--muted); }
+.res .hf { font-family: var(--font-ui); font-size: 16px; font-weight: 600; fill: var(--spin-a); }
+.res .big { fill: var(--ink); font-size: 14px; font-weight: 500; }
+.scheme { display: flex; flex-direction: column; gap: 6px; }
+.scheme .st { font-size: 13px; color: var(--muted); font-weight: 500; }
+.scheme .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--ink); }
+.mol { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.mol svg { width: auto; height: auto; max-width: 100%; transform-origin: center; }
+.mol .nm { font-size: 12.5px; color: var(--muted); text-align: center; max-width: 220px; }
+.mol .nm b { color: var(--ink); font-weight: 500; }
+.arrow { font: 500 13px var(--font-ui); color: var(--muted); white-space: nowrap; }
+.check { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.check .q { font-weight: 600; font-size: 14.5px; }
+.check .q::before { content: "Check yourself  "; color: var(--accent); font-weight: 600; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-right: 6px; }
+.opt { text-align: left; font: 400 14.5px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt.right { border-color: #2f8f46; background: color-mix(in srgb, #2f8f46 12%, transparent); }
+.opt.wrong { border-color: #c0453a; background: color-mix(in srgb, #c0453a 10%, transparent); }
+.fb { font-size: 14px; font-family: var(--font-read); }
+.fb.ok b { color: #2f8f46; } .fb.no b { color: #c0453a; }
+.stepper { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.stepper .mols { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; min-height: 140px; }
+.stepper .stxt { font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 68ch; margin: 0; }
+.stepper .nav { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.btn { font: 500 13.5px var(--font-ui); color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 13px; cursor: pointer; }
+.btn.ghost { color: var(--accent); background: transparent; }
+.btn:disabled { opacity: .45; cursor: default; }
+.tryit { border: 1px dashed var(--accent); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.tryit .q { font-weight: 600; }
+.tryit .q::before { content: "Try it  "; color: var(--accent); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-right: 6px; }
+.tryit .ans { font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; }
+/* slides */
+.slide { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; aspect-ratio: 16 / 9; padding: 6% 7%; display: flex; flex-direction: column; justify-content: center; gap: 18px; position: relative; }
+.slide h3 { margin: 0; font-size: clamp(20px, 3.4vw, 32px); font-weight: 600; }
+.slide .sb { font-family: var(--font-read); font-size: clamp(16px, 2.4vw, 23px); line-height: 1.55; }
+.slide .count { position: absolute; right: 16px; bottom: 12px; font: 400 12px var(--font-num); color: var(--muted); }
+.blank { font: inherit; font-family: var(--font-ui); font-size: .9em; width: 8.5em; border: 0; border-bottom: 2px solid var(--accent); background: transparent; color: var(--ink); text-align: center; padding: 0 2px; }
+.blank.good { border-color: #2f8f46; color: #2f8f46; } .blank.bad { border-color: #c0453a; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar .note { font-size: 13px; color: var(--muted); }
+/* listen */
+.transcript { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; max-height: 520px; overflow: auto; }
+.line { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 7px 9px; border-radius: 8px; cursor: pointer; }
+.line:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.line .who { font: 600 12.5px var(--font-ui); color: var(--accent); padding-top: 2px; }
+.line.S .who { color: var(--spin-a); }
+.line .say { font-family: var(--font-read); font-size: 15.5px; line-height: 1.5; }
+.line.now { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+/* mind map */
+.mapwrap { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; height: 600px; overflow: hidden; position: relative; touch-action: none; cursor: grab; }
+.mapwrap:active { cursor: grabbing; }
+.mapwrap svg { width: 100%; height: 100%; display: block; }
+.mapwrap .tools { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; }
+.mapwrap .tools button { min-width: 32px; height: 30px; font: 500 13px var(--font-ui); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
+.node rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.2; }
+.node.cat rect { stroke: var(--accent); stroke-width: 1.6; }
+.node.root rect { fill: var(--accent); stroke: var(--accent); }
+.node.root text { fill: var(--accent-ink); font-weight: 600; }
+.node text { font: 500 14px var(--font-ui); fill: var(--ink); pointer-events: none; }
+.node { cursor: pointer; }
+.node:hover rect { stroke: var(--accent); }
+.link { fill: none; stroke: var(--line); stroke-width: 1.6; }
+/* quiz */
+.qcard { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.qcard .qq { font-weight: 600; font-size: 15px; }
+.qcard .qq .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-weight: 500; }
+.score { font-size: 15px; font-weight: 500; }
+.review { font: 500 13px var(--font-ui); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+footer.ly-credit { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+footer.ly-credit p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 90ch; }
+footer.ly-credit a { color: var(--accent); }
+.sr { position: absolute; left: -9999px; }
+@media (max-width: 640px) {
+  .ly-prefs .lab { min-width: 0; width: 100%; }
+  .part { padding: 14px; }
+  .line { grid-template-columns: 1fr; gap: 2px; }
+  .slide { aspect-ratio: auto; min-height: 300px; }
+}
+</style>
+</head>
+<body>
+<main class="ly">
+  <header class="ly-top">
+    <div class="kicker">Organic Chemistry, Section 10.4 · <a id="booklink" href="#">Read the original in OpenStax</a></div>
+    <h1 id="title"></h1>
+  </header>
+
+  <section class="ly-prefs" aria-label="Make it yours">
+    <div class="row" role="group" aria-labelledby="lab-int">
+      <span class="lab" id="lab-int">Explain it with examples from</span>
+      <span id="interests" class="row"></span>
+    </div>
+    <div class="row" role="group" aria-labelledby="lab-lvl">
+      <span class="lab" id="lab-lvl">Reading style</span>
+      <button class="chip" data-level="book" aria-pressed="true">Textbook</button>
+      <button class="chip" data-level="plain" aria-pressed="false">Plain language</button>
+    </div>
+  </section>
+
+  <nav class="ly-modes" role="tablist" aria-label="Ways to study this section">
+    <button role="tab" data-mode="read" aria-selected="true">Read</button>
+    <button role="tab" data-mode="slides" aria-selected="false">Slides</button>
+    <button role="tab" data-mode="listen" aria-selected="false">Listen</button>
+    <button role="tab" data-mode="map" aria-selected="false">Mind map</button>
+    <button role="tab" data-mode="quiz" aria-selected="false">Quiz</button>
+  </nav>
+
+  <section class="ly-view on" id="view-read" role="tabpanel" aria-label="Read">
+    <div class="ly-toc" id="toc"></div>
+    <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
+  </section>
+
+  <section class="ly-view" id="view-slides" role="tabpanel" aria-label="Slides">
+    <div class="slide" id="slide" aria-live="polite"></div>
+    <div class="bar">
+      <button class="btn ghost" id="sprev">&larr; Back</button>
+      <button class="btn ghost" id="snext">Next &rarr;</button>
+      <button class="btn" id="scheck">Check my blanks</button>
+      <button class="btn ghost" id="sshow">Show answers</button>
+      <button class="btn ghost" id="ssay">&#9654; Narrate</button>
+    </div>
+    <p class="bar note" style="margin:0">Fill in the blanks, then check. Narration uses your browser's built-in voice.</p>
+  </section>
+
+  <section class="ly-view" id="view-listen" role="tabpanel" aria-label="Listen">
+    <div class="bar">
+      <button class="btn" id="lplay">&#9654; Play the conversation</button>
+      <button class="btn ghost" id="lstop">Stop</button>
+      <span class="note" id="lnote">A professor and a student talk through this section, including the most common mistake. Click any line to start there.</span>
+    </div>
+    <div class="transcript" id="transcript"></div>
+  </section>
+
+  <section class="ly-view" id="view-map" role="tabpanel" aria-label="Mind map">
+    <p class="bar note" style="margin:0">Click a topic to fold or unfold it. Click a detail to jump to that part of the reading. Drag to move; use + and &minus; to zoom.</p>
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" aria-label="Mind map of Section 10.4"><g id="mapg"></g></svg>
+      <div class="tools"><button id="mzin" aria-label="Zoom in">+</button><button id="mzout" aria-label="Zoom out">&minus;</button><button id="mfit">Fit</button></div>
+    </div>
+  </section>
+
+  <section class="ly-view" id="view-quiz" role="tabpanel" aria-label="Quiz">
+    <div class="score" id="score" aria-live="polite"></div>
+    <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
+  </section>
+
+  <footer class="ly-credit">
+    <p><b>Text adapted from</b> <i>Organic Chemistry: A Tenth Edition</i> by John McMurry, Section 10.4, <a id="booklink2" href="#">“Stability of the Allyl Radical: Resonance Revisited,”</a> © OpenStax (Rice University), licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Access for free at <a href="https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter">openstax.org</a>.</p>
+    <p><b>Changes made:</b> the section's text was rewritten at two reading levels, with added examples matched to student interests, practice questions, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted page is shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> for noncommercial educational use.</p>
+    <p><b>Figures:</b> the 3D allyl radical is an original computed figure (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); structure drawings were made with RDKit. Code is MIT-licensed. Source: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>. Not affiliated with or endorsed by OpenStax.</p>
+  </footer>
+</main>
+
+<script id="lesson" type="application/json">{
+"title": "Stability of the Allyl Radical: Resonance Revisited",
+"section": "10.4",
+"bookUrl": "https://openstax.org/books/organic-chemistry/pages/10-4-stability-of-the-allyl-radical-resonance-revisited",
+"figureUrl": "https://neogio73.github.io/orgo-live-figures/ch10/allyl-radical/",
+
+"interests": [
+  {"id": "book", "label": "Textbook examples"},
+  {"id": "sports", "label": "Sports"},
+  {"id": "music", "label": "Music"},
+  {"id": "food", "label": "Food"},
+  {"id": "gaming", "label": "Gaming"}
+],
+
+"parts": [
+{
+  "id": "p1",
+  "short": "Why it is stable",
+  "title": "Why an allyl radical is unusually stable",
+  "text": {
+    "book": "<p>In Section 10.3, NBS placed a bromine on the <b>allylic</b> carbon, the sp³ carbon next to a C=C double bond. An allylic C–H bond breaks more easily than an ordinary alkyl C–H bond, and the reason is the radical left behind when it breaks.</p><p>Once the hydrogen is gone, the allylic carbon can become sp²-hybridized, with its unpaired electron in a p orbital. That p orbital lies parallel to the two p orbitals of the neighboring double bond. The p orbital on the middle carbon can overlap equally well with the p orbital on either side, so the three p orbitals join into one π system that runs across all three carbons.</p><p>The result is an <b>electronically symmetrical</b> radical. Nothing in its bonding favors the left end over the right end, which you can see by turning the 3D figure.</p>",
+    "plain": "<p>Last section, NBS put a bromine on the carbon right next to a C=C double bond. That spot is called the <b>allylic</b> carbon. Its hydrogen comes off easily because what is left behind, an <b>allyl radical</b>, is unusually stable.</p><p>Here is why. When the H leaves, that carbon is left with one unpaired electron. The carbon flattens out (it becomes sp²), and the lone electron sits in a <b>p orbital</b>, a dumbbell shape pointing up and down.</p><p>The double bond next door is also made from p orbitals. So now there are three p orbitals side by side, all pointing the same way. They overlap into one shared cloud over all three carbons. Turn the 3D figure and look: the left end and the right end are mirror images.</p>"
+  },
+  "examples": {
+    "sports": "Picture one lineman blocking a charging defender alone versus three linemen sharing the block. The load spread across three players is much easier to hold. The allyl radical works the same way: its unpaired electron is shared across three carbons instead of resting on one, and spreading it out lowers the energy.",
+    "music": "A single singer holding one long note eventually runs out of breath. A choir can hold the same note almost forever because singers take turns breathing, so the job is shared. The allyl radical shares its unpaired electron over three carbons, and that sharing is what makes it stable.",
+    "food": "Carry a full pot of soup by one handle and it tips and strains your wrist. Grab both handles and the weight is shared, so it is steady. An ordinary alkyl radical carries its unpaired electron on one carbon; the allyl radical spreads it over three, and that makes it steadier (lower in energy).",
+    "gaming": "In a raid, a boss attack that hits one player can wipe them out, but a shared-damage attack split across the whole party is easy to survive. The allyl radical splits its unpaired electron across three carbons instead of one, and that shared load is why it is more stable."
+  },
+  "visual": [{"type": "figure", "view": "p", "caption": "Turn the radical with your mouse or finger. All three carbons are flat (sp²), and their p orbitals stand side by side."}],
+  "check": {
+    "q": "Why can the p orbital on the middle carbon overlap equally well with both neighbors?",
+    "options": [
+      {"t": "All three carbons are sp² and flat, so their p orbitals are parallel.", "ok": true, "fb": "Right. Three parallel p orbitals on a flat chain overlap into one π system."},
+      {"t": "The middle carbon is sp³, so it can bond in every direction.", "ok": false, "fb": "Not quite. An sp³ carbon has no p orbital to share. All three carbons in the allyl radical are sp²."},
+      {"t": "The unpaired electron sits in an sp³ orbital on the middle carbon.", "ok": false, "fb": "Not quite. The unpaired electron is in a p orbital, and it ends up on the two end carbons, not the middle one (Part 3 shows why)."}
+    ]
+  }
+},
+{
+  "id": "p2",
+  "short": "Resonance",
+  "title": "Two drawings, one radical",
+  "text": {
+    "book": "<p>Because the π system is symmetrical, the allyl radical can be drawn in two ways. In one, the double bond is between C1 and C2 and the unpaired electron is on C3. In the other, the double bond is between C2 and C3 and the unpaired electron is on C1. These two structures are <b>resonance forms</b> (review Sections 2.4 to 2.6 if you need to).</p><p>Neither form is correct by itself. The radical does not switch back and forth between them. It has one real structure, the <b>resonance hybrid</b>, in which the two C–C bonds are identical and partway between single and double, and the unpaired electron is shared by C1 and C3.</p><p>Recall from Section 2.5 that a species with more resonance forms is more stable, because its electrons are attracted to more nuclei. The allyl radical has two resonance forms; a typical alkyl radical has only one structure. That is why the allyl radical is the more stable of the two.</p>",
+    "plain": "<p>Try to draw the allyl radical with ordinary lines and dots and you hit a problem: you have to pick where the double bond goes. Put it on the left, and the dot (the unpaired electron) lands on the right. That is drawing A. Put it on the right, and the dot lands on the left. That is drawing B.</p><p>Both drawings are allowed, and neither one tells the whole truth. They are called <b>resonance forms</b>. The real radical is a blend of the two, called the <b>resonance hybrid</b>: both C–C bonds are the same, about 1½ bonds each, and the unpaired electron is split between the two end carbons.</p><p><b>Big warning:</b> the molecule is <i>not</i> flipping between A and B. It is always the blend. We need two drawings only because lines and dots cannot show \"half a bond.\"</p><p>Rule of thumb: more resonance forms means a more stable species. An allyl radical has two. A plain alkyl radical has one.</p>"
+  },
+  "examples": {
+    "sports": "A coach can only sketch two formations on the whiteboard, but the team actually lines up in one formation that sits halfway between them. The team is not jumping from one sketch to the other every second. Drawings A and B are the two sketches; the resonance hybrid is how the team really lines up.",
+    "music": "Two notes written on a staff can mean a chord (both sound at once, as one sound) or a trill (rapid switching between them). The allyl radical is a chord, not a trill. The two resonance forms are written separately, but the molecule is one blended structure all the time.",
+    "food": "A latte is not espresso one second and steamed milk the next. The menu lists two ingredients, but you drink one blend. Resonance forms A and B are the ingredient list; the resonance hybrid is the drink.",
+    "gaming": "A character's final 3D model might start from two pieces of concept art. In the game, the model does not flicker between the two sketches; it is one model that combines them. Forms A and B are the concept art, and the hybrid is the model you actually see."
+  },
+  "visual": [{"type": "resonance"}, {"type": "goto", "label": "Show the resonance forms in the 3D figure", "view": "res"}],
+  "check": {
+    "q": "Which statement about the allyl radical is correct?",
+    "options": [
+      {"t": "It switches between form A and form B many times per second.", "ok": false, "fb": "This is the most common misconception about resonance. The molecule never switches. It is always one structure, the hybrid."},
+      {"t": "It is one structure that is a blend of forms A and B.", "ok": true, "fb": "Right. Forms A and B are two imperfect drawings of a single real structure, the resonance hybrid."},
+      {"t": "It is mostly form A, because the double bond is drawn first.", "ok": false, "fb": "Not quite. Forms A and B are equivalent, so they contribute equally. Neither is favored."}
+    ]
+  }
+},
+{
+  "id": "p3",
+  "short": "The orbital picture",
+  "title": "Where the unpaired electron lives: the orbital picture",
+  "text": {
+    "book": "<p>Molecular orbital theory gives the same answer in more detail. The three parallel p orbitals combine into three π molecular orbitals:</p><ul><li><b>ψ₁</b> is bonding. It spreads over all three carbons with no node between them and holds two electrons.</li><li><b>ψ₂</b> is nonbonding. It has a node at the central carbon, so its lobes are only on C1 and C3. It holds the third, unpaired electron.</li><li><b>ψ₃</b> is antibonding and is empty.</li></ul><p>The unpaired electron occupies ψ₂, so it is found on the end carbons and not on C2. A calculated <b>spin-density surface</b>, which maps where the unpaired electron is (Figure 10.5 in the book; the <i>Spin density</i> view here), shows the electron shared equally between C1 and C3. The computed map also shows a small patch of opposite spin at C2, a fine detail that the simple picture leaves out.</p>",
+    "plain": "<p>Chemists have a second way to describe the same radical, using <b>molecular orbitals</b>. The three p orbitals mix to make three new orbitals that belong to the whole molecule. Fill them with the three π electrons, lowest first:</p><ul><li><b>ψ₁</b> (lowest): no breaks, spread over all three carbons. Takes two electrons.</li><li><b>ψ₂</b> (middle): takes the last, unpaired electron.</li><li><b>ψ₃</b> (highest): stays empty.</li></ul><p>The key is ψ₂. It has a <b>node</b>, a spot with zero electron density, right on the middle carbon. So the unpaired electron lives on the two ends and never on the middle. That matches the resonance drawings, where the dot is only ever on C1 or C3.</p><p>Click <i>Spin density</i> to see where the unpaired electron is: two equal blobs, one on each end.</p>"
+  },
+  "examples": {
+    "sports": "Think of a seesaw. The pivot in the middle never moves; all the up-and-down action happens at the two ends. ψ₂ is like that: its node sits on the middle carbon, and the unpaired electron is found only at the two ends.",
+    "music": "Lightly touch a guitar string at its exact midpoint and pluck it. You hear the harmonic an octave up: the string vibrates in two halves while the midpoint stays still. That still point is a node, just like the node ψ₂ has on the middle carbon. The unpaired electron is on the two ends, never in the middle.",
+    "food": "Cut a sandwich straight down the middle. The filling is in the two halves, and there is none on the cut line. ψ₂ is cut the same way: its node runs through C2, so the unpaired electron is in the two end halves, on C1 and C3.",
+    "gaming": "In split-screen co-op, the line down the middle of the screen shows nothing; the action is on the left half and the right half, as mirror images. ψ₂ has the same layout: an empty line (a node) through C2 and equal halves on C1 and C3."
+  },
+  "visual": [{"type": "goto", "label": "Show the π orbitals in the 3D figure", "view": "mo", "mo": 2}, {"type": "goto", "label": "Show the spin density", "view": "spin"}],
+  "check": {
+    "q": "Which orbital holds the unpaired electron, and where is that electron found?",
+    "options": [
+      {"t": "ψ₁, spread evenly over all three carbons.", "ok": false, "fb": "Not quite. ψ₁ is full with two paired electrons. The third, unpaired electron goes into the next orbital up."},
+      {"t": "ψ₂, on C1 and C3 but not on C2.", "ok": true, "fb": "Right. ψ₂ has a node at C2, so the unpaired electron is shared by the two end carbons."},
+      {"t": "ψ₃, mostly on C2.", "ok": false, "fb": "Not quite. ψ₃ is empty in the radical. The unpaired electron is in ψ₂, which has no density on C2."}
+    ]
+  }
+},
+{
+  "id": "p4",
+  "short": "Either end reacts",
+  "title": "Bromine can land on either end",
+  "text": {
+    "book": "<p>Delocalization has a practical consequence. In allylic bromination, a bromine atom first removes an allylic hydrogen to give an allyl radical. The radical then reacts with Br₂, which NBS supplies at low concentration, to give the product and a new bromine atom that carries the chain on.</p><p>Because the unpaired electron is spread over both ends of the allylic system, Br₂ can react at <b>either end</b>. When the two ends are the same, as in the radical from cyclohexene, there is only one product, 3-bromocyclohexene. When they differ, there are two. 1-Octene, for example, gives both 3-bromo-1-octene and 1-bromo-2-octene (the second as a mixture of cis and trans isomers).</p><p>The two products do not form in equal amounts. The radical from 1-octene is not symmetrical, and reaction at its <b>less hindered, primary end</b> is favored, so 1-bromo-2-octene is the major product.</p><p>Allylic bromides are useful starting materials. Treating one with base removes HBr and forms a diene. Cyclohexene, for example, can be converted into 1,3-cyclohexadiene by allylic bromination followed by elimination.</p>",
+    "plain": "<p>Why does any of this matter? Because it decides where the bromine ends up.</p><p>In an NBS reaction, the allyl radical grabs a bromine atom from Br₂. The radical's unpaired electron is on <b>both</b> end carbons, so the bromine can attach to either end.</p><ul><li>If the two ends are identical, as with cyclohexene, you get one product (3-bromocyclohexene).</li><li>If the ends are different, you get two products.</li></ul><p>1-Octene is the classic case. You get <b>3-bromo-1-octene</b> (Br on the inside carbon; the double bond stays at the end) and <b>1-bromo-2-octene</b> (Br on the end carbon; the double bond moves one spot in).</p><p>They are not made 50/50. The end carbon (a primary CH₂) is less crowded, so bromine attaches there more often. That makes 1-bromo-2-octene the <b>major product</b>.</p><p>Bonus: allylic bromides are handy. Add a base, it pulls off HBr, and you get a diene. That is how cyclohexene becomes 1,3-cyclohexadiene in two steps.</p>"
+  },
+  "examples": {
+    "sports": "A quarterback can throw to either wing, and both are legal targets. But he throws more often to the receiver with fewer defenders around him. Bromine can attach to either end of the allyl radical from 1-octene, but it lands more often on the open, less crowded primary end.",
+    "music": "After a concert, people leave through both stage-side exits, but more of them pick the exit with the clear hallway instead of the one blocked by gear cases. Both ends of the radical from 1-octene can react, but the less hindered primary end gets the bromine more often.",
+    "food": "At a buffet, a tray has serving spoons at both ends. People serve from both, but more of them use the end that is not crowded by the big centerpiece. Bromine reacts at both ends of the radical from 1-octene, but more often at the open, primary end.",
+    "gaming": "A boss has two weak points and hitting either one counts, but players hit the one that is not shielded by armor plates far more often. Both ends of the radical from 1-octene can take the bromine, but the less hindered primary end takes it more often."
+  },
+  "visual": [
+    {"type": "scheme", "title": "One alkene, two products", "rows": [["octene", "→ NBS →", "br3oct1ene", "+", "br1oct2ene"]], "labels": {"br3oct1ene": "minor", "br1oct2ene": "major (cis + trans)"}},
+    {"type": "scheme", "title": "Allylic bromide to diene", "rows": [["chx", "→ NBS →", "brchx", "→ base →", "chd"]]}
+  ],
+  "check": {
+    "q": "1-Octene reacts with NBS. Why is 1-bromo-2-octene the major product?",
+    "options": [
+      {"t": "Bromine attaches more often at the less hindered, primary end of the radical.", "ok": true, "fb": "Right. Both ends can react, but the open primary end reacts more often."},
+      {"t": "The radical is symmetrical, so the two products form 50/50.", "ok": false, "fb": "Not quite. The radical from 1-octene is not symmetrical: one end is a primary CH₂ and the other is a secondary carbon. That is why the products are not 50/50."},
+      {"t": "Bromine attaches to C2, the middle carbon of the radical.", "ok": false, "fb": "Not quite. The middle carbon has no unpaired-electron density (Part 3), so bromine attaches only at the ends."}
+    ]
+  }
+},
+{
+  "id": "p5",
+  "short": "Worked example",
+  "title": "Worked example: how many products?",
+  "text": {
+    "book": "<p><b>Problem.</b> What products would you expect from the reaction of 4,4-dimethylcyclohexene with NBS?</p><p><b>Strategy.</b> Find every allylic position. Remove a hydrogen from each to make an allyl radical, then put bromine on each end of each radical. Finally, check whether any of the products are the same compound.</p><p>Step through the solution below.</p>",
+    "plain": "<p><b>Problem.</b> 4,4-Dimethylcyclohexene reacts with NBS. What products do you get?</p><p><b>Game plan.</b> (1) Find every allylic carbon. (2) Pull an H off each one to make a radical. (3) Put Br on each end of each radical. (4) Cross out any repeats.</p><p>Step through it below.</p>"
+  },
+  "examples": {},
+  "visual": [{"type": "stepper"}, {"type": "tryit"}],
+  "check": null
+}
+],
+
+"stepper": [
+  {"mols": ["dmchAB"], "text": "4,4-Dimethylcyclohexene has two different allylic positions: <b>A</b> (C3, next to the carbon carrying the two methyls) and <b>B</b> (C6, on the other side of the double bond)."},
+  {"mols": ["pA1", "pA2"], "text": "<b>Radical from A.</b> Removing an H from C3 gives an allyl radical whose unpaired electron is shared by C3 and C1. Bromine on C3 gives 3-bromo-4,4-dimethylcyclohexene. Bromine on C1 moves the double bond and gives 6-bromo-3,3-dimethylcyclohexene."},
+  {"mols": ["pB", "pB2"], "text": "<b>Radical from B.</b> Removing an H from C6 gives a radical shared by C6 and C2. This radical is symmetrical: each end is one carbon away from the CMe₂ group. So bromine on either end gives the <b>same</b> compound, 3-bromo-5,5-dimethylcyclohexene."},
+  {"mols": ["pA1", "pA2", "pB"], "text": "<b>Answer.</b> Four placements of bromine, but two are identical, so <b>three products</b> form. (Each of them has a stereocenter and forms as a racemic mixture.)"}
+],
+
+"tryit": {
+  "q": "Methylenecyclohexane reacts with NBS. The major product is 1-(bromomethyl)cyclohexene, not 2-bromo-1-methylenecyclohexane. Why?",
+  "mols": ["mch", "brmch", "brmch2"],
+  "answer": "The allylic radical is shared by a ring carbon and the outside CH₂ carbon. Bromine on the outside CH₂ puts the double bond inside the ring, where it is <b>trisubstituted</b>, and more substituted alkenes are more stable (Section 7.6). The CH₂ end is also the less hindered, primary end. Bromine on the ring carbon would leave a less substituted (disubstituted) C=CH₂ double bond, so that product is minor."
+},
+
+"quiz": [
+  {"q": "What makes an allyl radical more stable than an ordinary alkyl radical?", "options": ["Its unpaired electron is delocalized over three carbons.", "Its carbon is sp³-hybridized.", "It has no unpaired electron.", "Its C–C bonds are all double bonds."], "a": 0, "why": "The unpaired electron is spread over a three-carbon π system, which shows up as two resonance forms.", "part": "p1"},
+  {"q": "How are the three carbons of the allyl radical hybridized?", "options": ["sp³, sp², sp²", "All sp²", "All sp³", "sp, sp², sp"], "a": 1, "why": "All three are sp², so each has a p orbital and all three p orbitals are parallel.", "part": "p1"},
+  {"q": "In the resonance hybrid of the allyl radical, the two C–C bonds are:", "options": ["one single and one double, switching rapidly", "both single", "identical, and partway between single and double", "both double"], "a": 2, "why": "The hybrid is one structure; both C–C bonds are the same, about 1½ bonds each.", "part": "p2"},
+  {"q": "How many π electrons does the allyl radical have?", "options": ["2", "3", "4", "6"], "a": 1, "why": "Two from the double bond plus the unpaired electron: two in ψ₁ and one in ψ₂.", "part": "p3"},
+  {"q": "The spin-density surface of the allyl radical shows the unpaired electron:", "options": ["only on C2", "only on C1", "shared equally by C1 and C3", "spread equally over C1, C2, and C3"], "a": 2, "why": "The electron is in ψ₂, which has a node at C2, so it is shared equally by the two end carbons.", "part": "p3"},
+  {"q": "Ignoring stereoisomers, how many allylic bromination products does cyclohexene give with NBS?", "options": ["1", "2", "3", "4"], "a": 0, "why": "The radical from cyclohexene is symmetrical, so both ends give the same compound, 3-bromocyclohexene.", "part": "p4"},
+  {"q": "1-Octene and NBS give two products. Which one is major, and why?", "options": ["3-bromo-1-octene, because bromine prefers the secondary carbon", "1-bromo-2-octene, because the primary end is less hindered", "They form in equal amounts", "2-bromo-1-octene, because bromine adds to the middle carbon"], "a": 1, "why": "Reaction at the less hindered, primary end of the unsymmetrical radical is favored.", "part": "p4"},
+  {"q": "What turns 3-bromocyclohexene into 1,3-cyclohexadiene?", "options": ["NBS and light", "A base, which removes HBr", "H₂ and a metal catalyst", "Br₂ in CH₂Cl₂"], "a": 1, "why": "A base removes H and Br from neighboring carbons (dehydrobromination), forming the second double bond.", "part": "p4"},
+  {"q": "Ignoring stereoisomers, how many products does 4,4-dimethylcyclohexene give with NBS?", "options": ["2", "3", "4", "6"], "a": 1, "why": "Two allylic positions give four bromine placements, but the two from position B are the same compound.", "part": "p5"}
+],
+
+"slides": [
+  {"title": "Allylic radicals", "body": "An <b>{{allylic|allyl}}</b> carbon is the sp³ carbon right next to a C=C double bond. Removing its H gives an allyl radical, which is more {{stable}} than an ordinary alkyl radical.", "say": "An allylic carbon is the s p 3 carbon right next to a carbon carbon double bond. Pull the hydrogen off that carbon and you get an allyl radical, and it turns out to be more stable than an ordinary alkyl radical. This section explains why, and what that means for reactions."},
+  {"title": "Three parallel p orbitals", "body": "All three carbons are {{sp2|sp²|sp 2}}-hybridized, so each has a {{p}} orbital. The three orbitals overlap into one π system.", "say": "All three carbons of the allyl radical are s p 2 hybridized. That leaves each one with a p orbital, and the three p orbitals stand side by side, overlapping into one pi system that runs across the whole chain."},
+  {"title": "Resonance", "body": "The allyl radical has two {{resonance}} forms. The real radical is one structure, the resonance {{hybrid}}, and it does not switch back and forth.", "say": "We can draw the allyl radical two ways, with the double bond on the left or on the right. Those are resonance forms. The real radical is one blended structure, the resonance hybrid. It does not flip between the two drawings."},
+  {"title": "The orbital picture", "body": "The unpaired electron is in ψ<sub>{{2}}</sub>, which has a node at the {{middle|central|C2|center|centre}} carbon, so the electron is found on C1 and C3.", "say": "In the molecular orbital picture, the unpaired electron sits in psi 2. Psi 2 has a node at the middle carbon, so the unpaired electron is shared by the two end carbons, C1 and C3, and is not found on C2."},
+  {"title": "Either end can react", "body": "With NBS, 1-octene gives two products. The major one is 1-bromo-2-octene, because bromine attaches at the less {{hindered|crowded}}, primary end.", "say": "Because the unpaired electron is on both ends, bromine can attach at either end. An unsymmetrical alkene like 1-octene gives two products. The major product is 1-bromo-2-octene, because the primary end of the radical is less hindered."},
+  {"title": "Allylic bromides are useful", "body": "Treating an allylic bromide with {{base|a base}} removes HBr and forms a {{diene}}.", "say": "Allylic bromides are useful starting materials. Treat one with base, it loses H B r, and you get a diene. Cyclohexene becomes 1,3-cyclohexadiene this way in two steps."},
+  {"title": "Summary", "body": "Delocalization over three carbons makes the allyl radical stable, puts the unpaired electron on the two ends, and lets bromine react at either end.", "say": "To sum up: the allyl radical is stable because its unpaired electron is delocalized over three carbons. That electron lives on the two end carbons, and so bromine can react at either end, which gives mixtures when the two ends are different."}
+],
+
+"dialogue": [
+  {"who": "T", "text": "So, what did you notice about the allyl radical when you turned the 3D model?"},
+  {"who": "S", "text": "It's flat, and there are three p orbitals lined up next to each other."},
+  {"who": "T", "text": "Good. And why does that make it stable?"},
+  {"who": "S", "text": "Because the unpaired electron isn't stuck on one carbon. It can spread out over the whole chain."},
+  {"who": "T", "text": "Exactly. Now, the book draws it two ways, with the double bond on the left or on the right. What's actually happening there?"},
+  {"who": "S", "text": "I thought the double bond flips back and forth really fast between the two positions."},
+  {"who": "T", "text": "That's the most common mistake with resonance, so I'm glad you said it out loud. Nothing flips. The radical is one structure all the time, a blend of the two drawings. Both carbon-carbon bonds are the same, about one and a half bonds each."},
+  {"who": "S", "text": "Then why draw two pictures at all?"},
+  {"who": "T", "text": "Because a line can't show half a bond, and a dot can't sit on two atoms at once. Each drawing is incomplete, and together they describe the real thing."},
+  {"who": "S", "text": "OK. So is the unpaired electron spread over all three carbons equally?"},
+  {"who": "T", "text": "Good question, and the answer is no. Look at psi 2, the orbital that holds the unpaired electron. It has a node right on the middle carbon."},
+  {"who": "S", "text": "So the electron is only on the two ends?"},
+  {"who": "T", "text": "Right, half on each end. The resonance drawings agree: the dot is only ever on C1 or C3, never on C2."},
+  {"who": "S", "text": "And that's why bromine can add at either end in the NBS reaction."},
+  {"who": "T", "text": "Yes. With 1-octene, which product do you think wins?"},
+  {"who": "S", "text": "Maybe the one with bromine on the inside carbon, since it's more substituted?"},
+  {"who": "T", "text": "That's a reasonable guess, but it's the other one. The primary end is less crowded, so bromine attaches there more often, and 1-bromo-2-octene is the major product."},
+  {"who": "S", "text": "Less hindered end wins. Got it."},
+  {"who": "T", "text": "One last thing to try: take the quiz, and use the mind map if you want to see how all the pieces connect."}
+],
+
+"mindmap": {
+  "label": "Allyl radical", "part": "p1",
+  "children": [
+    {"label": "Structure", "part": "p1", "children": [
+      {"label": "3 sp² carbons", "part": "p1"},
+      {"label": "3 parallel p orbitals", "part": "p1"},
+      {"label": "Flat and symmetrical", "part": "p1"}
+    ]},
+    {"label": "Resonance", "part": "p2", "children": [
+      {"label": "Form A and form B", "part": "p2"},
+      {"label": "One hybrid, no flipping", "part": "p2"},
+      {"label": "More forms, more stable", "part": "p2"}
+    ]},
+    {"label": "Orbitals", "part": "p3", "children": [
+      {"label": "ψ₁ bonding, 2 e⁻", "part": "p3"},
+      {"label": "ψ₂ nonbonding, 1 e⁻", "part": "p3"},
+      {"label": "ψ₃ antibonding, empty", "part": "p3"},
+      {"label": "Spin on C1 and C3", "part": "p3"}
+    ]},
+    {"label": "Reactions", "part": "p4", "children": [
+      {"label": "NBS, either end", "part": "p4"},
+      {"label": "Less hindered end wins", "part": "p4"},
+      {"label": "Base gives a diene", "part": "p4"}
+    ]},
+    {"label": "Practice", "part": "p5", "children": [
+      {"label": "4,4-Dimethylcyclohexene: 3 products", "part": "p5"},
+      {"label": "Methylenecyclohexane", "part": "p5"}
+    ]}
+  ]
+}
+}
+</script>
+<script id="structs" type="application/json">{"allylA": {"name": "allyl radical, form A", "svg": "<svg role=\"img\" aria-label=\"allyl radical, form A\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='69px' height='23px' viewBox='0 0 69 23'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 9.1,16.3 L 32.5,2.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 11.1,19.8 L 32.5,7.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 32.5,2.8 L 55.8,16.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 31.3,3.4 L 32.5,2.8 L 33.6,3.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-2' d='M 59.6,16.3 L 59.6,16.3 L 59.6,16.3 L 59.6,16.4 L 59.6,16.4 L 59.6,16.5 L 59.5,16.5 L 59.5,16.6 L 59.5,16.6 L 59.5,16.6 L 59.4,16.7 L 59.4,16.7 L 59.3,16.7 L 59.3,16.7 L 59.3,16.8 L 59.2,16.8 L 59.2,16.8 L 59.1,16.8 L 59.1,16.8 L 59.0,16.8 L 59.0,16.8 L 58.9,16.8 L 58.9,16.8 L 58.9,16.7 L 58.8,16.7 L 58.8,16.7 L 58.7,16.7 L 58.7,16.6 L 58.7,16.6 L 58.6,16.6 L 58.6,16.5 L 58.6,16.5 L 58.6,16.5 L 58.6,16.4 L 58.5,16.4 L 58.5,16.3 L 58.5,16.3 L 58.5,16.2 L 58.5,16.2 L 58.5,16.1 L 58.6,16.1 L 58.6,16.1 L 58.6,16.0 L 58.6,16.0 L 58.6,15.9 L 58.7,15.9 L 58.7,15.9 L 58.7,15.8 L 58.8,15.8 L 58.8,15.8 L 58.9,15.8 L 58.9,15.7 L 58.9,15.7 L 59.0,15.7 L 59.0,15.7 L 59.1,15.7 L 59.1,15.7 L 59.2,15.7 L 59.2,15.7 L 59.3,15.8 L 59.3,15.8 L 59.3,15.8 L 59.4,15.8 L 59.4,15.8 L 59.5,15.9 L 59.5,15.9 L 59.5,15.9 L 59.5,16.0 L 59.6,16.0 L 59.6,16.1 L 59.6,16.1 L 59.6,16.2 L 59.6,16.2 L 59.6,16.3 L 59.1,16.3 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "allylB": {"name": "allyl radical, form B", "svg": "<svg role=\"img\" aria-label=\"allyl radical, form B\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='69px' height='23px' viewBox='0 0 69 23'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 12.7,16.3 L 36.1,2.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 36.1,2.8 L 59.5,16.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 36.1,7.4 L 57.5,19.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 34.9,3.4 L 36.1,2.8 L 37.3,3.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 10.0,16.3 L 10.0,16.3 L 10.0,16.3 L 10.0,16.4 L 10.0,16.4 L 10.0,16.5 L 10.0,16.5 L 9.9,16.6 L 9.9,16.6 L 9.9,16.6 L 9.8,16.7 L 9.8,16.7 L 9.8,16.7 L 9.7,16.7 L 9.7,16.8 L 9.6,16.8 L 9.6,16.8 L 9.5,16.8 L 9.5,16.8 L 9.5,16.8 L 9.4,16.8 L 9.4,16.8 L 9.3,16.8 L 9.3,16.7 L 9.2,16.7 L 9.2,16.7 L 9.2,16.7 L 9.1,16.6 L 9.1,16.6 L 9.1,16.6 L 9.0,16.5 L 9.0,16.5 L 9.0,16.5 L 9.0,16.4 L 9.0,16.4 L 9.0,16.3 L 9.0,16.3 L 9.0,16.2 L 9.0,16.2 L 9.0,16.1 L 9.0,16.1 L 9.0,16.1 L 9.0,16.0 L 9.0,16.0 L 9.1,15.9 L 9.1,15.9 L 9.1,15.9 L 9.2,15.8 L 9.2,15.8 L 9.2,15.8 L 9.3,15.8 L 9.3,15.7 L 9.4,15.7 L 9.4,15.7 L 9.5,15.7 L 9.5,15.7 L 9.5,15.7 L 9.6,15.7 L 9.6,15.7 L 9.7,15.8 L 9.7,15.8 L 9.8,15.8 L 9.8,15.8 L 9.8,15.8 L 9.9,15.9 L 9.9,15.9 L 9.9,15.9 L 10.0,16.0 L 10.0,16.0 L 10.0,16.1 L 10.0,16.1 L 10.0,16.2 L 10.0,16.2 L 10.0,16.3 L 9.5,16.3 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "nbs": {"name": "N-bromosuccinimide", "svg": "<svg role=\"img\" aria-label=\"N-bromosuccinimide\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='140px' height='99px' viewBox='0 0 140 99'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 113.8,47.7 L 90.3,40.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 115.1,43.7 L 91.6,36.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 92.4,38.5 L 83.8,11.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 83.8,11.9 L 55.8,11.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 55.8,11.9 L 47.2,38.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 48.0,36.0 L 24.5,43.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 49.3,40.0 L 25.8,47.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-4 atom-6' d='M 47.2,38.5 L 65.9,52.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 69.8,59.8 L 69.8,78.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-6 atom-1' d='M 73.7,52.1 L 92.4,38.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 92.0,37.2 L 92.4,38.5 L 91.5,39.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 84.2,13.2 L 83.8,11.9 L 82.4,11.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 57.2,11.9 L 55.8,11.9 L 55.4,13.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 47.6,37.2 L 47.2,38.5 L 48.1,39.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 115.4 47.2\nQ 115.4 45.3, 116.4 44.2\nQ 117.3 43.1, 119.0 43.1\nQ 120.8 43.1, 121.7 44.2\nQ 122.7 45.3, 122.7 47.2\nQ 122.7 49.1, 121.7 50.2\nQ 120.8 51.3, 119.0 51.3\nQ 117.3 51.3, 116.4 50.2\nQ 115.4 49.1, 115.4 47.2\nM 119.0 50.4\nQ 120.3 50.4, 120.9 49.6\nQ 121.6 48.7, 121.6 47.2\nQ 121.6 45.6, 120.9 44.8\nQ 120.3 44.0, 119.0 44.0\nQ 117.8 44.0, 117.2 44.8\nQ 116.5 45.6, 116.5 47.2\nQ 116.5 48.8, 117.2 49.6\nQ 117.8 50.4, 119.0 50.4\n' fill='currentColor'/>\n<path class='atom-5' d='M 16.9 47.2\nQ 16.9 45.3, 17.9 44.2\nQ 18.8 43.1, 20.6 43.1\nQ 22.3 43.1, 23.2 44.2\nQ 24.2 45.3, 24.2 47.2\nQ 24.2 49.1, 23.2 50.2\nQ 22.3 51.3, 20.6 51.3\nQ 18.8 51.3, 17.9 50.2\nQ 16.9 49.1, 16.9 47.2\nM 20.6 50.4\nQ 21.8 50.4, 22.4 49.6\nQ 23.1 48.7, 23.1 47.2\nQ 23.1 45.6, 22.4 44.8\nQ 21.8 44.0, 20.6 44.0\nQ 19.3 44.0, 18.7 44.8\nQ 18.0 45.6, 18.0 47.2\nQ 18.0 48.8, 18.7 49.6\nQ 19.3 50.4, 20.6 50.4\n' fill='currentColor'/>\n<path class='atom-6' d='M 68.0 51.0\nL 70.6 55.2\nQ 70.9 55.6, 71.3 56.3\nQ 71.7 57.1, 71.8 57.1\nL 71.8 51.0\nL 72.8 51.0\nL 72.8 58.9\nL 71.7 58.9\nL 68.9 54.3\nQ 68.6 53.8, 68.3 53.2\nQ 67.9 52.5, 67.8 52.4\nL 67.8 58.9\nL 66.8 58.9\nL 66.8 51.0\nL 68.0 51.0\n' fill='currentColor'/>\n<path class='atom-7' d='M 71.0 82.7\nQ 71.7 82.9, 72.1 83.4\nQ 72.5 83.9, 72.5 84.5\nQ 72.5 85.6, 71.8 86.3\nQ 71.1 86.9, 69.8 86.9\nL 67.1 86.9\nL 67.1 79.0\nL 69.4 79.0\nQ 70.8 79.0, 71.5 79.5\nQ 72.2 80.1, 72.2 81.1\nQ 72.2 82.3, 71.0 82.7\nM 68.2 79.9\nL 68.2 82.3\nL 69.4 82.3\nQ 70.2 82.3, 70.6 82.0\nQ 71.0 81.7, 71.0 81.1\nQ 71.0 79.9, 69.4 79.9\nL 68.2 79.9\nM 69.8 86.0\nQ 70.5 86.0, 71.0 85.6\nQ 71.4 85.2, 71.4 84.5\nQ 71.4 83.9, 70.9 83.6\nQ 70.5 83.2, 69.6 83.2\nL 68.2 83.2\nL 68.2 86.0\nL 69.8 86.0\n' fill='currentColor'/>\n<path class='atom-7' d='M 74.3 81.1\nL 74.4 81.9\nQ 75.0 81.0, 76.0 81.0\nQ 76.3 81.0, 76.7 81.1\nL 76.6 82.1\nQ 76.1 82.0, 75.8 82.0\nQ 75.4 82.0, 75.0 82.2\nQ 74.7 82.3, 74.5 82.8\nL 74.5 86.9\nL 73.4 86.9\nL 73.4 81.1\nL 74.3 81.1\n' fill='currentColor'/>\n</svg>\n"}, "octene": {"name": "1-octene", "svg": "<svg role=\"img\" aria-label=\"1-octene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='225px' height='23px' viewBox='0 0 225 23'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 29.3,15.8 L 53.4,2.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 53.4,2.8 L 76.7,17.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 76.7,17.1 L 100.8,4.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 100.8,4.1 L 124.2,18.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 124.2,18.4 L 148.3,5.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 148.3,5.4 L 171.6,19.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 171.6,19.8 L 195.7,6.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 171.7,15.0 L 193.7,3.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 52.2,3.4 L 53.4,2.8 L 54.6,3.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 75.6,16.4 L 76.7,17.1 L 77.9,16.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 99.6,4.7 L 100.8,4.1 L 102.0,4.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 123.0,17.7 L 124.2,18.4 L 125.4,17.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 147.1,6.1 L 148.3,5.4 L 149.4,6.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 170.4,19.0 L 171.6,19.8 L 172.8,19.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "br3oct1ene": {"name": "3-bromo-1-octene", "svg": "<svg role=\"img\" aria-label=\"3-bromo-1-octene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='225px' height='61px' viewBox='0 0 225 61'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 28.6,49.3 L 52.9,36.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 52.9,36.2 L 76.4,50.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 76.4,50.6 L 100.7,37.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 100.7,37.5 L 124.3,52.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 124.3,52.0 L 148.6,38.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 148.6,38.8 L 149.2,16.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-5 atom-7' d='M 148.6,38.8 L 172.1,53.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 172.1,53.3 L 196.4,40.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 172.2,48.5 L 194.4,36.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 51.7,36.8 L 52.9,36.2 L 54.1,36.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 75.3,49.9 L 76.4,50.6 L 77.7,50.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 99.5,38.2 L 100.7,37.5 L 101.9,38.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 123.1,51.3 L 124.3,52.0 L 125.5,51.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 170.9,52.6 L 172.1,53.3 L 173.3,52.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-6' d='M 150.5 11.0\nQ 151.2 11.2, 151.6 11.7\nQ 152.0 12.2, 152.0 12.8\nQ 152.0 13.9, 151.3 14.5\nQ 150.6 15.1, 149.3 15.1\nL 146.7 15.1\nL 146.7 7.3\nL 149.0 7.3\nQ 150.3 7.3, 151.0 7.9\nQ 151.7 8.4, 151.7 9.4\nQ 151.7 10.6, 150.5 11.0\nM 147.7 8.2\nL 147.7 10.7\nL 149.0 10.7\nQ 149.8 10.7, 150.2 10.3\nQ 150.6 10.0, 150.6 9.4\nQ 150.6 8.2, 149.0 8.2\nL 147.7 8.2\nM 149.3 14.3\nQ 150.1 14.3, 150.5 13.9\nQ 150.9 13.5, 150.9 12.8\nQ 150.9 12.2, 150.4 11.9\nQ 150.0 11.5, 149.1 11.5\nL 147.7 11.5\nL 147.7 14.3\nL 149.3 14.3\n' fill='currentColor'/>\n<path class='atom-6' d='M 153.8 9.5\nL 153.9 10.2\nQ 154.5 9.4, 155.5 9.4\nQ 155.8 9.4, 156.2 9.5\nL 156.0 10.4\nQ 155.5 10.3, 155.3 10.3\nQ 154.8 10.3, 154.5 10.5\nQ 154.2 10.7, 154.0 11.1\nL 154.0 15.1\nL 152.9 15.1\nL 152.9 9.5\nL 153.8 9.5\n' fill='currentColor'/>\n</svg>\n"}, "br1oct2ene": {"name": "1-bromo-2-octene", "svg": "<svg role=\"img\" aria-label=\"1-bromo-2-octene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='266px' height='31px' viewBox='0 0 266 31'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 220.6,20.7 L 200.9,8.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 200.9,8.5 L 176.8,21.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 176.8,21.5 L 153.6,7.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 177.0,16.8 L 155.7,3.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 153.6,7.2 L 129.5,20.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 129.5,20.2 L 106.3,5.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 106.3,5.9 L 82.2,18.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 82.2,18.9 L 58.9,4.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 58.9,4.6 L 34.9,17.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 201.9,9.1 L 200.9,8.5 L 199.7,9.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 178.0,20.9 L 176.8,21.5 L 175.7,20.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 154.7,7.9 L 153.6,7.2 L 152.4,7.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 130.7,19.6 L 129.5,20.2 L 128.4,19.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 107.4,6.6 L 106.3,5.9 L 105.1,6.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 83.4,18.2 L 82.2,18.9 L 81.1,18.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 60.1,5.3 L 58.9,4.6 L 57.7,5.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 225.3 22.7\nQ 226.0 22.9, 226.4 23.3\nQ 226.8 23.8, 226.8 24.4\nQ 226.8 25.5, 226.1 26.1\nQ 225.4 26.7, 224.1 26.7\nL 221.5 26.7\nL 221.5 19.0\nL 223.8 19.0\nQ 225.1 19.0, 225.8 19.5\nQ 226.5 20.1, 226.5 21.0\nQ 226.5 22.2, 225.3 22.7\nM 222.6 19.9\nL 222.6 22.3\nL 223.8 22.3\nQ 224.6 22.3, 225.0 22.0\nQ 225.4 21.7, 225.4 21.0\nQ 225.4 19.9, 223.8 19.9\nL 222.6 19.9\nM 224.1 25.8\nQ 224.9 25.8, 225.3 25.5\nQ 225.7 25.1, 225.7 24.4\nQ 225.7 23.8, 225.2 23.5\nQ 224.8 23.2, 224.0 23.2\nL 222.6 23.2\nL 222.6 25.8\nL 224.1 25.8\n' fill='currentColor'/>\n<path class='atom-0' d='M 228.5 21.1\nL 228.7 21.9\nQ 229.3 21.0, 230.2 21.0\nQ 230.5 21.0, 230.9 21.1\nL 230.8 22.0\nQ 230.3 21.9, 230.0 21.9\nQ 229.6 21.9, 229.3 22.1\nQ 229.0 22.3, 228.7 22.7\nL 228.7 26.7\nL 227.7 26.7\nL 227.7 21.1\nL 228.5 21.1\n' fill='currentColor'/>\n</svg>\n"}, "dmch": {"name": "4,4-dimethylcyclohexene", "svg": "<svg role=\"img\" aria-label=\"4,4-dimethylcyclohexene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='102px' height='64px' viewBox='0 0 102 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 89.1,13.9 L 67.8,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 67.8,31.7 L 89.1,49.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 67.8,31.7 L 54.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 54.0,55.7 L 26.3,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 26.3,55.7 L 12.4,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 28.7,51.5 L 17.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 12.4,31.7 L 26.3,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 26.3,7.7 L 54.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-1' d='M 54.0,7.7 L 67.8,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 54.7,54.5 L 54.0,55.7 L 52.6,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 27.7,55.7 L 26.3,55.7 L 25.6,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 13.1,32.9 L 12.4,31.7 L 13.1,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 25.6,8.9 L 26.3,7.7 L 27.7,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 52.6,7.7 L 54.0,7.7 L 54.7,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "dmchAB": {"name": "4,4-dimethylcyclohexene with its allylic positions labeled A and B", "svg": "<svg role=\"img\" aria-label=\"4,4-dimethylcyclohexene with its allylic positions labeled A and B\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='102px' height='101px' viewBox='0 0 102 101'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 89.2,32.3 L 67.9,50.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 67.9,50.1 L 89.2,68.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 67.9,50.1 L 54.0,74.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 54.0,74.2 L 26.2,74.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 26.2,74.2 L 12.3,50.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 28.6,70.0 L 17.1,50.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 12.3,50.1 L 26.2,26.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 26.2,26.0 L 54.0,26.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-1' d='M 54.0,26.0 L 67.9,50.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 54.7,73.0 L 54.0,74.2 L 52.6,74.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 27.6,74.2 L 26.2,74.2 L 25.5,73.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 13.0,51.3 L 12.3,50.1 L 13.0,48.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 25.5,27.3 L 26.2,26.0 L 27.6,26.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 52.6,26.0 L 54.0,26.0 L 54.7,27.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='note' d='M 62.2 88.1\nL 61.0 84.7\nL 56.3 84.7\nL 55.1 88.1\nL 53.5 88.1\nL 57.6 76.3\nL 59.5 76.3\nL 63.8 88.1\nL 62.2 88.1\nM 56.7 83.3\nL 60.5 83.3\nL 58.6 78.0\nL 56.7 83.3\n' fill='currentColor'/>\n<path class='note' d='M 23.3 17.7\nQ 24.4 18.0, 25.0 18.7\nQ 25.6 19.4, 25.6 20.4\nQ 25.6 22.1, 24.5 23.0\nQ 23.5 23.9, 21.5 23.9\nL 17.6 23.9\nL 17.6 12.1\nL 21.0 12.1\nQ 23.1 12.1, 24.1 12.9\nQ 25.1 13.8, 25.1 15.3\nQ 25.1 17.0, 23.3 17.7\nM 19.1 13.5\nL 19.1 17.2\nL 21.0 17.2\nQ 22.2 17.2, 22.8 16.7\nQ 23.4 16.2, 23.4 15.3\nQ 23.4 13.5, 21.0 13.5\nL 19.1 13.5\nM 21.5 22.6\nQ 22.7 22.6, 23.3 22.0\nQ 23.9 21.5, 23.9 20.4\nQ 23.9 19.5, 23.2 19.0\nQ 22.6 18.5, 21.3 18.5\nL 19.1 18.5\nL 19.1 22.6\nL 21.5 22.6\n' fill='currentColor'/>\n</svg>\n"}, "pA1": {"name": "3-bromo-4,4-dimethylcyclohexene", "svg": "<svg role=\"img\" aria-label=\"3-bromo-4,4-dimethylcyclohexene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='102px' height='101px' viewBox='0 0 102 101'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 89.1,18.3 L 67.9,36.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 67.9,36.1 L 89.1,54.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 67.9,36.1 L 54.0,60.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 54.0,60.2 L 26.2,60.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 26.2,60.2 L 12.4,36.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 28.6,56.0 L 17.2,36.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 12.4,36.1 L 26.2,12.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 26.2,12.1 L 54.0,12.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-1' d='M 54.0,12.1 L 67.9,36.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-3 atom-8' d='M 54.0,60.2 L 65.1,79.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 27.6,60.2 L 26.2,60.2 L 25.6,59.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 13.1,37.3 L 12.4,36.1 L 13.1,34.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 25.6,13.3 L 26.2,12.1 L 27.6,12.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 52.6,12.1 L 54.0,12.1 L 54.7,13.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-8' d='M 69.0 84.0\nQ 69.8 84.2, 70.1 84.7\nQ 70.5 85.1, 70.5 85.8\nQ 70.5 86.9, 69.8 87.5\nQ 69.1 88.1, 67.8 88.1\nL 65.2 88.1\nL 65.2 80.3\nL 67.5 80.3\nQ 68.8 80.3, 69.5 80.8\nQ 70.2 81.4, 70.2 82.3\nQ 70.2 83.5, 69.0 84.0\nM 66.2 81.2\nL 66.2 83.6\nL 67.5 83.6\nQ 68.3 83.6, 68.7 83.3\nQ 69.1 83.0, 69.1 82.3\nQ 69.1 81.2, 67.5 81.2\nL 66.2 81.2\nM 67.8 87.2\nQ 68.6 87.2, 69.0 86.9\nQ 69.4 86.5, 69.4 85.8\nQ 69.4 85.2, 69.0 84.8\nQ 68.5 84.5, 67.7 84.5\nL 66.2 84.5\nL 66.2 87.2\nL 67.8 87.2\n' fill='currentColor'/>\n<path class='atom-8' d='M 72.3 82.4\nL 72.4 83.2\nQ 73.0 82.3, 74.0 82.3\nQ 74.3 82.3, 74.7 82.4\nL 74.6 83.4\nQ 74.1 83.2, 73.8 83.2\nQ 73.4 83.2, 73.1 83.4\nQ 72.8 83.6, 72.5 84.0\nL 72.5 88.1\nL 71.5 88.1\nL 71.5 82.4\nL 72.3 82.4\n' fill='currentColor'/>\n</svg>\n"}, "pA2": {"name": "6-bromo-3,3-dimethylcyclohexene", "svg": "<svg role=\"img\" aria-label=\"6-bromo-3,3-dimethylcyclohexene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='150px' height='64px' viewBox='0 0 150 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 131.1,13.9 L 109.9,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 109.9,31.7 L 131.1,49.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 109.9,31.7 L 96.1,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 96.1,55.7 L 68.3,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 93.7,51.5 L 70.7,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 68.3,55.7 L 54.5,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 54.5,31.7 L 68.3,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 68.3,7.7 L 96.1,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-1' d='M 96.1,7.7 L 109.9,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-5 atom-8' d='M 54.5,31.7 L 29.3,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 96.7,54.5 L 96.1,55.7 L 94.7,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 69.7,55.7 L 68.3,55.7 L 67.6,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 67.6,8.9 L 68.3,7.7 L 69.7,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 94.7,7.7 L 96.1,7.7 L 96.7,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-8' d='M 22.7 31.5\nQ 23.4 31.7, 23.8 32.2\nQ 24.2 32.6, 24.2 33.3\nQ 24.2 34.4, 23.5 35.0\nQ 22.8 35.6, 21.5 35.6\nL 18.9 35.6\nL 18.9 27.8\nL 21.2 27.8\nQ 22.5 27.8, 23.2 28.3\nQ 23.9 28.8, 23.9 29.8\nQ 23.9 31.0, 22.7 31.5\nM 19.9 28.6\nL 19.9 31.1\nL 21.2 31.1\nQ 22.0 31.1, 22.4 30.8\nQ 22.8 30.5, 22.8 29.8\nQ 22.8 28.6, 21.2 28.6\nL 19.9 28.6\nM 21.5 34.7\nQ 22.3 34.7, 22.7 34.4\nQ 23.1 34.0, 23.1 33.3\nQ 23.1 32.6, 22.6 32.3\nQ 22.2 32.0, 21.3 32.0\nL 19.9 32.0\nL 19.9 34.7\nL 21.5 34.7\n' fill='currentColor'/>\n<path class='atom-8' d='M 26.0 29.9\nL 26.1 30.7\nQ 26.7 29.8, 27.7 29.8\nQ 28.0 29.8, 28.4 29.9\nL 28.2 30.8\nQ 27.8 30.7, 27.5 30.7\nQ 27.0 30.7, 26.7 30.9\nQ 26.4 31.1, 26.2 31.5\nL 26.2 35.6\nL 25.1 35.6\nL 25.1 29.9\nL 26.0 29.9\n' fill='currentColor'/>\n</svg>\n"}, "pB": {"name": "3-bromo-5,5-dimethylcyclohexene", "svg": "<svg role=\"img\" aria-label=\"3-bromo-5,5-dimethylcyclohexene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='113px' height='101px' viewBox='0 0 113 101'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 98.4,46.3 L 77.1,64.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 77.1,64.1 L 98.4,81.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 77.1,64.1 L 63.3,88.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 63.3,88.1 L 35.5,88.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 35.5,88.1 L 21.7,64.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 37.9,84.0 L 26.5,64.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 21.7,64.1 L 35.5,40.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 35.5,40.1 L 63.3,40.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-1' d='M 63.3,40.1 L 77.1,64.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-6 atom-8' d='M 35.5,40.1 L 24.2,20.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 64.0,86.9 L 63.3,88.1 L 61.9,88.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 36.9,88.1 L 35.5,88.1 L 34.8,86.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 22.3,65.3 L 21.7,64.1 L 22.3,62.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 61.9,40.1 L 63.3,40.1 L 64.0,41.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-8' d='M 17.6 15.8\nQ 18.3 16.1, 18.7 16.5\nQ 19.1 17.0, 19.1 17.7\nQ 19.1 18.7, 18.4 19.4\nQ 17.7 20.0, 16.4 20.0\nL 13.7 20.0\nL 13.7 12.1\nL 16.1 12.1\nQ 17.4 12.1, 18.1 12.7\nQ 18.8 13.2, 18.8 14.2\nQ 18.8 15.4, 17.6 15.8\nM 14.8 13.0\nL 14.8 15.5\nL 16.1 15.5\nQ 16.8 15.5, 17.2 15.2\nQ 17.6 14.8, 17.6 14.2\nQ 17.6 13.0, 16.1 13.0\nL 14.8 13.0\nM 16.4 19.1\nQ 17.1 19.1, 17.6 18.7\nQ 18.0 18.4, 18.0 17.7\nQ 18.0 17.0, 17.5 16.7\nQ 17.1 16.4, 16.2 16.4\nL 14.8 16.4\nL 14.8 19.1\nL 16.4 19.1\n' fill='currentColor'/>\n<path class='atom-8' d='M 20.9 14.3\nL 21.0 15.1\nQ 21.6 14.2, 22.6 14.2\nQ 22.9 14.2, 23.3 14.3\nL 23.1 15.2\nQ 22.6 15.1, 22.4 15.1\nQ 21.9 15.1, 21.6 15.3\nQ 21.3 15.5, 21.1 15.9\nL 21.1 20.0\nL 20.0 20.0\nL 20.0 14.3\nL 20.9 14.3\n' fill='currentColor'/>\n</svg>\n"}, "pB2": {"name": "3-bromo-5,5-dimethylcyclohexene", "svg": "<svg role=\"img\" aria-label=\"3-bromo-5,5-dimethylcyclohexene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='113px' height='101px' viewBox='0 0 113 101'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 98.4,18.3 L 77.1,36.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 77.1,36.1 L 98.4,54.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 77.1,36.1 L 63.3,60.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 63.3,60.2 L 35.5,60.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 35.5,60.2 L 21.7,36.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 21.7,36.1 L 35.5,12.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 26.5,36.1 L 37.9,16.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 35.5,12.1 L 63.3,12.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-1' d='M 63.3,12.1 L 77.1,36.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-4 atom-8' d='M 35.5,60.2 L 23.3,81.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 64.0,59.0 L 63.3,60.2 L 61.9,60.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 22.3,37.3 L 21.7,36.1 L 22.3,34.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 34.8,13.3 L 35.5,12.1 L 36.9,12.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 61.9,12.1 L 63.3,12.1 L 64.0,13.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-8' d='M 17.6 84.0\nQ 18.3 84.2, 18.7 84.7\nQ 19.1 85.1, 19.1 85.8\nQ 19.1 86.9, 18.4 87.5\nQ 17.7 88.1, 16.4 88.1\nL 13.7 88.1\nL 13.7 80.3\nL 16.1 80.3\nQ 17.4 80.3, 18.1 80.8\nQ 18.8 81.4, 18.8 82.3\nQ 18.8 83.5, 17.6 84.0\nM 14.8 81.2\nL 14.8 83.6\nL 16.1 83.6\nQ 16.8 83.6, 17.2 83.3\nQ 17.6 83.0, 17.6 82.3\nQ 17.6 81.2, 16.1 81.2\nL 14.8 81.2\nM 16.4 87.2\nQ 17.1 87.2, 17.6 86.9\nQ 18.0 86.5, 18.0 85.8\nQ 18.0 85.2, 17.5 84.8\nQ 17.1 84.5, 16.2 84.5\nL 14.8 84.5\nL 14.8 87.2\nL 16.4 87.2\n' fill='currentColor'/>\n<path class='atom-8' d='M 20.9 82.4\nL 21.0 83.2\nQ 21.6 82.3, 22.6 82.3\nQ 22.9 82.3, 23.3 82.4\nL 23.1 83.4\nQ 22.6 83.2, 22.4 83.2\nQ 21.9 83.2, 21.6 83.4\nQ 21.3 83.6, 21.1 84.0\nL 21.1 88.1\nL 20.0 88.1\nL 20.0 82.4\nL 20.9 82.4\n' fill='currentColor'/>\n</svg>\n"}, "chx": {"name": "cyclohexene", "svg": "<svg role=\"img\" aria-label=\"cyclohexene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='74px' height='64px' viewBox='0 0 74 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 64.6,31.7 L 50.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 59.8,31.7 L 48.3,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 50.7,55.7 L 23.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 23.0,55.7 L 9.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 9.2,31.7 L 23.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 23.0,7.7 L 50.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 50.7,7.7 L 64.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 63.9,32.9 L 64.6,31.7 L 63.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 51.4,54.5 L 50.7,55.7 L 49.4,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 24.4,55.7 L 23.0,55.7 L 22.3,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 9.9,32.9 L 9.2,31.7 L 9.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 22.3,8.9 L 23.0,7.7 L 24.4,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.4,7.7 L 50.7,7.7 L 51.4,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "brchx": {"name": "3-bromocyclohexene", "svg": "<svg role=\"img\" aria-label=\"3-bromocyclohexene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='120px' height='64px' viewBox='0 0 120 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 94.5,31.7 L 70.3,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 70.3,31.7 L 56.5,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 56.5,55.7 L 28.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 54.1,51.5 L 31.1,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 28.7,55.7 L 14.9,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 14.9,31.7 L 28.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 28.7,7.7 L 56.5,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-1' d='M 56.5,7.7 L 70.3,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 57.2,54.5 L 56.5,55.7 L 55.1,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 30.1,55.7 L 28.7,55.7 L 28.1,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 15.6,32.9 L 14.9,31.7 L 15.6,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 28.1,8.9 L 28.7,7.7 L 30.1,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 55.1,7.7 L 56.5,7.7 L 57.2,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 99.2 31.5\nQ 99.9 31.7, 100.3 32.2\nQ 100.7 32.6, 100.7 33.3\nQ 100.7 34.4, 100.0 35.0\nQ 99.3 35.6, 98.0 35.6\nL 95.4 35.6\nL 95.4 27.8\nL 97.7 27.8\nQ 99.0 27.8, 99.7 28.3\nQ 100.4 28.8, 100.4 29.8\nQ 100.4 31.0, 99.2 31.5\nM 96.4 28.6\nL 96.4 31.1\nL 97.7 31.1\nQ 98.5 31.1, 98.9 30.8\nQ 99.3 30.5, 99.3 29.8\nQ 99.3 28.6, 97.7 28.6\nL 96.4 28.6\nM 98.0 34.7\nQ 98.8 34.7, 99.2 34.4\nQ 99.6 34.0, 99.6 33.3\nQ 99.6 32.6, 99.1 32.3\nQ 98.7 32.0, 97.8 32.0\nL 96.4 32.0\nL 96.4 34.7\nL 98.0 34.7\n' fill='currentColor'/>\n<path class='atom-0' d='M 102.5 29.9\nL 102.6 30.7\nQ 103.2 29.8, 104.2 29.8\nQ 104.5 29.8, 104.9 29.9\nL 104.7 30.8\nQ 104.3 30.7, 104.0 30.7\nQ 103.5 30.7, 103.2 30.9\nQ 102.9 31.1, 102.7 31.5\nL 102.7 35.6\nL 101.6 35.6\nL 101.6 29.9\nL 102.5 29.9\n' fill='currentColor'/>\n</svg>\n"}, "chd": {"name": "1,3-cyclohexadiene", "svg": "<svg role=\"img\" aria-label=\"1,3-cyclohexadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='74px' height='64px' viewBox='0 0 74 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 64.6,31.7 L 50.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 59.8,31.7 L 48.3,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 50.7,55.7 L 23.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 23.0,55.7 L 9.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 25.4,51.5 L 14.0,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 9.2,31.7 L 23.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 23.0,7.7 L 50.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 50.7,7.7 L 64.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 63.9,32.9 L 64.6,31.7 L 63.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 51.4,54.5 L 50.7,55.7 L 49.4,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 24.4,55.7 L 23.0,55.7 L 22.3,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 9.9,32.9 L 9.2,31.7 L 9.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 22.3,8.9 L 23.0,7.7 L 24.4,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.4,7.7 L 50.7,7.7 L 51.4,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "mch": {"name": "methylenecyclohexane", "svg": "<svg role=\"img\" aria-label=\"methylenecyclohexane\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='111px' height='64px' viewBox='0 0 111 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 96.9,33.8 L 68.0,33.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 96.9,29.6 L 68.0,29.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 69.2,31.7 L 55.3,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 55.3,55.7 L 27.6,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 27.6,55.7 L 13.8,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 13.8,31.7 L 27.6,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 27.6,7.7 L 55.3,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-1' d='M 55.3,7.7 L 69.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 68.5,32.9 L 69.2,31.7 L 68.5,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 56.0,54.5 L 55.3,55.7 L 53.9,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 29.0,55.7 L 27.6,55.7 L 26.9,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 14.4,32.9 L 13.8,31.7 L 14.4,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 26.9,8.9 L 27.6,7.7 L 29.0,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 53.9,7.7 L 55.3,7.7 L 56.0,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "brmch": {"name": "1-(bromomethyl)cyclohexene", "svg": "<svg role=\"img\" aria-label=\"1-(bromomethyl)cyclohexene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='139px' height='69px' viewBox='0 0 139 69'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 111.5,51.5 L 100.4,32.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 100.4,32.3 L 72.7,32.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 72.7,32.3 L 58.8,56.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 67.9,32.3 L 56.4,52.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 58.8,56.4 L 31.0,56.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 31.0,56.4 L 17.2,32.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 17.2,32.3 L 31.0,8.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 31.0,8.3 L 58.8,8.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-2' d='M 58.8,8.3 L 72.7,32.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 101.0,33.3 L 100.4,32.3 L 99.0,32.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 59.5,55.1 L 58.8,56.4 L 57.4,56.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 32.4,56.4 L 31.0,56.4 L 30.4,55.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 17.9,33.5 L 17.2,32.3 L 17.9,31.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 30.4,9.5 L 31.0,8.3 L 32.4,8.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 57.4,8.3 L 58.8,8.3 L 59.5,9.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 115.5 56.2\nQ 116.2 56.4, 116.6 56.8\nQ 117.0 57.3, 117.0 58.0\nQ 117.0 59.0, 116.3 59.7\nQ 115.6 60.3, 114.3 60.3\nL 111.6 60.3\nL 111.6 52.4\nL 114.0 52.4\nQ 115.3 52.4, 116.0 53.0\nQ 116.7 53.5, 116.7 54.5\nQ 116.7 55.7, 115.5 56.2\nM 112.7 53.3\nL 112.7 55.8\nL 114.0 55.8\nQ 114.7 55.8, 115.1 55.5\nQ 115.5 55.1, 115.5 54.5\nQ 115.5 53.3, 114.0 53.3\nL 112.7 53.3\nM 114.3 59.4\nQ 115.0 59.4, 115.5 59.0\nQ 115.9 58.7, 115.9 58.0\nQ 115.9 57.3, 115.4 57.0\nQ 115.0 56.7, 114.1 56.7\nL 112.7 56.7\nL 112.7 59.4\nL 114.3 59.4\n' fill='currentColor'/>\n<path class='atom-0' d='M 118.8 54.6\nL 118.9 55.4\nQ 119.5 54.5, 120.5 54.5\nQ 120.8 54.5, 121.2 54.6\nL 121.0 55.5\nQ 120.5 55.4, 120.3 55.4\nQ 119.8 55.4, 119.5 55.6\nQ 119.2 55.8, 119.0 56.2\nL 119.0 60.3\nL 117.9 60.3\nL 117.9 54.6\nL 118.8 54.6\n' fill='currentColor'/>\n</svg>\n"}, "brmch2": {"name": "2-bromo-1-methylenecyclohexane", "svg": "<svg role=\"img\" aria-label=\"2-bromo-1-methylenecyclohexane\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='111px' height='101px' viewBox='0 0 111 101'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 96.9,66.2 L 68.0,66.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 96.9,62.0 L 68.0,62.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 69.2,64.1 L 55.3,88.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 55.3,88.1 L 27.6,88.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 27.6,88.1 L 13.7,64.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 13.7,64.1 L 27.6,40.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 27.6,40.1 L 55.3,40.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 55.3,40.1 L 66.4,20.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-6 atom-1' d='M 55.3,40.1 L 69.2,64.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 68.5,65.3 L 69.2,64.1 L 68.5,62.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 56.0,86.9 L 55.3,88.1 L 53.9,88.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 29.0,88.1 L 27.6,88.1 L 26.9,86.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 14.4,65.3 L 13.7,64.1 L 14.4,62.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 26.9,41.3 L 27.6,40.1 L 29.0,40.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-7' d='M 70.3 15.8\nQ 71.1 16.1, 71.5 16.5\nQ 71.9 17.0, 71.9 17.7\nQ 71.9 18.7, 71.2 19.4\nQ 70.5 20.0, 69.2 20.0\nL 66.5 20.0\nL 66.5 12.1\nL 68.8 12.1\nQ 70.2 12.1, 70.9 12.7\nQ 71.5 13.2, 71.5 14.2\nQ 71.5 15.4, 70.3 15.8\nM 67.6 13.0\nL 67.6 15.5\nL 68.8 15.5\nQ 69.6 15.5, 70.0 15.2\nQ 70.4 14.8, 70.4 14.2\nQ 70.4 13.0, 68.8 13.0\nL 67.6 13.0\nM 69.2 19.1\nQ 69.9 19.1, 70.3 18.7\nQ 70.7 18.4, 70.7 17.7\nQ 70.7 17.0, 70.3 16.7\nQ 69.9 16.4, 69.0 16.4\nL 67.6 16.4\nL 67.6 19.1\nL 69.2 19.1\n' fill='currentColor'/>\n<path class='atom-7' d='M 73.6 14.3\nL 73.8 15.1\nQ 74.4 14.2, 75.3 14.2\nQ 75.7 14.2, 76.1 14.3\nL 75.9 15.2\nQ 75.4 15.1, 75.2 15.1\nQ 74.7 15.1, 74.4 15.3\nQ 74.1 15.5, 73.8 15.9\nL 73.8 20.0\nL 72.8 20.0\nL 72.8 14.3\nL 73.6 14.3\n' fill='currentColor'/>\n</svg>\n"}}</script>
+<script>
+/* When a figure is shown inside another page, tell that page how tall the figure is,
+   so the frame can fit it exactly. Harmless when the figure is opened by itself. */
+(function () {
+  "use strict";
+  if (window.parent === window) return;
+  var last = 0;
+  function post() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (h && h !== last) { last = h; window.parent.postMessage({ type: "live-figure-height", height: h }, "*"); }
+  }
+  if (window.ResizeObserver) new ResizeObserver(post).observe(document.body);
+  window.addEventListener("load", post);
+  post();
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var L = JSON.parse(document.getElementById("lesson").textContent);
+  var S = JSON.parse(document.getElementById("structs").textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  // ---------- preferences (kept in this browser only) ----------
+  var prefs = { interest: "book", level: "book" };
+  try { var saved = JSON.parse(localStorage.getItem("ly-10-4") || "{}"); if (saved.interest) prefs.interest = saved.interest; if (saved.level) prefs.level = saved.level; } catch (e) {}
+  function savePrefs() { try { localStorage.setItem("ly-10-4", JSON.stringify(prefs)); } catch (e) {} }
+
+  $("title").textContent = L.section + " " + L.title;
+  $("booklink").href = L.bookUrl; $("booklink2").href = L.bookUrl;
+
+  var ib = $("interests");
+  L.interests.forEach(function (it) {
+    var b = el("button", "chip", it.label); b.setAttribute("data-interest", it.id);
+    b.addEventListener("click", function () { prefs.interest = it.id; savePrefs(); fillText(); syncPrefs(); });
+    ib.appendChild(b);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+    b.addEventListener("click", function () { prefs.level = b.getAttribute("data-level"); savePrefs(); fillText(); syncPrefs(); });
+  });
+  function syncPrefs() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-interest]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-interest") === prefs.interest)); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-level") === prefs.level)); });
+  }
+
+  // ---------- modes ----------
+  var stopAudio = function () {};
+  function setMode(m) {
+    stopAudio();
+    Array.prototype.forEach.call(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
+    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { $("view-" + v).classList.toggle("on", v === m); });
+    if (m === "map") fitMap();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".ly-modes button"), function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+  });
+  function goPart(id) {
+    setMode("read");
+    var t = $(id); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---------- drawings ----------
+  function mol(key, label, scale) {
+    scale = scale || 1.2;
+    var m = S[key]; var w = el("span", "mol");
+    w.innerHTML = m.svg;
+    var svg = w.querySelector("svg");
+    if (svg) { var vb = svg.getAttribute("viewBox").split(/\s+/).map(Number); svg.setAttribute("width", Math.round(vb[2] * scale)); svg.setAttribute("height", Math.round(vb[3] * scale)); }
+    w.appendChild(el("span", "nm", (label ? "<b>" + label + "</b><br>" : "") + m.name));
+    return w;
+  }
+  function resonanceSVG() {
+    function zig(x0, y0) { return [[x0, y0 + 34], [x0 + 52, y0 + 4], [x0 + 104, y0 + 34]]; }
+    function line(a, b, cls) { return '<line class="b ' + (cls || "") + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>'; }
+    function inner(a, b) { // second line of a double bond, drawn below the zigzag, a little shorter
+      var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
+      if (ny < 0) { nx = -nx; ny = -ny; }
+      var o = 7, s = 0.14;
+      return [[a[0] + dx * s + nx * o, a[1] + dy * s + ny * o], [b[0] - dx * s + nx * o, b[1] - dy * s + ny * o]];
+    }
+    function nums(p) { return '<text class="num" x="' + (p[0][0] - 4) + '" y="' + (p[0][1] + 20) + '">C1</text><text class="num" x="' + (p[1][0] - 7) + '" y="' + (p[1][1] - 10) + '">C2</text><text class="num" x="' + (p[2][0] - 4) + '" y="' + (p[2][1] + 20) + '">C3</text>'; }
+    var A = zig(24, 36), B = zig(252, 36), H = zig(486, 36), s = "";
+    // form A: C1=C2, dot on C3
+    var iA = inner(A[0], A[1]);
+    s += line(A[0], A[1]) + line(iA[0], iA[1]) + line(A[1], A[2]) + '<circle class="dot" cx="' + (A[2][0] + 11) + '" cy="' + (A[2][1] - 4) + '" r="4.5"/>' + nums(A);
+    // arrow
+    s += '<line class="b" x1="152" y1="58" x2="212" y2="58"/><polyline class="b" points="160,51 152,58 160,65"/><polyline class="b" points="204,51 212,58 204,65"/>';
+    // form B: dot on C1, C2=C3
+    var iB = inner(B[1], B[2]);
+    s += line(B[0], B[1]) + line(B[1], B[2]) + line(iB[0], iB[1]) + '<circle class="dot" cx="' + (B[0][0] - 11) + '" cy="' + (B[0][1] - 4) + '" r="4.5"/>' + nums(B);
+    // divider and hybrid
+    s += '<line x1="418" y1="14" x2="418" y2="112" style="stroke:var(--line);stroke-width:1.4"/>';
+    var h1 = inner(H[0], H[1]), h2 = inner(H[1], H[2]);
+    s += line(H[0], H[1]) + line(H[1], H[2]) + line(h1[0], h1[1], "d") + line(h2[0], h2[1], "d");
+    s += '<circle class="half" cx="' + (H[0][0] - 11) + '" cy="' + (H[0][1] - 4) + '" r="4.5"/><circle class="half" cx="' + (H[2][0] + 11) + '" cy="' + (H[2][1] - 4) + '" r="4.5"/>';
+    s += '<text class="hf" x="' + (H[0][0] - 30) + '" y="' + (H[0][1] - 10) + '">½</text><text class="hf" x="' + (H[2][0] + 18) + '" y="' + (H[2][1] - 10) + '">½</text>' + nums(H);
+    s += '<text class="big" x="52" y="128">Form A</text><text class="big" x="280" y="128">Form B</text><text class="big" x="476" y="128">Resonance hybrid</text>';
+    s += '<text x="440" y="146">(the real radical: one structure)</text>';
+    return '<div class="res"><svg viewBox="0 0 640 152" role="img" aria-label="Form A, with the double bond between C1 and C2 and the unpaired electron on C3, and form B, with the unpaired electron on C1 and the double bond between C2 and C3, are connected by a double-headed resonance arrow. The resonance hybrid shows both C–C bonds as one and a half bonds and half of the unpaired electron on each end carbon.">' + s + '</svg></div>';
+  }
+
+  // ---------- the 3D figure (one copy, shared by every part) ----------
+  var fig = null;
+  function figure(view) {
+    var f = el("iframe", "figframe");
+    f.src = L.figureUrl + "?view=" + (view || "p");
+    f.title = "Live figure: the allyl radical, computed";
+    f.loading = "lazy";
+    f.setAttribute("allow", "fullscreen");
+    fig = f;
+    return f;
+  }
+  window.addEventListener("message", function (e) {
+    if (fig && e.source === fig.contentWindow && e.data && e.data.type === "live-figure-height") {
+      fig.style.height = (e.data.height + 4) + "px"; fig.style.minHeight = "0";
+    }
+  });
+  function showInFigure(view, mo) {
+    if (!fig) return;
+    try { fig.contentWindow.postMessage({ type: "live-figure-view", view: view, mo: mo }, "*"); } catch (e) {}
+    fig.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // ---------- checks ----------
+  function checkBlock(c) {
+    var box = el("div", "check"); box.appendChild(el("div", "q", c.q));
+    var fb = el("div", "fb");
+    c.options.forEach(function (o) {
+      var b = el("button", "opt", o.t);
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(box.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
+        b.classList.add(o.ok ? "right" : "wrong");
+        fb.className = "fb " + (o.ok ? "ok" : "no");
+        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + o.fb;
+      });
+      box.appendChild(b);
+    });
+    box.appendChild(fb);
+    return box;
+  }
+
+  // ---------- worked-example stepper ----------
+  function stepper() {
+    var box = el("div", "stepper"), mols = el("div", "mols"), txt = el("p", "stxt"), nav = el("div", "nav");
+    var back = el("button", "btn ghost", "&larr; Back"), next = el("button", "btn", "Next step &rarr;"), lab = el("span");
+    nav.appendChild(back); nav.appendChild(next); nav.appendChild(lab);
+    box.appendChild(mols); box.appendChild(txt); box.appendChild(nav);
+    var i = 0;
+    function draw() {
+      var st = L.stepper[i]; mols.innerHTML = "";
+      st.mols.forEach(function (k, j) {
+        if (j > 0 && S[k].name === S[st.mols[j - 1]].name) { mols.appendChild(el("span", "arrow", "same compound as")); }
+        mols.appendChild(mol(k));
+      });
+      txt.innerHTML = st.text;
+      back.disabled = i === 0; next.disabled = i === L.stepper.length - 1;
+      lab.textContent = "Step " + (i + 1) + " of " + L.stepper.length;
+    }
+    back.addEventListener("click", function () { if (i > 0) { i--; draw(); } });
+    next.addEventListener("click", function () { if (i < L.stepper.length - 1) { i++; draw(); } });
+    draw();
+    return box;
+  }
+  function tryit() {
+    var t = L.tryit, box = el("div", "tryit");
+    box.appendChild(el("div", "q", t.q));
+    var row = el("div", "scheme"), r = el("div", "row");
+    r.appendChild(mol(t.mols[0])); r.appendChild(el("span", "arrow", "→ NBS →"));
+    r.appendChild(mol(t.mols[1], "major")); r.appendChild(el("span", "arrow", "+"));
+    r.appendChild(mol(t.mols[2], "minor"));
+    row.appendChild(r); box.appendChild(row);
+    var b = el("button", "btn ghost", "Show the answer"), a = el("div", "ans", t.answer);
+    a.hidden = true;
+    b.addEventListener("click", function () { a.hidden = !a.hidden; b.innerHTML = a.hidden ? "Show the answer" : "Hide the answer"; });
+    box.appendChild(b); box.appendChild(a);
+    return box;
+  }
+  function scheme(v) {
+    var box = el("div", "scheme"); if (v.title) box.appendChild(el("div", "st", v.title));
+    v.rows.forEach(function (row) {
+      var r = el("div", "row");
+      row.forEach(function (k) { if (S[k]) r.appendChild(mol(k, v.labels && v.labels[k], 1.0)); else r.appendChild(el("span", "arrow", k)); });
+      box.appendChild(r);
+    });
+    return box;
+  }
+
+  // ---------- reading view ----------
+  var toc = $("toc");
+  L.parts.forEach(function (p, i) {
+    var a = el("a", null, (i + 1) + ". " + p.short); a.href = "#" + p.id;
+    a.addEventListener("click", function (e) { e.preventDefault(); goPart(p.id); });
+    toc.appendChild(a);
+  });
+  var slots = [];
+  function renderParts() {
+    var host = $("parts");
+    host.innerHTML = ""; slots = [];
+    L.parts.forEach(function (p, i) {
+      var sec = el("section", "part"); sec.id = p.id;
+      sec.appendChild(el("h2", null, '<span class="pn">Part ' + (i + 1) + "</span>" + p.title));
+      var prose = el("div", "prose"), exslot = el("div");
+      sec.appendChild(prose); sec.appendChild(exslot);
+      slots.push({ p: p, prose: prose, ex: exslot });
+      var gotos = null;
+      p.visual.forEach(function (v) {
+        if (v.type === "figure") {
+          sec.appendChild(figure(v.view));
+          if (v.caption) sec.appendChild(el("p", "figcap", v.caption));
+        } else if (v.type === "resonance") {
+          sec.appendChild(el("div", null, resonanceSVG()));
+        } else if (v.type === "goto") {
+          if (!gotos) { gotos = el("div", "gotos"); sec.appendChild(gotos); }
+          var b = el("button", "goto", "&#8593; " + v.label);
+          b.addEventListener("click", function () { showInFigure(v.view, v.mo); });
+          gotos.appendChild(b);
+        } else if (v.type === "scheme") { sec.appendChild(scheme(v)); }
+        else if (v.type === "stepper") { sec.appendChild(stepper()); }
+        else if (v.type === "tryit") { sec.appendChild(tryit()); }
+      });
+      if (p.check) sec.appendChild(checkBlock(p.check));
+      host.appendChild(sec);
+    });
+    fillText();
+  }
+  // Changing the reading style or the interest only swaps the text, so the 3D figure
+  // and any answers already given stay as they are.
+  function fillText() {
+    var interest = L.interests.filter(function (x) { return x.id === prefs.interest; })[0];
+    slots.forEach(function (s) {
+      s.prose.innerHTML = s.p.text[prefs.level] || s.p.text.book;
+      s.ex.innerHTML = "";
+      if (prefs.interest !== "book" && s.p.examples && s.p.examples[prefs.interest]) {
+        var ex = el("div", "example");
+        ex.appendChild(el("div", "tag", "Your example · " + interest.label));
+        ex.appendChild(el("p", null, s.p.examples[prefs.interest]));
+        s.ex.appendChild(ex);
+      }
+    });
+  }
+
+  // ---------- speech (browser voices) ----------
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+  function loadVoices() { if (synth) voices = synth.getVoices().filter(function (v) { return /^en(-|_|$)/i.test(v.lang); }); }
+  if (synth) { loadVoices(); if (typeof synth.onvoiceschanged !== "undefined") synth.onvoiceschanged = loadVoices; }
+  function pickVoice(n) { if (!voices.length) return null; return voices[Math.min(n, voices.length - 1)]; }
+  function speak(text, who, done) {
+    if (!synth) { if (done) done(); return; }
+    var u = new SpeechSynthesisUtterance(text);
+    var v = pickVoice(who === "S" ? 1 : 0); if (v) u.voice = v;
+    u.rate = who === "S" ? 1.04 : 0.97; u.pitch = who === "S" ? 1.15 : 0.92;
+    u.onend = function () { if (done) done(); };
+    synth.speak(u);
+  }
+  if (!synth) { $("ssay").disabled = true; $("lplay").disabled = true; $("lnote").textContent = "This browser has no built-in voice, so read the conversation below."; }
+
+  // ---------- slides ----------
+  var si = 0;
+  function norm(s) { return String(s).toLowerCase().replace(/²/g, "2").replace(/[\s\-–]/g, "").replace(/^the/, ""); }
+  function renderSlide() {
+    var sl = L.slides[si];
+    var body = sl.body.replace(/\{\{([^}]+)\}\}/g, function (m, a) { return '<input class="blank" aria-label="blank" data-ans="' + a.replace(/"/g, "&quot;") + '">'; });
+    $("slide").innerHTML = "<h3>" + sl.title + '</h3><div class="sb">' + body + '</div><div class="count">' + (si + 1) + " / " + L.slides.length + "</div>";
+    $("sprev").disabled = si === 0; $("snext").disabled = si === L.slides.length - 1;
+    $("scheck").disabled = $("sshow").disabled = !$("slide").querySelector(".blank");
+  }
+  $("sprev").addEventListener("click", function () { stopAudio(); if (si > 0) { si--; renderSlide(); } });
+  $("snext").addEventListener("click", function () { stopAudio(); if (si < L.slides.length - 1) { si++; renderSlide(); } });
+  $("scheck").addEventListener("click", function () {
+    Array.prototype.forEach.call($("slide").querySelectorAll(".blank"), function (b) {
+      var ok = b.getAttribute("data-ans").split("|").some(function (a) { return norm(a) === norm(b.value); });
+      b.classList.toggle("good", ok); b.classList.toggle("bad", !ok);
+    });
+  });
+  $("sshow").addEventListener("click", function () {
+    Array.prototype.forEach.call($("slide").querySelectorAll(".blank"), function (b) { b.value = b.getAttribute("data-ans").split("|")[0]; b.classList.add("good"); b.classList.remove("bad"); });
+  });
+  $("ssay").addEventListener("click", function () { stopAudio(); speak(L.slides[si].say, "T"); });
+
+  // ---------- listen ----------
+  var tr = $("transcript"), playing = false;
+  L.dialogue.forEach(function (d, i) {
+    var r = el("div", "line " + d.who); r.setAttribute("data-i", i);
+    r.appendChild(el("div", "who", d.who === "T" ? "Professor" : "Student"));
+    r.appendChild(el("div", "say", d.text));
+    r.addEventListener("click", function () { playFrom(i); });
+    tr.appendChild(r);
+  });
+  function mark(i) {
+    Array.prototype.forEach.call(tr.querySelectorAll(".line"), function (x) { x.classList.toggle("now", Number(x.getAttribute("data-i")) === i); });
+    var cur = tr.querySelector(".line.now"); if (cur) cur.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function playFrom(i) {
+    if (!synth) return;
+    stopAudio(); playing = true;
+    (function go(k) {
+      if (!playing || k >= L.dialogue.length) { playing = false; mark(-1); return; }
+      mark(k); speak(L.dialogue[k].text, L.dialogue[k].who, function () { go(k + 1); });
+    })(i);
+  }
+  stopAudio = function () { playing = false; if (synth) synth.cancel(); mark(-1); };
+  $("lplay").addEventListener("click", function () { playFrom(0); });
+  $("lstop").addEventListener("click", function () { stopAudio(); });
+
+  // ---------- mind map ----------
+  var NS = "http://www.w3.org/2000/svg", gmap = $("mapg"), view = { x: 20, y: 20, k: 1 };
+  var tree = L.mindmap;
+  tree.children.forEach(function (c) { c.open = true; });
+  function textW(s) { return Math.max(76, s.length * 7.9 + 28); }
+  function layout() {
+    var rows = 0, ROW = 42;
+    tree.children.forEach(function (c) {
+      if (c.open) { c.children.forEach(function (l) { l.y = rows * ROW; rows++; }); c.y = (c.children[0].y + c.children[c.children.length - 1].y) / 2; }
+      else { c.y = rows * ROW; rows++; }
+      rows += 0.35;
+    });
+    tree.y = (tree.children[0].y + tree.children[tree.children.length - 1].y) / 2;
+    tree.x = 0; tree.children.forEach(function (c) { c.x = 170; (c.children || []).forEach(function (l) { l.x = 330; }); });
+  }
+  function svgEl(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function node(n, cls, onclick) {
+    var w = textW(n.label), g = svgEl("g", { "class": "node " + cls, transform: "translate(" + n.x + "," + (n.y - 15) + ")", tabindex: "0", role: "button" });
+    g.appendChild(svgEl("rect", { width: w, height: 30, rx: 15 }));
+    var t = svgEl("text", { x: w / 2, y: 19.5, "text-anchor": "middle" }); t.textContent = n.label + (cls === "cat" ? (n.open ? "  −" : "  +") : ""); g.appendChild(t);
+    g.addEventListener("click", function (e) { e.stopPropagation(); onclick(); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onclick(); } });
+    n.w = w; gmap.appendChild(g);
+  }
+  function curve(a, b) { var x1 = a.x + a.w, x2 = b.x, mx = (x1 + x2) / 2; return "M" + x1 + "," + a.y + " C" + mx + "," + a.y + " " + mx + "," + b.y + " " + x2 + "," + b.y; }
+  function drawMap() {
+    layout(); gmap.innerHTML = "";
+    var links = svgEl("g", {}); gmap.appendChild(links);
+    node(tree, "root", function () { goPart(tree.part); });
+    tree.children.forEach(function (c) {
+      node(c, "cat", function () { c.open = !c.open; drawMap(); fitMap(); });
+      links.appendChild(svgEl("path", { "class": "link", d: curve(tree, c) }));
+      if (c.open) c.children.forEach(function (l) {
+        node(l, "leaf", function () { goPart(l.part); });
+        links.appendChild(svgEl("path", { "class": "link", d: curve(c, l) }));
+      });
+    });
+    applyView();
+  }
+  function applyView() { gmap.setAttribute("transform", "translate(" + view.x + "," + view.y + ") scale(" + view.k + ")"); }
+  function fitMap() {
+    var wrap = $("mapwrap"); if (!wrap.clientWidth) return;
+    var bb = gmap.getBBox(); if (!bb.width) return;
+    var k = Math.min((wrap.clientWidth - 40) / bb.width, 1.05);
+    wrap.style.height = Math.max(320, Math.ceil(bb.height * k + 70)) + "px";
+    view.k = k; view.x = (wrap.clientWidth - bb.width * k) / 2 - bb.x * k; view.y = (wrap.clientHeight - bb.height * k) / 2 - bb.y * k + 10;
+    applyView();
+  }
+  $("mzin").addEventListener("click", function () { view.k *= 1.2; applyView(); });
+  $("mzout").addEventListener("click", function () { view.k /= 1.2; applyView(); });
+  $("mfit").addEventListener("click", fitMap);
+  (function () {
+    var wrap = $("mapwrap"), drag = null;
+    wrap.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest(".node, button")) return; drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; wrap.setPointerCapture(e.pointerId); });
+    wrap.addEventListener("pointermove", function (e) { if (!drag) return; view.x = drag.vx + e.clientX - drag.x; view.y = drag.vy + e.clientY - drag.y; applyView(); });
+    wrap.addEventListener("pointerup", function () { drag = null; });
+  })();
+
+  // ---------- quiz ----------
+  var answered = {};
+  function renderQuiz() {
+    var host = $("quiz"); host.innerHTML = ""; answered = {};
+    L.quiz.forEach(function (q, i) {
+      var c = el("div", "qcard"); c.appendChild(el("div", "qq", '<span class="n">' + (i + 1) + ".</span>" + q.q));
+      var fb = el("div", "fb");
+      q.options.forEach(function (o, j) {
+        var b = el("button", "opt", o);
+        b.addEventListener("click", function () {
+          if (answered[i] != null) return;
+          answered[i] = j === q.a;
+          b.classList.add(j === q.a ? "right" : "wrong");
+          if (j !== q.a) c.querySelectorAll(".opt")[q.a].classList.add("right");
+          var part = L.parts.filter(function (p) { return p.id === q.part; })[0], pi = L.parts.indexOf(part) + 1;
+          fb.className = "fb " + (j === q.a ? "ok" : "no");
+          fb.innerHTML = "<b>" + (j === q.a ? "Correct. " : "Not this time. ") + "</b>" + q.why + " ";
+          var rv = el("button", "review", "Review Part " + pi + ": " + part.short);
+          rv.addEventListener("click", function () { goPart(part.id); });
+          fb.appendChild(rv);
+          score();
+        });
+        c.appendChild(b);
+      });
+      c.appendChild(fb); host.appendChild(c);
+    });
+    score();
+  }
+  function score() {
+    var n = Object.keys(answered).length, r = 0; for (var k in answered) if (answered[k]) r++;
+    $("score").textContent = n === 0 ? L.quiz.length + " questions. Your first answer counts, and each one points you back to the part to review."
+      : "Score: " + r + " of " + n + " answered correctly" + (n === L.quiz.length ? " (finished)." : ".");
+  }
+  $("qreset").addEventListener("click", renderQuiz);
+
+  // ---------- start ----------
+  syncPrefs(); renderParts(); renderSlide(); drawMap(); renderQuiz();
+})();
+</script>
+</body>
+</html>

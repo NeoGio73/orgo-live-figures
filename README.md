@@ -19,6 +19,15 @@ Maintained by John Picione, Daytona State College.
 | 10 Organohalides | The allyl radical: resonance forms, p orbitals, π orbitals, spin density | Figures 10.4 and 10.5 (Section 10.4) | [ch10/allyl-radical](ch10/allyl-radical/) |
 | 10 Organohalides | From electrophile to nucleophile: CH₃I beside CH₃MgI on one charge-map scale | The methylmagnesium iodide charge map (Section 10.6) | [ch10/grignard-polarity](ch10/grignard-polarity/) |
 
+## Adapted section pages
+
+These pages contain text adapted from the book, so they carry the book's
+license (see "License" below).
+
+| Section | What it is | Open |
+|---|---|---|
+| 10.4 Stability of the Allyl Radical | The section as one page students can tailor: two reading styles (textbook or plain language), examples matched to an interest (sports, music, food, gaming), the allyl radical live figure in place, check-yourself questions, a step-through worked example, fill-in slides, a narrated professor–student conversation, a mind map, and a quiz | [ch10/learn-10-4](ch10/learn-10-4/) |
+
 Once GitHub Pages is turned on for this repository, each figure has its own
 address, for example:
 
@@ -28,7 +37,11 @@ https://neogio73.github.io/orgo-live-figures/ch10/allyl-radical/
 
 ## Using a figure in a course
 
-Each figure's `index.html` is a single self-contained page. To place one in D2L, Canvas,
+Each figure's `index.html` is a single self-contained page. A page that embeds a
+figure can open it on a chosen view, for example
+`ch10/allyl-radical/?view=spin` (views: `res`, `p`, `mo`, `spin`; add `&mo=1` to
+pick an orbital), or switch views later with
+`postMessage({ type: "live-figure-view", view: "mo", mo: 2 })`. To place one in D2L, Canvas,
 LibreTexts, or any web page, embed its address in an iframe:
 
 ```html
@@ -87,8 +100,10 @@ Details for each figure, including the surface values used, are in the
 
 ## Relationship to the textbook
 
-These are original figures. They do not copy artwork or text from the book.
-This project is not affiliated with or endorsed by OpenStax.
+The figures are original. They do not copy artwork or text from the book.
+The adapted section pages are different: their text is adapted from the book
+under its license, as described below. This project is not affiliated with or
+endorsed by OpenStax.
 
 ## License
 
@@ -99,6 +114,18 @@ Copyright 2026 John Picione.
 - **Content** (the figures as shown, their text and captions, the computed
   data files, and this README) is released under the
   [Creative Commons Attribution 4.0 International License](LICENSE-CC-BY-4.0).
+
+- **Adapted section pages** (`ch10/learn-10-4/` and any later ones) contain text
+  adapted from John McMurry, *Organic Chemistry: A Tenth Edition*, © OpenStax
+  (Rice University), which is licensed under
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). As
+  that license requires, the adapted text, examples, questions, slides,
+  conversation, and mind map on these pages (the content files in each page's
+  `source` folder, such as `content.js`) are shared under CC BY-NC-SA 4.0, for
+  noncommercial use only. The live figures embedded in them stay CC BY 4.0, and
+  their code stays MIT. Each page carries the OpenStax attribution and a note
+  of the changes made. The adapted text was written with the help of
+  generative AI.
 
 To reuse a figure, credit it like this:
 

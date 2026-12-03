@@ -144,6 +144,18 @@
 
   // ---------- panel logic (works even without WebGL) ----------
   var state = { view: "p", form: "H", mo: 2, showNeg: true };
+  // A page that embeds this figure can open it on a given view (?view=spin&mo=1)
+  // or switch views later with postMessage({ type: "live-figure-view", view: "mo", mo: 2 }).
+  var VIEWS = { res: 1, p: 1, mo: 1, spin: 1 };
+  function applyView(v, mo, form) {
+    if (VIEWS[v]) state.view = v;
+    if (mo === 1 || mo === 2 || mo === 3) state.mo = mo;
+    if (form === "A" || form === "B" || form === "H") state.form = form;
+  }
+  try {
+    var q = new URLSearchParams(window.location.search);
+    applyView(q.get("view"), parseInt(q.get("mo"), 10), q.get("form"));
+  } catch (e) {}
   var RES_TEXT = {
     A: "This drawing puts the double bond between C1 and C2 and the unpaired electron on C3.",
     B: "This drawing puts the double bond between C2 and C3 and the unpaired electron on C1.",
@@ -181,6 +193,12 @@
     b.addEventListener("click", function () { state.mo = Number(b.getAttribute("data-mo")); update(); });
   });
   document.getElementById("showneg").addEventListener("change", function (e) { state.showNeg = e.target.checked; update(); });
+  window.addEventListener("message", function (e) {
+    var m = e.data;
+    if (!m || m.type !== "live-figure-view") return;
+    applyView(m.view, m.mo, m.form);
+    update();
+  });
   syncPanel();
 
   // ---------- 3D ----------
