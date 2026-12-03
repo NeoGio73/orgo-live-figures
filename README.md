@@ -26,7 +26,7 @@ license (see "License" below).
 
 | Section | What it is | Open |
 |---|---|---|
-| 10.4 Stability of the Allyl Radical | The section as one page students can tailor: two reading styles (textbook or plain language), examples matched to an interest (sports, music, food, gaming), the allyl radical live figure in place, check-yourself questions, a step-through worked example, fill-in slides, a narrated professor–student conversation, a mind map, and a quiz | [ch10/learn-10-4](ch10/learn-10-4/) |
+| 10.4 Stability of the Allyl Radical | The section as one page students can tailor: two reading styles (textbook or plain language), examples matched to an interest (sports, music, food, gaming, health and medicine, cars and racing), the allyl radical live figure in place, check-yourself questions, a step-through worked example, fill-in slides, a narrated professor–student conversation, a mind map, and a quiz | [ch10/learn-10-4](ch10/learn-10-4/) |
 
 Once GitHub Pages is turned on for this repository, each figure has its own
 address, for example:
