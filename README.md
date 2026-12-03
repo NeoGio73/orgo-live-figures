@@ -27,6 +27,7 @@ license (see "License" below).
 | Section | What it is | Open |
 |---|---|---|
 | 10.4 Stability of the Allyl Radical | The section as one page students can tailor: two reading styles (textbook or plain language), examples matched to an interest (sports, music, food, gaming, health and medicine, cars and racing), the allyl radical live figure in place, check-yourself questions, a step-through worked example, fill-in slides, a narrated professor–student conversation, a mind map, and a quiz | [ch10/learn-10-4](ch10/learn-10-4/) |
+| 12.1–12.4 Mass Spectrometry | The same format for the four mass spectrometry sections, with a magnetic-sector instrument students run (pick a compound, turn the magnet or scan, and watch the spectrum build), an exact-mass and isotope-pattern calculator computed from isotope masses and abundances, simplified spectra of the textbook's examples, two step-through worked examples, and new-every-time practice (fragment losses, carbons from M+1, exact-mass formulas, the nitrogen rule, Cl and Br patterns) | [ch12/learn-12-ms](ch12/learn-12-ms/) |
 
 Once GitHub Pages is turned on for this repository, each figure has its own
 address, for example:
@@ -121,7 +122,7 @@ Copyright 2026 John Picione.
   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). As
   that license requires, the adapted text, examples, questions, slides,
   conversation, and mind map on these pages (the content files in each page's
-  `source` folder, such as `content.js`) are shared under CC BY-NC-SA 4.0, for
+  `source` folder, such as `content.js` or `content.json`) are shared under CC BY-NC-SA 4.0, for
   noncommercial use only. The live figures embedded in them stay CC BY 4.0, and
   their code stays MIT. Each page carries the OpenStax attribution and a note
   of the changes made. The adapted text was written with the help of

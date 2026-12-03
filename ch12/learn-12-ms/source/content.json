@@ -1,0 +1,1089 @@
+{
+ "title": "Mass Spectrometry",
+ "section": "12.1–12.4",
+ "chapter": "Chapter 12",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/12-1-mass-spectrometry-of-small-molecules-magnetic-sector-instruments",
+ "sources": [
+  {
+   "label": "12.1 Mass Spectrometry of Small Molecules: Magnetic-Sector Instruments",
+   "url": "https://openstax.org/books/organic-chemistry/pages/12-1-mass-spectrometry-of-small-molecules-magnetic-sector-instruments"
+  },
+  {
+   "label": "12.2 Interpreting Mass Spectra",
+   "url": "https://openstax.org/books/organic-chemistry/pages/12-2-interpreting-mass-spectra"
+  },
+  {
+   "label": "12.3 Mass Spectrometry of Some Common Functional Groups",
+   "url": "https://openstax.org/books/organic-chemistry/pages/12-3-mass-spectrometry-of-some-common-functional-groups"
+  },
+  {
+   "label": "12.4 Mass Spectrometry in Biological Chemistry: Time-of-Flight (TOF) Instruments",
+   "url": "https://openstax.org/books/organic-chemistry/pages/12-4-mass-spectrometry-in-biological-chemistry-time-of-flight-tof-instruments"
+  }
+ ],
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "samples": {
+  "propane": {
+   "name": "Propane, C₃H₈",
+   "M": 44,
+   "peaks": [
+    [
+     26,
+     9
+    ],
+    [
+     27,
+     42
+    ],
+    [
+     28,
+     59
+    ],
+    [
+     29,
+     100
+    ],
+    [
+     39,
+     17
+    ],
+    [
+     41,
+     13
+    ],
+    [
+     43,
+     23
+    ],
+    [
+     44,
+     30
+    ]
+   ],
+   "labels": {
+    "44": "M⁺·",
+    "29": "C₂H₅⁺"
+   },
+   "mol": "propane"
+  },
+  "hexane": {
+   "name": "Hexane, C₆H₁₄",
+   "M": 86,
+   "peaks": [
+    [
+     27,
+     40
+    ],
+    [
+     29,
+     45
+    ],
+    [
+     41,
+     70
+    ],
+    [
+     42,
+     45
+    ],
+    [
+     43,
+     80
+    ],
+    [
+     56,
+     40
+    ],
+    [
+     57,
+     100
+    ],
+    [
+     71,
+     7
+    ],
+    [
+     86,
+     15
+    ]
+   ],
+   "labels": {
+    "86": "M⁺·",
+    "71": "M − CH₃",
+    "57": "M − C₂H₅",
+    "43": "M − C₃H₇",
+    "29": "C₂H₅⁺"
+   },
+   "mol": "hexane"
+  },
+  "neopentane": {
+   "name": "2,2-Dimethylpropane, C₅H₁₂",
+   "M": 72,
+   "peaks": [
+    [
+     27,
+     15
+    ],
+    [
+     29,
+     35
+    ],
+    [
+     39,
+     15
+    ],
+    [
+     41,
+     40
+    ],
+    [
+     57,
+     100
+    ]
+   ],
+   "labels": {
+    "57": "(CH₃)₃C⁺"
+   },
+   "mol": "neopentane"
+  },
+  "mch": {
+   "name": "Methylcyclohexane, C₇H₁₄",
+   "M": 98,
+   "peaks": [
+    [
+     41,
+     45
+    ],
+    [
+     55,
+     80
+    ],
+    [
+     69,
+     20
+    ],
+    [
+     83,
+     100
+    ],
+    [
+     98,
+     40
+    ]
+   ],
+   "labels": {
+    "98": "M⁺·",
+    "83": "M − CH₃"
+   },
+   "mol": "mch"
+  },
+  "ecp": {
+   "name": "Ethylcyclopentane, C₇H₁₄",
+   "M": 98,
+   "peaks": [
+    [
+     41,
+     70
+    ],
+    [
+     55,
+     30
+    ],
+    [
+     67,
+     25
+    ],
+    [
+     69,
+     100
+    ],
+    [
+     98,
+     20
+    ]
+   ],
+   "labels": {
+    "98": "M⁺·",
+    "69": "M − C₂H₅"
+   },
+   "mol": "ecp"
+  },
+  "chloroethane": {
+   "name": "Chloroethane, C₂H₅Cl",
+   "M": 64,
+   "peaks": [
+    [
+     27,
+     60
+    ],
+    [
+     28,
+     75
+    ],
+    [
+     29,
+     80
+    ],
+    [
+     49,
+     20
+    ],
+    [
+     51,
+     7
+    ],
+    [
+     64,
+     100
+    ],
+    [
+     66,
+     32
+    ]
+   ],
+   "labels": {
+    "64": "M⁺· (³⁵Cl)",
+    "66": "M+2 (³⁷Cl)"
+   },
+   "mol": "chloroethane"
+  },
+  "bromohexane": {
+   "name": "1-Bromohexane, C₆H₁₃Br",
+   "M": 164,
+   "peaks": [
+    [
+     41,
+     70
+    ],
+    [
+     43,
+     100
+    ],
+    [
+     57,
+     40
+    ],
+    [
+     85,
+     30
+    ],
+    [
+     135,
+     70
+    ],
+    [
+     137,
+     68
+    ],
+    [
+     164,
+     5
+    ],
+    [
+     166,
+     4.9
+    ]
+   ],
+   "labels": {
+    "164": "M (⁷⁹Br)",
+    "166": "M+2 (⁸¹Br)",
+    "135": "⁷⁹Br",
+    "137": "⁸¹Br",
+    "85": "C₆H₁₃⁺"
+   },
+   "mol": "bromohexane"
+  },
+  "butyrophenone": {
+   "name": "Butyrophenone, C₁₀H₁₂O",
+   "M": 148,
+   "peaks": [
+    [
+     51,
+     15
+    ],
+    [
+     77,
+     45
+    ],
+    [
+     105,
+     100
+    ],
+    [
+     120,
+     35
+    ],
+    [
+     148,
+     20
+    ]
+   ],
+   "labels": {
+    "148": "M⁺·",
+    "120": "McLafferty",
+    "105": "α cleavage"
+   },
+   "mol": "butyrophenone"
+  }
+ },
+ "parts": [
+  {
+   "id": "p1",
+   "short": "The instrument",
+   "title": "Inside a mass spectrometer",
+   "text": {
+    "book": "<p><b>Mass spectrometry</b> (MS) measures the mass, and so the molecular weight, of a molecule. The masses of the pieces a molecule breaks into add structural information. Every mass spectrometer has three parts: an <b>ionization source</b> that gives sample molecules an electric charge, a <b>mass analyzer</b> that separates the ions by their mass-to-charge ratio (<i>m/z</i>), and a <b>detector</b> that counts them.</p><p>In the classic <b>electron-impact, magnetic-sector</b> instrument, the vaporized sample is hit with a beam of electrons whose energy is usually about 70 eV. A collision knocks a valence electron out of a molecule and leaves a <b>cation radical</b>: a cation because it has lost a negative electron, a radical because it now has an odd number of electrons. This <b>molecular ion</b>, M⁺·, carries so much extra energy that most of them break apart. Some fragments keep the positive charge; the others are neutral.</p><p>The ions are accelerated and sent through a curved tube in a magnetic field. The field bends each ion's path by an amount that depends on <i>m/z</i>, so at any one field strength only ions of one <i>m/z</i> follow the curve to the detector. Sweeping the field brings each <i>m/z</i> to the detector in turn. Neutral fragments are not bent at all and never arrive. Because the charge <i>z</i> is almost always 1, <i>m/z</i> is simply the ion's mass.</p><p>Many instruments use a <b>quadrupole</b> analyzer instead: four parallel rods with an oscillating electric field between them that lets only one <i>m/z</i> through at a time. The idea is the same.</p>",
+    "plain": "<p>A <b>mass spectrometer</b> is a scale for single molecules. It tells you how heavy a molecule is, and the pieces it breaks into tell you about its structure. It has three jobs: give the molecules a charge, sort them by mass, and count them.</p><p><b>Step 1, charge them.</b> The sample is turned into a gas and hit with fast electrons (about 70 eV of energy). A hit knocks one electron out of a molecule. What is left is a <b>cation radical</b>: positive because it lost an electron, and a radical because it now has an unpaired electron. This is the <b>molecular ion</b>, written M⁺·.</p><p><b>Step 2, they break.</b> The hit leaves so much energy behind that most molecular ions fall apart. Some pieces keep the + charge, some are neutral.</p><p><b>Step 3, sort them.</b> The charged pieces fly through a curved tube inside a magnet. The magnet bends lighter ions more and heavier ions less, so at any one magnet setting only one mass makes it around the curve to the detector. Turning the magnet up step by step brings each mass to the detector in turn. Neutral pieces are not bent at all, so they hit the wall and are never seen.</p><p>Try it below: pick a compound and turn the magnet, or press <i>Scan</i> to sweep it.</p>"
+   },
+   "examples": {
+    "sports": "A pitcher's arm sends a light ball and a heavy ball off with the same push; the light one curves more in a crosswind. A magnetic sector is the crosswind: it bends light ions more than heavy ones, so only one mass reaches the detector at a time.",
+    "music": "A prism for sound would split a chord into its separate notes. A mass spectrometer does that for a molecule: it splits the mix of charged pieces into separate masses and records each one as a peak.",
+    "food": "A coin-sorting machine sends every coin down the same ramp and drops each size into its own slot. A mass spectrometer sorts ions the same way, by mass-to-charge ratio, and counts how many land in each slot.",
+    "gaming": "Think of a projectile in a game with wind: a heavy rocket barely curves, a light dart curves a lot. Ions in a magnetic field work the same way, and the detector only \"catches\" the mass whose curve matches the tube.",
+    "health": "Hospital labs use mass spectrometers every day, for example to screen newborns for inherited metabolic disorders from a few drops of blood. The same three steps apply: ionize, sort by m/z, count.",
+    "racing": "Cars of different weights take a banked turn at the same speed on different lines; the heavy car swings wide. Ions in the magnetic sector do the same, and only the ones on the exact line through the curve reach the detector."
+   },
+   "visual": [
+    {
+     "type": "sim",
+     "sample": "propane"
+    }
+   ],
+   "check": {
+    "q": "Why do neutral fragments never show up in a mass spectrum?",
+    "options": [
+     {
+      "t": "They have no charge, so the field cannot steer them to the detector.",
+      "ok": true,
+      "fb": "Right. Only ions are bent by the magnetic field; neutral pieces travel straight and are lost on the walls."
+     },
+     {
+      "t": "They are too light to be detected.",
+      "ok": false,
+      "fb": "Not quite. Neutral fragments can be heavy. The problem is the missing charge: without it, the field cannot sort or steer them."
+     },
+     {
+      "t": "They recombine with electrons before they reach the detector.",
+      "ok": false,
+      "fb": "Not quite. They are already neutral. With no charge, the magnetic field never bends them toward the detector."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Reading a spectrum",
+   "title": "Reading a mass spectrum",
+   "text": {
+    "book": "<p>A <b>mass spectrum</b> is drawn as a bar graph, with <i>m/z</i> on the horizontal axis and <b>relative abundance</b> on the vertical axis. The tallest peak, called the <b>base peak</b>, is set to 100 %, and every other peak is scaled to it. The peak of the unbroken molecular ion is the <b>parent peak</b> or M⁺ peak, and its <i>m/z</i> is the molecular weight.</p><p>Because fragmentation is so extensive, the parent peak is often <i>not</i> the base peak. In propane (C₃H₈, MW 44) the molecular ion at <i>m/z</i> 44 is only about 30 % as tall as the base peak at <i>m/z</i> 29, which comes from losing a methyl group (44 − 15 = 29).</p>",
+    "plain": "<p>A mass spectrum is a bar graph. Left to right is <b>mass</b> (<i>m/z</i>). Up is <b>how many</b> ions of that mass arrived.</p><ul><li>The tallest bar is the <b>base peak</b>. It is set to 100 %, and the others are measured against it.</li><li>The bar for the whole molecule, before it broke, is the <b>molecular ion</b> (M⁺). Its mass is the molecular weight.</li></ul><p>Watch out: the molecular ion is often <b>not</b> the tallest bar. Propane weighs 44, and its molecular ion at 44 is only about 30 % as tall as the base peak at 29. That 29 is propane minus a CH₃ piece (44 − 15 = 29).</p>"
+   },
+   "examples": {
+    "sports": "A season's box scores list every player, but the top scorer sets the scale for the chart. In a spectrum the base peak is the top scorer at 100 %, and the molecular ion is often a role player, not the star.",
+    "music": "A song's loudest moment isn't always its title hook. In a spectrum the tallest peak (base peak) often comes from a fragment, not from the whole molecule.",
+    "food": "Bag a cookie that crumbled: the biggest pile might be crumbs of one size, not whole cookies. A mass spectrum's tallest peak is often a fragment; the whole-molecule peak can be small.",
+    "gaming": "A damage chart scales every bar to the biggest hit. A mass spectrum scales every peak to the base peak at 100 %, and the molecular ion is often a smaller bar.",
+    "health": "Lab reports flag one value against a reference, and everything else is read relative to it. A spectrum's relative abundances are all read against the base peak.",
+    "racing": "A lap chart scales every lap to the fastest one. A spectrum scales every peak to the base peak, the tallest, set at 100 %."
+   },
+   "visual": [
+    {
+     "type": "spectrum",
+     "sample": "propane"
+    },
+    {
+     "type": "goto",
+     "label": "Scan propane in the mass spectrometer",
+     "sample": "propane"
+    }
+   ],
+   "check": {
+    "q": "In propane's spectrum, what is the base peak?",
+    "options": [
+     {
+      "t": "m/z 44, the molecular ion",
+      "ok": false,
+      "fb": "Not quite. The molecular ion gives the molecular weight, but here it is only about 30 % as tall as the tallest peak."
+     },
+     {
+      "t": "m/z 29, the tallest peak",
+      "ok": true,
+      "fb": "Right. The base peak is simply the tallest peak, here m/z 29 (C₂H₅⁺)."
+     },
+     {
+      "t": "m/z 15, the methyl group",
+      "ok": false,
+      "fb": "Not quite. The methyl group is lost as a neutral piece; the charged piece left behind is m/z 29."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Formula and isotopes",
+   "title": "Molecular weight, exact mass, and isotope peaks",
+   "text": {
+    "book": "<p>The molecular ion gives the molecular weight, which already tells similar compounds apart: hexane (MW 86), 1-hexene (MW 84), and 1-hexyne (MW 82). It does not, however, fix the formula. An unknown with M⁺ at <i>m/z</i> 110 could be C₈H₁₄, C₇H₁₀O, C₆H₆O₂, or C₆H₁₀N₂, among others.</p><p><b>High-resolution</b> (double-focusing) instruments measure masses to about 5 ppm, roughly 0.0005 amu, and that settles it. Exact masses use the mass of each isotope rather than average atomic masses (¹H 1.00783 amu, ¹²C 12.00000 amu, ¹⁴N 14.00307 amu, ¹⁶O 15.99491 amu). C₅H₁₂ and C₄H₈O both have MW 72, but their exact masses are 72.0939 amu and 72.0575 amu, easily told apart.</p><p>A small peak usually sits one unit above M⁺. This <b>M+1 peak</b> comes from molecules containing a heavier isotope, mostly ¹³C, which makes up 1.10 % of natural carbon. Each carbon adds about 1.1 % to the M+1 peak, so its size helps count the carbons. Try formulas in the calculator below.</p>",
+    "plain": "<p>The molecular ion gives you the weight, and the weight alone can tell some compounds apart: hexane is 86, hexene is 84, hexyne is 82.</p><p>But different formulas can have the same whole-number weight. A molecule of weight 110 could be C₈H₁₄, C₇H₁₀O, C₆H₆O₂, or C₆H₁₀N₂.</p><p>Fancy (<b>high-resolution</b>) instruments fix that by weighing to four decimal places. The trick: atoms don't weigh exact whole numbers. ¹²C is exactly 12.00000, but ¹H is 1.00783 and ¹⁶O is 15.99491. So C₅H₁₂ comes out at 72.0939 and C₄H₈O at 72.0575: same \"72\", clearly different.</p><p>You'll also see a little peak one unit above the molecular ion, the <b>M+1 peak</b>. It comes from molecules that happen to contain a ¹³C atom (1.1 % of all carbon). More carbons, bigger M+1 peak: about 1.1 % per carbon. The calculator below shows all of this for any formula.</p>"
+   },
+   "examples": {
+    "sports": "Two players can both weigh 200 lb on a bathroom scale and differ on a precision scale. High-resolution MS is the precision scale: C₅H₁₂ and C₄H₈O both read 72 on the rough scale but 72.0939 vs 72.0575 on the precise one.",
+    "music": "Two notes can look the same on sheet music yet be a few cents apart on a tuner. Exact mass is the tuner: it separates formulas that share the same whole-number mass.",
+    "food": "A kitchen scale says two bags both weigh 72 g; a lab balance says 72.09 g and 72.06 g. Exact mass works the same way for formulas with the same nominal mass.",
+    "gaming": "Two items can show the same rounded stat until you check the exact value. Exact mass reveals the decimals that tell C₅H₁₂ (72.0939) from C₄H₈O (72.0575).",
+    "health": "Drug-testing labs rely on exact mass: a high-resolution instrument can tell a drug from a different compound with the same whole-number mass by the fourth decimal place.",
+    "racing": "Two lap times can both round to 72 seconds; the timing system shows 72.09 vs 72.06. Exact mass is the timing system for molecular formulas."
+   },
+   "visual": [
+    {
+     "type": "isocalc",
+     "formula": "C5H12"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "carbons",
+      "exact"
+     ],
+     "title": "Practice: carbons from M+1, and formulas from exact mass"
+    }
+   ],
+   "check": {
+    "q": "A compound's M⁺ peak is 100 % and its M+1 peak is 6.6 %. About how many carbons does it have?",
+    "options": [
+     {
+      "t": "6",
+      "ok": true,
+      "fb": "Right. Each carbon adds about 1.1 % to M+1: 6.6 % ÷ 1.1 % per carbon ≈ 6 carbons."
+     },
+     {
+      "t": "66",
+      "ok": false,
+      "fb": "Not quite. Each carbon contributes about 1.1 %, not 0.1 %. Divide 6.6 % by 1.1 % per carbon."
+     },
+     {
+      "t": "11",
+      "ok": false,
+      "fb": "Not quite. Divide the M+1 size by 1.1 % per carbon: 6.6 / 1.1 ≈ 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Hydrocarbon fragments",
+   "title": "How hydrocarbons break apart",
+   "text": {
+    "book": "<p>Fragmentation is not random. A molecular ion tends to break so that the positive charge stays on the more stable carbocation, so the most abundant fragments are often the most stable cations.</p><p><b>2,2-Dimethylpropane</b> fragments so easily that no molecular ion is seen at all. Its base peak, <i>m/z</i> 57, is the tertiary <i>tert</i>-butyl cation, (CH₃)₃C⁺, formed by losing a methyl radical. Peaks at 41 and 29 are smaller fragments.</p><p><b>Hexane</b> (MW 86) shows a moderate molecular ion and a series of fragments from breaking each C–C bond: losing CH₃ (15) gives 71, losing C₂H₅ (29) gives 57, losing C₃H₇ (43) gives 43, and losing a butyl radical gives 29. The base peak is 57.</p><p>Reading a spectrum means working backwards: the <b>difference</b> between M⁺ and a fragment tells you which neutral piece was lost. Some common losses: 15 (CH₃), 18 (H₂O), 28 (C₂H₄ or CO), 29 (C₂H₅), 43 (C₃H₇).</p>",
+    "plain": "<p>Molecules don't shatter randomly. They tend to break where the piece that keeps the + charge is a <b>stable carbocation</b>.</p><p><b>2,2-Dimethylpropane</b> breaks so easily you never even see its molecular ion. Its tallest peak, 57, is the very stable <i>tert</i>-butyl cation, (CH₃)₃C⁺, left after a CH₃ falls off.</p><p><b>Hexane</b> (weight 86) breaks at each C–C bond. Subtract and you can see what fell off: 86 − 15 = 71 (lost CH₃), 86 − 29 = 57 (lost C₂H₅), 86 − 43 = 43 (lost C₃H₇). The tallest peak is 57.</p><p>The big skill: <b>subtract</b>. The gap between M⁺ and a fragment names the piece that was lost. Memorize a few: 15 = CH₃, 18 = H₂O, 28 = C₂H₄ or CO, 29 = C₂H₅, 43 = C₃H₇.</p>"
+   },
+   "examples": {
+    "sports": "A defense that collapses tends to leave its strongest players standing. When a molecular ion falls apart, the charge stays with the most stable carbocation, like the tert-butyl cation at m/z 57.",
+    "music": "When a band splits up, the members with the strongest solo careers carry on. A breaking molecular ion keeps its charge on the most stable carbocation fragment.",
+    "food": "Snap a chocolate bar and it breaks along the scored lines. Molecules break along preferred bonds too, the ones that leave a stable carbocation holding the charge.",
+    "gaming": "In a breakable object, the weak joints go first. In a molecular ion, the bonds that give the most stable carbocation break first, so those fragments dominate the spectrum.",
+    "health": "Forensic toxicologists identify drugs from their fragment patterns: each compound breaks into its own predictable set of pieces, like a fingerprint.",
+    "racing": "After a crash, the strongest part of the car, the safety cell, stays intact. In a mass spectrometer, the most stable carbocation survives and gives the biggest peak."
+   },
+   "visual": [
+    {
+     "type": "spectrum",
+     "sample": "hexane"
+    },
+    {
+     "type": "worked",
+     "id": "rings"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "loss"
+     ],
+     "title": "Practice: what was lost?"
+    }
+   ],
+   "check": {
+    "q": "Hexane (M⁺ = 86) has a peak at m/z 57. What neutral piece was lost?",
+    "options": [
+     {
+      "t": "CH₃ (15)",
+      "ok": false,
+      "fb": "Not quite. 86 − 15 = 71, not 57. Subtract to find the lost mass: 86 − 57 = 29."
+     },
+     {
+      "t": "C₂H₅ (29)",
+      "ok": true,
+      "fb": "Right. 86 − 57 = 29, an ethyl radical."
+     },
+     {
+      "t": "C₄H₉ (57)",
+      "ok": false,
+      "fb": "Not quite. 57 is the charged fragment that stays; the lost piece is the difference, 86 − 57 = 29."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Functional groups",
+   "title": "Fragmentation patterns of functional groups",
+   "text": {
+    "book": "<p><b>Alcohols</b> fragment in two ways. In <b>alpha cleavage</b>, the C–C bond next to the C–OH breaks, giving a neutral radical and a resonance-stabilized, oxygen-containing cation. In <b>dehydration</b>, water is lost, giving a peak 18 units below M⁺.</p><p><b>Amines</b> obey the <b>nitrogen rule</b>: a compound with an odd number of nitrogen atoms has an odd molecular weight. An odd M⁺ therefore suggests one (or three) nitrogens; an even M⁺ suggests zero or two. Amines also undergo alpha cleavage next to nitrogen. Triethylamine (MW 101) has its base peak at <i>m/z</i> 86, from losing a methyl group.</p><p><b>Halides</b> are recognized by their isotopes. Chlorine is about 3:1 ³⁵Cl:³⁷Cl, so a chlorine compound shows an <b>M+2</b> peak about one-third the size of M⁺; chloroethane shows peaks at 64 and 66. Bromine is 50.7 % ⁷⁹Br and 49.3 % ⁸¹Br, so M⁺ and M+2 are nearly equal; 1-bromohexane shows 164 and 166. Any fragment that still holds the bromine shows the same 1:1 pair (135 and 137), and one that has lost it does not (85).</p><p><b>Ketones and aldehydes</b> have two typical cleavages. In the <b>McLafferty rearrangement</b>, a hydrogen on the carbon three atoms from the carbonyl (the γ carbon) moves to the oxygen, the bond between the α and β carbons breaks, and a neutral alkene is lost. In <b>alpha cleavage</b>, the bond between the carbonyl carbon and an α carbon breaks, giving a resonance-stabilized acyl cation. Butyrophenone (MW 148) shows both: alpha cleavage loses C₃H₇ (43) to give 105, and McLafferty rearrangement loses ethylene (28) to give 120.</p>",
+    "plain": "<p>Each functional group breaks in its own typical way, so the spectrum hints at what groups are there.</p><ul><li><b>Alcohols:</b> (1) <b>alpha cleavage</b>, breaking the C–C bond right next to the carbon with the OH; (2) <b>dehydration</b>, losing water, which shows up 18 below M⁺.</li><li><b>Amines:</b> the <b>nitrogen rule</b>. An odd molecular weight means an odd number of N atoms (usually 1). Amines also do alpha cleavage next to the N. Triethylamine (101) loses CH₃ to give its tallest peak at 86.</li><li><b>Chlorine:</b> look for a peak 2 above M⁺ that is about one-third as tall (3:1). Chloroethane: 64 and 66.</li><li><b>Bromine:</b> a peak 2 above M⁺ that is about the <i>same</i> height (1:1). 1-Bromohexane: 164 and 166. Pieces that still hold the Br come in pairs too (135 and 137); a piece without it doesn't (85).</li><li><b>Ketones and aldehydes:</b> <b>alpha cleavage</b> next to the C=O, and the <b>McLafferty rearrangement</b>, where an H three carbons away jumps to the O and an alkene falls off. Butyrophenone (148): alpha cleavage gives 105, McLafferty gives 120.</li></ul>"
+   },
+   "examples": {
+    "sports": "Every team has signature plays you learn to spot on film. Functional groups have signature breaks: M − 18 for alcohols, a 3:1 M+2 for chlorine, a 1:1 M+2 for bromine.",
+    "music": "You can name a band from a few bars by its signature sound. A chemist can name a functional group from its signature fragments, like the 1:1 M/M+2 pair of a bromide.",
+    "food": "A recipe's signature ingredient gives it away by taste. Halogens give themselves away in a spectrum: chlorine's 3:1 pair and bromine's 1:1 pair two units apart.",
+    "gaming": "Each enemy type has a tell before it attacks. Functional groups have tells in a spectrum: alcohols lose 18, amines have odd molecular weights, bromides show twin peaks.",
+    "health": "Newborn screening uses characteristic fragment ions to pick out specific metabolites from thousands of other molecules in a blood spot.",
+    "racing": "Mechanics can name an engine problem from its sound. Chemists name functional groups from their fragments: a lost 18 for an alcohol, twin peaks for a bromide."
+   },
+   "visual": [
+    {
+     "type": "spectrum",
+     "sample": "bromohexane"
+    },
+    {
+     "type": "worked",
+     "id": "alcohol"
+    },
+    {
+     "type": "goto",
+     "label": "Scan chloroethane in the mass spectrometer",
+     "sample": "chloroethane"
+    },
+    {
+     "type": "goto",
+     "label": "Scan butyrophenone in the mass spectrometer",
+     "sample": "butyrophenone"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "nrule",
+      "halogen"
+     ],
+     "title": "Practice: the nitrogen rule and halogen patterns"
+    }
+   ],
+   "check": {
+    "q": "A compound shows M⁺ at m/z 164 and a peak of almost equal height at m/z 166. Which element does it contain?",
+    "options": [
+     {
+      "t": "Chlorine",
+      "ok": false,
+      "fb": "Not quite. Chlorine gives an M+2 about one-third the height of M⁺ (3:1)."
+     },
+     {
+      "t": "Bromine",
+      "ok": true,
+      "fb": "Right. ⁷⁹Br and ⁸¹Br are nearly 1:1, so M⁺ and M+2 are about equal."
+     },
+     {
+      "t": "Nitrogen",
+      "ok": false,
+      "fb": "Not quite. Nitrogen changes whether M⁺ is odd or even, but it doesn't add a large M+2 peak."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "short": "Big molecules: TOF",
+   "title": "Big molecules: soft ionization and time-of-flight",
+   "text": {
+    "book": "<p>Electron impact is too harsh for large biological molecules such as proteins and nucleic acids: they would shatter. Two <b>soft ionization</b> methods put a charge on large molecules with little fragmentation. In <b>electrospray ionization</b> (ESI), a solution of the sample is sprayed through a charged needle into tiny droplets; as the solvent evaporates, the molecules are left carrying one or more protons. In <b>matrix-assisted laser desorption ionization</b> (MALDI), the sample is mixed with a matrix compound and hit with a laser pulse that lifts charged molecules into the gas phase.</p><p>These ions are often analyzed by <b>time-of-flight</b> (TOF). All ions get the same push from an electric field and then fly down a tube to the detector. Lighter ions travel faster and arrive first, so the arrival time gives <i>m/z</i>. TOF instruments can handle masses in the hundreds of thousands, which is why they are standard tools in biochemistry.</p>",
+    "plain": "<p>Big molecules like proteins would be smashed to bits by the electron beam. So chemists use <b>gentle</b> ways to give them a charge:</p><ul><li><b>Electrospray (ESI):</b> spray the sample through a charged needle into a fine mist. As the droplets dry up, the molecules are left carrying extra protons.</li><li><b>MALDI:</b> mix the sample with a special matrix and zap it with a laser, which lifts charged molecules off without breaking them.</li></ul><p>Then a <b>time-of-flight</b> (TOF) analyzer races them: every ion gets the same push and flies down a tube. Light ions are fast and arrive first; heavy ones arrive later. The arrival time tells you the mass, even for molecules weighing hundreds of thousands.</p>"
+   },
+   "examples": {
+    "sports": "A sprint race gives every runner the same starting gun; the fastest crosses first. A time-of-flight analyzer gives every ion the same push, and the lightest ones cross the finish line first.",
+    "music": "Pluck a thin guitar string and a thick one with the same force and the thin one vibrates faster. A time-of-flight analyzer gives every ion the same push, so the light ones move faster and arrive at the detector first.",
+    "food": "Toss a grape and a melon with the same push across a table and the grape gets to the other side first. In TOF, the same push sends light ions ahead of heavy ones.",
+    "gaming": "Give two characters the same jump impulse: the lighter one flies farther and faster. In a TOF tube, every ion gets the same push, so arrival time tells you each one's mass.",
+    "health": "Hospital microbiology labs identify bacteria by MALDI-TOF: a colony is zapped with a laser, its proteins fly down the tube, and the pattern of arrival times matches a species in minutes.",
+    "racing": "A drag race gives every car the same green light; the quickest reaches the line first. In TOF, ions get the same push and the lightest reach the detector first."
+   },
+   "visual": [],
+   "check": {
+    "q": "In a time-of-flight analyzer, which ions reach the detector first?",
+    "options": [
+     {
+      "t": "The lightest ions (smallest m/z)",
+      "ok": true,
+      "fb": "Right. All ions get the same push, so lighter ions move faster and arrive first."
+     },
+     {
+      "t": "The heaviest ions",
+      "ok": false,
+      "fb": "Not quite. With the same push, heavier ions move more slowly and arrive later."
+     },
+     {
+      "t": "They all arrive together",
+      "ok": false,
+      "fb": "Not quite. If they all arrived together the instrument could not tell them apart; it separates them by arrival time."
+     }
+    ]
+   }
+  }
+ ],
+ "worked": {
+  "rings": {
+   "title": "Worked example: methylcyclohexane or ethylcyclopentane?",
+   "steps": [
+    {
+     "text": "<b>Question.</b> Two unlabeled samples are methylcyclohexane and ethylcyclopentane, both C₇H₁₄ with M⁺ = 98. Sample A has its base peak at <i>m/z</i> 69; sample B has its base peak at <i>m/z</i> 83. Which is which?",
+     "mols": [
+      "mch",
+      "ecp"
+     ]
+    },
+    {
+     "text": "<b>Step 1. Find what each sample lost.</b> A: 98 − 69 = 29, an ethyl group (C₂H₅). B: 98 − 83 = 15, a methyl group (CH₃).",
+     "mols": []
+    },
+    {
+     "text": "<b>Step 2. Match the loss to a structure.</b> Losing the ring's side chain gives a stable secondary ring cation. Ethylcyclopentane has an ethyl side chain to lose (29); methylcyclohexane has a methyl side chain to lose (15).",
+     "mols": [
+      "ecp_cut",
+      "mch_cut"
+     ]
+    },
+    {
+     "text": "<b>Answer.</b> Sample A is ethylcyclopentane, and sample B is methylcyclohexane. Compare the two spectra in the mass spectrometer by choosing them from its list.",
+     "mols": [
+      "ecp",
+      "mch"
+     ],
+     "labels": [
+      "Sample A",
+      "Sample B"
+     ],
+     "goto": "ecp"
+    }
+   ]
+  },
+  "alcohol": {
+   "title": "Worked example: predicting an alcohol's fragments",
+   "steps": [
+    {
+     "text": "<b>Question.</b> 2-Methyl-3-pentanol, (CH₃)₂CH–CH(OH)–CH₂CH₃, has M⁺ = 102. What fragments do you expect?",
+     "mols": [
+      "alcohol"
+     ]
+    },
+    {
+     "text": "<b>Dehydration.</b> Losing water: 102 − 18 = <b>84</b>.",
+     "mols": [
+      "alcohol"
+     ]
+    },
+    {
+     "text": "<b>Alpha cleavage, one side.</b> Breaking the bond to the isopropyl group loses C₃H₇ (43): 102 − 43 = <b>59</b>.",
+     "mols": [
+      "alcohol_cutA"
+     ]
+    },
+    {
+     "text": "<b>Alpha cleavage, other side.</b> Breaking the bond to the ethyl group loses C₂H₅ (29): 102 − 29 = <b>73</b>.",
+     "mols": [
+      "alcohol_cutB"
+     ]
+    },
+    {
+     "text": "<b>What the spectrum shows.</b> Peaks at 73 and 59 from the two alpha cleavages; the dehydration peak at 84 is absent. Expected fragments don't always appear, so use them as candidates to check, not certainties.",
+     "mols": []
+    }
+   ]
+  }
+ },
+ "quiz": [
+  {
+   "q": "What are the three basic parts of every mass spectrometer?",
+   "options": [
+    "Ionization source, mass analyzer, detector",
+    "Light source, sample cell, detector",
+    "Magnet, prism, screen",
+    "Pump, column, oven"
+   ],
+   "a": 0,
+   "why": "Every mass spectrometer ionizes the sample, separates the ions by m/z, and counts them.",
+   "part": "p1"
+  },
+  {
+   "q": "In electron-impact MS, the molecular ion M⁺· is a:",
+   "options": [
+    "Cation radical",
+    "Anion",
+    "Neutral radical",
+    "Carbanion"
+   ],
+   "a": 0,
+   "why": "Losing one electron leaves a positive charge (cation) and an odd number of electrons (radical).",
+   "part": "p1"
+  },
+  {
+   "q": "The base peak of a mass spectrum is:",
+   "options": [
+    "The peak of the molecular ion",
+    "The tallest peak, set to 100 %",
+    "The peak at the lowest m/z",
+    "The M+1 peak"
+   ],
+   "a": 1,
+   "why": "The base peak is simply the tallest peak; the others are scaled to it.",
+   "part": "p2"
+  },
+  {
+   "q": "C₅H₁₂ and C₄H₈O both have MW 72. How does high-resolution MS tell them apart?",
+   "options": [
+    "By their exact masses, 72.0939 amu vs 72.0575 amu",
+    "By their base peaks",
+    "It cannot",
+    "By the number of peaks"
+   ],
+   "a": 0,
+   "why": "Exact masses differ because ¹H, ¹²C, and ¹⁶O have slightly different exact masses.",
+   "part": "p3"
+  },
+  {
+   "q": "The M+1 peak comes mainly from:",
+   "options": [
+    "¹³C, 1.10 % of natural carbon",
+    "Molecules gaining a hydrogen",
+    "²H (deuterium)",
+    "Doubly charged ions"
+   ],
+   "a": 0,
+   "why": "Each carbon has a 1.10 % chance of being ¹³C, adding about 1.1 % per carbon to M+1.",
+   "part": "p3"
+  },
+  {
+   "q": "Why does 2,2-dimethylpropane show a base peak at m/z 57 and no molecular ion?",
+   "options": [
+    "It loses CH₃ to form the very stable tert-butyl cation",
+    "It has no carbon–carbon bonds",
+    "Its molecular ion has a mass of 57",
+    "It does not ionize"
+   ],
+   "a": 0,
+   "why": "Fragmentation favors the most stable carbocation, (CH₃)₃C⁺ at m/z 57.",
+   "part": "p4"
+  },
+  {
+   "q": "A ketone with M⁺ = 100 shows a peak at m/z 72. What was lost?",
+   "options": [
+    "28 (C₂H₄ or CO)",
+    "18 (H₂O)",
+    "15 (CH₃)",
+    "72"
+   ],
+   "a": 0,
+   "why": "100 − 72 = 28. For a ketone, a 28 loss is typical of the McLafferty rearrangement (ethylene) or loss of CO.",
+   "part": "p4"
+  },
+  {
+   "q": "An alcohol shows a peak 18 units below M⁺. This is from:",
+   "options": [
+    "Dehydration (loss of H₂O)",
+    "Alpha cleavage",
+    "Loss of a methyl group",
+    "The ¹³C isotope"
+   ],
+   "a": 0,
+   "why": "Water has a mass of 18; losing it is dehydration.",
+   "part": "p5"
+  },
+  {
+   "q": "A compound has M⁺ at m/z 101. By the nitrogen rule it most likely contains:",
+   "options": [
+    "An odd number of N atoms",
+    "No nitrogen",
+    "Two N atoms",
+    "A halogen"
+   ],
+   "a": 0,
+   "why": "An odd molecular weight points to an odd number of nitrogens, usually one.",
+   "part": "p5"
+  },
+  {
+   "q": "M⁺ at m/z 64 and M+2 at m/z 66 in a 3:1 ratio suggest:",
+   "options": [
+    "Chlorine",
+    "Bromine",
+    "Sulfur",
+    "Nitrogen"
+   ],
+   "a": 0,
+   "why": "³⁵Cl and ³⁷Cl occur about 3:1, giving an M+2 about one-third the size of M⁺.",
+   "part": "p5"
+  },
+  {
+   "q": "In the McLafferty rearrangement of a ketone, the hydrogen that moves comes from:",
+   "options": [
+    "The γ carbon (three atoms from the carbonyl)",
+    "The α carbon",
+    "The carbonyl carbon",
+    "The oxygen"
+   ],
+   "a": 0,
+   "why": "A γ-hydrogen moves to the carbonyl oxygen as the α–β bond breaks and an alkene is lost.",
+   "part": "p5"
+  },
+  {
+   "q": "Why are ESI and MALDI used for proteins?",
+   "options": [
+    "They ionize large molecules with little fragmentation",
+    "They break proteins into amino acids",
+    "They need no electric field",
+    "They only work on small molecules"
+   ],
+   "a": 0,
+   "why": "Soft ionization charges large molecules without shattering them.",
+   "part": "p6"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Three parts",
+   "body": "Every mass spectrometer has an ionization {{source}}, a mass {{analyzer}}, and a {{detector}}.",
+   "say": "Every mass spectrometer has three parts: an ionization source that gives the molecules a charge, a mass analyzer that sorts the ions by mass to charge ratio, and a detector that counts them."
+  },
+  {
+   "title": "The molecular ion",
+   "body": "A 70 eV electron knocks out one electron, leaving a cation {{radical}}, M⁺·. Most of them {{fragment|break|break apart}}.",
+   "say": "In electron impact ionization, a seventy electron volt electron knocks one electron out of a molecule. What's left is a cation radical, the molecular ion. Most molecular ions carry so much energy that they break apart into fragments."
+  },
+  {
+   "title": "Reading the spectrum",
+   "body": "The tallest peak is the {{base}} peak, set to 100 %. The molecular ion peak gives the molecular {{weight|mass}}.",
+   "say": "In the spectrum, the tallest peak is the base peak, set to one hundred percent. The molecular ion peak gives the molecular weight, but it's often not the tallest peak."
+  },
+  {
+   "title": "Exact mass",
+   "body": "C₅H₁₂ and C₄H₈O both have MW 72, but their exact masses are 72.0939 and {{72.0575}} amu.",
+   "say": "High resolution instruments measure exact masses. Pentane and butanal both have a molecular weight of seventy-two, but their exact masses, 72.0939 and 72.0575, are easy to tell apart."
+  },
+  {
+   "title": "Isotope peaks",
+   "body": "Each carbon adds about {{1.1}} % to the M+1 peak. Cl gives M+2 at about {{1/3|one third|33}} of M⁺; Br gives M+2 about {{equal|the same|1:1}} to M⁺.",
+   "say": "Isotopes add small peaks above the molecular ion. Each carbon adds about one point one percent to the M plus one peak. Chlorine gives an M plus two peak about one third as tall as M, and bromine gives an M plus two peak about the same height."
+  },
+  {
+   "title": "Subtract to find the loss",
+   "body": "Hexane (86) → 57 means a loss of {{29}}, an ethyl group. Water is a loss of {{18}}.",
+   "say": "To read fragments, subtract. Hexane at eighty-six gives a big peak at fifty-seven, so it lost twenty-nine, an ethyl group. A loss of eighteen means water."
+  },
+  {
+   "title": "Functional groups",
+   "body": "Alcohols: alpha cleavage and {{dehydration}}. Amines: the {{nitrogen}} rule. Ketones: alpha cleavage and the {{McLafferty}} rearrangement.",
+   "say": "Functional groups have signature fragmentations. Alcohols undergo alpha cleavage and dehydration. Amines follow the nitrogen rule. Ketones and aldehydes undergo alpha cleavage and the McLafferty rearrangement."
+  },
+  {
+   "title": "Big molecules",
+   "body": "Proteins are ionized gently by ESI or {{MALDI}} and measured by {{time-of-flight|TOF|time of flight}}: lighter ions arrive first.",
+   "say": "Large biological molecules are ionized gently, by electrospray or MALDI, and measured by time of flight. Every ion gets the same push, so lighter ions arrive first."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "T",
+   "text": "Here's a spectrum of hexane. Which peak gives the molecular weight?"
+  },
+  {
+   "who": "S",
+   "text": "The tallest one, at fifty-seven?"
+  },
+  {
+   "who": "T",
+   "text": "That's the most common mix-up. The tallest peak is the base peak. The molecular weight comes from the molecular ion, the whole molecule that lost one electron, which is the peak at eighty-six."
+  },
+  {
+   "who": "S",
+   "text": "So why is fifty-seven so big?"
+  },
+  {
+   "who": "T",
+   "text": "Because hexane loves to break. Eighty-six minus fifty-seven is twenty-nine, so it lost an ethyl group. The piece that keeps the charge is a nice, stable carbocation."
+  },
+  {
+   "who": "S",
+   "text": "So I subtract to see what fell off."
+  },
+  {
+   "who": "T",
+   "text": "Exactly. Fifteen is a methyl, eighteen is water, twenty-nine is an ethyl, forty-three is a propyl. Those cover a lot of problems."
+  },
+  {
+   "who": "S",
+   "text": "What's the tiny peak one unit above the molecular ion?"
+  },
+  {
+   "who": "T",
+   "text": "That's M plus one. About one point one percent of carbon atoms are carbon thirteen, so each carbon adds about one percent to that peak. Hexane has six carbons, so M plus one is about seven percent."
+  },
+  {
+   "who": "S",
+   "text": "And when there's a big peak two units up?"
+  },
+  {
+   "who": "T",
+   "text": "Think halogen. If it's about a third as tall, chlorine. If it's about the same height, bromine."
+  },
+  {
+   "who": "S",
+   "text": "How do I spot an amine?"
+  },
+  {
+   "who": "T",
+   "text": "Check the molecular weight. If it's odd, you probably have one nitrogen. That's the nitrogen rule."
+  },
+  {
+   "who": "S",
+   "text": "And alcohols lose water, so eighteen below the molecular ion."
+  },
+  {
+   "who": "T",
+   "text": "Right, though sometimes that peak is tiny. Alcohols also do alpha cleavage next to the carbon with the OH."
+  },
+  {
+   "who": "S",
+   "text": "What about ketones?"
+  },
+  {
+   "who": "T",
+   "text": "Alpha cleavage next to the carbonyl, and the McLafferty rearrangement, where a hydrogen three carbons away hops to the oxygen and an alkene falls off. Now go turn the magnet in the simulator and watch a spectrum build."
+  }
+ ],
+ "mindmap": {
+  "label": "Mass spectrometry",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Instrument",
+    "part": "p1",
+    "children": [
+     {
+      "label": "Ionize: M⁺· cation radical",
+      "part": "p1"
+     },
+     {
+      "label": "Sort by m/z (magnet)",
+      "part": "p1"
+     },
+     {
+      "label": "Detect and count",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "The spectrum",
+    "part": "p2",
+    "children": [
+     {
+      "label": "Base peak = 100 %",
+      "part": "p2"
+     },
+     {
+      "label": "M⁺ gives MW",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Formula",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Exact mass (high resolution)",
+      "part": "p3"
+     },
+     {
+      "label": "M+1: 1.1 % per C",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Fragments",
+    "part": "p4",
+    "children": [
+     {
+      "label": "Stable carbocations win",
+      "part": "p4"
+     },
+     {
+      "label": "Subtract to find the loss",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "Functional groups",
+    "part": "p5",
+    "children": [
+     {
+      "label": "Alcohols: α cleavage, −18",
+      "part": "p5"
+     },
+     {
+      "label": "Amines: nitrogen rule",
+      "part": "p5"
+     },
+     {
+      "label": "Cl 3:1, Br 1:1 at M+2",
+      "part": "p5"
+     },
+     {
+      "label": "Ketones: McLafferty",
+      "part": "p5"
+     }
+    ]
+   },
+   {
+    "label": "Big molecules",
+    "part": "p6",
+    "children": [
+     {
+      "label": "ESI and MALDI",
+      "part": "p6"
+     },
+     {
+      "label": "Time-of-flight",
+      "part": "p6"
+     }
+    ]
+   }
+  ]
+ }
+}
