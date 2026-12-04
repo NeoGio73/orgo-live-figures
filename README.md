@@ -114,24 +114,30 @@ Copyright 2026 John Picione.
   scripts) is released under the [MIT License](LICENSE).
 - **Content** (the figures as shown, their text and captions, the computed
   data files, and this README) is released under the
-  [Creative Commons Attribution 4.0 International License](LICENSE-CC-BY-4.0).
+  [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](LICENSE-CC-BY-NC-SA-4.0)
+  (CC BY-NC-SA 4.0), the same license as the textbook the figures accompany.
+  You may copy, share, and adapt it for noncommercial purposes, with credit,
+  and adapted versions must be shared under the same license. Until
+  December 4, 2026, the content was released under CC BY 4.0; copies obtained
+  before then keep that license.
 
 - **Adapted section pages** (`ch10/learn-10-4/` and any later ones) contain text
   adapted from John McMurry, *Organic Chemistry: A Tenth Edition*, © OpenStax
   (Rice University), which is licensed under
-  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). As
-  that license requires, the adapted text, examples, questions, slides,
-  conversation, and mind map on these pages (the content files in each page's
-  `source` folder, such as `content.js` or `content.json`) are shared under CC BY-NC-SA 4.0, for
-  noncommercial use only. The live figures embedded in them stay CC BY 4.0, and
-  their code stays MIT. Each page carries the OpenStax attribution and a note
-  of the changes made. The adapted text was written with the help of
-  generative AI.
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The
+  adapted text, examples, questions, slides, conversation, and mind map on
+  these pages (the content files in each page's `source` folder, such as
+  `content.js` or `content.json`) are shared under the same license, as it
+  requires. Each page carries the OpenStax attribution and a note of the
+  changes made. The adapted text was written with the help of generative AI.
+
+For a use the license does not cover, such as including a figure in a
+commercial product, please ask the author through GitHub.
 
 To reuse a figure, credit it like this:
 
 > "The allyl radical, computed" by John Picione, from Organic Chemistry Live
-> Figures (https://github.com/NeoGio73/orgo-live-figures), CC BY 4.0.
+> Figures (https://github.com/NeoGio73/orgo-live-figures), CC BY-NC-SA 4.0.
 
 three.js, which the figures load from a CDN and which is not included in this
 repository, is separately licensed under the MIT License by its authors.
