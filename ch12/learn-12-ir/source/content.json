@@ -1,0 +1,758 @@
+{
+ "title": "Infrared Spectroscopy",
+ "section": "12.5–12.8",
+ "chapter": "Chapter 12",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/12-5-spectroscopy-and-the-electromagnetic-spectrum",
+ "figureUrl": "../ir-vibrations/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Light and energy",
+   "title": "Spectroscopy and the electromagnetic spectrum",
+   "text": {
+    "book": "<p>Mass spectrometry weighs a molecule. The other common structure tools, infrared (IR), ultraviolet, and NMR spectroscopy, work by shining <b>electromagnetic radiation</b> on a sample and seeing which energies it absorbs.</p><p>Electromagnetic radiation, from gamma rays through X rays, ultraviolet, visible light, infrared, microwaves, and radio waves, travels as waves at the speed of light, <i>c</i> = 3.00 × 10⁸ m/s. Wavelength (λ) and frequency (ν) are tied together by λν = <i>c</i>, so a shorter wavelength means a higher frequency.</p><p>Radiation also comes in packets called photons, each carrying energy ε = <i>h</i>ν = <i>hc</i>/λ, where <i>h</i> is Planck's constant, 6.62 × 10⁻³⁴ J·s. For a mole of photons, E = (1.20 × 10⁻⁴ kJ·m/mol) ÷ λ. Energy rises with frequency and falls with wavelength.</p><p>A molecule absorbs only photons whose energy matches a change it can undergo. Plotting how much radiation gets through at each wavelength gives an <b>absorption spectrum</b>. In an IR spectrum the vertical axis is percent transmittance: 100 % means nothing was absorbed, so each absorption is a dip.</p>",
+    "plain": "<p>Mass spec weighs a molecule. The other tools in this chapter and the next work differently: shine <b>light</b> of many kinds on a sample and see which kinds it soaks up.</p><p>\"Light\" here means the whole electromagnetic spectrum: gamma rays, X rays, ultraviolet, visible, infrared, microwaves, radio waves. All of them are waves moving at the speed of light. They differ in <b>wavelength</b> (the distance from one wave crest to the next) and <b>frequency</b> (how many crests pass each second). Short wavelength goes with high frequency.</p><p>Light also comes in little packets of energy called photons. <b>Short wavelength = high energy</b>; long wavelength = low energy. The calculator below does the math for one mole of photons.</p><p>A molecule only absorbs photons whose energy matches something it can do. In an IR spectrum, the graph shows how much light got <i>through</i>, so every absorption is a dip pointing down.</p>"
+   },
+   "examples": {
+    "sports": "A stadium sound system and a whistle are both sound, but at different pitches. Gamma rays and radio waves are both light, just at very different wavelengths and energies.",
+    "music": "Low notes have long wavelengths and high notes have short ones. Light works the same way: long-wavelength radio waves are the bass, short-wavelength gamma rays the piccolo, and the energy rises with the pitch.",
+    "food": "A microwave oven uses long-wavelength, low-energy photons that set water molecules rotating. Infrared from a toaster's coils is a bit higher in energy and sets bonds vibrating.",
+    "gaming": "Think of photons as damage packets: a gamma ray is a one-hit critical, a radio wave a tiny tick. A molecule only \"takes the hit\" if the packet matches an energy step it can climb.",
+    "health": "Hospitals use the whole spectrum: X rays for imaging bones, ultraviolet to sterilize surfaces, infrared thermometers for temperature, and radio waves in MRI.",
+    "racing": "Speed traps use radio waves (radar) or infrared lasers (lidar). Both are light; they just sit at different wavelengths and energies."
+   },
+   "visual": [
+    {
+     "type": "energy"
+    }
+   ],
+   "check": {
+    "q": "Which photon carries more energy: infrared with λ = 1.0 × 10⁻⁶ m, or an X ray with λ = 3.0 × 10⁻⁹ m?",
+    "options": [
+     {
+      "t": "The X ray",
+      "ok": true,
+      "fb": "Right. Energy goes as 1/λ, and the X ray's wavelength is over 300 times shorter."
+     },
+     {
+      "t": "The infrared photon",
+      "ok": false,
+      "fb": "Not quite. A longer wavelength means lower energy. The X ray's wavelength is much shorter."
+     },
+     {
+      "t": "They are the same; all light travels at c",
+      "ok": false,
+      "fb": "Not quite. All light has the same speed, but the energy of a photon depends on its wavelength: E = hc/λ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Bonds that vibrate",
+   "title": "Infrared spectroscopy: bonds that vibrate",
+   "text": {
+    "book": "<p>The infrared region lies just past the red end of the visible. Organic chemists use the part from 2.5 × 10⁻⁶ m to 2.5 × 10⁻⁵ m, which is usually given as a <b>wavenumber</b>, ṽ, the reciprocal of the wavelength in centimeters: ṽ (cm⁻¹) = 1/λ (cm). That range is 4000 to 400 cm⁻¹, photon energies of 48.0 to 4.80 kJ/mol. Wavenumber is proportional to energy, so the left side of an IR spectrum is the high-energy side.</p><p>That much energy cannot break a bond, but it can make one vibrate harder. Molecules are never still: bonds <b>stretch</b> and contract (symmetrically or antisymmetrically), and groups of atoms <b>bend</b> (in plane or out of plane). Vibrational energy is quantized, so a molecule absorbs IR only at frequencies that match its own vibrations, and each absorption makes that vibration larger.</p><p>Because particular bonds vibrate at particular frequencies, an IR spectrum tells you which kinds of bonds, and so which <b>functional groups</b>, a molecule contains. The 3D figure below shows computed vibrations of real molecules. Click a peak to watch the motion that causes it.</p>",
+    "plain": "<p>IR is the light just past red, which we feel as heat. Chemists label it with a <b>wavenumber</b> in cm⁻¹ (\"per centimeter\"), which is just 1 ÷ wavelength in cm. The useful range is 4000 to 400 cm⁻¹. <b>Bigger wavenumber = more energy</b>, and IR spectra put the big numbers on the left.</p><p>IR light doesn't break bonds. It makes them <b>wiggle</b> harder. Every bond is always vibrating: stretching longer and shorter, or bending side to side. A molecule soaks up IR light only when the light matches the speed of one of its wiggles.</p><p>Different bonds wiggle at different speeds, so the dips in an IR spectrum tell you which bonds, and so which <b>functional groups</b>, are present. In the 3D figure, click any dip to watch the wiggle that makes it.</p>"
+   },
+   "examples": {
+    "sports": "A trampoline has one natural bounce rate. Jump in rhythm with it and you go higher; jump out of rhythm and nothing builds. A bond absorbs IR light only when the light's frequency matches the bond's own vibration.",
+    "music": "Sing the right note near a guitar and a matching string starts to hum on its own. Bonds do that with IR light: each one picks up only the frequency it already vibrates at.",
+    "food": "A wine glass rings when tapped at its own pitch. Molecules have their own \"pitches\" too, one for each way they can vibrate, and IR light at those pitches is absorbed.",
+    "gaming": "A rhythm game only scores when you hit the beat. A bond only absorbs IR light whose frequency hits its vibration exactly.",
+    "health": "The breathalyzers used by police often work by IR absorption: the C–H and C–O bonds of ethanol in breath absorb at their own frequencies.",
+    "racing": "Every engine has a speed where the car body shakes most, because the engine's vibration matches the frame's natural frequency. Bonds absorb IR light at their own natural frequencies the same way."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "ethanol",
+     "caption": "Computed vibrations of single molecules (B3LYP/6-31G*, scaled). Click a peak or pick a mode to animate it; drag to turn the molecule."
+    }
+   ],
+   "check": {
+    "q": "Which is higher in energy: an IR absorption at 3300 cm⁻¹ or one at 1700 cm⁻¹?",
+    "options": [
+     {
+      "t": "3300 cm⁻¹",
+      "ok": true,
+      "fb": "Right. Wavenumber is proportional to energy, so the larger wavenumber is the higher energy."
+     },
+     {
+      "t": "1700 cm⁻¹",
+      "ok": false,
+      "fb": "Not quite. Unlike wavelength, wavenumber goes up with energy."
+     },
+     {
+      "t": "Neither; IR energy doesn't depend on wavenumber",
+      "ok": false,
+      "fb": "Not quite. Wavenumber is 1/λ, and photon energy is proportional to 1/λ, so energy rises with wavenumber."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Reading the regions",
+   "title": "Interpreting infrared spectra",
+   "text": {
+    "book": "<p>An IR spectrum can be read in four regions:</p><ul><li><b>4000–2500 cm⁻¹:</b> single bonds to hydrogen. N–H and O–H stretches fall at 3300–3600 cm⁻¹; C–H stretches fall near 3000 cm⁻¹.</li><li><b>2500–2000 cm⁻¹:</b> triple bonds, C≡N and C≡C.</li><li><b>2000–1500 cm⁻¹:</b> double bonds. Carbonyl (C=O) groups absorb at 1680–1750 cm⁻¹ and alkene C=C at 1640–1680 cm⁻¹.</li><li><b>Below 1500 cm⁻¹:</b> the <b>fingerprint region</b>, crowded with C–C, C–O, C–N, and C–X vibrations. It is unique to each molecule but hard to assign peak by peak.</li></ul><p>Why do bonds absorb where they do? Picture two weights on a spring. A stiffer spring (a stronger bond) vibrates faster, so triple bonds absorb above double bonds, which absorb above single bonds. Lighter weights also vibrate faster, so bonds to hydrogen absorb at higher wavenumbers than bonds between C, N, and O. Try both effects in the spring model below.</p><p>Compare 1-hexene and 1-hexyne: the alkene shows C=C at 1660 cm⁻¹ and vinylic =C–H at 3100 cm⁻¹; the alkyne shows C≡C at 2100 cm⁻¹ and ≡C–H at 3300 cm⁻¹.</p>",
+    "plain": "<p>Split an IR spectrum into four zones, reading left to right:</p><ul><li><b>4000–2500:</b> bonds to H. O–H and N–H around 3300–3600; C–H around 3000.</li><li><b>2500–2000:</b> triple bonds (C≡C, C≡N).</li><li><b>2000–1500:</b> double bonds. C=O is the big one, around 1680–1750; C=C is around 1640–1680.</li><li><b>Below 1500:</b> the <b>fingerprint region</b>. Lots of peaks, unique to each molecule, but too crowded to read one by one.</li></ul><p>Why that order? Think of a bond as two balls on a spring. A <b>stiffer spring</b> (stronger bond) bounces faster: triple > double > single. <b>Lighter balls</b> bounce faster too, so anything bonded to tiny H is up at the high end. Play with both in the spring model below.</p>"
+   },
+   "examples": {
+    "sports": "A heavy kettlebell on a bungee cord bobs slowly; a tennis ball on a stiff spring buzzes. Bonds to light H atoms, and stiff triple bonds, vibrate fastest and absorb at the highest wavenumbers.",
+    "music": "A thick, loose string plays a low note; a thin, tight string plays a high one. Bonds are the same: heavier atoms and weaker bonds vibrate lower, lighter atoms and stronger bonds higher.",
+    "food": "Jell-O wobbles slowly; a firm cracker snaps with a quick vibration. Stiffer things vibrate faster, which is why triple bonds absorb at higher wavenumbers than double or single bonds.",
+    "gaming": "In a physics engine, a spring joint with a high stiffness setting and a light object oscillates fast. That's a C–H or a C≡C bond. Lower the stiffness or add mass and it slows down.",
+    "health": "Pulse oximeters and some glucose sensors read how tissue absorbs near-infrared light; the O–H and C–H bonds in the body each absorb at their own wavelengths.",
+    "racing": "Stiff race springs make a car's suspension bounce quickly; soft road-car springs bounce slowly. A strong bond is a stiff spring, and it absorbs at a higher wavenumber."
+   },
+   "visual": [
+    {
+     "type": "spring"
+    },
+    {
+     "type": "regions"
+    },
+    {
+     "type": "compare",
+     "a": "butene",
+     "b": "butyne",
+     "caption": "Computed spectra of 1-butene and 1-butyne, smaller relatives of the textbook's 1-hexene and 1-hexyne, with the same alkene and alkyne bands."
+    },
+    {
+     "type": "worked",
+     "id": "isomers"
+    }
+   ],
+   "check": {
+    "q": "Which bond should absorb at the highest wavenumber?",
+    "options": [
+     {
+      "t": "C≡C",
+      "ok": false,
+      "fb": "Not quite. A triple bond is stiff, but carbon is heavy. A bond to hydrogen, the lightest atom, absorbs higher (around 3000–3600 cm⁻¹)."
+     },
+     {
+      "t": "O–H",
+      "ok": true,
+      "fb": "Right. Bonds to the light H atom absorb highest, here 3400–3650 cm⁻¹."
+     },
+     {
+      "t": "C–O",
+      "ok": false,
+      "fb": "Not quite. C–O is a single bond between two heavy atoms, so it absorbs low, in the fingerprint region (about 1050–1150 cm⁻¹)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Functional groups",
+   "title": "IR spectra of common functional groups",
+   "text": {
+    "book": "<p><b>Alkanes</b> show C–H stretches at 2850–2960 cm⁻¹ and C–C bands at 800–1300 cm⁻¹; almost every organic molecule has them. <b>Alkenes</b> add a vinylic =C–H stretch at 3020–3100 cm⁻¹ and a C=C stretch near 1650 cm⁻¹. <b>Alkynes</b> show C≡C at 2100–2260 cm⁻¹, and a terminal alkyne adds a strong, sharp ≡C–H stretch at 3300 cm⁻¹. <b>Aromatic</b> rings show a weak C–H stretch near 3030 cm⁻¹ and ring absorptions at 1450–1600 cm⁻¹.</p><p><b>Alcohols</b> have a strong O–H stretch at 3400–3650 cm⁻¹, made broad by hydrogen bonding. <b>Amines</b> absorb at 3300–3500 cm⁻¹; their N–H bands are sharper and weaker than O–H. A primary amine (R–NH₂) shows two bands, from symmetric and antisymmetric stretching, and a secondary amine (R₂NH) shows one.</p><p><b>Carbonyl</b> C=O stretches are sharp and intense, at 1670–1780 cm⁻¹, and their exact position helps tell carbonyl compounds apart: saturated aldehydes about 1730 cm⁻¹ (plus weak aldehyde C–H bands at 2750 and 2850 cm⁻¹), saturated ketones and six-membered cyclic ketones 1715 cm⁻¹, saturated esters 1735 cm⁻¹. Conjugation with a C=C or an aromatic ring lowers the C=O by 20–30 cm⁻¹ (an aldehyde moves to 1705 cm⁻¹). Ring strain raises it: cyclopentanone absorbs at 1750 cm⁻¹ and cyclobutanone at 1780 cm⁻¹.</p><p>Absent peaks matter too: no band near 3400 cm⁻¹ rules out an alcohol, and no band at 3300 cm⁻¹ rules out a terminal alkyne.</p>",
+    "plain": "<p>Here are the peaks worth memorizing:</p><ul><li><b>C–H</b> just under 3000: nearly every organic compound has it, so it tells you little.</li><li><b>C=C</b> near 1650 plus =C–H just over 3000: an alkene. <b>C≡C</b> near 2100–2260: an alkyne; a sharp ≡C–H at 3300 means the triple bond is at the end of the chain.</li><li><b>O–H</b> at 3400–3650, big and broad: an alcohol. It's broad because hydrogen bonds tug on it.</li><li><b>N–H</b> at 3300–3500, sharper and smaller: an amine. Two prongs = NH₂ (primary); one = NH (secondary).</li><li><b>C=O</b> at 1670–1780, tall and sharp: the easiest peak in IR. Ketone ~1715, aldehyde ~1730 (look for small extra peaks at 2750 and 2850), ester ~1735.</li></ul><p>Two shifts for the C=O: next to a C=C or a benzene ring it drops about 20–30; squeezed into a small ring it rises (5-ring 1750, 4-ring 1780). And a missing peak is evidence too: no peak near 3400 means no alcohol.</p>"
+   },
+   "examples": {
+    "sports": "Scouts learn to spot a player's signature move from the stands. Chemists spot functional groups by their signature peaks: the tall, sharp C=O near 1715 cm⁻¹ is the easiest one to see.",
+    "music": "You can name an instrument from a few notes because each has its own sound. Each functional group has its own IR 'sound': the broad O–H, the two-pronged NH₂, the sharp C=O.",
+    "food": "Food labs use IR analyzers to measure fat, protein, and water in milk and grain: the C=O of fats, the amide bands of proteins, and the O–H of water each absorb at their own wavenumbers.",
+    "gaming": "Like learning enemy tells: a broad dip near 3400 is an alcohol, a sharp spike at 3300 a terminal alkyne, a tall spike near 1715 a ketone.",
+    "health": "Hospital labs use IR to analyze kidney stones; the peaks tell calcium oxalate from uric acid or other types, which guides treatment.",
+    "racing": "Mechanics can tell a misfire from a bad bearing by the sound. Chemists tell an alcohol from an amine from a ketone by where the dips fall."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "acetone",
+     "caption": "Pick a molecule in the figure to see its computed spectrum: alcohols, amines, aldehydes, ketones, esters, and rings of different sizes."
+    },
+    {
+     "type": "goto",
+     "label": "Primary vs secondary amine: ethylamine",
+     "view": "ethylamine"
+    },
+    {
+     "type": "goto",
+     "label": "Ring strain: cyclobutanone",
+     "view": "cyclobutanone"
+    },
+    {
+     "type": "goto",
+     "label": "Conjugation: benzaldehyde",
+     "view": "benzaldehyde"
+    },
+    {
+     "type": "table"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "group",
+      "region",
+      "isomer",
+      "energy"
+     ],
+     "title": "Practice: reading IR peaks"
+    }
+   ],
+   "check": {
+    "q": "An unknown shows a strong, sharp peak at 1715 cm⁻¹ and no peaks at 2750 or 3400 cm⁻¹. What is it most likely?",
+    "options": [
+     {
+      "t": "A ketone",
+      "ok": true,
+      "fb": "Right. A C=O at 1715 cm⁻¹ with no aldehyde C–H (2750 cm⁻¹) and no O–H (3400 cm⁻¹) points to a ketone."
+     },
+     {
+      "t": "An aldehyde",
+      "ok": false,
+      "fb": "Not quite. An aldehyde would also show its weak C–H band at 2750 cm⁻¹, and its C=O is usually near 1730 cm⁻¹."
+     },
+     {
+      "t": "An alcohol",
+      "ok": false,
+      "fb": "Not quite. An alcohol would show a broad O–H near 3400 cm⁻¹ and has no C=O."
+     }
+    ]
+   }
+  }
+ ],
+ "worked": {
+  "isomers": {
+   "title": "Worked example: two isomers, C₃H₆O",
+   "steps": [
+    {
+     "text": "<b>Question.</b> Acetone (CH₃COCH₃) and 2-propen-1-ol (H₂C=CHCH₂OH) are isomers, both C₃H₆O. How would IR tell them apart?",
+     "mols": [
+      "acetone",
+      "allylalc"
+     ]
+    },
+    {
+     "text": "<b>Step 1. List each one's functional groups.</b> Acetone is a ketone: it has a C=O. 2-Propen-1-ol has a C=C and an O–H, and no C=O.",
+     "mols": [
+      "acetone",
+      "allylalc"
+     ]
+    },
+    {
+     "text": "<b>Step 2. Look up where each group absorbs.</b> Ketone C=O: strong, 1715 cm⁻¹. Alcohol O–H: strong and broad, 3400–3650 cm⁻¹. Alkene C=C: 1640–1680 cm⁻¹.",
+     "mols": []
+    },
+    {
+     "text": "<b>Answer.</b> Acetone shows a strong C=O at 1715 cm⁻¹ and no O–H. 2-Propen-1-ol shows an O–H near 3500 cm⁻¹ and a C=C at 1660 cm⁻¹, and no C=O. The computed spectra below show the same difference; their bands sit a little higher than the textbook's because they are for single gas-phase molecules.",
+     "mols": [],
+     "goto": "allylalc",
+     "compare": [
+      "acetone",
+      "allylalc"
+     ]
+    }
+   ]
+  }
+ },
+ "irtable": [
+  [
+   "Alkane",
+   "C–H",
+   "2850–2960",
+   "Medium"
+  ],
+  [
+   "Alkene",
+   "=C–H",
+   "3020–3100",
+   "Medium"
+  ],
+  [
+   "Alkene",
+   "C=C",
+   "1640–1680",
+   "Medium"
+  ],
+  [
+   "Alkyne",
+   "≡C–H",
+   "3300",
+   "Strong"
+  ],
+  [
+   "Alkyne",
+   "C≡C",
+   "2100–2260",
+   "Medium"
+  ],
+  [
+   "Alkyl halide",
+   "C–Cl",
+   "600–800",
+   "Strong"
+  ],
+  [
+   "Alkyl halide",
+   "C–Br",
+   "500–600",
+   "Strong"
+  ],
+  [
+   "Alcohol",
+   "O–H",
+   "3400–3650",
+   "Strong, broad"
+  ],
+  [
+   "Alcohol",
+   "C–O",
+   "1050–1150",
+   "Strong"
+  ],
+  [
+   "Arene",
+   "C–H",
+   "3030",
+   "Weak"
+  ],
+  [
+   "Aromatic ring",
+   "ring",
+   "1660–2000",
+   "Weak"
+  ],
+  [
+   "Aromatic ring",
+   "ring",
+   "1450–1600",
+   "Medium"
+  ],
+  [
+   "Amine",
+   "N–H",
+   "3300–3500",
+   "Medium"
+  ],
+  [
+   "Amine",
+   "C–N",
+   "1030–1230",
+   "Medium"
+  ],
+  [
+   "Carbonyl compound",
+   "C=O",
+   "1670–1780",
+   "Strong"
+  ],
+  [
+   "Aldehyde",
+   "C=O",
+   "1730",
+   "Strong"
+  ],
+  [
+   "Ketone",
+   "C=O",
+   "1715",
+   "Strong"
+  ],
+  [
+   "Ester",
+   "C=O",
+   "1735",
+   "Strong"
+  ],
+  [
+   "Amide",
+   "C=O",
+   "1690",
+   "Strong"
+  ],
+  [
+   "Carboxylic acid",
+   "C=O",
+   "1710",
+   "Strong"
+  ],
+  [
+   "Carboxylic acid",
+   "O–H",
+   "2500–3100",
+   "Strong, broad"
+  ],
+  [
+   "Nitrile",
+   "C≡N",
+   "2210–2260",
+   "Medium"
+  ],
+  [
+   "Nitro",
+   "NO₂",
+   "1540",
+   "Strong"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Which has the higher energy per photon?",
+   "options": [
+    "Green light, ν = 5 × 10¹⁴ Hz",
+    "FM radio, ν = 1.015 × 10⁸ Hz",
+    "They are equal",
+    "It depends on the intensity"
+   ],
+   "a": 0,
+   "why": "Photon energy is E = hν, so the higher frequency (green light) carries more energy.",
+   "part": "p1"
+  },
+  {
+   "q": "In an IR spectrum, a dip means:",
+   "options": [
+    "Radiation at that wavenumber was absorbed",
+    "The molecule emitted light",
+    "A bond broke",
+    "The sample is missing that bond"
+   ],
+   "a": 0,
+   "why": "The vertical axis is percent transmittance; less light getting through means absorption.",
+   "part": "p1"
+  },
+  {
+   "q": "The wavenumber ṽ is:",
+   "options": [
+    "1/λ, with λ in cm",
+    "λ × ν",
+    "The frequency in Hz",
+    "The energy in kJ/mol"
+   ],
+   "a": 0,
+   "why": "ṽ (cm⁻¹) = 1/λ (cm). It is proportional to frequency and to energy.",
+   "part": "p2"
+  },
+  {
+   "q": "IR radiation makes bonds:",
+   "options": [
+    "Vibrate with larger amplitude",
+    "Break",
+    "Lose electrons",
+    "Flip their nuclear spins"
+   ],
+   "a": 0,
+   "why": "IR photons (4.80–48.0 kJ/mol) are too weak to break bonds; they excite vibrations.",
+   "part": "p2"
+  },
+  {
+   "q": "Which region holds triple-bond stretches?",
+   "options": [
+    "2500–2000 cm⁻¹",
+    "4000–2500 cm⁻¹",
+    "2000–1500 cm⁻¹",
+    "Below 1500 cm⁻¹"
+   ],
+   "a": 0,
+   "why": "C≡C and C≡N absorb at 2500–2000 cm⁻¹.",
+   "part": "p3"
+  },
+  {
+   "q": "Why do C–H, N–H, and O–H stretches absorb at high wavenumbers?",
+   "options": [
+    "Hydrogen is very light",
+    "They are double bonds",
+    "They are weak bonds",
+    "They are polar"
+   ],
+   "a": 0,
+   "why": "A light atom on the spring vibrates faster, so bonds to H absorb at higher wavenumbers.",
+   "part": "p3"
+  },
+  {
+   "q": "Below 1500 cm⁻¹ is called the:",
+   "options": [
+    "Fingerprint region",
+    "Functional group region",
+    "Carbonyl region",
+    "Triple-bond region"
+   ],
+   "a": 0,
+   "why": "The fingerprint region is unique to each molecule but crowded with C–C, C–O, C–N, and C–X bands.",
+   "part": "p3"
+  },
+  {
+   "q": "A terminal alkyne is identified by:",
+   "options": [
+    "A sharp ≡C–H stretch at 3300 cm⁻¹",
+    "A broad band at 3400 cm⁻¹",
+    "A strong band at 1715 cm⁻¹",
+    "Two bands near 3400 cm⁻¹"
+   ],
+   "a": 0,
+   "why": "Terminal alkynes show a strong, sharp ≡C–H stretch at 3300 cm⁻¹ and C≡C at 2100–2260 cm⁻¹.",
+   "part": "p4"
+  },
+  {
+   "q": "A primary amine, R–NH₂, shows in the 3300–3500 cm⁻¹ region:",
+   "options": [
+    "Two N–H bands",
+    "One N–H band",
+    "No band",
+    "One broad band like O–H"
+   ],
+   "a": 0,
+   "why": "The NH₂ group stretches symmetrically and antisymmetrically, giving two bands.",
+   "part": "p4"
+  },
+  {
+   "q": "Why is an alcohol's O–H band broad?",
+   "options": [
+    "Hydrogen bonding",
+    "Ring strain",
+    "Conjugation",
+    "The C–O bond"
+   ],
+   "a": 0,
+   "why": "Hydrogen bonds between molecules spread the O–H stretch over a range of wavenumbers.",
+   "part": "p4"
+  },
+  {
+   "q": "Which C=O absorbs at the highest wavenumber?",
+   "options": [
+    "Cyclobutanone (1780 cm⁻¹)",
+    "Cyclopentanone",
+    "Cyclohexanone",
+    "Acetone"
+   ],
+   "a": 0,
+   "why": "Ring strain raises the C=O stretch: four-membered 1780, five-membered 1750, six-membered and open-chain 1715 cm⁻¹.",
+   "part": "p4"
+  },
+  {
+   "q": "Conjugating an aldehyde's C=O with a benzene ring moves its stretch:",
+   "options": [
+    "Lower, from about 1730 to 1705 cm⁻¹",
+    "Higher, to about 1780 cm⁻¹",
+    "Into the fingerprint region",
+    "It doesn't change"
+   ],
+   "a": 0,
+   "why": "Conjugation weakens the C=O slightly and lowers its stretch by 20–30 cm⁻¹.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Light carries energy",
+   "body": "E = hν = hc/λ. Shorter wavelength means {{higher|more}} energy.",
+   "say": "Light carries energy in packets called photons. The energy is h times nu, or h c over lambda. So the shorter the wavelength, the higher the energy."
+  },
+  {
+   "title": "Absorption spectra",
+   "body": "A molecule absorbs only photons whose energy {{matches}} a change it can make. In IR, each absorption is a {{dip}} in transmittance.",
+   "say": "A molecule absorbs only photons whose energy matches a change it can make. An IR spectrum plots percent transmittance, so every absorption shows up as a dip."
+  },
+  {
+   "title": "Wavenumbers",
+   "body": "IR uses wavenumbers: ṽ = 1/λ in cm, from 4000 to {{400}} cm⁻¹. Bigger wavenumber means {{higher|more}} energy.",
+   "say": "IR spectra use wavenumbers, one over the wavelength in centimeters, from four thousand down to four hundred inverse centimeters. Bigger wavenumber means higher energy."
+  },
+  {
+   "title": "Bonds vibrate",
+   "body": "IR makes bonds {{stretch|vibrate}} and {{bend}} harder; it doesn't break them.",
+   "say": "Infrared light doesn't break bonds. It makes them stretch and bend with larger amplitude, but only at the frequencies they already vibrate at."
+  },
+  {
+   "title": "Four regions",
+   "body": "Bonds to H: 4000–{{2500}}. Triple bonds: 2500–2000. Double bonds: 2000–{{1500}}. Below 1500: the {{fingerprint}} region.",
+   "say": "Read an IR spectrum in four regions. Bonds to hydrogen from four thousand to twenty-five hundred. Triple bonds from twenty-five hundred to two thousand. Double bonds from two thousand to fifteen hundred. And below fifteen hundred, the fingerprint region."
+  },
+  {
+   "title": "Balls on springs",
+   "body": "Stronger bonds and {{lighter}} atoms vibrate faster, so they absorb at {{higher}} wavenumbers.",
+   "say": "Think of a bond as two balls on a spring. A stiffer spring, or lighter balls, means a faster vibration and a higher wavenumber."
+  },
+  {
+   "title": "O–H and N–H",
+   "body": "Alcohol O–H: {{broad}}, 3400–3650 cm⁻¹. Primary amine N–H: {{two}} bands; secondary: one.",
+   "say": "An alcohol's O H stretch is strong and broad, from about thirty-four hundred to thirty-six fifty. Amines absorb in the same area but sharper. A primary amine shows two bands, a secondary amine one."
+  },
+  {
+   "title": "The carbonyl",
+   "body": "C=O: strong and sharp, 1670–1780 cm⁻¹. Ketone {{1715}}, aldehyde 1730, ester {{1735}}. Conjugation lowers it; ring {{strain}} raises it.",
+   "say": "The carbonyl stretch is the easiest peak to spot: strong and sharp between sixteen seventy and seventeen eighty. Ketones near seventeen fifteen, aldehydes seventeen thirty, esters seventeen thirty-five. Conjugation lowers it, and ring strain raises it."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "I see a huge dip near three thousand. Does that tell me the functional group?"
+  },
+  {
+   "who": "T",
+   "text": "Not much, honestly. That's C–H stretching, and almost every organic molecule has C–H bonds. Look past it."
+  },
+  {
+   "who": "S",
+   "text": "Okay. Then what should I look for first?"
+  },
+  {
+   "who": "T",
+   "text": "Start with the big three. Is there a broad dip around thirty-four hundred? That's an O–H. Is there a tall, sharp one near seventeen hundred? That's a carbonyl. And anything between two thousand and twenty-five hundred is a triple bond."
+  },
+  {
+   "who": "S",
+   "text": "Why are the bonds to hydrogen all way out on the left?"
+  },
+  {
+   "who": "T",
+   "text": "Picture two balls on a spring. Hydrogen is a tiny ball, so the spring bounces fast. Fast vibration means high frequency, and high frequency means a big wavenumber."
+  },
+  {
+   "who": "S",
+   "text": "And triple bonds are next because they're stiff springs."
+  },
+  {
+   "who": "T",
+   "text": "Exactly. Stiffer spring, faster bounce. Triple bonds beat double bonds, and double bonds beat single bonds."
+  },
+  {
+   "who": "S",
+   "text": "How do I tell an alcohol from an amine? They're both around thirty-three to thirty-four hundred."
+  },
+  {
+   "who": "T",
+   "text": "Shape. An alcohol's O–H is broad and strong because of hydrogen bonding. An amine's N–H is sharper and weaker. And a primary amine, with an NH two, gives you two prongs."
+  },
+  {
+   "who": "S",
+   "text": "What about the carbonyl? Ketone, aldehyde, ester, they're all near seventeen hundred."
+  },
+  {
+   "who": "T",
+   "text": "Close, but not identical. Ketone about seventeen fifteen, aldehyde seventeen thirty, ester seventeen thirty-five. An aldehyde also has two little C–H peaks at twenty-seven fifty and twenty-eight fifty."
+  },
+  {
+   "who": "S",
+   "text": "And the fingerprint region?"
+  },
+  {
+   "who": "T",
+   "text": "It's unique to each molecule, so it's great for matching a known spectrum. But don't try to assign every peak there. Now go open the 3D figure and click the carbonyl peak of acetone. Watch that bond stretch."
+  }
+ ],
+ "mindmap": {
+  "label": "IR spectroscopy",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Light",
+    "part": "p1",
+    "children": [
+     {
+      "label": "E = hν = hc/λ",
+      "part": "p1"
+     },
+     {
+      "label": "Dips = absorption",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Vibrations",
+    "part": "p2",
+    "children": [
+     {
+      "label": "ṽ = 1/λ (cm⁻¹)",
+      "part": "p2"
+     },
+     {
+      "label": "Stretch and bend",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Regions",
+    "part": "p3",
+    "children": [
+     {
+      "label": "X–H: 4000–2500",
+      "part": "p3"
+     },
+     {
+      "label": "Triple: 2500–2000",
+      "part": "p3"
+     },
+     {
+      "label": "Double: 2000–1500",
+      "part": "p3"
+     },
+     {
+      "label": "Fingerprint < 1500",
+      "part": "p3"
+     },
+     {
+      "label": "Spring: stiffer, lighter = higher",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Functional groups",
+    "part": "p4",
+    "children": [
+     {
+      "label": "O–H broad, 3400–3650",
+      "part": "p4"
+     },
+     {
+      "label": "NH₂ two bands, NH one",
+      "part": "p4"
+     },
+     {
+      "label": "≡C–H sharp, 3300",
+      "part": "p4"
+     },
+     {
+      "label": "C=O 1670–1780",
+      "part": "p4"
+     },
+     {
+      "label": "Conjugation ↓, ring strain ↑",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

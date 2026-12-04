@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molecular Vibrations and IR Spectra Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*SHARED_CSS*/
+.side select { font: 500 14px var(--font-ui); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; width: 100%; }
+.modename { font-size: 17px; font-weight: 600; margin: 0; }
+.modelist { display: flex; flex-direction: column; gap: 3px; max-height: 236px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; padding: 4px; }
+.modelist button { display: grid; grid-template-columns: 4.6em 1fr auto; gap: 8px; align-items: center; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 3px 6px; cursor: pointer; color: var(--ink); font: 400 13px var(--font-ui); }
+.modelist button:hover { border-color: var(--accent); }
+.modelist button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.modelist .w { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.modelist .bar { height: 6px; border-radius: 3px; background: currentColor; opacity: .55; justify-self: end; }
+.modelist button.weak { color: var(--muted); }
+.note { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.45; }
+.note b { color: var(--ink); font-weight: 500; }
+.specwrap { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 10px; }
+.specwrap svg { width: 100%; height: auto; display: block; }
+.ir .ax { stroke: var(--muted); stroke-width: 1.2; }
+.ir .grid { stroke: var(--line); stroke-width: 1; }
+.ir .trace { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.ir .stick { stroke: var(--accent); stroke-width: 1.4; opacity: .55; }
+.ir .sel { stroke: var(--spin-a); stroke-width: 2.4; }
+.ir .hit { fill: transparent; cursor: pointer; }
+.ir .hit:hover + .stick, .ir .hit:focus + .stick { opacity: 1; stroke-width: 2.4; }
+.ir text { font: 11.5px var(--font-num); fill: var(--muted); }
+.ir .ttl { font: 12px var(--font-ui); fill: var(--muted); }
+.ir .reg { font: 500 11.5px var(--font-ui); fill: var(--muted); }
+.ir .regline { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.ir .lab { font: 500 12px var(--font-ui); fill: var(--spin-a); }
+.speclegend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.speclegend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1>Molecular vibrations and IR spectra, computed</h1>
+    <span class="where">Live figure for Sections 12.6–12.8: infrared spectroscopy</span>
+  </header>
+
+  <div class="body">
+    <div class="stagewrap" id="stage">
+      <canvas id="gl" aria-label="Rotatable three-dimensional model of the chosen molecule, moving in the chosen vibration. The panel beside it names the vibration and its wavenumber." role="img"></canvas>
+      <div class="nogl" id="nogl">This figure needs WebGL, which this browser has turned off. The panel and spectrum still give every value.</div>
+      <div class="hint" id="hint">Drag to rotate</div>
+      <div class="stagetools">
+        <button type="button" id="pause">Pause</button>
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <section class="pane on">
+        <label for="mol" class="note">Molecule</label>
+        <select id="mol"></select>
+        <div>
+          <h2 style="margin-bottom:4px">Vibration shown</h2>
+          <p class="modename" id="mname"></p>
+        </div>
+        <div class="readout">
+          <div><div class="k">Computed wavenumber</div><div class="v" id="mfreq"></div><div class="s">scaled by 0.9614</div></div>
+          <div><div class="k">Computed IR intensity</div><div class="v" id="mint"></div><div class="s" id="mstr"></div></div>
+        </div>
+        <p class="note" id="mtext"></p>
+        <h2>All vibrations (click one)</h2>
+        <div class="modelist" id="modes" role="group" aria-label="Vibrations of this molecule"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="specwrap">
+    <div id="spec"></div>
+    <div class="speclegend"><span><i style="background:var(--ink)"></i>computed spectrum (% transmittance)</span><span><i style="background:var(--accent)"></i>one line per vibration: click to animate</span><span><i style="background:var(--spin-a)"></i>vibration shown</span></div>
+  </div>
+
+  <p class="caption"><b>Live figure.</b> <span id="caption"></span> Each line under the spectrum is one way the molecule can vibrate; its height is how strongly that vibration absorbs IR light. Click a line, or a vibration in the list, to watch the atoms move. The motion is exaggerated so it can be seen.</p>
+
+  <p class="caption"><b>Why the numbers differ a little from the book.</b> These spectra are for one molecule in the gas phase. The textbook's values come from real samples, usually liquids. Hydrogen bonding in a liquid broadens an O–H or N–H band and moves it about 200–300 cm<sup>&minus;1</sup> lower, so a computed alcohol O–H is sharp and near 3650 cm<sup>&minus;1</sup>. Computed C=O bands also come out 20–40 cm<sup>&minus;1</sup> above the textbook values. The patterns, which region each bond falls in and how the bands shift from one molecule to another, are what to look for.</p>
+
+  <details>
+    <summary>How this was computed</summary>
+    <p>Each molecule started from the lowest-energy of ten RDKit conformers (MMFF). Geometries were optimized and harmonic vibrational frequencies computed with B3LYP/6-31G* in PySCF, from the analytic Hessian. Wavenumbers are scaled by 0.9614, the standard factor for this method (Scott and Radom, <i>J. Phys. Chem.</i> 1996, 100, 16502). IR intensities come from the change in the computed dipole moment along each normal coordinate (central differences, step 0.02&nbsp;&#8491;&nbsp;amu<sup>1/2</sup>). The spectrum is drawn with a Lorentzian line 16&nbsp;cm<sup>&minus;1</sup> wide for every band. Vibration names were assigned automatically from how much each bond stretches in the motion; low-wavenumber motions are usually mixtures and are named only roughly.</p>
+  </details>
+
+  <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+
+  <p class="credit">An original companion figure for Sections 12.6–12.8 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), which is free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
+</main>
+
+<script id="vib-data" type="application/json">/*DATA:vib_data.json*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/*SHARED_JS*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("vib-data").textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var BY = {}; DATA.mols.forEach(function (m) { BY[m.key] = m; });
+  var state = { key: DATA.mols[0].key, mode: null, paused: false };
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (REDUCED) state.paused = true;
+
+  // A page that embeds this figure can open it on a molecule (?view=acetone&mode=12)
+  // or switch later with postMessage({ type: "live-figure-view", view: "ethanol" }).
+  function applyView(v, mode) {
+    if (BY[v]) { state.key = v; state.mode = null; }
+    if (mode != null && !isNaN(mode) && BY[state.key] && mode >= 0 && mode < BY[state.key].freq.length) state.mode = mode;
+  }
+  try { var q = new URLSearchParams(window.location.search); applyView(q.get("view"), q.get("mode") == null ? null : parseInt(q.get("mode"), 10)); } catch (e) {}
+
+  // ---------- panel ----------
+  var groups = {};
+  DATA.mols.forEach(function (m) { (groups[m.group] = groups[m.group] || []).push(m); });
+  DATA.groups.forEach(function (g) {
+    var og = document.createElement("optgroup"); og.label = g;
+    (groups[g] || []).forEach(function (m) { var o = document.createElement("option"); o.value = m.key; o.textContent = m.name; og.appendChild(o); });
+    $("mol").appendChild(og);
+  });
+  $("mol").addEventListener("change", function () { state.key = $("mol").value; state.mode = null; update(); });
+  function strength(i) { return i >= 100 ? "strong" : i >= 25 ? "medium" : i >= 5 ? "weak" : "very weak, hard to see"; }
+  function fmt(n) { return String(Math.round(n)); }
+  function defaultMode(m) { return m.focus != null ? m.focus : m.intensity.indexOf(Math.max.apply(null, m.intensity)); }
+  function syncPanel() {
+    var m = BY[state.key]; if (state.mode == null) state.mode = defaultMode(m);
+    var k = state.mode;
+    $("mol").value = m.key;
+    $("mname").textContent = m.labels[k];
+    $("mfreq").textContent = fmt(m.freq[k]) + " cm⁻¹";
+    $("mint").textContent = (m.intensity[k] < 10 ? m.intensity[k].toFixed(1) : fmt(m.intensity[k])) + " km/mol";
+    $("mstr").textContent = strength(m.intensity[k]);
+    $("mtext").innerHTML = (m.modeNotes && m.modeNotes[k]) || m.note || "";
+    $("caption").innerHTML = "Computed infrared spectrum and vibrations of " + m.name + ".";
+    var host = $("modes"); host.innerHTML = "";
+    var top = Math.max.apply(null, m.intensity);
+    m.freq.map(function (f, i) { return i; }).sort(function (a, b) { return m.freq[b] - m.freq[a]; }).forEach(function (i) {
+      var b = document.createElement("button"); b.type = "button";
+      b.className = m.intensity[i] < 5 ? "weak" : "";
+      b.setAttribute("aria-pressed", String(i === k));
+      b.innerHTML = '<span class="w">' + fmt(m.freq[i]) + '</span><span>' + m.labels[i] + '</span><span class="bar" style="width:' + Math.max(2, Math.round(40 * Math.sqrt(m.intensity[i] / top))) + 'px"></span>';
+      b.setAttribute("aria-label", fmt(m.freq[i]) + " per centimeter, " + m.labels[i] + ", " + strength(m.intensity[i]));
+      b.addEventListener("click", function () { state.mode = i; update(); });
+      host.appendChild(b);
+      if (i === k) setTimeout(function () { b.scrollIntoView({ block: "nearest" }); }, 0);
+    });
+    drawSpectrum();
+  }
+
+  // ---------- spectrum ----------
+  var W = 960, H = 250, L = 46, R = 14, T = 30, B = 36, PW = W - L - R, PH = H - T - B, X0 = 4000, X1 = 400;
+  function X(v) { return L + (X0 - v) / (X0 - X1) * PW; }
+  function transmittance(m) {
+    var g = 8, pts = [], amax = 0, A = [];
+    for (var v = X0; v >= X1; v -= 2) {
+      var a = 0;
+      for (var k = 0; k < m.freq.length; k++) { var d = v - m.freq[k]; a += m.intensity[k] * g * g / (d * d + g * g); }
+      A.push([v, a]); if (a > amax) amax = a;
+    }
+    // strongest band dips to 8 % transmittance
+    var s = Math.log10(100 / 8) / amax;
+    A.forEach(function (p) { pts.push([p[0], 100 * Math.pow(10, -s * p[1])]); });
+    return pts;
+  }
+  function drawSpectrum() {
+    var m = BY[state.key], k = state.mode, Y = function (t) { return T + PH - t / 100 * PH; }, s = "";
+    [0, 50, 100].forEach(function (t) { s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/><text x="' + (L - 6) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + t + "</text>"; });
+    [[4000, 2500, "bonds to H"], [2500, 2000, "triple"], [2000, 1500, "double"], [1500, 400, "fingerprint region"]].forEach(function (r) {
+      s += '<line class="regline" x1="' + X(r[1]) + '" x2="' + X(r[1]) + '" y1="' + (T - 14) + '" y2="' + (T + PH) + '"/>';
+      s += '<text class="reg" x="' + ((X(r[0]) + X(r[1])) / 2) + '" y="' + (T - 18) + '" text-anchor="middle">' + r[2] + "</text>";
+    });
+    s += '<line class="ax" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+    for (var v = 4000; v >= 500; v -= 500) s += '<line class="ax" x1="' + X(v) + '" x2="' + X(v) + '" y1="' + Y(0) + '" y2="' + (Y(0) + 4) + '"/><text x="' + X(v) + '" y="' + (Y(0) + 16) + '" text-anchor="middle">' + v + "</text>";
+    s += '<text class="ttl" x="' + (L + PW / 2) + '" y="' + (H - 3) + '" text-anchor="middle">wavenumber (cm⁻¹)</text>';
+    s += '<text class="ttl" x="12" y="' + (T + PH / 2) + '" text-anchor="middle" transform="rotate(-90 12 ' + (T + PH / 2) + ')">transmittance (%)</text>';
+    var top = Math.max.apply(null, m.intensity);
+    m.freq.forEach(function (f, i) {
+      if (f < X1 || f > X0) return;
+      var h = 6 + 46 * Math.sqrt(m.intensity[i] / top);
+      s += '<rect class="hit" tabindex="0" role="button" aria-label="' + fmt(f) + ' per centimeter, ' + m.labels[i] + '" data-i="' + i + '" x="' + (X(f) - 5) + '" y="' + (T + PH - h - 4) + '" width="10" height="' + (h + 8) + '"/>';
+      s += '<line class="stick' + (i === k ? " sel" : "") + '" x1="' + X(f) + '" x2="' + X(f) + '" y1="' + (T + PH) + '" y2="' + (T + PH - h) + '"/>';
+    });
+    var pts = transmittance(m);
+    s += '<path class="trace" d="M' + pts.map(function (p) { return X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" L") + '"/>';
+    var fx = X(m.freq[k]), lab = fmt(m.freq[k]) + " cm⁻¹";
+    s += '<text class="lab" x="' + Math.min(W - R - 4, Math.max(L + 4, fx)) + '" y="' + (T - 3) + '" text-anchor="' + (fx > W - 90 ? "end" : fx < L + 90 ? "start" : "middle") + '">' + lab + "</text>";
+    $("spec").innerHTML = '<svg class="ir" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Computed IR spectrum of ' + m.name + '">' + s + "</svg>";
+    Array.prototype.forEach.call($("spec").querySelectorAll(".hit"), function (r) {
+      var go = function () { state.mode = Number(r.getAttribute("data-i")); update(); };
+      r.addEventListener("click", go);
+      r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+  }
+
+  var sync3d = function () {};
+  function update() { syncPanel(); sync3d(); }
+  $("pause").addEventListener("click", function () { state.paused = !state.paused; $("pause").textContent = state.paused ? "Play" : "Pause"; });
+  if (state.paused) $("pause").textContent = "Play";
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.type !== "live-figure-view") return;
+    applyView(d.view, d.mode); update();
+  });
+  update();
+
+  // ---------- 3D ----------
+  var st = LiveFigure.stage({ stage: $("stage"), canvas: $("gl"), home: [0, -14, 2.2], target: [0, 0, 0], fov: 32, fovNarrow: 44 });
+  if (!st) return;
+  var group = null, atoms = [], sticks = [], base = [], disp = [];
+  var up = new THREE.Vector3(0, 1, 0), tmp = new THREE.Vector3();
+  function placeStick(mesh, a, b) {
+    tmp.subVectors(b, a); var len = tmp.length();
+    mesh.position.copy(a).addScaledVector(tmp, 0.5);
+    mesh.scale.set(1, len, 1);
+    mesh.quaternion.setFromUnitVectors(up, tmp.normalize());
+  }
+  var stickGeo = new THREE.CylinderGeometry(0.075, 0.075, 1, 18, 1, true);
+  function build() {
+    var m = BY[state.key];
+    if (group) st.scene.remove(group);
+    group = new THREE.Group(); atoms = []; sticks = []; base = [];
+    m.atoms.forEach(function (a) {
+      var el = LiveFigure.ELEMENT[a.el] || { r: 0.3 };
+      var mat = a.el === "C" || a.el === "H" ? st.mats[a.el] : new THREE.MeshStandardMaterial({ roughness: 0.5, color: el.color || "#888" });
+      var s = new THREE.Mesh(new THREE.SphereGeometry(el.r, 32, 22), mat);
+      var p = new THREE.Vector3().fromArray(a.xyz); s.position.copy(p); base.push(p.clone());
+      group.add(s); atoms.push(s);
+    });
+    m.bonds.forEach(function (b) {
+      var order = Math.round(b[2] * 2) / 2, n = order >= 3 ? 3 : order >= 2 ? 2 : 1, list = [];
+      for (var j = 0; j < n; j++) { var c = new THREE.Mesh(stickGeo, st.mats.bond); group.add(c); list.push(c); }
+      sticks.push({ i: b[0], j: b[1], meshes: list });
+    });
+    st.scene.add(group);
+    var ext = 0; base.forEach(function (p) { ext = Math.max(ext, p.length()); });
+    var dist = Math.max(9, (ext + 0.7) * 3.9);
+    st.camera.position.set(0, -dist, dist * 0.16); st.controls.target.set(0, 0, 0);
+    built = m.key;
+  }
+  var built = null, off = new THREE.Vector3(), side = new THREE.Vector3(), view = new THREE.Vector3();
+  function pose(t) {
+    var m = BY[state.key], d = m.modes[state.mode], amp = 0.32 * Math.sin(t);
+    for (var i = 0; i < atoms.length; i++) atoms[i].position.set(base[i].x + amp * d[i][0], base[i].y + amp * d[i][1], base[i].z + amp * d[i][2]);
+    view.subVectors(st.camera.position, st.controls.target).normalize();
+    sticks.forEach(function (s) {
+      var a = atoms[s.i].position, b = atoms[s.j].position;
+      if (s.meshes.length === 1) { placeStick(s.meshes[0], a, b); return; }
+      off.subVectors(b, a); side.crossVectors(off, view).normalize().multiplyScalar(s.meshes.length === 2 ? 0.075 : 0.11);
+      s.meshes.forEach(function (mesh, j) {
+        var f = s.meshes.length === 2 ? (j ? 1 : -1) : (j - 1);
+        placeStick(mesh, a.clone().addScaledVector(side, f), b.clone().addScaledVector(side, f));
+        mesh.scale.x = mesh.scale.z = 0.62;
+      });
+    });
+  }
+  sync3d = function () { if (built !== state.key) build(); };
+  sync3d();
+  var clock = 0, last = performance.now();
+  (function tick(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!state.paused) clock += dt * 2 * Math.PI * 0.55;
+    pose(clock);
+    requestAnimationFrame(tick);
+  })(last);
+})();
+</script>
+<script>
+/*SHARED_EMBED*/
+</script>
+</body>
+</html>

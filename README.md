@@ -18,6 +18,7 @@ Maintained by John Picione, Daytona State College.
 | 10 Organohalides | The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br, and CH₃I with charge maps, bond lengths to scale, and dipoles | The C–X polarity figure and Table 10.1 (Section 10.1) | [ch10/halomethanes](ch10/halomethanes/) |
 | 10 Organohalides | The allyl radical: resonance forms, p orbitals, π orbitals, spin density | Figures 10.4 and 10.5 (Section 10.4) | [ch10/allyl-radical](ch10/allyl-radical/) |
 | 10 Organohalides | From electrophile to nucleophile: CH₃I beside CH₃MgI on one charge-map scale | The methylmagnesium iodide charge map (Section 10.6) | [ch10/grignard-polarity](ch10/grignard-polarity/) |
+| 12 Structure Determination | Molecular vibrations and IR spectra, computed: 16 small molecules with every vibration animated and a clickable computed spectrum, covering the functional groups of Table 12.1, ring strain in cyclic ketones, and conjugation | New figure for Sections 12.6–12.8 | [ch12/ir-vibrations](ch12/ir-vibrations/) |
 
 ## Adapted section pages
 
@@ -28,6 +29,7 @@ license (see "License" below).
 |---|---|---|
 | 10.4 Stability of the Allyl Radical | The section as one page students can tailor: two reading styles (textbook or plain language), examples matched to an interest (sports, music, food, gaming, health and medicine, cars and racing), the allyl radical live figure in place, check-yourself questions, a step-through worked example, fill-in slides, a narrated professor–student conversation, a mind map, and a quiz | [ch10/learn-10-4](ch10/learn-10-4/) |
 | 12.1–12.4 Mass Spectrometry | The same format for the four mass spectrometry sections, with a magnetic-sector instrument students run (pick a compound, turn the magnet or scan, and watch the spectrum build), an exact-mass and isotope-pattern calculator computed from isotope masses and abundances, simplified spectra of the textbook's examples, two step-through worked examples, and new-every-time practice (fragment losses, carbons from M+1, exact-mass formulas, the nitrogen rule, Cl and Br patterns) | [ch12/learn-12-ms](ch12/learn-12-ms/) |
+| 12.5–12.8 Infrared Spectroscopy | The IR sections in the same format, with a photon-energy calculator worked in full units, a ball-and-spring model of bond strength and atom mass, an IR region map, an interactive Table 12.1, computed spectra of the textbook's examples, the live vibrations figure in place, a worked example telling two isomers apart, and new-every-time practice | [ch12/learn-12-ir](ch12/learn-12-ir/) |
 | 13.1–13.3 NMR Basics | Why nuclei absorb radio waves, with a magnet-and-radio-frequency simulator that shows the energy gap (with full unit work) and the Boltzmann excess, an equivalence explorer that colors each kind of H and C, a cyclohexane ring-flip simulation from slow to fast exchange, a field-strength waterfall (60 to 1000 MHz), a Hz ↔ δ converter, and new-every-time practice | [ch13/learn-13-basics](ch13/learn-13-basics/) |
 | 13.4–13.9 ¹H NMR | Proton NMR in one page: an interactive Table 13.3 shift chart, first-order simulated spectra with integrals and splitting at 60, 200 or 500 MHz, an n + 1 splitting builder, a tree-diagram builder, a computed replacement test (homotopic, enantiotopic, diastereotopic), a product-identification example, a step-through worked example, and new-every-time practice | [ch13/learn-13-1h](ch13/learn-13-1h/) |
 | 13.10–13.13 ¹³C NMR | Carbon NMR: a signal-averaging simulator with a decoupler switch, an FID and Fourier-transform demonstration computed in the page, a chart of carbon shift ranges, line-assignment and DEPT exercises on the textbook's examples, the E2 product question from Section 13.13, and new-every-time practice | [ch13/learn-13-13c](ch13/learn-13-13c/) |
@@ -98,6 +100,7 @@ python3 tools/build.py
 | Halomethanes | B3LYP/def2-TZVP, def2 effective core potential on iodine | PySCF |
 | Allyl radical | Unrestricted B3LYP/def2-TZVP | PySCF |
 | Grignard polarity | B3LYP/def2-TZVP, def2 effective core potential on iodine, isolated molecules | PySCF |
+| IR vibrations | B3LYP/6-31G*, analytic Hessian, frequencies scaled by 0.9614 (Scott and Radom, 1996), intensities from finite differences of the dipole along each normal mode | PySCF |
 
 Details for each figure, including the surface values used, are in the
 "How this was computed" note on the figure itself.
