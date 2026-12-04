@@ -20,6 +20,7 @@ Maintained by John Picione, Daytona State College.
 | 10 Organohalides | From electrophile to nucleophile: CH₃I beside CH₃MgI on one charge-map scale | The methylmagnesium iodide charge map (Section 10.6) | [ch10/grignard-polarity](ch10/grignard-polarity/) |
 | 12 Structure Determination | Molecular vibrations and IR spectra, computed: 16 small molecules with every vibration animated and a clickable computed spectrum, covering the functional groups of Table 12.1, ring strain in cyclic ketones, and conjugation | New figure for Sections 12.6–12.8 | [ch12/ir-vibrations](ch12/ir-vibrations/) |
 | 14 Conjugated Compounds | Conjugated π systems, computed: the π orbitals of ethylene, 1,3-butadiene, 1,3,5-hexatriene and 1,3,5,7-octatetraene, with orbital energies, HOMO–LUMO gaps and TD-DFT UV wavelengths beside the textbook's | New figure for Sections 14.1 and 14.7–14.8 | [ch14/conjugated-pi](ch14/conjugated-pi/) |
+| 15 Benzene and Aromaticity | Aromatic π orbitals, computed: benzene, pyridine (with its in-plane nitrogen lone pair), pyrrole, the cyclopentadienyl anion, the cycloheptatrienyl cation, cyclobutadiene (a rectangle, with alternating bonds) and naphthalene, with nodal planes, degenerate pairs and bond lengths | New figure for Sections 15.2–15.6 | [ch15/aromatic-pi](ch15/aromatic-pi/) |
 
 ## Adapted section pages
 
@@ -37,6 +38,9 @@ license (see "License" below).
 | 14.1–14.3 Conjugated Dienes | Stability of conjugated dienes from Table 14.1 with the extra stability worked out in full units, a π molecular orbital builder, the computed π-orbital figure in place, an allylic-carbocation explorer with computed charges, a kinetic-versus-thermodynamic simulation built on the textbook's product ratios, Worked Example 14.1 step by step, and new-every-time practice | [ch14/learn-14-dienes](ch14/learn-14-dienes/) |
 | 14.4–14.6 Diels–Alder Reaction | The Diels–Alder reaction and diene polymers: a step-through of the bonds made and broken, a product builder (5 dienes × 11 dienophiles, stereochemistry checked in 3D), a computed s-cis/s-trans conformation scan, rotatable endo and exo adducts, polymer segments with checked Z/E geometry, and new-every-time practice | [ch14/learn-14-diels-alder](ch14/learn-14-diels-alder/) |
 | 14.7–14.9 UV Spectroscopy and Color | Photon energies across the UV worked in full units, a molar-absorptivity calculator, λmax against conjugation with computed TD-DFT values, computed π orbital energies, a color explorer, 11-cis- and all-trans-retinal, and new-every-time practice | [ch14/learn-14-uv](ch14/learn-14-uv/) |
+| 15.1–15.2 Naming and Stability of Benzene | Table 15.1 as clickable structures, a name builder for 96 disubstituted benzenes (IUPAC and o/m/p), benzene's stabilization from heats of hydrogenation worked out in full units, resonance forms against the measured bond length, the computed π-orbital figure in place, and new-every-time practice | [ch15/learn-15-benzene](ch15/learn-15-benzene/) |
+| 15.3–15.5 Aromaticity, Aromatic Ions and Heterocycles | A Hückel ring-orbital (Frost circle) tool for rings of 3 to 8 atoms, an ion builder with every resonance form drawn, a heterocycle π-electron counter with lone pairs placed in the p orbital or the ring plane, Worked Example 15.1 step by step, the computed figure in place, and new-every-time practice | [ch15/learn-15-aromaticity](ch15/learn-15-aromaticity/) |
+| 15.6–15.7 Polycyclic Aromatics and Spectroscopy | Fused aromatics with naphthalene's three resonance forms enumerated by RDKit, a nitrogen counter for quinoline, isoquinoline, indole and purine with the biomolecules that contain them, schematic IR (substitution pattern) and UV spectra with photon energies in full units, a ring-current explorer, a simulated ¹H spectrum of p-bromotoluene, and new-every-time practice | [ch15/learn-15-polycyclic](ch15/learn-15-polycyclic/) |
 
 Once GitHub Pages is turned on for this repository, each figure has its own
 address, for example:
@@ -106,6 +110,7 @@ python3 tools/build.py
 | Grignard polarity | B3LYP/def2-TZVP, def2 effective core potential on iodine, isolated molecules | PySCF |
 | IR vibrations | B3LYP/6-31G*, analytic Hessian, frequencies scaled by 0.9614 (Scott and Radom, 1996), intensities from finite differences of the dipole along each normal mode | PySCF |
 | Conjugated π systems | B3LYP/6-31G* geometries and orbitals; TD-B3LYP/6-31+G* excitations; IAO charges for the allylic cation | PySCF |
+| Aromatic π orbitals | B3LYP/6-31G* geometries (all flat; cyclobutadiene as the closed-shell singlet) and orbitals; π orbitals ≥95 % out-of-plane; nodal planes from pz-coefficient sign changes around the ring | PySCF |
 
 Details for each figure, including the surface values used, are in the
 "How this was computed" note on the figure itself.

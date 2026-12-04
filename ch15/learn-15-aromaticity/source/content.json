@@ -1,0 +1,518 @@
+{
+ "title": "Aromaticity: the 4n + 2 Rule, Aromatic Ions and Heterocycles",
+ "section": "15.3–15.5",
+ "chapter": "Chapter 15",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/15-3-aromaticity-and-the-huckel-4n-2-rule",
+ "figureUrl": "../aromatic-pi/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "The 4n + 2 rule",
+   "title": "Aromaticity and the Hückel 4n + 2 rule",
+   "text": {
+    "book": "<p>Benzene's special properties (a flat hexagon with 139 pm bonds and 120° angles, a heat of hydrogenation 150 kJ/mol less negative than expected for a cyclic triene, substitution rather than addition, and a closed π shell) are what we call <b>aromaticity</b>. A molecule is aromatic only if it is <b>cyclic</b>, <b>planar</b>, has a p orbital on every ring atom so that the π system is fully <b>conjugated</b> around the ring, and holds <b>4<i>n</i> + 2 π electrons</b>, where <i>n</i> is an integer: 2, 6, 10, 14, 18… This is the <b>Hückel 4<i>n</i> + 2 rule</b>, proposed by the German physicist Erich Hückel in 1931. Cyclic, planar, conjugated molecules with 4<i>n</i> π electrons (4, 8, 12…) are <b>antiaromatic</b>: delocalizing their π electrons makes them less stable, not more.</p><p>Cyclobutadiene, with 4 π electrons, is antiaromatic. First made in 1965 by Rowland Pettit at the University of Texas, it is so reactive that it dimerizes even at −78 °C by a Diels–Alder reaction of one molecule with another; its π electrons are localized in two double bonds. Cyclooctatetraene, with 8 π electrons, was first made by Richard Willstätter in 1911. It is tub-shaped rather than flat, so neighboring p orbitals do not line up and there is no cyclic conjugation; its bonds alternate (147 and 134 pm), its ¹H NMR spectrum shows a single peak at 5.78 δ like an alkene, and it reacts like an open-chain polyene.</p><p>Why 4<i>n</i> + 2? In a cyclic conjugated molecule there is always one lowest-energy π orbital, and above it the orbitals come in degenerate pairs. Two electrons fill the lowest orbital and four fill each of the next <i>n</i> levels: 4<i>n</i> + 2 in all. Any other number leaves a level partly filled.</p>",
+    "plain": "<p>To be <b>aromatic</b>, a molecule needs all four:</p><ol><li><b>A ring.</b></li><li><b>Flat.</b></li><li><b>A p orbital on every ring atom</b> (fully conjugated all the way around).</li><li><b>4<i>n</i> + 2 π electrons:</b> 2, 6, 10, 14, 18…</li></ol><p>Have the first three but 4<i>n</i> π electrons (4, 8, 12…)? Then it's <b>antiaromatic</b>: worse than a normal molecule. Cyclobutadiene (4 π electrons) is so unstable it reacts with itself at −78 °C.</p><p>Cyclooctatetraene (8 π electrons) dodges this by folding into a tub shape. Not flat, so not conjugated around the ring: it just acts like an ordinary polyene.</p><p><b>Why 2, 6, 10…?</b> In a ring, the π orbitals stack as one at the bottom and then <i>pairs</i> above it. 2 electrons fill the bottom one, then each pair needs 4. Fill completely: 2 + 4, 2 + 4 + 4… = 4<i>n</i> + 2. Try other numbers in the tool and watch a level end up half-filled.</p>"
+   },
+   "examples": {
+    "sports": "A full set of doubles partners: aromatic rings fill every pair of orbitals completely; antiaromatic ones leave a partner without a match.",
+    "music": "A complete chord sounds stable; leave out a note and it wants to resolve. 4n + 2 electrons complete the 'chord' of a ring's π orbitals.",
+    "food": "Seats around a round table come in pairs on each side plus one at the head: fill them all (4n + 2) and everyone's settled.",
+    "gaming": "Like a loot system with one slot at the bottom, then double slots: 2, 6, 10… fills every slot exactly.",
+    "health": "The aromatic rings of most drugs (and of the bases in DNA) obey 4n + 2, which is why they are flat and stable enough to survive in the body.",
+    "racing": "Cyclooctatetraene folds into a tub to avoid antiaromaticity, like a car changing its line to avoid a bad corner."
+   },
+   "visual": [
+    {
+     "type": "ringmo"
+    },
+    {
+     "type": "figure",
+     "view": "benzene",
+     "caption": "Computed π orbitals (B3LYP/6-31G*). Pick cyclobutadiene to see what happens to a 4 π-electron ring, or the aromatic ions."
+    }
+   ],
+   "check": {
+    "q": "Which of these numbers of π electrons fits the 4n + 2 rule?",
+    "options": [
+     {
+      "t": "10",
+      "ok": true,
+      "fb": "Right. n = 2."
+     },
+     {
+      "t": "8",
+      "ok": false,
+      "fb": "Not quite. 8 = 4n with n = 2: antiaromatic if the ring were flat."
+     },
+     {
+      "t": "4",
+      "ok": false,
+      "fb": "Not quite. 4 = 4n: cyclobutadiene is antiaromatic."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Aromatic ions",
+   "title": "Aromatic ions",
+   "text": {
+    "book": "<p>The 4<i>n</i> + 2 rule applies to ions as well as to neutral molecules: a molecule need not be neutral to be aromatic. 1,3-Cyclopentadiene is not aromatic, because its CH<sub>2</sub> carbon is sp<sup>3</sup> and the ring is not fully conjugated. Removing an H<sup>+</sup> from that carbon leaves the <b>cyclopentadienyl anion</b>, with 6 π electrons in 5 p orbitals: aromatic. As a result cyclopentadiene, with p<i>K</i><sub>a</sub> = 16, is one of the most acidic hydrocarbons known, comparable in acidity to water, and its anion is easily prepared and remarkably stable. Its electrostatic potential map shows the negative charge spread equally over all five carbons. Removing H· or H<sup>−</sup> instead gives the cyclopentadienyl radical (5 π electrons) or cation (4 π electrons), which are highly reactive and difficult to prepare.</p><p>The same reasoning applies to 1,3,5-cycloheptatriene. Removing a hydride ion, H:<sup>−</sup>, from its CH<sub>2</sub> group gives the <b>cycloheptatrienyl cation</b>, with 6 π electrons in 7 p orbitals: aromatic and extraordinarily stable. It was first prepared more than a century ago by reaction of cycloheptatriene with Br<sub>2</sub>, although its structure wasn't recognized then. The corresponding radical (7 π electrons) and anion (8 π electrons) are reactive and hard to make. Problem 15-7: cyclooctatetraene reacts readily with potassium to give the stable dianion C<sub>8</sub>H<sub>8</sub><sup>2−</sup>, with 10 π electrons.</p>",
+    "plain": "<p>Ions can be aromatic too. The trick: count π electrons <i>after</i> the ion forms.</p><ul><li><b>Cyclopentadiene</b> isn't aromatic: its CH<sub>2</sub> carbon has no p orbital. Pull off H<sup>+</sup> and that carbon becomes sp<sup>2</sup>, keeping the electron pair: 6 π electrons in a 5-membered ring. <b>Aromatic anion.</b> That's why cyclopentadiene is so acidic (p<i>K</i><sub>a</sub> 16, about like water) for a hydrocarbon.</li><li>Remove H<sup>−</sup> instead and you get the cation with only 4 π electrons: antiaromatic, very unstable.</li><li><b>Cycloheptatriene:</b> pull off H<sup>−</sup> and you get a 7-membered ring with 6 π electrons: <b>aromatic cation</b>, extraordinarily stable.</li></ul><p>Rule of thumb: whichever ion has 6 π electrons is the stable one. Try every option in the ion explorer.</p>"
+   },
+   "examples": {
+    "sports": "Same ring, different roster: the 5-ring is a winner with 6 π electrons (anion) and a loser with 4 (cation).",
+    "music": "Add or remove one note and the chord goes from complete to unresolved: 6 π electrons, not 4 or 8, make the stable ion.",
+    "food": "Ferrocene, a cyclopentadienyl-anion 'sandwich' around iron, is a famous fuel additive and flavorless orange solid used in research labs.",
+    "gaming": "The cyclopentadienyl anion is the hidden power-up: an acid-base step turns a plain diene into an aromatic ion.",
+    "health": "Several metal-containing drug candidates use the aromatic cyclopentadienyl anion as a stable ligand, like a ferrocene sandwich.",
+    "racing": "Ferrocene, built from two cyclopentadienyl anions and iron, has been tested as an anti-knock fuel additive."
+   },
+   "visual": [
+    {
+     "type": "ions"
+    }
+   ],
+   "check": {
+    "q": "Which ion from cycloheptatriene is aromatic?",
+    "options": [
+     {
+      "t": "The cation (6 π electrons)",
+      "ok": true,
+      "fb": "Right. Removing H⁻ leaves 6 π electrons in 7 p orbitals."
+     },
+     {
+      "t": "The anion (8 π electrons)",
+      "ok": false,
+      "fb": "Not quite. 8 = 4n: not aromatic."
+     },
+     {
+      "t": "The radical (7 π electrons)",
+      "ok": false,
+      "fb": "Not quite. An odd number can't fill the orbitals."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Heterocycles",
+   "title": "Aromatic heterocycles: pyridine and pyrrole",
+   "text": {
+    "book": "<p>A <b>heterocycle</b> is a cyclic compound whose ring contains atoms of more than one element, usually carbon plus nitrogen, oxygen or sulfur. Many are aromatic. <b>Pyridine</b> is a six-membered heterocycle with five sp<sup>2</sup> carbons and an sp<sup>2</sup> nitrogen, each with a p orbital perpendicular to the ring. Each contributes one π electron, for 6 in all, just like benzene. The nitrogen's lone pair occupies an sp<sup>2</sup> orbital in the plane of the ring and is <i>not</i> part of the π system; the electrostatic potential map shows it as a red region on nitrogen. <b>Pyrimidine</b>, with two ring nitrogens, each contributing one π electron, is the parent ring of cytosine, thymine and uracil, three of the five bases of nucleic acids.</p><p><b>Pyrrole</b> is a five-membered heterocycle. Its four sp<sup>2</sup> carbons each contribute one π electron, and its sp<sup>2</sup> nitrogen contributes two, from a lone pair in a p orbital perpendicular to the ring: 6 π electrons, like the cyclopentadienyl anion. <b>Imidazole</b> has both kinds of nitrogen: a pyridine-like N in a double bond contributes one π electron, and a pyrrole-like N, not in a double bond, contributes its lone pair, two. The imidazole ring is part of histidine, one of the 20 amino acids in proteins. <b>Furan</b> (O) and <b>thiophene</b> (S) are like pyrrole: one lone pair of the heteroatom is in a p orbital and part of the π system, and the other lies in the ring plane.</p><p><b>Worked Example 15.1.</b> Thiophene undergoes substitution, not addition: why is it aromatic? Its sulfur is sp<sup>2</sup>, with one lone pair in a p orbital perpendicular to the ring and a second lone pair in the plane. The four carbons contribute one π electron each and the sulfur's p lone pair two: 6 π electrons in a planar, cyclic, conjugated ring.</p>",
+    "plain": "<p>Swap a CH in an aromatic ring for N, O or S and it can still be aromatic. The key question for each heteroatom: <b>is its lone pair in the π system or not?</b></p><ul><li><b>Pyridine-type N</b> (already in a C=N double bond): gives <b>1</b> π electron. Its lone pair points out from the ring, in the plane, not part of the π system. Pyridine: 6 π electrons.</li><li><b>Pyrrole-type N</b> (N–H, no double bond): gives its lone pair, <b>2</b> π electrons. Pyrrole: 4 + 2 = 6.</li><li><b>Furan (O), thiophene (S):</b> like pyrrole. One lone pair joins the π system (2 electrons); the other stays in the plane.</li><li><b>Imidazole</b> (in histidine) has one of each kind of N: 1 + 2 + 3 carbons = 6.</li></ul><p>Click each atom in the tool to see what it contributes, and compare pyridine's in-plane lone pair with the π orbitals in the live figure.</p>"
+   },
+   "examples": {
+    "sports": "Imidazole, in histidine, buffers the acid your muscles make during a sprint: its pyridine-like N picks up H⁺ without breaking the aromatic ring.",
+    "music": "Two kinds of nitrogen are like two kinds of players: one passes one electron to the band (pyridine-like), the other brings two (pyrrole-like).",
+    "food": "Furan and pyrrole rings give roasted coffee, toasted bread and cooked meat many of their aromas.",
+    "gaming": "Check the stat card: pyridine N gives +1 π electron, pyrrole N gives +2. Total to 6 for the aromatic bonus.",
+    "health": "Pyrimidines (cytosine, thymine, uracil) and the imidazole of histidine are aromatic heterocycles at the heart of DNA and enzymes.",
+    "racing": "Thiophene-based polymers conduct electricity and appear in flexible electronics and sensors."
+   },
+   "visual": [
+    {
+     "type": "hetero"
+    },
+    {
+     "type": "figure",
+     "view": "pyridine",
+     "caption": "Computed π orbitals of pyridine and pyrrole (B3LYP/6-31G*). In pyridine, click “N lone pair” to see that it lies in the ring plane."
+    },
+    {
+     "type": "worked",
+     "id": "ex151"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "aromatic",
+      "count",
+      "ion",
+      "hetero"
+     ],
+     "title": "Practice: aromatic or not?"
+    }
+   ],
+   "check": {
+    "q": "How many π electrons does the N of pyrrole contribute?",
+    "options": [
+     {
+      "t": "2, its lone pair in a p orbital",
+      "ok": true,
+      "fb": "Right. 4 from carbon + 2 from N = 6."
+     },
+     {
+      "t": "1, like pyridine's N",
+      "ok": false,
+      "fb": "Not quite. Pyrrole's N is not in a double bond; it gives its lone pair."
+     },
+     {
+      "t": "0",
+      "ok": false,
+      "fb": "Not quite. Without it, pyrrole would have only 4 π electrons."
+     }
+    ]
+   }
+  }
+ ],
+ "worked": {
+  "ex151": {
+   "title": "Worked Example 15.1: Why is thiophene aromatic?",
+   "steps": [
+    {
+     "text": "<b>Problem.</b> Thiophene, a sulfur-containing heterocycle, undergoes substitution rather than addition reactions. Why is it aromatic?",
+     "html": ""
+    },
+    {
+     "text": "<b>Strategy.</b> Check the four requirements: cyclic, planar, a p orbital on every ring atom, and 4<i>n</i> + 2 π electrons.",
+     "html": ""
+    },
+    {
+     "text": "<b>Sulfur.</b> S is sp<sup>2</sup>-hybridized. One lone pair sits in a p orbital perpendicular to the ring and joins the π system; the other lies in the ring plane, like pyridine's lone pair.",
+     "html": ""
+    },
+    {
+     "text": "<b>Count.</b> Four carbons contribute 1 π electron each (4) and the sulfur's p lone pair contributes 2: 6 π electrons, a Hückel number (<i>n</i> = 1).",
+     "html": ""
+    },
+    {
+     "text": "<b>Answer.</b> Thiophene is cyclic, planar and fully conjugated with 6 π electrons, so it is aromatic, like pyrrole and furan.",
+     "html": ""
+    }
+   ]
+  }
+ },
+ "quiz": [
+  {
+   "q": "Which is NOT required for aromaticity?",
+   "options": [
+    "a heteroatom in the ring",
+    "a cyclic structure",
+    "planarity",
+    "4n + 2 π electrons"
+   ],
+   "a": 0,
+   "why": "Benzene has no heteroatom.",
+   "part": "p1"
+  },
+  {
+   "q": "A cyclic, planar, conjugated molecule with 8 π electrons is:",
+   "options": [
+    "antiaromatic",
+    "aromatic",
+    "nonaromatic",
+    "a radical"
+   ],
+   "a": 0,
+   "why": "8 = 4n.",
+   "part": "p1"
+  },
+  {
+   "q": "Cyclobutadiene dimerizes even at:",
+   "options": [
+    "−78 °C",
+    "25 °C",
+    "100 °C",
+    "it never dimerizes"
+   ],
+   "a": 0,
+   "why": "Antiaromatic and very reactive.",
+   "part": "p1"
+  },
+  {
+   "q": "Cyclooctatetraene avoids antiaromaticity by being:",
+   "options": [
+    "tub-shaped, not planar",
+    "aromatic",
+    "an ion",
+    "a radical"
+   ],
+   "a": 0,
+   "why": "Its p orbitals don't line up around the ring.",
+   "part": "p1"
+  },
+  {
+   "q": "Cyclooctatetraene's ¹H NMR shows one peak at:",
+   "options": [
+    "5.78 δ, like an alkene",
+    "7.37 δ, like benzene",
+    "1.2 δ",
+    "−3.0 δ"
+   ],
+   "a": 0,
+   "why": "No ring current: it behaves like a polyene.",
+   "part": "p1"
+  },
+  {
+   "q": "The pKa of 1,3-cyclopentadiene is about:",
+   "options": [
+    "16",
+    "50",
+    "4",
+    "35"
+   ],
+   "a": 0,
+   "why": "Its conjugate base is aromatic.",
+   "part": "p2"
+  },
+  {
+   "q": "The cyclopentadienyl anion has how many π electrons?",
+   "options": [
+    "6",
+    "4",
+    "5",
+    "8"
+   ],
+   "a": 0,
+   "why": "5 p orbitals, 6 electrons.",
+   "part": "p2"
+  },
+  {
+   "q": "Removing H⁻ from cycloheptatriene gives:",
+   "options": [
+    "an aromatic cation with 6 π electrons",
+    "an antiaromatic anion",
+    "an aromatic anion",
+    "a radical"
+   ],
+   "a": 0,
+   "why": "6 π electrons in 7 p orbitals.",
+   "part": "p2"
+  },
+  {
+   "q": "Pyridine's nitrogen lone pair is:",
+   "options": [
+    "in an sp² orbital in the ring plane, not part of the π system",
+    "in the p orbital, part of the π system",
+    "absent",
+    "delocalized over the ring"
+   ],
+   "a": 0,
+   "why": "The N contributes 1 π electron from its p orbital.",
+   "part": "p3"
+  },
+  {
+   "q": "In imidazole, the N–H nitrogen contributes how many π electrons?",
+   "options": [
+    "2",
+    "1",
+    "0",
+    "3"
+   ],
+   "a": 0,
+   "why": "It is pyrrole-like.",
+   "part": "p3"
+  },
+  {
+   "q": "Which amino acid contains an imidazole ring?",
+   "options": [
+    "histidine",
+    "tryptophan",
+    "phenylalanine",
+    "lysine"
+   ],
+   "a": 0,
+   "why": "Section 15.5.",
+   "part": "p3"
+  },
+  {
+   "q": "Pyrimidine is the parent ring of:",
+   "options": [
+    "cytosine, thymine and uracil",
+    "adenine and guanine",
+    "histidine",
+    "tryptophan"
+   ],
+   "a": 0,
+   "why": "Adenine and guanine are purines (Section 15.6).",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Four rules",
+   "body": "Cyclic, {{planar}}, fully conjugated, {{4n + 2|4n+2}} π electrons.",
+   "say": "Aromatic means cyclic, planar, fully conjugated, with four n plus two pi electrons."
+  },
+  {
+   "title": "Hückel numbers",
+   "body": "2, {{6}}, 10, 14, 18 π electrons.",
+   "say": "Two, six, ten, fourteen, eighteen."
+  },
+  {
+   "title": "Antiaromatic",
+   "body": "Planar and conjugated with {{4n|4 n}} π electrons: cyclobutadiene dimerizes at {{−78|-78}} °C.",
+   "say": "Planar conjugated rings with four n pi electrons are antiaromatic."
+  },
+  {
+   "title": "Tub",
+   "body": "Cyclooctatetraene is {{tub}}-shaped and acts like a polyene: ¹H at {{5.78}} δ.",
+   "say": "Cyclooctatetraene folds into a tub and acts like a polyene."
+  },
+  {
+   "title": "Why 4n + 2",
+   "body": "One lowest orbital, then {{degenerate}} pairs: 2 + 4 + 4…",
+   "say": "One orbital at the bottom, then degenerate pairs."
+  },
+  {
+   "title": "Aromatic ions",
+   "body": "Cyclopentadienyl {{anion}} and cycloheptatrienyl {{cation}}: 6 π electrons each.",
+   "say": "The cyclopentadienyl anion and the cycloheptatrienyl cation each have six pi electrons."
+  },
+  {
+   "title": "Pyridine vs pyrrole",
+   "body": "Pyridine N gives {{1}} π electron; pyrrole N gives {{2}}.",
+   "say": "Pyridine's nitrogen gives one pi electron, pyrrole's gives two."
+  },
+  {
+   "title": "In biology",
+   "body": "Pyrimidines in {{DNA}} bases; {{imidazole}} in histidine.",
+   "say": "Pyrimidines appear in DNA bases and imidazole in histidine."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Is every ring with alternating double bonds aromatic?"
+  },
+  {
+   "who": "T",
+   "text": "No. It has to be flat, conjugated all the way around, and have four n plus two pi electrons: two, six, ten, fourteen."
+  },
+  {
+   "who": "S",
+   "text": "What happens with four or eight?"
+  },
+  {
+   "who": "T",
+   "text": "If it's flat, that's antiaromatic, worse than ordinary. Cyclobutadiene with four is so unstable it dimerizes at minus seventy-eight degrees. Cyclooctatetraene with eight escapes by folding into a tub."
+  },
+  {
+   "who": "S",
+   "text": "Why those numbers?"
+  },
+  {
+   "who": "T",
+   "text": "In a ring, the pi orbitals come as one at the bottom and then pairs. Two electrons fill the bottom one, four fill each pair. Two, six, ten. Anything else leaves a pair half full."
+  },
+  {
+   "who": "S",
+   "text": "And ions can be aromatic?"
+  },
+  {
+   "who": "T",
+   "text": "Sure. Take H plus off cyclopentadiene and the carbon keeps the pair: six pi electrons. That's why cyclopentadiene is about as acidic as water. Take a hydride off cycloheptatriene and you get a six-electron cation."
+  },
+  {
+   "who": "S",
+   "text": "What about rings with nitrogen?"
+  },
+  {
+   "who": "T",
+   "text": "Ask where the lone pair is. In pyridine the nitrogen is already in a double bond, so it gives one pi electron and its lone pair points out in the plane. In pyrrole the N–H nitrogen gives its lone pair, two electrons. Both end up with six."
+  },
+  {
+   "who": "S",
+   "text": "And imidazole has one of each."
+  },
+  {
+   "who": "T",
+   "text": "Exactly, which is why histidine is such a good acid–base catalyst in enzymes."
+  }
+ ],
+ "mindmap": {
+  "label": "Aromaticity",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Rules",
+    "part": "p1",
+    "children": [
+     {
+      "label": "Cyclic, planar, conjugated",
+      "part": "p1"
+     },
+     {
+      "label": "4n + 2 π electrons",
+      "part": "p1"
+     },
+     {
+      "label": "4n: antiaromatic",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Ions",
+    "part": "p2",
+    "children": [
+     {
+      "label": "C₅H₅⁻: 6 π",
+      "part": "p2"
+     },
+     {
+      "label": "C₇H₇⁺: 6 π",
+      "part": "p2"
+     },
+     {
+      "label": "pKa 16",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Heterocycles",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Pyridine N: 1",
+      "part": "p3"
+     },
+     {
+      "label": "Pyrrole N: 2",
+      "part": "p3"
+     },
+     {
+      "label": "Imidazole: both",
+      "part": "p3"
+     },
+     {
+      "label": "Furan, thiophene",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

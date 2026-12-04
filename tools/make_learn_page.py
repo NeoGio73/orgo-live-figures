@@ -51,6 +51,11 @@ s = s[:a] + "  <footer class=\"ly-credit\">\n" + "".join(f"    <p>{p}</p>\n" for
 for name in cfg.get("data", []):
     s = s.replace('<script id="structs" type="application/json">/*DATA:structures.json*/</script>\n',
                   '<script id="structs" type="application/json">/*DATA:structures.json*/</script>\n<script id="%s" type="application/json">/*DATA:%s.json*/</script>\n' % (name, name), 1)
+# the drill can show a drawing with the question (P.figure: SVG markup)
+s = s.replace('box.appendChild(qd); box.appendChild(opts); box.appendChild(fb); box.appendChild(row);',
+              'var qfig = el("div", "mols"); box.appendChild(qd); box.appendChild(qfig); box.appendChild(opts); box.appendChild(fb); box.appendChild(row);', 1)
+s = s.replace('      qd.innerHTML = cur.q; fb.innerHTML = ""; opts.innerHTML = "";',
+              '      qd.innerHTML = cur.q; fb.innerHTML = ""; opts.innerHTML = ""; qfig.innerHTML = cur.figure ? \'<span class="mol">\' + cur.figure + "</span>" : "";', 1)
 if cfg.get("css"):
     s = s.replace("</style>", cfg["css"] + "\n</style>", 1)
 assert "SP[" not in s and "spectraBlock" not in s.replace("function spectraBlock", ""), "IR leftovers"

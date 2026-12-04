@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aromatic π Orbitals Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Shared styles for every live figure. Layout idea: one textbook figure. A 3D stage
+   on the left, a narrow column of controls and a plain-language readout on the right,
+   caption underneath. Stacks to a single column on a phone. */
+:root {
+  --bg: #f3f6f7;
+  --panel: #ffffff;
+  --stage: #e8eef0;
+  --ink: #17232a;
+  --muted: #55676f;
+  --line: #d3dce0;
+  --accent: #0d6e77;
+  --accent-ink: #ffffff;
+  --phase-a: #1c8a94;   /* orbital phase + */
+  --phase-b: #dd962a;   /* orbital phase - */
+  --spin-a: #b23a92;    /* unpaired-electron spin */
+  --spin-b: #5c9f4b;    /* opposite spin */
+  --atom-c: #38444a;
+  --atom-h: #fbfcfc;
+  --bond: #8d9aa0;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-read: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+    --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+    --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+    --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+  --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+  --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+  --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 15px; line-height: 1.5;
+  padding: 20px 16px 28px;
+}
+.figure { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.head h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+.head .where { color: var(--muted); font-size: 13px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.stagewrap {
+  position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; min-height: 320px; aspect-ratio: 4 / 3; align-self: start; width: 100%;
+}
+.stagewrap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stagewrap canvas:active { cursor: grabbing; }
+.atomlabel {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--line);
+  padding: 1px 6px; border-radius: 999px; transform: translate(-50%, -50%);
+}
+.atomlabel.spin-pos { border-color: var(--spin-a); }
+.atomlabel.spin-neg { border-color: var(--spin-b); }
+.stagetools { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+.stagetools button, .hint {
+  font: 500 12px var(--font-ui); color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 7px;
+}
+.stagetools button { min-width: 32px; height: 30px; padding: 0 9px; cursor: pointer; }
+.stagetools button:hover { border-color: var(--accent); }
+.hint { position: absolute; left: 8px; bottom: 8px; padding: 5px 9px; color: var(--muted); font-weight: 400; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tabs button {
+  font: 500 13.5px var(--font-ui); color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 8px; cursor: pointer; text-align: left;
+}
+.tabs button .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-size: 12px; }
+.tabs button:hover { border-color: var(--accent); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tabs button[aria-pressed="true"] .n { color: var(--accent-ink); opacity: .8; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pane { display: none; flex-direction: column; gap: 12px; }
+.pane.on { display: flex; }
+.pane p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 65ch; }
+.pane h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: .93em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+table.pop { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+table.pop th, table.pop td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+table.pop th { font-weight: 500; color: var(--muted); font-size: 12px; }
+table.pop td.num { text-align: right; }
+table.pop th:last-child { text-align: right; }
+.caption { font-family: var(--font-read); font-size: 14.5px; color: var(--ink); max-width: 78ch; margin: 0; }
+.caption b { font-family: var(--font-ui); font-weight: 600; }
+details { font-size: 13px; color: var(--muted); max-width: 78ch; }
+details summary { cursor: pointer; color: var(--ink); font-weight: 500; width: fit-content; }
+details p { margin: 6px 0 0; }
+.credit { font-size: 12.5px; color: var(--muted); max-width: 78ch; margin: 0; }
+.credit a { color: var(--accent); }
+.nogl { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); }
+@media (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .stagewrap { aspect-ratio: 1 / 1; min-height: 280px; }
+}
+
+/* ---- additions shared by the charge-map figures ---- */
+.tabs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tabs.four button, .tabs.center button { text-align: center; }
+.tabs button small { display: block; font-weight: 400; font-size: 11.5px; opacity: .8; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.readout > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.readout .k { font-size: 12px; color: var(--muted); }
+.readout .v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 19px; }
+.readout .s { font-size: 12px; color: var(--muted); }
+.scale { display: flex; flex-direction: column; gap: 4px; }
+.scale .bar { height: 12px; border-radius: 6px; border: 1px solid var(--line);
+  background: linear-gradient(90deg, rgb(199,41,33), rgb(242,240,230), rgb(33,84,204)); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+.scale .ends span:last-child { text-align: right; }
+.wide { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px 10px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+table.cmp caption { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; }
+table.cmp th, table.cmp td { text-align: right; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); }
+table.cmp th { font-weight: 500; color: var(--muted); font-size: 12px; vertical-align: bottom; }
+table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+table.cmp td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+table.cmp td:first-child { font-family: var(--font-ui); }
+table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+table.cmp tr:last-child td { border-bottom: 0; }
+.moltag { font-family: var(--font-ui); }
+
+.mols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mols button { background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; cursor: pointer; color: var(--ink); font: 500 12.5px var(--font-ui); text-align: left; }
+.mols button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ladder { display: flex; flex-direction: column; gap: 4px; }
+.level { display: grid; grid-template-columns: 40px 46px 1fr auto; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; cursor: pointer; color: var(--ink); text-align: left; font: 400 12.5px var(--font-ui); }
+.level:hover { border-color: var(--accent); }
+.level[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.level .psi { font-family: var(--font-read); font-style: italic; font-size: 16px; }
+.level .bar { height: 18px; border-bottom: 2px solid var(--ink); text-align: center; font-size: 14px; line-height: 1; color: var(--accent); }
+.level.empty .bar { border-bottom-color: var(--muted); }
+.level .what { color: var(--muted); }
+.level .ev { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.gapline { font: 500 12.5px var(--font-ui); color: var(--phase-b); text-align: center; padding: 2px 0; }
+.nums { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+.nums td, .nums th { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.nums td.num { text-align: right; font-family: var(--font-mono); }
+:root { --atom-n: #3657c9; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --atom-n: #8aa2f2; } }
+:root[data-theme=dark] { --atom-n: #8aa2f2; }
+.lpbtn { margin-top: 6px; width: 100%; background: transparent; border: 1px dashed var(--accent); border-radius: 8px; padding: 6px 9px; cursor: pointer; color: var(--ink); font: 500 12.5px var(--font-ui); text-align: left; }
+.lpbtn[aria-pressed="true"] { border-style: solid; box-shadow: inset 0 0 0 1px var(--accent); }
+.mols { grid-template-columns: 1fr 1fr 1fr; }
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1>Aromatic π orbitals, computed</h1>
+    <span class="where">Live figure for Sections 15.2–15.6: the π molecular orbitals of aromatic rings, ions and heterocycles</span>
+  </header>
+
+  <div class="body">
+    <div class="stagewrap" id="stage">
+      <canvas id="gl" aria-label="Rotatable three-dimensional model of an aromatic molecule with one π molecular orbital. The panel beside it lists every π orbital in words." role="img"></canvas>
+      <div class="nogl" id="nogl">This figure needs WebGL, which this browser has turned off. The panel beside it still lists the orbitals and numbers.</div>
+      <div class="hint" id="hint">Drag to rotate</div>
+      <div class="stagetools">
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <section class="pane on">
+        <h2>Molecule</h2>
+        <div class="mols" id="mols"></div>
+        <h2 style="margin-top:10px">π orbitals <span style="font-weight:400;color:var(--muted)">(click one)</span></h2>
+        <div class="ladder" id="ladder"></div>
+        <button type="button" class="lpbtn" id="lpbtn" hidden>N lone pair (in the ring plane, not π)</button>
+        <p id="motext"></p>
+        <table class="nums" id="nums" aria-label="Computed numbers"></table>
+        <div class="legend"><span><i style="background:var(--phase-a)"></i>one phase</span><span><i style="background:var(--phase-b)"></i>opposite phase</span></div>
+      </section>
+    </div>
+  </div>
+
+  <p class="caption"><b>Live figure.</b> The π molecular orbitals of benzene, pyridine, pyrrole, the cyclopentadienyl anion, the cycloheptatrienyl cation, cyclobutadiene and naphthalene, computed rather than drawn. In each aromatic ring the lowest π orbital has no nodes and the next ones come in pairs of equal (or, with a heteroatom, nearly equal) energy, and the 6 π electrons fill the lowest three exactly. Cyclobutadiene, with 4, does not settle into a square: it distorts to a rectangle with two short and two long bonds.</p>
+
+  <details>
+    <summary>How this was computed</summary>
+    <p>Geometries optimized at B3LYP/6-31G* in PySCF, each molecule flat (largest out-of-plane distance under 0.001&nbsp;Å), starting from RDKit structures; cyclobutadiene as the closed-shell singlet. π orbitals are the orbitals with at least 95 % of their weight on functions perpendicular to the ring, drawn at ±0.05&nbsp;bohr<sup>−3/2</sup>. Pyridine's lone-pair orbital is the filled in-plane orbital with the most weight on nitrogen. Nodal planes are counted from the sign changes of the ring atoms' p coefficients around the ring. The ladder shows each orbital's energy above the lowest π orbital (ψ<sub>1</sub>), because the anion's orbital energies are all raised by its extra charge (an isolated anion in the gas phase even has positive orbital energies); the energy spacings, not the absolute values, are the point. Bond lengths are from the optimized geometries.</p>
+  </details>
+
+  <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+  <p class="credit">An original companion figure for Chapter 15 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), which is free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
+</main>
+
+<script src="pi_data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DATA = window.AROM_DATA;
+  if (!DATA) { document.getElementById("motext").textContent = "The orbital data (pi_data.js) did not load."; return; }
+  var css = function (name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); };
+  var SUBD = "₀₁₂₃₄₅₆₇₈₉";
+  function sub(n) { return String(n).replace(/\d/g, function (d) { return SUBD[d]; }); }
+  var byKey = {}; DATA.mols.forEach(function (m) { byKey[m.key] = m; });
+  var state = { key: "benzene", mo: null };
+  function homo(m) { return m.nocc; }      // 1-based index of the HOMO
+  // URL: ?view=<molecule>&mo=<1-based orbital>; or postMessage({ type: "live-figure-view", view, mo })
+  function applyView(v, mo) {
+    if (v === "pyridine-lp") { v = "pyridine"; mo = "lp"; }
+    if (v && byKey[v]) { state.key = v; state.mo = null; }
+    if (mo === "lp" && byKey[state.key].lp) { state.mo = "lp"; return; }
+    if (mo) state.mo = Number(mo);
+    var m = byKey[state.key]; if (!state.mo || state.mo === "lp" || state.mo > m.pi.length) state.mo = homo(m);
+  }
+  if (!byKey[state.key]) state.key = DATA.mols[0].key;
+  var q = new URLSearchParams(window.location.search); applyView(q.get("view"), q.get("mo"));
+
+  var molsEl = document.getElementById("mols"), ladder = document.getElementById("ladder");
+  DATA.mols.forEach(function (m) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = m.label; b.setAttribute("data-k", m.key);
+    b.addEventListener("click", function () { applyView(m.key); update(); }); molsEl.appendChild(b);
+  });
+  function nodes(m, k) { return m.pi[k - 1].nodes; }   // nodal planes, counted in export.py
+  function nodeWord(n) { return n == null ? "" : " · " + n + (n === 1 ? " nodal plane" : " nodal planes"); }
+  function degenerate(m, k) {
+    for (var j = 1; j <= m.pi.length; j++) if (j !== k && Math.abs(m.pi[j - 1].rel - m.pi[k - 1].rel) < 0.01) return j;
+    return 0;
+  }
+  function pm(a) { return Math.round(a * 100); }
+  var lpbtn = document.getElementById("lpbtn");
+  lpbtn.addEventListener("click", function () { state.mo = state.mo === "lp" ? homo(byKey[state.key]) : "lp"; update(); });
+  function syncPanel() {
+    var m = byKey[state.key], n = m.pi.length, h = homo(m);
+    Array.prototype.forEach.call(molsEl.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-k") === state.key)); });
+    ladder.innerHTML = "";
+    for (var k = n; k >= 1; k--) {
+      var o = m.pi[k - 1], occ = o.occ > 0, b = document.createElement("button");
+      b.type = "button"; b.className = "level" + (occ ? "" : " empty"); b.setAttribute("aria-pressed", String(k === state.mo));
+      var tag = k === h ? (m.lp ? "highest filled π" : "HOMO") : k === h + 1 ? (m.lp ? "lowest empty π" : "LUMO") : "";
+      b.innerHTML = '<span class="psi">ψ' + sub(k) + (occ ? "" : "*") + '</span><span class="bar" aria-hidden="true">' + (occ ? "↑↓" : "") + '</span><span class="what"><b style="color:var(--ink);font-weight:500">' + (occ ? "Filled" : "Empty") + (tag ? ", " + tag : "") + "</b>" + nodeWord(nodes(m, k)) + '</span><span class="ev">' + (k === 1 ? "0.00" : "+" + o.rel.toFixed(2)) + " eV</span>";
+      (function (kk) { b.addEventListener("click", function () { state.mo = kk; update(); }); })(k);
+      ladder.appendChild(b);
+      if (k === h + 1) { var g = document.createElement("div"); g.className = "gapline"; g.textContent = "↕ " + (m.lp ? "π gap " : "HOMO–LUMO gap ") + m.gap.toFixed(2) + " eV"; ladder.appendChild(g); }
+    }
+    lpbtn.hidden = !m.lp; lpbtn.setAttribute("aria-pressed", String(state.mo === "lp"));
+    var t;
+    if (state.mo === "lp") {
+      t = "The nitrogen lone pair of pyridine: a filled orbital that lies <b>in the plane of the ring</b> (" + Math.round(m.lp.N_weight * 100) + " % of it on N), pointing away from the ring. It is not a π orbital and holds none of the 6 π electrons; it is the electron pair that makes pyridine a base. Its energy, " + m.lp.eV.toFixed(2).replace("-", "−") + " eV, is in fact the highest of pyridine's filled orbitals.";
+    } else {
+      var mo = m.pi[state.mo - 1], nn = nodes(m, state.mo), dg = degenerate(m, state.mo);
+      t = "ψ" + sub(state.mo) + (mo.occ > 0 ? "" : "*") + " of " + m.name + ": " + (mo.occ > 0 ? "filled, holds two π electrons" : "empty") +
+        (nn == null ? "." : "; " + nn + (nn === 1 ? " nodal plane" : " nodal planes") + " through the ring.") +
+        (dg ? " Same energy as ψ" + sub(dg) + ": a degenerate pair." : "") +
+        (state.mo === 1 && nn === 0 ? " All the lobes above the ring have the same phase: one continuous ring of π bonding." : "");
+      if (state.key === "pyridine" && (state.mo === 2 || state.mo === 3)) t += " The nitrogen splits benzene's degenerate pair slightly.";
+      if (state.key === "cyclobutadiene") t += " Computed cyclobutadiene is not a square: two short and two long bonds, so the π electrons sit in two separate double bonds instead of being shared around the ring.";
+    }
+    document.getElementById("motext").innerHTML = t;
+    var rb = m.ringBonds, bl = pm(rb[0]) === pm(rb[rb.length - 1]) ? "all " + pm(rb[0]) + " pm" : pm(rb[0]) + " to " + pm(rb[rb.length - 1]) + " pm";
+    document.getElementById("nums").innerHTML = "<tr><th>Computed (this figure)</th><th></th></tr>" +
+      "<tr><td>π electrons</td><td class=\"num\">" + 2 * m.nocc + "</td></tr>" +
+      "<tr><td>Ring bond lengths</td><td class=\"num\">" + bl + "</td></tr>" +
+      "<tr><td>HOMO–LUMO π gap (B3LYP/6-31G*)</td><td class=\"num\">" + m.gap.toFixed(2) + " eV</td></tr>" +
+      (state.key === "benzene" ? "<tr><td>C–C bond, textbook</td><td class=\"num\">139 pm</td></tr>" : "");
+  }
+  var sync3d = function () {};
+  function update() { syncPanel(); sync3d(); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.type !== "live-figure-view") return;
+    applyView(d.view, d.mo); update();
+  });
+  syncPanel();
+
+  // ---------- 3D ----------
+  var canvas = document.getElementById("gl"), stage = document.getElementById("stage"), renderer;
+  try {
+    if (!window.THREE) throw new Error("three.js did not load");
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+  } catch (err) {
+    document.getElementById("nogl").style.display = "flex"; document.getElementById("hint").style.display = "none";
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 4 / 3, 0.1, 200);
+  camera.up.set(0, 0, 1);
+  var controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableZoom = false; controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = 0.12;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x556066, 0.85));
+  var key = new THREE.DirectionalLight(0xffffff, 0.75); camera.add(key); key.position.set(-2, 3, 4); scene.add(camera);
+  var mats = {
+    C: new THREE.MeshStandardMaterial({ roughness: 0.55 }), H: new THREE.MeshStandardMaterial({ roughness: 0.6 }), N: new THREE.MeshStandardMaterial({ roughness: 0.5 }), bond: new THREE.MeshStandardMaterial({ roughness: 0.6 }),
+    phaseA: new THREE.MeshStandardMaterial({ roughness: 0.35, transparent: true, opacity: 0.82 }), phaseB: new THREE.MeshStandardMaterial({ roughness: 0.35, transparent: true, opacity: 0.82 })
+  };
+  function applyTheme() {
+    renderer.setClearColor(new THREE.Color(css("--stage")), 1);
+    mats.C.color.set(css("--atom-c")); mats.H.color.set(css("--atom-h")); mats.bond.color.set(css("--bond"));
+    mats.phaseA.color.set(css("--phase-a")); mats.phaseB.color.set(css("--phase-b")); mats.N.color.set(css("--atom-n"));
+  }
+  applyTheme();
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+  if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(applyTheme); }
+
+  var sphC = new THREE.SphereGeometry(0.30, 36, 24), sphH = new THREE.SphereGeometry(0.19, 28, 20), cyl = new THREE.CylinderGeometry(1, 1, 1, 18);
+  function stick(a, b, r) {
+    var d = new THREE.Vector3().subVectors(b, a), m = new THREE.Mesh(cyl, mats.bond);
+    m.scale.set(r, d.length(), r); m.position.copy(a).addScaledVector(d, 0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); return m;
+  }
+  function b64(s, Type) { var bin = atob(s), buf = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i); return new Type(buf.buffer); }
+  function surface(s, mat) {
+    var qv = b64(s.p, Int16Array), pos = new Float32Array(qv.length);
+    for (var i = 0; i < qv.length; i++) pos[i] = qv[i] * 8 / 32767;
+    var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setIndex(new THREE.BufferAttribute(b64(s.i, s.w === 4 ? Uint32Array : Uint16Array), 1)); g.computeVertexNormals();
+    var m = new THREE.Mesh(g, mat); m.renderOrder = 2; return m;
+  }
+  var groups = {}, surfs = {}, ext = {}, lps = {};
+  DATA.mols.forEach(function (m) {
+    var g = new THREE.Group(), P = m.atoms.map(function (a) { return new THREE.Vector3(a.xyz[0], a.xyz[1], a.xyz[2]); });
+    m.atoms.forEach(function (a, i) { var s = new THREE.Mesh(a.el === "H" ? sphH : sphC, a.el === "H" ? mats.H : a.el === "N" ? mats.N : mats.C); s.position.copy(P[i]); g.add(s); });
+    m.bonds.forEach(function (b) {
+      var a = P[b[0]], c = P[b[1]];
+      if (b[2] >= 2) { var d = new THREE.Vector3().subVectors(c, a), off = new THREE.Vector3(0, 0, 1).cross(d).normalize().multiplyScalar(0.085); g.add(stick(a.clone().add(off), c.clone().add(off), 0.05)); g.add(stick(a.clone().sub(off), c.clone().sub(off), 0.05)); }
+      else g.add(stick(a, c, 0.065));
+    });
+    g.visible = false; scene.add(g); groups[m.key] = g;
+    ext[m.key] = P.reduce(function (mx, p) { return Math.max(mx, Math.abs(p.x), Math.abs(p.y)); }, 0);
+    surfs[m.key] = m.pi.map(function (o) {
+      var sg = new THREE.Group();
+      if (o.surf.pos) sg.add(surface(o.surf.pos, mats.phaseA));
+      if (o.surf.neg) sg.add(surface(o.surf.neg, mats.phaseB));
+      sg.visible = false; scene.add(sg); return sg;
+    });
+    if (m.lp) { var lg = new THREE.Group(); if (m.lp.surf.pos) lg.add(surface(m.lp.surf.pos, mats.phaseA)); if (m.lp.surf.neg) lg.add(surface(m.lp.surf.neg, mats.phaseB)); lg.visible = false; scene.add(lg); lps[m.key] = lg; }
+  });
+  var shownKey = null;
+  function home() {
+    var d = Math.max(9, ext[state.key] * 2.9 + 3);
+    camera.position.set(0.25 * d, -d, 0.55 * d); controls.target.set(0, 0, 0); controls.update();
+  }
+  sync3d = function () {
+    Object.keys(groups).forEach(function (k) { groups[k].visible = k === state.key; surfs[k].forEach(function (s, i) { s.visible = k === state.key && i === state.mo - 1; }); if (lps[k]) lps[k].visible = k === state.key && state.mo === "lp"; });
+    if (shownKey !== state.key) { shownKey = state.key; home(); }
+  };
+  function resize() {
+    var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.15 ? 40 : 32; camera.updateProjectionMatrix();
+  }
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener("resize", resize);
+  resize();
+  function zoom(f) { var d = new THREE.Vector3().subVectors(camera.position, controls.target), len = Math.min(60, Math.max(5, d.length() * f)); camera.position.copy(controls.target).addScaledVector(d.normalize(), len); }
+  document.getElementById("zin").addEventListener("click", function () { zoom(0.85); });
+  document.getElementById("zout").addEventListener("click", function () { zoom(1.18); });
+  document.getElementById("reset").addEventListener("click", home);
+  canvas.addEventListener("pointerdown", function () { document.getElementById("hint").style.display = "none"; }, { once: true });
+  sync3d();
+  (function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+  window.__pi = { state: state, update: update, nodes: nodes, DATA: DATA };
+})();
+</script>
+<script>
+/* When a figure is shown inside another page, tell that page how tall the figure is,
+   so the frame can fit it exactly. Harmless when the figure is opened by itself. */
+(function () {
+  "use strict";
+  if (window.parent === window) return;
+  var last = 0;
+  function post() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (h && h !== last) { last = h; window.parent.postMessage({ type: "live-figure-height", height: h }, "*"); }
+  }
+  if (window.ResizeObserver) new ResizeObserver(post).observe(document.body);
+  window.addEventListener("load", post);
+  post();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+ "title": "Chapter 15: Naming Aromatics and Benzene's Stability",
+ "sections": "15.1–15.2",
+ "store": "ly-15-benzene",
+ "mapLabel": "benzene",
+ "figTitle": "aromatic π orbitals, computed",
+ "footer": [
+  "<b>Text adapted from</b> <i>Organic Chemistry: A Tenth Edition</i> by John McMurry, Sections 15.1–15.2 (<a id=\"booklink2\" href=\"#\">“Naming Aromatic Compounds”</a> and “Structure and Stability of Benzene”), © OpenStax (Rice University), licensed under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a>. Access for free at <a href=\"https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter\">https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter</a>.",
+  "<b>Changes made:</b> the sections' text was rewritten at two reading levels, with added examples matched to student interests, an interactive Table 15.1, a name builder for disubstituted benzenes, a heats-of-hydrogenation chart with the stabilization worked out in full units, a resonance and bond-length tool, a computed live figure of benzene's π orbitals, practice problems, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted page is shared under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a> for noncommercial educational use.",
+  "<b>Figures and numbers:</b> orbitals computed with PySCF (B3LYP/6-31G*); structure drawings and substitution patterns made and checked with RDKit. Figures are CC BY-NC-SA 4.0 and code is MIT-licensed. Source: <a href=\"https://github.com/NeoGio73/orgo-live-figures\">github.com/NeoGio73/orgo-live-figures</a>. Not affiliated with or endorsed by OpenStax."
+ ],
+ "css": ".tool .ins .lab { font-size: 13px; color: var(--muted); }\n.tool .ins input[type=range] { flex: 1 1 200px; }"
+}

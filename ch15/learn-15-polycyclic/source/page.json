@@ -1,0 +1,13 @@
+{
+ "title": "Chapter 15: Polycyclic Aromatics and Spectroscopy of Aromatic Compounds",
+ "sections": "15.6–15.7",
+ "store": "ly-15-polycyclic",
+ "mapLabel": "polycyclics & spectra",
+ "figTitle": "aromatic π orbitals, computed",
+ "footer": [
+  "<b>Text adapted from</b> <i>Organic Chemistry: A Tenth Edition</i> by John McMurry, Sections 15.6–15.7 (<a id=\"booklink2\" href=\"#\">“Polycyclic Aromatic Compounds”</a> and “Spectroscopy of Aromatic Compounds”), © OpenStax (Rice University), licensed under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a>. Access for free at <a href=\"https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter\">https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter</a>.",
+  "<b>Changes made:</b> the sections' text was rewritten at two reading levels, with added examples matched to student interests, a gallery of fused aromatics with naphthalene's resonance forms and its stabilization converted in full units, a nitrogen π-electron counter for fused heterocycles and the biomolecules that contain them, schematic IR and UV spectra with the substitution-pattern table and photon energies worked out in full units, a ring-current explorer, a simulated ¹H spectrum of p-bromotoluene, a computed live figure of naphthalene's π orbitals, practice problems, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted page is shared under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a> for noncommercial educational use.",
+  "<b>Figures and numbers:</b> orbitals computed with PySCF (B3LYP/6-31G*); structures, resonance forms and nitrogen π-electron counts made and checked with RDKit; the IR, UV and NMR spectra are schematic or simulated from the textbook's values, as each tool says. Figures are CC BY-NC-SA 4.0 and code is MIT-licensed. Source: <a href=\"https://github.com/NeoGio73/orgo-live-figures\">github.com/NeoGio73/orgo-live-figures</a>. Not affiliated with or endorsed by OpenStax."
+ ],
+ "css": ".tool .ins .lab { font-size: 13px; color: var(--muted); }\n.tool .ins input[type=range] { flex: 1 1 200px; }"
+}

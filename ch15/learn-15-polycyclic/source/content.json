@@ -1,0 +1,193 @@
+{
+"title": "Polycyclic Aromatics and the Spectroscopy of Aromatic Compounds",
+"section": "15.6–15.7",
+"chapter": "Chapter 15",
+"bookUrl": "https://openstax.org/books/organic-chemistry/pages/15-6-polycyclic-aromatic-compounds",
+"figureUrl": "../aromatic-pi/index.html",
+
+"interests": [
+  {"id": "book", "label": "Textbook examples"},
+  {"id": "sports", "label": "Sports"},
+  {"id": "music", "label": "Music"},
+  {"id": "food", "label": "Food"},
+  {"id": "gaming", "label": "Gaming"},
+  {"id": "health", "label": "Health & medicine"},
+  {"id": "racing", "label": "Cars & racing"}
+],
+
+"parts": [
+{
+  "id": "p1",
+  "short": "Fused rings",
+  "title": "Polycyclic aromatic compounds",
+  "text": {
+    "book": "<p>Aromaticity isn't limited to single rings. Benzene rings can share edges to give <b>polycyclic aromatic compounds</b>: naphthalene (two rings), anthracene (three in a line), benzo[<i>a</i>]pyrene (five) and coronene (seven), among many others. Benzo[<i>a</i>]pyrene is one of the cancer-causing substances in tobacco smoke. The Hückel 4<i>n</i> + 2 rule strictly applies only to single rings, but the idea of aromaticity carries over to these fused systems.</p><p>Naphthalene and its relatives show the same behavior as benzene. Naphthalene can be drawn with three resonance forms; its 10 π electrons are delocalized over both rings in a cyclic, conjugated π system. Its heat of hydrogenation shows an aromatic stabilization of about 250 kJ/mol (60 kcal/mol). And like benzene it undergoes substitution rather than addition: heated with Br<sub>2</sub> and an iron catalyst, naphthalene gives 1-bromonaphthalene (75 %) and HBr.</p><p>Azulene, a blue isomer of naphthalene, has a seven-membered ring fused to a five-membered ring. Problem 15-11 asks whether it is aromatic and for a second resonance form.</p>",
+    "plain": "<p>Benzene rings can share an edge, like hexagon tiles side by side. These <b>polycyclic aromatic</b> compounds include:</p><ul><li><b>Naphthalene</b> (2 rings, 10 π electrons), the old mothball smell.</li><li><b>Anthracene</b> (3 rings in a row).</li><li><b>Benzo[<i>a</i>]pyrene</b> (5 rings), a cancer-causing compound in tobacco smoke.</li><li><b>Coronene</b> (7 rings), a tiny patch of graphite.</li></ul><p>They act aromatic, just like benzene:</p><ul><li>The π electrons spread over <i>all</i> the rings. Naphthalene can be drawn three ways (resonance forms).</li><li>Extra stability: about 250 kJ/mol for naphthalene.</li><li>Substitution, not addition: Br<sub>2</sub>/Fe swaps one H for Br.</li></ul><p>The 4<i>n</i> + 2 rule is really for single rings, so don't use it to judge big fused systems.</p>"
+  },
+  "examples": {
+    "sports": "Grilled and charred food at a tailgate forms small amounts of polycyclic aromatics like benzo[a]pyrene.",
+    "music": "Fused rings share notes like overlapping chords: naphthalene's 10 π electrons play across both rings at once.",
+    "food": "Smoking and charring meat makes polycyclic aromatics, including benzo[a]pyrene, which is why food scientists measure them.",
+    "gaming": "Like hex tiles in a strategy game: share an edge and the board (the π system) becomes one connected region.",
+    "health": "Benzo[a]pyrene from tobacco smoke is converted in the body to a reactive form that damages DNA.",
+    "racing": "Soot from engines and tire smoke is rich in polycyclic aromatics; coronene-like sheets are the building blocks of soot."
+  },
+  "visual": [{"type": "pah"}, {"type": "figure", "view": "naphthalene", "caption": "Computed π orbitals of naphthalene (B3LYP/6-31G*): the orbitals spread over both rings."}],
+  "check": {
+    "q": "How many resonance forms can be drawn for naphthalene?",
+    "options": [
+      {"t": "3", "ok": true, "fb": "Right. Try them in the tool."},
+      {"t": "2", "ok": false, "fb": "Not quite. That's benzene; naphthalene has one more."},
+      {"t": "5", "ok": false, "fb": "Not quite. There are only three ways to place the double bonds."}
+    ]
+  }
+},
+{
+  "id": "p2",
+  "short": "Fused heterocycles",
+  "title": "Fused heterocycles: quinoline, indole and purine",
+  "text": {
+    "book": "<p>Many fused-ring heterocycles are aromatic too. Quinoline, isoquinoline and purine have pyridine-like nitrogens, which contribute one π electron each, and indole and purine have pyrrole-like nitrogens, which contribute two. All four ring systems appear in important biomolecules. Quinine, an antimalarial drug, contains a quinoline ring; tryptophan, an amino acid, contains an indole ring; and adenine and guanine, two of the five heterocyclic amine bases in nucleic acids, have rings based on purine. Problem 15-12 asks how many π electrons each of purine's four nitrogens contributes.</p>",
+    "plain": "<p>The same N-counting rules work in fused rings:</p><ul><li><b>Pyridine-like N</b> (in a C=N double bond): <b>1</b> π electron. Found in quinoline, isoquinoline and purine.</li><li><b>Pyrrole-like N</b> (N–H, no double bond): <b>2</b> π electrons. Found in indole and purine.</li></ul><p>Where you'll meet them:</p><ul><li><b>Quinoline</b> → quinine (malaria drug, tonic water's bitter taste).</li><li><b>Indole</b> → tryptophan (amino acid).</li><li><b>Purine</b> → adenine and guanine (DNA and RNA bases).</li></ul>"
+  },
+  "examples": {
+    "sports": "Tryptophan, with its indole ring, is one of the essential amino acids athletes get from protein in their diet.",
+    "music": "Purine bases pair up in DNA like harmony lines: adenine with thymine, guanine with cytosine.",
+    "food": "Quinine, with its quinoline ring, gives tonic water its bitter taste (and makes it glow under UV light).",
+    "gaming": "Purine is a combo ring: one pyrrole-like N worth 2 π electrons, three pyridine-like N worth 1 each.",
+    "health": "Quinine was the first effective treatment for malaria; adenine and guanine carry genetic information in DNA.",
+    "racing": "Indole and quinoline rings appear in many dyes, including some used in automotive paints and fluorescent markers."
+  },
+  "visual": [{"type": "fusedN"}],
+  "check": {
+    "q": "How many π electrons does the N–H nitrogen of indole contribute?",
+    "options": [
+      {"t": "2", "ok": true, "fb": "Right. It's pyrrole-like."},
+      {"t": "1", "ok": false, "fb": "Not quite. It isn't in a double bond, so it gives its lone pair."},
+      {"t": "0", "ok": false, "fb": "Not quite. Then indole's ring system would have only 8."}
+    ]
+  }
+},
+{
+  "id": "p3",
+  "short": "IR and UV",
+  "title": "Infrared and ultraviolet spectroscopy of aromatics",
+  "text": {
+    "book": "<p><b>Infrared.</b> Aromatic rings show a weak C–H stretch at 3030 cm<sup>−1</sup>, just to the left of the saturated C–H bands, and a series of ring absorptions between 1450 and 1600 cm<sup>−1</sup>, usually strongest near 1500 and 1600 cm<sup>−1</sup>. Weak overtone bands appear between 1660 and 2000 cm<sup>−1</sup>, and strong C–H out-of-plane bending bands between 690 and 900 cm<sup>−1</sup>. The exact positions of these last bands depend on the substitution pattern: monosubstituted 690–710 and 730–770 cm<sup>−1</sup>; <i>ortho</i> 735–770 cm<sup>−1</sup>; <i>meta</i> 690–710 and 810–850 cm<sup>−1</sup>; <i>para</i> 810–840 cm<sup>−1</sup>.</p><p><b>Ultraviolet.</b> The conjugated π system of an aromatic ring gives a strong absorption near 205 nm and a less intense one between 255 and 275 nm. Benzene itself absorbs at 184 and 202 nm, with a weak band near 255 nm that shows fine structure. A UV band in this region therefore suggests an aromatic ring.</p>",
+    "plain": "<p><b>IR clues for an aromatic ring:</b></p><ul><li>Weak aromatic C–H stretch at <b>3030 cm<sup>−1</sup></b> (left of the alkane C–H).</li><li>Ring bands at <b>1450–1600 cm<sup>−1</sup></b>, strongest near 1500 and 1600.</li><li>Weak bumps at 1660–2000 cm<sup>−1</sup>.</li><li>Strong bands at <b>690–900 cm<sup>−1</sup></b> that tell you the <b>substitution pattern</b>: mono 690–710 + 730–770; ortho 735–770; meta 690–710 + 810–850; para 810–840.</li></ul><p><b>UV:</b> a strong band near 205 nm and a weaker one at 255–275 nm.</p><p>Use the tool to see how the 690–900 cm<sup>−1</sup> bands change with the pattern.</p>"
+  },
+  "examples": {
+    "sports": "Anti-doping labs use IR fingerprints like these to identify aromatic drugs in samples.",
+    "music": "The out-of-plane bands are like a band's signature riff: the same instruments, but the pattern tells you which song (mono, o, m or p).",
+    "food": "Sunscreens and many food dyes absorb UV because of their aromatic rings.",
+    "gaming": "Read the 690–900 cm⁻¹ bands like a loot table: two bands at 690 and 810–850? Meta.",
+    "health": "The aromatic ring in many drugs gives the UV band near 255–275 nm that pharmacists use to measure their concentration.",
+    "racing": "Aromatics in gasoline (toluene, xylenes) can be told apart by their 690–900 cm⁻¹ IR bands."
+  },
+  "visual": [{"type": "irpattern"}, {"type": "uvband"}],
+  "check": {
+    "q": "A disubstituted benzene has a single strong band at 820 cm⁻¹ and nothing near 690 cm⁻¹. Which pattern fits?",
+    "options": [
+      {"t": "para", "ok": true, "fb": "Right. Para: 810–840 cm⁻¹."},
+      {"t": "meta", "ok": false, "fb": "Not quite. Meta would also show a band at 690–710 cm⁻¹."},
+      {"t": "ortho", "ok": false, "fb": "Not quite. Ortho is 735–770 cm⁻¹."}
+    ]
+  }
+},
+{
+  "id": "p4",
+  "short": "NMR",
+  "title": "NMR spectroscopy of aromatics: the ring current",
+  "text": {
+    "book": "<p>Hydrogens on an aromatic ring are strongly deshielded and absorb between 6.5 and 8.0 δ, downfield from vinylic hydrogens (4.5 to 6.5 δ). The reason is the <b>ring current</b>: when an aromatic ring is placed in a magnetic field perpendicular to it, its delocalized π electrons circulate around the ring and set up a small local magnetic field. Inside the ring that field opposes the applied field, but outside the ring, where the hydrogens are, it adds to it. The aromatic hydrogens therefore feel a stronger field and resonate at lower applied field. Benzene absorbs at 7.37 δ, while cyclooctatetraene, which is not aromatic and has no ring current, absorbs at 5.78 δ like an ordinary alkene. The presence of a ring current is a good test of aromaticity: [18]annulene, an aromatic 18 π-electron ring, has 12 outside hydrogens at 9.3 δ and 6 inside hydrogens, shielded by the ring current, at −3.0 δ.</p><p>Hydrogens on carbon next to an aromatic ring, called <b>benzylic</b> hydrogens, absorb at 2.3 to 3.0 δ. In <i>p</i>-bromotoluene, the aromatic hydrogens appear as two doublets at 7.04 and 7.37 δ, and the benzylic methyl as a singlet at 2.26 δ; the peak areas are 2 : 2 : 3.</p><p>Aromatic carbons absorb between 110 and 140 δ in the <sup>13</sup>C NMR spectrum. Because alkene carbons absorb in the same range, a <sup>13</sup>C peak there doesn't prove an aromatic ring by itself.</p>",
+    "plain": "<p><b>¹H NMR:</b></p><ul><li>Aromatic H: <b>6.5–8.0 δ</b> (benzene 7.37 δ). Vinylic H: 4.5–6.5 δ.</li><li>Why so far downfield? The <b>ring current</b>: the applied field makes the π electrons circle the ring, which creates a small field that <i>adds</i> to the applied field outside the ring, where the H's are.</li><li>Test for aromaticity: cyclooctatetraene (not aromatic) has no ring current and sits at 5.78 δ. [18]annulene (aromatic): outside H at 9.3 δ, inside H at −3.0 δ!</li><li><b>Benzylic</b> H (on a C next to the ring): 2.3–3.0 δ.</li><li><i>p</i>-Bromotoluene: doublets at 7.04 and 7.37 δ, singlet at 2.26 δ, areas 2 : 2 : 3.</li></ul><p><b>¹³C NMR:</b> aromatic C at 110–140 δ, the same range as alkene C, so it isn't proof alone.</p>"
+  },
+  "examples": {
+    "sports": "Like a crowd doing the wave around a stadium: the circulating π electrons create a field that's strongest on the outside, where the H's sit.",
+    "music": "The ring current is like the feedback from an amplifier: the applied field drives the electrons, and they send back a small field of their own.",
+    "food": "Vanillin, the flavor of vanilla, shows its aromatic H's in the 6.5–8.0 δ window.",
+    "gaming": "[18]annulene is the boss level: the same ring current pushes outside H's to 9.3 δ and inside H's all the way to −3.0 δ.",
+    "health": "MRI uses the same physics of nuclei in a magnetic field; aromatic drugs are identified by NMR peaks at 6.5–8.0 δ.",
+    "racing": "Toluene in race fuel: aromatic H's near 7.2 δ, the benzylic CH₃ near 2.3 δ."
+  },
+  "visual": [{"type": "ringcurrent"}, {"type": "pbt"}, {"type": "drill", "kinds": ["oop", "shift", "fusedN", "pah"], "title": "Practice: polycyclics and spectra"}],
+  "check": {
+    "q": "Why do aromatic hydrogens absorb downfield of vinylic hydrogens?",
+    "options": [
+      {"t": "The ring current adds to the applied field outside the ring", "ok": true, "fb": "Right. They feel a stronger field and are deshielded."},
+      {"t": "They are more acidic", "ok": false, "fb": "Not quite. Acidity doesn't set chemical shift here."},
+      {"t": "The ring current opposes the field outside the ring", "ok": false, "fb": "Not quite. It opposes the field inside the ring."}
+    ]
+  }
+}
+],
+
+"quiz": [
+  {"q": "Naphthalene's aromatic stabilization is about:", "options": ["250 kJ/mol", "150 kJ/mol", "60 kJ/mol", "6 kJ/mol"], "a": 0, "why": "About 250 kJ/mol, or 60 kcal/mol.", "part": "p1"},
+  {"q": "Heating naphthalene with Br₂ and Fe gives mainly:", "options": ["1-bromonaphthalene", "an addition product", "2-bromonaphthalene", "no reaction"], "a": 0, "why": "Substitution at C1, 75 %.", "part": "p1"},
+  {"q": "Which polycyclic aromatic is a carcinogen in tobacco smoke?", "options": ["benzo[a]pyrene", "naphthalene", "coronene", "azulene"], "a": 0, "why": "Section 15.6.", "part": "p1"},
+  {"q": "Azulene is an isomer of:", "options": ["naphthalene", "anthracene", "benzene", "indole"], "a": 0, "why": "Both are C₁₀H₈.", "part": "p1"},
+  {"q": "In purine, each pyridine-like N contributes:", "options": ["1 π electron", "2 π electrons", "0 π electrons", "3 π electrons"], "a": 0, "why": "Its p orbital is in a C=N π bond.", "part": "p2"},
+  {"q": "Tryptophan contains which ring?", "options": ["indole", "quinoline", "purine", "pyrimidine"], "a": 0, "why": "Section 15.6.", "part": "p2"},
+  {"q": "Quinine contains which ring?", "options": ["quinoline", "indole", "purine", "imidazole"], "a": 0, "why": "Section 15.6.", "part": "p2"},
+  {"q": "The aromatic C–H stretch appears near:", "options": ["3030 cm⁻¹", "2900 cm⁻¹", "1700 cm⁻¹", "1600 cm⁻¹"], "a": 0, "why": "Just left of the saturated C–H bands.", "part": "p3"},
+  {"q": "A meta-disubstituted benzene shows out-of-plane bands at:", "options": ["690–710 and 810–850 cm⁻¹", "735–770 cm⁻¹ only", "810–840 cm⁻¹ only", "3030 cm⁻¹"], "a": 0, "why": "Section 15.7 table.", "part": "p3"},
+  {"q": "Aromatic rings show a weaker UV band at about:", "options": ["255–275 nm", "400 nm", "184 nm only", "600 nm"], "a": 0, "why": "Plus a strong band near 205 nm.", "part": "p3"},
+  {"q": "Benzene's ¹H NMR peak is at:", "options": ["7.37 δ", "5.78 δ", "2.3 δ", "9.3 δ"], "a": 0, "why": "Cyclooctatetraene is the one at 5.78 δ.", "part": "p4"},
+  {"q": "The inside hydrogens of [18]annulene absorb at:", "options": ["−3.0 δ", "9.3 δ", "7.37 δ", "5.78 δ"], "a": 0, "why": "Shielded by the ring current.", "part": "p4"},
+  {"q": "Benzylic hydrogens absorb at about:", "options": ["2.3–3.0 δ", "6.5–8.0 δ", "4.5–6.5 δ", "0.9 δ"], "a": 0, "why": "Section 15.7.", "part": "p4"},
+  {"q": "Aromatic carbons absorb in the ¹³C spectrum at:", "options": ["110–140 δ", "0–50 δ", "160–220 δ", "50–90 δ"], "a": 0, "why": "Overlapping the alkene range.", "part": "p4"}
+],
+
+"slides": [
+  {"title": "Fused rings", "body": "Naphthalene: {{10}} π electrons, {{3}} resonance forms.", "say": "Naphthalene has ten pi electrons and three resonance forms."},
+  {"title": "Stable", "body": "About {{250}} kJ/mol of aromatic stabilization; substitution with Br₂/Fe.", "say": "About two hundred fifty kilojoules per mole of extra stability."},
+  {"title": "Fused heterocycles", "body": "Quinoline → quinine; {{indole}} → tryptophan; {{purine}} → adenine, guanine.", "say": "Quinoline, indole and purine appear in quinine, tryptophan, adenine and guanine."},
+  {"title": "IR", "body": "Ar–H {{3030}} cm⁻¹; ring {{1500}} and 1600 cm⁻¹; 690–900 cm⁻¹ gives the pattern.", "say": "Aromatic C–H at 3030; ring bands at 1500 and 1600; the 690 to 900 region tells the pattern."},
+  {"title": "UV", "body": "Strong near {{205}} nm, weaker at 255–275 nm.", "say": "A strong band near 205 nanometers and a weaker one at 255 to 275."},
+  {"title": "¹H NMR", "body": "Aryl H {{6.5–8.0|6.5-8.0}} δ; benzylic 2.3–3.0 δ.", "say": "Aryl hydrogens at 6.5 to 8; benzylic at 2.3 to 3."},
+  {"title": "Ring current", "body": "Adds to the field {{outside}} the ring: deshielded H.", "say": "The ring current adds to the field outside the ring."},
+  {"title": "¹³C", "body": "Aromatic C at {{110–140|110-140}} δ, overlapping alkenes.", "say": "Aromatic carbons at 110 to 140, overlapping alkenes."}
+],
+
+"dialogue": [
+  {"who": "S", "text": "Do fused rings like naphthalene count as aromatic?"},
+  {"who": "T", "text": "Yes. Naphthalene's ten pi electrons spread over both rings. It has three resonance forms, about two hundred fifty kilojoules per mole of extra stability, and it does substitution, not addition."},
+  {"who": "S", "text": "Can I use four n plus two on it?"},
+  {"who": "T", "text": "The rule is really for single rings. For fused systems, look at the behavior instead."},
+  {"who": "S", "text": "What about rings with nitrogen in them?"},
+  {"who": "T", "text": "Same counting as pyridine and pyrrole. Quinoline's nitrogen gives one, indole's N–H gives two. Purine has three of the first kind and one of the second."},
+  {"who": "S", "text": "How do I spot an aromatic ring in a spectrum?"},
+  {"who": "T", "text": "In IR, a weak C–H at 3030 and ring bands near 1500 and 1600. The strong bands between 690 and 900 even tell you ortho, meta or para."},
+  {"who": "S", "text": "And in NMR?"},
+  {"who": "T", "text": "Aromatic hydrogens show up at 6.5 to 8. The ring current adds to the field outside the ring, so they're deshielded. Cyclooctatetraene has no ring current and sits at 5.78."},
+  {"who": "S", "text": "Is there a case where it shields instead?"},
+  {"who": "T", "text": "[18]annulene. Its six inside hydrogens are at minus three, because inside the ring the current opposes the field."}
+],
+
+"mindmap": {
+  "label": "Polycyclics & spectra", "part": "p1",
+  "children": [
+    {"label": "Fused rings", "part": "p1", "children": [
+      {"label": "Naphthalene: 3 forms", "part": "p1"},
+      {"label": "~250 kJ/mol", "part": "p1"},
+      {"label": "Benzo[a]pyrene", "part": "p1"}
+    ]},
+    {"label": "Fused N rings", "part": "p2", "children": [
+      {"label": "Quinoline: quinine", "part": "p2"},
+      {"label": "Indole: tryptophan", "part": "p2"},
+      {"label": "Purine: A, G", "part": "p2"}
+    ]},
+    {"label": "IR / UV", "part": "p3", "children": [
+      {"label": "3030 cm⁻¹", "part": "p3"},
+      {"label": "690–900: pattern", "part": "p3"},
+      {"label": "205, 255–275 nm", "part": "p3"}
+    ]},
+    {"label": "NMR", "part": "p4", "children": [
+      {"label": "6.5–8.0 δ", "part": "p4"},
+      {"label": "Ring current", "part": "p4"},
+      {"label": "13C 110–140 δ", "part": "p4"}
+    ]}
+  ]
+}
+}

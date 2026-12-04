@@ -1,0 +1,13 @@
+{
+ "title": "Chapter 15: Aromaticity, the 4n + 2 Rule, Aromatic Ions and Heterocycles",
+ "sections": "15.3–15.5",
+ "store": "ly-15-aromaticity",
+ "mapLabel": "aromaticity",
+ "figTitle": "aromatic π orbitals, computed",
+ "footer": [
+  "<b>Text adapted from</b> <i>Organic Chemistry: A Tenth Edition</i> by John McMurry, Sections 15.3–15.5 (<a id=\"booklink2\" href=\"#\">“Aromaticity and the Hückel 4n + 2 Rule”</a>, “Aromatic Ions” and “Aromatic Heterocycles: Pyridine and Pyrrole”), © OpenStax (Rice University), licensed under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a>. Access for free at <a href=\"https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter\">https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter</a>.",
+  "<b>Changes made:</b> the sections' text was rewritten at two reading levels, with added examples matched to student interests, a Hückel ring-orbital (Frost circle) tool, an aromatic-ion builder with resonance forms, a heterocycle π-electron counter, Worked Example 15.1 drawn step by step, computed live figures of the π orbitals, practice problems, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted page is shared under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a> for noncommercial educational use.",
+  "<b>Figures and numbers:</b> orbitals computed with PySCF (B3LYP/6-31G*); π-electron counts, formulas and aromaticity checked with RDKit; ring orbital energies from the simple Hückel model. Figures are CC BY-NC-SA 4.0 and code is MIT-licensed. Source: <a href=\"https://github.com/NeoGio73/orgo-live-figures\">github.com/NeoGio73/orgo-live-figures</a>. Not affiliated with or endorsed by OpenStax."
+ ],
+ "css": ".tool .ins .lab { font-size: 13px; color: var(--muted); }\n.tool .ins input[type=range] { flex: 1 1 200px; }"
+}
