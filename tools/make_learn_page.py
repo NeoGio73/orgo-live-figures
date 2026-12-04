@@ -1,0 +1,59 @@
+"""Make an adapted-section page template from the Chapter 12 IR page template.
+
+The IR page's general machinery (reading view, interests, slides, audio, mind
+map, quiz, live-figure embedding, worked examples, practice drill, units with
+dimensional analysis) is kept; its IR-specific tools are replaced by the
+page's own tools from a JavaScript file, which must define:
+    var TOOLS = { type: function (v, partId) { return element; }, ... };
+    function makeProblem(kind) { ... }      // used by the practice drill
+    window.__page = { ... }                  // test hooks (optional)
+
+Usage: python3 tools/make_learn_page.py <page folder> <tools.js> <config.json>
+config: {"title", "sections", "store", "mapLabel", "figTitle", "footer": [html, html, html], "css", "data": [extra json names]}
+"""
+import json, sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+base = (root / "ch12/learn-12-ir/source/figure.template.html").read_text()
+page, js_path, cfg_path = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+cfg = json.loads(cfg_path.read_text())
+js = js_path.read_text()
+
+
+def cut(s, start, end, new):
+    a = s.index(start); b = s.index(end, a)
+    return s[:a] + new + s[b:]
+
+
+s = base
+s = s.replace("<title>Chapter 12: Infrared Spectroscopy — Study It Your Way</title>", f"<title>{cfg['title']} — Study It Your Way</title>")
+s = s.replace("Organic Chemistry, Sections 12.5–12.8 ·", f"Organic Chemistry, Sections {cfg['sections']} ·")
+s = s.replace('aria-label="Mind map of infrared spectroscopy"', f'aria-label="Mind map of {cfg["mapLabel"]}"')
+s = s.replace('"ly-12-ir"', f'"{cfg["store"]}"')
+s = s.replace('<script id="spectra" type="application/json">/*DATA:ir_spectra.json*/</script>\n', "")
+s = s.replace('  var SP = JSON.parse(document.getElementById("spectra").textContent);\n', "")
+s = s.replace('f.title = "Live figure: molecular vibrations and IR spectra, computed";', f'f.title = "Live figure: {cfg["figTitle"]}";')
+# page tools replace the IR tools (energy calculator ... computed spectra)
+s = cut(s, "  // energy of one mole of photons from a wavelength in metres", "  // ================= the live 3D figure =================", js + "\n")
+# the IR practice problems are replaced by the page's makeProblem (in js)
+s = cut(s, "  // ================= practice problems (new each time) =================", "  function drill(v) {", "  function aOrAn(w) { return (/^[aeiou]/.test(w) ? \"an \" : \"a \") + w; }\n")
+# the worked example no longer shows IR spectra
+s = s.replace("      if (st.compare) extra.appendChild(spectraBlock(st.compare, null, \"\"));\n", "      if (st.html) extra.innerHTML = st.html;\n")
+# visual dispatch
+a = s.index('        if (v.type === "energy") sec.appendChild(energyTool());')
+b = s.index('        else if (v.type === "worked")', a)
+s = s[:a] + '        if (v.type === "figure") sec.appendChild(figureBlock(v, p.id));\n        else if (TOOLS[v.type]) sec.appendChild(TOOLS[v.type](v, p.id));\n' + s[b:]
+s = s.replace("  window.__ir = { sci: sci, parseNum: parseNum, energySteps: energySteps, makeProblem: makeProblem, SP: SP };\n", "")
+# footer
+a = s.index("  <footer class=\"ly-credit\">"); b = s.index("  </footer>", a)
+s = s[:a] + "  <footer class=\"ly-credit\">\n" + "".join(f"    <p>{p}</p>\n" for p in cfg["footer"]) + s[b:]
+for name in cfg.get("data", []):
+    s = s.replace('<script id="structs" type="application/json">/*DATA:structures.json*/</script>\n',
+                  '<script id="structs" type="application/json">/*DATA:structures.json*/</script>\n<script id="%s" type="application/json">/*DATA:%s.json*/</script>\n' % (name, name), 1)
+if cfg.get("css"):
+    s = s.replace("</style>", cfg["css"] + "\n</style>", 1)
+assert "SP[" not in s and "spectraBlock" not in s.replace("function spectraBlock", ""), "IR leftovers"
+(page / "source").mkdir(parents=True, exist_ok=True)
+(page / "source/figure.template.html").write_text(s)
+print("wrote", page / "source/figure.template.html", len(s), "bytes")

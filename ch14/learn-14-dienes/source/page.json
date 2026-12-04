@@ -1,0 +1,16 @@
+{
+ "title": "Chapter 14: Conjugated Dienes",
+ "sections": "14.1–14.3",
+ "store": "ly-14-dienes",
+ "mapLabel": "conjugated dienes",
+ "figTitle": "conjugated π systems, computed",
+ "footer": [
+  "<b>Text adapted from</b> <i>Organic Chemistry: A Tenth Edition</i> by John McMurry, Sections 14.1–14.3 (<a id=\"booklink2\" href=\"#\">“Stability of Conjugated Dienes: Molecular Orbital Theory”</a> through “Kinetic versus Thermodynamic Control of Reactions”), © OpenStax (Rice University), licensed under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a>. Access for free at <a href=\"https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter\">https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter</a>.",
+  "<b>Changes made:</b> the sections' text was rewritten at two reading levels, with added examples matched to student interests, an interactive chart of Table 14.1 with the stability worked out in full units, a π molecular orbital builder, a computed live figure of π orbitals, an allylic-carbocation explorer with computed charges, a kinetic-versus-thermodynamic simulation, a step-through worked example, practice problems, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted page is shared under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a> for noncommercial educational use.",
+  "<b>Figures and numbers:</b> orbitals and charges were computed with PySCF (B3LYP/6-31G*); the orbital builder uses the simple Hückel model; the reaction simulation uses the textbook's product ratios, with assumed barrier heights marked on it. Structure drawings were made with RDKit. Figures are CC BY-NC-SA 4.0 and code is MIT-licensed. Source: <a href=\"https://github.com/NeoGio73/orgo-live-figures\">github.com/NeoGio73/orgo-live-figures</a>. Not affiliated with or endorsed by OpenStax."
+ ],
+ "css": ".ratio { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin: 8px 0 4px; font: 600 13px var(--font-ui); color: #fff; }\n.ratio span { display: flex; align-items: center; justify-content: center; transition: width .2s; }\n.tool .ins .lab { font-size: 13px; color: var(--muted); }\n.tool .ins input[type=range] { flex: 1 1 200px; }",
+ "data": [
+  "charges"
+ ]
+}

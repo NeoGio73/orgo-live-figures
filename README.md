@@ -19,6 +19,7 @@ Maintained by John Picione, Daytona State College.
 | 10 Organohalides | The allyl radical: resonance forms, p orbitals, π orbitals, spin density | Figures 10.4 and 10.5 (Section 10.4) | [ch10/allyl-radical](ch10/allyl-radical/) |
 | 10 Organohalides | From electrophile to nucleophile: CH₃I beside CH₃MgI on one charge-map scale | The methylmagnesium iodide charge map (Section 10.6) | [ch10/grignard-polarity](ch10/grignard-polarity/) |
 | 12 Structure Determination | Molecular vibrations and IR spectra, computed: 16 small molecules with every vibration animated and a clickable computed spectrum, covering the functional groups of Table 12.1, ring strain in cyclic ketones, and conjugation | New figure for Sections 12.6–12.8 | [ch12/ir-vibrations](ch12/ir-vibrations/) |
+| 14 Conjugated Compounds | Conjugated π systems, computed: the π orbitals of ethylene, 1,3-butadiene, 1,3,5-hexatriene and 1,3,5,7-octatetraene, with orbital energies, HOMO–LUMO gaps and TD-DFT UV wavelengths beside the textbook's | New figure for Sections 14.1 and 14.7–14.8 | [ch14/conjugated-pi](ch14/conjugated-pi/) |
 
 ## Adapted section pages
 
@@ -33,6 +34,9 @@ license (see "License" below).
 | 13.1–13.3 NMR Basics | Why nuclei absorb radio waves, with a magnet-and-radio-frequency simulator that shows the energy gap (with full unit work) and the Boltzmann excess, an equivalence explorer that colors each kind of H and C, a cyclohexane ring-flip simulation from slow to fast exchange, a field-strength waterfall (60 to 1000 MHz), a Hz ↔ δ converter, and new-every-time practice | [ch13/learn-13-basics](ch13/learn-13-basics/) |
 | 13.4–13.9 ¹H NMR | Proton NMR in one page: an interactive Table 13.3 shift chart, first-order simulated spectra with integrals and splitting at 60, 200 or 500 MHz, an n + 1 splitting builder, a tree-diagram builder, a computed replacement test (homotopic, enantiotopic, diastereotopic), a product-identification example, a step-through worked example, and new-every-time practice | [ch13/learn-13-1h](ch13/learn-13-1h/) |
 | 13.10–13.13 ¹³C NMR | Carbon NMR: a signal-averaging simulator with a decoupler switch, an FID and Fourier-transform demonstration computed in the page, a chart of carbon shift ranges, line-assignment and DEPT exercises on the textbook's examples, the E2 product question from Section 13.13, and new-every-time practice | [ch13/learn-13-13c](ch13/learn-13-13c/) |
+| 14.1–14.3 Conjugated Dienes | Stability of conjugated dienes from Table 14.1 with the extra stability worked out in full units, a π molecular orbital builder, the computed π-orbital figure in place, an allylic-carbocation explorer with computed charges, a kinetic-versus-thermodynamic simulation built on the textbook's product ratios, Worked Example 14.1 step by step, and new-every-time practice | [ch14/learn-14-dienes](ch14/learn-14-dienes/) |
+| 14.4–14.6 Diels–Alder Reaction | The Diels–Alder reaction and diene polymers: a step-through of the bonds made and broken, a product builder (5 dienes × 11 dienophiles, stereochemistry checked in 3D), a computed s-cis/s-trans conformation scan, rotatable endo and exo adducts, polymer segments with checked Z/E geometry, and new-every-time practice | [ch14/learn-14-diels-alder](ch14/learn-14-diels-alder/) |
+| 14.7–14.9 UV Spectroscopy and Color | Photon energies across the UV worked in full units, a molar-absorptivity calculator, λmax against conjugation with computed TD-DFT values, computed π orbital energies, a color explorer, 11-cis- and all-trans-retinal, and new-every-time practice | [ch14/learn-14-uv](ch14/learn-14-uv/) |
 
 Once GitHub Pages is turned on for this repository, each figure has its own
 address, for example:
@@ -101,6 +105,7 @@ python3 tools/build.py
 | Allyl radical | Unrestricted B3LYP/def2-TZVP | PySCF |
 | Grignard polarity | B3LYP/def2-TZVP, def2 effective core potential on iodine, isolated molecules | PySCF |
 | IR vibrations | B3LYP/6-31G*, analytic Hessian, frequencies scaled by 0.9614 (Scott and Radom, 1996), intensities from finite differences of the dipole along each normal mode | PySCF |
+| Conjugated π systems | B3LYP/6-31G* geometries and orbitals; TD-B3LYP/6-31+G* excitations; IAO charges for the allylic cation | PySCF |
 
 Details for each figure, including the surface values used, are in the
 "How this was computed" note on the figure itself.

@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14: Conjugated Dienes — Study It Your Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Shared styles for every live figure. Layout idea: one textbook figure. A 3D stage
+   on the left, a narrow column of controls and a plain-language readout on the right,
+   caption underneath. Stacks to a single column on a phone. */
+:root {
+  --bg: #f3f6f7;
+  --panel: #ffffff;
+  --stage: #e8eef0;
+  --ink: #17232a;
+  --muted: #55676f;
+  --line: #d3dce0;
+  --accent: #0d6e77;
+  --accent-ink: #ffffff;
+  --phase-a: #1c8a94;   /* orbital phase + */
+  --phase-b: #dd962a;   /* orbital phase - */
+  --spin-a: #b23a92;    /* unpaired-electron spin */
+  --spin-b: #5c9f4b;    /* opposite spin */
+  --atom-c: #38444a;
+  --atom-h: #fbfcfc;
+  --bond: #8d9aa0;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-read: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+    --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+    --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+    --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+  --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+  --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+  --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 15px; line-height: 1.5;
+  padding: 20px 16px 28px;
+}
+.figure { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.head h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+.head .where { color: var(--muted); font-size: 13px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.stagewrap {
+  position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; min-height: 320px; aspect-ratio: 4 / 3; align-self: start; width: 100%;
+}
+.stagewrap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stagewrap canvas:active { cursor: grabbing; }
+.atomlabel {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--line);
+  padding: 1px 6px; border-radius: 999px; transform: translate(-50%, -50%);
+}
+.atomlabel.spin-pos { border-color: var(--spin-a); }
+.atomlabel.spin-neg { border-color: var(--spin-b); }
+.stagetools { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+.stagetools button, .hint {
+  font: 500 12px var(--font-ui); color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 7px;
+}
+.stagetools button { min-width: 32px; height: 30px; padding: 0 9px; cursor: pointer; }
+.stagetools button:hover { border-color: var(--accent); }
+.hint { position: absolute; left: 8px; bottom: 8px; padding: 5px 9px; color: var(--muted); font-weight: 400; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tabs button {
+  font: 500 13.5px var(--font-ui); color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 8px; cursor: pointer; text-align: left;
+}
+.tabs button .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-size: 12px; }
+.tabs button:hover { border-color: var(--accent); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tabs button[aria-pressed="true"] .n { color: var(--accent-ink); opacity: .8; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pane { display: none; flex-direction: column; gap: 12px; }
+.pane.on { display: flex; }
+.pane p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 65ch; }
+.pane h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: .93em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+table.pop { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+table.pop th, table.pop td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+table.pop th { font-weight: 500; color: var(--muted); font-size: 12px; }
+table.pop td.num { text-align: right; }
+table.pop th:last-child { text-align: right; }
+.caption { font-family: var(--font-read); font-size: 14.5px; color: var(--ink); max-width: 78ch; margin: 0; }
+.caption b { font-family: var(--font-ui); font-weight: 600; }
+details { font-size: 13px; color: var(--muted); max-width: 78ch; }
+details summary { cursor: pointer; color: var(--ink); font-weight: 500; width: fit-content; }
+details p { margin: 6px 0 0; }
+.credit { font-size: 12.5px; color: var(--muted); max-width: 78ch; margin: 0; }
+.credit a { color: var(--accent); }
+.nogl { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); }
+@media (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .stagewrap { aspect-ratio: 1 / 1; min-height: 280px; }
+}
+
+/* ---- additions shared by the charge-map figures ---- */
+.tabs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tabs.four button, .tabs.center button { text-align: center; }
+.tabs button small { display: block; font-weight: 400; font-size: 11.5px; opacity: .8; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.readout > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.readout .k { font-size: 12px; color: var(--muted); }
+.readout .v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 19px; }
+.readout .s { font-size: 12px; color: var(--muted); }
+.scale { display: flex; flex-direction: column; gap: 4px; }
+.scale .bar { height: 12px; border-radius: 6px; border: 1px solid var(--line);
+  background: linear-gradient(90deg, rgb(199,41,33), rgb(242,240,230), rgb(33,84,204)); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+.scale .ends span:last-child { text-align: right; }
+.wide { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px 10px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+table.cmp caption { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; }
+table.cmp th, table.cmp td { text-align: right; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); }
+table.cmp th { font-weight: 500; color: var(--muted); font-size: 12px; vertical-align: bottom; }
+table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+table.cmp td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+table.cmp td:first-child { font-family: var(--font-ui); }
+table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+table.cmp tr:last-child td { border-bottom: 0; }
+.moltag { font-family: var(--font-ui); }
+
+/* ---- Section page ("study it your way") ---- */
+.ly { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.ly-top h1 { font-size: 22px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
+.ly-top .kicker { font-size: 13px; color: var(--muted); }
+.ly-top .kicker a { color: var(--accent); }
+.ly-prefs { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 10px; }
+.ly-prefs .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ly-prefs .lab { font-size: 13px; color: var(--muted); min-width: 172px; }
+#interests { flex: 1 1 320px; }
+.chip { font: 500 13px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ly-modes { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.ly-modes button { font: 500 14px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.ly-modes button:hover { border-color: var(--line); }
+.ly-modes button[aria-selected="true"] { background: var(--panel); border-color: var(--accent); color: var(--accent); }
+.ly-view { display: none; flex-direction: column; gap: 16px; }
+.ly-view.on { display: flex; }
+.ly-toc { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.ly-toc a { color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--panel); }
+.ly-toc a:hover { border-color: var(--accent); }
+.part { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 12px; }
+.part h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.part h2 .pn { font-family: var(--font-num); color: var(--muted); font-size: 13px; font-weight: 500; margin-right: 8px; }
+.prose p, .prose li { font-family: var(--font-read); font-size: 16px; line-height: 1.6; max-width: 68ch; }
+.prose p { margin: 0 0 10px; }
+.prose ul { margin: 0 0 10px; padding-left: 22px; }
+.prose li { margin-bottom: 4px; }
+.example { border-left: 4px solid var(--spin-a); background: color-mix(in srgb, var(--spin-a) 7%, var(--panel)); border-radius: 0 8px 8px 0; padding: 10px 14px; }
+.example .tag { font: 600 12px var(--font-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--spin-a); margin-bottom: 3px; }
+.example p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; }
+.mol { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.mol svg { width: auto; height: auto; max-width: 100%; transform-origin: center; }
+.mol .nm { font-size: 12.5px; color: var(--muted); text-align: center; max-width: 220px; }
+.mol .nm b { color: var(--ink); font-weight: 500; }
+.arrow { font: 500 13px var(--font-ui); color: var(--muted); white-space: nowrap; }
+.check { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.check .q { font-weight: 600; font-size: 14.5px; }
+.check .q::before { content: "Check yourself  "; color: var(--accent); font-weight: 600; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-right: 6px; }
+.opt { text-align: left; font: 400 14.5px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt.right { border-color: #2f8f46; background: color-mix(in srgb, #2f8f46 12%, transparent); }
+.opt.wrong { border-color: #c0453a; background: color-mix(in srgb, #c0453a 10%, transparent); }
+.fb { font-size: 14px; font-family: var(--font-read); }
+.fb.ok b { color: #2f8f46; } .fb.no b { color: #c0453a; }
+/* slides */
+.slide { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; aspect-ratio: 16 / 9; padding: 6% 7%; display: flex; flex-direction: column; justify-content: center; gap: 18px; position: relative; }
+.slide h3 { margin: 0; font-size: clamp(20px, 3.4vw, 32px); font-weight: 600; }
+.slide .sb { font-family: var(--font-read); font-size: clamp(16px, 2.4vw, 23px); line-height: 1.55; }
+.slide .count { position: absolute; right: 16px; bottom: 12px; font: 400 12px var(--font-num); color: var(--muted); }
+.blank { font: inherit; font-family: var(--font-ui); font-size: .9em; width: 8.5em; border: 0; border-bottom: 2px solid var(--accent); background: transparent; color: var(--ink); text-align: center; padding: 0 2px; }
+.blank.good { border-color: #2f8f46; color: #2f8f46; } .blank.bad { border-color: #c0453a; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar .note { font-size: 13px; color: var(--muted); }
+/* listen */
+.transcript { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; max-height: 520px; overflow: auto; }
+.line { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 7px 9px; border-radius: 8px; cursor: pointer; }
+.line:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.line .who { font: 600 12.5px var(--font-ui); color: var(--accent); padding-top: 2px; }
+.line.S .who { color: var(--spin-a); }
+.line .say { font-family: var(--font-read); font-size: 15.5px; line-height: 1.5; }
+.line.now { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+/* mind map */
+.mapwrap { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; height: 600px; overflow: hidden; position: relative; touch-action: none; cursor: grab; }
+.mapwrap:active { cursor: grabbing; }
+.mapwrap svg { width: 100%; height: 100%; display: block; }
+.mapwrap .tools { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; }
+.mapwrap .tools button { min-width: 32px; height: 30px; font: 500 13px var(--font-ui); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
+.node rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.2; }
+.node.cat rect { stroke: var(--accent); stroke-width: 1.6; }
+.node.root rect { fill: var(--accent); stroke: var(--accent); }
+.node.root text { fill: var(--accent-ink); font-weight: 600; }
+.node text { font: 500 14px var(--font-ui); fill: var(--ink); pointer-events: none; }
+.node { cursor: pointer; }
+.node:hover rect { stroke: var(--accent); }
+.link { fill: none; stroke: var(--line); stroke-width: 1.6; }
+/* quiz */
+.qcard { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.qcard .qq { font-weight: 600; font-size: 15px; }
+.qcard .qq .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-weight: 500; }
+.score { font-size: 15px; font-weight: 500; }
+.review { font: 500 13px var(--font-ui); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.sr { position: absolute; left: -9999px; }
+@media (max-width: 640px) {
+  .ly-prefs .lab { min-width: 0; width: 100%; }
+  .part { padding: 14px; }
+  .line { grid-template-columns: 1fr; gap: 2px; }
+  .slide { aspect-ratio: auto; min-height: 300px; }
+}
+.goto { align-self: flex-start; font: 500 13.5px var(--font-ui); color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.goto:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.gotos { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { font: 500 13.5px var(--font-ui); color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 13px; cursor: pointer; }
+.btn.ghost { color: var(--accent); background: transparent; }
+.btn:disabled { opacity: .45; cursor: default; }
+.stepper { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.stepper h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.stepper .mols { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: flex-end; min-height: 20px; }
+.stepper .stxt { font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 68ch; margin: 0; }
+.stepper .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.cut { font-size: 12.5px; color: var(--muted); }
+.cut i { display: inline-block; width: 22px; height: 7px; border-radius: 4px; background: #d959a6; vertical-align: middle; margin-right: 5px; font-style: normal; }
+/* IR page: figure frame, calculators, spectra */
+.figframe { width: 100%; border: 0; border-radius: 10px; display: block; min-height: 760px; background: var(--bg); }
+.figcap { font-size: 13px; color: var(--muted); margin: -4px 0 0; }
+.tool { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; background: color-mix(in srgb, var(--accent) 3%, var(--panel)); }
+.tool h3, .spec h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.tool .ins { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 13.5px; }
+.tool input[type=text], .tool select { font: 500 14px var(--font-ui); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+.tool input[type=text] { width: 9em; font-family: var(--font-num); }
+.tool input[type=range] { flex: 1 1 200px; accent-color: var(--accent); }
+.tool .pre { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool .out { font-family: var(--font-read); font-size: 15.5px; line-height: 1.5; margin: 0; }
+.tool .big { font: 500 20px var(--font-num); }
+.tool .err { color: #c0453a; font-size: 13.5px; }
+.tool svg { width: 100%; height: auto; display: block; }
+.simpl { font-size: 12.5px; color: var(--muted); margin: 0; }
+.spec { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.spec svg { width: 100%; height: auto; display: block; }
+.ir .ax { stroke: var(--muted); stroke-width: 1.2; }
+.ir .grid { stroke: var(--line); stroke-width: 1; }
+.ir .trace { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.ir text { font: 11.5px var(--font-num); fill: var(--muted); }
+.ir .ttl { font: 12px var(--font-ui); fill: var(--muted); }
+.ir .nm { font: 600 13px var(--font-ui); fill: var(--ink); }
+.ir .tag { font: 500 12px var(--font-ui); fill: var(--spin-a); }
+.ir .tagline { stroke: var(--spin-a); stroke-width: 1; stroke-dasharray: 2 3; }
+.ir .reg { font: 500 11.5px var(--font-ui); fill: var(--muted); }
+.ir .regline { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.ir .band { opacity: .9; }
+.ir .bandlab { font: 12px var(--font-ui); fill: var(--ink); }
+.ir .cur { stroke: var(--spin-a); stroke-width: 2.5; }
+.ir .zone { cursor: pointer; }
+.ir .zone rect { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: var(--line); }
+.ir .zone.on rect { fill: color-mix(in srgb, var(--accent) 30%, transparent); stroke: var(--accent); }
+.ir .zone text { font: 600 12.5px var(--font-ui); fill: var(--ink); }
+.ir .zone .sub { font: 11.5px var(--font-num); fill: var(--muted); }
+.ir .spring { fill: none; stroke: var(--muted); stroke-width: 2; }
+.ir .ball { stroke: var(--ink); stroke-width: 1.2; }
+.irtable { border-collapse: collapse; font-size: 14px; width: 100%; }
+.irtable th, .irtable td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.irtable td.n { font-family: var(--font-num); white-space: nowrap; }
+.irtable tr.dim td { color: var(--muted); opacity: .45; }
+.dimwrap { overflow-x: auto; padding: 6px 2px; margin: 2px 0 6px; }
+.dim { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 10px; font-family: var(--font-num); font-size: 14.5px; color: var(--ink); }
+.dim > span { white-space: nowrap; }
+.dim .frac { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; }
+.dim .frac .top { padding: 0 8px 4px; border-bottom: 2px solid var(--ink); }
+.dim .frac .bot { padding: 4px 8px 0; }
+.dim .dop { color: var(--muted); }
+.dim .dres { font-weight: 600; }
+.dim .x { position: relative; }
+.dim .x::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; border-top: 2px solid #c0453a; transform: rotate(-14deg); }
+.mols { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: flex-end; }
+/* practice */
+.drill { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: color-mix(in srgb, var(--accent) 4%, var(--panel)); }
+.drill h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--accent); }
+.drill .dq { margin: 0; font-family: var(--font-read); font-size: 16px; line-height: 1.5; }
+.drill .opts { display: flex; flex-direction: column; gap: 6px; }
+.drill .drow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.drill .tally { font-size: 13px; color: var(--muted); }
+.drill .mini { max-width: 260px; }
+footer.ly-credit { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+footer.ly-credit p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 90ch; overflow-wrap: anywhere; }
+footer.ly-credit a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .dev .dot { display: none; } }
+.ratio { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin: 8px 0 4px; font: 600 13px var(--font-ui); color: #fff; }
+.ratio span { display: flex; align-items: center; justify-content: center; transition: width .2s; }
+.tool .ins .lab { font-size: 13px; color: var(--muted); }
+.tool .ins input[type=range] { flex: 1 1 200px; }
+</style>
+</head>
+<body>
+<main class="ly">
+  <header class="ly-top">
+    <div class="kicker">Organic Chemistry, Sections 14.1–14.3 · <a id="booklink" href="#">Read the original in OpenStax</a></div>
+    <h1 id="title"></h1>
+  </header>
+
+  <section class="ly-prefs" aria-label="Make it yours">
+    <div class="row" role="group" aria-labelledby="lab-int">
+      <span class="lab" id="lab-int">Explain it with examples from</span>
+      <span id="interests" class="row"></span>
+    </div>
+    <div class="row" role="group" aria-labelledby="lab-lvl">
+      <span class="lab" id="lab-lvl">Reading style</span>
+      <button class="chip" data-level="book" aria-pressed="true">Textbook</button>
+      <button class="chip" data-level="plain" aria-pressed="false">Plain language</button>
+    </div>
+  </section>
+
+  <nav class="ly-modes" role="tablist" aria-label="Ways to study this chapter">
+    <button role="tab" data-mode="read" aria-selected="true">Read</button>
+    <button role="tab" data-mode="slides" aria-selected="false">Slides</button>
+    <button role="tab" data-mode="listen" aria-selected="false">Listen</button>
+    <button role="tab" data-mode="map" aria-selected="false">Mind map</button>
+    <button role="tab" data-mode="quiz" aria-selected="false">Quiz</button>
+  </nav>
+
+  <section class="ly-view on" id="view-read" role="tabpanel" aria-label="Read">
+    <div class="ly-toc" id="toc"></div>
+    <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
+  </section>
+
+  <section class="ly-view" id="view-slides" role="tabpanel" aria-label="Slides">
+    <div class="slide" id="slide" aria-live="polite"></div>
+    <div class="bar">
+      <button class="btn ghost" id="sprev">&larr; Back</button>
+      <button class="btn ghost" id="snext">Next &rarr;</button>
+      <button class="btn" id="scheck">Check my blanks</button>
+      <button class="btn ghost" id="sshow">Show answers</button>
+      <button class="btn ghost" id="ssay">&#9654; Narrate</button>
+    </div>
+    <p class="bar note" style="margin:0" id="snote">Fill in the blanks, then check. Narration uses your browser's built-in voice.</p>
+  </section>
+
+  <section class="ly-view" id="view-listen" role="tabpanel" aria-label="Listen">
+    <div class="bar">
+      <button class="btn" id="lplay">&#9654; Play the conversation</button>
+      <button class="btn ghost" id="lstop">Stop</button>
+      <span class="note" id="lnote">A professor and a student talk through the chapter, starting with the most common mistake. Click any line to start there.</span>
+    </div>
+    <div class="transcript" id="transcript"></div>
+  </section>
+
+  <section class="ly-view" id="view-map" role="tabpanel" aria-label="Mind map">
+    <p class="bar note" style="margin:0">Click a topic to fold or unfold it. Click a detail to jump to that part of the reading. Drag to move; use + and &minus; to zoom.</p>
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" aria-label="Mind map of conjugated dienes"><g id="mapg"></g></svg>
+      <div class="tools"><button id="mzin" aria-label="Zoom in">+</button><button id="mzout" aria-label="Zoom out">&minus;</button><button id="mfit">Fit</button></div>
+    </div>
+  </section>
+
+  <section class="ly-view" id="view-quiz" role="tabpanel" aria-label="Quiz">
+    <div class="score" id="score" aria-live="polite"></div>
+    <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
+  </section>
+
+  <footer class="ly-credit">
+    <p><b>Text adapted from</b> <i>Organic Chemistry: A Tenth Edition</i> by John McMurry, Sections 14.1–14.3 (<a id="booklink2" href="#">“Stability of Conjugated Dienes: Molecular Orbital Theory”</a> through “Kinetic versus Thermodynamic Control of Reactions”), © OpenStax (Rice University), licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Access for free at <a href="https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter">https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter</a>.</p>
+    <p><b>Changes made:</b> the sections' text was rewritten at two reading levels, with added examples matched to student interests, an interactive chart of Table 14.1 with the stability worked out in full units, a π molecular orbital builder, a computed live figure of π orbitals, an allylic-carbocation explorer with computed charges, a kinetic-versus-thermodynamic simulation, a step-through worked example, practice problems, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted page is shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> for noncommercial educational use.</p>
+    <p><b>Figures and numbers:</b> orbitals and charges were computed with PySCF (B3LYP/6-31G*); the orbital builder uses the simple Hückel model; the reaction simulation uses the textbook's product ratios, with assumed barrier heights marked on it. Structure drawings were made with RDKit. Figures are CC BY-NC-SA 4.0 and code is MIT-licensed. Source: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>. Not affiliated with or endorsed by OpenStax.</p>
+  </footer>
+</main>
+
+<script id="lesson" type="application/json">{
+ "title": "Conjugated Dienes",
+ "section": "14.1–14.3",
+ "chapter": "Chapter 14",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/14-1-stability-of-conjugated-dienes-molecular-orbital-theory",
+ "figureUrl": "../conjugated-pi/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Extra stability",
+   "title": "Conjugated dienes are more stable than expected",
+   "text": {
+    "book": "<p>A <b>conjugated diene</b> has two C=C bonds separated by one single bond, as in 1,3-butadiene. Conjugated dienes are made by the same eliminations that make alkenes: for example, NBS and light convert cyclohexene to 3-bromocyclohexene, and potassium <i>tert</i>-butoxide then removes HBr to give 1,3-cyclohexadiene (76 % yield). Industrially, isoprene (2-methyl-1,3-butadiene) is made by a double dehydration of 3-methyl-1,3-butanediol over hot aluminum oxide. 1,3-Butadiene, chloroprene (2-chloro-1,3-butadiene) and isoprene are the dienes most used to make polymers.</p><p>Two measurements show that conjugation changes the molecule. First, the central C2–C3 bond of 1,3-butadiene is 147 pm long, 6 pm shorter than the 153 pm C2–C3 bond of butane. Second, conjugated dienes are unusually stable, as their heats of hydrogenation show (Table 14.1). A monosubstituted double bond such as 1-butene's releases 126 kJ/mol on hydrogenation, so a diene with two isolated monosubstituted double bonds should release about twice that, 252 kJ/mol. The nonconjugated 1,4-pentadiene fits: 253 kJ/mol. The conjugated 1,3-butadiene releases only 236 kJ/mol, so it holds about 16 kJ/mol (3.8 kcal/mol) less energy than expected. It is more stable.</p><p>Valence bond theory offers part of the reason. The C2–C3 single bond of a conjugated diene joins two sp<sup>2</sup> carbons rather than two sp<sup>3</sup> carbons. sp<sup>2</sup> orbitals have 33 % s character instead of 25 %, so their electrons sit closer to the nucleus and the bond is shorter and stronger.</p>",
+    "plain": "<p>A <b>conjugated diene</b> has two double bonds with exactly one single bond between them: C=C–C=C. 1,3-Butadiene is the simplest one.</p><p>Two clues show that the double bonds \"talk\" to each other:</p><ul><li><b>A shorter middle bond.</b> The C2–C3 bond in 1,3-butadiene is 147 pm, compared with 153 pm for a normal C–C bond in butane.</li><li><b>Less energy to start with.</b> Adding H<sub>2</sub> to one simple double bond releases about 126 kJ/mol. Two separate double bonds should release about 252 kJ/mol, and 1,4-pentadiene (not conjugated) does: 253 kJ/mol. But 1,3-butadiene releases only 236 kJ/mol. It started 16 kJ/mol lower in energy: it is extra stable.</li></ul><p>One reason: the middle single bond is made from sp<sup>2</sup> orbitals, which hold their electrons closer to the nuclei than sp<sup>3</sup> orbitals. Closer electrons mean a shorter, stronger bond. The fuller reason comes from molecular orbitals (Part 2).</p>"
+   },
+   "examples": {
+    "sports": "A relay team that practices hand-offs together finishes faster than four runners who never met. Conjugated double bonds 'work together' and end up lower in energy than two isolated ones.",
+    "music": "Two instruments tuned to each other sound richer than the same two out of tune. Conjugated double bonds interact and are 16 kJ/mol more stable than two separate ones.",
+    "food": "Rubber made from isoprene and chloroprene ends up in jar seals and kitchen gloves: both monomers are conjugated dienes from this section.",
+    "gaming": "A set bonus: two matching pieces give more than the sum of each. Two conjugated double bonds give 16 kJ/mol of extra stability.",
+    "health": "Many vitamins and pigments, like vitamin A and β-carotene, are long conjugated chains; the extra stability and the way they absorb light (Section 14.9) both come from conjugation.",
+    "racing": "Tires are made from polymers of 1,3-butadiene and isoprene, the conjugated dienes named in this section."
+   },
+   "visual": [
+    {
+     "type": "hydrog"
+    }
+   ],
+   "check": {
+    "q": "1,3-Butadiene releases less heat on hydrogenation than expected for two double bonds. This means it:",
+    "options": [
+     {
+      "t": "Is more stable (lower in energy) than expected",
+      "ok": true,
+      "fb": "Right. Less heat out means it started lower in energy."
+     },
+     {
+      "t": "Is less stable than expected",
+      "ok": false,
+      "fb": "Not quite. A less stable compound has more energy to release."
+     },
+     {
+      "t": "Has no double bonds",
+      "ok": false,
+      "fb": "Not quite. It has two; they are conjugated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "π molecular orbitals",
+   "title": "The molecular orbital picture",
+   "text": {
+    "book": "<p>Molecular orbital theory gives a fuller explanation. When two p orbitals combine, as in ethylene, they form two π molecular orbitals: a bonding orbital ψ<sub>1</sub> with no node between the nuclei, and an antibonding orbital ψ<sub>2</sub>* with one node. Both π electrons occupy the bonding orbital.</p><p>When four adjacent p orbitals combine, as in 1,3-butadiene, they form four π molecular orbitals. In order of increasing energy: ψ<sub>1</sub> (no nodes), ψ<sub>2</sub> (one node), ψ<sub>3</sub>* (two nodes) and ψ<sub>4</sub>* (three nodes). The more nodes an orbital has, the higher its energy. The four π electrons fill the two bonding orbitals, ψ<sub>1</sub> and ψ<sub>2</sub>; the two antibonding orbitals are empty.</p><p>In ψ<sub>1</sub>, the lowest-energy orbital, the p orbitals on C2 and C3 overlap in a bonding way. A nonconjugated diene such as 1,4-pentadiene has no such interaction. So the C2–C3 bond of a conjugated diene has partial double-bond character, which makes it shorter and stronger, and electrostatic potential maps show extra electron density in that bond. In short, delocalization lets the bonding electrons be near more nuclei at once, which lowers their energy.</p>",
+    "plain": "<p>Each carbon of a C=C contributes a p orbital. Combine them and you get the same number of <b>π molecular orbitals</b>:</p><ul><li>Ethylene: 2 p orbitals → 2 MOs (one bonding, one antibonding).</li><li>1,3-Butadiene: 4 p orbitals → 4 MOs, ψ<sub>1</sub> to ψ<sub>4</sub>*.</li></ul><p>Rule of thumb: <b>more nodes = higher energy</b>. ψ<sub>1</sub> has 0 nodes, ψ<sub>2</sub> has 1, ψ<sub>3</sub>* has 2, ψ<sub>4</sub>* has 3. The 4 π electrons fill the two lowest ones.</p><p>The key picture: in ψ<sub>1</sub> the lobes on C2 and C3 overlap too, so a little bit of π bonding spreads into the \"single\" bond. That's why the middle bond is shorter and the molecule is more stable. Electrons spread over more nuclei are happier (lower in energy). Build the orbitals yourself below, then rotate the computed ones in the live figure.</p>"
+   },
+   "examples": {
+    "sports": "Waves on a jump rope: the slow, lazy wave has no still points; each faster pattern adds another node. π MOs work the same way: each extra node raises the energy.",
+    "music": "A guitar string's harmonics: the fundamental has no nodes, the next harmonic one, then two. Butadiene's ψ1 to ψ4 are the same pattern, and higher harmonics mean higher energy.",
+    "food": "Spreading butter across the whole slice instead of two blobs: electrons spread over four carbons sit lower in energy than in two separate double bonds.",
+    "gaming": "Like a level-up tree: ψ1 is the base tier with no nodes; each tier up adds a node and costs more energy.",
+    "health": "MRI and the colors of pigments in your eyes both come down to electrons moving between orbitals like these; the gap between ψ2 and ψ3* returns in Section 14.7.",
+    "racing": "Lower energy is like a lower center of gravity: more stable. Delocalized electrons spread over the chain bring the molecule's energy down."
+   },
+   "visual": [
+    {
+     "type": "huckel"
+    },
+    {
+     "type": "figure",
+     "view": "butadiene",
+     "caption": "Computed π orbitals (B3LYP/6-31G*). Pick a molecule and an orbital; rotate it to see the nodes."
+    }
+   ],
+   "check": {
+    "q": "Which π orbital of 1,3-butadiene has two nodes?",
+    "options": [
+     {
+      "t": "ψ₃*, the lowest empty (antibonding) orbital",
+      "ok": true,
+      "fb": "Right. Nodes go 0, 1, 2, 3 from ψ₁ to ψ₄*."
+     },
+     {
+      "t": "ψ₂, the highest filled orbital",
+      "ok": false,
+      "fb": "Not quite. ψ₂ has one node."
+     },
+     {
+      "t": "ψ₁",
+      "ok": false,
+      "fb": "Not quite. ψ₁ has no nodes between the nuclei."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Allylic carbocations",
+   "title": "Electrophilic addition: 1,2 and 1,4 products",
+   "text": {
+    "book": "<p>Electrophiles add to an ordinary alkene with Markovnikov regiochemistry, because the more stable carbocation forms: HCl and 2-methylpropene give 2-chloro-2-methylpropane, and 2 equivalents of HCl with the nonconjugated 1,4-pentadiene give 2,4-dichloropentane. Conjugated dienes also react readily, but they give mixtures. HBr and 1,3-butadiene give 3-bromo-1-butene (71 %), the <b>1,2-addition</b> product, and 1-bromo-2-butene (29 %), the <b>1,4-addition</b> product, in which H and Br add to C1 and C4 and the remaining double bond moves to C2–C3. Br<sub>2</sub> at 20 °C gives 3,4-dibromo-1-butene (55 %) and 1,4-dibromo-2-butene (45 %).</p><p>The cause is an <b>allylic carbocation</b>, a cation next to a double bond. Protonation of 1,3-butadiene at C1 gives a secondary allylic cation rather than a primary, nonallylic one, because the allylic cation is stabilized by resonance. In its two resonance forms the positive charge sits on C1 or on C3, so the bromide ion can bond to either carbon, giving both products. The electrostatic potential map shows that C3 carries more of the charge, and bromide reacts mainly there to give the 1,2 product.</p><p><b>Worked Example 14.1.</b> 2-Methyl-1,3-cyclohexadiene with 1 equivalent of HCl: protonation of the C1–C2 double bond gives a tertiary allylic cation, leading to 3-chloro-3-methylcyclohexene (1,2) and 3-chloro-1-methylcyclohexene (1,4). Protonation of the C3–C4 double bond gives a symmetrical secondary allylic cation whose 1,2 and 1,4 products are the same, 6-chloro-1-methylcyclohexene. The tertiary cation is more stable, so the first path is more likely.</p>",
+    "plain": "<p>With a normal alkene, HBr adds once and you get one product. With a conjugated diene you get <b>two</b>:</p><ul><li><b>1,2-addition:</b> H and Br add to neighboring carbons C1 and C2. From HBr + 1,3-butadiene: 3-bromo-1-butene, 71 %.</li><li><b>1,4-addition:</b> H and Br add to the ends, C1 and C4, and the leftover double bond slides to the middle. 1-Bromo-2-butene, 29 %.</li></ul><p>Why? H<sup>+</sup> adds to C1 and makes an <b>allylic carbocation</b>: a + charge next to a double bond. Resonance spreads that + charge over two carbons, C1 and C3 of the cation (C2 and C4 of the original diene). Br<sup>–</sup> can grab either one, so you get both products. C3 holds more of the + charge, so it gets hit more often: more 1,2 product at low temperature.</p>"
+   },
+   "examples": {
+    "sports": "A ball that can bounce off either of two walls ends up in two places. Br⁻ can bond to either end of the allylic cation, so you get two products.",
+    "music": "A chord shared between two speakers: the sound (the + charge) comes from both. Br⁻ can 'answer' at either speaker.",
+    "food": "A hot dish set between two people: either can take it. The + charge sits between C1 and C3, and Br⁻ can attack either one.",
+    "gaming": "Two spawn points for the same enemy: the + charge spawns at C1 or C3, and the player (Br⁻) can hit either one.",
+    "health": "Allylic carbocations form when the body processes some conjugated compounds, and their two reactive ends explain why such metabolites can react at more than one site.",
+    "racing": "Two pit boxes open: the crew (Br⁻) can service the car at either one. That's 1,2 versus 1,4 addition."
+   },
+   "visual": [
+    {
+     "type": "allyl"
+    },
+    {
+     "type": "worked",
+     "id": "ex141"
+    }
+   ],
+   "check": {
+    "q": "HBr adds to 1,3-butadiene. The 1,4-addition product is:",
+    "options": [
+     {
+      "t": "1-bromo-2-butene",
+      "ok": true,
+      "fb": "Right. H to C1, Br to C4, double bond moved to C2–C3."
+     },
+     {
+      "t": "3-bromo-1-butene",
+      "ok": false,
+      "fb": "Not quite. That's the 1,2 product: H to C1, Br to C2 of the diene."
+     },
+     {
+      "t": "1,4-dibromobutane",
+      "ok": false,
+      "fb": "Not quite. Only one HBr adds; one double bond remains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Kinetic vs thermodynamic",
+   "title": "Kinetic versus thermodynamic control",
+   "text": {
+    "book": "<p>The ratio of 1,2 to 1,4 products depends on temperature. HBr and 1,3-butadiene at 0 °C give a 71 : 29 mixture of 1,2 and 1,4 adducts, but at 40 °C they give 15 : 85. If the 0 °C mixture is warmed to 40 °C with HBr present, the ratio slowly changes from 71 : 29 to 15 : 85: the products interconvert. In general, electrophilic addition to a conjugated diene at or below room temperature gives mostly the 1,2 adduct.</p><p>Consider a reactant A that can form either B or C. Suppose B forms faster (lower ΔG<sup>‡</sup>) but C is more stable (lower ΔG°). At low temperature both reactions are effectively irreversible, no equilibrium is reached, and the ratio reflects only the relative rates: B, the <b>kinetic product</b>, dominates. The reaction is under <b>kinetic control</b>. At higher temperature both reactions are readily reversible, the mixture reaches equilibrium, and the ratio reflects only stability: C, the <b>thermodynamic product</b>, dominates. The reaction is under <b>thermodynamic (equilibrium) control</b>.</p><p>For 1,3-butadiene, the 1,2 adduct forms faster and is the kinetic product; the 1,4 adduct is more stable and is the thermodynamic product. At 0 °C the reaction is under kinetic control; at 40 °C it reaches equilibrium.</p>",
+    "plain": "<p>Same reactants, different temperature, different winner:</p><ul><li><b>0 °C:</b> 71 % 1,2 product, 29 % 1,4 product.</li><li><b>40 °C:</b> 15 % 1,2 product, 85 % 1,4 product.</li></ul><p>Two ideas explain it:</p><ul><li><b>Kinetic product</b> = the one that forms <i>faster</i> (lower energy hill). Here: the 1,2 product.</li><li><b>Thermodynamic product</b> = the one that is <i>more stable</i> (lower valley). Here: the 1,4 product.</li></ul><p>When it's cold, molecules can climb the low hill but can't climb back out of either valley. Whatever forms first stays: <b>kinetic control</b>. When it's warm, molecules can climb back out and try again, many times, until most of them sit in the deepest valley: <b>thermodynamic control</b>. Run the simulation below and watch the ratio change with temperature and time.</p>"
+   },
+   "examples": {
+    "sports": "Two exits from a stadium: the near gate (fast, kinetic) and the far gate to a better parking lot (stable). In a rush everyone takes the near gate; given time, they move to the better lot.",
+    "music": "The first song on the playlist gets played most at first (kinetic); over a long night the crowd's favorite wins out (thermodynamic).",
+    "food": "Fast food is the kinetic product: quickest to get. A home-cooked meal is the thermodynamic product: takes longer, but more satisfying.",
+    "gaming": "Grabbing the nearest loot (kinetic) versus farming for the best gear (thermodynamic): with more time, you end up with the better gear.",
+    "health": "Many drug crystals have a fast-forming form and a more stable form; storage temperature decides which one a pill ends up as.",
+    "racing": "A quick pit stop gets you out first (kinetic); a full tire change wins the long race (thermodynamic)."
+   },
+   "visual": [
+    {
+     "type": "control"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "hydrog",
+      "nodes",
+      "adduct",
+      "control"
+     ],
+     "title": "Practice: conjugated dienes"
+    }
+   ],
+   "check": {
+    "q": "At 40 °C, HBr and 1,3-butadiene give mostly the 1,4 product because:",
+    "options": [
+     {
+      "t": "The reaction is reversible, so the more stable product builds up",
+      "ok": true,
+      "fb": "Right. At 40 °C the mixture reaches equilibrium: thermodynamic control."
+     },
+     {
+      "t": "The 1,4 product forms faster",
+      "ok": false,
+      "fb": "Not quite. The 1,2 product forms faster; it wins at 0 °C."
+     },
+     {
+      "t": "Br⁻ cannot reach C3 at 40 °C",
+      "ok": false,
+      "fb": "Not quite. Both products still form; the 1,2 product reverts and ends up as the 1,4 product."
+     }
+    ]
+   }
+  }
+ ],
+ "worked": {
+  "ex141": {
+   "title": "Worked Example 14.1: HCl and 2-methyl-1,3-cyclohexadiene",
+   "steps": [
+    {
+     "text": "<b>Problem.</b> Give the likely products of 1 equivalent of HCl with 2-methyl-1,3-cyclohexadiene, showing both 1,2 and 1,4 adducts.",
+     "mols": [
+      "diene"
+     ]
+    },
+    {
+     "text": "<b>Strategy.</b> Protonate each end of the diene in turn. Draw the resonance forms of each allylic cation, then let Cl<sup>–</sup> bond to each carbon that carries the + charge.",
+     "mols": [
+      "diene"
+     ]
+    },
+    {
+     "text": "<b>Path 1.</b> H<sup>+</sup> adds to C1 (the end of the C1=C2 bond). The cation is allylic and <b>tertiary</b> at C2. Cl<sup>–</sup> at C2 gives the 1,2 adduct; Cl<sup>–</sup> at C4 gives the 1,4 adduct.",
+     "mols": [
+      "p12a",
+      "p14a"
+     ]
+    },
+    {
+     "text": "<b>Path 2.</b> H<sup>+</sup> adds to C4. The cation is allylic and secondary, and symmetrical: its 1,2 and 1,4 adducts are the same compound.",
+     "mols": [
+      "p2"
+     ]
+    },
+    {
+     "text": "<b>Answer.</b> Three products. Path 1 is more likely because its tertiary allylic cation is more stable, so its two products should be the major ones.",
+     "mols": [
+      "p12a",
+      "p14a",
+      "p2"
+     ]
+    }
+   ]
+  }
+ },
+ "quiz": [
+  {
+   "q": "The C2–C3 bond of 1,3-butadiene is:",
+   "options": [
+    "147 pm, shorter than butane's 153 pm C2–C3 bond",
+    "153 pm, the same as butane",
+    "160 pm, longer than butane",
+    "134 pm, a full double bond"
+   ],
+   "a": 0,
+   "why": "Conjugation gives the central bond partial double-bond character.",
+   "part": "p1"
+  },
+  {
+   "q": "1,4-Pentadiene releases 253 kJ/mol on hydrogenation and 1,3-butadiene 236 kJ/mol. Butadiene is therefore:",
+   "options": [
+    "about 16 kJ/mol more stable than expected",
+    "about 16 kJ/mol less stable than expected",
+    "exactly as stable as expected",
+    "unstable to hydrogenation"
+   ],
+   "a": 0,
+   "why": "Two isolated double bonds should release about 252 kJ/mol; butadiene releases 16 kJ/mol less.",
+   "part": "p1"
+  },
+  {
+   "q": "sp² orbitals have what percent s character?",
+   "options": [
+    "33 %",
+    "25 %",
+    "50 %",
+    "75 %"
+   ],
+   "a": 0,
+   "why": "One s and two p orbitals: one third s.",
+   "part": "p1"
+  },
+  {
+   "q": "How many π molecular orbitals does 1,3-butadiene have?",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "8"
+   ],
+   "a": 0,
+   "why": "Four p orbitals combine into four π MOs.",
+   "part": "p2"
+  },
+  {
+   "q": "Which π orbitals of 1,3-butadiene hold its 4 π electrons?",
+   "options": [
+    "ψ₁ and ψ₂",
+    "ψ₂ and ψ₃*",
+    "ψ₃* and ψ₄*",
+    "only ψ₁"
+   ],
+   "a": 0,
+   "why": "The two bonding orbitals, two electrons each.",
+   "part": "p2"
+  },
+  {
+   "q": "In which π orbital of 1,3-butadiene do C2 and C3 overlap in a bonding way?",
+   "options": [
+    "ψ₁",
+    "ψ₂",
+    "ψ₄*",
+    "none"
+   ],
+   "a": 0,
+   "why": "ψ₁ has no nodes, so every neighbor pair overlaps constructively.",
+   "part": "p2"
+  },
+  {
+   "q": "HBr + 1,3-butadiene at 0 °C gives 3-bromo-1-butene as the major product. This is the:",
+   "options": [
+    "1,2 adduct",
+    "1,4 adduct",
+    "dibromide",
+    "anti-Markovnikov product"
+   ],
+   "a": 0,
+   "why": "H to C1, Br to C2.",
+   "part": "p3"
+  },
+  {
+   "q": "Protonation of 1,3-butadiene at C1 gives:",
+   "options": [
+    "a secondary allylic carbocation",
+    "a primary nonallylic carbocation",
+    "a radical",
+    "a carbanion"
+   ],
+   "a": 0,
+   "why": "The allylic cation is resonance-stabilized and forms preferentially.",
+   "part": "p3"
+  },
+  {
+   "q": "In the allylic cation from 1,3-butadiene, the positive charge is shared by:",
+   "options": [
+    "C1 and C3 of the cation",
+    "C1 and C2",
+    "C2 and C4",
+    "only C3"
+   ],
+   "a": 0,
+   "why": "Its two resonance forms put + on C1 or C3.",
+   "part": "p3"
+  },
+  {
+   "q": "At 40 °C, HBr and 1,3-butadiene give a 1,2 : 1,4 ratio of:",
+   "options": [
+    "15 : 85",
+    "71 : 29",
+    "50 : 50",
+    "100 : 0"
+   ],
+   "a": 0,
+   "why": "At 40 °C the products equilibrate and the more stable 1,4 adduct wins.",
+   "part": "p4"
+  },
+  {
+   "q": "The kinetic product is the one that:",
+   "options": [
+    "forms faster",
+    "is more stable",
+    "forms only at high temperature",
+    "has more double bonds"
+   ],
+   "a": 0,
+   "why": "Kinetic control: the ratio reflects relative rates.",
+   "part": "p4"
+  },
+  {
+   "q": "A reaction run at high temperature where the products interconvert is under:",
+   "options": [
+    "thermodynamic (equilibrium) control",
+    "kinetic control",
+    "radical control",
+    "steric control"
+   ],
+   "a": 0,
+   "why": "With reversible steps, the most stable product accumulates.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Conjugated diene",
+   "body": "Two C=C bonds separated by {{one}} single bond, as in {{1,3-butadiene}}.",
+   "say": "A conjugated diene has two double bonds separated by one single bond, as in one-three-butadiene."
+  },
+  {
+   "title": "Shorter middle bond",
+   "body": "C2–C3 of 1,3-butadiene: {{147}} pm. C2–C3 of butane: {{153}} pm.",
+   "say": "The middle bond of butadiene is one forty-seven picometers, shorter than butane's one fifty-three."
+  },
+  {
+   "title": "Extra stability",
+   "body": "Expected ΔH°hydrog ≈ −252 kJ/mol; observed −236 kJ/mol: {{16}} kJ/mol more {{stable}}.",
+   "say": "Butadiene releases about sixteen kilojoules per mole less than expected, so it is more stable."
+  },
+  {
+   "title": "π MOs",
+   "body": "Four p orbitals give {{four}} π MOs; energy rises with the number of {{nodes}}.",
+   "say": "Four p orbitals give four pi molecular orbitals, and energy rises with the number of nodes."
+  },
+  {
+   "title": "Filling",
+   "body": "The 4 π electrons fill ψ₁ and ψ{{₂|2}}; ψ₃* and ψ₄* are {{empty}}.",
+   "say": "The four pi electrons fill psi one and psi two; the antibonding orbitals are empty."
+  },
+  {
+   "title": "Two products",
+   "body": "HBr + 1,3-butadiene: {{1,2}} adduct (71 %) and {{1,4}} adduct (29 %) at 0 °C.",
+   "say": "HBr and butadiene give a one-two adduct and a one-four adduct."
+  },
+  {
+   "title": "Allylic cation",
+   "body": "The + charge is shared by C1 and C{{3}} through {{resonance}}.",
+   "say": "The allylic cation shares its positive charge between carbons one and three through resonance."
+  },
+  {
+   "title": "Who wins?",
+   "body": "Low temperature: {{kinetic}} product (1,2). Higher temperature: {{thermodynamic}} product (1,4).",
+   "say": "At low temperature the kinetic product wins; at higher temperature the thermodynamic product wins."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why does it matter that the double bonds are next to each other?"
+  },
+  {
+   "who": "T",
+   "text": "Because they start sharing electrons. The middle single bond in butadiene is shorter than a normal single bond, and the whole molecule is about sixteen kilojoules per mole more stable than two separate double bonds."
+  },
+  {
+   "who": "S",
+   "text": "How do we know it's more stable?"
+  },
+  {
+   "who": "T",
+   "text": "Hydrogenate it and measure the heat. Two isolated double bonds release about two hundred fifty-two kilojoules per mole. Butadiene releases only two thirty-six. Less heat out means it started lower in energy."
+  },
+  {
+   "who": "S",
+   "text": "And the molecular orbitals explain that?"
+  },
+  {
+   "who": "T",
+   "text": "Yes. Four p orbitals make four pi orbitals. The lowest one, psi one, has no nodes at all, so the p orbitals on carbons two and three overlap too. The electrons spread over all four carbons."
+  },
+  {
+   "who": "S",
+   "text": "Then why does HBr give two products?"
+  },
+  {
+   "who": "T",
+   "text": "Protonation gives an allylic carbocation. Resonance shares the positive charge between two carbons, so bromide can bond to either one: one-two addition or one-four addition."
+  },
+  {
+   "who": "S",
+   "text": "But the ratio changes with temperature?"
+  },
+  {
+   "who": "T",
+   "text": "Right. At zero degrees the one-two product wins because it forms faster. That's kinetic control. At forty degrees the reaction can run backward, so everything drains into the more stable one-four product. That's thermodynamic control."
+  },
+  {
+   "who": "S",
+   "text": "So fast versus stable."
+  },
+  {
+   "who": "T",
+   "text": "Exactly. Try the temperature slider in the simulation and watch it happen."
+  }
+ ],
+ "mindmap": {
+  "label": "Conjugated dienes",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Stability",
+    "part": "p1",
+    "children": [
+     {
+      "label": "C2–C3: 147 vs 153 pm",
+      "part": "p1"
+     },
+     {
+      "label": "ΔH°hydrog: −236 vs −252",
+      "part": "p1"
+     },
+     {
+      "label": "sp²: 33 % s character",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "π MOs",
+    "part": "p2",
+    "children": [
+     {
+      "label": "4 p → 4 MOs",
+      "part": "p2"
+     },
+     {
+      "label": "More nodes, higher energy",
+      "part": "p2"
+     },
+     {
+      "label": "ψ₁: C2–C3 bonding",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Addition",
+    "part": "p3",
+    "children": [
+     {
+      "label": "1,2 and 1,4 adducts",
+      "part": "p3"
+     },
+     {
+      "label": "Allylic carbocation",
+      "part": "p3"
+     },
+     {
+      "label": "+ shared by C1 and C3",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Control",
+    "part": "p4",
+    "children": [
+     {
+      "label": "Kinetic: forms faster",
+      "part": "p4"
+     },
+     {
+      "label": "Thermodynamic: more stable",
+      "part": "p4"
+     },
+     {
+      "label": "0 °C 71:29, 40 °C 15:85",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}</script>
+<script id="structs" type="application/json">{"butadiene": {"name": "1,3-butadiene", "smiles": "C=CC=C", "formula": "C4H6", "svg": "<svg role=\"img\" aria-label=\"1,3-butadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='98px' height='22px' viewBox='0 0 98 22'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 13.6,13.1 L 38.1,2.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 15.2,16.7 L 37.6,7.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 38.1,2.6 L 59.4,18.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 59.4,18.6 L 83.9,8.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 60.0,14.1 L 82.3,4.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 36.9,3.2 L 38.1,2.6 L 39.2,3.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 58.3,17.8 L 59.4,18.6 L 60.6,18.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "pentadiene14": {"name": "1,4-pentadiene", "smiles": "C=CCC=C", "formula": "C5H8", "svg": "<svg role=\"img\" aria-label=\"1,4-pentadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='128px' height='23px' viewBox='0 0 128 23'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 17.1,16.3 L 40.5,2.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 19.1,19.8 L 40.5,7.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 40.5,2.8 L 63.9,16.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 63.9,16.3 L 87.2,2.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 87.2,2.8 L 110.6,16.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 87.2,7.4 L 108.6,19.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 39.3,3.4 L 40.5,2.8 L 41.7,3.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 62.7,15.6 L 63.9,16.3 L 65.0,15.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 86.1,3.4 L 87.2,2.8 L 88.4,3.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "isoprene": {"name": "isoprene (2-methyl-1,3-butadiene)", "smiles": "C=CC(C)=C", "formula": "C5H8", "svg": "<svg role=\"img\" aria-label=\"isoprene (2-methyl-1,3-butadiene)\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='96px' height='55px' viewBox='0 0 96 55'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 12.0,20.3 L 35.7,6.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 14.1,23.8 L 35.7,11.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 35.7,6.6 L 59.4,20.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 59.4,20.3 L 83.0,6.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 57.3,19.1 L 57.3,47.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 61.4,19.1 L 61.4,47.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 34.5,7.3 L 35.7,6.6 L 36.9,7.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 58.2,19.6 L 59.4,20.3 L 60.5,19.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "chloroprene": {"name": "chloroprene (2-chloro-1,3-butadiene)", "smiles": "C=CC(Cl)=C", "formula": "C4H5Cl", "svg": "<svg role=\"img\" aria-label=\"chloroprene (2-chloro-1,3-butadiene)\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='98px' height='63px' viewBox='0 0 98 63'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 12.8,22.2 L 36.4,8.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 14.8,25.8 L 36.4,13.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 36.4,8.5 L 60.1,22.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 60.1,22.2 L 60.1,43.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 60.1,24.6 L 84.8,10.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 58.0,21.0 L 82.7,6.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 35.2,9.2 L 36.4,8.5 L 37.6,9.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 58.9,21.5 L 60.1,22.2 L 60.1,23.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-3' d='M 56.0 49.9\nQ 56.0 47.3, 57.2 45.9\nQ 58.5 44.5, 60.8 44.5\nQ 63.0 44.5, 64.2 46.0\nL 63.2 46.8\nQ 62.3 45.7, 60.8 45.7\nQ 59.2 45.7, 58.4 46.8\nQ 57.5 47.9, 57.5 49.9\nQ 57.5 52.0, 58.4 53.1\nQ 59.3 54.2, 61.0 54.2\nQ 62.1 54.2, 63.5 53.4\nL 63.9 54.6\nQ 63.4 54.9, 62.5 55.1\nQ 61.7 55.4, 60.8 55.4\nQ 58.5 55.4, 57.2 53.9\nQ 56.0 52.5, 56.0 49.9\n' fill='currentColor'/>\n<path class='atom-3' d='M 65.3 43.8\nL 66.6 43.8\nL 66.6 55.2\nL 65.3 55.2\nL 65.3 43.8\n' fill='currentColor'/>\n</svg>\n"}, "allene": {"name": "allene", "smiles": "C=C=C", "formula": "C3H4", "svg": "<svg role=\"img\" aria-label=\"allene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='74px' height='10px' viewBox='0 0 74 10'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 12.7,2.8 L 32.0,2.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 12.7,6.4 L 32.0,6.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 41.8,2.8 L 61.0,2.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 41.8,6.4 L 61.0,6.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='atom-1' d='M 32.8 4.7\nQ 32.8 2.0, 34.0 0.7\nQ 35.3 -0.7, 37.6 -0.7\nQ 39.8 -0.7, 41.0 0.8\nL 40.0 1.6\nQ 39.1 0.5, 37.6 0.5\nQ 36.0 0.5, 35.2 1.6\nQ 34.3 2.6, 34.3 4.7\nQ 34.3 6.8, 35.2 7.9\nQ 36.1 8.9, 37.8 8.9\nQ 38.9 8.9, 40.3 8.2\nL 40.7 9.4\nQ 40.2 9.7, 39.3 9.9\nQ 38.5 10.1, 37.6 10.1\nQ 35.3 10.1, 34.0 8.7\nQ 32.8 7.3, 32.8 4.7\n' fill='currentColor'/>\n</svg>\n"}, "butene1": {"name": "1-butene", "smiles": "C=CCC", "formula": "C4H8", "svg": "<svg role=\"img\" aria-label=\"1-butene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='98px' height='22px' viewBox='0 0 98 22'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 13.6,13.1 L 38.1,2.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 15.2,16.7 L 37.6,7.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 38.1,2.6 L 59.4,18.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 59.4,18.6 L 83.9,8.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 36.9,3.2 L 38.1,2.6 L 39.2,3.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 58.3,17.8 L 59.4,18.6 L 60.6,18.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "cyclohexadiene": {"name": "1,3-cyclohexadiene", "smiles": "C1=CCCC=C1", "formula": "C6H8", "svg": "<svg role=\"img\" aria-label=\"1,3-cyclohexadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='74px' height='64px' viewBox='0 0 74 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 64.6,31.7 L 50.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 59.8,31.7 L 48.3,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 50.7,55.7 L 23.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 23.0,55.7 L 9.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 9.2,31.7 L 23.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 23.0,7.7 L 50.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 25.4,11.8 L 48.3,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 50.7,7.7 L 64.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 63.9,32.9 L 64.6,31.7 L 63.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 51.4,54.5 L 50.7,55.7 L 49.4,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 24.4,55.7 L 23.0,55.7 L 22.3,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 9.9,32.9 L 9.2,31.7 L 9.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 22.3,8.9 L 23.0,7.7 L 24.4,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.4,7.7 L 50.7,7.7 L 51.4,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "br12": {"name": "3-bromo-1-butene (1,2 adduct)", "smiles": "C=CC(C)Br", "formula": "C4H7Br", "svg": "<svg role=\"img\" aria-label=\"3-bromo-1-butene (1,2 adduct)\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='96px' height='61px' viewBox='0 0 96 61'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 11.5,20.7 L 35.5,6.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 13.6,24.3 L 35.5,11.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 35.5,6.9 L 59.5,20.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 59.5,20.7 L 83.5,6.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 59.5,20.7 L 59.5,42.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 34.3,7.6 L 35.5,6.9 L 36.7,7.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-4' d='M 61.1 48.2\nQ 62.1 48.5, 62.6 49.1\nQ 63.1 49.7, 63.1 50.6\nQ 63.1 52.1, 62.2 52.9\nQ 61.3 53.8, 59.5 53.8\nL 55.9 53.8\nL 55.9 43.1\nL 59.0 43.1\nQ 60.9 43.1, 61.8 43.9\nQ 62.7 44.6, 62.7 46.0\nQ 62.7 47.6, 61.1 48.2\nM 57.3 44.3\nL 57.3 47.7\nL 59.0 47.7\nQ 60.1 47.7, 60.6 47.2\nQ 61.2 46.8, 61.2 46.0\nQ 61.2 44.3, 59.0 44.3\nL 57.3 44.3\nM 59.5 52.6\nQ 60.5 52.6, 61.1 52.1\nQ 61.6 51.6, 61.6 50.6\nQ 61.6 49.8, 61.0 49.3\nQ 60.4 48.9, 59.3 48.9\nL 57.3 48.9\nL 57.3 52.6\nL 59.5 52.6\n' fill='currentColor'/>\n<path class='atom-4' d='M 65.5 46.0\nL 65.7 47.1\nQ 66.5 45.9, 67.8 45.9\nQ 68.3 45.9, 68.8 46.1\nL 68.6 47.3\nQ 68.0 47.2, 67.6 47.2\nQ 67.0 47.2, 66.5 47.4\nQ 66.1 47.7, 65.8 48.3\nL 65.8 53.8\nL 64.4 53.8\nL 64.4 46.0\nL 65.5 46.0\n' fill='currentColor'/>\n</svg>\n"}, "br14": {"name": "1-bromo-2-butene (1,4 adduct)", "smiles": "C/C=C/CBr", "formula": "C4H7Br", "svg": "<svg role=\"img\" aria-label=\"1-bromo-2-butene (1,4 adduct)\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='138px' height='23px' viewBox='0 0 138 23'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 18.0,15.2 L 41.0,2.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 41.0,2.0 L 63.9,15.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 41.0,6.6 L 61.9,18.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 63.9,15.2 L 86.9,2.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 86.9,2.0 L 105.3,12.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 39.8,2.6 L 41.0,2.0 L 42.1,2.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 62.8,14.6 L 63.9,15.2 L 65.1,14.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 85.7,2.6 L 86.9,2.0 L 87.8,2.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-4' d='M 111.4 15.0\nQ 112.4 15.2, 112.9 15.9\nQ 113.4 16.5, 113.4 17.4\nQ 113.4 18.9, 112.5 19.7\nQ 111.5 20.5, 109.8 20.5\nL 106.2 20.5\nL 106.2 9.9\nL 109.3 9.9\nQ 111.1 9.9, 112.1 10.7\nQ 113.0 11.4, 113.0 12.7\nQ 113.0 14.3, 111.4 15.0\nM 107.6 11.1\nL 107.6 14.4\nL 109.3 14.4\nQ 110.4 14.4, 110.9 14.0\nQ 111.5 13.6, 111.5 12.7\nQ 111.5 11.1, 109.3 11.1\nL 107.6 11.1\nM 109.8 19.3\nQ 110.8 19.3, 111.4 18.8\nQ 111.9 18.3, 111.9 17.4\nQ 111.9 16.5, 111.3 16.1\nQ 110.7 15.6, 109.5 15.6\nL 107.6 15.6\nL 107.6 19.3\nL 109.8 19.3\n' fill='currentColor'/>\n<path class='atom-4' d='M 115.8 12.8\nL 116.0 13.9\nQ 116.8 12.7, 118.1 12.7\nQ 118.5 12.7, 119.1 12.8\nL 118.9 14.1\nQ 118.2 14.0, 117.9 14.0\nQ 117.2 14.0, 116.8 14.2\nQ 116.4 14.4, 116.1 15.0\nL 116.1 20.5\nL 114.7 20.5\nL 114.7 12.8\nL 115.8 12.8\n' fill='currentColor'/>\n</svg>\n"}, "dibr12": {"name": "3,4-dibromo-1-butene (1,2 adduct)", "smiles": "C=CC(Br)CBr", "formula": "C4H6Br2", "svg": "<svg role=\"img\" aria-label=\"3,4-dibromo-1-butene (1,2 adduct)\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='138px' height='61px' viewBox='0 0 138 61'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 15.4,20.7 L 39.6,6.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 17.5,24.3 L 39.6,11.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 39.6,6.7 L 63.9,20.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 63.9,20.7 L 63.9,42.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 63.9,20.7 L 88.2,6.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 88.2,6.7 L 107.9,18.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 38.4,7.4 L 39.6,6.7 L 40.9,7.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 87.0,7.4 L 88.2,6.7 L 89.2,7.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-3' d='M 65.5 48.4\nQ 66.5 48.7, 67.0 49.3\nQ 67.5 49.9, 67.5 50.9\nQ 67.5 52.3, 66.6 53.2\nQ 65.6 54.0, 63.9 54.0\nL 60.3 54.0\nL 60.3 43.4\nL 63.4 43.4\nQ 65.3 43.4, 66.2 44.1\nQ 67.1 44.8, 67.1 46.2\nQ 67.1 47.8, 65.5 48.4\nM 61.7 44.6\nL 61.7 47.9\nL 63.4 47.9\nQ 64.5 47.9, 65.0 47.5\nQ 65.6 47.0, 65.6 46.2\nQ 65.6 44.6, 63.4 44.6\nL 61.7 44.6\nM 63.9 52.8\nQ 64.9 52.8, 65.5 52.3\nQ 66.0 51.8, 66.0 50.9\nQ 66.0 50.0, 65.4 49.5\nQ 64.8 49.1, 63.6 49.1\nL 61.7 49.1\nL 61.7 52.8\nL 63.9 52.8\n' fill='currentColor'/>\n<path class='atom-3' d='M 69.9 46.3\nL 70.1 47.3\nQ 70.9 46.1, 72.2 46.1\nQ 72.6 46.1, 73.2 46.3\nL 73.0 47.6\nQ 72.3 47.4, 72.0 47.4\nQ 71.4 47.4, 70.9 47.7\nQ 70.5 47.9, 70.2 48.5\nL 70.2 54.0\nL 68.8 54.0\nL 68.8 46.3\nL 69.9 46.3\n' fill='currentColor'/>\n<path class='atom-5' d='M 114.0 20.4\nQ 115.0 20.7, 115.5 21.3\nQ 116.0 21.9, 116.0 22.8\nQ 116.0 24.3, 115.1 25.1\nQ 114.2 26.0, 112.4 26.0\nL 108.8 26.0\nL 108.8 15.4\nL 112.0 15.4\nQ 113.8 15.4, 114.7 16.1\nQ 115.6 16.8, 115.6 18.2\nQ 115.6 19.8, 114.0 20.4\nM 110.2 16.6\nL 110.2 19.9\nL 112.0 19.9\nQ 113.0 19.9, 113.5 19.5\nQ 114.1 19.0, 114.1 18.2\nQ 114.1 16.6, 112.0 16.6\nL 110.2 16.6\nM 112.4 24.8\nQ 113.4 24.8, 114.0 24.3\nQ 114.5 23.8, 114.5 22.8\nQ 114.5 22.0, 113.9 21.5\nQ 113.3 21.1, 112.2 21.1\nL 110.2 21.1\nL 110.2 24.8\nL 112.4 24.8\n' fill='currentColor'/>\n<path class='atom-5' d='M 118.5 18.3\nL 118.6 19.3\nQ 119.4 18.1, 120.7 18.1\nQ 121.2 18.1, 121.7 18.3\nL 121.5 19.5\nQ 120.9 19.4, 120.5 19.4\nQ 119.9 19.4, 119.5 19.6\nQ 119.1 19.9, 118.7 20.5\nL 118.7 26.0\nL 117.3 26.0\nL 117.3 18.3\nL 118.5 18.3\n' fill='currentColor'/>\n</svg>\n"}, "dibr14": {"name": "1,4-dibromo-2-butene (1,4 adduct)", "smiles": "BrC/C=C/CBr", "formula": "C4H6Br2", "svg": "<svg role=\"img\" aria-label=\"1,4-dibromo-2-butene (1,4 adduct)\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='181px' height='25px' viewBox='0 0 181 25'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 33.0,9.7 L 54.9,20.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 54.9,20.9 L 78.4,5.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 78.4,5.7 L 103.4,18.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 78.7,10.5 L 101.5,22.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 103.4,18.4 L 127.0,3.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 127.0,3.2 L 147.4,13.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 53.8,20.3 L 54.9,20.9 L 56.1,20.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 77.3,6.4 L 78.4,5.7 L 79.7,6.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 102.2,17.8 L 103.4,18.4 L 104.6,17.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 125.8,4.0 L 127.0,3.2 L 128.0,3.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 24.4 7.9\nQ 25.4 8.1, 25.9 8.8\nQ 26.4 9.4, 26.4 10.3\nQ 26.4 11.8, 25.5 12.6\nQ 24.5 13.4, 22.8 13.4\nL 19.2 13.4\nL 19.2 2.8\nL 22.3 2.8\nQ 24.2 2.8, 25.1 3.6\nQ 26.0 4.3, 26.0 5.6\nQ 26.0 7.2, 24.4 7.9\nM 20.6 4.0\nL 20.6 7.3\nL 22.3 7.3\nQ 23.4 7.3, 23.9 6.9\nQ 24.5 6.5, 24.5 5.6\nQ 24.5 4.0, 22.3 4.0\nL 20.6 4.0\nM 22.8 12.2\nQ 23.8 12.2, 24.4 11.7\nQ 24.9 11.2, 24.9 10.3\nQ 24.9 9.4, 24.3 9.0\nQ 23.7 8.5, 22.5 8.5\nL 20.6 8.5\nL 20.6 12.2\nL 22.8 12.2\n' fill='currentColor'/>\n<path class='atom-0' d='M 28.8 5.7\nL 29.0 6.8\nQ 29.8 5.6, 31.1 5.6\nQ 31.5 5.6, 32.1 5.7\nL 31.9 7.0\nQ 31.2 6.9, 30.9 6.9\nQ 30.3 6.9, 29.8 7.1\nQ 29.4 7.3, 29.1 7.9\nL 29.1 13.4\nL 27.7 13.4\nL 27.7 5.7\nL 28.8 5.7\n' fill='currentColor'/>\n<path class='atom-5' d='M 153.5 15.7\nQ 154.5 16.0, 155.0 16.6\nQ 155.5 17.2, 155.5 18.1\nQ 155.5 19.6, 154.6 20.5\nQ 153.7 21.3, 151.9 21.3\nL 148.3 21.3\nL 148.3 10.7\nL 151.5 10.7\nQ 153.3 10.7, 154.2 11.4\nQ 155.1 12.1, 155.1 13.5\nQ 155.1 15.1, 153.5 15.7\nM 149.8 11.9\nL 149.8 15.2\nL 151.5 15.2\nQ 152.5 15.2, 153.1 14.8\nQ 153.6 14.3, 153.6 13.5\nQ 153.6 11.9, 151.5 11.9\nL 149.8 11.9\nM 151.9 20.1\nQ 152.9 20.1, 153.5 19.6\nQ 154.0 19.1, 154.0 18.1\nQ 154.0 17.3, 153.4 16.8\nQ 152.8 16.4, 151.7 16.4\nL 149.8 16.4\nL 149.8 20.1\nL 151.9 20.1\n' fill='currentColor'/>\n<path class='atom-5' d='M 158.0 13.6\nL 158.1 14.6\nQ 158.9 13.4, 160.2 13.4\nQ 160.7 13.4, 161.2 13.6\nL 161.0 14.8\nQ 160.4 14.7, 160.0 14.7\nQ 159.4 14.7, 159.0 15.0\nQ 158.6 15.2, 158.2 15.8\nL 158.2 21.3\nL 156.8 21.3\nL 156.8 13.6\nL 158.0 13.6\n' fill='currentColor'/>\n</svg>\n"}, "diene": {"name": "2-methyl-1,3-cyclohexadiene", "smiles": "C1=C(C)C=CCC1", "formula": "C7H10", "svg": "<svg role=\"img\" aria-label=\"2-methyl-1,3-cyclohexadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='111px' height='64px' viewBox='0 0 111 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 55.3,55.7 L 41.5,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 57.7,51.5 L 46.3,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 41.5,31.7 L 13.8,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 41.5,31.7 L 55.3,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 55.3,7.7 L 83.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 57.7,11.8 L 80.6,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 83.0,7.7 L 96.9,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 96.9,31.7 L 83.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-0' d='M 83.0,55.7 L 55.3,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 54.6,54.5 L 55.3,55.7 L 56.7,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 54.6,8.9 L 55.3,7.7 L 56.7,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 81.6,7.7 L 83.0,7.7 L 83.7,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 96.2,30.5 L 96.9,31.7 L 96.2,32.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 83.7,54.5 L 83.0,55.7 L 81.6,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "p12a": {"name": "3-chloro-3-methylcyclohexene (1,2)", "smiles": "CC1(Cl)C=CCCC1", "formula": "C7H11Cl", "svg": "<svg role=\"img\" aria-label=\"3-chloro-3-methylcyclohexene (1,2)\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='109px' height='64px' viewBox='0 0 109 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 89.1,13.9 L 67.9,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 67.9,31.7 L 84.1,45.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 67.9,31.7 L 54.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 54.0,55.7 L 26.3,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 51.6,51.5 L 28.7,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 26.3,55.7 L 12.5,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 12.5,31.7 L 26.3,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 26.3,7.7 L 54.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-1' d='M 54.0,7.7 L 67.9,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 54.7,54.5 L 54.0,55.7 L 52.7,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 27.7,55.7 L 26.3,55.7 L 25.6,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 13.2,32.9 L 12.5,31.7 L 13.2,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 25.6,8.9 L 26.3,7.7 L 27.7,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 52.7,7.7 L 54.0,7.7 L 54.7,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-2' d='M 85.0 49.9\nQ 85.0 47.2, 86.3 45.8\nQ 87.5 44.4, 89.9 44.4\nQ 92.1 44.4, 93.2 46.0\nL 92.2 46.8\nQ 91.4 45.7, 89.9 45.7\nQ 88.3 45.7, 87.4 46.8\nQ 86.6 47.8, 86.6 49.9\nQ 86.6 52.0, 87.4 53.0\nQ 88.3 54.1, 90.0 54.1\nQ 91.2 54.1, 92.6 53.4\nL 93.0 54.5\nQ 92.4 54.9, 91.6 55.1\nQ 90.8 55.3, 89.8 55.3\nQ 87.5 55.3, 86.3 53.9\nQ 85.0 52.5, 85.0 49.9\n' fill='currentColor'/>\n<path class='atom-2' d='M 94.3 43.8\nL 95.7 43.8\nL 95.7 55.2\nL 94.3 55.2\nL 94.3 43.8\n' fill='currentColor'/>\n</svg>\n"}, "p14a": {"name": "3-chloro-1-methylcyclohexene (1,4)", "smiles": "CC1=CC(Cl)CCC1", "formula": "C7H11Cl", "svg": "<svg role=\"img\" aria-label=\"3-chloro-1-methylcyclohexene (1,4)\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='138px' height='80px' viewBox='0 0 138 80'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 121.8,64.5 L 97.6,50.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 97.6,50.6 L 73.5,64.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 93.5,48.2 L 73.5,59.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 73.5,64.5 L 49.4,50.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 49.4,50.6 L 26.9,63.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-3 atom-5' d='M 49.4,50.6 L 49.4,22.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 49.4,22.8 L 73.5,8.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 73.5,8.8 L 97.6,22.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-1' d='M 97.6,22.8 L 97.6,50.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 74.7,63.8 L 73.5,64.5 L 72.3,63.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.4,24.2 L 49.4,22.8 L 50.6,22.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 72.3,9.5 L 73.5,8.8 L 74.7,9.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 96.4,22.1 L 97.6,22.8 L 97.6,24.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-4' d='M 15.4 64.9\nQ 15.4 62.3, 16.6 60.9\nQ 17.8 59.5, 20.2 59.5\nQ 22.4 59.5, 23.6 61.0\nL 22.6 61.8\nQ 21.7 60.7, 20.2 60.7\nQ 18.6 60.7, 17.7 61.8\nQ 16.9 62.9, 16.9 64.9\nQ 16.9 67.0, 17.8 68.1\nQ 18.7 69.2, 20.4 69.2\nQ 21.5 69.2, 22.9 68.4\nL 23.3 69.6\nQ 22.8 69.9, 21.9 70.1\nQ 21.1 70.4, 20.2 70.4\nQ 17.8 70.4, 16.6 68.9\nQ 15.4 67.5, 15.4 64.9\n' fill='currentColor'/>\n<path class='atom-4' d='M 24.6 58.8\nL 26.0 58.8\nL 26.0 70.2\nL 24.6 70.2\nL 24.6 58.8\n' fill='currentColor'/>\n</svg>\n"}, "p2": {"name": "6-chloro-1-methylcyclohexene (1,2 = 1,4)", "smiles": "CC1=CCCCC1Cl", "formula": "C7H11Cl", "svg": "<svg role=\"img\" aria-label=\"6-chloro-1-methylcyclohexene (1,2 = 1,4)\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='103px' height='80px' viewBox='0 0 103 80'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 84.3,70.3 L 60.2,56.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 60.2,56.4 L 36.0,70.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 56.0,54.0 L 36.0,65.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 36.0,70.3 L 11.9,56.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 11.9,56.4 L 11.9,28.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 11.9,28.5 L 36.0,14.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 36.0,14.6 L 60.2,28.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 60.2,28.5 L 79.3,17.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-6 atom-1' d='M 60.2,28.5 L 60.2,56.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 37.2,69.6 L 36.0,70.3 L 34.8,69.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 13.1,57.1 L 11.9,56.4 L 11.9,55.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 11.9,29.9 L 11.9,28.5 L 13.1,27.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 34.8,15.3 L 36.0,14.6 L 37.2,15.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-7' d='M 80.2 14.9\nQ 80.2 12.3, 81.4 10.9\nQ 82.7 9.5, 85.0 9.5\nQ 87.2 9.5, 88.4 11.1\nL 87.4 11.9\nQ 86.6 10.7, 85.0 10.7\nQ 83.4 10.7, 82.6 11.8\nQ 81.7 12.9, 81.7 14.9\nQ 81.7 17.0, 82.6 18.1\nQ 83.5 19.2, 85.2 19.2\nQ 86.4 19.2, 87.7 18.5\nL 88.2 19.6\nQ 87.6 20.0, 86.8 20.2\nQ 85.9 20.4, 85.0 20.4\nQ 82.7 20.4, 81.4 19.0\nQ 80.2 17.6, 80.2 14.9\n' fill='currentColor'/>\n<path class='atom-7' d='M 89.5 8.9\nL 90.9 8.9\nL 90.9 20.3\nL 89.5 20.3\nL 89.5 8.9\n' fill='currentColor'/>\n</svg>\n"}, "pentadiene13": {"name": "1,3-pentadiene", "smiles": "C=C/C=C/C", "formula": "C5H8", "svg": "<svg role=\"img\" aria-label=\"1,3-pentadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='128px' height='28px' viewBox='0 0 128 28'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 16.0,7.0 L 39.9,20.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 18.1,3.4 L 39.9,16.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 39.9,20.8 L 63.9,7.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 63.9,7.0 L 87.8,20.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 63.9,11.7 L 85.7,24.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 87.8,20.8 L 111.7,7.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 38.7,20.1 L 39.9,20.8 L 41.1,20.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 62.7,7.6 L 63.9,7.0 L 65.1,7.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 86.6,20.1 L 87.8,20.8 L 89.0,20.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}}</script>
+<script id="charges" type="application/json">{"c3": 0.3435, "c1": 0.3793, "middle": 0.0625, "methyl": 0.2147, "atom_c2": 0.1474, "atom_c4": -0.0428}</script>
+<script id="audio-ok" type="application/json">{}</script>
+<script>
+/* When a figure is shown inside another page, tell that page how tall the figure is,
+   so the frame can fit it exactly. Harmless when the figure is opened by itself. */
+(function () {
+  "use strict";
+  if (window.parent === window) return;
+  var last = 0;
+  function post() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (h && h !== last) { last = h; window.parent.postMessage({ type: "live-figure-height", height: h }, "*"); }
+  }
+  if (window.ResizeObserver) new ResizeObserver(post).observe(document.body);
+  window.addEventListener("load", post);
+  post();
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var L = JSON.parse(document.getElementById("lesson").textContent);
+  var S = JSON.parse(document.getElementById("structs").textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function each(list, f) { Array.prototype.forEach.call(list, f); }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function pick(a) { return a[rnd(a.length)]; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ================= preferences (kept in this browser only) =================
+  var prefs = { interest: "book", level: "book" };
+  try { var saved = JSON.parse(localStorage.getItem("ly-14-dienes") || "{}"); if (saved.interest) prefs.interest = saved.interest; if (saved.level) prefs.level = saved.level; } catch (e) {}
+  function savePrefs() { try { localStorage.setItem("ly-14-dienes", JSON.stringify(prefs)); } catch (e) {} }
+
+  $("title").textContent = L.chapter + " " + L.title;
+  document.title = L.chapter + ": " + L.title + " — Study It Your Way";
+  $("booklink").href = L.bookUrl; $("booklink2").href = L.bookUrl;
+
+  L.interests.forEach(function (it) {
+    var b = el("button", "chip", it.label); b.setAttribute("data-interest", it.id);
+    b.addEventListener("click", function () { prefs.interest = it.id; savePrefs(); fillText(); syncPrefs(); });
+    $("interests").appendChild(b);
+  });
+  each(document.querySelectorAll("[data-level]"), function (b) {
+    b.addEventListener("click", function () { prefs.level = b.getAttribute("data-level"); savePrefs(); fillText(); syncPrefs(); });
+  });
+  function syncPrefs() {
+    each(document.querySelectorAll("[data-interest]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-interest") === prefs.interest)); });
+    each(document.querySelectorAll("[data-level]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-level") === prefs.level)); });
+  }
+
+  // ================= modes =================
+  var stopAudio = function () {};
+  function setMode(m) {
+    stopAudio();
+    each(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
+    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { $("view-" + v).classList.toggle("on", v === m); });
+    if (m === "map") fitMap();
+  }
+  each(document.querySelectorAll(".ly-modes button"), function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  function goPart(id) { setMode("read"); var t = $(id); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+  // ================= numbers =================
+  var SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  function sup(n) { return String(n).replace(/-/g, "⁻").replace(/\d/g, function (d) { return SUPD[d]; }); }
+  function sig(x, n) { return Number(x.toPrecision(n || 3)); }
+  function sci(x, n) {
+    n = n || 3;
+    if (x === 0) return "0";
+    var e = Math.floor(Math.log10(Math.abs(x))), m = Number((x / Math.pow(10, e)).toFixed(n - 1));
+    if (Math.abs(m) >= 10) { m /= 10; e += 1; }
+    if (e >= -2 && e <= 3) return fixed(sig(x, n), n);
+    return m.toFixed(n - 1) + " × 10" + sup(e);
+  }
+  function fixed(x, n) {
+    // n significant figures, written without powers of ten
+    var e = Math.floor(Math.log10(Math.abs(x))), d = Math.max(0, n - 1 - e);
+    return x.toFixed(d);
+  }
+  function parseNum(s) {
+    s = String(s).trim().replace(/−/g, "-").replace(/\s+/g, "");
+    var m = s.match(/^([+-]?\d*\.?\d+)(?:[x×*]10\^?([+-]?\d+))?$/i);
+    if (m) return Number(m[1]) * Math.pow(10, m[2] ? Number(m[2]) : 0);
+    var v = Number(s); return isFinite(v) && s !== "" ? v : NaN;
+  }
+  var H_ = 6.62e-34, C_ = 3.00e8, NA_ = 6.02e23;   // textbook values (Section 12.5)
+
+  // ================= dimensional analysis, shown in full =================
+  // terms: [{ top: [value, [units]], bot: [value, [units]] }]; a term without bot is a plain quantity
+  function dimHTML(terms, result) {
+    var tops = [], bots = [];
+    terms.forEach(function (t, i) {
+      t.top[1].forEach(function (u, j) { tops.push({ u: u, k: "t" + i + "_" + j }); });
+      if (t.bot) t.bot[1].forEach(function (u, j) { bots.push({ u: u, k: "b" + i + "_" + j }); });
+    });
+    var gone = {};
+    bots.forEach(function (b) {
+      for (var j = 0; j < tops.length; j++) if (!gone[tops[j].k] && tops[j].u === b.u) { gone[tops[j].k] = gone[b.k] = true; break; }
+    });
+    function units(list, pre) { return list.map(function (u, j) { var k = pre + "_" + j; return gone[k] ? '<span class="x">' + u + "</span>" : "<span>" + u + "</span>"; }).join("·"); }
+    var h = '<span class="dim" role="math">';
+    terms.forEach(function (t, i) {
+      if (i) h += '<span class="dop">×</span>';
+      var top = t.top[0] + (t.top[1].length ? " " + units(t.top[1], "t" + i) : "");
+      if (!t.bot) { h += "<span>" + top + "</span>"; return; }
+      h += '<span class="frac"><span class="top">' + top + '</span><span class="bot">' + t.bot[0] + (t.bot[1].length ? " " + units(t.bot[1], "b" + i) : "") + "</span></span>";
+    });
+    return h + '<span class="dop">=</span><span class="dres">' + result + "</span></span>";
+  }
+  function wrapDim(h) { return '<div class="dimwrap">' + h + "</div>"; }
+  var H_ = 6.62e-34, C_ = 3.00e8, NA_ = 6.02e23, R_ = 8.314, KB_ = 1.381e-23, KCAL = 4.184;
+  var CH = JSON.parse(document.getElementById("charges").textContent);
+
+  // ================= heats of hydrogenation (Table 14.1) =================
+  var HYD = [
+    { k: "butene1", name: "1-Butene", dh: -126, kind: "mono" },
+    { k: null, name: "2-Methylpropene", dh: -119, kind: "di" },
+    { k: "pentadiene14", name: "1,4-Pentadiene", dh: -253, kind: "diene", exp: [-126, -126], expl: "two monosubstituted C=C" },
+    { k: "butadiene", name: "1,3-Butadiene", dh: -236, kind: "diene", exp: [-126, -126], expl: "two monosubstituted C=C" },
+    { k: "isoprene", name: "2-Methyl-1,3-butadiene", dh: -229, kind: "diene", exp: [-126, -119], expl: "one monosubstituted and one disubstituted C=C" },
+    { k: "allene", name: "Allene (Problem 14-1)", dh: -298, kind: "diene", exp: [-126, -126], expl: "two monosubstituted C=C" }
+  ];
+  function kcal(x) { return (x / KCAL).toFixed(1); }
+  function hydrogTool() {
+    var box = el("div", "tool");
+    box.appendChild(el("h3", null, "Heats of hydrogenation: which dienes are extra stable?"));
+    var chips = el("div", "ins"), pic = el("div"), out = el("div"), note = el("p", "simpl"), mols = el("div", "mols");
+    box.appendChild(chips); box.appendChild(pic); box.appendChild(mols); box.appendChild(out); box.appendChild(note);
+    var on = 3;
+    HYD.forEach(function (r, i) { if (r.kind !== "diene") return; var b = el("button", "chip", r.name); b.addEventListener("click", function () { on = i; go(); }); b.setAttribute("data-i", i); chips.appendChild(b); });
+    function go() {
+      each(chips.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-i")) === on)); });
+      var W = 640, L0 = 190, R0 = 20, X = function (v) { return L0 + (-v) / 380 * (W - L0 - R0); }, s = "", rowH = 32, top = 16;
+      HYD.forEach(function (r, i) {
+        var y = top + i * rowH, hot = i === on;
+        s += '<text class="bandlab" x="' + (L0 - 8) + '" y="' + (y + 15) + '" text-anchor="end"' + (hot ? ' style="font-weight:600;fill:var(--ink)"' : "") + ">" + r.name + "</text>";
+        s += '<rect x="' + L0 + '" y="' + (y + 4) + '" width="' + (X(r.dh) - L0) + '" height="15" rx="3" style="fill:var(--accent);opacity:' + (hot ? 1 : 0.45) + '"></rect>';
+        s += '<text class="sub" x="' + (X(r.dh) + 5) + '" y="' + (y + 16) + '">' + String(r.dh).replace("-", "−") + " kJ/mol</text>";
+        if (hot && r.exp) { var e = r.exp[0] + r.exp[1]; s += '<line x1="' + X(e) + '" x2="' + X(e) + '" y1="' + (y + 1) + '" y2="' + (y + 23) + '" style="stroke:#c0392b;stroke-width:2;stroke-dasharray:4 3"/><text class="sub" x="' + X(e) + '" y="' + (y - 1) + '" text-anchor="middle" style="fill:#c0392b">expected ' + String(e).replace("-", "−") + "</text>"; }
+      });
+      var y0 = top + HYD.length * rowH + 22;
+      s += '<line class="ax" x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + y0 + '" y2="' + y0 + '"/>';
+      for (var t = 0; t <= 350; t += 50) s += '<line class="ax" x1="' + X(-t) + '" x2="' + X(-t) + '" y1="' + y0 + '" y2="' + (y0 + 4) + '"/><text x="' + X(-t) + '" y="' + (y0 + 16) + '" text-anchor="middle">' + (t ? "−" + t : 0) + "</text>";
+      s += '<text class="ttl" x="' + ((W + L0) / 2) + '" y="' + (y0 + 31) + '" text-anchor="middle">heat released on hydrogenation, ΔH°hydrog (kJ/mol)</text>';
+      pic.innerHTML = '<svg class="ir" viewBox="0 0 ' + W + " " + (y0 + 38) + '" role="img" aria-label="Heats of hydrogenation, Table 14.1">' + s + "</svg>";
+      var r = HYD[on], e = r.exp[0] + r.exp[1], d = r.dh - e;
+      mols.innerHTML = ""; if (r.k) mols.appendChild(mol(r.k, null, 0.9));
+      var M = function (x) { return String(x).replace("-", "−"); };
+      out.innerHTML = '<p class="out"><b>Expected</b> for ' + r.expl + ": (" + M(r.exp[0]) + " kJ/mol) + (" + M(r.exp[1]) + " kJ/mol) = <b>" + M(e) + " kJ/mol</b>.</p>" +
+        '<p class="out"><b>Observed:</b> ' + M(r.dh) + " kJ/mol. Difference: (" + M(r.dh) + " kJ/mol) − (" + M(e) + " kJ/mol) = <b>" + (d > 0 ? "+" : "") + M(d) + " kJ/mol</b>, so " + r.name.replace(/ \(.*/, "").toLowerCase() +
+        (Math.abs(d) <= 2 ? " is about as stable as expected: its double bonds do not interact." : d > 0 ? " releases less heat than expected: it is <b>" + d + " kJ/mol more stable</b>." : " releases more heat than expected: it is <b>" + (-d) + " kJ/mol less stable</b>.") + "</p>" +
+        (Math.abs(d) > 2 ? '<p class="out">In kcal/mol:</p>' + wrapDim(dimHTML([{ top: [String(Math.abs(d)), ["kJ"]], bot: ["1", ["mol"]] }, { top: ["1", ["kcal"]], bot: ["4.184", ["kJ"]] }], kcal(Math.abs(d)) + " kcal/mol")) : "");
+      note.textContent = "Values from Table 14.1 and Problem 14-1 of the textbook. A less negative ΔH°hydrog means the compound held less energy to begin with, so it is more stable. The expected values add the heats for the matching simple alkenes (1-butene, −126 kJ/mol; 2-methylpropene, −119 kJ/mol).";
+    }
+    go();
+    return box;
+  }
+
+  // ================= Hückel molecular orbitals =================
+  var HKVIEW = { 2: "ethylene", 4: "butadiene", 6: "hexatriene", 8: "octatetraene" };
+  function huckel(n) {
+    var mos = [];
+    for (var k = 1; k <= n; k++) {
+      var x = 2 * Math.cos(k * Math.PI / (n + 1)), c = [], nrm = 0;
+      for (var j = 1; j <= n; j++) { var v = Math.sin(j * k * Math.PI / (n + 1)); c.push(v); nrm += v * v; }
+      c = c.map(function (v) { return Math.abs(v) < 1e-9 ? 0 : v / Math.sqrt(nrm); });
+      mos.push({ k: k, x: x, c: c, nodes: k - 1 });
+    }
+    return mos;
+  }
+  function huckelTool(v, partId) {
+    var box = el("div", "tool");
+    box.appendChild(el("h3", null, "Build the π molecular orbitals"));
+    var ins = el("div", "ins"), sel = el("select"), go3d = el("button", "goto", "See the computed orbitals in 3D");
+    [[2, 2, "ethylene (2 C, 2 π e⁻)"], [3, 2, "allyl cation (3 C, 2 π e⁻)"], [3, 3, "allyl radical (3 C, 3 π e⁻)"], [4, 4, "1,3-butadiene (4 C, 4 π e⁻)"], [6, 6, "1,3,5-hexatriene (6 C, 6 π e⁻)"], [8, 8, "1,3,5,7-octatetraene (8 C, 8 π e⁻)"]].forEach(function (o) {
+      var e = el("option", null, o[2]); e.value = o[0] + "," + o[1]; sel.appendChild(e);
+    });
+    sel.value = "4,4"; sel.setAttribute("aria-label", "π system");
+    ins.appendChild(sel); ins.appendChild(go3d); box.appendChild(ins);
+    var pic = el("div"), say = el("div"), note = el("p", "simpl");
+    box.appendChild(pic); box.appendChild(say); box.appendChild(note);
+    function draw() {
+      var p = sel.value.split(",").map(Number), n = p[0], ne = p[1], mos = huckel(n).slice().reverse();
+      var W = 640, rowH = n > 4 ? 46 : 60, top = 14, H = top + n * rowH + 10, x0 = 230, dx = Math.min(48, 330 / (n - 1 || 1)), s = "";
+      var Ey = function (x) { return 0; };
+      mos.forEach(function (m, r) {
+        var y = top + r * rowH + rowH / 2, filled = 2 * (n - m.k) >= 0 ? 0 : 0, occ = Math.max(0, Math.min(2, ne - 2 * (m.k - 1)));
+        // energy label and electrons
+        s += '<text class="sub" x="8" y="' + (y + 4) + '">ψ' + sub(m.k) + (m.x < -1e-9 ? "*" : "") + "</text>";
+        s += '<text class="sub" x="44" y="' + (y + 4) + '">' + (Math.abs(m.x) < 1e-9 ? "α" : "α " + (m.x > 0 ? "+ " : "− ") + Math.abs(m.x).toFixed(2) + "β") + "</text>";
+        s += '<line x1="120" x2="170" y1="' + y + '" y2="' + y + '" style="stroke:var(--ink);stroke-width:2"/>';
+        for (var e = 0; e < occ; e++) { var ex = 135 + e * 18; s += '<text x="' + ex + '" y="' + (y - 3) + '" style="font-size:17px;fill:var(--accent)" text-anchor="middle">' + (e ? "↓" : "↑") + "</text>"; }
+        s += '<text class="sub" x="182" y="' + (y + 4) + '">' + m.nodes + (m.nodes === 1 ? " node" : " nodes") + "</text>";
+        // lobes
+        for (var j = 0; j < n; j++) {
+          var cx = x0 + 30 + j * dx, a = m.c[j], rr = Math.abs(a) * (rowH * 0.62);
+          if (j) s += '<line x1="' + (cx - dx) + '" x2="' + cx + '" y1="' + y + '" y2="' + y + '" style="stroke:var(--muted);stroke-width:1.5"/>';
+          if (rr > 0.5) {
+            var up = a > 0 ? "#1a8c99" : "#d64089", dn = a > 0 ? "#d64089" : "#1a8c99";
+            s += '<ellipse cx="' + cx + '" cy="' + (y - rr * 0.55) + '" rx="' + (rr * 0.42) + '" ry="' + (rr * 0.55) + '" style="fill:' + up + ';opacity:.85"/>';
+            s += '<ellipse cx="' + cx + '" cy="' + (y + rr * 0.55) + '" rx="' + (rr * 0.42) + '" ry="' + (rr * 0.55) + '" style="fill:' + dn + ';opacity:.85"/>';
+          }
+          s += '<circle cx="' + cx + '" cy="' + y + '" r="3" style="fill:var(--ink)"/>';
+          if (j && m.c[j] * m.c[j - 1] < 0) s += '<line x1="' + (cx - dx / 2) + '" x2="' + (cx - dx / 2) + '" y1="' + (y - rowH / 2 + 3) + '" y2="' + (y + rowH / 2 - 3) + '" style="stroke:var(--muted);stroke-dasharray:3 3"/>';
+        }
+      });
+      pic.innerHTML = '<svg class="ir" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Hückel π molecular orbitals">' + s + "</svg>";
+      var homo = Math.ceil(ne / 2), m0 = huckel(n);
+      say.innerHTML = '<p class="out">' + n + " p orbitals give <b>" + n + " π MOs</b>. The " + ne + " π electrons fill " + (ne % 2 ? "the lowest orbitals, with one unpaired electron in ψ" + sub(homo) : "ψ" + sub(1) + (homo > 1 ? " to ψ" + sub(homo) : "")) +
+        ". Highest filled orbital: ψ" + sub(homo) + (m0[homo - 1].x < -1e-9 ? "*" : "") + "; lowest empty orbital: ψ" + sub(homo + 1) + (m0[homo] && m0[homo].x < -1e-9 ? "*" : "") + ". " +
+        (n === 4 ? "In ψ₁ the lobes on C2 and C3 have the same color: a bonding interaction across the middle bond, the source of its partial double-bond character." : "") + "</p>";
+      go3d.style.display = HKVIEW[n] ? "" : "none";
+      note.innerHTML = "Simple Hückel model: each carbon's p orbital is a dumbbell, colored by the sign of its coefficient; dashed lines mark nodes. Energies are in Hückel units (α is a carbon p orbital's energy; β is negative, so α + β lies <i>below</i> α). The ordering by number of nodes matches the textbook's ψ₁ to ψ₄* for 1,3-butadiene.";
+    }
+    sel.addEventListener("change", draw);
+    go3d.addEventListener("click", function () { var n = Number(sel.value.split(",")[0]); showInFigure(HKVIEW[n], partId); });
+    draw();
+    return box;
+  }
+  function sub(n) { return String(n).replace(/\d/g, function (c) { return String.fromCharCode(0x2080 + Number(c)); }); }
+
+  // ================= drawings with circled formal charges =================
+  // zigzag chain: atoms [x,y]; bonds [i,j,order]; labels {i: text}; charges {i: "+"|"−"}
+  function sketch(atoms, bonds, labels, charges, w, h, hl) {
+    var s = "";
+    bonds.forEach(function (b) {
+      var p = atoms[b[0]], q = atoms[b[1]], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), nx = -dy / L * 5, ny = dx / L * 5;
+      var sh = function (a, t) { return a + (labels[b[0]] && t === 0 ? 0 : 0); };
+      var a0 = labels[b[0]] ? 0.28 : 0, a1 = labels[b[1]] ? 0.28 : 0;
+      var x1 = p[0] + dx * a0, y1 = p[1] + dy * a0, x2 = q[0] - dx * a1, y2 = q[1] - dy * a1;
+      s += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" style="stroke:currentColor;stroke-width:2"/>';
+      if (b[2] === 2) s += '<line x1="' + (x1 + nx + dx * 0.12) + '" y1="' + (y1 + ny + dy * 0.12) + '" x2="' + (x2 + nx - dx * 0.12) + '" y2="' + (y2 + ny - dy * 0.12) + '" style="stroke:currentColor;stroke-width:2"/>';
+    });
+    Object.keys(labels).forEach(function (i) { var p = atoms[i]; s += '<text x="' + p[0] + '" y="' + (p[1] + 5) + '" text-anchor="middle" style="font:600 15px var(--font-ui);fill:currentColor">' + labels[i] + "</text>"; });
+    Object.keys(charges).forEach(function (i) {
+      var p = atoms[i], cx = p[0] + (labels[i] ? 14 : 0), cy = p[1] - 15, col = hl && hl[i] ? hl[i] : "currentColor";
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="7.5" style="fill:none;stroke:' + col + ';stroke-width:1.5"/>';
+      s += '<line x1="' + (cx - 4) + '" x2="' + (cx + 4) + '" y1="' + cy + '" y2="' + cy + '" style="stroke:' + col + ';stroke-width:1.6"/>';
+      if (charges[i] === "+") s += '<line x1="' + cx + '" x2="' + cx + '" y1="' + (cy - 4) + '" y2="' + (cy + 4) + '" style="stroke:' + col + ';stroke-width:1.6"/>';
+    });
+    return '<svg viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" style="color:var(--ink);width:' + w + 'px;height:' + h + 'px">' + s + "</svg>";
+  }
+  var CHAIN = [[40, 44], [76, 24], [112, 44], [148, 24]];   // C1 to C4 of 1,3-butadiene, left to right
+
+  // ================= allylic carbocation =================
+  var ADD = {
+    HBr: { e: "HBr", t: "0 °C", p: [71, 29], k: ["br12", "br14"], nu: "Br" },
+    Br2: { e: "Br₂", t: "20 °C", p: [55, 45], k: ["dibr12", "dibr14"], nu: "Br" }
+  };
+  function allylTool() {
+    var box = el("div", "tool");
+    box.appendChild(el("h3", null, "1,3-Butadiene + an electrophile: why two products?"));
+    var chips = el("div", "ins"), on = "HBr";
+    Object.keys(ADD).forEach(function (k) { var b = el("button", "chip", "1,3-butadiene + " + ADD[k].e); b.setAttribute("data-k", k); b.addEventListener("click", function () { on = k; go(); }); chips.appendChild(b); });
+    box.appendChild(chips);
+    var flow = el("div", "mols"), bars = el("div"), comp = el("div"), note = el("p", "simpl");
+    box.appendChild(flow); box.appendChild(bars); box.appendChild(comp); box.appendChild(note);
+    function go() {
+      each(chips.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-k") === on)); });
+      var A = ADD[on], E = on === "HBr" ? "H" : "Br";
+      var pre = on === "Br2" ? [[6, 24]] : [], off = pre.length, lab = {}, at = pre.concat(CHAIN);
+      if (off) lab[0] = "Br";
+      var bA = [[off, off + 1, 1], [off + 1, off + 2, 1], [off + 2, off + 3, 2]], bB = [[off, off + 1, 1], [off + 1, off + 2, 2], [off + 2, off + 3, 1]];
+      if (off) { bA.unshift([0, 1, 1]); bB.unshift([0, 1, 1]); }
+      var qA = {}, qB = {}, hA = {}, hB = {};
+      qA[off + 1] = "+"; hA[off + 1] = "#d64089"; qB[off + 3] = "+"; hB[off + 3] = "#1a8c99";
+      var formA = sketch(at, bA, lab, qA, 166, 62, hA), formB = sketch(at, bB, lab, qB, 166, 62, hB);
+      flow.innerHTML = "";
+      flow.appendChild(mol("butadiene", null, 0.8));
+      flow.appendChild(el("span", "arrow", "+ " + A.e + " →"));
+      var res = el("span", "mol"); res.innerHTML = '<span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center">' + formA + '<span class="arrow">⟷</span>' + formB + '</span>';
+      res.appendChild(el("span", "nm", "allylic carbocation: two resonance forms (" + (on === "Br2" ? "Br" : "H") + " added to C1)"));
+      flow.appendChild(res);
+      var pr = el("div", "mols");
+      A.k.forEach(function (k, i) { pr.appendChild(mol(k, (i ? "1,4 addition, " : "1,2 addition, ") + A.p[i] + " %", 0.9)); });
+      bars.innerHTML = ""; bars.appendChild(pr);
+      bars.appendChild(el("p", "out", "Br<sup>–</sup> bonds to the carbon marked " + '<b style="color:#d64089">+</b> in the left form to give the <b>1,2 adduct</b> (' + A.p[0] + " % at " + A.t + "), or to the carbon marked " + '<b style="color:#1a8c99">+</b> in the right form to give the <b>1,4 adduct</b> (' + A.p[1] + " %)."));
+      var f = function (x) { return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(2); };
+      comp.innerHTML = '<p class="out"><b>Computed charges</b> on the cation from HBr (1-methylallyl cation, B3LYP/6-31G*, IAO charges). On the carbon atoms themselves, C2 carries <b style="color:#d64089">' + f(CH.atom_c2) + '</b> and C4 <b style="color:#1a8c99">' + f(CH.atom_c4) + '</b>: the inner carbon, where Br⁻ bonds to give the 1,2 product, is the more positive one, as the textbook\'s electrostatic potential map shows. Counting each carbon\'s hydrogens too, the +1 charge is spread out: ' + f(CH.c3) + " on CH (C2), " + f(CH.c1) + " on CH₂ (C4), " + f(CH.middle) + " on the middle CH and " + f(CH.methyl) + " on the CH₃ beside C2, so the C2 end of the cation holds more of it overall (" + f(CH.c3 + CH.methyl) + ").</p>";
+      note.textContent = "Percentages from Sections 14.2 and 14.3 of the textbook (HBr at 0 °C; Br₂ at 20 °C). The charges were computed for this page. Atomic charges depend on how a method divides electrons among atoms; IAO charges are one standard choice.";
+    }
+    go();
+    return box;
+  }
+
+  // ================= kinetic versus thermodynamic control =================
+  // Energies (kJ/mol) relative to the allylic cation + Br−. From the book: 71 : 29 at 0 °C (kinetic) and 15 : 85 at 40 °C (equilibrium).
+  var DDGTS = R_ * 273.15 * Math.log(71 / 29) / 1000, DG0 = -R_ * 313.15 * Math.log(85 / 15) / 1000;
+  var G = { tsB: 10.0, tsC: 10.0 + DDGTS, B: -84.8, C: -84.8 + DG0 };   // absolute heights assumed
+  function eyring(dg, T) { return KB_ * T / H_ * Math.exp(-dg * 1000 / (R_ * T)); }
+  function mixture(Tc, t) {
+    var T = Tc + 273.15, kB = eyring(G.tsB, T), kC = eyring(G.tsC, T);
+    var fB0 = kB / (kB + kC);
+    var kBout = eyring(G.tsB - G.B, T), kCout = eyring(G.tsC - G.C, T);
+    var kBC = kBout * kC / (kB + kC), kCB = kCout * kB / (kB + kC), kr = kBC + kCB, fBeq = kCB / kr;
+    return { fB: fBeq + (fB0 - fBeq) * Math.exp(-kr * t), fB0: fB0, fBeq: fBeq, tau: 1 / kr };
+  }
+  function fmtTime(t) { return t < 60 ? t.toFixed(0) + " s" : t < 3600 ? (t / 60).toFixed(t < 600 ? 1 : 0) + " min" : t < 86400 ? (t / 3600).toFixed(t < 36000 ? 1 : 0) + " h" : (t / 86400).toFixed(t < 864000 ? 1 : 0) + " days"; }
+  function controlTool() {
+    var box = el("div", "tool");
+    box.appendChild(el("h3", null, "Kinetic or thermodynamic control? Run the reaction"));
+    var ins = el("div", "ins"), tS = el("input"), tO = el("span", "out"), ins2 = el("div", "ins"), tm = el("input"), tmO = el("span", "out");
+    tS.type = "range"; tS.min = -20; tS.max = 60; tS.step = 1; tS.value = 0; tS.setAttribute("aria-label", "Temperature in degrees Celsius");
+    tm.type = "range"; tm.min = 0; tm.max = 6; tm.step = 0.05; tm.value = 1; tm.setAttribute("aria-label", "Reaction time, logarithmic");
+    ins.appendChild(el("span", "lab", "Temperature:")); ins.appendChild(tS); ins.appendChild(tO);
+    ins2.appendChild(el("span", "lab", "Time after mixing:")); ins2.appendChild(tm); ins2.appendChild(tmO);
+    var pre = el("div", "ins");
+    [["0 °C, 10 s", 0, 1], ["40 °C, 1 day", 40, 4.94], ["0 °C, then warm: 40 °C for 2 h", 40, 3.86]].forEach(function (p) { var b = el("button", "chip", p[0]); b.addEventListener("click", function () { tS.value = p[1]; tm.value = p[2]; go(); }); pre.appendChild(b); });
+    box.appendChild(ins); box.appendChild(ins2); box.appendChild(pre);
+    var pic = el("div"), out = el("div"), calc = el("div"), note = el("p", "simpl");
+    box.appendChild(pic); box.appendChild(out); box.appendChild(calc); box.appendChild(note);
+    function diagram() {
+      var W = 640, H = 230, X = function (x) { return 40 + x * 560; }, Y = function (g) { return 30 + (40 - g) / 150 * 180; }, s = "";
+      var pts = [[0, 20, "1,3-butadiene + HBr"], [0.18, 32], [0.36, 0, "allylic cation + Br⁻"]];
+      function hump(xa, ga, xt, gt, xb, gb) { return "M" + X(xa) + "," + Y(ga) + " C" + X((xa + xt) / 2) + "," + Y(ga) + " " + X((xa + xt) / 2) + "," + Y(gt) + " " + X(xt) + "," + Y(gt) + " C" + X((xt + xb) / 2) + "," + Y(gt) + " " + X((xt + xb) / 2) + "," + Y(gb) + " " + X(xb) + "," + Y(gb); }
+      s += '<path d="' + hump(0, 20, 0.18, 32, 0.36, 0) + '" style="fill:none;stroke:var(--muted);stroke-width:2"/>';
+      s += '<path d="' + hump(0.36, 0, 0.55, G.tsB, 0.78, G.B) + '" style="fill:none;stroke:#d64089;stroke-width:2.5"/>';
+      s += '<path d="' + hump(0.36, 0, 0.62, G.tsC, 0.98, G.C) + '" style="fill:none;stroke:#1a8c99;stroke-width:2.5"/>';
+      s += '<text class="sub" x="' + X(0) + '" y="' + (Y(32) - 10) + '">butadiene + HBr</text>';
+      s += '<text class="sub" x="' + X(0.36) + '" y="' + (Y(0) + 18) + '" text-anchor="middle">allylic cation + Br⁻</text>';
+      s += '<text class="sub" x="' + (X(0.78) - 8) + '" y="' + (Y(G.B) + 4) + '" text-anchor="end" style="fill:#d64089">1,2 adduct</text>';
+      s += '<text class="sub" x="' + X(0.98) + '" y="' + (Y(G.C) + 20) + '" text-anchor="end" style="fill:#1a8c99">1,4 adduct (more stable)</text>';
+      s += '<text class="sub" x="' + X(0.555) + '" y="' + (Y(G.tsC) - 8) + '" text-anchor="middle">lower barrier → 1,2 forms faster</text>';
+      s += '<line class="ax" x1="30" x2="30" y1="20" y2="' + (H - 12) + '"/><text class="ttl" x="20" y="' + (H / 2) + '" text-anchor="middle" transform="rotate(-90 20 ' + (H / 2) + ')">free energy</text>';
+      return '<svg class="ir" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Energy diagram for HBr addition to 1,3-butadiene">' + s + "</svg>";
+    }
+    function go() {
+      var Tc = Number(tS.value), t = Math.pow(10, Number(tm.value)), m = mixture(Tc, t);
+      tO.textContent = Tc + " °C"; tmO.textContent = fmtTime(t);
+      var b = Math.round(m.fB * 100), c = 100 - b;
+      out.innerHTML = '<div class="ratio"><span style="width:' + b + '%;background:#d64089">' + (b > 8 ? "1,2: " + b + " %" : "") + '</span><span style="width:' + c + '%;background:#1a8c99">' + (c > 8 ? "1,4: " + c + " %" : "") + "</span></div>" +
+        '<p class="out">' + (Math.abs(m.fB - m.fB0) < 0.02 ? "<b>Kinetic control.</b> The products have not had time to interconvert, so the ratio reflects how fast each forms." : Math.abs(m.fB - m.fBeq) < 0.02 ? "<b>Thermodynamic control.</b> The products have equilibrated, so the ratio reflects how stable each is." : "<b>In between.</b> The 1,2 adduct is slowly converting to the more stable 1,4 adduct.") +
+        " At " + Tc + " °C the mixture takes about " + fmtTime(m.tau) + " to move most of the way to equilibrium.</p>";
+      calc.innerHTML = '<p class="out"><b>From the textbook\'s ratios.</b> The 15 : 85 equilibrium at 40 °C (313 K) gives K = 85/15 = 5.67 and the free-energy difference between the products:</p>' +
+        wrapDim(dimHTML([{ top: ["−8.314", ["J"]], bot: ["1", ["mol", "K"]] }, { top: ["313", ["K"]] }, { top: ["ln 5.67", []] }, { top: ["1", ["kJ"]], bot: ["1000", ["J"]] }], DG0.toFixed(2).replace("-", "−") + " kJ/mol")) +
+        '<p class="out">The 71 : 29 kinetic ratio at 0 °C (273 K) gives the difference between the two barriers:</p>' +
+        wrapDim(dimHTML([{ top: ["8.314", ["J"]], bot: ["1", ["mol", "K"]] }, { top: ["273", ["K"]] }, { top: ["ln (71/29)", []] }, { top: ["1", ["kJ"]], bot: ["1000", ["J"]] }], DDGTS.toFixed(2) + " kJ/mol"));
+    }
+    pic.innerHTML = diagram();
+    note.textContent = "Simulation: rates from the Eyring equation. Only the 71 : 29 (0 °C) and 15 : 85 (40 °C) ratios come from the textbook; they fix the two energy differences above. The absolute barrier heights (about 95 kJ/mol to re-ionize the 1,2 adduct) are assumed so that the 0 °C mixture changes over days and the 40 °C mixture over about an hour, and the product energy difference is taken as independent of temperature. The diagram is drawn to scale only for the parts near the products.";
+    tS.addEventListener("input", go); tm.addEventListener("input", go);
+    go();
+    return box;
+  }
+
+  var TOOLS = { hydrog: hydrogTool, huckel: huckelTool, allyl: allylTool, control: controlTool, worked: worked };
+
+  // ---------------- practice problems for this page (new each time) ----------------
+  // [diene, reagent, 1,2 adduct, 1,4 adduct, wrong, wrong]
+  var ADDQ = [["1,3-butadiene", "HBr", "3-bromo-1-butene", "1-bromo-2-butene", "4-bromo-1-butene", "2-bromobutane"],
+              ["1,3-butadiene", "Br₂", "3,4-dibromo-1-butene", "1,4-dibromo-2-butene", "2,3-dibromo-1-butene", "1,2,3,4-tetrabromobutane"],
+              ["1,3-butadiene", "HCl", "3-chloro-1-butene", "1-chloro-2-butene", "4-chloro-1-butene", "2-chlorobutane"],
+              ["1,3-butadiene", "Cl₂", "3,4-dichloro-1-butene", "1,4-dichloro-2-butene", "2,3-dichloro-1-butene", "1,2,3,4-tetrachlorobutane"]];
+  function makeProblem(kind) {
+    var P = { kind: kind };
+    if (kind === "hydrog") {
+      if (rnd(2)) {
+        var r = pick(HYD.filter(function (x) { return x.kind === "diene"; })), e = r.exp[0] + r.exp[1], d = r.dh - e;
+        var cand = shuffle([d, -d, r.dh, e].filter(function (x, i, a) { return a.indexOf(x) === i; }));
+        P.q = r.name.replace(/ \(.*/, "") + " has ΔH°hydrog = " + r.dh + " kJ/mol. Two isolated double bonds of the same kind would give " + e + " kJ/mol. By how much does it differ in stability from that expectation?";
+        P.options = cand.map(function (x) { return x === r.dh || x === e ? Math.abs(x) + " kJ/mol" : Math.abs(x) + " kJ/mol " + (x > 0 ? "more stable" : "less stable"); });
+        P.a = cand.indexOf(d);
+        if (d === 0 || Math.abs(d) < 2) return makeProblem(kind);
+        P.why = cand.map(function (x) { return x === d ? "" : "Subtract: observed − expected = " + r.dh + " − (" + e + ") = " + d + " kJ/mol. Less heat released means more stable."; });
+        P.steps = r.dh + " − (" + e + ") = " + (d > 0 ? "+" : "") + d + " kJ/mol: " + (d > 0 ? "it releases less heat, so it is " + d + " kJ/mol more stable." : "it releases more heat, so it is " + (-d) + " kJ/mol less stable.");
+      } else {
+        var o = shuffle(["conjugated diene > nonconjugated diene > allene", "allene > nonconjugated diene > conjugated diene", "nonconjugated diene > conjugated diene > allene", "conjugated diene > allene > nonconjugated diene"]);
+        P.q = "Problem 14-1: ΔH°hydrog is −236 kJ/mol for 1,3-butadiene, −253 kJ/mol for 1,4-pentadiene and −298 kJ/mol for allene. Rank them from most to least stable.";
+        P.options = o; P.a = o.indexOf("conjugated diene > nonconjugated diene > allene");
+        P.why = o.map(function (x, i) { return i === P.a ? "" : "The least heat released means the most stable: −236 is the smallest release, −298 the largest."; });
+        P.steps = "Least heat released = most stable: 1,3-butadiene (−236) > 1,4-pentadiene (−253) > allene (−298).";
+      }
+    } else if (kind === "nodes") {
+      var n = pick([2, 3, 4, 6, 8]), k = 1 + rnd(n), names = { 2: "ethylene", 3: "the allyl system", 4: "1,3-butadiene", 6: "1,3,5-hexatriene", 8: "1,3,5,7-octatetraene" };
+      if (rnd(2)) {
+        var c2 = shuffle([k - 1, k, k + 1, n - k].filter(function (x, i, a) { return x >= 0 && a.indexOf(x) === i; }));
+        P.q = "How many nodes (between the nuclei) does ψ" + sub(k) + " of " + names[n] + " have?";
+        P.options = c2.map(String); P.a = c2.indexOf(k - 1);
+        P.why = c2.map(function (x) { return x === k - 1 ? "" : "Count up: ψ₁ has 0 nodes, and each next orbital adds one."; });
+        P.steps = "ψ" + sub(k) + " has " + (k - 1) + " node" + (k === 2 ? "" : "s") + ": ψ₁ has none and each orbital up adds one.";
+      } else {
+        var nn = pick([2, 4, 6, 8]), homo = nn / 2, c3 = shuffle([homo, homo + 1, nn, 1].filter(function (x, i, a) { return a.indexOf(x) === i; }));
+        P.q = "In " + names[nn] + " (" + nn + " π electrons), which π orbital is the highest one that holds electrons?";
+        P.options = c3.map(function (x) { return "ψ" + sub(x) + (x > homo ? "*" : ""); }); P.a = c3.indexOf(homo);
+        P.why = c3.map(function (x) { return x === homo ? "" : nn + " electrons fill " + homo + " orbitals, two each, starting from ψ₁."; });
+        P.steps = nn + " π electrons fill ψ₁ to ψ" + sub(homo) + ", two per orbital, so ψ" + sub(homo) + " is the highest filled orbital.";
+      }
+    } else if (kind === "adduct") {
+      var a = pick(ADDQ), want = rnd(2), opts = shuffle(a.slice(2));
+      P.q = "One equivalent of " + a[1] + " adds to " + a[0] + ". Which is the <b>" + (want ? "1,4" : "1,2") + " adduct</b>?";
+      P.options = opts; P.a = opts.indexOf(a[want ? 3 : 2]);
+      P.why = opts.map(function (x) { return x === a[want ? 3 : 2] ? "" : x === a[want ? 2 : 3] ? "That is the " + (want ? "1,2" : "1,4") + " adduct." : "One equivalent adds to one double bond; the other C=C remains (in its original place for 1,2, in the middle for 1,4)."; });
+      P.steps = (want ? "1,4: the two parts add to C1 and C4 and the double bond moves to C2–C3: " : "1,2: the two parts add to C1 and C2 and the C3=C4 bond stays: ") + a[want ? 3 : 2] + ".";
+    } else if (kind === "control") {
+      var Q = pick([
+        ["HBr adds to 1,3-butadiene at 0 °C. The major product is the:", ["1,2 adduct, because it forms faster", "1,4 adduct, because it is more stable", "1,4 adduct, because it forms faster", "1,2 adduct, because it is more stable"], 0, "At 0 °C the products do not interconvert, so the faster-forming 1,2 adduct wins (71 : 29)."],
+        ["HBr adds to 1,3-butadiene at 40 °C. The major product is the:", ["1,4 adduct, because the products equilibrate and it is more stable", "1,2 adduct, because it forms faster", "1,2 adduct, because it is more stable", "1,4 adduct, because it forms faster"], 0, "At 40 °C the additions are reversible, so the more stable 1,4 adduct builds up (15 : 85)."],
+        ["Under kinetic control, the product ratio depends on:", ["the relative rates of formation", "the relative stabilities of the products", "the solvent only", "the amount of HBr only"], 0, "Irreversible steps: whatever forms faster stays."],
+        ["Under thermodynamic control, the product ratio depends on:", ["the relative stabilities of the products", "the relative rates of formation", "the order of mixing", "the size of the flask"], 0, "Reversible steps: the mixture reaches equilibrium."],
+        ["The 0 °C mixture (71 : 29) is warmed to 40 °C with HBr present. The ratio:", ["slowly changes to 15 : 85", "stays 71 : 29", "changes to 100 : 0", "changes to 50 : 50"], 0, "The 1,2 adduct re-ionizes and ends up as the more stable 1,4 adduct."]
+      ]);
+      var idx = shuffle([0, 1, 2, 3]);
+      P.q = Q[0]; P.options = idx.map(function (i) { return Q[1][i]; }); P.a = idx.indexOf(Q[2]);
+      P.why = idx.map(function (i) { return i === Q[2] ? "" : Q[3]; }); P.steps = Q[3];
+    }
+    return P;
+  }
+  window.__page = { makeProblem: makeProblem, huckel: huckel, mixture: mixture, DG0: DG0, DDGTS: DDGTS, CH: CH };
+
+  // ================= the live 3D figure =================
+  var figs = [];
+  function figureBlock(v, partId) {
+    var wrap = el("div"), f = el("iframe", "figframe");
+    f.src = L.figureUrl + "?view=" + (v.view || "");
+    f.title = "Live figure: conjugated π systems, computed";
+    f.loading = "lazy"; f.setAttribute("allow", "fullscreen");
+    figs.push({ part: partId, f: f });
+    wrap.appendChild(f);
+    if (v.caption) wrap.appendChild(el("p", "figcap", v.caption));
+    return wrap;
+  }
+  window.addEventListener("message", function (e) {
+    figs.forEach(function (g) {
+      if (e.source === g.f.contentWindow && e.data && e.data.type === "live-figure-height") { g.f.style.height = (e.data.height + 4) + "px"; g.f.style.minHeight = "0"; }
+    });
+  });
+  function showInFigure(view, partId) {
+    if (!figs.length) return;
+    var g = figs.filter(function (x) { return x.part === partId; }).pop() || figs[figs.length - 1];
+    try { g.f.contentWindow.postMessage({ type: "live-figure-view", view: view }, "*"); } catch (e) {}
+    g.f.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ================= structure drawings =================
+  function mol(key, label, scale) {
+    scale = scale || 1.0;
+    var m = S[key], w = el("span", "mol");
+    w.innerHTML = m.svg;
+    var svg = w.querySelector("svg");
+    if (svg) { var vb = svg.getAttribute("viewBox").split(/\s+/).map(Number); svg.setAttribute("width", Math.round(vb[2] * scale)); svg.setAttribute("height", Math.round(vb[3] * scale)); }
+    w.appendChild(el("span", "nm", (label ? "<b>" + label + "</b><br>" : "") + m.name));
+    return w;
+  }
+
+  // ================= worked examples =================
+  function worked(v, partId) {
+    var W = L.worked[v.id], box = el("div", "stepper"), mols = el("div", "mols"), txt = el("p", "stxt"), extra = el("div"), nav = el("div", "nav");
+    box.appendChild(el("h3", null, W.title));
+    var back = el("button", "btn ghost", "&larr; Back"), next = el("button", "btn", "Next step &rarr;"), lab = el("span"), go = el("button", "goto", "Open them in the 3D figure");
+    nav.appendChild(back); nav.appendChild(next); nav.appendChild(lab);
+    box.appendChild(mols); box.appendChild(txt); box.appendChild(extra); box.appendChild(nav);
+    var i = 0;
+    function draw() {
+      var st = W.steps[i]; mols.innerHTML = ""; extra.innerHTML = "";
+      (st.mols || []).forEach(function (k) { mols.appendChild(mol(k, null, 1.0)); });
+      txt.innerHTML = st.text;
+      if (st.html) extra.innerHTML = st.html;
+      back.disabled = i === 0; next.disabled = i === W.steps.length - 1;
+      lab.textContent = "Step " + (i + 1) + " of " + W.steps.length;
+      if (st.goto) { nav.appendChild(go); go.onclick = function () { showInFigure(st.goto, partId); }; } else if (go.parentNode) go.parentNode.removeChild(go);
+    }
+    back.addEventListener("click", function () { if (i > 0) { i--; draw(); } });
+    next.addEventListener("click", function () { if (i < W.steps.length - 1) { i++; draw(); } });
+    draw();
+    return box;
+  }
+
+  function aOrAn(w) { return (/^[aeiou]/.test(w) ? "an " : "a ") + w; }
+  function drill(v) {
+    var box = el("section", "drill"); box.appendChild(el("h3", null, v.title || "Practice"));
+    var qd = el("p", "dq"), opts = el("div", "opts"), fb = el("div", "fb"), row = el("div", "drow");
+    var nxt = el("button", "btn ghost", "New problem"), tally = el("span", "tally");
+    row.appendChild(nxt); row.appendChild(tally);
+    box.appendChild(qd); box.appendChild(opts); box.appendChild(fb); box.appendChild(row);
+    var cur, right = 0, tries = 0, done = false;
+    function next() {
+      cur = makeProblem(pick(v.kinds)); done = false;
+      qd.innerHTML = cur.q; fb.innerHTML = ""; opts.innerHTML = "";
+      cur.options.forEach(function (o, j) {
+        var b = el("button", "opt", o);
+        b.addEventListener("click", function () {
+          each(opts.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
+          var ok = j === cur.a;
+          if (!done) { tries++; if (ok) right++; done = true; tally.textContent = right + " right on the first try, of " + tries; }
+          b.classList.add(ok ? "right" : "wrong");
+          fb.className = "fb " + (ok ? "ok" : "no");
+          fb.innerHTML = ok ? "<b>Correct.</b> " + cur.steps : "<b>Not yet.</b> " + cur.why[j] + " Try another choice.";
+        });
+        opts.appendChild(b);
+      });
+    }
+    nxt.addEventListener("click", next);
+    next();
+    return box;
+  }
+
+  // ================= checks =================
+  function checkBlock(c) {
+    var box = el("div", "check"); box.appendChild(el("div", "q", c.q));
+    var fb = el("div", "fb");
+    c.options.forEach(function (o) {
+      var b = el("button", "opt", o.t);
+      b.addEventListener("click", function () {
+        each(box.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
+        b.classList.add(o.ok ? "right" : "wrong");
+        fb.className = "fb " + (o.ok ? "ok" : "no");
+        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + o.fb;
+      });
+      box.appendChild(b);
+    });
+    box.appendChild(fb);
+    return box;
+  }
+
+  // ================= reading view =================
+  L.parts.forEach(function (p, i) {
+    var a = el("a", null, (i + 1) + ". " + p.short); a.href = "#" + p.id;
+    a.addEventListener("click", function (e) { e.preventDefault(); goPart(p.id); });
+    $("toc").appendChild(a);
+  });
+  var slots = [];
+  function renderParts() {
+    var host = $("parts"); host.innerHTML = ""; slots = [];
+    L.parts.forEach(function (p, i) {
+      var sec = el("section", "part"); sec.id = p.id;
+      sec.appendChild(el("h2", null, '<span class="pn">Part ' + (i + 1) + "</span>" + p.title));
+      var prose = el("div", "prose"), exslot = el("div");
+      sec.appendChild(prose); sec.appendChild(exslot);
+      slots.push({ p: p, prose: prose, ex: exslot });
+      var gotos = null;
+      p.visual.forEach(function (v) {
+        if (v.type === "figure") sec.appendChild(figureBlock(v, p.id));
+        else if (TOOLS[v.type]) sec.appendChild(TOOLS[v.type](v, p.id));
+        else if (v.type === "worked") sec.appendChild(worked(v, p.id));
+        else if (v.type === "drill") sec.appendChild(drill(v));
+        else if (v.type === "goto") {
+          if (!gotos) { gotos = el("div", "gotos"); sec.appendChild(gotos); }
+          var b = el("button", "goto", "&#8593; " + v.label);
+          b.addEventListener("click", function () { showInFigure(v.view, p.id); });
+          gotos.appendChild(b);
+        }
+      });
+      if (p.check) sec.appendChild(checkBlock(p.check));
+      host.appendChild(sec);
+    });
+    fillText();
+  }
+  function fillText() {
+    var interest = L.interests.filter(function (x) { return x.id === prefs.interest; })[0];
+    slots.forEach(function (s) {
+      s.prose.innerHTML = s.p.text[prefs.level] || s.p.text.book;
+      s.ex.innerHTML = "";
+      if (prefs.interest !== "book" && s.p.examples && s.p.examples[prefs.interest]) {
+        var ex = el("div", "example");
+        ex.appendChild(el("div", "tag", "Your example · " + interest.label));
+        ex.appendChild(el("p", null, s.p.examples[prefs.interest]));
+        s.ex.appendChild(ex);
+      }
+    });
+  }
+
+  // ================= speech: recorded clips when present, else browser voices =================
+  var synth = window.speechSynthesis || null, voices = [];
+  function loadVoices() { if (synth) voices = synth.getVoices().filter(function (v) { return /^en(-|_|$)/i.test(v.lang); }); }
+  if (synth) { loadVoices(); if (typeof synth.onvoiceschanged !== "undefined") synth.onvoiceschanged = loadVoices; }
+  function speak(text, who, done) {
+    if (!synth) { if (done) done(); return; }
+    var u = new SpeechSynthesisUtterance(text.replace(/m\/z/g, "m over z"));
+    var v = voices.length ? voices[Math.min(who === "S" ? 1 : 0, voices.length - 1)] : null; if (v) u.voice = v;
+    u.rate = who === "S" ? 1.04 : 0.97; u.pitch = who === "S" ? 1.15 : 0.92;
+    u.onend = function () { if (done) done(); };
+    synth.speak(u);
+  }
+  var AUDIO = JSON.parse(document.getElementById("audio-ok").textContent), clip = null, haveAudio = Object.keys(AUDIO).length > 0;
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function playClip(id, text, who, done) {
+    if (AUDIO[id]) {
+      var a = new Audio("audio/" + id + ".mp3"), fell = false;
+      var fallback = function () { if (fell) return; fell = true; speak(text, who, done); };
+      a.addEventListener("ended", function () { if (clip === a) clip = null; if (done) done(); });
+      a.addEventListener("error", fallback);
+      clip = a;
+      var pr = a.play(); if (pr && pr.catch) pr.catch(fallback);
+      return;
+    }
+    speak(text, who, done);
+  }
+  if (haveAudio) $("snote").textContent = "Fill in the blanks, then check. Narration is recorded; if a recording can't load, your device's voice reads instead.";
+  if (!synth && !haveAudio) { $("ssay").disabled = true; $("lplay").disabled = true; $("lnote").textContent = "This browser has no built-in voice, so read the conversation below."; }
+
+  // ================= slides =================
+  var si = 0;
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–]/g, "").replace(/^the/, ""); }
+  function renderSlide() {
+    var sl = L.slides[si];
+    var body = sl.body.replace(/\{\{([^}]+)\}\}/g, function (m, a) { return '<input class="blank" aria-label="blank" data-ans="' + a.replace(/"/g, "&quot;") + '">'; });
+    $("slide").innerHTML = "<h3>" + sl.title + '</h3><div class="sb">' + body + '</div><div class="count">' + (si + 1) + " / " + L.slides.length + "</div>";
+    $("sprev").disabled = si === 0; $("snext").disabled = si === L.slides.length - 1;
+    $("scheck").disabled = $("sshow").disabled = !$("slide").querySelector(".blank");
+  }
+  $("sprev").addEventListener("click", function () { stopAudio(); if (si > 0) { si--; renderSlide(); } });
+  $("snext").addEventListener("click", function () { stopAudio(); if (si < L.slides.length - 1) { si++; renderSlide(); } });
+  $("scheck").addEventListener("click", function () {
+    each($("slide").querySelectorAll(".blank"), function (b) {
+      var ok = b.getAttribute("data-ans").split("|").some(function (a) { return norm(a) === norm(b.value); });
+      b.classList.toggle("good", ok); b.classList.toggle("bad", !ok);
+    });
+  });
+  $("sshow").addEventListener("click", function () { each($("slide").querySelectorAll(".blank"), function (b) { b.value = b.getAttribute("data-ans").split("|")[0]; b.classList.add("good"); b.classList.remove("bad"); }); });
+  $("ssay").addEventListener("click", function () { stopAudio(); playClip("s" + pad(si + 1), L.slides[si].say, "T"); });
+
+  // ================= listen =================
+  var tr = $("transcript"), playing = false;
+  L.dialogue.forEach(function (d, i) {
+    var r = el("div", "line " + d.who); r.setAttribute("data-i", i);
+    r.appendChild(el("div", "who", d.who === "T" ? "Professor" : "Student"));
+    r.appendChild(el("div", "say", d.text));
+    r.addEventListener("click", function () { playFrom(i); });
+    tr.appendChild(r);
+  });
+  function mark(i) {
+    each(tr.querySelectorAll(".line"), function (x) { x.classList.toggle("now", Number(x.getAttribute("data-i")) === i); });
+    var cur = tr.querySelector(".line.now"); if (cur) cur.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function playFrom(i) {
+    if (!synth && !haveAudio) return;
+    stopAudio(); playing = true;
+    (function go(k) {
+      if (!playing || k >= L.dialogue.length) { playing = false; mark(-1); return; }
+      mark(k); playClip("d" + pad(k + 1), L.dialogue[k].text, L.dialogue[k].who, function () { go(k + 1); });
+    })(i);
+  }
+  stopAudio = function () { playing = false; if (clip) { clip.pause(); clip = null; } if (synth) synth.cancel(); mark(-1); };
+  $("lplay").addEventListener("click", function () { playFrom(0); });
+  $("lstop").addEventListener("click", function () { stopAudio(); });
+
+  // ================= mind map =================
+  var NS = "http://www.w3.org/2000/svg", gmap = $("mapg"), view = { x: 20, y: 20, k: 1 }, tree = L.mindmap;
+  tree.children.forEach(function (c) { c.open = true; });
+  function textW(s) { return Math.max(76, s.length * 7.9 + 28); }
+  function layout() {
+    var rows = 0, ROW = 42;
+    tree.children.forEach(function (c) {
+      if (c.open) { c.children.forEach(function (l) { l.y = rows * ROW; rows++; }); c.y = (c.children[0].y + c.children[c.children.length - 1].y) / 2; }
+      else { c.y = rows * ROW; rows++; }
+      rows += 0.35;
+    });
+    tree.y = (tree.children[0].y + tree.children[tree.children.length - 1].y) / 2;
+    tree.x = 0; tree.children.forEach(function (c) { c.x = 200; (c.children || []).forEach(function (l) { l.x = 400; }); });
+  }
+  function svgEl(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function node(n, cls, onclick) {
+    var w = textW(n.label), g = svgEl("g", { "class": "node " + cls, transform: "translate(" + n.x + "," + (n.y - 15) + ")", tabindex: "0", role: "button" });
+    g.appendChild(svgEl("rect", { width: w, height: 30, rx: 15 }));
+    var t = svgEl("text", { x: w / 2, y: 19.5, "text-anchor": "middle" }); t.textContent = n.label + (cls === "cat" ? (n.open ? "  −" : "  +") : ""); g.appendChild(t);
+    g.addEventListener("click", function (e) { e.stopPropagation(); onclick(); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onclick(); } });
+    n.w = w; gmap.appendChild(g);
+  }
+  function curve(a, b) { var x1 = a.x + a.w, x2 = b.x, mx = (x1 + x2) / 2; return "M" + x1 + "," + a.y + " C" + mx + "," + a.y + " " + mx + "," + b.y + " " + x2 + "," + b.y; }
+  function drawMap() {
+    layout(); gmap.innerHTML = "";
+    var links = svgEl("g", {}); gmap.appendChild(links);
+    node(tree, "root", function () { goPart(tree.part); });
+    tree.children.forEach(function (c) {
+      node(c, "cat", function () { c.open = !c.open; drawMap(); fitMap(); });
+      links.appendChild(svgEl("path", { "class": "link", d: curve(tree, c) }));
+      if (c.open) c.children.forEach(function (l) { node(l, "leaf", function () { goPart(l.part); }); links.appendChild(svgEl("path", { "class": "link", d: curve(c, l) })); });
+    });
+    applyView();
+  }
+  function applyView() { gmap.setAttribute("transform", "translate(" + view.x + "," + view.y + ") scale(" + view.k + ")"); }
+  function fitMap() {
+    var wrap = $("mapwrap"); if (!wrap.clientWidth) return;
+    var bb = gmap.getBBox(); if (!bb.width) return;
+    var k = Math.min((wrap.clientWidth - 40) / bb.width, 1.05);
+    wrap.style.height = Math.max(320, Math.ceil(bb.height * k + 70)) + "px";
+    view.k = k; view.x = (wrap.clientWidth - bb.width * k) / 2 - bb.x * k; view.y = (wrap.clientHeight - bb.height * k) / 2 - bb.y * k + 10;
+    applyView();
+  }
+  $("mzin").addEventListener("click", function () { view.k *= 1.2; applyView(); });
+  $("mzout").addEventListener("click", function () { view.k /= 1.2; applyView(); });
+  $("mfit").addEventListener("click", fitMap);
+  (function () {
+    var wrap = $("mapwrap"), drag = null;
+    wrap.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest(".node, button")) return; drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; wrap.setPointerCapture(e.pointerId); });
+    wrap.addEventListener("pointermove", function (e) { if (!drag) return; view.x = drag.vx + e.clientX - drag.x; view.y = drag.vy + e.clientY - drag.y; applyView(); });
+    wrap.addEventListener("pointerup", function () { drag = null; });
+  })();
+
+  // ================= quiz =================
+  var answered = {};
+  function renderQuiz() {
+    var host = $("quiz"); host.innerHTML = ""; answered = {};
+    L.quiz.forEach(function (q, i) {
+      var c = el("div", "qcard"); c.appendChild(el("div", "qq", '<span class="n">' + (i + 1) + ".</span>" + q.q));
+      var fb = el("div", "fb");
+      q.options.forEach(function (o, j) {
+        var b = el("button", "opt", o);
+        b.addEventListener("click", function () {
+          if (answered[i] != null) return;
+          answered[i] = j === q.a;
+          b.classList.add(j === q.a ? "right" : "wrong");
+          if (j !== q.a) c.querySelectorAll(".opt")[q.a].classList.add("right");
+          var part = L.parts.filter(function (p) { return p.id === q.part; })[0], pi = L.parts.indexOf(part) + 1;
+          fb.className = "fb " + (j === q.a ? "ok" : "no");
+          fb.innerHTML = "<b>" + (j === q.a ? "Correct. " : "Not this time. ") + "</b>" + q.why + " ";
+          var rv = el("button", "review", "Review Part " + pi + ": " + part.short);
+          rv.addEventListener("click", function () { goPart(part.id); });
+          fb.appendChild(rv);
+          score();
+        });
+        c.appendChild(b);
+      });
+      c.appendChild(fb); host.appendChild(c);
+    });
+    score();
+  }
+  function score() {
+    var n = Object.keys(answered).length, r = 0; for (var k in answered) if (answered[k]) r++;
+    $("score").textContent = n === 0 ? L.quiz.length + " questions. Your first answer counts, and each one points you back to the part to review."
+      : "Score: " + r + " of " + n + " answered correctly" + (n === L.quiz.length ? " (finished)." : ".");
+  }
+  $("qreset").addEventListener("click", renderQuiz);
+
+  // hooks for the page's automated checks
+
+  syncPrefs(); renderParts(); renderSlide(); drawMap(); renderQuiz();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+{
+"title": "The Diels–Alder Reaction and Diene Polymers",
+"section": "14.4–14.6",
+"chapter": "Chapter 14",
+"bookUrl": "https://openstax.org/books/organic-chemistry/pages/14-4-the-diels-alder-cycloaddition-reaction",
+"figureUrl": "../conjugated-pi/index.html",
+
+"interests": [
+  {"id": "book", "label": "Textbook examples"},
+  {"id": "sports", "label": "Sports"},
+  {"id": "music", "label": "Music"},
+  {"id": "food", "label": "Food"},
+  {"id": "gaming", "label": "Gaming"},
+  {"id": "health", "label": "Health & medicine"},
+  {"id": "racing", "label": "Cars & racing"}
+],
+
+"parts": [
+{
+  "id": "p1",
+  "short": "One step, one ring",
+  "title": "The Diels–Alder cycloaddition",
+  "text": {
+    "book": "<p>Conjugated dienes do something nonconjugated dienes cannot: they add to an alkene to give a substituted cyclohexene. Heating 1,3-butadiene with 3-buten-2-one in toluene, for example, gives 3-cyclohexenyl methyl ketone in 96 % yield. The reaction is named for Otto Diels and Kurt Alder, who shared the 1950 Nobel Prize in Chemistry for its discovery. It is a <b>cycloaddition</b>, a reaction in which two reactants join to form a cyclic product, and it is valuable because it makes two carbon–carbon bonds in a single step. Few general methods make rings so directly.</p><p>The mechanism is neither polar nor radical. The Diels–Alder reaction is a <b>pericyclic</b> process: it takes place in one step through a cyclic redistribution of bonding electrons. The two reactants join through a six-membered cyclic transition state in which both new C–C bonds form at the same time. The p orbitals of the alkene overlap head-on with the p orbitals on C1 and C4 of the diene. As this happens, C1 and C4 of the diene and the two alkene carbons change from sp<sup>2</sup> to sp<sup>3</sup>, forming the two new single bonds, while C2 and C3 of the diene stay sp<sup>2</sup> and become the double bond of the new cyclohexene ring. (Pericyclic reactions are treated more fully in Chapter 30.)</p>",
+    "plain": "<p>The Diels–Alder reaction snaps a <b>diene</b> (4 carbons) and an alkene (2 carbons) together into a <b>six-membered ring</b>, a cyclohexene. Example: 1,3-butadiene + 3-buten-2-one, heated in toluene, gives the ring product in 96 % yield.</p><p>Everything happens in <b>one step</b>, with no intermediate:</p><ul><li>3 π bonds break (two in the diene, one in the alkene).</li><li>2 new σ bonds form, joining the ends of the diene (C1 and C4) to the two alkene carbons.</li><li>1 new π bond forms in the middle of the old diene (C2=C3).</li></ul><p>The electrons just move around a circle, which is why it's called a <b>pericyclic</b> reaction. Step through the bonds in the tool below. Diels and Alder won the 1950 Nobel Prize for it.</p>"
+  },
+  "examples": {
+    "sports": "A double play: two outs in one motion. The Diels–Alder reaction makes two C–C bonds in one step.",
+    "music": "Two notes struck together form a chord in one moment, not one after the other: both new bonds form at the same time.",
+    "food": "Like closing a sandwich: the diene and the dienophile press together and both sides join at once, giving a ring.",
+    "gaming": "A combo move: one button press, two hits. One step, two new σ bonds.",
+    "health": "The cholesterol-lowering drug lovastatin is made in a fungus by a Diels–Alder step that builds two of its rings (Section 14.5).",
+    "racing": "A one-stop pit strategy: everything changes in a single stop. All bonds break and form in one concerted step."
+  },
+  "visual": [{"type": "bonds"}],
+  "check": {
+    "q": "In a Diels–Alder reaction of 1,3-butadiene, which diene carbons form the new σ bonds?",
+    "options": [
+      {"t": "C1 and C4", "ok": true, "fb": "Right. The ends of the diene bond to the dienophile; C2 and C3 become the new C=C."},
+      {"t": "C2 and C3", "ok": false, "fb": "Not quite. C2 and C3 stay sp² and form the new double bond."},
+      {"t": "C1 and C2", "ok": false, "fb": "Not quite. The two new bonds come from opposite ends of the diene."}
+    ]
+  }
+},
+{
+  "id": "p2",
+  "short": "The dienophile",
+  "title": "The dienophile: electron-poor alkenes react best",
+  "text": {
+    "book": "<p>The alkene partner is called the <b>dienophile</b> (\"diene lover\"). The reaction goes fastest when the dienophile carries an electron-withdrawing group; ethylene itself reacts only sluggishly. Good dienophiles include propenal (acrolein), ethyl propenoate (ethyl acrylate), maleic anhydride, benzoquinone and propenenitrile (acrylonitrile); an alkyne such as methyl propynoate can also serve. In each case the double or triple bond is next to the positively polarized carbon of a C=O or C≡N group, and electrostatic potential maps show that these groups make the alkene carbons less electron-rich than those of ethylene.</p><p>The reaction is <b>stereospecific</b>: a single stereoisomer forms, and the dienophile keeps its stereochemistry. Methyl <i>cis</i>-2-butenoate and 1,3-butadiene give only the <i>cis</i>-substituted cyclohexene; methyl <i>trans</i>-2-butenoate gives only the <i>trans</i> product.</p><p><b>Worked Example 14.2</b> shows how to predict a product: orient the diene so its end carbons sit next to the dienophile's double bond, form two new σ bonds, turn the three π bonds of the reactants into one new π bond between C2 and C3 of the diene, and carry the dienophile's substituents into the ring with their cis or trans relationship unchanged.</p>",
+    "plain": "<p>The alkene in a Diels–Alder reaction is called the <b>dienophile</b>. It reacts best when it is <b>electron-poor</b>: attached to a group that pulls electrons away, like C=O or C≡N.</p><ul><li><b>Good:</b> propenal, ethyl propenoate, maleic anhydride, benzoquinone, propenenitrile, methyl propynoate (an alkyne).</li><li><b>Poor:</b> plain ethylene, or an alkene with no C=O or C≡N next to it.</li></ul><p>Second rule: <b>what's cis stays cis, what's trans stays trans</b>. Both new bonds form at once, so the groups on the dienophile can't rotate on the way into the ring. Try it in the product builder below.</p>"
+  },
+  "examples": {
+    "sports": "Opposites attract on the field: an electron-rich diene and an electron-poor dienophile are the strongest pairing, like a fast striker and a perfect passer.",
+    "music": "A melody (diene) works best with a harmony that complements it rather than copies it: the electron-poor dienophile complements the electron-rich diene.",
+    "food": "Salty and sweet pair better than sweet and sweet: a diene pairs best with an electron-poor dienophile.",
+    "gaming": "A tank and a healer make a better duo than two tanks: an electron-rich diene plus an electron-poor dienophile.",
+    "health": "Drug chemists use Diels–Alder reactions with electron-poor dienophiles such as maleic anhydride to build ring systems quickly and with predictable stereochemistry.",
+    "racing": "Cis stays cis: like a car keeping its lane through a corner, the dienophile's groups keep their positions as the ring forms."
+  },
+  "visual": [{"type": "builder"}],
+  "check": {
+    "q": "Which is the better dienophile?",
+    "options": [
+      {"t": "Propenal (H₂C=CH–CHO)", "ok": true, "fb": "Right. The C=O pulls electron density from the C=C."},
+      {"t": "Ethylene", "ok": false, "fb": "Not quite. Ethylene has no electron-withdrawing group and reacts sluggishly."},
+      {"t": "Cyclohexene", "ok": false, "fb": "Not quite. It has no electron-withdrawing group next to its C=C."}
+    ]
+  }
+},
+{
+  "id": "p3",
+  "short": "Endo rule, s-cis",
+  "title": "The endo rule and the s-cis diene",
+  "text": {
+    "book": "<p>When a cyclic diene such as 1,3-cyclopentadiene reacts, the product is bicyclic, and a substituent can point two ways. In a bridged bicyclic compound (a substituted norbornane, Section 4.9), a substituent is <b>endo</b> if it is syn (cis) to the larger of the other two bridges and <b>exo</b> if it is anti (trans) to it. Diene and dienophile tend to stack so that the dienophile's electron-withdrawing group lies underneath the diene's double bonds, where their orbitals overlap more, so the <b>endo product</b> forms. 1,3-Cyclopentadiene and maleic anhydride give the endo adduct, and none of the exo adduct.</p><p>The diene must be able to adopt an <b>s-cis conformation</b> (cis about the single bond), because only then are C1 and C4 close enough to reach the dienophile through a cyclic transition state. In the s-trans conformation the ends of the diene are too far apart. A bicyclic diene whose double bonds are held s-trans by its rings cannot react, and neither can (2<i>Z</i>,4<i>Z</i>)-2,4-hexadiene, because steric strain between its two methyl groups prevents it from reaching the s-cis form. 1,3-Cyclopentadiene, by contrast, is locked s-cis and is so reactive that it dimerizes at 25 °C, one molecule acting as the diene and another as the dienophile, to give bicyclopentadiene. Nature uses the reaction too: the fungus <i>Aspergillus terreus</i> makes the cholesterol-lowering drug lovastatin by a key intramolecular Diels–Alder step.</p>",
+    "plain": "<p>Two more rules:</p><ul><li><b>The diene must be s-cis.</b> \"s\" refers to the single bond between C2 and C3. In the s-cis shape the two ends of the diene are on the same side, close enough to grab the dienophile at once. In the s-trans shape they point away from each other. Dienes that can't twist into s-cis, like (2<i>Z</i>,4<i>Z</i>)-2,4-hexadiene with its methyl groups bumping, don't react. 1,3-Cyclopentadiene is stuck in s-cis by its ring, so it's extremely reactive: it even reacts with itself at room temperature.</li><li><b>The endo rule.</b> With a ring diene the product has a bridge. The dienophile's C=O group ends up tucked <i>under</i> the new ring (endo) rather than pointing away (exo), because it sits under the diene's π electrons as the bonds form.</li></ul><p>Turn the diene's middle bond in the tool below and watch the ends move apart; then compare the endo and exo products.</p>"
+  },
+  "examples": {
+    "sports": "A goalkeeper needs both hands forward (s-cis) to catch the ball; arms spread wide (s-trans) can't make the catch.",
+    "music": "A pianist's hands must reach both ends of the chord at once: in the s-cis shape the diene's ends are close enough to 'play' both new bonds together.",
+    "food": "Tongs only grab when the two arms point the same way: that's the s-cis diene.",
+    "gaming": "Endo versus exo is like a shield held toward the enemy instead of behind you: the C=O tucks under the diene, where the orbitals overlap.",
+    "health": "Lovastatin, a cholesterol-lowering drug, is made in the fungus Aspergillus terreus by an intramolecular Diels–Alder reaction.",
+    "racing": "Cyclopentadiene is like a car stuck in launch mode (locked s-cis): so ready that it reacts with itself at 25 °C."
+  },
+  "visual": [{"type": "scis"}, {"type": "endo"}],
+  "check": {
+    "q": "Why does (2Z,4Z)-2,4-hexadiene fail to undergo Diels–Alder reactions?",
+    "options": [
+      {"t": "Its methyl groups clash in the s-cis conformation, so it stays s-trans", "ok": true, "fb": "Right. It can't reach the shape the reaction needs."},
+      {"t": "It is not conjugated", "ok": false, "fb": "Not quite. Its double bonds are conjugated (C2=C3 and C4=C5)."},
+      {"t": "It is locked s-cis", "ok": false, "fb": "Not quite. Locked s-cis dienes (like cyclopentadiene) are the most reactive."}
+    ]
+  }
+},
+{
+  "id": "p4",
+  "short": "Rubber",
+  "title": "Diene polymers: natural and synthetic rubbers",
+  "text": {
+    "book": "<p>Conjugated dienes polymerize much like simple alkenes (Section 8.10), with a radical or acid initiator. The polymerization is a 1,4 addition of the growing chain to each diene monomer, so the polymer has a double bond every four carbons, and each double bond can be cis or trans. 1,3-Butadiene gives <i>cis</i>- or <i>trans</i>-polybutadiene.</p><p><b>Natural rubber</b> is a polymer of isoprene (2-methyl-1,3-butadiene) produced by more than 400 plant species; the main source is the rubber tree <i>Hevea brasiliensis</i>, whose latex drips from cuts in the bark. Its double bonds have <i>Z</i> stereochemistry. <b>Gutta-percha</b>, the naturally occurring <i>E</i> isomer, is harder and more brittle; it is used in dental endodontics and for the covers of some golf balls. Synthetic <i>cis</i>- and <i>trans</i>-polyisoprene can both be made, and the <i>cis</i> form is similar to natural rubber. Chloroprene (2-chloro-1,3-butadiene) gives <b>neoprene</b>, whose double bonds are <i>Z</i>; it resists weathering well but is expensive, and it is used for industrial hoses and gloves.</p><p>Raw rubbers are too soft and tacky to be useful until they are <b>vulcanized</b> by heating with elemental sulfur. Sulfur forms C–S bonds that cross-link the chains, hardening and stiffening the material; the degree of cross-linking can be tuned, from lightly vulcanized rubber for tires to heavily vulcanized ebonite for bowling balls. Rubber stretches because its double bonds put bends and kinks in the chains, which therefore cannot pack together. Pulling straightens and aligns the coiled chains, the cross-links keep them from sliding past one another, and when the tension is released they return to their random coils.</p>",
+    "plain": "<p>Dienes can link up into long chains, adding 1,4 each time. Every repeat unit keeps one double bond, and that double bond can be cis (<i>Z</i>) or trans (<i>E</i>), which changes the material a lot:</p><ul><li><b>Natural rubber:</b> polyisoprene with <i>Z</i> double bonds, from the latex of the rubber tree.</li><li><b>Gutta-percha:</b> polyisoprene with <i>E</i> double bonds. Harder and more brittle: dental fillings for root canals, golf ball covers.</li><li><b>Neoprene:</b> polychloroprene. Weather-resistant: hoses, gloves (and wetsuits).</li></ul><p><b>Vulcanization:</b> heat rubber with sulfur and S atoms cross-link the chains. A little cross-linking gives tire rubber; a lot gives hard ebonite for bowling balls.</p><p>Why it stretches: the kinked chains are tangled like cooked spaghetti. Pull, and they straighten; the cross-links stop them sliding apart; let go, and they coil up again.</p>"
+  },
+  "examples": {
+    "sports": "Golf ball covers have been made from gutta-percha, the E isomer of rubber, and bowling balls from heavily vulcanized ebonite.",
+    "music": "Rubber bridges and mutes stretch and spring back because cross-linked, kinked chains recoil when released.",
+    "food": "Kitchen gloves are often neoprene, the polymer of chloroprene.",
+    "gaming": "Controller grips and keyboard domes are rubber: kinked, cross-linked chains that spring back after every press.",
+    "health": "Dentists use gutta-percha, the E isomer of natural rubber, to fill root canals.",
+    "racing": "Tires are lightly vulcanized rubber: enough sulfur cross-links to hold their shape, not so many that they turn hard like ebonite."
+  },
+  "visual": [{"type": "polymer"}, {"type": "drill", "kinds": ["product", "dienophile", "scis", "polymer"], "title": "Practice: Diels–Alder and polymers"}],
+  "check": {
+    "q": "Natural rubber and gutta-percha are both polyisoprene. They differ in:",
+    "options": [
+      {"t": "The stereochemistry of their double bonds (Z vs E)", "ok": true, "fb": "Right. Natural rubber is Z; gutta-percha is E."},
+      {"t": "The monomer they are made from", "ok": false, "fb": "Not quite. Both come from isoprene."},
+      {"t": "Whether they contain sulfur", "ok": false, "fb": "Not quite. Sulfur comes in only on vulcanization."}
+    ]
+  }
+}
+],
+
+"quiz": [
+  {"q": "A Diels–Alder reaction forms how many new C–C σ bonds?", "options": ["2", "1", "3", "4"], "a": 0, "why": "The two ends of the diene each bond to one dienophile carbon.", "part": "p1"},
+  {"q": "The Diels–Alder reaction is:", "options": ["pericyclic: one step, through a cyclic transition state", "a polar reaction with a carbocation intermediate", "a radical chain reaction", "a two-step reaction through a diradical"], "a": 0, "why": "The bonding electrons are redistributed around a ring in one step.", "part": "p1"},
+  {"q": "In the product of 1,3-butadiene and an alkene, the new C=C bond joins:", "options": ["C2 and C3 of the old diene", "C1 and C2 of the old diene", "the two dienophile carbons", "C1 and C4 of the old diene"], "a": 0, "why": "C2 and C3 stay sp² and become the ring's double bond.", "part": "p1"},
+  {"q": "Which dienophile reacts fastest?", "options": ["maleic anhydride", "ethylene", "2-methylpropene", "cyclohexene"], "a": 0, "why": "Electron-withdrawing C=O groups make maleic anhydride an excellent dienophile.", "part": "p2"},
+  {"q": "Methyl cis-2-butenoate reacts with 1,3-butadiene. The product's two substituents are:", "options": ["cis on the ring", "trans on the ring", "a 50 : 50 mixture of cis and trans", "on the same carbon"], "a": 0, "why": "The reaction is stereospecific: the dienophile keeps its stereochemistry.", "part": "p2"},
+  {"q": "Can an alkyne act as a dienophile?", "options": ["Yes, for example methyl propynoate", "No, never", "Only if it has no substituents", "Only at very low temperature"], "a": 0, "why": "An electron-poor triple bond can serve, as in methyl propynoate.", "part": "p2"},
+  {"q": "1,3-Cyclopentadiene + maleic anhydride gives:", "options": ["the endo adduct only", "the exo adduct only", "a 1 : 1 mixture", "no reaction"], "a": 0, "why": "The anhydride C=O groups stack under the diene's π bonds: endo rule.", "part": "p3"},
+  {"q": "A diene must adopt which conformation to react?", "options": ["s-cis", "s-trans", "chair", "anti"], "a": 0, "why": "Only then are C1 and C4 close enough to bond to the dienophile together.", "part": "p3"},
+  {"q": "Why is 1,3-cyclopentadiene so reactive?", "options": ["Its ring locks it in the s-cis conformation", "It has an electron-withdrawing group", "It is not conjugated", "It is locked s-trans"], "a": 0, "why": "It is always ready to react; it even dimerizes at 25 °C.", "part": "p3"},
+  {"q": "Natural rubber is a polymer of:", "options": ["isoprene, with Z double bonds", "isoprene, with E double bonds", "chloroprene", "ethylene"], "a": 0, "why": "Gutta-percha is the E isomer; neoprene comes from chloroprene.", "part": "p4"},
+  {"q": "Vulcanization:", "options": ["cross-links rubber chains with sulfur", "removes the double bonds of rubber", "makes rubber from chloroprene", "turns Z double bonds into E"], "a": 0, "why": "Heating with sulfur forms C–S cross-links that harden the rubber.", "part": "p4"},
+  {"q": "Diene polymerization adds each monomer:", "options": ["1,4, leaving a double bond every four carbons", "1,2, leaving a vinyl group on every carbon", "with loss of both double bonds", "as a ring"], "a": 0, "why": "1,4 addition puts one C=C in each repeat unit, which can be cis or trans.", "part": "p4"}
+],
+
+"slides": [
+  {"title": "Diels–Alder", "body": "A conjugated diene + an alkene → a {{cyclohexene}}, in {{one}} step.", "say": "A conjugated diene and an alkene give a cyclohexene in one step."},
+  {"title": "Bonds", "body": "Two new {{σ|sigma}} bonds form at C1 and C4; a new π bond forms between C{{2}} and C3.", "say": "Two new sigma bonds form at the diene's ends, and a new pi bond forms between carbons two and three."},
+  {"title": "Mechanism type", "body": "A {{pericyclic}} reaction: a cyclic redistribution of electrons through a cyclic {{transition}} state.", "say": "It is a pericyclic reaction, through a cyclic transition state."},
+  {"title": "Dienophile", "body": "Fastest with an electron-{{withdrawing}} group, such as C=O or C≡N. Ethylene is {{sluggish|slow}}.", "say": "The dienophile reacts fastest with an electron-withdrawing group; ethylene is sluggish."},
+  {"title": "Stereospecific", "body": "A cis dienophile gives a {{cis}} product; a trans dienophile gives a {{trans}} product.", "say": "The dienophile's stereochemistry is kept: cis stays cis and trans stays trans."},
+  {"title": "Endo rule", "body": "With cyclic dienes, the {{endo}} product forms: the C=O group lies {{under}} the diene.", "say": "With cyclic dienes the endo product forms."},
+  {"title": "s-cis", "body": "The diene must be {{s-cis}}. Cyclopentadiene is locked s-cis and {{dimerizes}} at 25 °C.", "say": "The diene must be s-cis. Cyclopentadiene is locked that way and even dimerizes at room temperature."},
+  {"title": "Rubber", "body": "Natural rubber: poly{{isoprene}}, Z. {{Vulcanization}} with sulfur cross-links the chains.", "say": "Natural rubber is polyisoprene with Z double bonds, and vulcanization with sulfur cross-links it."}
+],
+
+"dialogue": [
+  {"who": "S", "text": "What's so special about the Diels–Alder reaction?"},
+  {"who": "T", "text": "It builds a six-membered ring in one step. Two new carbon–carbon bonds at once. Diels and Alder won a Nobel Prize for it in 1950."},
+  {"who": "S", "text": "How do I keep track of the bonds?"},
+  {"who": "T", "text": "Count them. Three pi bonds break: two in the diene, one in the dienophile. Two sigma bonds form at the ends of the diene, and one new pi bond forms between carbons two and three."},
+  {"who": "S", "text": "And any alkene works as the dienophile?"},
+  {"who": "T", "text": "The good ones have an electron-withdrawing group, like a carbonyl or a nitrile, right next to the double bond. Ethylene by itself is sluggish."},
+  {"who": "S", "text": "What happens to cis and trans groups?"},
+  {"who": "T", "text": "They keep their relationship. Both bonds form at the same time, so nothing can rotate. Cis stays cis, trans stays trans."},
+  {"who": "S", "text": "What's the endo rule?"},
+  {"who": "T", "text": "With a ring diene like cyclopentadiene, the dienophile's carbonyl groups tuck underneath the diene as the bonds form, so they end up on the side of the bigger bridge. That's endo."},
+  {"who": "S", "text": "And s-cis?"},
+  {"who": "T", "text": "The diene has to turn about its middle single bond so both ends face the dienophile. If it can't, like the Z,Z hexadiene with its methyls in the way, it doesn't react. Cyclopentadiene is locked s-cis, so it reacts with almost anything, even itself."},
+  {"who": "S", "text": "And rubber is just dienes linked together?"},
+  {"who": "T", "text": "Polyisoprene, with Z double bonds. Heat it with sulfur and the chains cross-link. A little gives tires, a lot gives a bowling ball."}
+],
+
+"mindmap": {
+  "label": "Diels–Alder", "part": "p1",
+  "children": [
+    {"label": "The reaction", "part": "p1", "children": [
+      {"label": "Diene + dienophile → cyclohexene", "part": "p1"},
+      {"label": "One step, pericyclic", "part": "p1"},
+      {"label": "2 σ bonds form", "part": "p1"}
+    ]},
+    {"label": "Dienophile", "part": "p2", "children": [
+      {"label": "Electron-withdrawing group", "part": "p2"},
+      {"label": "Stereospecific", "part": "p2"}
+    ]},
+    {"label": "Diene and geometry", "part": "p3", "children": [
+      {"label": "Must be s-cis", "part": "p3"},
+      {"label": "Endo rule", "part": "p3"},
+      {"label": "Cyclopentadiene dimerizes", "part": "p3"}
+    ]},
+    {"label": "Polymers", "part": "p4", "children": [
+      {"label": "Natural rubber: Z", "part": "p4"},
+      {"label": "Gutta-percha: E", "part": "p4"},
+      {"label": "Vulcanization", "part": "p4"}
+    ]}
+  ]
+}
+}

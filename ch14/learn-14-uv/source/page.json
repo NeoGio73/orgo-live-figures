@@ -1,0 +1,16 @@
+{
+ "title": "Chapter 14: UV Spectroscopy and Color",
+ "sections": "14.7–14.9",
+ "store": "ly-14-uv",
+ "mapLabel": "UV spectroscopy and color",
+ "figTitle": "conjugated π systems, computed",
+ "data": [
+  "uvdata"
+ ],
+ "footer": [
+  "<b>Text adapted from</b> <i>Organic Chemistry: A Tenth Edition</i> by John McMurry, Sections 14.7–14.9 (<a id=\"booklink2\" href=\"#\">“Ultraviolet Spectroscopy”</a> through “Conjugation, Color, and the Chemistry of Vision”), © OpenStax (Rice University), licensed under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a>. Access for free at <a href=\"https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter\">https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter</a>.",
+  "<b>Changes made:</b> the sections' text was rewritten at two reading levels, with added examples matched to student interests, a photon-energy calculator worked in full units, a molar-absorptivity calculator, a chart of λmax against conjugation with computed values, computed π orbital energies, a live figure of computed π orbitals, a color explorer, a retinal isomerization tool, practice problems, slides, an audio conversation, a mind map, and a quiz. The textbook's rod and cone counts are corrected on the page, with a source. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted page is shared under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a> for noncommercial educational use.",
+  "<b>Figures and numbers:</b> computed λmax values are TD-DFT (TD-B3LYP/6-31+G*) and orbital energies B3LYP/6-31G*, for single molecules in the gas phase (PySCF); spectra drawn on the page are sketches built from the textbook's values. Structure drawings were made with RDKit. Figures are CC BY-NC-SA 4.0 and code is MIT-licensed. Source: <a href=\"https://github.com/NeoGio73/orgo-live-figures\">github.com/NeoGio73/orgo-live-figures</a>. Not affiliated with or endorsed by OpenStax."
+ ],
+ "css": ".tool .ins .lab { font-size: 13px; color: var(--muted); }\n.tool .ins input[type=range] { flex: 1 1 200px; }"
+}

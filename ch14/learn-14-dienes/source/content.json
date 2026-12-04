@@ -1,0 +1,582 @@
+{
+ "title": "Conjugated Dienes",
+ "section": "14.1–14.3",
+ "chapter": "Chapter 14",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/14-1-stability-of-conjugated-dienes-molecular-orbital-theory",
+ "figureUrl": "../conjugated-pi/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Extra stability",
+   "title": "Conjugated dienes are more stable than expected",
+   "text": {
+    "book": "<p>A <b>conjugated diene</b> has two C=C bonds separated by one single bond, as in 1,3-butadiene. Conjugated dienes are made by the same eliminations that make alkenes: for example, NBS and light convert cyclohexene to 3-bromocyclohexene, and potassium <i>tert</i>-butoxide then removes HBr to give 1,3-cyclohexadiene (76 % yield). Industrially, isoprene (2-methyl-1,3-butadiene) is made by a double dehydration of 3-methyl-1,3-butanediol over hot aluminum oxide. 1,3-Butadiene, chloroprene (2-chloro-1,3-butadiene) and isoprene are the dienes most used to make polymers.</p><p>Two measurements show that conjugation changes the molecule. First, the central C2–C3 bond of 1,3-butadiene is 147 pm long, 6 pm shorter than the 153 pm C2–C3 bond of butane. Second, conjugated dienes are unusually stable, as their heats of hydrogenation show (Table 14.1). A monosubstituted double bond such as 1-butene's releases 126 kJ/mol on hydrogenation, so a diene with two isolated monosubstituted double bonds should release about twice that, 252 kJ/mol. The nonconjugated 1,4-pentadiene fits: 253 kJ/mol. The conjugated 1,3-butadiene releases only 236 kJ/mol, so it holds about 16 kJ/mol (3.8 kcal/mol) less energy than expected. It is more stable.</p><p>Valence bond theory offers part of the reason. The C2–C3 single bond of a conjugated diene joins two sp<sup>2</sup> carbons rather than two sp<sup>3</sup> carbons. sp<sup>2</sup> orbitals have 33 % s character instead of 25 %, so their electrons sit closer to the nucleus and the bond is shorter and stronger.</p>",
+    "plain": "<p>A <b>conjugated diene</b> has two double bonds with exactly one single bond between them: C=C–C=C. 1,3-Butadiene is the simplest one.</p><p>Two clues show that the double bonds \"talk\" to each other:</p><ul><li><b>A shorter middle bond.</b> The C2–C3 bond in 1,3-butadiene is 147 pm, compared with 153 pm for a normal C–C bond in butane.</li><li><b>Less energy to start with.</b> Adding H<sub>2</sub> to one simple double bond releases about 126 kJ/mol. Two separate double bonds should release about 252 kJ/mol, and 1,4-pentadiene (not conjugated) does: 253 kJ/mol. But 1,3-butadiene releases only 236 kJ/mol. It started 16 kJ/mol lower in energy: it is extra stable.</li></ul><p>One reason: the middle single bond is made from sp<sup>2</sup> orbitals, which hold their electrons closer to the nuclei than sp<sup>3</sup> orbitals. Closer electrons mean a shorter, stronger bond. The fuller reason comes from molecular orbitals (Part 2).</p>"
+   },
+   "examples": {
+    "sports": "A relay team that practices hand-offs together finishes faster than four runners who never met. Conjugated double bonds 'work together' and end up lower in energy than two isolated ones.",
+    "music": "Two instruments tuned to each other sound richer than the same two out of tune. Conjugated double bonds interact and are 16 kJ/mol more stable than two separate ones.",
+    "food": "Rubber made from isoprene and chloroprene ends up in jar seals and kitchen gloves: both monomers are conjugated dienes from this section.",
+    "gaming": "A set bonus: two matching pieces give more than the sum of each. Two conjugated double bonds give 16 kJ/mol of extra stability.",
+    "health": "Many vitamins and pigments, like vitamin A and β-carotene, are long conjugated chains; the extra stability and the way they absorb light (Section 14.9) both come from conjugation.",
+    "racing": "Tires are made from polymers of 1,3-butadiene and isoprene, the conjugated dienes named in this section."
+   },
+   "visual": [
+    {
+     "type": "hydrog"
+    }
+   ],
+   "check": {
+    "q": "1,3-Butadiene releases less heat on hydrogenation than expected for two double bonds. This means it:",
+    "options": [
+     {
+      "t": "Is more stable (lower in energy) than expected",
+      "ok": true,
+      "fb": "Right. Less heat out means it started lower in energy."
+     },
+     {
+      "t": "Is less stable than expected",
+      "ok": false,
+      "fb": "Not quite. A less stable compound has more energy to release."
+     },
+     {
+      "t": "Has no double bonds",
+      "ok": false,
+      "fb": "Not quite. It has two; they are conjugated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "π molecular orbitals",
+   "title": "The molecular orbital picture",
+   "text": {
+    "book": "<p>Molecular orbital theory gives a fuller explanation. When two p orbitals combine, as in ethylene, they form two π molecular orbitals: a bonding orbital ψ<sub>1</sub> with no node between the nuclei, and an antibonding orbital ψ<sub>2</sub>* with one node. Both π electrons occupy the bonding orbital.</p><p>When four adjacent p orbitals combine, as in 1,3-butadiene, they form four π molecular orbitals. In order of increasing energy: ψ<sub>1</sub> (no nodes), ψ<sub>2</sub> (one node), ψ<sub>3</sub>* (two nodes) and ψ<sub>4</sub>* (three nodes). The more nodes an orbital has, the higher its energy. The four π electrons fill the two bonding orbitals, ψ<sub>1</sub> and ψ<sub>2</sub>; the two antibonding orbitals are empty.</p><p>In ψ<sub>1</sub>, the lowest-energy orbital, the p orbitals on C2 and C3 overlap in a bonding way. A nonconjugated diene such as 1,4-pentadiene has no such interaction. So the C2–C3 bond of a conjugated diene has partial double-bond character, which makes it shorter and stronger, and electrostatic potential maps show extra electron density in that bond. In short, delocalization lets the bonding electrons be near more nuclei at once, which lowers their energy.</p>",
+    "plain": "<p>Each carbon of a C=C contributes a p orbital. Combine them and you get the same number of <b>π molecular orbitals</b>:</p><ul><li>Ethylene: 2 p orbitals → 2 MOs (one bonding, one antibonding).</li><li>1,3-Butadiene: 4 p orbitals → 4 MOs, ψ<sub>1</sub> to ψ<sub>4</sub>*.</li></ul><p>Rule of thumb: <b>more nodes = higher energy</b>. ψ<sub>1</sub> has 0 nodes, ψ<sub>2</sub> has 1, ψ<sub>3</sub>* has 2, ψ<sub>4</sub>* has 3. The 4 π electrons fill the two lowest ones.</p><p>The key picture: in ψ<sub>1</sub> the lobes on C2 and C3 overlap too, so a little bit of π bonding spreads into the \"single\" bond. That's why the middle bond is shorter and the molecule is more stable. Electrons spread over more nuclei are happier (lower in energy). Build the orbitals yourself below, then rotate the computed ones in the live figure.</p>"
+   },
+   "examples": {
+    "sports": "Waves on a jump rope: the slow, lazy wave has no still points; each faster pattern adds another node. π MOs work the same way: each extra node raises the energy.",
+    "music": "A guitar string's harmonics: the fundamental has no nodes, the next harmonic one, then two. Butadiene's ψ1 to ψ4 are the same pattern, and higher harmonics mean higher energy.",
+    "food": "Spreading butter across the whole slice instead of two blobs: electrons spread over four carbons sit lower in energy than in two separate double bonds.",
+    "gaming": "Like a level-up tree: ψ1 is the base tier with no nodes; each tier up adds a node and costs more energy.",
+    "health": "MRI and the colors of pigments in your eyes both come down to electrons moving between orbitals like these; the gap between ψ2 and ψ3* returns in Section 14.7.",
+    "racing": "Lower energy is like a lower center of gravity: more stable. Delocalized electrons spread over the chain bring the molecule's energy down."
+   },
+   "visual": [
+    {
+     "type": "huckel"
+    },
+    {
+     "type": "figure",
+     "view": "butadiene",
+     "caption": "Computed π orbitals (B3LYP/6-31G*). Pick a molecule and an orbital; rotate it to see the nodes."
+    }
+   ],
+   "check": {
+    "q": "Which π orbital of 1,3-butadiene has two nodes?",
+    "options": [
+     {
+      "t": "ψ₃*, the lowest empty (antibonding) orbital",
+      "ok": true,
+      "fb": "Right. Nodes go 0, 1, 2, 3 from ψ₁ to ψ₄*."
+     },
+     {
+      "t": "ψ₂, the highest filled orbital",
+      "ok": false,
+      "fb": "Not quite. ψ₂ has one node."
+     },
+     {
+      "t": "ψ₁",
+      "ok": false,
+      "fb": "Not quite. ψ₁ has no nodes between the nuclei."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Allylic carbocations",
+   "title": "Electrophilic addition: 1,2 and 1,4 products",
+   "text": {
+    "book": "<p>Electrophiles add to an ordinary alkene with Markovnikov regiochemistry, because the more stable carbocation forms: HCl and 2-methylpropene give 2-chloro-2-methylpropane, and 2 equivalents of HCl with the nonconjugated 1,4-pentadiene give 2,4-dichloropentane. Conjugated dienes also react readily, but they give mixtures. HBr and 1,3-butadiene give 3-bromo-1-butene (71 %), the <b>1,2-addition</b> product, and 1-bromo-2-butene (29 %), the <b>1,4-addition</b> product, in which H and Br add to C1 and C4 and the remaining double bond moves to C2–C3. Br<sub>2</sub> at 20 °C gives 3,4-dibromo-1-butene (55 %) and 1,4-dibromo-2-butene (45 %).</p><p>The cause is an <b>allylic carbocation</b>, a cation next to a double bond. Protonation of 1,3-butadiene at C1 gives a secondary allylic cation rather than a primary, nonallylic one, because the allylic cation is stabilized by resonance. In its two resonance forms the positive charge sits on C1 or on C3, so the bromide ion can bond to either carbon, giving both products. The electrostatic potential map shows that C3 carries more of the charge, and bromide reacts mainly there to give the 1,2 product.</p><p><b>Worked Example 14.1.</b> 2-Methyl-1,3-cyclohexadiene with 1 equivalent of HCl: protonation of the C1–C2 double bond gives a tertiary allylic cation, leading to 3-chloro-3-methylcyclohexene (1,2) and 3-chloro-1-methylcyclohexene (1,4). Protonation of the C3–C4 double bond gives a symmetrical secondary allylic cation whose 1,2 and 1,4 products are the same, 6-chloro-1-methylcyclohexene. The tertiary cation is more stable, so the first path is more likely.</p>",
+    "plain": "<p>With a normal alkene, HBr adds once and you get one product. With a conjugated diene you get <b>two</b>:</p><ul><li><b>1,2-addition:</b> H and Br add to neighboring carbons C1 and C2. From HBr + 1,3-butadiene: 3-bromo-1-butene, 71 %.</li><li><b>1,4-addition:</b> H and Br add to the ends, C1 and C4, and the leftover double bond slides to the middle. 1-Bromo-2-butene, 29 %.</li></ul><p>Why? H<sup>+</sup> adds to C1 and makes an <b>allylic carbocation</b>: a + charge next to a double bond. Resonance spreads that + charge over two carbons, C1 and C3 of the cation (C2 and C4 of the original diene). Br<sup>–</sup> can grab either one, so you get both products. C3 holds more of the + charge, so it gets hit more often: more 1,2 product at low temperature.</p>"
+   },
+   "examples": {
+    "sports": "A ball that can bounce off either of two walls ends up in two places. Br⁻ can bond to either end of the allylic cation, so you get two products.",
+    "music": "A chord shared between two speakers: the sound (the + charge) comes from both. Br⁻ can 'answer' at either speaker.",
+    "food": "A hot dish set between two people: either can take it. The + charge sits between C1 and C3, and Br⁻ can attack either one.",
+    "gaming": "Two spawn points for the same enemy: the + charge spawns at C1 or C3, and the player (Br⁻) can hit either one.",
+    "health": "Allylic carbocations form when the body processes some conjugated compounds, and their two reactive ends explain why such metabolites can react at more than one site.",
+    "racing": "Two pit boxes open: the crew (Br⁻) can service the car at either one. That's 1,2 versus 1,4 addition."
+   },
+   "visual": [
+    {
+     "type": "allyl"
+    },
+    {
+     "type": "worked",
+     "id": "ex141"
+    }
+   ],
+   "check": {
+    "q": "HBr adds to 1,3-butadiene. The 1,4-addition product is:",
+    "options": [
+     {
+      "t": "1-bromo-2-butene",
+      "ok": true,
+      "fb": "Right. H to C1, Br to C4, double bond moved to C2–C3."
+     },
+     {
+      "t": "3-bromo-1-butene",
+      "ok": false,
+      "fb": "Not quite. That's the 1,2 product: H to C1, Br to C2 of the diene."
+     },
+     {
+      "t": "1,4-dibromobutane",
+      "ok": false,
+      "fb": "Not quite. Only one HBr adds; one double bond remains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Kinetic vs thermodynamic",
+   "title": "Kinetic versus thermodynamic control",
+   "text": {
+    "book": "<p>The ratio of 1,2 to 1,4 products depends on temperature. HBr and 1,3-butadiene at 0 °C give a 71 : 29 mixture of 1,2 and 1,4 adducts, but at 40 °C they give 15 : 85. If the 0 °C mixture is warmed to 40 °C with HBr present, the ratio slowly changes from 71 : 29 to 15 : 85: the products interconvert. In general, electrophilic addition to a conjugated diene at or below room temperature gives mostly the 1,2 adduct.</p><p>Consider a reactant A that can form either B or C. Suppose B forms faster (lower ΔG<sup>‡</sup>) but C is more stable (lower ΔG°). At low temperature both reactions are effectively irreversible, no equilibrium is reached, and the ratio reflects only the relative rates: B, the <b>kinetic product</b>, dominates. The reaction is under <b>kinetic control</b>. At higher temperature both reactions are readily reversible, the mixture reaches equilibrium, and the ratio reflects only stability: C, the <b>thermodynamic product</b>, dominates. The reaction is under <b>thermodynamic (equilibrium) control</b>.</p><p>For 1,3-butadiene, the 1,2 adduct forms faster and is the kinetic product; the 1,4 adduct is more stable and is the thermodynamic product. At 0 °C the reaction is under kinetic control; at 40 °C it reaches equilibrium.</p>",
+    "plain": "<p>Same reactants, different temperature, different winner:</p><ul><li><b>0 °C:</b> 71 % 1,2 product, 29 % 1,4 product.</li><li><b>40 °C:</b> 15 % 1,2 product, 85 % 1,4 product.</li></ul><p>Two ideas explain it:</p><ul><li><b>Kinetic product</b> = the one that forms <i>faster</i> (lower energy hill). Here: the 1,2 product.</li><li><b>Thermodynamic product</b> = the one that is <i>more stable</i> (lower valley). Here: the 1,4 product.</li></ul><p>When it's cold, molecules can climb the low hill but can't climb back out of either valley. Whatever forms first stays: <b>kinetic control</b>. When it's warm, molecules can climb back out and try again, many times, until most of them sit in the deepest valley: <b>thermodynamic control</b>. Run the simulation below and watch the ratio change with temperature and time.</p>"
+   },
+   "examples": {
+    "sports": "Two exits from a stadium: the near gate (fast, kinetic) and the far gate to a better parking lot (stable). In a rush everyone takes the near gate; given time, they move to the better lot.",
+    "music": "The first song on the playlist gets played most at first (kinetic); over a long night the crowd's favorite wins out (thermodynamic).",
+    "food": "Fast food is the kinetic product: quickest to get. A home-cooked meal is the thermodynamic product: takes longer, but more satisfying.",
+    "gaming": "Grabbing the nearest loot (kinetic) versus farming for the best gear (thermodynamic): with more time, you end up with the better gear.",
+    "health": "Many drug crystals have a fast-forming form and a more stable form; storage temperature decides which one a pill ends up as.",
+    "racing": "A quick pit stop gets you out first (kinetic); a full tire change wins the long race (thermodynamic)."
+   },
+   "visual": [
+    {
+     "type": "control"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "hydrog",
+      "nodes",
+      "adduct",
+      "control"
+     ],
+     "title": "Practice: conjugated dienes"
+    }
+   ],
+   "check": {
+    "q": "At 40 °C, HBr and 1,3-butadiene give mostly the 1,4 product because:",
+    "options": [
+     {
+      "t": "The reaction is reversible, so the more stable product builds up",
+      "ok": true,
+      "fb": "Right. At 40 °C the mixture reaches equilibrium: thermodynamic control."
+     },
+     {
+      "t": "The 1,4 product forms faster",
+      "ok": false,
+      "fb": "Not quite. The 1,2 product forms faster; it wins at 0 °C."
+     },
+     {
+      "t": "Br⁻ cannot reach C3 at 40 °C",
+      "ok": false,
+      "fb": "Not quite. Both products still form; the 1,2 product reverts and ends up as the 1,4 product."
+     }
+    ]
+   }
+  }
+ ],
+ "worked": {
+  "ex141": {
+   "title": "Worked Example 14.1: HCl and 2-methyl-1,3-cyclohexadiene",
+   "steps": [
+    {
+     "text": "<b>Problem.</b> Give the likely products of 1 equivalent of HCl with 2-methyl-1,3-cyclohexadiene, showing both 1,2 and 1,4 adducts.",
+     "mols": [
+      "diene"
+     ]
+    },
+    {
+     "text": "<b>Strategy.</b> Protonate each end of the diene in turn. Draw the resonance forms of each allylic cation, then let Cl<sup>–</sup> bond to each carbon that carries the + charge.",
+     "mols": [
+      "diene"
+     ]
+    },
+    {
+     "text": "<b>Path 1.</b> H<sup>+</sup> adds to C1 (the end of the C1=C2 bond). The cation is allylic and <b>tertiary</b> at C2. Cl<sup>–</sup> at C2 gives the 1,2 adduct; Cl<sup>–</sup> at C4 gives the 1,4 adduct.",
+     "mols": [
+      "p12a",
+      "p14a"
+     ]
+    },
+    {
+     "text": "<b>Path 2.</b> H<sup>+</sup> adds to C4. The cation is allylic and secondary, and symmetrical: its 1,2 and 1,4 adducts are the same compound.",
+     "mols": [
+      "p2"
+     ]
+    },
+    {
+     "text": "<b>Answer.</b> Three products. Path 1 is more likely because its tertiary allylic cation is more stable, so its two products should be the major ones.",
+     "mols": [
+      "p12a",
+      "p14a",
+      "p2"
+     ]
+    }
+   ]
+  }
+ },
+ "quiz": [
+  {
+   "q": "The C2–C3 bond of 1,3-butadiene is:",
+   "options": [
+    "147 pm, shorter than butane's 153 pm C2–C3 bond",
+    "153 pm, the same as butane",
+    "160 pm, longer than butane",
+    "134 pm, a full double bond"
+   ],
+   "a": 0,
+   "why": "Conjugation gives the central bond partial double-bond character.",
+   "part": "p1"
+  },
+  {
+   "q": "1,4-Pentadiene releases 253 kJ/mol on hydrogenation and 1,3-butadiene 236 kJ/mol. Butadiene is therefore:",
+   "options": [
+    "about 16 kJ/mol more stable than expected",
+    "about 16 kJ/mol less stable than expected",
+    "exactly as stable as expected",
+    "unstable to hydrogenation"
+   ],
+   "a": 0,
+   "why": "Two isolated double bonds should release about 252 kJ/mol; butadiene releases 16 kJ/mol less.",
+   "part": "p1"
+  },
+  {
+   "q": "sp² orbitals have what percent s character?",
+   "options": [
+    "33 %",
+    "25 %",
+    "50 %",
+    "75 %"
+   ],
+   "a": 0,
+   "why": "One s and two p orbitals: one third s.",
+   "part": "p1"
+  },
+  {
+   "q": "How many π molecular orbitals does 1,3-butadiene have?",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "8"
+   ],
+   "a": 0,
+   "why": "Four p orbitals combine into four π MOs.",
+   "part": "p2"
+  },
+  {
+   "q": "Which π orbitals of 1,3-butadiene hold its 4 π electrons?",
+   "options": [
+    "ψ₁ and ψ₂",
+    "ψ₂ and ψ₃*",
+    "ψ₃* and ψ₄*",
+    "only ψ₁"
+   ],
+   "a": 0,
+   "why": "The two bonding orbitals, two electrons each.",
+   "part": "p2"
+  },
+  {
+   "q": "In which π orbital of 1,3-butadiene do C2 and C3 overlap in a bonding way?",
+   "options": [
+    "ψ₁",
+    "ψ₂",
+    "ψ₄*",
+    "none"
+   ],
+   "a": 0,
+   "why": "ψ₁ has no nodes, so every neighbor pair overlaps constructively.",
+   "part": "p2"
+  },
+  {
+   "q": "HBr + 1,3-butadiene at 0 °C gives 3-bromo-1-butene as the major product. This is the:",
+   "options": [
+    "1,2 adduct",
+    "1,4 adduct",
+    "dibromide",
+    "anti-Markovnikov product"
+   ],
+   "a": 0,
+   "why": "H to C1, Br to C2.",
+   "part": "p3"
+  },
+  {
+   "q": "Protonation of 1,3-butadiene at C1 gives:",
+   "options": [
+    "a secondary allylic carbocation",
+    "a primary nonallylic carbocation",
+    "a radical",
+    "a carbanion"
+   ],
+   "a": 0,
+   "why": "The allylic cation is resonance-stabilized and forms preferentially.",
+   "part": "p3"
+  },
+  {
+   "q": "In the allylic cation from 1,3-butadiene, the positive charge is shared by:",
+   "options": [
+    "C1 and C3 of the cation",
+    "C1 and C2",
+    "C2 and C4",
+    "only C3"
+   ],
+   "a": 0,
+   "why": "Its two resonance forms put + on C1 or C3.",
+   "part": "p3"
+  },
+  {
+   "q": "At 40 °C, HBr and 1,3-butadiene give a 1,2 : 1,4 ratio of:",
+   "options": [
+    "15 : 85",
+    "71 : 29",
+    "50 : 50",
+    "100 : 0"
+   ],
+   "a": 0,
+   "why": "At 40 °C the products equilibrate and the more stable 1,4 adduct wins.",
+   "part": "p4"
+  },
+  {
+   "q": "The kinetic product is the one that:",
+   "options": [
+    "forms faster",
+    "is more stable",
+    "forms only at high temperature",
+    "has more double bonds"
+   ],
+   "a": 0,
+   "why": "Kinetic control: the ratio reflects relative rates.",
+   "part": "p4"
+  },
+  {
+   "q": "A reaction run at high temperature where the products interconvert is under:",
+   "options": [
+    "thermodynamic (equilibrium) control",
+    "kinetic control",
+    "radical control",
+    "steric control"
+   ],
+   "a": 0,
+   "why": "With reversible steps, the most stable product accumulates.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Conjugated diene",
+   "body": "Two C=C bonds separated by {{one}} single bond, as in {{1,3-butadiene}}.",
+   "say": "A conjugated diene has two double bonds separated by one single bond, as in one-three-butadiene."
+  },
+  {
+   "title": "Shorter middle bond",
+   "body": "C2–C3 of 1,3-butadiene: {{147}} pm. C2–C3 of butane: {{153}} pm.",
+   "say": "The middle bond of butadiene is one forty-seven picometers, shorter than butane's one fifty-three."
+  },
+  {
+   "title": "Extra stability",
+   "body": "Expected ΔH°hydrog ≈ −252 kJ/mol; observed −236 kJ/mol: {{16}} kJ/mol more {{stable}}.",
+   "say": "Butadiene releases about sixteen kilojoules per mole less than expected, so it is more stable."
+  },
+  {
+   "title": "π MOs",
+   "body": "Four p orbitals give {{four}} π MOs; energy rises with the number of {{nodes}}.",
+   "say": "Four p orbitals give four pi molecular orbitals, and energy rises with the number of nodes."
+  },
+  {
+   "title": "Filling",
+   "body": "The 4 π electrons fill ψ₁ and ψ{{₂|2}}; ψ₃* and ψ₄* are {{empty}}.",
+   "say": "The four pi electrons fill psi one and psi two; the antibonding orbitals are empty."
+  },
+  {
+   "title": "Two products",
+   "body": "HBr + 1,3-butadiene: {{1,2}} adduct (71 %) and {{1,4}} adduct (29 %) at 0 °C.",
+   "say": "HBr and butadiene give a one-two adduct and a one-four adduct."
+  },
+  {
+   "title": "Allylic cation",
+   "body": "The + charge is shared by C1 and C{{3}} through {{resonance}}.",
+   "say": "The allylic cation shares its positive charge between carbons one and three through resonance."
+  },
+  {
+   "title": "Who wins?",
+   "body": "Low temperature: {{kinetic}} product (1,2). Higher temperature: {{thermodynamic}} product (1,4).",
+   "say": "At low temperature the kinetic product wins; at higher temperature the thermodynamic product wins."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why does it matter that the double bonds are next to each other?"
+  },
+  {
+   "who": "T",
+   "text": "Because they start sharing electrons. The middle single bond in butadiene is shorter than a normal single bond, and the whole molecule is about sixteen kilojoules per mole more stable than two separate double bonds."
+  },
+  {
+   "who": "S",
+   "text": "How do we know it's more stable?"
+  },
+  {
+   "who": "T",
+   "text": "Hydrogenate it and measure the heat. Two isolated double bonds release about two hundred fifty-two kilojoules per mole. Butadiene releases only two thirty-six. Less heat out means it started lower in energy."
+  },
+  {
+   "who": "S",
+   "text": "And the molecular orbitals explain that?"
+  },
+  {
+   "who": "T",
+   "text": "Yes. Four p orbitals make four pi orbitals. The lowest one, psi one, has no nodes at all, so the p orbitals on carbons two and three overlap too. The electrons spread over all four carbons."
+  },
+  {
+   "who": "S",
+   "text": "Then why does HBr give two products?"
+  },
+  {
+   "who": "T",
+   "text": "Protonation gives an allylic carbocation. Resonance shares the positive charge between two carbons, so bromide can bond to either one: one-two addition or one-four addition."
+  },
+  {
+   "who": "S",
+   "text": "But the ratio changes with temperature?"
+  },
+  {
+   "who": "T",
+   "text": "Right. At zero degrees the one-two product wins because it forms faster. That's kinetic control. At forty degrees the reaction can run backward, so everything drains into the more stable one-four product. That's thermodynamic control."
+  },
+  {
+   "who": "S",
+   "text": "So fast versus stable."
+  },
+  {
+   "who": "T",
+   "text": "Exactly. Try the temperature slider in the simulation and watch it happen."
+  }
+ ],
+ "mindmap": {
+  "label": "Conjugated dienes",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Stability",
+    "part": "p1",
+    "children": [
+     {
+      "label": "C2–C3: 147 vs 153 pm",
+      "part": "p1"
+     },
+     {
+      "label": "ΔH°hydrog: −236 vs −252",
+      "part": "p1"
+     },
+     {
+      "label": "sp²: 33 % s character",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "π MOs",
+    "part": "p2",
+    "children": [
+     {
+      "label": "4 p → 4 MOs",
+      "part": "p2"
+     },
+     {
+      "label": "More nodes, higher energy",
+      "part": "p2"
+     },
+     {
+      "label": "ψ₁: C2–C3 bonding",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Addition",
+    "part": "p3",
+    "children": [
+     {
+      "label": "1,2 and 1,4 adducts",
+      "part": "p3"
+     },
+     {
+      "label": "Allylic carbocation",
+      "part": "p3"
+     },
+     {
+      "label": "+ shared by C1 and C3",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Control",
+    "part": "p4",
+    "children": [
+     {
+      "label": "Kinetic: forms faster",
+      "part": "p4"
+     },
+     {
+      "label": "Thermodynamic: more stable",
+      "part": "p4"
+     },
+     {
+      "label": "0 °C 71:29, 40 °C 15:85",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

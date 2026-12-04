@@ -1,0 +1,13 @@
+{
+ "title": "Chapter 14: The Diels–Alder Reaction",
+ "sections": "14.4–14.6",
+ "store": "ly-14-da",
+ "mapLabel": "the Diels–Alder reaction",
+ "figTitle": "conjugated π systems, computed",
+ "footer": [
+  "<b>Text adapted from</b> <i>Organic Chemistry: A Tenth Edition</i> by John McMurry, Sections 14.4–14.6 (<a id=\"booklink2\" href=\"#\">“The Diels–Alder Cycloaddition Reaction”</a> through “Diene Polymers: Natural and Synthetic Rubbers”), © OpenStax (Rice University), licensed under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a>. Access for free at <a href=\"https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter\">https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter</a>.",
+  "<b>Changes made:</b> the sections' text was rewritten at two reading levels, with added examples matched to student interests, a step-through of the bonds made and broken, a product builder covering 5 dienes and 11 dienophiles, a computed s-cis/s-trans conformation scan, rotatable 3D endo and exo adducts, polymer segment drawings, practice problems, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted page is shared under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a> for noncommercial educational use.",
+  "<b>Figures and numbers:</b> products, stereochemistry, 3D models and the conformation scan were computed with RDKit (reaction templates, ETKDG embedding, MMFF force field); force-field energies are estimates. Figures are CC BY-NC-SA 4.0 and code is MIT-licensed. Source: <a href=\"https://github.com/NeoGio73/orgo-live-figures\">github.com/NeoGio73/orgo-live-figures</a>. Not affiliated with or endorsed by OpenStax."
+ ],
+ "css": ".tool .ins .lab { font-size: 13px; color: var(--muted); }\n.tool .ins input[type=range] { flex: 1 1 200px; }\n.opt .mol svg { max-height: 120px; }"
+}
