@@ -1,0 +1,259 @@
+{
+"title": "¹H NMR Spectroscopy",
+"section": "13.4–13.9",
+"chapter": "Chapter 13",
+"bookUrl": "https://openstax.org/books/organic-chemistry/pages/13-4-chemical-shifts-in-1h-nmr-spectroscopy",
+
+"interests": [
+  {"id": "book", "label": "Textbook examples"},
+  {"id": "sports", "label": "Sports"},
+  {"id": "music", "label": "Music"},
+  {"id": "food", "label": "Food"},
+  {"id": "gaming", "label": "Gaming"},
+  {"id": "health", "label": "Health & medicine"},
+  {"id": "racing", "label": "Cars & racing"}
+],
+
+"parts": [
+{
+  "id": "p1",
+  "short": "Where H absorbs",
+  "title": "Chemical shifts in ¹H NMR",
+  "text": {
+    "book": "<p>Almost all <sup>1</sup>H signals fall between 0 and 10 δ, and where a proton falls depends on how strongly it is shielded. The more strongly a proton is shielded, the higher the field it needs and the farther right it absorbs. Two trends explain most of the chart. Protons on saturated, sp<sup>3</sup> carbons are well shielded and absorb upfield (on the right); protons on sp<sup>2</sup> carbons absorb downfield (on the left). And protons on carbons bonded to electronegative atoms (N, O, or a halogen) are deshielded and also absorb downfield.</p><p>Reading downfield to upfield, the chart falls into five regions: aromatic protons, vinylic protons, protons on a carbon bonded to O, N, or a halogen, allylic protons, and saturated protons. Table 13.3 gives more detail; explore it below. A few landmarks are worth memorizing: alkyl C–H 0.7–1.8 δ, H next to C=O 2.0–2.4 δ, H on a carbon bonded to oxygen 3.3–4.5 δ, vinylic 4.5–6.5 δ, aromatic 6.5–8.0 δ, aldehyde 9.7–10.0 δ, and carboxylic acid 11.0–12.0 δ.</p><p>For example, methyl 2,2-dimethylpropanoate, (CH<sub>3</sub>)<sub>3</sub>CCO<sub>2</sub>CH<sub>3</sub>, shows two peaks. The –OCH<sub>3</sub> protons are on a carbon bonded to oxygen, so they absorb around 3.5–4.0 δ. The (CH<sub>3</sub>)<sub>3</sub>C– protons are alkane-like and absorb near 1.0 δ.</p>",
+    "plain": "<p>Where a hydrogen shows up on the 0–10 δ chart depends on how well shielded it is. Two easy rules cover most of it:</p><ul><li><b>Plain C–H on an sp<sup>3</sup> carbon:</b> well shielded, far right (about 1–2 δ).</li><li><b>Next to something electronegative</b> (O, N, Cl, Br) or <b>on a double bond or ring:</b> less shielded, farther left.</li></ul><p>Landmarks to learn: alkyl 0.7–1.8, next to C=O about 2–2.4, on a carbon with an O attached 3.3–4.5, C=C–H 4.5–6.5, aromatic 6.5–8, aldehyde CHO 9.7–10, carboxylic acid COOH 11–12.</p><p>Example: in methyl 2,2-dimethylpropanoate, (CH<sub>3</sub>)<sub>3</sub>CCO<sub>2</sub>CH<sub>3</sub>, the O–CH<sub>3</sub> hydrogens are near an oxygen, so they're at about 3.5–4.0 δ; the (CH<sub>3</sub>)<sub>3</sub>C hydrogens are plain alkyl, near 1.0 δ.</p>"
+  },
+  "examples": {
+    "sports": "Players near the ball draw the defense's attention; players far away are left alone. Protons near an electronegative atom lose some electron 'cover' and show up farther left.",
+    "music": "Move a microphone closer to the speaker and it picks up more. A proton next to oxygen or chlorine 'hears' more of the magnet because its electrons are pulled away, so it shows up downfield.",
+    "food": "A layer of breading insulates fried food from the heat. Electrons are a proton's breading; strip some away with a nearby oxygen and the proton feels more of the field.",
+    "gaming": "Think of shielding as armor. Electronegative neighbors strip armor, so those protons take the full 'hit' from the magnet and appear farther left on the chart.",
+    "health": "Clinical MR spectroscopy uses the same chemical shifts: in the brain, signals such as N-acetylaspartate near 2.0 δ and lactate near 1.3 δ help doctors spot tumors and strokes.",
+    "racing": "A car tucked behind another in the draft feels less wind. A shielded proton is 'drafting' inside its electrons; an exposed one, next to O or Cl, feels the full field."
+  },
+  "visual": [{"type": "shiftchart"}],
+  "check": {
+    "q": "Which proton absorbs farthest downfield (largest δ)?",
+    "options": [
+      {"t": "An aldehyde H, –CHO", "ok": true, "fb": "Right. Aldehyde protons absorb at 9.7–10.0 δ."},
+      {"t": "A methyl H, –CH₃", "ok": false, "fb": "Not quite. Plain alkyl protons are well shielded and absorb upfield, near 0.7–1.3 δ."},
+      {"t": "An H on a carbon bonded to O, –CH₂O–", "ok": false, "fb": "Close, but those absorb at 3.3–4.5 δ. Aldehyde protons are much farther downfield."}
+    ]
+  }
+},
+{
+  "id": "p2",
+  "short": "Counting H",
+  "title": "Integration: counting protons",
+  "text": {
+    "book": "<p>The area under each peak is proportional to the number of protons that cause it. An instrument measures these areas electronically, a process called <b>integration</b>, and the result gives the relative number of each kind of proton in the molecule. Older spectra show it as a stair-step line drawn over each peak; modern instruments give a direct digital readout.</p><p>In methyl 2,2-dimethylpropanoate, the peak at 1.2 δ, from the nine equivalent (CH<sub>3</sub>)<sub>3</sub>C– protons, is larger than the peak at 3.7 δ, from the three –OCH<sub>3</sub> protons. Their integrals are in a 1 : 3 ratio, which is the same as 3 : 9. Integration gives <i>ratios</i>, not absolute numbers: you scale the ratio to fit the molecular formula.</p>",
+    "plain": "<p>The <b>size</b> of a peak (its area, not just its height) tells you <b>how many hydrogens</b> make it. Twice the area, twice the hydrogens.</p><p>The instrument measures each area for you; this is called <b>integration</b>. Older spectra draw it as a staircase over each peak: the taller the step, the more H.</p><p>Methyl 2,2-dimethylpropanoate has 9 H in its (CH<sub>3</sub>)<sub>3</sub>C group and 3 H in its OCH<sub>3</sub> group. Its two peaks have areas in a 1 : 3 ratio, the same as 3 : 9. Integration only gives the ratio; you match it to the formula to get actual numbers.</p>"
+  },
+  "examples": {
+    "sports": "A crowd-noise meter can't count fans, but twice the noise means about twice as many. Peak area works like that: it gives the ratio of hydrogens, and the formula tells you the actual count.",
+    "music": "In a choir, the section with more singers is louder. In NMR, the signal from more equivalent hydrogens has the larger area.",
+    "food": "Weigh two piles of the same candy and the ratio of weights is the ratio of pieces. Integration 'weighs' each peak.",
+    "gaming": "Health bars that only show percentages still let you compare: one at 75 % next to one at 25 % means a 3 : 1 ratio. Integrals are ratios too.",
+    "health": "MR spectroscopy in hospitals compares peak areas (for example, choline to creatine) to measure how much of a metabolite is present in tissue.",
+    "racing": "Fuel gauges show fractions, not liters, but you can still compare tanks. Integrals compare hydrogens the same way."
+  },
+  "visual": [{"type": "integrate"}],
+  "check": {
+    "q": "A compound C₄H₈O₂ shows three peaks with integrals in a 2 : 3 : 3 ratio. How many H are in each?",
+    "options": [
+      {"t": "2, 3 and 3", "ok": true, "fb": "Right. 2 + 3 + 3 = 8, matching the 8 H in the formula."},
+      {"t": "4, 6 and 6", "ok": false, "fb": "Not quite. That adds to 16, but the formula has only 8 H."},
+      {"t": "1, 1.5 and 1.5", "ok": false, "fb": "Not quite. Hydrogens come in whole numbers, and these add to only 4."}
+    ]
+  }
+},
+{
+  "id": "p3",
+  "short": "Splitting",
+  "title": "Spin–spin splitting",
+  "text": {
+    "book": "<p>Many <sup>1</sup>H signals are not single peaks but <b>multiplets</b>, because the spins of nearby protons couple. In bromoethane, CH<sub>3</sub>CH<sub>2</sub>Br, the –CH<sub>2</sub>Br signal is a <b>quartet</b> centered at 3.42 δ and the –CH<sub>3</sub> signal is a <b>triplet</b> at 1.68 δ.</p><p>Here's why. Each CH<sub>3</sub> proton is near the two CH<sub>2</sub> protons, whose small magnetic fields can line up three ways: both with the applied field, one with and one against (two ways to do that), or both against. The CH<sub>3</sub> protons therefore feel three slightly different fields, so their signal splits into three lines in a 1 : 2 : 1 ratio. The rule is the <b>n + 1 rule</b>: protons with <i>n</i> equivalent neighboring protons show <i>n</i> + 1 peaks. The intensities follow the pattern 1 : 1 for a doublet, 1 : 2 : 1 for a triplet, 1 : 3 : 3 : 1 for a quartet, 1 : 4 : 6 : 4 : 1 for a quintet, and 1 : 6 : 15 : 20 : 15 : 6 : 1 for a septet.</p><p>The spacing between the lines is the <b>coupling constant</b>, <i>J</i>, measured in hertz. <i>J</i> usually lies between 0 and 18 Hz; for neighboring protons in an open chain it is typically 6–8 Hz. <i>J</i> does not depend on the field strength. In 2-bromopropane, the six –CH<sub>3</sub> protons appear as a doublet at 1.71 δ (one neighbor), and the –CHBr– proton is a septet at 4.28 δ (six neighbors); integration gives 6 : 1.</p><p>Three rules: (1) chemically equivalent protons don't split each other; (2) a proton with <i>n</i> equivalent neighbors gives <i>n</i> + 1 peaks, and protons more than two carbons apart usually don't couple; (3) two groups that split each other share the same <i>J</i>.</p>",
+    "plain": "<p>Most peaks in a <sup>1</sup>H spectrum are split into several lines. The cause: <b>neighboring hydrogens</b> (on the next carbon over) are tiny magnets too, and they nudge the field a little up or down.</p><p>The shortcut is the <b>n + 1 rule</b>: count the H on the neighboring carbons (n), add 1, and that's how many lines you'll see.</p><ul><li>0 neighbors → 1 line (singlet)</li><li>1 → 2 (doublet, 1 : 1)</li><li>2 → 3 (triplet, 1 : 2 : 1)</li><li>3 → 4 (quartet, 1 : 3 : 3 : 1)</li><li>6 → 7 (septet)</li></ul><p>Bromoethane, CH<sub>3</sub>CH<sub>2</sub>Br: the CH<sub>3</sub> has 2 neighbors → triplet (1.68 δ); the CH<sub>2</sub> has 3 neighbors → quartet (3.42 δ).</p><p>The gap between lines is <b><i>J</i></b>, in Hz, usually 6–8 Hz in a chain. Two groups that split each other always show the same <i>J</i>, which is how you tell who's next to whom. And identical H never split each other.</p>"
+  },
+  "examples": {
+    "sports": "A quarterback reading the defense sees how many defenders are nearby: one, two, three. A proton 'reads' how many H are on the next carbon, and its signal splits into one more line than that.",
+    "music": "A note played with a slight detune on a second string makes a doublet of pitches; add more strings and you get a chord with a set pattern. Neighboring H do that to a proton's signal: n neighbors, n + 1 lines.",
+    "food": "Flip three coins and count heads: 0, 1, 2 or 3 heads come up in a 1 : 3 : 3 : 1 ratio. Three neighboring H spins do the same, which is why a quartet is 1 : 3 : 3 : 1.",
+    "gaming": "Like loot-drop odds: with three neighbors there are 8 ways to arrange their spins, grouped 1 : 3 : 3 : 1. That's the quartet's height pattern.",
+    "health": "In MR spectroscopy, lactate's methyl signal is a doublet (split by one neighboring H), which helps doctors pick it out from other signals near 1.3 δ.",
+    "racing": "Two cars that are drafting each other move at the same speed. Two groups that split each other have the same J, which tells you they're neighbors."
+  },
+  "visual": [{"type": "splitter"}, {"type": "simulate", "mol": "bromoethane"}, {"type": "worked", "id": "c5h12o"}],
+  "check": {
+    "q": "In 2-bromopropane, (CH₃)₂CHBr, what is the splitting of the –CHBr– proton?",
+    "options": [
+      {"t": "A septet (seven lines)", "ok": true, "fb": "Right. It has six equivalent neighbors: 6 + 1 = 7 lines."},
+      {"t": "A doublet", "ok": false, "fb": "Not quite. The doublet is the CH₃ signal, split by the one CHBr proton."},
+      {"t": "A singlet", "ok": false, "fb": "Not quite. It has six neighboring H on the two methyl groups, so it is split."}
+    ]
+  }
+},
+{
+  "id": "p4",
+  "short": "Equivalent H",
+  "title": "Proton equivalence",
+  "text": {
+    "book": "<p>To decide whether two protons are equivalent, use a <b>replacement test</b>: replace each one in turn with a group X and compare the two products.</p><ul><li><b>Same product:</b> the protons are <b>homotopic</b>, chemically identical, with identical NMR absorptions. Example: the six CH<sub>3</sub> hydrogens on C1 and C4 of butane.</li><li><b>Different constitutional isomers:</b> the protons are <b>unrelated</b> and usually absorb differently. Example: the CH<sub>3</sub> and CH<sub>2</sub> protons of butane.</li><li><b>Enantiomers:</b> the protons are <b>enantiotopic</b>. They are not identical, but they are electronically equivalent and have the same NMR absorption. Example: the two hydrogens on C2 of butane.</li><li><b>Diastereomers:</b> the protons are <b>diastereotopic</b>, neither chemically nor electronically equivalent, and they usually absorb differently. This happens when the molecule already has a chirality center. Example: the two hydrogens on C3 of (<i>R</i>)-2-butanol.</li></ul>",
+    "plain": "<p>Two H that look alike aren't always truly alike. The test: <b>swap each one for an X</b> and see what you get.</p><ul><li>Same molecule both times → <b>homotopic</b>. Identical. One signal.</li><li>Two different molecules (different connections) → <b>unrelated</b>. Different signals.</li><li>Mirror images (enantiomers) → <b>enantiotopic</b>. They still give one signal.</li><li>Stereoisomers that aren't mirror images (diastereomers) → <b>diastereotopic</b>. Usually two different signals. This happens when the molecule already has a chirality center, like the CH<sub>2</sub> of (<i>R</i>)-2-butanol.</li></ul><p>Try the replacement test below; RDKit does the comparison.</p>"
+  },
+  "examples": {
+    "sports": "Two players with the same number on different teams aren't interchangeable. Two H can look alike in a drawing but behave differently if a chirality center makes their surroundings different.",
+    "music": "Left and right hands play mirror-image patterns that sound the same alone; in a piece that already has a 'handedness', they no longer do. Enantiotopic H match; diastereotopic H don't.",
+    "food": "Two halves of a cookie are identical until you put a single chocolate chip on one side; then 'left half' and 'right half' differ. A chirality center is that chocolate chip for a CH₂ group.",
+    "gaming": "A symmetric level looks the same flipped; add one asymmetric object and the two sides become different. Diastereotopic H are on the two sides of a level that has that one asymmetric object.",
+    "health": "Drug molecules are often chiral, so their CH₂ groups usually have diastereotopic hydrogens; chemists in pharmaceutical labs see these as separate signals when they check purity.",
+    "racing": "Two pit stalls are identical until one sits next to the timing tower; then they differ. A nearby chirality center does that to the two H of a CH₂."
+  },
+  "visual": [{"type": "replace"}],
+  "check": {
+    "q": "Replacing either of two CH₂ hydrogens with X gives a pair of diastereomers. The hydrogens are:",
+    "options": [
+      {"t": "Diastereotopic; they usually give different signals", "ok": true, "fb": "Right. Diastereotopic protons are not equivalent."},
+      {"t": "Enantiotopic; they give one signal", "ok": false, "fb": "Not quite. Enantiotopic replacement gives enantiomers, not diastereomers."},
+      {"t": "Homotopic; they are identical", "ok": false, "fb": "Not quite. Homotopic replacement gives the same compound both times."}
+    ]
+  }
+},
+{
+  "id": "p5",
+  "short": "Complex splitting",
+  "title": "More complex splitting patterns",
+  "text": {
+    "book": "<p>The <i>n</i> + 1 rule works for protons split by <i>equivalent</i> neighbors. When a proton has two kinds of neighbors with different coupling constants, the pattern is more complex.</p><p>In <i>trans</i>-cinnamaldehyde, the aldehyde proton (C1) appears at 9.69 δ as a doublet, <i>J</i> = 6 Hz, split by the proton on C2. The vinylic proton on C3, next to the ring, is a doublet at 7.49 δ, <i>J</i> = 12 Hz, also split by C2. The proton on C2 at 6.73 δ is split by <i>both</i>: coupling to C3 (<i>J</i> = 12 Hz) gives a doublet, and coupling to C1 (<i>J</i> = 6 Hz) splits each of those lines again, giving four lines, a <b>doublet of doublets</b>. A <b>tree diagram</b> shows these splittings one at a time.</p><p>Signals also overlap by accident. The five ring protons of toluene are not all equivalent, but they absorb so close together that they appear as one cluster near 7.2 δ. And when two coupled protons have similar chemical shifts, their multiplets lean toward each other: the lines nearer the partner are taller.</p>",
+    "plain": "<p>When a proton has two <b>different</b> kinds of neighbors with different <i>J</i> values, the n + 1 rule isn't enough. Split one neighbor at a time.</p><p>Example: the middle C=C–H of <i>trans</i>-cinnamaldehyde (6.73 δ). Its neighbor on one side splits it 12 Hz apart (a doublet). Its other neighbor, the aldehyde H, splits each of those lines again by 6 Hz. Result: 4 lines, a <b>doublet of doublets</b>. A <b>tree diagram</b> draws this step by step; build one below.</p><p>Two more real-world things: signals sometimes overlap by accident (toluene's five ring H look like one lump near 7.2 δ), and coupled peaks that are close together \"lean\" toward each other.</p>"
+  },
+  "examples": {
+    "sports": "A bracket tournament splits teams round by round. A tree diagram splits a signal neighbor by neighbor: first by the big J, then each branch by the smaller J.",
+    "music": "A chord built from two different intervals: a twelve-step split, then a six-step split on each note. Four notes come out, like a doublet of doublets.",
+    "food": "Cut a pizza in half, then cut each half again at a different angle: four pieces. Two different couplings cut one signal into four lines.",
+    "gaming": "A skill tree: each node branches, then each branch branches again. The C2 proton of cinnamaldehyde branches by 12 Hz, then each branch by 6 Hz.",
+    "health": "In drug analysis, overlapping and doubly split signals are routine; chemists use tree diagrams and stronger magnets to untangle them when checking a medicine's structure.",
+    "racing": "Split times: first the lap splits into sectors, then each sector into segments. A doublet of doublets is a signal split twice, by two different J values."
+  },
+  "visual": [{"type": "tree"}],
+  "check": {
+    "q": "A proton is coupled to one neighbor with J = 12 Hz and to another with J = 6 Hz. How many lines does its signal have?",
+    "options": [
+      {"t": "4 (a doublet of doublets)", "ok": true, "fb": "Right. Each coupling to one proton doubles the lines: 2 × 2 = 4."},
+      {"t": "3 (a triplet)", "ok": false, "fb": "Not quite. A triplet needs two neighbors with the same J. Different J values keep all four lines apart."},
+      {"t": "2 (a doublet)", "ok": false, "fb": "Not quite. Each of the two different couplings splits the signal."}
+    ]
+  }
+},
+{
+  "id": "p6",
+  "short": "Putting it to use",
+  "title": "Uses of ¹H NMR: which product formed?",
+  "text": {
+    "book": "<p><sup>1</sup>H NMR is often used to identify the product of a reaction. Hydroboration–oxidation of methylenecyclohexane, for example, could in principle give cyclohexylmethanol or 1-methylcyclohexanol. Hydroboration is non-Markovnikov, so cyclohexylmethanol is expected.</p><p>The spectrum of the product settles it. It has a two-proton peak at 3.40 δ, which fits a –CH<sub>2</sub>– group bonded to oxygen (–CH<sub>2</sub>OH), and it lacks a large three-proton singlet near 1 δ, where the methyl group of 1-methylcyclohexanol would appear. The product is cyclohexylmethanol.</p>",
+    "plain": "<p>Chemists use <sup>1</sup>H NMR every day to check which product a reaction made.</p><p>Example: hydroboration–oxidation of methylenecyclohexane could give cyclohexylmethanol (OH on the CH<sub>2</sub> outside the ring) or 1-methylcyclohexanol (OH on the ring carbon, with a CH<sub>3</sub>). The product's spectrum shows a 2 H peak at 3.40 δ (a CH<sub>2</sub> next to O) and <b>no</b> big 3 H singlet near 1 δ (no CH<sub>3</sub>). So it's cyclohexylmethanol, as the non-Markovnikov rule predicts.</p>"
+  },
+  "examples": {
+    "sports": "Instant replay settles a close call. A ¹H spectrum settles which product a reaction gave.",
+    "music": "You can tell two songs apart from one distinctive riff. A single peak, like the 2 H at 3.40 δ, tells two possible products apart.",
+    "food": "A taste test tells real vanilla from imitation; an NMR spectrum tells one product from another.",
+    "gaming": "Check the item's stats to see which one you actually picked up. NMR checks the 'stats' of a reaction product.",
+    "health": "Pharmaceutical labs run ¹H NMR on every batch of a drug to confirm it is the right compound and free of the wrong isomer.",
+    "racing": "Telemetry tells the engineers what the car actually did, not what they hoped. A spectrum tells chemists what the reaction actually made."
+  },
+  "visual": [{"type": "product"}, {"type": "drill", "kinds": ["region", "mult", "integ", "nsig", "jpair"], "title": "Practice: reading ¹H NMR"}],
+  "check": {
+    "q": "Which signal would show that a product is 1-methylcyclohexanol rather than cyclohexylmethanol?",
+    "options": [
+      {"t": "A 3 H singlet near 1 δ (a CH₃ on a carbon with no H)", "ok": true, "fb": "Right. The methyl group sits on a carbon with no hydrogens, so it is not split."},
+      {"t": "A 2 H peak at 3.40 δ", "ok": false, "fb": "Not quite. That is the CH₂OH of cyclohexylmethanol."},
+      {"t": "A peak at 9.7 δ", "ok": false, "fb": "Not quite. That would be an aldehyde; neither alcohol has one."}
+    ]
+  }
+}
+],
+
+"worked": {
+  "c5h12o": {"title": "Worked example: a C₅H₁₂O alcohol", "steps": [
+    {"text": "<b>Question.</b> A C₅H₁₂O alcohol shows: 0.92 δ (3 H, triplet, <i>J</i> = 7 Hz); 1.20 δ (6 H, singlet); 1.50 δ (2 H, quartet, <i>J</i> = 7 Hz); 1.64 δ (1 H, broad singlet). What is it?", "sim": "methylbutanol"},
+    {"text": "<b>Step 1. Pair the couplings.</b> The triplet (3 H) and quartet (2 H) both have <i>J</i> = 7 Hz, so they split each other: an ethyl group, –CH₂CH₃."},
+    {"text": "<b>Step 2. Read the singlets.</b> A 6 H singlet is two equivalent CH₃ groups on a carbon with no H: (CH₃)₂C. The 1 H broad singlet is the O–H."},
+    {"text": "<b>Step 3. Put it together.</b> (CH₃)₂C(OH)–CH₂CH₃: <b>2-methyl-2-butanol</b>. Check: C₅H₁₂O, and 3 + 6 + 2 + 1 = 12 H.", "mols": ["methylbutanol"]}
+  ]}
+},
+
+"quiz": [
+  {"q": "Protons on carbons bonded to O, N or a halogen absorb:", "options": ["Downfield (larger δ)", "Upfield (smaller δ)", "At 0 δ", "Below TMS"], "a": 0, "why": "Electronegative atoms pull electron density away, deshielding the protons.", "part": "p1"},
+  {"q": "Aromatic protons (Ar–H) absorb at about:", "options": ["6.5–8.0 δ", "0.7–1.3 δ", "3.3–4.5 δ", "11–12 δ"], "a": 0, "why": "Table 13.3: aryl Ar–H, 6.5–8.0 δ.", "part": "p1"},
+  {"q": "A carboxylic acid O–H absorbs at:", "options": ["11.0–12.0 δ", "2.0–2.4 δ", "4.5–6.5 δ", "0.7–1.3 δ"], "a": 0, "why": "Carboxylic acid protons are the farthest downfield of the common types.", "part": "p1"},
+  {"q": "The integral of a peak measures:", "options": ["The relative number of protons causing it", "Its chemical shift", "Its coupling constant", "The number of neighbors"], "a": 0, "why": "Peak area is proportional to the number of protons.", "part": "p2"},
+  {"q": "Methyl 2,2-dimethylpropanoate's two integrals are in a 1 : 3 ratio because:", "options": ["The OCH₃ has 3 H and the (CH₃)₃C has 9 H", "One peak is three times wider", "TMS adds to one peak", "There are three carbons"], "a": 0, "why": "3 : 9 reduces to 1 : 3.", "part": "p2"},
+  {"q": "A proton with three equivalent neighboring protons appears as a:", "options": ["Quartet", "Triplet", "Doublet", "Singlet"], "a": 0, "why": "n + 1 rule: 3 + 1 = 4 lines.", "part": "p3"},
+  {"q": "The intensity ratio of a triplet is:", "options": ["1 : 2 : 1", "1 : 1 : 1", "1 : 3 : 3 : 1", "3 : 1"], "a": 0, "why": "Two neighbors' spins can be ↑↑, ↑↓ or ↓↑, or ↓↓: 1 : 2 : 1.", "part": "p3"},
+  {"q": "A coupling constant J:", "options": ["Is measured in Hz and does not change with field strength", "Is measured in δ", "Doubles at a stronger field", "Is always 18 Hz"], "a": 0, "why": "J is in Hz, usually 0–18 Hz (6–8 Hz in chains), and independent of the magnet.", "part": "p3"},
+  {"q": "In bromoethane, the CH₃ triplet and CH₂ quartet both have J = 7 Hz because:", "options": ["Mutually coupled groups share the same J", "All couplings are 7 Hz", "They are equivalent", "They are on the same carbon"], "a": 0, "why": "Rule 3: two groups that split each other have the same coupling constant.", "part": "p3"},
+  {"q": "Replacing either H of a CH₂ group with X gives enantiomers. The H are:", "options": ["Enantiotopic, with the same NMR absorption", "Diastereotopic, with different absorptions", "Unrelated", "Not observable"], "a": 0, "why": "Enantiotopic protons are electronically equivalent.", "part": "p4"},
+  {"q": "The C2 proton of trans-cinnamaldehyde (J = 12 Hz and 6 Hz) appears as:", "options": ["A doublet of doublets", "A triplet", "A quartet", "A singlet"], "a": 0, "why": "Two different couplings to single protons give 2 × 2 = 4 lines.", "part": "p5"},
+  {"q": "In the hydroboration product of methylenecyclohexane, the 2 H peak at 3.40 δ shows:", "options": ["A –CH₂OH group, so the product is cyclohexylmethanol", "A methyl group", "An aldehyde", "An aromatic ring"], "a": 0, "why": "A CH₂ on a carbon bonded to O absorbs at 3.3–4.5 δ.", "part": "p6"}
+],
+
+"slides": [
+  {"title": "Where H absorbs", "body": "sp³ C–H: {{upfield|right}}. Near O, N, halogen, or on sp² carbons: {{downfield|left}}.", "say": "Protons on saturated carbons are well shielded and absorb upfield, on the right. Protons near electronegative atoms or on sp two carbons are deshielded and absorb downfield."},
+  {"title": "Landmarks", "body": "Alkyl 0.7–1.8, C–H next to O {{3.3}}–4.5, vinylic 4.5–6.5, aromatic {{6.5}}–8.0, aldehyde 9.7–10.0 δ.", "say": "A few landmarks: alkyl hydrogens near one, hydrogens on carbons bonded to oxygen from three point three to four point five, vinylic four point five to six point five, aromatic six point five to eight, and aldehydes near ten."},
+  {"title": "Integration", "body": "Peak {{area}} is proportional to the number of {{protons|H|hydrogens}}. Integrals give ratios.", "say": "The area under each peak is proportional to the number of protons that cause it. Integration gives the ratio, and the formula turns that into numbers."},
+  {"title": "The n + 1 rule", "body": "n equivalent neighbors give {{n + 1|n+1}} peaks: 2 neighbors give a {{triplet}}, 3 give a {{quartet}}.", "say": "A proton with n equivalent neighbors shows n plus one peaks. Two neighbors give a triplet, three give a quartet."},
+  {"title": "Coupling constants", "body": "J is measured in {{Hz}}, usually 6–8 Hz in a chain. Mutually coupled groups have the {{same}} J.", "say": "The spacing between lines is the coupling constant J, measured in hertz. Groups that split each other share the same J."},
+  {"title": "Equivalence", "body": "Replace each H with X. Same product: {{homotopic}}. Enantiomers: enantiotopic. Diastereomers: {{diastereotopic}}.", "say": "To test whether two protons are equivalent, replace each with X. The same product means homotopic, enantiomers mean enantiotopic, and diastereomers mean diastereotopic."},
+  {"title": "Complex splitting", "body": "Two different J values give a doublet of {{doublets}}, drawn with a {{tree}} diagram.", "say": "When a proton has two kinds of neighbors with different coupling constants, split one at a time. Two different couplings give a doublet of doublets, drawn as a tree diagram."},
+  {"title": "Which product?", "body": "Cyclohexylmethanol shows a 2 H peak at {{3.40}} δ (–CH₂OH) and no CH₃ {{singlet}} near 1 δ.", "say": "NMR tells reaction products apart. Cyclohexylmethanol shows a two proton peak at three point four zero delta and no methyl singlet near one delta."}
+],
+
+"dialogue": [
+  {"who": "S", "text": "There's so much in a proton spectrum. Where do I even start?"},
+  {"who": "T", "text": "Four questions, in order. How many signals? Where are they? How big are they? And how are they split?"},
+  {"who": "S", "text": "Number of signals is the number of kinds of hydrogen."},
+  {"who": "T", "text": "Right. Then position. Anything near an oxygen, nitrogen or halogen moves left, downfield. A carbon with an oxygen on it puts its hydrogens around three and a half to four and a half."},
+  {"who": "S", "text": "And size is the integration."},
+  {"who": "T", "text": "Exactly, and it's a ratio. If the integrals are one to three and the formula has twelve hydrogens, the peaks are three and nine."},
+  {"who": "S", "text": "The splitting is what confuses me. Why does a methyl next to a CH two become a triplet?"},
+  {"who": "T", "text": "Because the two neighboring hydrogens are tiny magnets. Both can point with the field, both against, or one each way, and there are two ways to do one each way. Three arrangements, one to two to one. That's your triplet."},
+  {"who": "S", "text": "So n neighbors, n plus one lines."},
+  {"who": "T", "text": "As long as the neighbors are equivalent. And here's the detective trick: two groups that split each other have the same J. A triplet and a quartet both at seven hertz? That's an ethyl group."},
+  {"who": "S", "text": "What if a proton has two different kinds of neighbors?"},
+  {"who": "T", "text": "Then split one at a time. Big J first, then each line by the small J. Two different neighbors give a doublet of doublets, four lines. Draw it as a tree."},
+  {"who": "S", "text": "And the CH two hydrogens in two-butanol give two signals?"},
+  {"who": "T", "text": "They can, because the molecule already has a chirality center, so those two hydrogens are diastereotopic. Do the replacement test in the tool and you'll see you get diastereomers."}
+],
+
+"mindmap": {
+  "label": "¹H NMR", "part": "p1",
+  "children": [
+    {"label": "Chemical shift", "part": "p1", "children": [
+      {"label": "sp³ C–H upfield", "part": "p1"},
+      {"label": "Near O, N, X: downfield", "part": "p1"},
+      {"label": "Aldehyde 9.7–10, acid 11–12", "part": "p1"}
+    ]},
+    {"label": "Integration", "part": "p2", "children": [
+      {"label": "Area ∝ number of H", "part": "p2"},
+      {"label": "Ratios, scaled to formula", "part": "p2"}
+    ]},
+    {"label": "Splitting", "part": "p3", "children": [
+      {"label": "n + 1 rule", "part": "p3"},
+      {"label": "J in Hz, shared by partners", "part": "p3"},
+      {"label": "Equivalent H don't split", "part": "p3"}
+    ]},
+    {"label": "Equivalence", "part": "p4", "children": [
+      {"label": "Replacement test", "part": "p4"},
+      {"label": "Enantiotopic: same signal", "part": "p4"},
+      {"label": "Diastereotopic: different", "part": "p4"}
+    ]},
+    {"label": "Complex patterns", "part": "p5", "children": [
+      {"label": "Doublet of doublets", "part": "p5"},
+      {"label": "Tree diagrams", "part": "p5"}
+    ]},
+    {"label": "Uses", "part": "p6", "children": [
+      {"label": "Which product formed?", "part": "p6"}
+    ]}
+  ]
+}
+}

@@ -1,0 +1,162 @@
+{
+"title": "NMR: Spins, Shielding, and the δ Scale",
+"section": "13.1–13.3",
+"chapter": "Chapter 13",
+"bookUrl": "https://openstax.org/books/organic-chemistry/pages/13-1-nuclear-magnetic-resonance-spectroscopy",
+
+"interests": [
+  {"id": "book", "label": "Textbook examples"},
+  {"id": "sports", "label": "Sports"},
+  {"id": "music", "label": "Music"},
+  {"id": "food", "label": "Food"},
+  {"id": "gaming", "label": "Gaming"},
+  {"id": "health", "label": "Health & medicine"},
+  {"id": "racing", "label": "Cars & racing"}
+],
+
+"parts": [
+{
+  "id": "p1",
+  "short": "Nuclei as magnets",
+  "title": "Nuclear magnetic resonance",
+  "text": {
+    "book": "<p>Mass spectrometry gives a molecule's size and formula, and IR its functional groups. <b>Nuclear magnetic resonance</b> (NMR) spectroscopy maps its carbon–hydrogen framework, and it is usually the first tool organic chemists reach for.</p><p>Many nuclei spin about an axis. Because they carry a positive charge, spinning nuclei act like tiny bar magnets. The <sup>1</sup>H nucleus (a proton) and <sup>13</sup>C both have this <b>nuclear spin</b>; the much more common <sup>12</sup>C does not. In general, nuclei with an odd number of protons (<sup>1</sup>H, <sup>2</sup>H, <sup>14</sup>N, <sup>19</sup>F, <sup>31</sup>P) or an odd number of neutrons (<sup>13</sup>C) are magnetic, while nuclei with even numbers of both (<sup>12</sup>C, <sup>16</sup>O, <sup>32</sup>S) are not.</p><p>With no outside field, the nuclear magnets point every which way. In a strong external field, <i>B</i><sub>0</sub>, each one lines up either <b>parallel</b> or <b>antiparallel</b> to the field. The parallel orientation is slightly lower in energy, so slightly more nuclei adopt it. Radiation of just the right frequency flips a nucleus from the lower spin state to the higher one; the nucleus is then in <b>resonance</b> with the radiation, which gives the method its name.</p><p>The energy gap, and so the frequency needed, grows with the field strength. At 4.7 T, <sup>1</sup>H needs radio-frequency (rf) radiation of about 200 MHz and <sup>13</sup>C about 50 MHz; at 23.5 T, <sup>1</sup>H needs about 1000 MHz. These energies are tiny: 200 MHz corresponds to only 8.0 × 10<sup>−5</sup> kJ/mol, compared with 4.8–48 kJ/mol for IR.</p>",
+    "plain": "<p>NMR is the tool chemists use most to work out a structure. It shows how the carbons and hydrogens are connected.</p><p>Some atomic nuclei <b>spin</b>, and a spinning charge makes a tiny magnet. <sup>1</sup>H and <sup>13</sup>C nuclei are magnets; ordinary <sup>12</sup>C is not. (Rule of thumb: an odd number of protons or of neutrons makes the nucleus magnetic.)</p><p>Put the sample in a very strong magnet and each tiny nuclear magnet lines up one of two ways: <b>with</b> the field (slightly lower energy) or <b>against</b> it (slightly higher). Shine radio waves of exactly the right frequency and some nuclei <b>flip</b> from \"with\" to \"against.\" That flip, when the frequency matches, is the \"resonance\" in nuclear magnetic resonance.</p><p>A stronger magnet means a bigger gap between the two states, so it takes a higher frequency to flip them. A 4.7 T magnet needs about 200 MHz for <sup>1</sup>H. Try it in the spin-flip tool below.</p>"
+  },
+  "examples": {
+    "sports": "A compass needle in a strong wind can point with the wind or, with a shove, against it. Nuclei in a magnet sit with the field or against it, and a radio pulse of the right frequency is the shove that flips them.",
+    "music": "A tuning fork only rings when it's struck at its own pitch. A nucleus in a magnet only flips when the radio frequency matches its own resonance, and a stronger magnet raises that 'pitch'.",
+    "food": "Stir a pot and the noodles line up with the swirl. A magnet lines up the nuclear magnets in a sample the same way, mostly with the field and a few against it.",
+    "gaming": "Think of each nucleus as a two-state switch. Hit it with exactly the right frequency and it toggles; any other frequency does nothing. A stronger magnet raises the frequency you need.",
+    "health": "An MRI scanner is an NMR instrument for people. It flips the spins of the hydrogen nuclei in the water and fat of your body, typically in a 1.5 T or 3 T magnet.",
+    "racing": "Turn up the magnet and you must turn up the radio frequency to match, like needing more RPM in a higher gear to keep the same pull."
+  },
+  "visual": [{"type": "spinflip"}],
+  "check": {
+    "q": "Which of these nuclei can be observed by NMR?",
+    "options": [
+      {"t": "¹³C", "ok": true, "fb": "Right. ¹³C has an odd number of neutrons (7), so it has nuclear spin."},
+      {"t": "¹²C", "ok": false, "fb": "Not quite. ¹²C has 6 protons and 6 neutrons, both even, so it has no nuclear spin."},
+      {"t": "¹⁶O", "ok": false, "fb": "Not quite. ¹⁶O has 8 protons and 8 neutrons, both even, so it is not magnetic."}
+    ]
+  }
+},
+{
+  "id": "p2",
+  "short": "Shielding",
+  "title": "The nature of NMR absorptions: shielding",
+  "text": {
+    "book": "<p>If every <sup>1</sup>H nucleus absorbed at exactly the same frequency, NMR would tell us nothing. It doesn't, because each nucleus is surrounded by electrons. In a magnetic field the moving electrons set up tiny local fields that <b>oppose</b> the applied field. The nucleus is <b>shielded</b>: the effective field it feels is slightly smaller than the applied field.</p><p style=\"text-align:center\"><i>B</i><sub>effective</sub> = <i>B</i><sub>applied</sub> − <i>B</i><sub>local</sub></p><p>Every chemically distinct nucleus is shielded by a slightly different amount, so each comes into resonance at a slightly different point and gives its own signal. In methyl acetate, CH<sub>3</sub>CO<sub>2</sub>CH<sub>3</sub>, the <sup>13</sup>C spectrum shows three peaks, one for each different carbon. The <sup>1</sup>H spectrum shows only two, even though there are six hydrogens: the three H in each methyl group are equivalent, but the two methyl groups are different from each other. <sup>1</sup>H and <sup>13</sup>C spectra are recorded separately, because the two nuclei need very different energies.</p><p>NMR is also slow compared with IR: an NMR absorption takes about 10<sup>−3</sup> s, an IR absorption about 10<sup>−13</sup> s. Anything that interconverts faster than about 10<sup>3</sup> times a second shows up as a single averaged signal. Cyclohexane is the classic case. At 25 °C its chairs flip so quickly that all twelve hydrogens give one peak. Cooled to −90 °C, the ring flip slows enough that axial and equatorial hydrogens give separate peaks. Watch that happen in the simulation below.</p>",
+    "plain": "<p>Here's what makes NMR useful: not every hydrogen flips at the same frequency. Each nucleus sits inside a cloud of electrons, and in a magnet those electrons make a tiny field of their own that pushes <b>against</b> the big field. The nucleus is <b>shielded</b>, partly hidden from the magnet.</p><p>Hydrogens in different spots have different amounts of electron cloud around them, so each kind gives its own signal. Methyl acetate, CH<sub>3</sub>CO<sub>2</sub>CH<sub>3</sub>, has six hydrogens but only <b>two</b> kinds (the two CH<sub>3</sub> groups are in different places), so its <sup>1</sup>H spectrum has two peaks. It has three different carbons, so its <sup>13</sup>C spectrum has three peaks.</p><p>NMR is a slow camera: it takes about a thousandth of a second to \"take the picture.\" Anything changing faster than that is blurred into one average signal. Cyclohexane flips between its two chair shapes thousands of times a second at room temperature, so you see one peak. Cool it to −90 °C and the flipping slows down; now you see two peaks. Try the temperature slider below.</p>"
+  },
+  "examples": {
+    "sports": "A hitter wearing a helmet feels less of the ball's hit. A nucleus wrapped in electrons feels less of the magnet; more electrons, more shielding.",
+    "music": "Two singers on stage: one behind a curtain, one in front. The audience hears them at different volumes. Each nucleus 'hears' the magnet through its own curtain of electrons, so each gives its own signal.",
+    "food": "A slow-shutter photo of a spinning fan shows a blur, not blades. NMR's 'shutter' is slow (about a millisecond), so a fast-flipping cyclohexane ring looks like one average shape.",
+    "gaming": "A low frame-rate capture of a fast animation just shows a blur. Cool cyclohexane down and the ring flip slows enough for NMR's 'frame rate' to catch both chairs.",
+    "health": "MRI contrast comes from the same idea: hydrogens in fat, water, and different tissues sit in different surroundings, so they respond differently and the scanner can tell them apart.",
+    "racing": "A wheel spinning fast looks like a smooth blur on video; slow it down and you see the spokes. The cyclohexane ring flip is the spinning wheel, and cooling it is hitting the brakes."
+  },
+  "visual": [{"type": "equiv"}, {"type": "ringflip"}],
+  "check": {
+    "q": "How many signals does the ¹H spectrum of methyl acetate, CH₃CO₂CH₃, show?",
+    "options": [
+      {"t": "2", "ok": true, "fb": "Right. The three H of each CH₃ are equivalent, but the two CH₃ groups are not."},
+      {"t": "6", "ok": false, "fb": "Not quite. Equivalent hydrogens give one signal together; the three H in each CH₃ group are equivalent."},
+      {"t": "3", "ok": false, "fb": "Not quite. Three is the number of ¹³C signals. Count kinds of hydrogen: two different CH₃ groups."}
+    ]
+  }
+},
+{
+  "id": "p3",
+  "short": "The δ scale",
+  "title": "Chemical shifts and the δ scale",
+  "text": {
+    "book": "<p>An NMR chart runs with the field strength increasing from left to right. The left side is <b>downfield</b> (less shielded nuclei); the right side is <b>upfield</b> (more shielded nuclei). To mark the zero point, a small amount of <b>tetramethylsilane</b>, TMS, (CH<sub>3</sub>)<sub>4</sub>Si, is added to the sample. Its hydrogens and carbons are strongly shielded, so TMS gives a single peak upfield of almost all organic signals. That is the reference for both <sup>1</sup>H and <sup>13</sup>C spectra.</p><p>Where a signal falls relative to TMS is its <b>chemical shift</b>. Shifts are reported on the <b>delta (δ) scale</b>, where 1 δ equals 1 part per million (ppm) of the spectrometer's operating frequency:</p><p style=\"text-align:center\">δ = (observed shift in Hz from TMS) ÷ (spectrometer frequency in MHz)</p><p>On a 200 MHz instrument, 1 δ is 200 Hz; on a 500 MHz instrument it is 500 Hz. A shift measured in Hz changes from one instrument to another, but in δ it does not: a <sup>1</sup>H signal at 2.0 δ on a 200 MHz instrument is at 2.0 δ on a 500 MHz instrument too.</p><p>Almost all <sup>1</sup>H signals fall between 0 and 10 δ, and almost all <sup>13</sup>C signals between 1 and 220 δ. With such narrow ranges, signals sometimes overlap by accident. A stronger magnet spreads them apart in Hz: two signals 0.1 ppm apart are 20 Hz apart at 200 MHz but 50 Hz apart at 500 MHz. That is why chemists want stronger magnets.</p>",
+    "plain": "<p>An NMR chart reads right to left from a zero point. The zero is set by a reference compound, <b>TMS</b> (tetramethylsilane), which gives one peak at the far right because its hydrogens are very well shielded.</p><ul><li><b>Left (downfield):</b> less shielded nuclei.</li><li><b>Right (upfield):</b> more shielded nuclei.</li></ul><p>Positions are given in <b>δ</b> (delta) units, also called ppm. The math: δ = (how many Hz the signal is from TMS) ÷ (the instrument's frequency in MHz). On a 200 MHz instrument, 1 δ = 200 Hz.</p><p>Why bother? Because Hz values change when you change instruments, but δ values don't. A signal at 2.0 δ is at 2.0 δ on every machine. Most <sup>1</sup>H signals land between 0 and 10 δ; most <sup>13</sup>C signals between 1 and 220 δ.</p><p>Bigger magnets spread signals farther apart in Hz, which makes crowded spectra easier to read. See it in the field-strength viewer below.</p>"
+  },
+  "examples": {
+    "sports": "A race result in seconds depends on the track, but a percentage of the world record compares runners anywhere. δ is NMR's percentage: it means the same on any instrument.",
+    "music": "A song played faster changes every note's frequency, but the intervals between notes, in proportion, stay the same. δ is like the interval: the same at 200 MHz or 500 MHz.",
+    "food": "A recipe in cups changes when you double it; one in percentages doesn't. Hz is the cups, δ is the percentage, and TMS is the zero line on the measuring cup.",
+    "gaming": "Zooming the map spreads the markers apart but doesn't move them on the map's grid. A stronger magnet zooms the spectrum in Hz; the δ grid stays the same.",
+    "health": "Medical imaging companies sell stronger magnets for the same reason chemists do: more field spreads the signals apart and gives a sharper picture.",
+    "racing": "Lap times differ from track to track; percent gaps to the leader travel. Report NMR peaks in δ and anyone on any instrument can compare."
+  },
+  "visual": [{"type": "waterfall"}, {"type": "converter"}, {"type": "drill", "kinds": ["delta", "hz", "field", "energy", "signals", "nucleus"], "title": "Practice: shifts, fields, and signals"}],
+  "check": {
+    "q": "A signal appears 420 Hz downfield from TMS on a 200 MHz instrument. What is its chemical shift?",
+    "options": [
+      {"t": "2.10 δ", "ok": true, "fb": "Right. δ = 420 Hz ÷ 200 MHz = 2.10 ppm."},
+      {"t": "0.476 δ", "ok": false, "fb": "Not quite. Divide the shift in Hz by the frequency in MHz, not the other way around: 420 ÷ 200."},
+      {"t": "420 δ", "ok": false, "fb": "Not quite. 420 is the shift in Hz. Divide by the spectrometer frequency in MHz to get δ."}
+    ]
+  }
+}
+],
+
+"quiz": [
+  {"q": "Which nucleus has no nuclear spin and cannot be observed by NMR?", "options": ["¹²C", "¹H", "¹³C", "¹⁹F"], "a": 0, "why": "¹²C has even numbers of protons and neutrons, so it is not magnetic.", "part": "p1"},
+  {"q": "In a magnetic field, which spin orientation is slightly lower in energy?", "options": ["Parallel to the field", "Antiparallel to the field", "They are equal", "Perpendicular to the field"], "a": 0, "why": "The parallel state is slightly lower in energy and slightly favored.", "part": "p1"},
+  {"q": "At 4.7 T, ¹H resonates near 200 MHz. What happens to the frequency needed in a stronger magnet?", "options": ["It increases", "It decreases", "It stays the same", "It drops to zero"], "a": 0, "why": "A stronger field widens the energy gap between spin states, so a higher frequency is needed.", "part": "p1"},
+  {"q": "Compared with IR, the energy needed for NMR is:", "options": ["Much smaller", "Much larger", "About the same", "Exactly 48 kJ/mol"], "a": 0, "why": "200 MHz corresponds to 8.0 × 10⁻⁵ kJ/mol; IR needs 4.8–48 kJ/mol.", "part": "p1"},
+  {"q": "Why do different hydrogens in a molecule absorb at different positions?", "options": ["Their electrons shield them from the field by different amounts", "They have different masses", "They spin at different speeds", "They are different isotopes"], "a": 0, "why": "B_effective = B_applied − B_local; each environment has a different local field.", "part": "p2"},
+  {"q": "How many ¹³C signals does methyl acetate, CH₃CO₂CH₃, show?", "options": ["3", "2", "4", "1"], "a": 0, "why": "Its three carbons are all different: the two CH₃ carbons and the C=O carbon.", "part": "p2"},
+  {"q": "Why does cyclohexane show one ¹H peak at 25 °C but two at −90 °C?", "options": ["At 25 °C the ring flip is faster than NMR can follow, so axial and equatorial H average", "Cooling changes the molecule's formula", "Axial H disappear when warm", "The magnet is weaker when warm"], "a": 0, "why": "NMR takes about 10⁻³ s; faster interconversions are averaged.", "part": "p2"},
+  {"q": "TMS is used in NMR because:", "options": ["It gives one peak upfield of nearly all organic signals", "It absorbs IR strongly", "It has no hydrogens", "It makes signals stronger"], "a": 0, "why": "Its 12 equivalent, strongly shielded H give one peak used as the zero point.", "part": "p3"},
+  {"q": "On a 500 MHz instrument, 1 δ equals:", "options": ["500 Hz", "1 Hz", "500 MHz", "5 Hz"], "a": 0, "why": "1 δ is 1 ppm of the operating frequency: 500 MHz × 10⁻⁶ = 500 Hz.", "part": "p3"},
+  {"q": "A ¹H signal is at 2.0 δ on a 200 MHz instrument. Where is it on a 500 MHz instrument?", "options": ["2.0 δ", "5.0 δ", "0.8 δ", "1000 δ"], "a": 0, "why": "Chemical shifts in δ do not depend on the instrument; only the Hz value changes (400 Hz vs 1000 Hz).", "part": "p3"},
+  {"q": "The left side of an NMR chart is called:", "options": ["Downfield (less shielded)", "Upfield (more shielded)", "The fingerprint region", "The TMS side"], "a": 0, "why": "Field strength increases to the right, so the left is downfield, where deshielded nuclei appear.", "part": "p3"},
+  {"q": "Why do chemists want stronger magnets?", "options": ["Signals spread farther apart in Hz, so overlaps are less likely", "δ values get bigger", "TMS moves out of the way", "Fewer nuclei are needed"], "a": 0, "why": "Two signals 0.1 ppm apart are 20 Hz apart at 200 MHz but 50 Hz apart at 500 MHz.", "part": "p3"}
+],
+
+"slides": [
+  {"title": "Nuclei are magnets", "body": "Nuclei with an odd number of protons or neutrons, like ¹H and ¹³C, have nuclear {{spin}}. ¹²C does {{not}}.", "say": "Many nuclei spin, and because they're charged, a spinning nucleus is a tiny magnet. Hydrogen one and carbon thirteen are magnetic. Carbon twelve is not."},
+  {"title": "Spin flip", "body": "In a field, spins line up {{parallel}} (lower energy) or antiparallel. The right rf {{frequency}} flips them: resonance.", "say": "In a magnetic field, nuclear spins line up parallel or antiparallel to the field. Parallel is slightly lower in energy. Radio waves of exactly the right frequency flip them. That's resonance."},
+  {"title": "Field and frequency", "body": "At 4.7 T, ¹H resonates at about {{200}} MHz. A stronger field needs a {{higher}} frequency.", "say": "The stronger the magnet, the bigger the energy gap and the higher the frequency needed. At four point seven tesla, hydrogen resonates near two hundred megahertz."},
+  {"title": "Shielding", "body": "B<sub>effective</sub> = B<sub>applied</sub> − B<sub>{{local}}</sub>. Electrons {{shield}} the nucleus.", "say": "Electrons around a nucleus set up a small field that opposes the magnet. The nucleus is shielded, and each kind of nucleus is shielded by a different amount."},
+  {"title": "Counting signals", "body": "Methyl acetate has {{2}} ¹H signals and {{3}} ¹³C signals.", "say": "Each chemically distinct nucleus gives its own signal. Methyl acetate has two kinds of hydrogen and three kinds of carbon."},
+  {"title": "A slow camera", "body": "NMR takes about 10⁻³ s. Faster changes are {{averaged}}: cyclohexane shows one peak at 25 °C, two at {{−90}} °C.", "say": "NMR is slow, about a thousandth of a second, so faster changes are averaged. Cyclohexane gives one peak at room temperature but two at minus ninety degrees."},
+  {"title": "The δ scale", "body": "δ = shift in {{Hz}} ÷ spectrometer frequency in {{MHz}}. The zero point is {{TMS}}.", "say": "Chemical shifts are reported in delta units: the shift in hertz divided by the spectrometer frequency in megahertz. Tetramethylsilane sets the zero."},
+  {"title": "Why δ?", "body": "δ is the same on any instrument. Stronger magnets spread signals farther apart in {{Hz}}.", "say": "A shift in delta is the same on any instrument. A stronger magnet spreads signals farther apart in hertz, which makes crowded spectra easier to read."}
+],
+
+"dialogue": [
+  {"who": "S", "text": "Why does NMR need such a giant magnet?"},
+  {"who": "T", "text": "Because the nuclei are tiny magnets, and you need a strong field to line them up. In the field, each one points either with it or against it, and those two states differ slightly in energy."},
+  {"who": "S", "text": "And the radio waves?"},
+  {"who": "T", "text": "Hit the sample with exactly the right frequency and some nuclei flip from with-the-field to against it. That's the resonance. At four point seven tesla, hydrogen needs about two hundred megahertz."},
+  {"who": "S", "text": "So every hydrogen flips at two hundred megahertz?"},
+  {"who": "T", "text": "Almost, and the 'almost' is the whole point. Each hydrogen is wrapped in electrons, and they shield it a little from the magnet. Different hydrogens are shielded by different amounts, so each kind gives its own signal."},
+  {"who": "S", "text": "So I count the kinds of hydrogen to predict the number of signals."},
+  {"who": "T", "text": "Exactly. Methyl acetate has six hydrogens but only two kinds, so two signals. And three kinds of carbon, so three carbon signals."},
+  {"who": "S", "text": "What's the delta scale? Why not just use hertz?"},
+  {"who": "T", "text": "Because hertz depend on the instrument. A signal four hundred hertz from TMS on a two hundred megahertz machine is a thousand hertz away on a five hundred. Divide hertz by megahertz and you get two point oh delta on both."},
+  {"who": "S", "text": "Then what's the point of a bigger magnet?"},
+  {"who": "T", "text": "It spreads the signals farther apart in hertz, so peaks that would overlap get pulled apart. Same delta values, better resolution."},
+  {"who": "S", "text": "And cyclohexane having one peak, then two when it's cold?"},
+  {"who": "T", "text": "NMR is a slow camera, about a thousandth of a second. Warm cyclohexane flips its chairs much faster than that, so you get one blurred average. Cool it enough and the camera catches axial and equatorial hydrogens separately. Go try the temperature slider."}
+],
+
+"mindmap": {
+  "label": "NMR basics", "part": "p1",
+  "children": [
+    {"label": "Nuclear spin", "part": "p1", "children": [
+      {"label": "¹H, ¹³C magnetic; ¹²C not", "part": "p1"},
+      {"label": "Parallel vs antiparallel", "part": "p1"},
+      {"label": "Stronger B₀, higher ν", "part": "p1"}
+    ]},
+    {"label": "Shielding", "part": "p2", "children": [
+      {"label": "B_eff = B_applied − B_local", "part": "p2"},
+      {"label": "One signal per kind of nucleus", "part": "p2"},
+      {"label": "NMR averages fast changes", "part": "p2"}
+    ]},
+    {"label": "Chemical shift", "part": "p3", "children": [
+      {"label": "TMS = 0", "part": "p3"},
+      {"label": "δ = Hz ÷ MHz", "part": "p3"},
+      {"label": "Downfield left, upfield right", "part": "p3"},
+      {"label": "¹H 0–10 δ, ¹³C 1–220 δ", "part": "p3"}
+    ]}
+  ]
+}
+}

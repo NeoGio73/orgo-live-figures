@@ -1,0 +1,192 @@
+{
+"title": "¹³C NMR Spectroscopy",
+"section": "13.10–13.13",
+"chapter": "Chapter 13",
+"bookUrl": "https://openstax.org/books/organic-chemistry/pages/13-10-13c-nmr-spectroscopy-signal-averaging-and-ft-nmr",
+
+"interests": [
+  {"id": "book", "label": "Textbook examples"},
+  {"id": "sports", "label": "Sports"},
+  {"id": "music", "label": "Music"},
+  {"id": "food", "label": "Food"},
+  {"id": "gaming", "label": "Gaming"},
+  {"id": "health", "label": "Health & medicine"},
+  {"id": "racing", "label": "Cars & racing"}
+],
+
+"parts": [
+{
+  "id": "p1",
+  "short": "Averaging and FT",
+  "title": "Signal averaging and FT-NMR",
+  "text": {
+    "book": "<p><sup>12</sup>C has no nuclear spin, and <sup>13</sup>C, the only naturally occurring carbon isotope that does, makes up only 1.1 % of natural carbon. So only about 1 carbon atom in 100 can be seen by NMR, and <sup>13</sup>C signals are weak. A single <sup>13</sup>C spectrum is buried in random background noise.</p><p>The cure is <b>signal averaging</b>: record hundreds or thousands of spectra and add them together. Real signals land in the same place every time and add up; random noise does not, so it grows much more slowly. After enough runs the signals stand out clearly. Even so, a <sup>13</sup>C spectrum can be recorded on less than 0.1 mg of sample.</p><p>Signal averaging became practical with <b>Fourier-transform NMR</b> (FT-NMR). Older instruments swept through the frequencies one at a time, taking 5 to 10 minutes per spectrum. In FT-NMR the field is held constant and the sample is hit with a short rf pulse that covers the whole frequency range, so every <sup>13</sup>C nucleus resonates at once. The instrument records the combined signal and a mathematical Fourier transform turns it into the usual spectrum, in a few seconds instead of minutes. Thousands of spectra can then be averaged in a few hours.</p><p>Two more simplifications: <sup>13</sup>C–<sup>13</sup>C splitting is not seen, because two <sup>13</sup>C atoms are almost never next to each other, and <sup>13</sup>C–<sup>1</sup>H splitting is removed by <b>broadband decoupling</b>, which irradiates the sample across all the hydrogen frequencies. Each carbon then gives a single line.</p>",
+    "plain": "<p>Only about 1 carbon in 100 is the NMR-visible kind (<sup>13</sup>C); the rest is <sup>12</sup>C, which NMR can't see. So a single carbon spectrum is mostly static.</p><p>The fix: take the spectrum <b>over and over and add them up</b>. The real peaks are in the same place every time, so they pile up. The static is random, so it partly cancels out. Run enough times and the peaks rise out of the noise. Try it in the simulator below.</p><p>This only works because modern instruments are fast. Instead of scanning slowly through every frequency, they hit the sample with one short radio pulse that excites all the carbons at once, record the combined \"ringing\" signal, and use a math step called a <b>Fourier transform</b> to unscramble it into a spectrum. Seconds per run instead of minutes.</p><p>Last trick: the instrument also blasts the hydrogen frequencies (<b>broadband decoupling</b>), which removes splitting by the attached H. Every carbon shows up as one clean line.</p>"
+  },
+  "examples": {
+    "sports": "One noisy replay can hide what happened; overlay hundreds of replays and the real motion stands out while random blur averages away. That's signal averaging.",
+    "music": "A whisper in a noisy room is lost, but if a hundred people whisper the same word at once, it carries. Adding scans makes the real ¹³C signals 'louder' than the random noise.",
+    "food": "Taste one spoonful and the seasoning varies; taste the whole pot and you get the true flavor. Averaging many scans gets the true spectrum.",
+    "gaming": "Astrophotographers and gamers recording low-light footage stack many frames: the real image adds up, the noise doesn't. NMR does the same with scans.",
+    "health": "MRI scanners also average repeated acquisitions; more averages give a cleaner image but a longer scan, the same trade-off chemists make with ¹³C NMR.",
+    "racing": "One lap time is noisy; the average of many laps shows the car's real pace. Averaging scans shows the real peaks."
+  },
+  "visual": [{"type": "average"}, {"type": "fid"}],
+  "check": {
+    "q": "Why does a single ¹³C NMR spectrum look so noisy?",
+    "options": [
+      {"t": "Only about 1.1 % of carbon is ¹³C, so the signals are weak", "ok": true, "fb": "Right. ¹²C, 98.9 % of carbon, gives no signal at all."},
+      {"t": "¹³C nuclei split each other's signals", "ok": false, "fb": "Not quite. ¹³C–¹³C splitting is not seen, because two ¹³C atoms are rarely neighbors."},
+      {"t": "¹³C needs a weaker magnet", "ok": false, "fb": "Not quite. The weakness comes from the low abundance of ¹³C."}
+    ]
+  }
+},
+{
+  "id": "p2",
+  "short": "Reading ¹³C spectra",
+  "title": "Characteristics of ¹³C NMR spectra",
+  "text": {
+    "book": "<p>At its simplest, <sup>13</sup>C NMR lets you count the different carbon atoms in a molecule: each chemically different carbon gives one sharp line. Most <sup>13</sup>C signals fall between 0 and 220 δ, far wider than the <sup>1</sup>H range, so accidental overlap is rare.</p><p>Shifts follow the same logic as for protons. Carbons bonded to oxygen, nitrogen or a halogen absorb downfield of ordinary alkane carbons. sp<sup>3</sup> carbons absorb from 0 to 90 δ, sp<sup>2</sup> carbons from 110 to 220 δ, and carbonyl carbons (C=O) always sit at the low-field end, from 160 to 220 δ.</p><p>2-Butanone shows four lines: 9, 32, 38 and 208 δ. <i>para</i>-Bromoacetophenone has eight carbons but only six lines (26, 129, 131, 134, 137 and 195 δ), because a plane of symmetry makes two pairs of ring carbons equivalent. In ethyl acrylate, H<sub>2</sub>C=CHCO<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>, the five different carbons appear at 14.1 (CH<sub>3</sub>), 60.5 (OCH<sub>2</sub>), 128.5 and 130.3 (the C=C carbons) and 166.0 δ (C=O).</p><p>Unlike <sup>1</sup>H peaks, <sup>13</sup>C peaks cannot be integrated: their sizes depend on how quickly each nucleus relaxes after the pulse, and quaternary carbons (no attached H) usually give smaller peaks.</p>",
+    "plain": "<p>Carbon NMR is a <b>carbon counter</b>: each different kind of carbon gives one line. The chart runs from 0 to about 220 δ, so lines rarely pile on top of each other.</p><ul><li><b>sp<sup>3</sup> carbons</b> (plain single bonds): 0–90 δ. Higher if an O, N or halogen is attached.</li><li><b>sp<sup>2</sup> carbons</b> (C=C, aromatic): 110–220 δ.</li><li><b>C=O carbons</b>: 160–220 δ, always at the far left.</li></ul><p>2-Butanone: 4 different carbons, 4 lines (9, 32, 38, 208 δ). <i>para</i>-Bromoacetophenone: 8 carbons but only 6 lines, because the ring is symmetric.</p><p>One warning: don't compare the heights of carbon peaks to count carbons. Unlike proton peaks, they can't be integrated, and carbons with no H attached give small peaks.</p>"
+  },
+  "examples": {
+    "sports": "A roster lists every player once even if two wear the same position. ¹³C NMR lists each different carbon once; symmetric twins share a line.",
+    "music": "A chord with doubled notes still shows each pitch once on a tuner. Equivalent carbons are the doubled notes: one line each.",
+    "food": "A recipe's ingredient list names each ingredient once, however much of it you use. A ¹³C spectrum names each kind of carbon once, and peak height doesn't tell you how much.",
+    "gaming": "A level's unique-item list doesn't show duplicates. ¹³C NMR is the unique-carbon list.",
+    "health": "Researchers use ¹³C-labeled glucose and ¹³C NMR or MRI to follow how tumors and the brain use sugar, watching which carbons the label ends up on.",
+    "racing": "Timing screens list each car once per lap no matter how many are in the pack. ¹³C NMR lists each kind of carbon once."
+  },
+  "visual": [{"type": "c13chart"}, {"type": "assign", "mol": "butanone"}],
+  "check": {
+    "q": "A carbon at 205 δ is most likely:",
+    "options": [
+      {"t": "A carbonyl carbon (C=O)", "ok": true, "fb": "Right. C=O carbons absorb at 160–220 δ."},
+      {"t": "A CH₃ carbon", "ok": false, "fb": "Not quite. sp³ carbons absorb at 0–90 δ."},
+      {"t": "A carbon bonded to oxygen by a single bond", "ok": false, "fb": "Not quite. C–O carbons are sp³ and absorb roughly 50–90 δ."}
+    ]
+  }
+},
+{
+  "id": "p3",
+  "short": "DEPT",
+  "title": "DEPT ¹³C NMR: how many H on each carbon?",
+  "text": {
+    "book": "<p>A technique called <b>DEPT</b> (distortionless enhancement by polarization transfer) tells which <sup>13</sup>C signals come from CH<sub>3</sub>, CH<sub>2</sub>, CH or quaternary carbons. It takes three spectra:</p><ol><li>An ordinary <b>broadband-decoupled</b> spectrum, which locates every carbon.</li><li>A <b>DEPT-90</b> spectrum, which shows only CH carbons.</li><li>A <b>DEPT-135</b> spectrum, in which CH<sub>3</sub> and CH carbons give positive peaks, CH<sub>2</sub> carbons give <b>negative</b> peaks (below the baseline), and quaternary carbons are missing.</li></ol><p>Reading them: CH peaks are those in DEPT-90; CH<sub>2</sub> peaks are the negative DEPT-135 peaks; CH<sub>3</sub> peaks are the positive DEPT-135 peaks that are not in DEPT-90; and quaternary carbons are the ones in the broadband spectrum that are missing from DEPT-135.</p><p>Example: an alcohol C<sub>4</sub>H<sub>10</sub>O shows broadband peaks at 19.0, 31.7 and 69.5 δ. DEPT-90 shows 31.7 δ, so that carbon is CH. DEPT-135 shows a positive peak at 19.0 δ (CH<sub>3</sub>) and a negative peak at 69.5 δ (CH<sub>2</sub>, bonded to O). Four carbons but three signals means two are equivalent: two methyls on the CH. The compound is 2-methyl-1-propanol, (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>OH.</p>",
+    "plain": "<p>A plain carbon spectrum tells you <i>where</i> each carbon is, but not how many H it carries. <b>DEPT</b> answers that with two extra spectra:</p><ul><li><b>DEPT-90:</b> only <b>CH</b> carbons show up.</li><li><b>DEPT-135:</b> <b>CH<sub>3</sub></b> and <b>CH</b> point up, <b>CH<sub>2</sub></b> points <b>down</b>, and carbons with no H vanish.</li></ul><p>So: in DEPT-90 → CH. Points down in DEPT-135 → CH<sub>2</sub>. Points up in DEPT-135 but not in DEPT-90 → CH<sub>3</sub>. In the normal spectrum but missing from DEPT-135 → no H (quaternary).</p><p>Example: C<sub>4</sub>H<sub>10</sub>O shows 19.0, 31.7 and 69.5 δ. DEPT tells us 31.7 is CH, 19.0 is CH<sub>3</sub>, and 69.5 is CH<sub>2</sub> (next to O). Three signals for four carbons means two CH<sub>3</sub> are identical: (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>OH, 2-methyl-1-propanol. Flip between the spectra in the tool below.</p>"
+  },
+  "examples": {
+    "sports": "Filters on a stats page: show only guards, then only forwards. DEPT-90 and DEPT-135 are filters that show only certain kinds of carbon.",
+    "music": "Solo one track at a time in a mix and you hear who's playing what. DEPT 'solos' CH carbons, then shows CH₂ upside down.",
+    "food": "Sort the produce: DEPT-90 pulls out just the CH 'apples'; DEPT-135 shows CH₃ and CH up and flips the CH₂ 'oranges' upside down.",
+    "gaming": "Like a minimap filter that highlights only one unit type. Switch filters and you can tell every carbon's type.",
+    "health": "Chemists checking a new drug's structure routinely run DEPT to confirm the number of H on each carbon before the compound is tested.",
+    "racing": "Pit-wall screens can filter by tire type. DEPT filters carbons by how many H they carry."
+  },
+  "visual": [{"type": "dept"}],
+  "check": {
+    "q": "A carbon appears in the broadband spectrum and as a negative peak in DEPT-135. It is a:",
+    "options": [
+      {"t": "CH₂", "ok": true, "fb": "Right. Only CH₂ carbons give negative DEPT-135 peaks."},
+      {"t": "CH₃", "ok": false, "fb": "Not quite. CH₃ carbons give positive DEPT-135 peaks."},
+      {"t": "Quaternary carbon", "ok": false, "fb": "Not quite. Quaternary carbons don't appear in DEPT-135 at all."}
+    ]
+  }
+},
+{
+  "id": "p4",
+  "short": "Putting it to use",
+  "title": "Uses of ¹³C NMR: which alkene formed?",
+  "text": {
+    "book": "<p><sup>13</sup>C NMR can tell which product a reaction gave. E2 elimination of 1-chloro-1-methylcyclohexane with base could give the trisubstituted alkene, 1-methylcyclohexene, or the disubstituted alkene, methylenecyclohexane. Zaitsev's rule predicts mostly 1-methylcyclohexene.</p><p>Count the expected lines. 1-Methylcyclohexene has seven different carbons: five sp<sup>3</sup> carbons (20–50 δ) and two sp<sup>2</sup> carbons (100–150 δ). Methylenecyclohexane is symmetric and should show only five lines: three sp<sup>3</sup> and two sp<sup>2</sup>. The product's spectrum has a cluster of sp<sup>3</sup> peaks between 22 and 26 δ, another at 30 δ, and sp<sup>2</sup> peaks at 122 and 135 δ, seven in all. The product is 1-methylcyclohexene.</p>",
+    "plain": "<p>Carbon NMR is great for telling isomers apart, because you can just count lines.</p><p>Example: the E2 reaction of 1-chloro-1-methylcyclohexane could make 1-methylcyclohexene or methylenecyclohexane. Count the different carbons: 1-methylcyclohexene has <b>7</b> (5 sp<sup>3</sup> + 2 sp<sup>2</sup>); methylenecyclohexane is symmetric and has only <b>5</b> (3 + 2). The actual product shows 7 lines, including two C=C carbons at 122 and 135 δ, so it's 1-methylcyclohexene, as Zaitsev's rule predicts.</p>"
+  },
+  "examples": {
+    "sports": "Count the players on the field to know which formation the team is in. Count the ¹³C lines to know which isomer you made.",
+    "music": "Count the distinct notes in a chord to name it. Seven lines versus five names the alkene.",
+    "food": "Count the different ingredients to tell two similar recipes apart. 1-Methylcyclohexene has seven different carbons; methylenecyclohexane has five.",
+    "gaming": "Two characters look alike until you count their abilities. Two alkenes look alike until you count their carbon lines.",
+    "health": "Drug makers use ¹³C NMR to prove they made the right isomer, since isomers can have very different effects in the body.",
+    "racing": "Count the pit stops to tell two race strategies apart. Count carbon lines to tell two products apart."
+  },
+  "visual": [{"type": "alkene"}, {"type": "drill", "kinds": ["count", "region", "dept", "scans"], "title": "Practice: reading ¹³C NMR"}],
+  "check": {
+    "q": "How many ¹³C signals should methylenecyclohexane show?",
+    "options": [
+      {"t": "5", "ok": true, "fb": "Right. Its symmetry makes the ring carbons pair up: three sp³ signals plus two sp² signals."},
+      {"t": "7", "ok": false, "fb": "Not quite. Seven is 1-methylcyclohexene. Methylenecyclohexane has a mirror plane through the C=CH₂."},
+      {"t": "4", "ok": false, "fb": "Not quite. Count the ring: C1, C2/C6, C3/C5, C4, plus the =CH₂ carbon."}
+    ]
+  }
+}
+],
+
+"quiz": [
+  {"q": "What fraction of natural carbon is ¹³C?", "options": ["About 1.1 %", "About 50 %", "About 99 %", "About 0.01 %"], "a": 0, "why": "¹³C is 1.1 % of carbon; ¹²C, with no spin, is the rest.", "part": "p1"},
+  {"q": "Signal averaging improves a ¹³C spectrum because:", "options": ["Real signals add up while random noise grows much more slowly", "It raises the field strength", "It removes ¹²C", "It decouples the protons"], "a": 0, "why": "Signals are the same every run; random noise partly cancels.", "part": "p1"},
+  {"q": "In FT-NMR, the sample is excited by:", "options": ["A short rf pulse covering all frequencies at once", "A slow sweep of the field", "Infrared light", "A beam of electrons"], "a": 0, "why": "All nuclei resonate at once; a Fourier transform converts the signal into a spectrum.", "part": "p1"},
+  {"q": "Broadband decoupling removes:", "options": ["Splitting of ¹³C signals by attached ¹H", "All ¹³C signals", "Noise", "Carbonyl signals"], "a": 0, "why": "Irradiating all H frequencies removes ¹³C–¹H coupling, leaving one line per carbon.", "part": "p1"},
+  {"q": "Carbonyl carbons absorb at:", "options": ["160–220 δ", "0–90 δ", "110–150 δ", "Below 0 δ"], "a": 0, "why": "C=O carbons sit at the low-field end of the ¹³C range.", "part": "p2"},
+  {"q": "Why does para-bromoacetophenone show 6 lines for 8 carbons?", "options": ["Symmetry makes two pairs of ring carbons equivalent", "Two carbons have no spin", "Two lines are hidden under TMS", "Bromine removes two lines"], "a": 0, "why": "A plane of symmetry makes C3/C5 and C2/C6 pairs equivalent.", "part": "p2"},
+  {"q": "Can ¹³C peaks be integrated to count carbons?", "options": ["No; peak sizes depend on relaxation, and quaternary carbons are small", "Yes, exactly like ¹H", "Only for CH₃ carbons", "Only at 500 MHz"], "a": 0, "why": "¹³C peak sizes are not proportional to the number of carbons.", "part": "p2"},
+  {"q": "In a DEPT-90 spectrum, which carbons appear?", "options": ["Only CH carbons", "Only CH₂ carbons", "All carbons", "Only quaternary carbons"], "a": 0, "why": "DEPT-90 shows CH only.", "part": "p3"},
+  {"q": "In DEPT-135, CH₂ carbons appear:", "options": ["As negative peaks", "As positive peaks", "Not at all", "Twice"], "a": 0, "why": "CH₃ and CH are positive, CH₂ negative, quaternary absent.", "part": "p3"},
+  {"q": "A carbon in the broadband spectrum is missing from DEPT-135. It is:", "options": ["Quaternary (no attached H)", "CH₃", "CH₂", "CH"], "a": 0, "why": "Quaternary carbons don't appear in either DEPT spectrum.", "part": "p3"},
+  {"q": "C₄H₁₀O with ¹³C peaks at 19.0 (CH₃), 31.7 (CH) and 69.5 δ (CH₂) is:", "options": ["2-methyl-1-propanol", "1-butanol", "2-butanol", "diethyl ether"], "a": 0, "why": "Two equivalent CH₃ on a CH, and a CH₂ bonded to O: (CH₃)₂CHCH₂OH.", "part": "p3"},
+  {"q": "1-Methylcyclohexene and methylenecyclohexane show how many ¹³C signals?", "options": ["7 and 5", "5 and 7", "7 and 7", "6 and 4"], "a": 0, "why": "Methylenecyclohexane's symmetry pairs up its ring carbons.", "part": "p4"}
+],
+
+"slides": [
+  {"title": "Weak signals", "body": "Only {{1.1}} % of carbon is ¹³C, so a single ¹³C spectrum is mostly {{noise}}.", "say": "Only one point one percent of carbon atoms are carbon thirteen, so a single carbon spectrum is mostly noise."},
+  {"title": "Signal averaging", "body": "Add many runs: signals {{add up}}, random noise grows {{slowly}}.", "say": "Signal averaging adds many runs together. The real signals add up, while random noise grows much more slowly."},
+  {"title": "FT-NMR", "body": "A short rf {{pulse}} excites every nucleus at once; a {{Fourier}} transform gives the spectrum in seconds.", "say": "Fourier transform NMR excites every nucleus at once with a short radio pulse, and a Fourier transform turns the signal into a spectrum in seconds."},
+  {"title": "One line per carbon", "body": "Broadband {{decoupling}} removes C–H splitting, so each different carbon gives {{one}} line.", "say": "Broadband decoupling removes splitting by hydrogens, so each different carbon gives one line."},
+  {"title": "Where carbons absorb", "body": "sp³: 0–{{90}} δ. sp²: 110–220 δ. C=O: {{160}}–220 δ.", "say": "sp three carbons absorb from zero to ninety delta, sp two carbons from one ten to two twenty, and carbonyl carbons from one sixty to two twenty."},
+  {"title": "No integration", "body": "¹³C peak sizes are {{not}} proportional to the number of carbons; {{quaternary}} carbons are small.", "say": "Carbon peaks can't be integrated. Their sizes depend on relaxation, and quaternary carbons give small peaks."},
+  {"title": "DEPT", "body": "DEPT-90: only {{CH}}. DEPT-135: CH₃ and CH up, {{CH₂|CH2}} down, quaternary absent.", "say": "DEPT ninety shows only CH carbons. DEPT one thirty five shows CH three and CH pointing up, CH two pointing down, and leaves out quaternary carbons."},
+  {"title": "Count the lines", "body": "1-Methylcyclohexene: {{7}} lines. Methylenecyclohexane: {{5}} lines.", "say": "Counting carbon lines tells isomers apart. One-methylcyclohexene shows seven lines, methylenecyclohexane five."}
+],
+
+"dialogue": [
+  {"who": "S", "text": "Why does the carbon spectrum take so much longer to run than the proton one?"},
+  {"who": "T", "text": "Because only about one carbon in a hundred is carbon thirteen. The rest is carbon twelve, which NMR can't see. The signal is weak, so we run the spectrum hundreds or thousands of times and add them up."},
+  {"who": "S", "text": "Doesn't the noise add up too?"},
+  {"who": "T", "text": "It does, but more slowly. The real peaks are in the same place every time, so they grow steadily. Random noise partly cancels itself out. Run enough scans and the peaks stand out."},
+  {"who": "S", "text": "And the carbon peaks are all single lines?"},
+  {"who": "T", "text": "Yes. Carbon thirteen atoms are too rare to sit next to each other, and the instrument decouples the hydrogens. One line per different carbon."},
+  {"who": "S", "text": "So I can just count lines to count kinds of carbon."},
+  {"who": "T", "text": "Exactly, and watch for symmetry. Para-bromoacetophenone has eight carbons but only six lines."},
+  {"who": "S", "text": "Can I use the peak heights like integrals?"},
+  {"who": "T", "text": "No, that's the classic trap. Carbon peak sizes depend on relaxation, and carbons with no hydrogens are usually small. Count lines, don't measure heights."},
+  {"who": "S", "text": "How do I know how many hydrogens are on each carbon, then?"},
+  {"who": "T", "text": "DEPT. DEPT ninety shows only CH carbons. DEPT one thirty five shows CH three and CH up, CH two down, and drops carbons with no hydrogens. Compare the three spectra and every carbon gets its label."},
+  {"who": "S", "text": "And carbonyls are always way out past one sixty."},
+  {"who": "T", "text": "Always. Look there first. Then go flip through the DEPT spectra in the tool."}
+],
+
+"mindmap": {
+  "label": "¹³C NMR", "part": "p1",
+  "children": [
+    {"label": "Getting a spectrum", "part": "p1", "children": [
+      {"label": "¹³C is 1.1 % of C", "part": "p1"},
+      {"label": "Signal averaging", "part": "p1"},
+      {"label": "FT-NMR: pulse, transform", "part": "p1"},
+      {"label": "Broadband decoupling", "part": "p1"}
+    ]},
+    {"label": "Reading it", "part": "p2", "children": [
+      {"label": "One line per carbon", "part": "p2"},
+      {"label": "sp³ 0–90, sp² 110–220", "part": "p2"},
+      {"label": "C=O 160–220", "part": "p2"},
+      {"label": "No integration", "part": "p2"}
+    ]},
+    {"label": "DEPT", "part": "p3", "children": [
+      {"label": "DEPT-90: CH only", "part": "p3"},
+      {"label": "DEPT-135: CH₂ down", "part": "p3"},
+      {"label": "Quaternary: missing", "part": "p3"}
+    ]},
+    {"label": "Uses", "part": "p4", "children": [
+      {"label": "Count lines to tell isomers apart", "part": "p4"}
+    ]}
+  ]
+}
+}
