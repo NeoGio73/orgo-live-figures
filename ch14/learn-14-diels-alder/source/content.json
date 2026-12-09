@@ -54,6 +54,14 @@
    "visual": [
     {
      "type": "bonds"
+    },
+    {
+     "type": "figure",
+     "url": "../diels-alder-ts/index.html",
+     "param": "path",
+     "view": "da",
+     "title": "reaction paths, computed",
+     "caption": "Figure 14.8 computed: butadiene and ethylene pass through one cyclic transition state. Press play."
     }
    ],
    "check": {
@@ -146,6 +154,14 @@
    "visual": [
     {
      "type": "scis"
+    },
+    {
+     "type": "figure",
+     "url": "../diels-alder-ts/index.html",
+     "param": "path",
+     "view": "scis",
+     "title": "reaction paths, computed",
+     "caption": "The s-trans to s-cis rotation of butadiene, computed (B3LYP)."
     },
     {
      "type": "endo"

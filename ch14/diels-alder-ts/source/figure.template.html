@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction Path Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*SHARED_CSS*/
+.tabs.paths { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.tabs.paths button { text-align: left; }
+.pathctl { display: flex; gap: 8px; align-items: center; }
+.pathctl input[type=range] { flex: 1; accent-color: var(--accent); }
+.pathctl button { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: 500 13px var(--font-ui); }
+svg.eplot { width: 100%; height: auto; display: block; }
+svg.eplot text { font: 11.5px var(--font-ui); fill: var(--muted); }
+svg.eplot .ax { stroke: var(--line); }
+svg.eplot .curve { fill: none; stroke: var(--ink); stroke-width: 2; }
+svg.eplot .dot { fill: var(--accent); }
+svg.eplot .mk { stroke: var(--muted); stroke-dasharray: 3 3; }
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1 id="ttl">Reaction path, computed</h1>
+    <span class="where" id="where"></span>
+  </header>
+  <div class="body">
+    <div class="stagewrap" id="stage">
+      <canvas id="gl" aria-label="Rotatable three-dimensional model of the molecules moving along the computed path. The panel beside it describes each stage in words and numbers." role="img"></canvas>
+      <div class="nogl" id="nogl">This figure needs WebGL, which this browser has turned off. The panel and energy plot still give every value.</div>
+      <div class="hint" id="hint">Drag to rotate</div>
+      <div class="stagetools">
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="tabs paths" id="tabs" role="group" aria-label="Choose the path"></div>
+      <section class="pane on">
+        <h2 id="pname"></h2>
+        <div class="pathctl">
+          <button type="button" id="play">▶ Play</button>
+          <input type="range" id="slider" min="0" max="1" step="1" value="0" aria-label="Position along the path">
+        </div>
+        <svg class="eplot" id="eplot" viewBox="0 0 360 170" role="img" aria-label="Energy along the path"></svg>
+        <div class="readout">
+          <div><div class="k" id="k1"></div><div class="v" id="v1"></div><div class="s" id="s1"></div></div>
+          <div><div class="k" id="k2"></div><div class="v" id="v2"></div><div class="s" id="s2"></div></div>
+        </div>
+        <p id="stagetext"></p>
+        <p id="ptext"></p>
+      </section>
+    </div>
+  </div>
+  <p class="caption" id="caption"></p>
+  <details class="how"><summary>How this was computed</summary><div id="how"></div></details>
+  <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+  <p class="credit" id="credit"></p>
+</main>
+<script src="path_data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/*SHARED_JS*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = window.PATH_DATA;
+  function $(id) { return document.getElementById(id); }
+  if (!D) { $("ptext").textContent = "The path data (path_data.js) did not load."; return; }
+  $("ttl").textContent = D.title; $("where").textContent = D.where; $("caption").innerHTML = D.caption; $("credit").innerHTML = D.credit; $("how").innerHTML = D.how;
+  var q = new URLSearchParams(location.search), state = { p: D.paths[0].id, i: 0, playing: false };
+  if (q.get("path") && D.paths.some(function (p) { return p.id === q.get("path"); })) state.p = q.get("path");
+  function P() { return D.paths.filter(function (p) { return p.id === state.p; })[0]; }
+  D.paths.forEach(function (p) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-p", p.id); b.innerHTML = p.tab + (p.sub ? "<small>" + p.sub + "</small>" : "");
+    b.addEventListener("click", function () { state.p = p.id; state.i = p.start || 0; stop(); newPath(); });
+    $("tabs").appendChild(b);
+  });
+  function kj(x) { return (x < 0 ? "−" : x > 0 ? "+" : "") + Math.abs(x).toFixed(Math.abs(x) < 10 ? 1 : 0) + " kJ/mol"; }
+  function plot() {
+    var p = P(), E = p.energies, n = E.length, W = 360, H = 170, L = 44, R = 12, T = 12, B = 34;
+    var lo = Math.min.apply(null, E), hi = Math.max.apply(null, E), pad = (hi - lo) * 0.12 + 1;
+    lo -= pad; hi += pad;
+    var X = function (i) { return L + (W - L - R) * (p.xs ? (p.xs[i] - p.xs[0]) / (p.xs[n - 1] - p.xs[0]) : i / (n - 1)); };
+    var Y = function (e) { return T + (H - T - B) * (hi - e) / (hi - lo); };
+    var s = '<line class="ax" x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (H - B) + '"/><line class="ax" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/>';
+    var step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 3))), t0 = Math.ceil(lo / step) * step;
+    if ((hi - lo) / step > 7) step *= 2;
+    for (var t = Math.ceil(lo / step) * step; t <= hi; t += step) s += '<text x="' + (L - 4) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + String(Math.round(t)).replace("-", "−") + "</text>";
+    s += '<text x="10" y="' + ((T + H - B) / 2) + '" transform="rotate(-90 10 ' + ((T + H - B) / 2) + ')" text-anchor="middle">kJ/mol</text>';
+    s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + p.xlabel + "</text>";
+    (p.marks || []).forEach(function (m) { s += '<line class="mk" x1="' + X(m.i) + '" x2="' + X(m.i) + '" y1="' + T + '" y2="' + (H - B) + '"/><text x="' + X(m.i) + '" y="' + (H - B + 13) + '" text-anchor="middle">' + m.label + "</text>"; });
+    s += '<polyline class="curve" points="' + E.map(function (e, i) { return X(i).toFixed(1) + "," + Y(e).toFixed(1); }).join(" ") + '"/>';
+    s += '<circle class="dot" r="5" cx="' + X(state.i) + '" cy="' + Y(E[state.i]) + '"/>';
+    $("eplot").innerHTML = s;
+  }
+  function stageText() {
+    var p = P(), txt = "";
+    (p.stages || []).forEach(function (st) { if (state.i >= st.from && state.i <= st.to) txt = st.text; });
+    $("stagetext").innerHTML = txt;
+    var r = p.readout(state.i);
+    $("k1").textContent = r[0][0]; $("v1").textContent = r[0][1]; $("s1").textContent = r[0][2];
+    $("k2").textContent = r[1][0]; $("v2").textContent = r[1][1]; $("s2").textContent = r[1][2];
+  }
+  // readouts: energy relative to the path's zero, and the watched distance or angle
+  D.paths.forEach(function (p) {
+    p.readout = function (i) {
+      var w = p.watch, val = "";
+      if (w && w.type === "dist") { var a = p.frames[i][w.a], b = p.frames[i][w.b]; val = (Math.hypot(a[1] - b[1], a[2] - b[2], a[3] - b[3]) * 100).toFixed(0) + " pm"; }
+      if (w && w.type === "value") val = w.values[i];
+      return [["Energy", kj(p.energies[i]), p.ezero], [w ? w.label : "", val, w ? w.sub || "" : ""]];
+    };
+  });
+  function syncPanel() {
+    var p = P();
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-p") === p.id)); });
+    $("pname").textContent = p.title; $("ptext").innerHTML = p.text;
+    var sl = $("slider"); sl.max = p.frames.length - 1; sl.value = state.i;
+    plot(); stageText();
+  }
+  $("slider").addEventListener("input", function (e) { state.i = Number(e.target.value); stop(); draw(); });
+  var timer = null;
+  function stop() { if (timer) { clearInterval(timer); timer = null; } $("play").textContent = "▶ Play"; }
+  $("play").addEventListener("click", function () {
+    if (timer) { stop(); return; }
+    var p = P(); if (state.i >= p.frames.length - 1) state.i = 0;
+    $("play").textContent = "❚❚ Pause";
+    timer = setInterval(function () { var p2 = P(); if (state.i >= p2.frames.length - 1) { stop(); return; } state.i++; draw(); }, D.ms || 110);
+  });
+  var draw3d = function () {}, fit3d = function () {};
+  function draw() { $("slider").value = state.i; plot(); stageText(); draw3d(); }
+  function newPath() { syncPanel(); fit3d(); draw3d(); try { parent.postMessage({ liveFigure: D.id, path: state.p }, "*"); } catch (e) {} }
+  state.i = P().start || 0;
+  syncPanel();
+
+  var st = LiveFigure.stage({ stage: $("stage"), canvas: $("gl"), home: [0, -13, 6], target: [0, 0, 0], fov: 32, fovNarrow: 44 });
+  if (!st) return;
+  var root = new THREE.Group(); st.scene.add(root);
+  var sphH = new THREE.SphereGeometry(0.19, 28, 20), sphC = new THREE.SphereGeometry(0.30, 32, 24), atoms = [], bondG = new THREE.Group(); root.add(bondG);
+  var thin = new THREE.MeshStandardMaterial({ roughness: 0.6, color: "#d08a2c", transparent: true, opacity: 0.85 });
+  var LIM = { CC: 1.70, CH: 1.25, HH: 0.9 };
+  function rebuildAtoms() {
+    atoms.forEach(function (m) { root.remove(m); }); atoms = [];
+    P().frames[0].forEach(function (a) { var m = new THREE.Mesh(a[0] === "H" ? sphH : a[0] === "C" ? sphC : new THREE.SphereGeometry(0.3, 28, 20), a[0] === "H" ? st.mats.H : a[0] === "C" ? st.mats.C : st.mats.ink); root.add(m); atoms.push(m); });
+  }
+  draw3d = function () {
+    var p = P(), f = p.frames[state.i];
+    if (atoms.length !== f.length) rebuildAtoms();
+    var pts = f.map(function (a) { return new THREE.Vector3(a[1] - p.center[0], a[2] - p.center[1], a[3] - p.center[2]); });
+    pts.forEach(function (v, k) { atoms[k].position.copy(v); });
+    while (bondG.children.length) { var c = bondG.children.pop(); c.geometry.dispose(); }
+    for (var a = 0; a < f.length; a++) for (var b = a + 1; b < f.length; b++) {
+      var ea = f[a][0], eb = f[b][0], d = pts[a].distanceTo(pts[b]);
+      var lim = ea === "H" && eb === "H" ? LIM.HH : ea === "H" || eb === "H" ? LIM.CH : LIM.CC;
+      if (d < lim) bondG.add(LiveFigure.stick(pts[a], pts[b], 0.07, st.mats.bond));
+      else if (p.forming && p.forming.some(function (fb) { return (fb[0] === a && fb[1] === b) || (fb[0] === b && fb[1] === a); }) && d < 3.4)
+        bondG.add(LiveFigure.stick(pts[a], pts[b], 0.035, thin));
+    }
+  };
+  fit3d = function () {
+    var p = P(), d = p.view || 13;
+    st.camera.position.set(0, -d, d * 0.42); st.controls.target.set(0, 0, 0);
+  };
+  $("reset").addEventListener("click", function () { fit3d(); });
+  fit3d(); rebuildAtoms(); draw3d();
+  window.__fig = { state: state, draw: draw };
+})();
+</script>
+<script>
+/*SHARED_EMBED*/
+</script>
+</body>
+</html>
