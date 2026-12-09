@@ -227,7 +227,7 @@
         wrapDim(dimHTML([{ top: ["8.314", ["J"]], bot: ["1", ["mol", "K"]] }, { top: ["273", ["K"]] }, { top: ["ln (71/29)", []] }, { top: ["1", ["kJ"]], bot: ["1000", ["J"]] }], DDGTS.toFixed(2) + " kJ/mol"));
     }
     pic.innerHTML = diagram();
-    note.textContent = "Simulation: rates from the Eyring equation. Only the 71 : 29 (0 °C) and 15 : 85 (40 °C) ratios come from the textbook; they fix the two energy differences above. The absolute barrier heights (about 95 kJ/mol to re-ionize the 1,2 adduct) are assumed so that the 0 °C mixture changes over days and the 40 °C mixture over about an hour, and the product energy difference is taken as independent of temperature. The diagram is drawn to scale only for the parts near the products.";
+    note.textContent = "Simulation: rates from the Eyring equation. Only the 71 : 29 (0 °C) and 15 : 85 (40 °C) ratios come from the textbook; they fix the two energy differences above. The absolute barrier heights (about 95 kJ/mol to re-ionize the 1,2 adduct) are assumed so that the 0 °C mixture changes over days and the 40 °C mixture over about an hour, and the product energy difference is taken as independent of temperature. The diagram is drawn to scale only for the parts near the products. Computed check (B3LYP/def2-TZVP//B3LYP/6-31G*, single molecules in the gas phase, 25 °C): the 1,4 adduct, (E)-1-bromo-2-butene, is 9.4 kJ/mol lower in free energy than the 1,2 adduct, 3-bromo-1-butene; the textbook's 15 : 85 ratio corresponds to 4.5 kJ/mol. Same direction: the 1,4 adduct is the more stable product.";
     tS.addEventListener("input", go); tm.addEventListener("input", go);
     go();
     return box;

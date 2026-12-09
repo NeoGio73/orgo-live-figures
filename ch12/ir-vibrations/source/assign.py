@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IN = os.environ.get("IR_IN", os.path.join(HERE, "ir_data"))
 MASS = {"H": 1.008, "C": 12.011, "N": 14.007, "O": 15.999}
 
-GROUPS = ["Alcohols and amines", "Aldehydes and ketones", "Acids and esters", "Hydrocarbons", "Nitriles"]
+GROUPS = ["Alcohols and amines", "Aldehydes and ketones", "Acids and esters", "Hydrocarbons", "Nitriles", "Aromatics"]
 INFO = {
     "ethanol": ("Alcohols and amines", "alcohol"),
     "allylalc": ("Alcohols and amines", "alcohol"),
@@ -39,13 +39,24 @@ INFO = {
     "butene": ("Hydrocarbons", "alkene"),
     "butyne": ("Hydrocarbons", "alkyne"),
     "acetonitrile": ("Nitriles", "nitrile"),
+    "toluene": ("Aromatics", "arom_mono"),
+    "oxylene": ("Aromatics", "arom_ortho"),
+    "mxylene": ("Aromatics", "arom_meta"),
+    "pxylene": ("Aromatics", "arom_para"),
 }
 ORDER = ["ethanol", "allylalc", "ethylamine", "dimethylamine", "acetaldehyde", "benzaldehyde", "acetone",
          "cyclohexanone", "cyclopentanone", "cyclobutanone", "methylacetate", "aceticacid",
-         "butane", "butene", "butyne", "acetonitrile"]
+         "butane", "butene", "butyne", "acetonitrile", "toluene", "oxylene", "mxylene", "pxylene"]
 # the band each molecule opens on
 FOCUS = {"alcohol": "O–H stretch", "amine1": "N–H stretch", "amine2": "N–H stretch", "alkane": "C–H stretch",
-         "alkene": "C=C stretch", "alkyne": "≡C–H stretch", "nitrile": "C≡N stretch"}
+         "alkene": "C=C stretch", "alkyne": "≡C–H stretch", "nitrile": "C≡N stretch",
+         "arom_mono": "aromatic C–H bend, out of plane", "arom_ortho": "aromatic C–H bend, out of plane",
+         "arom_meta": "aromatic C–H bend, out of plane", "arom_para": "aromatic C–H bend, out of plane"}
+# Section 15.7: out-of-plane C–H bending bands by substitution pattern
+OOP_BOOK = {"arom_mono": "Textbook (Section 15.7): a monosubstituted benzene shows strong bands at 690–710 and 730–770 cm⁻¹.",
+            "arom_ortho": "Textbook (Section 15.7): an ortho-disubstituted benzene shows a strong band at 735–770 cm⁻¹.",
+            "arom_meta": "Textbook (Section 15.7): a meta-disubstituted benzene shows strong bands at 690–710 and 810–850 cm⁻¹.",
+            "arom_para": "Textbook (Section 15.7): a para-disubstituted benzene shows a strong band at 810–840 cm⁻¹."}
 CO_BOOK = {"aldehyde": "a saturated aldehyde's C=O at 1730 cm⁻¹",
            "aldehyde_conj": "a conjugated aldehyde's C=O at 1705 cm⁻¹ (25 cm⁻¹ lower than a saturated aldehyde)",
            "ketone": "a saturated or six-membered-ring ketone's C=O at 1715 cm⁻¹",
@@ -175,6 +186,8 @@ def main():
         for k, lab in enumerate(labels):
             if lab == "C=O stretch":
                 notes[k] = "Textbook: " + CO_BOOK[kind] + ", strong and sharp. Computed C=O bands for single molecules come out about 20–40 cm⁻¹ above values measured on liquids."
+            elif lab.startswith("aromatic C–H bend, out of plane") and kind in OOP_BOOK:
+                notes[k] = OOP_BOOK[kind]
             elif lab in BOOK:
                 notes[k] = BOOK[lab]
             elif lab.split(",")[0] in BOOK:

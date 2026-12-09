@@ -255,6 +255,7 @@ footer.ly-credit a { color: var(--accent); }
 
 <script id="lesson" type="application/json">/*DATA:content.json*/</script>
 <script id="structs" type="application/json">/*DATA:structures.json*/</script>
+<script id="arom_ir" type="application/json">/*DATA:arom_ir.json*/</script>
 <script id="audio-ok" type="application/json">{}</script>
 <script>
 /*SHARED_EMBED*/
@@ -428,14 +429,23 @@ footer.ly-credit a { color: var(--accent); }
   // ================= IR: substitution pattern =================
   var OOP = { mono: { name: "monosubstituted", ex: "toluene", bands: [[690, 710], [730, 770]] }, ortho: { name: "ortho-disubstituted", ex: "o-xylene", bands: [[735, 770]] },
     meta: { name: "meta-disubstituted", ex: "m-xylene", bands: [[690, 710], [810, 850]] }, para: { name: "para-disubstituted", ex: "p-xylene", bands: [[810, 840]] } };
+  var AIR = null; try { AIR = JSON.parse(document.getElementById("arom_ir").textContent); } catch (e) { AIR = null; }
+  var AIRKEY = { mono: "toluene", ortho: "oxylene", meta: "mxylene", para: "pxylene" };
   function irSVG(pat, W) {
     W = W || 660; var Hh = 226, L0 = 40, R0 = W - 16, T0 = 22, B0 = 170, x = function (nu) { return L0 + (4000 - nu) / 3400 * (R0 - L0); };
-    var bands = [[3030, 0.22, 18], [2925, 0.45, 26], [2870, 0.3, 18], [1600, 0.45, 9], [1500, 0.6, 9], [1460, 0.35, 9], [1940, 0.08, 14], [1860, 0.07, 14], [1790, 0.06, 14], [1730, 0.05, 14]];
-    OOP[pat].bands.forEach(function (b) { bands.push([(b[0] + b[1]) / 2, 0.85, 7]); });
-    var pts = [];
-    for (var nu = 4000; nu >= 600; nu -= 4) {
-      var a = 0; bands.forEach(function (b) { a += b[1] * Math.exp(-0.5 * Math.pow((nu - b[0]) / b[2], 2)); });
-      pts.push(x(nu).toFixed(1) + "," + (T0 + (B0 - T0) * Math.min(0.95, a)).toFixed(1));
+    var pts = [], comp = AIR && AIR[AIRKEY[pat]];
+    if (comp) {   // computed spectrum: each computed band (B3LYP/6-31G*, scaled) spread into a 10 cm-1 wide line
+      var Imax = 0, F = comp.freq, I = comp.intensity;
+      var spec = function (nu) { var a = 0; for (var k = 0; k < F.length; k++) a += I[k] / (1 + Math.pow((nu - F[k]) / 5, 2)); return a; };
+      for (var n0 = 4000; n0 >= 600; n0 -= 2) Imax = Math.max(Imax, spec(n0));
+      for (var nu0 = 4000; nu0 >= 600; nu0 -= 2) pts.push(x(nu0).toFixed(1) + "," + (T0 + (B0 - T0) * Math.min(0.97, 0.95 * spec(nu0) / Imax)).toFixed(1));
+    } else {
+      var bands = [[3030, 0.22, 18], [2925, 0.45, 26], [2870, 0.3, 18], [1600, 0.45, 9], [1500, 0.6, 9], [1460, 0.35, 9], [1940, 0.08, 14], [1860, 0.07, 14], [1790, 0.06, 14], [1730, 0.05, 14]];
+      OOP[pat].bands.forEach(function (b) { bands.push([(b[0] + b[1]) / 2, 0.85, 7]); });
+      for (var nu = 4000; nu >= 600; nu -= 4) {
+        var a = 0; bands.forEach(function (b) { a += b[1] * Math.exp(-0.5 * Math.pow((nu - b[0]) / b[2], 2)); });
+        pts.push(x(nu).toFixed(1) + "," + (T0 + (B0 - T0) * Math.min(0.95, a)).toFixed(1));
+      }
     }
     var s = '<rect x="' + x(900) + '" y="' + T0 + '" width="' + (x(690) - x(900)) + '" height="' + (B0 - T0) + '" style="fill:var(--accent);opacity:.08"/>';
     OOP[pat].bands.forEach(function (b) { s += '<rect x="' + x(b[1]) + '" y="' + T0 + '" width="' + (x(b[0]) - x(b[1])) + '" height="' + (B0 - T0) + '" style="fill:#c0392b;opacity:.15"/>'; });
@@ -444,6 +454,7 @@ footer.ly-credit a { color: var(--accent); }
     [4000, 3500, 3000, 2500, 2000, 1500, 1000].forEach(function (t) { s += '<text x="' + x(t) + '" y="' + (B0 + 22) + '" text-anchor="middle">' + t + "</text>"; });
     s += '<text class="ttl" x="' + ((L0 + R0) / 2) + '" y="' + (B0 + 40) + '" text-anchor="middle">wavenumber (cm⁻¹); dips are absorptions</text>';
     var lab = [[3045, "Ar–H 3030", "end"], [2905, "CH₃ C–H", "start"], [1900, "overtones", "end"], [1612, "1600", "end"], [1488, "1500", "start"], [795, "690–900", "middle"]];
+    if (comp) lab = lab.filter(function (l) { return l[1] !== "overtones"; });
     lab.forEach(function (l) { s += '<text class="sub" x="' + x(l[0]) + '" y="' + (T0 - 3) + '" text-anchor="' + l[2] + '">' + l[1] + "</text>"; });
     return '<svg class="ir" viewBox="0 0 ' + W + " " + Hh + '" role="img" aria-label="Schematic IR spectrum of ' + OOP[pat].ex + '">' + s + "</svg>";
   }
@@ -456,10 +467,18 @@ footer.ly-credit a { color: var(--accent); }
     function go() {
       chips.sync(cur); pic.innerHTML = irSVG(cur);
       var o = OOP[cur];
-      say.innerHTML = "<b>" + o.ex + "</b> (" + o.name + "): strong out-of-plane C–H bending " + (o.bands.length > 1 ? "bands" : "band") + " at " + o.bands.map(function (b) { return b[0] + "–" + b[1] + " cm⁻¹"; }).join(" and ") + " (red). The 3030, 1500 and 1600 cm⁻¹ bands only say \"aromatic ring\"; the 690–900 cm⁻¹ region (shaded) tells the pattern.";
+      var comp = AIR && AIR[AIRKEY[cur]], strong = "";
+      if (comp) {
+        var ks = []; comp.freq.forEach(function (f, k) { if (f >= 650 && f <= 950) ks.push(k); });
+        var imax = Math.max.apply(null, comp.intensity);
+        ks = ks.filter(function (k) { return comp.intensity[k] > 0.15 * Math.max.apply(null, ks.map(function (j) { return comp.intensity[j]; })); });
+        strong = " Computed strong bands in this region: " + ks.map(function (k) { return Math.round(comp.freq[k]) + " cm⁻¹"; }).join(", ") + ".";
+      }
+      say.innerHTML = "<b>" + o.ex + "</b> (" + o.name + "): textbook out-of-plane C–H bending " + (o.bands.length > 1 ? "bands" : "band") + " at " + o.bands.map(function (b) { return b[0] + "–" + b[1] + " cm⁻¹"; }).join(" and ") + " (red)." + strong + " The 3030, 1500 and 1600 cm⁻¹ bands only say \"aromatic ring\"; the 690–900 cm⁻¹ region (shaded) tells the pattern.";
       tab.innerHTML = '<table class="nums"><tr><th>Pattern</th><th>Out-of-plane bands (cm⁻¹)</th></tr>' + Object.keys(OOP).map(function (k) { return "<tr" + (k === cur ? ' style="font-weight:600"' : "") + "><td>" + OOP[k].name + "</td><td>" + OOP[k].bands.map(function (b) { return b[0] + "–" + b[1]; }).join(" and ") + "</td></tr>"; }).join("") + "</table>";
     }
-    note.innerHTML = "A <b>schematic</b> spectrum drawn from the band positions in Section 15.7 (each out-of-plane band placed at the middle of its range), not a measured spectrum. The methyl C–H bands near 2900 cm⁻¹ come from the CH₃ groups of the examples.";
+    note.innerHTML = AIR ? "<b>Computed</b> spectra (B3LYP/6-31G*, wavenumbers scaled by 0.9614, for one molecule in the gas phase), the same calculation as the Chapter 12 vibrations figure; the red bands are the textbook's ranges from Section 15.7. The computed out-of-plane bands come out 5–50 cm⁻¹ below those ranges (the single scale factor is fitted to higher-wavenumber bands and undercorrects these low ones), but the pattern is mostly reproduced: mono and meta show a band near 680–690 cm⁻¹ beside a stronger, higher one (the lower band is weak in m-xylene), ortho and para show one band, and ortho's is lowest and para's highest. Weak overtone bands (1660–2000 cm⁻¹) don't appear in a calculation like this one, which finds only the fundamental vibrations. The methyl C–H bands near 2900 cm⁻¹ come from the CH₃ groups." :
+      "A <b>schematic</b> spectrum drawn from the band positions in Section 15.7 (each out-of-plane band placed at the middle of its range), not a measured spectrum. The methyl C–H bands near 2900 cm⁻¹ come from the CH₃ groups of the examples.";
     go();
     return box;
   }
@@ -644,10 +663,10 @@ footer.ly-credit a { color: var(--accent); }
   var figs = [];
   function figureBlock(v, partId) {
     var wrap = el("div"), f = el("iframe", "figframe");
-    f.src = L.figureUrl + "?view=" + (v.view || "");
-    f.title = "Live figure: aromatic π orbitals, computed";
+    f.src = (v.url || L.figureUrl) + "?" + (v.param || "view") + "=" + encodeURIComponent(v.view || "");
+    f.title = v.title ? "Live figure: " + v.title : "Live figure: aromatic π orbitals, computed";
     f.loading = "lazy"; f.setAttribute("allow", "fullscreen");
-    figs.push({ part: partId, f: f });
+    figs.push({ part: partId, f: f, main: !v.url });
     wrap.appendChild(f);
     if (v.caption) wrap.appendChild(el("p", "figcap", v.caption));
     return wrap;
@@ -659,7 +678,8 @@ footer.ly-credit a { color: var(--accent); }
   });
   function showInFigure(view, partId) {
     if (!figs.length) return;
-    var g = figs.filter(function (x) { return x.part === partId; }).pop() || figs[figs.length - 1];
+    var mains = figs.filter(function (x) { return x.main; }); var g = mains.filter(function (x) { return x.part === partId; }).pop() || mains[mains.length - 1];
+    if (!g) return;
     try { g.f.contentWindow.postMessage({ type: "live-figure-view", view: view }, "*"); } catch (e) {}
     g.f.scrollIntoView({ behavior: "smooth", block: "start" });
   }

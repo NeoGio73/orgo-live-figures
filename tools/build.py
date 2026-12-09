@@ -29,7 +29,11 @@ for tpl in sorted(root.glob('ch*/*/source/figure.template.html')):
         assert '</script' not in text
         return text
 
-    html = re.sub(r'/\*DATA:([\w.\-]+)\*/', data, html)
+    try:
+        html = re.sub(r'/\*DATA:([\w.\-]+)\*/', data, html)
+    except FileNotFoundError as err:      # data not computed yet: leave this figure as it is
+        print('skipped', src.parent.relative_to(root), '(missing', Path(err.filename).name + ')')
+        continue
     out = src.parent / 'index.html'
     out.write_text(html)
     print('built', out.relative_to(root), f'({len(html) / 1024:.0f} KB)')

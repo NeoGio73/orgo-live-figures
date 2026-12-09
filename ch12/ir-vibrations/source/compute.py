@@ -42,6 +42,11 @@ MOLS = [  # key, SMILES, name
     ("cyclopentanone", "O=C1CCCC1", "cyclopentanone"),
     ("benzaldehyde", "O=Cc1ccccc1", "benzaldehyde"),
     ("cyclohexanone", "O=C1CCCCC1", "cyclohexanone"),
+    # added for Chapter 15 (Figure 15.12 and the substitution patterns of Section 15.7)
+    ("toluene", "Cc1ccccc1", "toluene"),
+    ("oxylene", "Cc1ccccc1C", "o-xylene"),
+    ("mxylene", "Cc1cccc(C)c1", "m-xylene"),
+    ("pxylene", "Cc1ccc(C)cc1", "p-xylene"),
 ]
 
 

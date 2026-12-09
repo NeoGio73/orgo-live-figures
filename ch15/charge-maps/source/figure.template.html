@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charge Maps Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*SHARED_CSS*/
+.tabs.sets { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.tabs.sets button { text-align: left; }
+.atomlabel.nm { font-size: 12px; background: var(--paper, transparent); }
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1 id="ttl">Charge maps, computed</h1>
+    <span class="where" id="where"></span>
+  </header>
+
+  <div class="body">
+    <div class="stagewrap" id="stage">
+      <canvas id="gl" aria-label="Rotatable three-dimensional models of the molecules in the chosen textbook figure, each with its computed charge map. The panel beside it gives the same information in words and numbers." role="img"></canvas>
+      <div class="nogl" id="nogl">This figure needs WebGL, which this browser has turned off. The panel and table still give every value.</div>
+      <div class="hint" id="hint">Drag to rotate</div>
+      <div class="stagetools">
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="tabs sets" id="tabs" role="group" aria-label="Choose the textbook figure"></div>
+      <section class="pane on">
+        <h2 id="setname"></h2>
+        <p id="settext"></p>
+        <label class="check" for="showmap"><input type="checkbox" id="showmap" checked> <span>Show the charge map</span></label>
+        <div class="scale" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="ends"><span id="scale-neg"></span><span id="scale-pos"></span></div>
+        </div>
+        <p class="s" id="scalenote" style="font-size:12.5px;color:var(--muted)"></p>
+      </section>
+    </div>
+  </div>
+
+  <div class="wide">
+    <table class="cmp" id="cmp">
+      <caption>Computed values for the molecules in this view</caption>
+      <thead><tr><th>Molecule</th><th>Most negative<br>surface potential</th><th>Most positive<br>surface potential</th><th>Dipole<br>moment</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <p class="caption" id="caption"></p>
+  <details class="how">
+    <summary>How this was computed</summary>
+    <p>Each molecule's geometry was optimized at B3LYP/6-31G* in PySCF (geomeTRIC optimizer), starting from RDKit structures; [18]annulene started from the 18-carbon rim of a coronene lattice. The surface is the 0.002&nbsp;e/bohr<sup>3</sup> electron-density contour, and its color is the electrostatic potential energy of a +1 test charge at each point, red where it is negative (electron-rich) and blue where it is positive (electron-poor). All molecules in one view share one color scale, given under the color bar, so they can be compared directly; the scale changes from view to view. For an ion the whole surface is one sign, so an anion's map is red all over and a cation's blue all over: what matters is that the color is even, which shows the charge spread around the ring. The one exception is the allylic carbocation view, where the colors show each region relative to the ion's average potential so that its more and less positive parts can be told apart; that view says so under its color bar. Values in the table are the most negative and most positive potentials on the surface, in kJ/mol for a +1 charge.</p>
+    <p>A charge map from a calculation and one in a textbook can look different even for the same molecule, because each picks its own color scale and surface. Compare colors within one view, not between pictures.</p>
+  </details>
+  <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+  <p class="credit" id="credit"></p>
+</main>
+
+<script src="esp_data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/*SHARED_JS*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = window.ESP_DATA;
+  function $(id) { return document.getElementById(id); }
+  if (!D) { $("settext").textContent = "The charge-map data (esp_data.js) did not load."; return; }
+  var KJ = 2625.4996;
+  $("ttl").textContent = D.title; $("where").textContent = D.where; $("caption").innerHTML = D.caption; $("credit").innerHTML = D.credit;
+  var q = new URLSearchParams(location.search), state = { set: D.sets[0].id, map: true };
+  if (q.get("set") && D.sets.some(function (s) { return s.id === q.get("set"); })) state.set = q.get("set");
+  function setOf(id) { return D.sets.filter(function (s) { return s.id === id; })[0]; }
+  D.sets.forEach(function (s) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-s", s.id);
+    b.innerHTML = s.tab + (s.sub ? "<small>" + s.sub + "</small>" : "");
+    b.addEventListener("click", function () { state.set = s.id; update(); });
+    $("tabs").appendChild(b);
+  });
+  $("showmap").addEventListener("change", function (e) { state.map = e.target.checked; update(); });
+  function fmt(au) { var k = Math.round(au * KJ); return (k < 0 ? "−" : "+") + Math.abs(k) + " kJ/mol"; }
+  function syncPanel() {
+    var s = setOf(state.set);
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-s") === s.id)); });
+    $("setname").textContent = s.title; $("settext").innerHTML = s.text;
+    var R = Math.round(s.range * KJ);
+    if (s.relative) {
+      var c0 = Math.round(s.offset * KJ);
+      $("scale-neg").textContent = "+" + (c0 - R) + " kJ/mol, less positive"; $("scale-pos").textContent = "more positive, +" + (c0 + R) + " kJ/mol";
+    } else {
+      $("scale-neg").textContent = "−" + R + " kJ/mol, electron-rich"; $("scale-pos").textContent = "electron-poor, +" + R + " kJ/mol";
+    }
+    $("scalenote").textContent = s.relative ? "Colors are relative to the ion\u2019s average surface potential, +" + Math.round(s.offset * KJ) + " kJ/mol (white)." : s.mols.length > 1 ? "All " + s.mols.length + " molecules in this view share this color scale." : "";
+    var tb = document.querySelector("#cmp tbody"); tb.innerHTML = "";
+    s.mols.forEach(function (k) {
+      var m = D.mols[k], tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + m.name + "</td><td>" + fmt(m.esp_min_au) + "</td><td>" + fmt(m.esp_max_au) + "</td><td>" + (m.charge ? "(an ion)" : m.dipole_D.toFixed(2) + " D") + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+  var sync3d = function () {};
+  function update() { syncPanel(); sync3d(); try { parent.postMessage({ liveFigure: "charge-maps", set: state.set }, "*"); } catch (e) {} }
+  syncPanel();
+
+  var st = LiveFigure.stage({ stage: $("stage"), canvas: $("gl"), home: [0, -14, 20], target: [0, 0, 0], fov: 32, fovNarrow: 44 });
+  if (!st) return;
+  var mapMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, transparent: true, opacity: 0.86, depthWrite: true });
+  var groups = {}, labels = [];
+  D.sets.forEach(function (s) {
+    var g = new THREE.Group(), x = 0, ext = [];
+    s.mols.forEach(function (k) {
+      var m = D.mols[k], xs = m.atoms.map(function (a) { return a.xyz[0]; }), w = Math.max.apply(null, xs) - Math.min.apply(null, xs) + 3.6;
+      ext.push(w);
+    });
+    var total = ext.reduce(function (a, b) { return a + b; }, 0) + 0.6 * (ext.length - 1), cur = -total / 2, maxw = 0;
+    s.mols.forEach(function (k, i) {
+      var m = D.mols[k], sub = new THREE.Group();
+      sub.add(st.molecule(m.atoms, m.bonds));
+      var geo = LiveFigure.surface(m.surface, s.relative ? null : s.range);
+      if (s.relative) {   // color by the difference from this ion's average potential
+        var ev = LiveFigure.bytes(m.surface.esp, Int16Array), col = new Float32Array(ev.length * 3);
+        var NEG = [199 / 255, 41 / 255, 33 / 255], MID = [242 / 255, 240 / 255, 230 / 255], POS = [33 / 255, 84 / 255, 204 / 255];
+        for (var kk = 0; kk < ev.length; kk++) {
+          var t = Math.max(-1, Math.min(1, (ev[kk] / 40000 - s.offset) / s.range)), a = t < 0 ? NEG : POS, w = Math.abs(t);
+          col[3 * kk] = MID[0] + (a[0] - MID[0]) * w; col[3 * kk + 1] = MID[1] + (a[1] - MID[1]) * w; col[3 * kk + 2] = MID[2] + (a[2] - MID[2]) * w;
+        }
+        geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      }
+      var surf = new THREE.Mesh(geo, mapMat); surf.renderOrder = 2; sub.add(surf);
+      var cx = cur + ext[i] / 2; sub.position.x = cx; cur += ext[i] + 0.6;
+      sub.userData.surf = surf; g.add(sub);
+      var ys = m.atoms.map(function (a) { return a.xyz[1]; }), ymin = Math.min.apply(null, ys) - 2.3;
+      labels.push({ set: s.id, el: st.addLabel(function () { return state.set === s.id ? new THREE.Vector3(cx, ymin, 0) : null; }, 0), text: m.name });
+      maxw = Math.max(maxw, Math.max.apply(null, ys) - Math.min.apply(null, ys) + 3.6);
+    });
+    g.userData.span = Math.max(total, maxw * 1.3);
+    g.visible = false; st.scene.add(g); groups[s.id] = g;
+  });
+  labels.forEach(function (l) { l.el.textContent = l.text; l.el.classList.add("nm"); });
+  sync3d = function () {
+    Object.keys(groups).forEach(function (id) {
+      groups[id].visible = id === state.set;
+      groups[id].children.forEach(function (sub) { sub.userData.surf.visible = state.map; });
+    });
+    var span = groups[state.set].userData.span, d = span * 1.25 + 4;
+    st.camera.position.set(0, -0.55 * d, 0.85 * d); st.controls.target.set(0, 0, 0);
+  };
+  $("reset").addEventListener("click", function () { sync3d(); });
+  sync3d();
+  window.__fig = { state: state, update: update };
+})();
+</script>
+<script>
+/*SHARED_EMBED*/
+</script>
+</body>
+</html>

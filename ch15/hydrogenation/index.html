@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heats of Hydrogenation Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Shared styles for every live figure. Layout idea: one textbook figure. A 3D stage
+   on the left, a narrow column of controls and a plain-language readout on the right,
+   caption underneath. Stacks to a single column on a phone. */
+:root {
+  --bg: #f3f6f7;
+  --panel: #ffffff;
+  --stage: #e8eef0;
+  --ink: #17232a;
+  --muted: #55676f;
+  --line: #d3dce0;
+  --accent: #0d6e77;
+  --accent-ink: #ffffff;
+  --phase-a: #1c8a94;   /* orbital phase + */
+  --phase-b: #dd962a;   /* orbital phase - */
+  --spin-a: #b23a92;    /* unpaired-electron spin */
+  --spin-b: #5c9f4b;    /* opposite spin */
+  --atom-c: #38444a;
+  --atom-h: #fbfcfc;
+  --bond: #8d9aa0;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-read: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+    --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+    --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+    --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+  --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+  --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+  --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 15px; line-height: 1.5;
+  padding: 20px 16px 28px;
+}
+.figure { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.head h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+.head .where { color: var(--muted); font-size: 13px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.stagewrap {
+  position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; min-height: 320px; aspect-ratio: 4 / 3; align-self: start; width: 100%;
+}
+.stagewrap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stagewrap canvas:active { cursor: grabbing; }
+.atomlabel {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--line);
+  padding: 1px 6px; border-radius: 999px; transform: translate(-50%, -50%);
+}
+.atomlabel.spin-pos { border-color: var(--spin-a); }
+.atomlabel.spin-neg { border-color: var(--spin-b); }
+.stagetools { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+.stagetools button, .hint {
+  font: 500 12px var(--font-ui); color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 7px;
+}
+.stagetools button { min-width: 32px; height: 30px; padding: 0 9px; cursor: pointer; }
+.stagetools button:hover { border-color: var(--accent); }
+.hint { position: absolute; left: 8px; bottom: 8px; padding: 5px 9px; color: var(--muted); font-weight: 400; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tabs button {
+  font: 500 13.5px var(--font-ui); color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 8px; cursor: pointer; text-align: left;
+}
+.tabs button .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-size: 12px; }
+.tabs button:hover { border-color: var(--accent); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tabs button[aria-pressed="true"] .n { color: var(--accent-ink); opacity: .8; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pane { display: none; flex-direction: column; gap: 12px; }
+.pane.on { display: flex; }
+.pane p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 65ch; }
+.pane h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: .93em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+table.pop { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+table.pop th, table.pop td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+table.pop th { font-weight: 500; color: var(--muted); font-size: 12px; }
+table.pop td.num { text-align: right; }
+table.pop th:last-child { text-align: right; }
+.caption { font-family: var(--font-read); font-size: 14.5px; color: var(--ink); max-width: 78ch; margin: 0; }
+.caption b { font-family: var(--font-ui); font-weight: 600; }
+details { font-size: 13px; color: var(--muted); max-width: 78ch; }
+details summary { cursor: pointer; color: var(--ink); font-weight: 500; width: fit-content; }
+details p { margin: 6px 0 0; }
+.credit { font-size: 12.5px; color: var(--muted); max-width: 78ch; margin: 0; }
+.credit a { color: var(--accent); }
+.nogl { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); }
+@media (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .stagewrap { aspect-ratio: 1 / 1; min-height: 280px; }
+}
+
+/* ---- additions shared by the charge-map figures ---- */
+.tabs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tabs.four button, .tabs.center button { text-align: center; }
+.tabs button small { display: block; font-weight: 400; font-size: 11.5px; opacity: .8; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.readout > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.readout .k { font-size: 12px; color: var(--muted); }
+.readout .v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 19px; }
+.readout .s { font-size: 12px; color: var(--muted); }
+.scale { display: flex; flex-direction: column; gap: 4px; }
+.scale .bar { height: 12px; border-radius: 6px; border: 1px solid var(--line);
+  background: linear-gradient(90deg, rgb(199,41,33), rgb(242,240,230), rgb(33,84,204)); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+.scale .ends span:last-child { text-align: right; }
+.wide { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px 10px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+table.cmp caption { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; }
+table.cmp th, table.cmp td { text-align: right; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); }
+table.cmp th { font-weight: 500; color: var(--muted); font-size: 12px; vertical-align: bottom; }
+table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+table.cmp td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+table.cmp td:first-child { font-family: var(--font-ui); }
+table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+table.cmp tr:last-child td { border-bottom: 0; }
+.moltag { font-family: var(--font-ui); }
+
+.tabs.views { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.tabs.views button { text-align: left; }
+svg.ediag { width: 100%; height: auto; display: block; }
+svg.ediag text { font: 12px var(--font-ui); fill: var(--ink); }
+svg.ediag text.m { fill: var(--muted); }
+svg.ediag .lvl { stroke: var(--ink); stroke-width: 3; }
+svg.ediag .lvlb { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 5 3; }
+svg.ediag .arr { stroke: var(--accent); stroke-width: 1.8; }
+svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
+.diagwrap { border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--paper, transparent); }
+.toggle { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1>Heats of hydrogenation, computed</h1>
+    <span class="where">Live figure for Figure 15.3 and Table 14.1: how much energy conjugation and aromaticity save</span>
+  </header>
+  <div class="body">
+    <div class="stagewrap diagwrap" id="stage" style="aspect-ratio:auto">
+      <svg class="ediag" id="diag" viewBox="0 0 640 430" role="img" aria-label="Energy diagram of heats of hydrogenation"></svg>
+    </div>
+    <div class="side">
+      <div class="tabs views" id="tabs" role="group" aria-label="Choose the comparison"></div>
+      <section class="pane on">
+        <h2 id="vname"></h2>
+        <div class="toggle">
+          <label class="check"><input type="checkbox" id="showbook" checked> <span>Textbook values (dashed)</span></label>
+          <label class="check"><input type="checkbox" id="showcalc" checked> <span>Computed values (solid)</span></label>
+        </div>
+        <p id="vtext"></p>
+      </section>
+    </div>
+  </div>
+  <div class="wide">
+    <table class="cmp" id="cmp">
+      <caption>ΔH°hydrog at 25 °C: textbook beside computed</caption>
+      <thead><tr><th>Compound</th><th>Reaction</th><th>Textbook</th><th>Computed</th><th>Computed − textbook</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="caption"><b>Live figure.</b> Heats of hydrogenation computed from first principles, beside the measured values in the textbook. Each compound and its hydrogenated product were computed separately, and the difference in their enthalpies (with 1 or more H₂) is the heat released. The point of the textbook's Figure 15.3 survives the calculation: benzene releases far less heat than three isolated C=C bonds would.</p>
+  <details class="how"><summary>How this was computed</summary><div id="how"></div></details>
+  <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+  <p class="credit">An original companion figure for Figure 15.3 and Table 14.1 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
+</main>
+<script id="hyd-data" type="application/json">{"views": [{"id": "15.3", "tab": "Figure 15.3", "sub": "benzene's stability", "title": "Cyclohexene, 1,3-cyclohexadiene and benzene", "rows": [{"label": "cyclohexene", "sub": "1 C=C", "rxn": "+ H₂ → cyclohexane", "book": -118, "calc": -104.77906110592045, "expect": null}, {"label": "1,3-cyclohexadiene", "sub": "2 C=C", "rxn": "+ 2 H₂ → cyclohexane", "book": -230, "calc": -203.5765076725322, "expect": -209.5581222118409}, {"label": "benzene", "sub": "as 3 C=C", "rxn": "+ 3 H₂ → cyclohexane", "book": -206, "calc": -156.69804755138574, "expect": -314.33718331776134}], "text": "Computed: hydrogenating cyclohexene releases 105 kJ/mol (textbook 118 kJ/mol). Three isolated C=C bonds would then release 3 × (−105 kJ/mol) = −314 kJ/mol, but benzene releases only 157 kJ/mol: benzene is <b>158 kJ/mol more stable</b> than a cyclohexatriene would be (textbook: about 148 kJ/mol). 1,3-Cyclohexadiene, with ordinary conjugation, is only 6 kJ/mol more stable than two isolated C=C (textbook: 6 kJ/mol). The red dashed lines are the expected values; the red bars show the difference."}, {"id": "14.1", "tab": "Table 14.1", "sub": "conjugated dienes", "title": "Dienes: conjugated vs not (Table 14.1 and Problem 14-1)", "rows": [{"label": "1-butene", "sub": "1 C=C", "rxn": "+ H₂ → butane", "book": -126, "calc": -116.60886237154314, "expect": null}, {"label": "1,4-pentadiene", "sub": "not conjugated", "rxn": "+ 2 H₂ → pentane", "book": -253, "calc": -233.76354431626632, "expect": -233.21772474308628}, {"label": "1,3-butadiene", "sub": "conjugated", "rxn": "+ 2 H₂ → butane", "book": -236, "calc": -214.9375110771617, "expect": -233.21772474308628}, {"label": "allene", "sub": "cumulated", "rxn": "+ 2 H₂ → propane", "book": -298, "calc": -268.42964137533806, "expect": -233.21772474308628}], "text": "Computed: 1,4-pentadiene, whose double bonds are not conjugated, releases 234 kJ/mol, close to twice 1-butene's 117 kJ/mol (233 kJ/mol). Conjugated 1,3-butadiene releases 215 kJ/mol, 18 kJ/mol less than two isolated monosubstituted C=C (textbook: 236 against 252 kJ/mol, 16 kJ/mol). Allene, with cumulated double bonds, releases 268 kJ/mol, more than two isolated C=C: it is less stable (Problem 14-1)."}], "how": "Each compound and each hydrogenation product was optimized at B3LYP/6-31G* in PySCF (geomeTRIC optimizer; for flexible molecules the lowest of up to three RDKit/MMFF starting conformers), its harmonic frequencies computed to give the enthalpy at 298.15 K and 1 atm (unscaled), and its energy recomputed at B3LYP/def2-TZVP. The heat of hydrogenation is the product's enthalpy minus the compound's and the hydrogen's. Each molecule is a single molecule in the gas phase, and the method has errors of its own of several kJ/mol in each reaction, so expect the computed values to differ from the measured ones by about that much; the differences between compounds, which are what the textbook's argument rests on, are more reliable than the absolute values."}</script>
+<script>
+/* When a figure is shown inside another page, tell that page how tall the figure is,
+   so the frame can fit it exactly. Harmless when the figure is opened by itself. */
+(function () {
+  "use strict";
+  if (window.parent === window) return;
+  var last = 0;
+  function post() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (h && h !== last) { last = h; window.parent.postMessage({ type: "live-figure-height", height: h }, "*"); }
+  }
+  if (window.ResizeObserver) new ResizeObserver(post).observe(document.body);
+  window.addEventListener("load", post);
+  post();
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("hyd-data").textContent);
+  function $(id) { return document.getElementById(id); }
+  $("how").innerHTML = D.how;
+  var q = new URLSearchParams(location.search), state = { v: D.views[0].id, book: true, calc: true };
+  if (q.get("view") && D.views.some(function (v) { return v.id === q.get("view"); })) state.v = q.get("view");
+  D.views.forEach(function (v) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-v", v.id); b.innerHTML = v.tab + "<small>" + v.sub + "</small>";
+    b.addEventListener("click", function () { state.v = v.id; update(); }); $("tabs").appendChild(b);
+  });
+  $("showbook").addEventListener("change", function (e) { state.book = e.target.checked; update(); });
+  $("showcalc").addEventListener("change", function (e) { state.calc = e.target.checked; update(); });
+  function M(x) { return String(Math.round(x)).replace("-", "−"); }
+  function draw() {
+    var V = D.views.filter(function (v) { return v.id === state.v; })[0], W = 640, H = 430, top = 40, bot = 380;
+    var all = []; V.rows.forEach(function (r) { all.push(r.book, r.calc); if (r.expect != null) all.push(r.expect); });
+    var lo = Math.min.apply(null, all.filter(function (x) { return x != null; })) * 1.08, Y = function (e) { return top + (bot - top) * e / lo; };
+    var n = V.rows.length, colW = (W - 90) / n, s = "";
+    s += '<line x1="70" x2="' + (W - 10) + '" y1="' + top + '" y2="' + top + '" style="stroke:var(--line)"/><text x="66" y="' + (top + 4) + '" text-anchor="end" class="m">0</text>';
+    for (var t = -50; t >= lo; t -= 50) s += '<line x1="66" x2="70" y1="' + Y(t) + '" y2="' + Y(t) + '" style="stroke:var(--muted)"/><text x="62" y="' + (Y(t) + 4) + '" text-anchor="end" class="m">' + M(t) + "</text>";
+    s += '<text x="14" y="' + ((top + bot) / 2) + '" transform="rotate(-90 14 ' + ((top + bot) / 2) + ')" text-anchor="middle" class="m">ΔH°hydrog (kJ/mol), measured from each compound</text>';
+    V.rows.forEach(function (r, i) {
+      var x0 = 80 + i * colW, x1 = x0 + colW - 18, xm = (x0 + x1) / 2;
+      s += '<line class="lvl" x1="' + x0 + '" x2="' + x1 + '" y1="' + top + '" y2="' + top + '"/>';
+      s += '<text x="' + xm + '" y="' + (top - 22) + '" text-anchor="middle">' + r.label + '</text><text x="' + xm + '" y="' + (top - 8) + '" text-anchor="middle" class="m">' + r.sub + "</text>";
+      if (r.expect != null) s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(r.expect) + '" y2="' + Y(r.expect) + '" style="stroke:#c0392b;stroke-width:1.5;stroke-dasharray:2 3"/><text x="' + x1 + '" y="' + (Y(r.expect) + 14) + '" text-anchor="end" style="fill:#c0392b">expected ' + M(r.expect) + "</text>";
+      if (state.book && r.book != null) s += '<line class="lvlb" x1="' + x0 + '" x2="' + (xm - 3) + '" y1="' + Y(r.book) + '" y2="' + Y(r.book) + '"/><text x="' + (x0 + 2) + '" y="' + (Y(r.book) - 6) + '" class="m">book ' + M(r.book) + "</text>";
+      if (state.calc) s += '<line class="lvl" x1="' + (xm + 3) + '" x2="' + x1 + '" y1="' + Y(r.calc) + '" y2="' + Y(r.calc) + '"/><text x="' + x1 + '" y="' + (Y(r.calc) - 6) + '" text-anchor="end">calc ' + M(r.calc) + "</text>";
+      s += '<line class="arr" x1="' + (xm + 10) + '" x2="' + (xm + 10) + '" y1="' + (top + 3) + '" y2="' + (Y(state.calc ? r.calc : r.book) - 3) + '" marker-end="url(#ah)"/>';
+      if (r.expect != null && state.calc) s += '<line class="gap" x1="' + (x1 + 4) + '" x2="' + (x1 + 4) + '" y1="' + Y(r.calc) + '" y2="' + Y(r.expect) + '"/>';
+    });
+    s = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>' + s;
+    $("diag").innerHTML = s;
+    $("vname").textContent = V.title; $("vtext").innerHTML = V.text;
+    var tb = document.querySelector("#cmp tbody"); tb.innerHTML = "";
+    V.rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + r.label + "</td><td>" + r.rxn + "</td><td>" + (r.book != null ? M(r.book) + " kJ/mol" : "—") + "</td><td>" + M(r.calc) + " kJ/mol</td><td>" + (r.book != null ? (r.calc - r.book >= 0 ? "+" : "−") + Math.abs(Math.round(r.calc - r.book)) + " kJ/mol" : "—") + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+  function update() {
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === state.v)); });
+    draw(); try { parent.postMessage({ liveFigure: "hydrogenation", view: state.v }, "*"); } catch (e) {}
+  }
+  update();
+  window.__fig = { state: state, update: update };
+})();
+</script>
+</body>
+</html>

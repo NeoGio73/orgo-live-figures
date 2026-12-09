@@ -33,7 +33,12 @@ s = s.replace('aria-label="Mind map of infrared spectroscopy"', f'aria-label="Mi
 s = s.replace('"ly-12-ir"', f'"{cfg["store"]}"')
 s = s.replace('<script id="spectra" type="application/json">/*DATA:ir_spectra.json*/</script>\n', "")
 s = s.replace('  var SP = JSON.parse(document.getElementById("spectra").textContent);\n', "")
-s = s.replace('f.title = "Live figure: molecular vibrations and IR spectra, computed";', f'f.title = "Live figure: {cfg["figTitle"]}";')
+s = s.replace('f.title = "Live figure: molecular vibrations and IR spectra, computed";', f'f.title = v.title ? "Live figure: " + v.title : "Live figure: {cfg["figTitle"]}";')
+s = s.replace('figs.push({ part: partId, f: f });', 'figs.push({ part: partId, f: f, main: !v.url });', 1)
+s = s.replace('var g = figs.filter(function (x) { return x.part === partId; }).pop() || figs[figs.length - 1];',
+              'var mains = figs.filter(function (x) { return x.main; }); var g = mains.filter(function (x) { return x.part === partId; }).pop() || mains[mains.length - 1];\n    if (!g) return;', 1)
+# a figure visual may name its own figure: {"type": "figure", "url": "../other/index.html", "param": "set", "view": "14.4", "title": "..."}
+s = s.replace('    f.src = L.figureUrl + "?view=" + (v.view || "");', '    f.src = (v.url || L.figureUrl) + "?" + (v.param || "view") + "=" + encodeURIComponent(v.view || "");', 1)
 # page tools replace the IR tools (energy calculator ... computed spectra)
 s = cut(s, "  // energy of one mole of photons from a wavelength in metres", "  // ================= the live 3D figure =================", js + "\n")
 # the IR practice problems are replaced by the page's makeProblem (in js)

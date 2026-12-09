@@ -368,6 +368,17 @@ footer.ly-credit a { color: var(--accent); }
 
   // ================= spin flip =================
   var GAMMA = { "¹H": 42.577, "¹³C": 10.708, "¹⁹F": 40.078 };   // MHz per tesla
+  function extFigure(v) {   // an embedded live figure: {type: "figure", url, param, view, title, caption}
+    var wrap = el("div"), f = el("iframe", "figframe");
+    f.src = v.url + "?" + (v.param || "view") + "=" + encodeURIComponent(v.view || "");
+    f.title = "Live figure: " + (v.title || ""); f.loading = "lazy"; f.setAttribute("allow", "fullscreen");
+    window.addEventListener("message", function (e) {
+      if (e.source === f.contentWindow && e.data && e.data.type === "live-figure-height") { f.style.height = (e.data.height + 4) + "px"; f.style.minHeight = "0"; }
+    });
+    wrap.appendChild(f);
+    if (v.caption) wrap.appendChild(el("p", "figcap", v.caption));
+    return wrap;
+  }
   function spinTool() {
     var box = el("div", "tool");
     box.appendChild(el("h3", null, "Spin flip: find the resonance"));
@@ -708,7 +719,8 @@ footer.ly-credit a { color: var(--accent); }
       slots.push({ p: p, prose: prose, ex: exslot });
       var gotos = null;
       p.visual.forEach(function (v) {
-        if (v.type === "spinflip") sec.appendChild(spinTool());
+        if (v.type === "figure") sec.appendChild(extFigure(v));
+        else if (v.type === "spinflip") sec.appendChild(spinTool());
         else if (v.type === "equiv") sec.appendChild(equivTool());
         else if (v.type === "ringflip") sec.appendChild(ringTool());
         else if (v.type === "waterfall") sec.appendChild(waterfallTool());

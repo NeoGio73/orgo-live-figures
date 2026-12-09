@@ -390,190 +390,533 @@ footer.ly-credit a { color: var(--accent); }
 </main>
 
 <script id="lesson" type="application/json">{
-"title": "Naming Aromatic Compounds and the Stability of Benzene",
-"section": "15.1–15.2",
-"chapter": "Chapter 15",
-"bookUrl": "https://openstax.org/books/organic-chemistry/pages/15-1-naming-aromatic-compounds",
-"figureUrl": "../aromatic-pi/index.html",
-
-"interests": [
-  {"id": "book", "label": "Textbook examples"},
-  {"id": "sports", "label": "Sports"},
-  {"id": "music", "label": "Music"},
-  {"id": "food", "label": "Food"},
-  {"id": "gaming", "label": "Gaming"},
-  {"id": "health", "label": "Health & medicine"},
-  {"id": "racing", "label": "Cars & racing"}
-],
-
-"parts": [
-{
-  "id": "p1",
-  "short": "Sources and common names",
-  "title": "Where aromatic compounds come from, and their common names",
-  "text": {
+ "title": "Naming Aromatic Compounds and the Stability of Benzene",
+ "section": "15.1–15.2",
+ "chapter": "Chapter 15",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/15-1-naming-aromatic-compounds",
+ "figureUrl": "../aromatic-pi/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Sources and common names",
+   "title": "Where aromatic compounds come from, and their common names",
+   "text": {
     "book": "<p>The word <b>aromatic</b> once meant simply \"fragrant\"; today it describes compounds that contain a benzene-like ring, whatever they smell like. Simple aromatic hydrocarbons come from two main sources. <b>Coal</b> is a complex mixture made mainly of large arrays of benzene-like rings joined together; heating it to about 1000 °C without air breaks it down, and the volatile products, called coal tar, are distilled to give benzene, toluene, xylene (dimethylbenzene), naphthalene and other aromatic compounds. <b>Petroleum</b> contains few aromatic compounds, being mostly alkanes, but aromatics form during refining when alkanes are passed over a catalyst at about 500 °C under high pressure.</p><p>Aromatic compounds carry many common names. IUPAC discourages most of them but still allows some widely used ones (Table 15.1): <b>toluene</b> (methylbenzene, bp 111 °C), <b>phenol</b> (hydroxybenzene, mp 43 °C), <b>aniline</b> (aminobenzene, bp 184 °C), <b>acetophenone</b> (methyl phenyl ketone, mp 21 °C), <b>benzaldehyde</b> (bp 178 °C), <b>benzoic acid</b> (mp 122 °C), <b><i>ortho</i>-xylene</b> (1,2-dimethylbenzene, bp 144 °C) and <b>styrene</b> (ethenylbenzene, bp 145 °C).</p>",
     "plain": "<p>\"Aromatic\" used to mean \"smells nice.\" Now it means \"contains a benzene-type ring,\" whether it smells or not.</p><p>Where they come from:</p><ul><li><b>Coal:</b> heat it to about 1000 °C with no air, collect the vapors (coal tar), and distill out benzene, toluene, xylene, naphthalene…</li><li><b>Petroleum:</b> mostly alkanes, but refining (about 500 °C, high pressure, a catalyst) turns some into aromatics.</li></ul><p>You need to know eight common names that IUPAC still accepts: toluene (–CH<sub>3</sub>), phenol (–OH), aniline (–NH<sub>2</sub>), acetophenone (–COCH<sub>3</sub>), benzaldehyde (–CHO), benzoic acid (–COOH), <i>o</i>-xylene (two –CH<sub>3</sub> side by side) and styrene (–CH=CH<sub>2</sub>). Flip through them below.</p>"
-  },
-  "examples": {
+   },
+   "examples": {
     "sports": "Polystyrene, from styrene, pads bike helmets and protects equipment in shipping.",
     "music": "Old vinyl records and many instrument parts are made from polymers built on styrene and other aromatic monomers.",
     "food": "Benzaldehyde gives almonds and cherry flavoring their smell; vanillin, a substituted benzaldehyde, is vanilla.",
     "gaming": "Phenol-based resins and styrene plastics are in the cases, keycaps and circuit boards of your consoles and controllers.",
     "health": "Aniline was the starting point for the first sulfa drugs, and phenol was the first surgical antiseptic.",
     "racing": "Toluene and xylenes are blended into high-octane racing fuels; they come straight from the refining process in this section."
-  },
-  "visual": [{"type": "table151"}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "table151"
+    }
+   ],
+   "check": {
     "q": "Which common name goes with C₆H₅–OH?",
     "options": [
-      {"t": "Phenol", "ok": true, "fb": "Right. Benzene with an –OH group."},
-      {"t": "Aniline", "ok": false, "fb": "Not quite. Aniline is C₆H₅–NH₂."},
-      {"t": "Toluene", "ok": false, "fb": "Not quite. Toluene is C₆H₅–CH₃."}
+     {
+      "t": "Phenol",
+      "ok": true,
+      "fb": "Right. Benzene with an –OH group."
+     },
+     {
+      "t": "Aniline",
+      "ok": false,
+      "fb": "Not quite. Aniline is C₆H₅–NH₂."
+     },
+     {
+      "t": "Toluene",
+      "ok": false,
+      "fb": "Not quite. Toluene is C₆H₅–CH₃."
+     }
     ]
-  }
-},
-{
-  "id": "p2",
-  "short": "Naming substituted benzenes",
-  "title": "Naming substituted benzenes",
-  "text": {
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Naming substituted benzenes",
+   "title": "Naming substituted benzenes",
+   "text": {
     "book": "<p>Monosubstituted benzenes are named systematically with <i>benzene</i> as the parent: bromobenzene, nitrobenzene, propylbenzene. Alkyl-substituted benzenes are called <b>arenes</b>. If the alkyl group has six or fewer carbons, the compound is named as an alkyl-substituted benzene (isopropylbenzene); if it has more than six, it is named as a phenyl-substituted alkane (2-phenylheptane). The benzene ring as a substituent is the <b>phenyl</b> group, C<sub>6</sub>H<sub>5</sub>– (abbreviated Ph or Φ), and C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>– is the <b>benzyl</b> group.</p><p>Disubstituted benzenes are named with the prefixes <b><i>ortho</i></b> (<i>o</i>, 1,2), <b><i>meta</i></b> (<i>m</i>, 1,3) and <b><i>para</i></b> (<i>p</i>, 1,4): <i>o</i>-dichlorobenzene, <i>m</i>-dimethylbenzene, <i>p</i>-chlorobenzaldehyde. Bromination of toluene, for example, gives <i>p</i>-bromotoluene.</p><p>With three or more substituents, choose a point of attachment as C1 and number so the second substituent gets the lowest possible number; if that still ties, lower the third substituent's number, and so on. List the substituents alphabetically: 4-bromo-1,2-dimethylbenzene, 2,5-dimethylphenol, 2,4,6-trinitrotoluene (TNT). Any of the monosubstituted compounds of Table 15.1 can serve as the parent, with its principal group on C1.</p>",
     "plain": "<p><b>One group:</b> name it + \"benzene\": bromobenzene, nitrobenzene, propylbenzene. (Or use an accepted common name: toluene, phenol…)</p><p><b>Big alkyl group?</b> 6 or fewer carbons: alkylbenzene. 7 or more: the ring becomes a substituent called <b>phenyl</b>, as in 2-phenylheptane. Don't mix up phenyl (C<sub>6</sub>H<sub>5</sub>–) with <b>benzyl</b> (C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>–).</p><p><b>Two groups:</b> <i>ortho</i> = next to each other (1,2), <i>meta</i> = one apart (1,3), <i>para</i> = across the ring (1,4).</p><p><b>Three or more:</b> number the ring to give the lowest numbers, list groups in alphabetical order, and if a common-name parent (phenol, toluene…) is present, its group is C1. Build some names in the tool below.</p>"
-  },
-  "examples": {
+   },
+   "examples": {
     "sports": "TNT, 2,4,6-trinitrotoluene, is named on the same rules: toluene parent, methyl on C1, three nitro groups numbered as low as possible.",
     "music": "Ortho, meta, para are like notes one, two or three steps apart around a circle of six.",
     "food": "Vanillin is a substituted benzaldehyde: the aldehyde carbon sets C1, and the other groups are numbered from it.",
     "gaming": "Ortho, meta, para are like neighbors, next-door-but-one, and directly across the table in a six-seat game.",
     "health": "Acetaminophen is named as an N-(4-hydroxyphenyl)acetamide: a para-substituted ring, which you can read straight from the name.",
     "racing": "Xylenes in fuel come as ortho, meta and para isomers: same formula, different positions of the two methyl groups."
-  },
-  "visual": [{"type": "namer"}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "namer"
+    }
+   ],
+   "check": {
     "q": "In m-chloroaniline, the Cl and NH₂ groups are:",
     "options": [
-      {"t": "1,3 (one carbon between them)", "ok": true, "fb": "Right. Meta = 1,3."},
-      {"t": "1,2 (next to each other)", "ok": false, "fb": "Not quite. That's ortho."},
-      {"t": "1,4 (across the ring)", "ok": false, "fb": "Not quite. That's para."}
+     {
+      "t": "1,3 (one carbon between them)",
+      "ok": true,
+      "fb": "Right. Meta = 1,3."
+     },
+     {
+      "t": "1,2 (next to each other)",
+      "ok": false,
+      "fb": "Not quite. That's ortho."
+     },
+     {
+      "t": "1,4 (across the ring)",
+      "ok": false,
+      "fb": "Not quite. That's para."
+     }
     ]
-  }
-},
-{
-  "id": "p3",
-  "short": "Benzene's stability",
-  "title": "Benzene is unusually stable",
-  "text": {
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Benzene's stability",
+   "title": "Benzene is unusually stable",
+   "text": {
     "book": "<p>Benzene, C<sub>6</sub>H<sub>6</sub>, has six fewer hydrogens than cyclohexane and looks highly unsaturated, yet it is much less reactive than an alkene. Cyclohexene adds Br<sub>2</sub> rapidly to give 1,2-dibromocyclohexane; benzene reacts with Br<sub>2</sub> only slowly and only with an iron catalyst, and gives a <i>substitution</i> product, bromobenzene, with loss of HBr.</p><p>Heats of hydrogenation measure the stability. Cyclohexene, with one double bond, releases 118 kJ/mol (28.2 kcal/mol). 1,3-Cyclohexadiene, a conjugated diene, releases 230 kJ/mol (55.0 kcal/mol), a little less than twice that. A hypothetical \"cyclohexatriene\" with three isolated double bonds should release about 3 × 118 = 354 kJ/mol, but benzene releases only 206 kJ/mol. Benzene is therefore about 148 kJ/mol (35.4 kcal/mol), or roughly 150 kJ/mol, more stable than expected.</p><p>Its structure is just as distinctive. All six C–C bonds are 139 pm long, between a C–C single bond (154 pm) and a C=C double bond (134 pm). The ring is a flat, regular hexagon with 120° bond angles, and each carbon is sp<sup>2</sup>-hybridized with a p orbital perpendicular to the ring. The electrostatic potential map shows the same electron density in all six bonds. Benzene is a resonance hybrid of two equivalent forms in which each bond is, on average, 1.5 bonds.</p>",
     "plain": "<p>Benzene looks like it has three C=C double bonds, but it doesn't act like it:</p><ul><li>Alkenes grab Br<sub>2</sub> instantly. Benzene needs an iron catalyst, reacts slowly, and swaps H for Br (substitution) instead of adding.</li><li><b>Heat test:</b> one C=C releases 118 kJ/mol on hydrogenation. Three should release about 354 kJ/mol. Benzene releases only 206 kJ/mol. It's about <b>150 kJ/mol more stable</b> than three ordinary double bonds.</li><li><b>Bond lengths:</b> all six are 139 pm, right between single (154 pm) and double (134 pm). No short and long bonds: every bond is the same.</li></ul><p>The two Kekulé drawings are just the two resonance forms; the real benzene is the blend, with each bond \"one and a half.\" Run the numbers in the tool below.</p>"
-  },
-  "examples": {
+   },
+   "examples": {
     "sports": "Benzene is the team that doesn't take the bait: alkenes react with Br₂ instantly, benzene holds its ground and only reacts with a catalyst.",
     "music": "Six identical bonds, like six equally tuned strings: no short or long bonds, all 139 pm.",
     "food": "Spread six slices of cheese evenly over a pizza instead of three double stacks: benzene's electrons are spread evenly over all six bonds.",
     "gaming": "150 kJ/mol of 'shield': benzene sits that much lower in energy than three ordinary double bonds.",
     "health": "Benzene's stability means many drug rings pass through the body intact; enzymes need special machinery to break them open.",
     "racing": "Aromatic fuel components resist breaking apart early, which is part of why they raise a fuel's octane rating."
-  },
-  "visual": [{"type": "hydrog15"}, {"type": "bonds15"}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "hydrog15"
+    },
+    {
+     "type": "figure",
+     "url": "../hydrogenation/index.html",
+     "param": "view",
+     "view": "15.3",
+     "title": "heats of hydrogenation, computed",
+     "caption": "Figure 15.3 computed: the heats of hydrogenation of cyclohexene, 1,3-cyclohexadiene and benzene."
+    },
+    {
+     "type": "bonds15"
+    }
+   ],
+   "check": {
     "q": "Benzene's C–C bonds are all 139 pm. This shows that:",
     "options": [
-      {"t": "All six bonds are equivalent, between single and double", "ok": true, "fb": "Right. Each is, on average, one and a half bonds."},
-      {"t": "Benzene has three short and three long bonds", "ok": false, "fb": "Not quite. That's what a single Kekulé structure would predict, and it's not observed."},
-      {"t": "Benzene has only single bonds", "ok": false, "fb": "Not quite. A C–C single bond is 154 pm."}
+     {
+      "t": "All six bonds are equivalent, between single and double",
+      "ok": true,
+      "fb": "Right. Each is, on average, one and a half bonds."
+     },
+     {
+      "t": "Benzene has three short and three long bonds",
+      "ok": false,
+      "fb": "Not quite. That's what a single Kekulé structure would predict, and it's not observed."
+     },
+     {
+      "t": "Benzene has only single bonds",
+      "ok": false,
+      "fb": "Not quite. A C–C single bond is 154 pm."
+     }
     ]
-  }
-},
-{
-  "id": "p4",
-  "short": "Benzene's π orbitals",
-  "title": "The molecular orbital picture of benzene",
-  "text": {
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Benzene's π orbitals",
+   "title": "The molecular orbital picture of benzene",
+   "text": {
     "book": "<p>Molecular orbital theory explains benzene's stability. Six p atomic orbitals combine into six π molecular orbitals. Three are bonding (ψ<sub>1</sub>, ψ<sub>2</sub>, ψ<sub>3</sub>) and three are antibonding (ψ<sub>4</sub>*, ψ<sub>5</sub>*, ψ<sub>6</sub>*). ψ<sub>2</sub> and ψ<sub>3</sub> have the same energy and are said to be <b>degenerate</b>, as are ψ<sub>4</sub>* and ψ<sub>5</sub>*. ψ<sub>3</sub> and ψ<sub>4</sub>* have nodes passing through two of the ring carbons, so there is no π electron density on those carbons. The six π electrons fill the three bonding orbitals, giving a closed-shell arrangement that is fully delocalized around the ring.</p><p>A circle drawn inside the ring is sometimes used to show this equivalence of the bonds, but it doesn't show how many π electrons there are, so line-bond (Kekulé) structures are used for counting electrons and following reactions.</p>",
     "plain": "<p>Six p orbitals → six π molecular orbitals:</p><ul><li><b>3 bonding</b>, all filled: ψ<sub>1</sub> (lowest, no nodes) and a matched pair, ψ<sub>2</sub> and ψ<sub>3</sub>, at the same energy (<b>degenerate</b>).</li><li><b>3 antibonding</b>, all empty: a matched pair ψ<sub>4</sub>* and ψ<sub>5</sub>*, and ψ<sub>6</sub>* at the top.</li></ul><p>The 6 π electrons exactly fill the three bonding orbitals: nothing half-full, nothing in antibonding orbitals. That \"perfect fill\" is why benzene is so stable, and it's the idea behind the 4<i>n</i> + 2 rule in the next section. Rotate the computed orbitals in the live figure below.</p>"
-  },
-  "examples": {
+   },
+   "examples": {
     "sports": "A full roster with no one on the bench: six π electrons exactly fill the three bonding orbitals.",
     "music": "A chord where every voice is in tune: three bonding orbitals, each holding a pair of electrons.",
     "food": "An egg carton where the bottom row is full and the top row is empty: filled bonding, empty antibonding.",
     "gaming": "Two orbitals with the same energy are like two equal-level characters: degenerate pairs ψ₂/ψ₃ and ψ₄*/ψ₅*.",
     "health": "The same closed-shell π arrangement makes the rings of DNA bases and many drugs flat and stable enough to stack.",
     "racing": "A perfectly balanced car: six electrons spread evenly over six atoms, with nothing left over in high-energy orbitals."
-  },
-  "visual": [{"type": "figure", "view": "benzene", "caption": "Computed π orbitals of benzene (B3LYP/6-31G*). Pick ψ₂ and ψ₃ to see a degenerate pair; ψ₃ has a node through two carbons."}, {"type": "drill", "kinds": ["common", "omp", "name", "stability"], "title": "Practice: aromatic names and benzene"}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "benzene",
+     "caption": "Computed π orbitals of benzene (B3LYP/6-31G*). Pick ψ₂ and ψ₃ to see a degenerate pair; ψ₃ has a node through two carbons."
+    },
+    {
+     "type": "figure",
+     "url": "../charge-maps/index.html",
+     "param": "set",
+     "view": "15.4",
+     "title": "charge maps, computed",
+     "caption": "Figure 15.4a computed: benzene's charge map."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "common",
+      "omp",
+      "name",
+      "stability"
+     ],
+     "title": "Practice: aromatic names and benzene"
+    }
+   ],
+   "check": {
     "q": "How many of benzene's six π MOs are filled?",
     "options": [
-      {"t": "Three: the bonding orbitals ψ₁, ψ₂ and ψ₃", "ok": true, "fb": "Right. Six electrons, two per orbital."},
-      {"t": "Six", "ok": false, "fb": "Not quite. Six electrons fill only three orbitals."},
-      {"t": "Two", "ok": false, "fb": "Not quite. That would hold only four electrons."}
+     {
+      "t": "Three: the bonding orbitals ψ₁, ψ₂ and ψ₃",
+      "ok": true,
+      "fb": "Right. Six electrons, two per orbital."
+     },
+     {
+      "t": "Six",
+      "ok": false,
+      "fb": "Not quite. Six electrons fill only three orbitals."
+     },
+     {
+      "t": "Two",
+      "ok": false,
+      "fb": "Not quite. That would hold only four electrons."
+     }
     ]
+   }
   }
-}
-],
-
-"quiz": [
-  {"q": "Heating coal to about 1000 °C without air gives volatile products called:", "options": ["coal tar", "naphtha", "coke", "natural gas"], "a": 0, "why": "Coal tar is distilled to give benzene, toluene, xylene and naphthalene.", "part": "p1"},
-  {"q": "Which name goes with C₆H₅–CHO?", "options": ["benzaldehyde", "benzoic acid", "acetophenone", "phenol"], "a": 0, "why": "Table 15.1.", "part": "p1"},
-  {"q": "C₆H₅–CH₂– is the:", "options": ["benzyl group", "phenyl group", "tolyl group", "vinyl group"], "a": 0, "why": "Phenyl is C₆H₅–; benzyl has the extra CH₂.", "part": "p2"},
-  {"q": "A benzene ring with a seven-carbon chain is named as:", "options": ["a phenyl-substituted alkane", "an alkylbenzene", "a benzyl alkane", "a xylene"], "a": 0, "why": "More than six carbons in the alkyl group: phenylalkane, e.g. 2-phenylheptane.", "part": "p2"},
-  {"q": "Para means the two substituents are at:", "options": ["1,4", "1,2", "1,3", "1,5"], "a": 0, "why": "Across the ring.", "part": "p2"},
-  {"q": "TNT is:", "options": ["2,4,6-trinitrotoluene", "1,3,5-trinitrobenzene", "2,4,6-trinitrophenol", "3,4,5-trinitrotoluene"], "a": 0, "why": "Toluene parent, methyl on C1.", "part": "p2"},
-  {"q": "Benzene reacts with Br₂ and an iron catalyst to give:", "options": ["bromobenzene + HBr (substitution)", "1,2-dibromocyclohexa-3,5-diene (addition)", "no reaction", "hexabromocyclohexane"], "a": 0, "why": "Aromatic rings substitute rather than add.", "part": "p3"},
-  {"q": "Benzene's ΔH°hydrog is −206 kJ/mol; three isolated C=C would give about −354 kJ/mol. Benzene is about how much more stable?", "options": ["150 kJ/mol", "354 kJ/mol", "206 kJ/mol", "16 kJ/mol"], "a": 0, "why": "354 − 206 = 148 kJ/mol, about 150.", "part": "p3"},
-  {"q": "Benzene's C–C bond length is:", "options": ["139 pm", "154 pm", "134 pm", "120 pm"], "a": 0, "why": "Between single (154 pm) and double (134 pm).", "part": "p3"},
-  {"q": "Benzene's bond angles are:", "options": ["120°", "109.5°", "90°", "180°"], "a": 0, "why": "A regular planar hexagon of sp² carbons.", "part": "p3"},
-  {"q": "Which pair of benzene π MOs is degenerate?", "options": ["ψ₂ and ψ₃", "ψ₁ and ψ₂", "ψ₃ and ψ₄*", "ψ₁ and ψ₆*"], "a": 0, "why": "Also ψ₄* and ψ₅*.", "part": "p4"},
-  {"q": "Benzene's six π electrons occupy:", "options": ["the three bonding MOs", "all six MOs, one each", "ψ₁ only", "the three antibonding MOs"], "a": 0, "why": "Two per orbital in ψ₁–ψ₃.", "part": "p4"}
-],
-
-"slides": [
-  {"title": "Sources", "body": "Coal tar (coal heated to about {{1000}} °C) and refined {{petroleum}}.", "say": "Aromatic compounds come from coal tar and from refined petroleum."},
-  {"title": "Common names", "body": "Toluene, phenol, {{aniline}}, acetophenone, benzaldehyde, benzoic acid, o-xylene, {{styrene}}.", "say": "Eight common names are still allowed."},
-  {"title": "o, m, p", "body": "Ortho = 1,{{2}}; meta = 1,{{3}}; para = 1,{{4}}.", "say": "Ortho is one-two, meta is one-three, para is one-four."},
-  {"title": "Phenyl or benzyl", "body": "Phenyl: C₆H₅–. {{Benzyl}}: C₆H₅CH₂–.", "say": "Phenyl is the ring itself; benzyl has an extra CH two."},
-  {"title": "Unreactive", "body": "Benzene + Br₂ + Fe catalyst gives {{substitution}}, not addition.", "say": "Benzene gives substitution, not addition."},
-  {"title": "Extra stability", "body": "Expected about −354 kJ/mol; observed −206: about {{150}} kJ/mol more stable.", "say": "Benzene is about one hundred fifty kilojoules per mole more stable than expected."},
-  {"title": "Equal bonds", "body": "All C–C bonds {{139}} pm: between single (154 pm) and double (134 pm).", "say": "All six bonds are one thirty-nine picometers."},
-  {"title": "π MOs", "body": "6 π MOs: 3 bonding (filled), 3 antibonding (empty); ψ₂/ψ₃ are {{degenerate}}.", "say": "Benzene's six pi electrons fill three bonding orbitals; psi two and psi three are degenerate."}
-],
-
-"dialogue": [
-  {"who": "S", "text": "Why are these called aromatic if many of them don't smell?"},
-  {"who": "T", "text": "Historical accident. The first ones studied were fragrant. Today aromatic means it has a benzene-like ring."},
-  {"who": "S", "text": "There are so many names. Which do I need?"},
-  {"who": "T", "text": "Eight common ones: toluene, phenol, aniline, acetophenone, benzaldehyde, benzoic acid, ortho-xylene and styrene. Then ortho, meta and para for two groups, and numbers for three or more."},
-  {"who": "S", "text": "And benzene looks like it has three double bonds. Why doesn't it react like an alkene?"},
-  {"who": "T", "text": "Because it's much more stable. Hydrogenating it releases two hundred six kilojoules per mole. Three ordinary double bonds would release about three fifty-four. Benzene is about one fifty lower in energy than that."},
-  {"who": "S", "text": "So the two Kekulé structures are wrong?"},
-  {"who": "T", "text": "Each one alone is wrong. All six bonds are one thirty-nine picometers, halfway between single and double. The real molecule is the resonance hybrid."},
-  {"who": "S", "text": "How do the orbitals explain it?"},
-  {"who": "T", "text": "Six p orbitals make six pi orbitals: three bonding, three antibonding. Six electrons fill the three bonding ones exactly. A closed shell. That's the key to aromaticity."}
-],
-
-"mindmap": {
-  "label": "Benzene", "part": "p1",
+ ],
+ "quiz": [
+  {
+   "q": "Heating coal to about 1000 °C without air gives volatile products called:",
+   "options": [
+    "coal tar",
+    "naphtha",
+    "coke",
+    "natural gas"
+   ],
+   "a": 0,
+   "why": "Coal tar is distilled to give benzene, toluene, xylene and naphthalene.",
+   "part": "p1"
+  },
+  {
+   "q": "Which name goes with C₆H₅–CHO?",
+   "options": [
+    "benzaldehyde",
+    "benzoic acid",
+    "acetophenone",
+    "phenol"
+   ],
+   "a": 0,
+   "why": "Table 15.1.",
+   "part": "p1"
+  },
+  {
+   "q": "C₆H₅–CH₂– is the:",
+   "options": [
+    "benzyl group",
+    "phenyl group",
+    "tolyl group",
+    "vinyl group"
+   ],
+   "a": 0,
+   "why": "Phenyl is C₆H₅–; benzyl has the extra CH₂.",
+   "part": "p2"
+  },
+  {
+   "q": "A benzene ring with a seven-carbon chain is named as:",
+   "options": [
+    "a phenyl-substituted alkane",
+    "an alkylbenzene",
+    "a benzyl alkane",
+    "a xylene"
+   ],
+   "a": 0,
+   "why": "More than six carbons in the alkyl group: phenylalkane, e.g. 2-phenylheptane.",
+   "part": "p2"
+  },
+  {
+   "q": "Para means the two substituents are at:",
+   "options": [
+    "1,4",
+    "1,2",
+    "1,3",
+    "1,5"
+   ],
+   "a": 0,
+   "why": "Across the ring.",
+   "part": "p2"
+  },
+  {
+   "q": "TNT is:",
+   "options": [
+    "2,4,6-trinitrotoluene",
+    "1,3,5-trinitrobenzene",
+    "2,4,6-trinitrophenol",
+    "3,4,5-trinitrotoluene"
+   ],
+   "a": 0,
+   "why": "Toluene parent, methyl on C1.",
+   "part": "p2"
+  },
+  {
+   "q": "Benzene reacts with Br₂ and an iron catalyst to give:",
+   "options": [
+    "bromobenzene + HBr (substitution)",
+    "1,2-dibromocyclohexa-3,5-diene (addition)",
+    "no reaction",
+    "hexabromocyclohexane"
+   ],
+   "a": 0,
+   "why": "Aromatic rings substitute rather than add.",
+   "part": "p3"
+  },
+  {
+   "q": "Benzene's ΔH°hydrog is −206 kJ/mol; three isolated C=C would give about −354 kJ/mol. Benzene is about how much more stable?",
+   "options": [
+    "150 kJ/mol",
+    "354 kJ/mol",
+    "206 kJ/mol",
+    "16 kJ/mol"
+   ],
+   "a": 0,
+   "why": "354 − 206 = 148 kJ/mol, about 150.",
+   "part": "p3"
+  },
+  {
+   "q": "Benzene's C–C bond length is:",
+   "options": [
+    "139 pm",
+    "154 pm",
+    "134 pm",
+    "120 pm"
+   ],
+   "a": 0,
+   "why": "Between single (154 pm) and double (134 pm).",
+   "part": "p3"
+  },
+  {
+   "q": "Benzene's bond angles are:",
+   "options": [
+    "120°",
+    "109.5°",
+    "90°",
+    "180°"
+   ],
+   "a": 0,
+   "why": "A regular planar hexagon of sp² carbons.",
+   "part": "p3"
+  },
+  {
+   "q": "Which pair of benzene π MOs is degenerate?",
+   "options": [
+    "ψ₂ and ψ₃",
+    "ψ₁ and ψ₂",
+    "ψ₃ and ψ₄*",
+    "ψ₁ and ψ₆*"
+   ],
+   "a": 0,
+   "why": "Also ψ₄* and ψ₅*.",
+   "part": "p4"
+  },
+  {
+   "q": "Benzene's six π electrons occupy:",
+   "options": [
+    "the three bonding MOs",
+    "all six MOs, one each",
+    "ψ₁ only",
+    "the three antibonding MOs"
+   ],
+   "a": 0,
+   "why": "Two per orbital in ψ₁–ψ₃.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Sources",
+   "body": "Coal tar (coal heated to about {{1000}} °C) and refined {{petroleum}}.",
+   "say": "Aromatic compounds come from coal tar and from refined petroleum."
+  },
+  {
+   "title": "Common names",
+   "body": "Toluene, phenol, {{aniline}}, acetophenone, benzaldehyde, benzoic acid, o-xylene, {{styrene}}.",
+   "say": "Eight common names are still allowed."
+  },
+  {
+   "title": "o, m, p",
+   "body": "Ortho = 1,{{2}}; meta = 1,{{3}}; para = 1,{{4}}.",
+   "say": "Ortho is one-two, meta is one-three, para is one-four."
+  },
+  {
+   "title": "Phenyl or benzyl",
+   "body": "Phenyl: C₆H₅–. {{Benzyl}}: C₆H₅CH₂–.",
+   "say": "Phenyl is the ring itself; benzyl has an extra CH two."
+  },
+  {
+   "title": "Unreactive",
+   "body": "Benzene + Br₂ + Fe catalyst gives {{substitution}}, not addition.",
+   "say": "Benzene gives substitution, not addition."
+  },
+  {
+   "title": "Extra stability",
+   "body": "Expected about −354 kJ/mol; observed −206: about {{150}} kJ/mol more stable.",
+   "say": "Benzene is about one hundred fifty kilojoules per mole more stable than expected."
+  },
+  {
+   "title": "Equal bonds",
+   "body": "All C–C bonds {{139}} pm: between single (154 pm) and double (134 pm).",
+   "say": "All six bonds are one thirty-nine picometers."
+  },
+  {
+   "title": "π MOs",
+   "body": "6 π MOs: 3 bonding (filled), 3 antibonding (empty); ψ₂/ψ₃ are {{degenerate}}.",
+   "say": "Benzene's six pi electrons fill three bonding orbitals; psi two and psi three are degenerate."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why are these called aromatic if many of them don't smell?"
+  },
+  {
+   "who": "T",
+   "text": "Historical accident. The first ones studied were fragrant. Today aromatic means it has a benzene-like ring."
+  },
+  {
+   "who": "S",
+   "text": "There are so many names. Which do I need?"
+  },
+  {
+   "who": "T",
+   "text": "Eight common ones: toluene, phenol, aniline, acetophenone, benzaldehyde, benzoic acid, ortho-xylene and styrene. Then ortho, meta and para for two groups, and numbers for three or more."
+  },
+  {
+   "who": "S",
+   "text": "And benzene looks like it has three double bonds. Why doesn't it react like an alkene?"
+  },
+  {
+   "who": "T",
+   "text": "Because it's much more stable. Hydrogenating it releases two hundred six kilojoules per mole. Three ordinary double bonds would release about three fifty-four. Benzene is about one fifty lower in energy than that."
+  },
+  {
+   "who": "S",
+   "text": "So the two Kekulé structures are wrong?"
+  },
+  {
+   "who": "T",
+   "text": "Each one alone is wrong. All six bonds are one thirty-nine picometers, halfway between single and double. The real molecule is the resonance hybrid."
+  },
+  {
+   "who": "S",
+   "text": "How do the orbitals explain it?"
+  },
+  {
+   "who": "T",
+   "text": "Six p orbitals make six pi orbitals: three bonding, three antibonding. Six electrons fill the three bonding ones exactly. A closed shell. That's the key to aromaticity."
+  }
+ ],
+ "mindmap": {
+  "label": "Benzene",
+  "part": "p1",
   "children": [
-    {"label": "Names", "part": "p2", "children": [
-      {"label": "8 common names", "part": "p1"},
-      {"label": "o, m, p", "part": "p2"},
-      {"label": "Phenyl vs benzyl", "part": "p2"},
-      {"label": "Lowest locants, alphabetical", "part": "p2"}
-    ]},
-    {"label": "Stability", "part": "p3", "children": [
-      {"label": "Substitution, not addition", "part": "p3"},
-      {"label": "≈150 kJ/mol extra", "part": "p3"},
-      {"label": "All bonds 139 pm", "part": "p3"}
-    ]},
-    {"label": "π MOs", "part": "p4", "children": [
-      {"label": "3 bonding, filled", "part": "p4"},
-      {"label": "Degenerate pairs", "part": "p4"}
-    ]}
+   {
+    "label": "Names",
+    "part": "p2",
+    "children": [
+     {
+      "label": "8 common names",
+      "part": "p1"
+     },
+     {
+      "label": "o, m, p",
+      "part": "p2"
+     },
+     {
+      "label": "Phenyl vs benzyl",
+      "part": "p2"
+     },
+     {
+      "label": "Lowest locants, alphabetical",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Stability",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Substitution, not addition",
+      "part": "p3"
+     },
+     {
+      "label": "≈150 kJ/mol extra",
+      "part": "p3"
+     },
+     {
+      "label": "All bonds 139 pm",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "π MOs",
+    "part": "p4",
+    "children": [
+     {
+      "label": "3 bonding, filled",
+      "part": "p4"
+     },
+     {
+      "label": "Degenerate pairs",
+      "part": "p4"
+     }
+    ]
+   }
   ]
-}
-}
-</script>
+ }
+}</script>
 <script id="structs" type="application/json">{"table": {"toluene": {"name": "toluene", "sys": "methylbenzene", "prop": "bp 111 \u00b0C", "formula": "C7H8", "svg": "<svg role=\"img\" aria-label=\"toluene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='111px' height='64px' viewBox='0 0 111 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 96.9,31.7 L 69.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 69.2,31.7 L 55.3,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 64.4,31.7 L 52.9,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 55.3,55.7 L 27.6,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 27.6,55.7 L 13.8,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 30.0,51.5 L 18.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 13.8,31.7 L 27.6,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 27.6,7.7 L 55.3,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 30.0,11.8 L 52.9,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-1' d='M 55.3,7.7 L 69.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 56.0,54.5 L 55.3,55.7 L 53.9,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 29.0,55.7 L 27.6,55.7 L 26.9,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 14.4,32.9 L 13.8,31.7 L 14.4,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 26.9,8.9 L 27.6,7.7 L 29.0,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 53.9,7.7 L 55.3,7.7 L 56.0,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "phenol": {"name": "phenol", "sys": "hydroxybenzene", "prop": "mp 43 \u00b0C", "formula": "C6H6O", "svg": "<svg role=\"img\" aria-label=\"phenol\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='126px' height='64px' viewBox='0 0 126 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 91.8,31.7 L 69.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 69.6,31.7 L 55.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 64.8,31.7 L 53.3,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 55.7,55.7 L 28.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 28.0,55.7 L 14.1,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 30.4,51.5 L 18.9,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 14.1,31.7 L 28.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 28.0,7.7 L 55.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 30.4,11.8 L 53.3,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-1' d='M 55.7,7.7 L 69.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 56.4,54.5 L 55.7,55.7 L 54.3,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 29.4,55.7 L 28.0,55.7 L 27.3,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 14.8,32.9 L 14.1,31.7 L 14.8,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 27.3,8.9 L 28.0,7.7 L 29.4,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 54.3,7.7 L 55.7,7.7 L 56.4,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 92.7 31.7\nQ 92.7 29.3, 93.9 28.0\nQ 95.1 26.7, 97.3 26.7\nQ 99.5 26.7, 100.6 28.0\nQ 101.8 29.3, 101.8 31.7\nQ 101.8 34.1, 100.6 35.5\nQ 99.4 36.8, 97.3 36.8\nQ 95.1 36.8, 93.9 35.5\nQ 92.7 34.1, 92.7 31.7\nM 97.3 35.7\nQ 98.8 35.7, 99.6 34.7\nQ 100.4 33.7, 100.4 31.7\nQ 100.4 29.8, 99.6 28.8\nQ 98.8 27.8, 97.3 27.8\nQ 95.8 27.8, 94.9 28.8\nQ 94.1 29.7, 94.1 31.7\nQ 94.1 33.7, 94.9 34.7\nQ 95.8 35.7, 97.3 35.7\n' fill='currentColor'/>\n<path class='atom-0' d='M 103.4 26.8\nL 104.7 26.8\nL 104.7 31.0\nL 109.8 31.0\nL 109.8 26.8\nL 111.1 26.8\nL 111.1 36.7\nL 109.8 36.7\nL 109.8 32.1\nL 104.7 32.1\nL 104.7 36.7\nL 103.4 36.7\nL 103.4 26.8\n' fill='currentColor'/>\n</svg>\n"}, "aniline": {"name": "aniline", "sys": "aminobenzene", "prop": "bp 184 \u00b0C", "formula": "C6H7N", "svg": "<svg role=\"img\" aria-label=\"aniline\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='132px' height='64px' viewBox='0 0 132 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 92.9,31.7 L 69.8,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 69.8,31.7 L 56.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 65.0,31.7 L 53.6,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 56.0,55.7 L 28.3,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 28.3,55.7 L 14.4,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 30.7,51.5 L 19.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 14.4,31.7 L 28.3,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 28.3,7.7 L 56.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 30.7,11.8 L 53.6,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-1' d='M 56.0,7.7 L 69.8,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 56.7,54.5 L 56.0,55.7 L 54.6,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 29.6,55.7 L 28.3,55.7 L 27.6,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 15.1,32.9 L 14.4,31.7 L 15.1,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 27.6,8.9 L 28.3,7.7 L 29.6,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 54.6,7.7 L 56.0,7.7 L 56.7,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 95.3 26.7\nL 98.6 32.0\nQ 98.9 32.5, 99.4 33.4\nQ 100.0 34.4, 100.0 34.4\nL 100.0 26.7\nL 101.3 26.7\nL 101.3 36.6\nL 99.9 36.6\nL 96.5 30.9\nQ 96.0 30.2, 95.6 29.5\nQ 95.2 28.7, 95.1 28.4\nL 95.1 36.6\nL 93.8 36.6\nL 93.8 26.7\nL 95.3 26.7\n' fill='currentColor'/>\n<path class='atom-0' d='M 103.2 26.7\nL 104.5 26.7\nL 104.5 30.9\nL 109.6 30.9\nL 109.6 26.7\nL 110.9 26.7\nL 110.9 36.6\nL 109.6 36.6\nL 109.6 32.1\nL 104.5 32.1\nL 104.5 36.6\nL 103.2 36.6\nL 103.2 26.7\n' fill='currentColor'/>\n<path class='atom-0' d='M 112.9 36.3\nQ 113.1 35.7, 113.7 35.3\nQ 114.3 35.0, 115.1 35.0\nQ 116.1 35.0, 116.6 35.5\nQ 117.2 36.0, 117.2 37.0\nQ 117.2 38.0, 116.4 38.9\nQ 115.7 39.8, 114.3 40.9\nL 117.3 40.9\nL 117.3 41.6\nL 112.9 41.6\nL 112.9 41.0\nQ 114.1 40.1, 114.8 39.5\nQ 115.5 38.8, 115.9 38.2\nQ 116.2 37.6, 116.2 37.0\nQ 116.2 36.4, 115.9 36.1\nQ 115.6 35.7, 115.1 35.7\nQ 114.5 35.7, 114.2 35.9\nQ 113.8 36.1, 113.6 36.6\nL 112.9 36.3\n' fill='currentColor'/>\n</svg>\n"}, "acetophenone": {"name": "acetophenone", "sys": "methyl phenyl ketone", "prop": "mp 21 \u00b0C", "formula": "C8H8O", "svg": "<svg role=\"img\" aria-label=\"acetophenone\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='135px' height='69px' viewBox='0 0 135 69'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 113.5,60.8 L 99.6,36.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 100.8,38.9 L 111.7,19.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 97.2,36.8 L 108.1,17.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 99.6,36.8 L 71.9,36.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 71.9,36.8 L 58.0,60.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 67.1,36.8 L 55.6,56.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 58.0,60.8 L 30.3,60.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 30.3,60.8 L 16.4,36.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 32.7,56.6 L 21.2,36.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 16.4,36.8 L 30.3,12.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 30.3,12.8 L 58.0,12.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 32.7,16.9 L 55.6,16.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-3' d='M 58.0,12.8 L 71.9,36.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 100.3,38.0 L 99.6,36.8 L 98.2,36.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 58.7,59.6 L 58.0,60.8 L 56.6,60.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 31.6,60.8 L 30.3,60.8 L 29.6,59.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 17.1,38.0 L 16.4,36.8 L 17.1,35.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 29.6,14.0 L 30.3,12.8 L 31.6,12.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 56.6,12.8 L 58.0,12.8 L 58.7,14.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-2' d='M 108.9 12.8\nQ 108.9 10.4, 110.1 9.1\nQ 111.3 7.8, 113.5 7.8\nQ 115.6 7.8, 116.8 9.1\nQ 118.0 10.4, 118.0 12.8\nQ 118.0 15.2, 116.8 16.6\nQ 115.6 17.9, 113.5 17.9\nQ 111.3 17.9, 110.1 16.6\nQ 108.9 15.2, 108.9 12.8\nM 113.5 16.8\nQ 115.0 16.8, 115.8 15.8\nQ 116.6 14.8, 116.6 12.8\nQ 116.6 10.9, 115.8 9.9\nQ 115.0 8.9, 113.5 8.9\nQ 111.9 8.9, 111.1 9.9\nQ 110.3 10.8, 110.3 12.8\nQ 110.3 14.8, 111.1 15.8\nQ 111.9 16.8, 113.5 16.8\n' fill='currentColor'/>\n</svg>\n"}, "benzaldehyde": {"name": "benzaldehyde", "sys": "C\u2086H\u2085CHO", "prop": "bp 178 \u00b0C", "formula": "C7H6O", "svg": "<svg role=\"img\" aria-label=\"benzaldehyde\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='136px' height='71px' viewBox='0 0 136 71'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 24.8,32.8 L 38.1,47.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 27.8,29.9 L 39.6,42.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 38.1,47.2 L 65.2,41.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 65.2,41.1 L 73.5,14.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 69.9,40.1 L 76.7,18.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 73.5,14.6 L 100.5,8.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 100.5,8.5 L 119.4,28.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 99.1,13.1 L 114.7,30.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 119.4,28.9 L 111.1,55.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 111.1,55.4 L 84.0,61.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 107.8,51.9 L 85.5,56.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-2' d='M 84.0,61.5 L 65.2,41.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 37.5,46.5 L 38.1,47.2 L 39.5,46.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 73.0,16.0 L 73.5,14.6 L 74.8,14.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 99.2,8.8 L 100.5,8.5 L 101.5,9.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 118.4,27.9 L 119.4,28.9 L 118.9,30.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 111.5,54.1 L 111.1,55.4 L 109.8,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 85.4,61.2 L 84.0,61.5 L 83.1,60.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 16.3 25.5\nQ 16.3 23.1, 17.5 21.7\nQ 18.6 20.4, 20.8 20.4\nQ 23.0 20.4, 24.2 21.7\nQ 25.4 23.1, 25.4 25.5\nQ 25.4 27.9, 24.2 29.2\nQ 23.0 30.6, 20.8 30.6\nQ 18.7 30.6, 17.5 29.2\nQ 16.3 27.9, 16.3 25.5\nM 20.8 29.5\nQ 22.3 29.5, 23.2 28.5\nQ 24.0 27.4, 24.0 25.5\nQ 24.0 23.5, 23.2 22.5\nQ 22.3 21.5, 20.8 21.5\nQ 19.3 21.5, 18.5 22.5\nQ 17.7 23.5, 17.7 25.5\nQ 17.7 27.5, 18.5 28.5\nQ 19.3 29.5, 20.8 29.5\n' fill='currentColor'/>\n</svg>\n"}, "benzoic": {"name": "benzoic acid", "sys": "C\u2086H\u2085COOH", "prop": "mp 122 \u00b0C", "formula": "C7H6O2", "svg": "<svg role=\"img\" aria-label=\"benzoic acid\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='144px' height='75px' viewBox='0 0 144 75'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 110.4,55.7 L 99.8,37.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 101.0,39.5 L 112.1,20.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 97.4,37.4 L 108.5,18.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 99.8,37.4 L 71.9,37.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 71.9,37.4 L 57.9,61.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 67.0,37.4 L 55.4,57.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 57.9,61.7 L 29.9,61.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 29.9,61.7 L 15.9,37.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 32.3,57.5 L 20.7,37.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 15.9,37.4 L 29.9,13.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 29.9,13.2 L 57.9,13.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 32.3,17.4 L 55.4,17.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-3' d='M 57.9,13.2 L 71.9,37.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 100.4,38.3 L 99.8,37.4 L 98.4,37.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 58.6,60.4 L 57.9,61.7 L 56.5,61.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 31.3,61.7 L 29.9,61.7 L 29.2,60.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 16.6,38.6 L 15.9,37.4 L 16.6,36.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 29.2,14.4 L 29.9,13.2 L 31.3,13.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 56.5,13.2 L 57.9,13.2 L 58.6,14.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 109.3 61.7\nQ 109.3 59.3, 110.4 58.0\nQ 111.6 56.6, 113.8 56.6\nQ 116.0 56.6, 117.2 58.0\nQ 118.4 59.3, 118.4 61.7\nQ 118.4 64.1, 117.2 65.5\nQ 116.0 66.8, 113.8 66.8\nQ 111.6 66.8, 110.4 65.5\nQ 109.3 64.1, 109.3 61.7\nM 113.8 65.7\nQ 115.3 65.7, 116.1 64.7\nQ 117.0 63.7, 117.0 61.7\nQ 117.0 59.7, 116.1 58.8\nQ 115.3 57.8, 113.8 57.8\nQ 112.3 57.8, 111.5 58.7\nQ 110.7 59.7, 110.7 61.7\nQ 110.7 63.7, 111.5 64.7\nQ 112.3 65.7, 113.8 65.7\n' fill='currentColor'/>\n<path class='atom-0' d='M 119.9 56.8\nL 121.3 56.8\nL 121.3 61.0\nL 126.3 61.0\nL 126.3 56.8\nL 127.7 56.8\nL 127.7 66.7\nL 126.3 66.7\nL 126.3 62.1\nL 121.3 62.1\nL 121.3 66.7\nL 119.9 66.7\nL 119.9 56.8\n' fill='currentColor'/>\n<path class='atom-2' d='M 109.3 13.2\nQ 109.3 10.8, 110.4 9.5\nQ 111.6 8.2, 113.8 8.2\nQ 116.0 8.2, 117.2 9.5\nQ 118.4 10.8, 118.4 13.2\nQ 118.4 15.6, 117.2 17.0\nQ 116.0 18.4, 113.8 18.4\nQ 111.6 18.4, 110.4 17.0\nQ 109.3 15.6, 109.3 13.2\nM 113.8 17.2\nQ 115.3 17.2, 116.1 16.2\nQ 117.0 15.2, 117.0 13.2\nQ 117.0 11.3, 116.1 10.3\nQ 115.3 9.3, 113.8 9.3\nQ 112.3 9.3, 111.5 10.3\nQ 110.7 11.3, 110.7 13.2\nQ 110.7 15.2, 111.5 16.2\nQ 112.3 17.2, 113.8 17.2\n' fill='currentColor'/>\n</svg>\n"}, "oxylene": {"name": "ortho-xylene", "sys": "1,2-dimethylbenzene", "prop": "bp 144 \u00b0C", "formula": "C8H10", "svg": "<svg role=\"img\" aria-label=\"ortho-xylene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='96px' height='74px' viewBox='0 0 96 74'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 83.5,64.6 L 59.5,50.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 59.5,50.7 L 35.5,64.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 55.4,48.3 L 35.5,59.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 35.5,64.6 L 11.5,50.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 11.5,50.7 L 11.5,23.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 15.7,48.3 L 15.7,25.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 11.5,23.0 L 35.5,9.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 35.5,9.2 L 59.5,23.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 35.5,14.0 L 55.4,25.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 59.5,23.0 L 83.5,9.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-6 atom-1' d='M 59.5,23.0 L 59.5,50.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 36.7,63.9 L 35.5,64.6 L 34.3,63.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 12.7,51.4 L 11.5,50.7 L 11.5,49.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 11.5,24.4 L 11.5,23.0 L 12.7,22.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 34.3,9.9 L 35.5,9.2 L 36.7,9.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "styrene": {"name": "styrene", "sys": "ethenylbenzene", "prop": "bp 145 \u00b0C", "formula": "C8H8", "svg": "<svg role=\"img\" aria-label=\"styrene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='134px' height='71px' viewBox='0 0 134 71'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 16.6,26.8 L 35.4,47.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 19.6,24.0 L 36.8,42.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 35.4,47.2 L 62.5,41.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 62.5,41.1 L 70.7,14.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 67.1,40.1 L 74.0,18.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 70.7,14.6 L 97.8,8.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 97.8,8.5 L 116.6,28.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 96.4,13.1 L 111.9,30.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 116.6,28.9 L 108.4,55.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 108.4,55.4 L 81.3,61.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 105.1,51.9 L 82.7,56.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-2' d='M 81.3,61.5 L 62.5,41.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 34.4,46.2 L 35.4,47.2 L 36.7,46.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 70.3,16.0 L 70.7,14.6 L 72.1,14.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 96.4,8.8 L 97.8,8.5 L 98.7,9.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 115.7,27.9 L 116.6,28.9 L 116.2,30.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 108.8,54.1 L 108.4,55.4 L 107.0,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 82.6,61.2 L 81.3,61.5 L 80.3,60.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}}, "names": {"Br|Br|ortho": {"iupac": "1,2-dibromobenzene", "omp": "o-dibromobenzene", "smiles": "Brc1ccccc1Br", "formula": "C6H4Br2"}, "Br|Br|meta": {"iupac": "1,3-dibromobenzene", "omp": "m-dibromobenzene", "smiles": "Brc1cccc(Br)c1", "formula": "C6H4Br2"}, "Br|Br|para": {"iupac": "1,4-dibromobenzene", "omp": "p-dibromobenzene", "smiles": "Brc1ccc(Br)cc1", "formula": "C6H4Br2"}, "Br|Cl|ortho": {"iupac": "1-bromo-2-chlorobenzene", "omp": "o-bromochlorobenzene", "smiles": "Clc1ccccc1Br", "formula": "C6H4BrCl"}, "Br|Cl|meta": {"iupac": "1-bromo-3-chlorobenzene", "omp": "m-bromochlorobenzene", "smiles": "Clc1cccc(Br)c1", "formula": "C6H4BrCl"}, "Br|Cl|para": {"iupac": "1-bromo-4-chlorobenzene", "omp": "p-bromochlorobenzene", "smiles": "Clc1ccc(Br)cc1", "formula": "C6H4BrCl"}, "Br|NO2|ortho": {"iupac": "1-bromo-2-nitrobenzene", "omp": "o-bromonitrobenzene", "smiles": "O=[N+]([O-])c1ccccc1Br", "formula": "C6H4BrNO2"}, "Br|NO2|meta": {"iupac": "1-bromo-3-nitrobenzene", "omp": "m-bromonitrobenzene", "smiles": "O=[N+]([O-])c1cccc(Br)c1", "formula": "C6H4BrNO2"}, "Br|NO2|para": {"iupac": "1-bromo-4-nitrobenzene", "omp": "p-bromonitrobenzene", "smiles": "O=[N+]([O-])c1ccc(Br)cc1", "formula": "C6H4BrNO2"}, "Br|CH3|ortho": {"iupac": "2-bromotoluene", "omp": "o-bromotoluene", "smiles": "Cc1ccccc1Br", "formula": "C7H7Br"}, "Br|CH3|meta": {"iupac": "3-bromotoluene", "omp": "m-bromotoluene", "smiles": "Cc1cccc(Br)c1", "formula": "C7H7Br"}, "Br|CH3|para": {"iupac": "4-bromotoluene", "omp": "p-bromotoluene", "smiles": "Cc1ccc(Br)cc1", "formula": "C7H7Br"}, "Br|NH2|ortho": {"iupac": "2-bromoaniline", "omp": "o-bromoaniline", "smiles": "Nc1ccccc1Br", "formula": "C6H6BrN"}, "Br|NH2|meta": {"iupac": "3-bromoaniline", "omp": "m-bromoaniline", "smiles": "Nc1cccc(Br)c1", "formula": "C6H6BrN"}, "Br|NH2|para": {"iupac": "4-bromoaniline", "omp": "p-bromoaniline", "smiles": "Nc1ccc(Br)cc1", "formula": "C6H6BrN"}, "Br|OH|ortho": {"iupac": "2-bromophenol", "omp": "o-bromophenol", "smiles": "Oc1ccccc1Br", "formula": "C6H5BrO"}, "Br|OH|meta": {"iupac": "3-bromophenol", "omp": "m-bromophenol", "smiles": "Oc1cccc(Br)c1", "formula": "C6H5BrO"}, "Br|OH|para": {"iupac": "4-bromophenol", "omp": "p-bromophenol", "smiles": "Oc1ccc(Br)cc1", "formula": "C6H5BrO"}, "Br|CHO|ortho": {"iupac": "2-bromobenzaldehyde", "omp": "o-bromobenzaldehyde", "smiles": "O=Cc1ccccc1Br", "formula": "C7H5BrO"}, "Br|CHO|meta": {"iupac": "3-bromobenzaldehyde", "omp": "m-bromobenzaldehyde", "smiles": "O=Cc1cccc(Br)c1", "formula": "C7H5BrO"}, "Br|CHO|para": {"iupac": "4-bromobenzaldehyde", "omp": "p-bromobenzaldehyde", "smiles": "O=Cc1ccc(Br)cc1", "formula": "C7H5BrO"}, "Br|COOH|ortho": {"iupac": "2-bromobenzoic acid", "omp": "o-bromobenzoic acid", "smiles": "O=C(O)c1ccccc1Br", "formula": "C7H5BrO2"}, "Br|COOH|meta": {"iupac": "3-bromobenzoic acid", "omp": "m-bromobenzoic acid", "smiles": "O=C(O)c1cccc(Br)c1", "formula": "C7H5BrO2"}, "Br|COOH|para": {"iupac": "4-bromobenzoic acid", "omp": "p-bromobenzoic acid", "smiles": "O=C(O)c1ccc(Br)cc1", "formula": "C7H5BrO2"}, "Cl|Cl|ortho": {"iupac": "1,2-dichlorobenzene", "omp": "o-dichlorobenzene", "smiles": "Clc1ccccc1Cl", "formula": "C6H4Cl2"}, "Cl|Cl|meta": {"iupac": "1,3-dichlorobenzene", "omp": "m-dichlorobenzene", "smiles": "Clc1cccc(Cl)c1", "formula": "C6H4Cl2"}, "Cl|Cl|para": {"iupac": "1,4-dichlorobenzene", "omp": "p-dichlorobenzene", "smiles": "Clc1ccc(Cl)cc1", "formula": "C6H4Cl2"}, "Cl|NO2|ortho": {"iupac": "1-chloro-2-nitrobenzene", "omp": "o-chloronitrobenzene", "smiles": "O=[N+]([O-])c1ccccc1Cl", "formula": "C6H4ClNO2"}, "Cl|NO2|meta": {"iupac": "1-chloro-3-nitrobenzene", "omp": "m-chloronitrobenzene", "smiles": "O=[N+]([O-])c1cccc(Cl)c1", "formula": "C6H4ClNO2"}, "Cl|NO2|para": {"iupac": "1-chloro-4-nitrobenzene", "omp": "p-chloronitrobenzene", "smiles": "O=[N+]([O-])c1ccc(Cl)cc1", "formula": "C6H4ClNO2"}, "Cl|CH3|ortho": {"iupac": "2-chlorotoluene", "omp": "o-chlorotoluene", "smiles": "Cc1ccccc1Cl", "formula": "C7H7Cl"}, "Cl|CH3|meta": {"iupac": "3-chlorotoluene", "omp": "m-chlorotoluene", "smiles": "Cc1cccc(Cl)c1", "formula": "C7H7Cl"}, "Cl|CH3|para": {"iupac": "4-chlorotoluene", "omp": "p-chlorotoluene", "smiles": "Cc1ccc(Cl)cc1", "formula": "C7H7Cl"}, "Cl|NH2|ortho": {"iupac": "2-chloroaniline", "omp": "o-chloroaniline", "smiles": "Nc1ccccc1Cl", "formula": "C6H6ClN"}, "Cl|NH2|meta": {"iupac": "3-chloroaniline", "omp": "m-chloroaniline", "smiles": "Nc1cccc(Cl)c1", "formula": "C6H6ClN"}, "Cl|NH2|para": {"iupac": "4-chloroaniline", "omp": "p-chloroaniline", "smiles": "Nc1ccc(Cl)cc1", "formula": "C6H6ClN"}, "Cl|OH|ortho": {"iupac": "2-chlorophenol", "omp": "o-chlorophenol", "smiles": "Oc1ccccc1Cl", "formula": "C6H5ClO"}, "Cl|OH|meta": {"iupac": "3-chlorophenol", "omp": "m-chlorophenol", "smiles": "Oc1cccc(Cl)c1", "formula": "C6H5ClO"}, "Cl|OH|para": {"iupac": "4-chlorophenol", "omp": "p-chlorophenol", "smiles": "Oc1ccc(Cl)cc1", "formula": "C6H5ClO"}, "Cl|CHO|ortho": {"iupac": "2-chlorobenzaldehyde", "omp": "o-chlorobenzaldehyde", "smiles": "O=Cc1ccccc1Cl", "formula": "C7H5ClO"}, "Cl|CHO|meta": {"iupac": "3-chlorobenzaldehyde", "omp": "m-chlorobenzaldehyde", "smiles": "O=Cc1cccc(Cl)c1", "formula": "C7H5ClO"}, "Cl|CHO|para": {"iupac": "4-chlorobenzaldehyde", "omp": "p-chlorobenzaldehyde", "smiles": "O=Cc1ccc(Cl)cc1", "formula": "C7H5ClO"}, "Cl|COOH|ortho": {"iupac": "2-chlorobenzoic acid", "omp": "o-chlorobenzoic acid", "smiles": "O=C(O)c1ccccc1Cl", "formula": "C7H5ClO2"}, "Cl|COOH|meta": {"iupac": "3-chlorobenzoic acid", "omp": "m-chlorobenzoic acid", "smiles": "O=C(O)c1cccc(Cl)c1", "formula": "C7H5ClO2"}, "Cl|COOH|para": {"iupac": "4-chlorobenzoic acid", "omp": "p-chlorobenzoic acid", "smiles": "O=C(O)c1ccc(Cl)cc1", "formula": "C7H5ClO2"}, "NO2|NO2|ortho": {"iupac": "1,2-dinitrobenzene", "omp": "o-dinitrobenzene", "smiles": "O=[N+]([O-])c1ccccc1[N+](=O)[O-]", "formula": "C6H4N2O4"}, "NO2|NO2|meta": {"iupac": "1,3-dinitrobenzene", "omp": "m-dinitrobenzene", "smiles": "O=[N+]([O-])c1cccc([N+](=O)[O-])c1", "formula": "C6H4N2O4"}, "NO2|NO2|para": {"iupac": "1,4-dinitrobenzene", "omp": "p-dinitrobenzene", "smiles": "O=[N+]([O-])c1ccc([N+](=O)[O-])cc1", "formula": "C6H4N2O4"}, "NO2|CH3|ortho": {"iupac": "2-nitrotoluene", "omp": "o-nitrotoluene", "smiles": "Cc1ccccc1[N+](=O)[O-]", "formula": "C7H7NO2"}, "NO2|CH3|meta": {"iupac": "3-nitrotoluene", "omp": "m-nitrotoluene", "smiles": "Cc1cccc([N+](=O)[O-])c1", "formula": "C7H7NO2"}, "NO2|CH3|para": {"iupac": "4-nitrotoluene", "omp": "p-nitrotoluene", "smiles": "Cc1ccc([N+](=O)[O-])cc1", "formula": "C7H7NO2"}, "NO2|NH2|ortho": {"iupac": "2-nitroaniline", "omp": "o-nitroaniline", "smiles": "Nc1ccccc1[N+](=O)[O-]", "formula": "C6H6N2O2"}, "NO2|NH2|meta": {"iupac": "3-nitroaniline", "omp": "m-nitroaniline", "smiles": "Nc1cccc([N+](=O)[O-])c1", "formula": "C6H6N2O2"}, "NO2|NH2|para": {"iupac": "4-nitroaniline", "omp": "p-nitroaniline", "smiles": "Nc1ccc([N+](=O)[O-])cc1", "formula": "C6H6N2O2"}, "NO2|OH|ortho": {"iupac": "2-nitrophenol", "omp": "o-nitrophenol", "smiles": "O=[N+]([O-])c1ccccc1O", "formula": "C6H5NO3"}, "NO2|OH|meta": {"iupac": "3-nitrophenol", "omp": "m-nitrophenol", "smiles": "O=[N+]([O-])c1cccc(O)c1", "formula": "C6H5NO3"}, "NO2|OH|para": {"iupac": "4-nitrophenol", "omp": "p-nitrophenol", "smiles": "O=[N+]([O-])c1ccc(O)cc1", "formula": "C6H5NO3"}, "NO2|CHO|ortho": {"iupac": "2-nitrobenzaldehyde", "omp": "o-nitrobenzaldehyde", "smiles": "O=Cc1ccccc1[N+](=O)[O-]", "formula": "C7H5NO3"}, "NO2|CHO|meta": {"iupac": "3-nitrobenzaldehyde", "omp": "m-nitrobenzaldehyde", "smiles": "O=Cc1cccc([N+](=O)[O-])c1", "formula": "C7H5NO3"}, "NO2|CHO|para": {"iupac": "4-nitrobenzaldehyde", "omp": "p-nitrobenzaldehyde", "smiles": "O=Cc1ccc([N+](=O)[O-])cc1", "formula": "C7H5NO3"}, "NO2|COOH|ortho": {"iupac": "2-nitrobenzoic acid", "omp": "o-nitrobenzoic acid", "smiles": "O=C(O)c1ccccc1[N+](=O)[O-]", "formula": "C7H5NO4"}, "NO2|COOH|meta": {"iupac": "3-nitrobenzoic acid", "omp": "m-nitrobenzoic acid", "smiles": "O=C(O)c1cccc([N+](=O)[O-])c1", "formula": "C7H5NO4"}, "NO2|COOH|para": {"iupac": "4-nitrobenzoic acid", "omp": "p-nitrobenzoic acid", "smiles": "O=C(O)c1ccc([N+](=O)[O-])cc1", "formula": "C7H5NO4"}, "CH3|CH3|ortho": {"iupac": "1,2-dimethylbenzene", "omp": "o-xylene (o-dimethylbenzene)", "smiles": "Cc1ccccc1C", "formula": "C8H10"}, "CH3|CH3|meta": {"iupac": "1,3-dimethylbenzene", "omp": "m-xylene (m-dimethylbenzene)", "smiles": "Cc1cccc(C)c1", "formula": "C8H10"}, "CH3|CH3|para": {"iupac": "1,4-dimethylbenzene", "omp": "p-xylene (p-dimethylbenzene)", "smiles": "Cc1ccc(C)cc1", "formula": "C8H10"}, "CH3|NH2|ortho": {"iupac": "2-methylaniline", "omp": "o-methylaniline", "smiles": "Cc1ccccc1N", "formula": "C7H9N"}, "CH3|NH2|meta": {"iupac": "3-methylaniline", "omp": "m-methylaniline", "smiles": "Cc1cccc(N)c1", "formula": "C7H9N"}, "CH3|NH2|para": {"iupac": "4-methylaniline", "omp": "p-methylaniline", "smiles": "Cc1ccc(N)cc1", "formula": "C7H9N"}, "CH3|OH|ortho": {"iupac": "2-methylphenol", "omp": "o-methylphenol", "smiles": "Cc1ccccc1O", "formula": "C7H8O"}, "CH3|OH|meta": {"iupac": "3-methylphenol", "omp": "m-methylphenol", "smiles": "Cc1cccc(O)c1", "formula": "C7H8O"}, "CH3|OH|para": {"iupac": "4-methylphenol", "omp": "p-methylphenol", "smiles": "Cc1ccc(O)cc1", "formula": "C7H8O"}, "CH3|CHO|ortho": {"iupac": "2-methylbenzaldehyde", "omp": "o-methylbenzaldehyde", "smiles": "Cc1ccccc1C=O", "formula": "C8H8O"}, "CH3|CHO|meta": {"iupac": "3-methylbenzaldehyde", "omp": "m-methylbenzaldehyde", "smiles": "Cc1cccc(C=O)c1", "formula": "C8H8O"}, "CH3|CHO|para": {"iupac": "4-methylbenzaldehyde", "omp": "p-methylbenzaldehyde", "smiles": "Cc1ccc(C=O)cc1", "formula": "C8H8O"}, "CH3|COOH|ortho": {"iupac": "2-methylbenzoic acid", "omp": "o-methylbenzoic acid", "smiles": "Cc1ccccc1C(=O)O", "formula": "C8H8O2"}, "CH3|COOH|meta": {"iupac": "3-methylbenzoic acid", "omp": "m-methylbenzoic acid", "smiles": "Cc1cccc(C(=O)O)c1", "formula": "C8H8O2"}, "CH3|COOH|para": {"iupac": "4-methylbenzoic acid", "omp": "p-methylbenzoic acid", "smiles": "Cc1ccc(C(=O)O)cc1", "formula": "C8H8O2"}, "NH2|OH|ortho": {"iupac": "2-aminophenol", "omp": "o-aminophenol", "smiles": "Nc1ccccc1O", "formula": "C6H7NO"}, "NH2|OH|meta": {"iupac": "3-aminophenol", "omp": "m-aminophenol", "smiles": "Nc1cccc(O)c1", "formula": "C6H7NO"}, "NH2|OH|para": {"iupac": "4-aminophenol", "omp": "p-aminophenol", "smiles": "Nc1ccc(O)cc1", "formula": "C6H7NO"}, "NH2|CHO|ortho": {"iupac": "2-aminobenzaldehyde", "omp": "o-aminobenzaldehyde", "smiles": "Nc1ccccc1C=O", "formula": "C7H7NO"}, "NH2|CHO|meta": {"iupac": "3-aminobenzaldehyde", "omp": "m-aminobenzaldehyde", "smiles": "Nc1cccc(C=O)c1", "formula": "C7H7NO"}, "NH2|CHO|para": {"iupac": "4-aminobenzaldehyde", "omp": "p-aminobenzaldehyde", "smiles": "Nc1ccc(C=O)cc1", "formula": "C7H7NO"}, "NH2|COOH|ortho": {"iupac": "2-aminobenzoic acid", "omp": "o-aminobenzoic acid", "smiles": "Nc1ccccc1C(=O)O", "formula": "C7H7NO2"}, "NH2|COOH|meta": {"iupac": "3-aminobenzoic acid", "omp": "m-aminobenzoic acid", "smiles": "Nc1cccc(C(=O)O)c1", "formula": "C7H7NO2"}, "NH2|COOH|para": {"iupac": "4-aminobenzoic acid", "omp": "p-aminobenzoic acid", "smiles": "Nc1ccc(C(=O)O)cc1", "formula": "C7H7NO2"}, "OH|CHO|ortho": {"iupac": "2-hydroxybenzaldehyde", "omp": "o-hydroxybenzaldehyde", "smiles": "O=Cc1ccccc1O", "formula": "C7H6O2"}, "OH|CHO|meta": {"iupac": "3-hydroxybenzaldehyde", "omp": "m-hydroxybenzaldehyde", "smiles": "O=Cc1cccc(O)c1", "formula": "C7H6O2"}, "OH|CHO|para": {"iupac": "4-hydroxybenzaldehyde", "omp": "p-hydroxybenzaldehyde", "smiles": "O=Cc1ccc(O)cc1", "formula": "C7H6O2"}, "OH|COOH|ortho": {"iupac": "2-hydroxybenzoic acid", "omp": "o-hydroxybenzoic acid", "smiles": "O=C(O)c1ccccc1O", "formula": "C7H6O3"}, "OH|COOH|meta": {"iupac": "3-hydroxybenzoic acid", "omp": "m-hydroxybenzoic acid", "smiles": "O=C(O)c1cccc(O)c1", "formula": "C7H6O3"}, "OH|COOH|para": {"iupac": "4-hydroxybenzoic acid", "omp": "p-hydroxybenzoic acid", "smiles": "O=C(O)c1ccc(O)cc1", "formula": "C7H6O3"}, "CHO|COOH|ortho": {"iupac": "2-formylbenzoic acid", "omp": "o-formylbenzoic acid", "smiles": "O=Cc1ccccc1C(=O)O", "formula": "C8H6O3"}, "CHO|COOH|meta": {"iupac": "3-formylbenzoic acid", "omp": "m-formylbenzoic acid", "smiles": "O=Cc1cccc(C(=O)O)c1", "formula": "C8H6O3"}, "CHO|COOH|para": {"iupac": "4-formylbenzoic acid", "omp": "p-formylbenzoic acid", "smiles": "O=Cc1ccc(C(=O)O)cc1", "formula": "C8H6O3"}}, "labels": {"Br": "\u2013Br", "Cl": "\u2013Cl", "NO2": "\u2013NO\u2082", "CH3": "\u2013CH\u2083", "NH2": "\u2013NH\u2082", "OH": "\u2013OH", "CHO": "\u2013CHO", "COOH": "\u2013COOH"}, "groups": {"Br": {"prefix": "bromo", "parent": null, "sen": 0}, "Cl": {"prefix": "chloro", "parent": null, "sen": 0}, "NO2": {"prefix": "nitro", "parent": null, "sen": 0}, "CH3": {"prefix": "methyl", "parent": "toluene", "sen": 1}, "NH2": {"prefix": "amino", "parent": "aniline", "sen": 2}, "OH": {"prefix": "hydroxy", "parent": "phenol", "sen": 3}, "CHO": {"prefix": "formyl", "parent": "benzaldehyde", "sen": 4}, "COOH": {"prefix": "carboxy", "parent": "benzoic acid", "sen": 5}}}</script>
 <script id="audio-ok" type="application/json">{}</script>
 <script>
@@ -878,10 +1221,10 @@ footer.ly-credit a { color: var(--accent); }
   var figs = [];
   function figureBlock(v, partId) {
     var wrap = el("div"), f = el("iframe", "figframe");
-    f.src = L.figureUrl + "?view=" + (v.view || "");
-    f.title = "Live figure: aromatic π orbitals, computed";
+    f.src = (v.url || L.figureUrl) + "?" + (v.param || "view") + "=" + encodeURIComponent(v.view || "");
+    f.title = v.title ? "Live figure: " + v.title : "Live figure: aromatic π orbitals, computed";
     f.loading = "lazy"; f.setAttribute("allow", "fullscreen");
-    figs.push({ part: partId, f: f });
+    figs.push({ part: partId, f: f, main: !v.url });
     wrap.appendChild(f);
     if (v.caption) wrap.appendChild(el("p", "figcap", v.caption));
     return wrap;
@@ -893,7 +1236,8 @@ footer.ly-credit a { color: var(--accent); }
   });
   function showInFigure(view, partId) {
     if (!figs.length) return;
-    var g = figs.filter(function (x) { return x.part === partId; }).pop() || figs[figs.length - 1];
+    var mains = figs.filter(function (x) { return x.main; }); var g = mains.filter(function (x) { return x.part === partId; }).pop() || mains[mains.length - 1];
+    if (!g) return;
     try { g.f.contentWindow.postMessage({ type: "live-figure-view", view: view }, "*"); } catch (e) {}
     g.f.scrollIntoView({ behavior: "smooth", block: "start" });
   }

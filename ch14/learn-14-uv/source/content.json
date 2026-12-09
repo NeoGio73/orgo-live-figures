@@ -1,160 +1,484 @@
 {
-"title": "Ultraviolet Spectroscopy and Color",
-"section": "14.7–14.9",
-"chapter": "Chapter 14",
-"bookUrl": "https://openstax.org/books/organic-chemistry/pages/14-7-ultraviolet-spectroscopy",
-"figureUrl": "../conjugated-pi/index.html",
-
-"interests": [
-  {"id": "book", "label": "Textbook examples"},
-  {"id": "sports", "label": "Sports"},
-  {"id": "music", "label": "Music"},
-  {"id": "food", "label": "Food"},
-  {"id": "gaming", "label": "Gaming"},
-  {"id": "health", "label": "Health & medicine"},
-  {"id": "racing", "label": "Cars & racing"}
-],
-
-"parts": [
-{
-  "id": "p1",
-  "short": "UV spectra",
-  "title": "Ultraviolet spectroscopy",
-  "text": {
+ "title": "Ultraviolet Spectroscopy and Color",
+ "section": "14.7–14.9",
+ "chapter": "Chapter 14",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/14-7-ultraviolet-spectroscopy",
+ "figureUrl": "../conjugated-pi/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "UV spectra",
+   "title": "Ultraviolet spectroscopy",
+   "text": {
     "book": "<p>Mass spectrometry, IR and NMR apply to every organic molecule: they give the size and formula, the functional groups, and the carbon–hydrogen framework. A fourth method, <b>ultraviolet (UV) spectroscopy</b>, applies only to conjugated π-electron systems and is used less often because of the specialized information it gives.</p><p>The ultraviolet region runs from 4 × 10<sup>−7</sup> m, the short-wavelength end of visible light, to 10<sup>−8</sup> m, the long-wavelength end of X rays. The part of greatest interest to organic chemists is 2 × 10<sup>−7</sup> to 4 × 10<sup>−7</sup> m, usually written in nanometers (1 nm = 10<sup>−9</sup> m) as <b>200 to 400 nm</b>.</p><p>Light in this range carries enough energy to move an electron to a higher orbital. 1,3-Butadiene has four π molecular orbitals; the two bonding ones are filled. UV light of 217 nm promotes a π electron from the highest occupied molecular orbital (<b>HOMO</b>, ψ<sub>2</sub>) to the lowest unoccupied molecular orbital (<b>LUMO</b>, ψ<sub>3</sub>*), a <b>π → π* excitation</b>.</p><p>A UV spectrometer scans the wavelength and plots absorbance, A = log(I<sub>0</sub>/I), against wavelength, with the baseline at the bottom so that absorptions are peaks (the reverse of an IR spectrum). UV spectra are usually simple, often one broad peak, reported by its wavelength at the top, <b>λ<sub>max</sub></b>: 217 nm for 1,3-butadiene. How much light is absorbed is given by the <b>molar absorptivity</b>, ε = A/(c × l), with c in mol/L and l, the path length, in cm. ε is a physical constant of each compound; conjugated dienes have ε from 10,000 to 25,000 (units L/(mol·cm), usually omitted). Rearranged, c = A/(ε × l) gives a concentration: β-carotene (ε = 138,000) showing A = 0.37 in a 1.0 cm cell is 2.7 × 10<sup>−6</sup> mol/L.</p>",
     "plain": "<p>UV spectroscopy is the fourth structure tool, and the most specialized: it only \"sees\" <b>conjugated</b> π systems.</p><ul><li><b>The window:</b> 200 to 400 nm, just past violet light.</li><li><b>What happens:</b> a UV photon kicks one π electron from the highest filled orbital (HOMO) to the lowest empty one (LUMO): a <b>π → π*</b> jump. For 1,3-butadiene that takes 217 nm light.</li><li><b>The spectrum:</b> absorbance (A) versus wavelength, peaks pointing <i>up</i>. Usually one broad peak; its top is <b>λ<sub>max</sub></b>.</li><li><b>How strong:</b> the molar absorptivity ε = A ÷ (concentration × path length). Each compound has its own ε, so if you know ε you can measure a concentration from A. Try it in the calculator below.</li></ul>"
-  },
-  "examples": {
+   },
+   "examples": {
     "sports": "Sunscreen for outdoor athletes contains conjugated molecules chosen because they absorb UV light in exactly this 200–400 nm window.",
     "music": "Like a tuner that only responds to certain notes: UV spectroscopy only 'hears' conjugated π systems.",
     "food": "Food labs measure vitamin A or β-carotene concentration in a sample from its UV-visible absorbance and ε, with c = A/(ε × l).",
     "gaming": "A UV photon is a power-up that bumps one electron up a level, from HOMO to LUMO.",
     "health": "Hospital and pharmacy labs measure drug concentrations by UV absorbance every day, using ε = A/(c × l).",
     "racing": "Tinted windshields and clear-coat finishes contain UV absorbers, conjugated molecules that soak up 200–400 nm light before it degrades the paint or plastic."
-  },
-  "visual": [{"type": "uvenergy"}, {"type": "beer"}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "uvenergy"
+    },
+    {
+     "type": "beer"
+    }
+   ],
+   "check": {
     "q": "In the UV spectrum of 1,3-butadiene, the 217 nm absorption moves an electron:",
     "options": [
-      {"t": "from ψ₂ (HOMO) to ψ₃* (LUMO)", "ok": true, "fb": "Right: a π → π* excitation."},
-      {"t": "from ψ₁ to ψ₂", "ok": false, "fb": "Not quite. Both are filled; the electron goes to the lowest empty orbital."},
-      {"t": "from a C–H bond to a C–C bond", "ok": false, "fb": "Not quite. UV moves π electrons between π orbitals."}
+     {
+      "t": "from ψ₂ (HOMO) to ψ₃* (LUMO)",
+      "ok": true,
+      "fb": "Right: a π → π* excitation."
+     },
+     {
+      "t": "from ψ₁ to ψ₂",
+      "ok": false,
+      "fb": "Not quite. Both are filled; the electron goes to the lowest empty orbital."
+     },
+     {
+      "t": "from a C–H bond to a C–C bond",
+      "ok": false,
+      "fb": "Not quite. UV moves π electrons between π orbitals."
+     }
     ]
-  }
-},
-{
-  "id": "p2",
-  "short": "Effect of conjugation",
-  "title": "More conjugation, longer wavelength",
-  "text": {
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Effect of conjugation",
+   "title": "More conjugation, longer wavelength",
+   "text": {
     "book": "<p>The wavelength of a π → π* absorption depends on the energy gap between the HOMO and the LUMO, and that gap depends on the conjugated system. As conjugation increases, the HOMO–LUMO gap decreases, so less energy is needed and the absorption moves to longer wavelength. (Remember: longer wavelength means lower energy.) 1,3-Butadiene absorbs at λ<sub>max</sub> = 217 nm, 1,3,5-hexatriene at 258 nm, and 1,3,5,7-octatetraene at 290 nm.</p><p>Table 14.2 lists other conjugated molecules: 2-methyl-1,3-butadiene, 220 nm; 1,3-cyclohexadiene, 256 nm; 3-buten-2-one, in which a C=C is conjugated with a C=O, 219 nm; and benzene, 254 nm. Measuring a UV spectrum therefore tells a chemist whether a molecule contains a conjugated π system, and roughly how extensive it is.</p>",
     "plain": "<p>The more double bonds in a row, the closer together the HOMO and LUMO get. A smaller gap needs less energy, which means a <b>longer wavelength</b>:</p><ul><li>1,3-butadiene (2 C=C): 217 nm</li><li>1,3,5-hexatriene (3 C=C): 258 nm</li><li>1,3,5,7-octatetraene (4 C=C): 290 nm</li></ul><p>Each extra C=C pushes λ<sub>max</sub> about 30–40 nm longer. Keep going and you leave the UV and reach visible light: that's color (Part 3). A C=C conjugated with a C=O (3-buten-2-one, 219 nm) or a benzene ring (254 nm) also absorbs in the 200–400 nm window; an isolated C=C doesn't.</p>"
-  },
-  "examples": {
+   },
+   "examples": {
     "sports": "A longer swing (more conjugation) gives a lower-energy, slower-pitched 'whoosh': longer wavelength.",
     "music": "Longer strings play lower notes; longer conjugated chains absorb lower-energy, longer-wavelength light.",
     "food": "Carrots, tomatoes and saffron get their color from very long conjugated chains whose absorption has moved all the way into the visible.",
     "gaming": "Each added C=C is like adding a rung to a ladder: the rungs crowd closer, so smaller jumps (longer wavelength) are enough.",
     "health": "Many drugs are identified in the lab by their λmax, because it reflects the size of their conjugated system.",
     "racing": "Longer gear ratio, lower revs: a longer conjugated chain needs a lower-energy photon to excite."
-  },
-  "visual": [{"type": "conj"}, {"type": "figure", "view": "hexatriene", "caption": "Computed π orbitals of ethylene to octatetraene. Compare the HOMO–LUMO gaps as the chain grows."}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "conj"
+    },
+    {
+     "type": "figure",
+     "view": "hexatriene",
+     "caption": "Computed π orbitals of ethylene to octatetraene. Compare the HOMO–LUMO gaps as the chain grows."
+    }
+   ],
+   "check": {
     "q": "1,3,5,7-Octatetraene absorbs at a longer wavelength than 1,3-butadiene because:",
     "options": [
-      {"t": "Its HOMO–LUMO gap is smaller", "ok": true, "fb": "Right. More conjugation brings the HOMO and LUMO closer together."},
-      {"t": "Its HOMO–LUMO gap is larger", "ok": false, "fb": "Not quite. A larger gap would need more energy: shorter wavelength."},
-      {"t": "It has no π electrons", "ok": false, "fb": "Not quite. It has 8 π electrons."}
+     {
+      "t": "Its HOMO–LUMO gap is smaller",
+      "ok": true,
+      "fb": "Right. More conjugation brings the HOMO and LUMO closer together."
+     },
+     {
+      "t": "Its HOMO–LUMO gap is larger",
+      "ok": false,
+      "fb": "Not quite. A larger gap would need more energy: shorter wavelength."
+     },
+     {
+      "t": "It has no π electrons",
+      "ok": false,
+      "fb": "Not quite. It has 8 π electrons."
+     }
     ]
-  }
-},
-{
-  "id": "p3",
-  "short": "Color and vision",
-  "title": "Conjugation, color, and the chemistry of vision",
-  "text": {
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Color and vision",
+   "title": "Conjugation, color, and the chemistry of vision",
+   "text": {
     "book": "<p>Next to the ultraviolet lies the visible region, from about 400 to 800 nm. Compounds with extended conjugation absorb at wavelengths long enough to reach into it, and so they are colored. White light contains all visible wavelengths; a colored compound absorbs some of them and transmits the rest, and we see what is transmitted. β-Carotene, the orange pigment of carrots, has 11 double bonds in conjugation and λ<sub>max</sub> = 455 nm. It absorbs from 400 to 500 nm, the blue, and we see white light with the blue removed, which looks yellow-orange. Cholesterol, with no extended conjugation, is colorless.</p><p>Conjugation is also the key to vision. Dietary β-carotene is converted by liver enzymes into vitamin A, which is oxidized to the aldehyde <i>trans</i>-retinal; isomerization of its C11–C12 double bond gives <b>11-<i>cis</i>-retinal</b>, the light-sensitive form. The retina has two kinds of light-sensitive cells: rods, for dim light and shades of gray, and cones, for bright light and color. In rod cells, 11-<i>cis</i>-retinal joins the protein opsin to form <b>rhodopsin</b>. When light strikes it, the C11–C12 double bond isomerizes to give <i>trans</i>-rhodopsin (metarhodopsin II). Without light this cis–trans isomerization would take about 1100 years; with light it happens within 2 × 10<sup>−13</sup> s. The change in shape sends a nerve impulse through the optic nerve to the brain, where it is perceived as vision. Metarhodopsin II is then cleaved to all-<i>trans</i>-retinal, which is converted back to 11-<i>cis</i>-retinal in several steps.</p>",
     "plain": "<p>Extend conjugation far enough and λ<sub>max</sub> moves out of the UV into <b>visible light (about 400–800 nm)</b>. The compound absorbs some colors and you see the rest.</p><p><b>β-Carotene</b> (carrots) has 11 conjugated C=C. It absorbs blue light (400–500 nm, λ<sub>max</sub> 455 nm), so what reaches your eye is white light minus blue: yellow-orange.</p><p><b>Vision</b> runs on the same chemistry. Your body turns β-carotene into vitamin A and then into <b>11-<i>cis</i>-retinal</b>, which sits inside the protein opsin as <b>rhodopsin</b>. A photon flips its C11=C12 double bond from cis to trans. That snap in shape triggers a nerve signal. Without light, that flip would take about 1100 years; light does it in 2 × 10<sup>−13</sup> s. Rods (dim light, grays) and cones (bright light, color) both use this trick.</p>"
-  },
-  "examples": {
+   },
+   "examples": {
     "sports": "Rod cells handle dim light, which is why a fly ball under stadium lights at dusk looks gray before it looks white.",
     "music": "Stage-light gels look colored because they absorb part of the spectrum and pass the rest, just as β-carotene removes the blue.",
     "food": "Carrots are orange because β-carotene absorbs blue light (400–500 nm) and we see the rest.",
     "gaming": "Your screen mixes red, green and blue light; your cones and their retinal-based pigments decode the mix.",
     "health": "Vitamin A deficiency causes night blindness: without enough retinal, rod cells can't make rhodopsin.",
     "racing": "A light flips retinal's C11=C12 bond in 2 × 10⁻¹³ s, which is the first event in seeing the start lights go out."
-  },
-  "visual": [{"type": "color"}, {"type": "vision"}, {"type": "drill", "kinds": ["uvenergy", "beer", "conj", "color"], "title": "Practice: UV and color"}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "color"
+    },
+    {
+     "type": "vision"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "uvenergy",
+      "beer",
+      "conj",
+      "color"
+     ],
+     "title": "Practice: UV and color"
+    }
+   ],
+   "check": {
     "q": "β-Carotene absorbs blue light (400–500 nm). It looks:",
     "options": [
-      {"t": "Yellow-orange", "ok": true, "fb": "Right. We see white light with the blue removed."},
-      {"t": "Blue", "ok": false, "fb": "Not quite. Blue is absorbed, so it does not reach your eye."},
-      {"t": "Colorless", "ok": false, "fb": "Not quite. It absorbs visible light, so it is colored."}
+     {
+      "t": "Yellow-orange",
+      "ok": true,
+      "fb": "Right. We see white light with the blue removed."
+     },
+     {
+      "t": "Blue",
+      "ok": false,
+      "fb": "Not quite. Blue is absorbed, so it does not reach your eye."
+     },
+     {
+      "t": "Colorless",
+      "ok": false,
+      "fb": "Not quite. It absorbs visible light, so it is colored."
+     }
     ]
+   }
   }
-}
-],
-
-"quiz": [
-  {"q": "UV spectroscopy applies to:", "options": ["conjugated π-electron systems", "every organic molecule", "only alkanes", "only ionic compounds"], "a": 0, "why": "Only conjugated systems absorb in the 200–400 nm window.", "part": "p1"},
-  {"q": "The UV range most useful to organic chemists is:", "options": ["200–400 nm", "400–800 nm", "2.5–15 μm", "60–500 MHz"], "a": 0, "why": "2 × 10⁻⁷ to 4 × 10⁻⁷ m.", "part": "p1"},
-  {"q": "In a UV spectrum, absorbance is plotted:", "options": ["with the baseline at the bottom, so absorptions are peaks", "with the baseline at the top, like IR", "against chemical shift", "against m/z"], "a": 0, "why": "The reverse of an IR spectrum.", "part": "p1"},
-  {"q": "Molar absorptivity is:", "options": ["ε = A/(c × l)", "ε = c × l × A", "ε = A × λ", "ε = log(I/I₀)"], "a": 0, "why": "c in mol/L, l in cm.", "part": "p1"},
-  {"q": "Vitamin A (ε = 50,100) shows A = 0.735 at 325 nm in a 1.00 cm cell. Its concentration is:", "options": ["1.47 × 10⁻⁵ mol/L", "3.68 × 10⁴ mol/L", "6.81 × 10⁴ mol/L", "1.47 × 10⁻³ mol/L"], "a": 0, "why": "c = A/(ε × l) = 0.735 / (50,100 × 1.00).", "part": "p1"},
-  {"q": "1,3-Butadiene absorbs at:", "options": ["217 nm", "258 nm", "290 nm", "455 nm"], "a": 0, "why": "λmax = 217 nm.", "part": "p1"},
-  {"q": "As conjugation increases, the HOMO–LUMO gap:", "options": ["decreases, so λmax increases", "increases, so λmax decreases", "stays the same", "disappears"], "a": 0, "why": "Smaller gap, lower energy, longer wavelength.", "part": "p2"},
-  {"q": "1,3,5-Hexatriene absorbs at:", "options": ["258 nm", "217 nm", "290 nm", "180 nm"], "a": 0, "why": "Table 14.2.", "part": "p2"},
-  {"q": "Which would NOT absorb between 200 and 400 nm?", "options": ["1,4-cyclohexadiene (nonconjugated)", "1,3-cyclohexadiene", "benzene", "3-buten-2-one"], "a": 0, "why": "Its double bonds are not conjugated.", "part": "p2"},
-  {"q": "The visible region spans about:", "options": ["400–800 nm", "200–400 nm", "100–200 nm", "800–1600 nm"], "a": 0, "why": "Just beyond the UV.", "part": "p3"},
-  {"q": "In rhodopsin, light causes:", "options": ["cis–trans isomerization of the C11–C12 double bond of retinal", "oxidation of retinal", "loss of opsin", "hydrogenation of retinal"], "a": 0, "why": "11-cis becomes trans in about 2 × 10⁻¹³ s.", "part": "p3"},
-  {"q": "β-Carotene is converted in the body to:", "options": ["vitamin A", "cholesterol", "opsin", "glucose"], "a": 0, "why": "Liver enzymes convert it to vitamin A, which is oxidized to retinal.", "part": "p3"}
-],
-
-"slides": [
-  {"title": "What UV sees", "body": "UV spectroscopy detects {{conjugated}} π systems, at {{200}}–400 nm.", "say": "UV spectroscopy detects conjugated pi systems, between two hundred and four hundred nanometers."},
-  {"title": "The jump", "body": "A UV photon moves a π electron from the {{HOMO}} to the {{LUMO}}: π → π*.", "say": "A UV photon moves a pi electron from the HOMO to the LUMO."},
-  {"title": "Butadiene", "body": "1,3-Butadiene: λmax = {{217}} nm.", "say": "One-three-butadiene absorbs at two hundred seventeen nanometers."},
-  {"title": "How strong", "body": "ε = A / (c × {{l}}); c in {{mol/L}}, l in cm.", "say": "Molar absorptivity is absorbance divided by concentration times path length."},
-  {"title": "More conjugation", "body": "Gap {{decreases|smaller}}, λmax {{increases|longer}}: 217, 258, 290 nm.", "say": "More conjugation shrinks the gap and lengthens the wavelength: two seventeen, two fifty-eight, two ninety."},
-  {"title": "Color", "body": "Visible light: about {{400}}–800 nm. β-Carotene absorbs {{blue}} and looks yellow-orange.", "say": "Beta-carotene absorbs blue light and looks yellow-orange."},
-  {"title": "Vision", "body": "Light turns 11-{{cis}}-retinal in rhodopsin to {{trans}}.", "say": "Light turns eleven-cis-retinal into the trans form."},
-  {"title": "Speed", "body": "Without light: about {{1100}} years. With light: 2 × 10⁻¹³ s.", "say": "Without light the flip takes about eleven hundred years; with light, two times ten to the minus thirteen seconds."}
-],
-
-"dialogue": [
-  {"who": "S", "text": "Why is UV only for conjugated compounds?"},
-  {"who": "T", "text": "Because the jump it measures is a pi electron going from the HOMO to the LUMO. For an isolated double bond that gap is too big; it absorbs below two hundred nanometers, outside the window we use."},
-  {"who": "S", "text": "And butadiene is inside the window?"},
-  {"who": "T", "text": "Just inside, at two seventeen. Add another double bond and you get two fifty-eight; another, two ninety. Each one shrinks the gap."},
-  {"who": "S", "text": "So what's the number besides λmax?"},
-  {"who": "T", "text": "Molar absorptivity, epsilon. It's absorbance divided by concentration times path length. If you know epsilon, you can measure concentration. That's how vitamin A is measured."},
-  {"who": "S", "text": "And color is just more conjugation?"},
-  {"who": "T", "text": "Yes. Beta-carotene has eleven conjugated double bonds. It absorbs blue light, around four fifty-five, so we see what's left: orange."},
-  {"who": "S", "text": "Where does vision come in?"},
-  {"who": "T", "text": "Your body turns beta-carotene into retinal. Eleven-cis-retinal sits in rhodopsin. A photon flips that one double bond to trans in about two times ten to the minus thirteen seconds, and the shape change starts the nerve signal."},
-  {"who": "S", "text": "And without light?"},
-  {"who": "T", "text": "About eleven hundred years. That's why your eye only fires when light arrives."}
-],
-
-"mindmap": {
-  "label": "UV and color", "part": "p1",
+ ],
+ "quiz": [
+  {
+   "q": "UV spectroscopy applies to:",
+   "options": [
+    "conjugated π-electron systems",
+    "every organic molecule",
+    "only alkanes",
+    "only ionic compounds"
+   ],
+   "a": 0,
+   "why": "Only conjugated systems absorb in the 200–400 nm window.",
+   "part": "p1"
+  },
+  {
+   "q": "The UV range most useful to organic chemists is:",
+   "options": [
+    "200–400 nm",
+    "400–800 nm",
+    "2.5–15 μm",
+    "60–500 MHz"
+   ],
+   "a": 0,
+   "why": "2 × 10⁻⁷ to 4 × 10⁻⁷ m.",
+   "part": "p1"
+  },
+  {
+   "q": "In a UV spectrum, absorbance is plotted:",
+   "options": [
+    "with the baseline at the bottom, so absorptions are peaks",
+    "with the baseline at the top, like IR",
+    "against chemical shift",
+    "against m/z"
+   ],
+   "a": 0,
+   "why": "The reverse of an IR spectrum.",
+   "part": "p1"
+  },
+  {
+   "q": "Molar absorptivity is:",
+   "options": [
+    "ε = A/(c × l)",
+    "ε = c × l × A",
+    "ε = A × λ",
+    "ε = log(I/I₀)"
+   ],
+   "a": 0,
+   "why": "c in mol/L, l in cm.",
+   "part": "p1"
+  },
+  {
+   "q": "Vitamin A (ε = 50,100) shows A = 0.735 at 325 nm in a 1.00 cm cell. Its concentration is:",
+   "options": [
+    "1.47 × 10⁻⁵ mol/L",
+    "3.68 × 10⁴ mol/L",
+    "6.81 × 10⁴ mol/L",
+    "1.47 × 10⁻³ mol/L"
+   ],
+   "a": 0,
+   "why": "c = A/(ε × l) = 0.735 / (50,100 × 1.00).",
+   "part": "p1"
+  },
+  {
+   "q": "1,3-Butadiene absorbs at:",
+   "options": [
+    "217 nm",
+    "258 nm",
+    "290 nm",
+    "455 nm"
+   ],
+   "a": 0,
+   "why": "λmax = 217 nm.",
+   "part": "p1"
+  },
+  {
+   "q": "As conjugation increases, the HOMO–LUMO gap:",
+   "options": [
+    "decreases, so λmax increases",
+    "increases, so λmax decreases",
+    "stays the same",
+    "disappears"
+   ],
+   "a": 0,
+   "why": "Smaller gap, lower energy, longer wavelength.",
+   "part": "p2"
+  },
+  {
+   "q": "1,3,5-Hexatriene absorbs at:",
+   "options": [
+    "258 nm",
+    "217 nm",
+    "290 nm",
+    "180 nm"
+   ],
+   "a": 0,
+   "why": "Table 14.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Which would NOT absorb between 200 and 400 nm?",
+   "options": [
+    "1,4-cyclohexadiene (nonconjugated)",
+    "1,3-cyclohexadiene",
+    "benzene",
+    "3-buten-2-one"
+   ],
+   "a": 0,
+   "why": "Its double bonds are not conjugated.",
+   "part": "p2"
+  },
+  {
+   "q": "The visible region spans about:",
+   "options": [
+    "400–800 nm",
+    "200–400 nm",
+    "100–200 nm",
+    "800–1600 nm"
+   ],
+   "a": 0,
+   "why": "Just beyond the UV.",
+   "part": "p3"
+  },
+  {
+   "q": "In rhodopsin, light causes:",
+   "options": [
+    "cis–trans isomerization of the C11–C12 double bond of retinal",
+    "oxidation of retinal",
+    "loss of opsin",
+    "hydrogenation of retinal"
+   ],
+   "a": 0,
+   "why": "11-cis becomes trans in about 2 × 10⁻¹³ s.",
+   "part": "p3"
+  },
+  {
+   "q": "β-Carotene is converted in the body to:",
+   "options": [
+    "vitamin A",
+    "cholesterol",
+    "opsin",
+    "glucose"
+   ],
+   "a": 0,
+   "why": "Liver enzymes convert it to vitamin A, which is oxidized to retinal.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "What UV sees",
+   "body": "UV spectroscopy detects {{conjugated}} π systems, at {{200}}–400 nm.",
+   "say": "UV spectroscopy detects conjugated pi systems, between two hundred and four hundred nanometers."
+  },
+  {
+   "title": "The jump",
+   "body": "A UV photon moves a π electron from the {{HOMO}} to the {{LUMO}}: π → π*.",
+   "say": "A UV photon moves a pi electron from the HOMO to the LUMO."
+  },
+  {
+   "title": "Butadiene",
+   "body": "1,3-Butadiene: λmax = {{217}} nm.",
+   "say": "One-three-butadiene absorbs at two hundred seventeen nanometers."
+  },
+  {
+   "title": "How strong",
+   "body": "ε = A / (c × {{l}}); c in {{mol/L}}, l in cm.",
+   "say": "Molar absorptivity is absorbance divided by concentration times path length."
+  },
+  {
+   "title": "More conjugation",
+   "body": "Gap {{decreases|smaller}}, λmax {{increases|longer}}: 217, 258, 290 nm.",
+   "say": "More conjugation shrinks the gap and lengthens the wavelength: two seventeen, two fifty-eight, two ninety."
+  },
+  {
+   "title": "Color",
+   "body": "Visible light: about {{400}}–800 nm. β-Carotene absorbs {{blue}} and looks yellow-orange.",
+   "say": "Beta-carotene absorbs blue light and looks yellow-orange."
+  },
+  {
+   "title": "Vision",
+   "body": "Light turns 11-{{cis}}-retinal in rhodopsin to {{trans}}.",
+   "say": "Light turns eleven-cis-retinal into the trans form."
+  },
+  {
+   "title": "Speed",
+   "body": "Without light: about {{1100}} years. With light: 2 × 10⁻¹³ s.",
+   "say": "Without light the flip takes about eleven hundred years; with light, two times ten to the minus thirteen seconds."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is UV only for conjugated compounds?"
+  },
+  {
+   "who": "T",
+   "text": "Because the jump it measures is a pi electron going from the HOMO to the LUMO. For an isolated double bond that gap is too big; it absorbs below two hundred nanometers, outside the window we use."
+  },
+  {
+   "who": "S",
+   "text": "And butadiene is inside the window?"
+  },
+  {
+   "who": "T",
+   "text": "Just inside, at two seventeen. Add another double bond and you get two fifty-eight; another, two ninety. Each one shrinks the gap."
+  },
+  {
+   "who": "S",
+   "text": "So what's the number besides λmax?"
+  },
+  {
+   "who": "T",
+   "text": "Molar absorptivity, epsilon. It's absorbance divided by concentration times path length. If you know epsilon, you can measure concentration. That's how vitamin A is measured."
+  },
+  {
+   "who": "S",
+   "text": "And color is just more conjugation?"
+  },
+  {
+   "who": "T",
+   "text": "Yes. Beta-carotene has eleven conjugated double bonds. It absorbs blue light, around four fifty-five, so we see what's left: orange."
+  },
+  {
+   "who": "S",
+   "text": "Where does vision come in?"
+  },
+  {
+   "who": "T",
+   "text": "Your body turns beta-carotene into retinal. Eleven-cis-retinal sits in rhodopsin. A photon flips that one double bond to trans in about two times ten to the minus thirteen seconds, and the shape change starts the nerve signal."
+  },
+  {
+   "who": "S",
+   "text": "And without light?"
+  },
+  {
+   "who": "T",
+   "text": "About eleven hundred years. That's why your eye only fires when light arrives."
+  }
+ ],
+ "mindmap": {
+  "label": "UV and color",
+  "part": "p1",
   "children": [
-    {"label": "UV spectroscopy", "part": "p1", "children": [
-      {"label": "200–400 nm", "part": "p1"},
-      {"label": "HOMO → LUMO, π → π*", "part": "p1"},
-      {"label": "ε = A/(c × l)", "part": "p1"}
-    ]},
-    {"label": "Conjugation", "part": "p2", "children": [
-      {"label": "217, 258, 290 nm", "part": "p2"},
-      {"label": "Smaller gap, longer λ", "part": "p2"},
-      {"label": "Table 14.2", "part": "p2"}
-    ]},
-    {"label": "Color and vision", "part": "p3", "children": [
-      {"label": "Visible: 400–800 nm", "part": "p3"},
-      {"label": "β-carotene: 455 nm", "part": "p3"},
-      {"label": "11-cis-retinal → trans", "part": "p3"}
-    ]}
+   {
+    "label": "UV spectroscopy",
+    "part": "p1",
+    "children": [
+     {
+      "label": "200–400 nm",
+      "part": "p1"
+     },
+     {
+      "label": "HOMO → LUMO, π → π*",
+      "part": "p1"
+     },
+     {
+      "label": "ε = A/(c × l)",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Conjugation",
+    "part": "p2",
+    "children": [
+     {
+      "label": "217, 258, 290 nm",
+      "part": "p2"
+     },
+     {
+      "label": "Smaller gap, longer λ",
+      "part": "p2"
+     },
+     {
+      "label": "Table 14.2",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Color and vision",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Visible: 400–800 nm",
+      "part": "p3"
+     },
+     {
+      "label": "β-carotene: 455 nm",
+      "part": "p3"
+     },
+     {
+      "label": "11-cis-retinal → trans",
+      "part": "p3"
+     }
+    ]
+   }
   ]
-}
+ }
 }

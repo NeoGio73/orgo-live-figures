@@ -54,6 +54,22 @@
    "visual": [
     {
      "type": "hydrog"
+    },
+    {
+     "type": "figure",
+     "url": "../charge-maps/index.html",
+     "param": "set",
+     "view": "14.4",
+     "title": "charge maps, computed",
+     "caption": "Figure 14.4 computed: charge maps of 1,3-butadiene and 1,4-pentadiene on one color scale."
+    },
+    {
+     "type": "figure",
+     "url": "../../ch15/hydrogenation/index.html",
+     "param": "view",
+     "view": "14.1",
+     "title": "heats of hydrogenation, computed",
+     "caption": "Table 14.1 computed: each diene and its hydrogenation product calculated separately (B3LYP). Dashed: textbook; solid: computed."
     }
    ],
    "check": {
@@ -143,6 +159,14 @@
    "visual": [
     {
      "type": "allyl"
+    },
+    {
+     "type": "figure",
+     "url": "../charge-maps/index.html",
+     "param": "set",
+     "view": "14.5",
+     "title": "charge maps, computed",
+     "caption": "Figure 14.5 computed: the allylic carbocation's charge map."
     },
     {
      "type": "worked",

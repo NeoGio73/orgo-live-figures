@@ -390,166 +390,489 @@ footer.ly-credit a { color: var(--accent); }
 </main>
 
 <script id="lesson" type="application/json">{
-"title": "Ultraviolet Spectroscopy and Color",
-"section": "14.7–14.9",
-"chapter": "Chapter 14",
-"bookUrl": "https://openstax.org/books/organic-chemistry/pages/14-7-ultraviolet-spectroscopy",
-"figureUrl": "../conjugated-pi/index.html",
-
-"interests": [
-  {"id": "book", "label": "Textbook examples"},
-  {"id": "sports", "label": "Sports"},
-  {"id": "music", "label": "Music"},
-  {"id": "food", "label": "Food"},
-  {"id": "gaming", "label": "Gaming"},
-  {"id": "health", "label": "Health & medicine"},
-  {"id": "racing", "label": "Cars & racing"}
-],
-
-"parts": [
-{
-  "id": "p1",
-  "short": "UV spectra",
-  "title": "Ultraviolet spectroscopy",
-  "text": {
+ "title": "Ultraviolet Spectroscopy and Color",
+ "section": "14.7–14.9",
+ "chapter": "Chapter 14",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/14-7-ultraviolet-spectroscopy",
+ "figureUrl": "../conjugated-pi/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "UV spectra",
+   "title": "Ultraviolet spectroscopy",
+   "text": {
     "book": "<p>Mass spectrometry, IR and NMR apply to every organic molecule: they give the size and formula, the functional groups, and the carbon–hydrogen framework. A fourth method, <b>ultraviolet (UV) spectroscopy</b>, applies only to conjugated π-electron systems and is used less often because of the specialized information it gives.</p><p>The ultraviolet region runs from 4 × 10<sup>−7</sup> m, the short-wavelength end of visible light, to 10<sup>−8</sup> m, the long-wavelength end of X rays. The part of greatest interest to organic chemists is 2 × 10<sup>−7</sup> to 4 × 10<sup>−7</sup> m, usually written in nanometers (1 nm = 10<sup>−9</sup> m) as <b>200 to 400 nm</b>.</p><p>Light in this range carries enough energy to move an electron to a higher orbital. 1,3-Butadiene has four π molecular orbitals; the two bonding ones are filled. UV light of 217 nm promotes a π electron from the highest occupied molecular orbital (<b>HOMO</b>, ψ<sub>2</sub>) to the lowest unoccupied molecular orbital (<b>LUMO</b>, ψ<sub>3</sub>*), a <b>π → π* excitation</b>.</p><p>A UV spectrometer scans the wavelength and plots absorbance, A = log(I<sub>0</sub>/I), against wavelength, with the baseline at the bottom so that absorptions are peaks (the reverse of an IR spectrum). UV spectra are usually simple, often one broad peak, reported by its wavelength at the top, <b>λ<sub>max</sub></b>: 217 nm for 1,3-butadiene. How much light is absorbed is given by the <b>molar absorptivity</b>, ε = A/(c × l), with c in mol/L and l, the path length, in cm. ε is a physical constant of each compound; conjugated dienes have ε from 10,000 to 25,000 (units L/(mol·cm), usually omitted). Rearranged, c = A/(ε × l) gives a concentration: β-carotene (ε = 138,000) showing A = 0.37 in a 1.0 cm cell is 2.7 × 10<sup>−6</sup> mol/L.</p>",
     "plain": "<p>UV spectroscopy is the fourth structure tool, and the most specialized: it only \"sees\" <b>conjugated</b> π systems.</p><ul><li><b>The window:</b> 200 to 400 nm, just past violet light.</li><li><b>What happens:</b> a UV photon kicks one π electron from the highest filled orbital (HOMO) to the lowest empty one (LUMO): a <b>π → π*</b> jump. For 1,3-butadiene that takes 217 nm light.</li><li><b>The spectrum:</b> absorbance (A) versus wavelength, peaks pointing <i>up</i>. Usually one broad peak; its top is <b>λ<sub>max</sub></b>.</li><li><b>How strong:</b> the molar absorptivity ε = A ÷ (concentration × path length). Each compound has its own ε, so if you know ε you can measure a concentration from A. Try it in the calculator below.</li></ul>"
-  },
-  "examples": {
+   },
+   "examples": {
     "sports": "Sunscreen for outdoor athletes contains conjugated molecules chosen because they absorb UV light in exactly this 200–400 nm window.",
     "music": "Like a tuner that only responds to certain notes: UV spectroscopy only 'hears' conjugated π systems.",
     "food": "Food labs measure vitamin A or β-carotene concentration in a sample from its UV-visible absorbance and ε, with c = A/(ε × l).",
     "gaming": "A UV photon is a power-up that bumps one electron up a level, from HOMO to LUMO.",
     "health": "Hospital and pharmacy labs measure drug concentrations by UV absorbance every day, using ε = A/(c × l).",
     "racing": "Tinted windshields and clear-coat finishes contain UV absorbers, conjugated molecules that soak up 200–400 nm light before it degrades the paint or plastic."
-  },
-  "visual": [{"type": "uvenergy"}, {"type": "beer"}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "uvenergy"
+    },
+    {
+     "type": "beer"
+    }
+   ],
+   "check": {
     "q": "In the UV spectrum of 1,3-butadiene, the 217 nm absorption moves an electron:",
     "options": [
-      {"t": "from ψ₂ (HOMO) to ψ₃* (LUMO)", "ok": true, "fb": "Right: a π → π* excitation."},
-      {"t": "from ψ₁ to ψ₂", "ok": false, "fb": "Not quite. Both are filled; the electron goes to the lowest empty orbital."},
-      {"t": "from a C–H bond to a C–C bond", "ok": false, "fb": "Not quite. UV moves π electrons between π orbitals."}
+     {
+      "t": "from ψ₂ (HOMO) to ψ₃* (LUMO)",
+      "ok": true,
+      "fb": "Right: a π → π* excitation."
+     },
+     {
+      "t": "from ψ₁ to ψ₂",
+      "ok": false,
+      "fb": "Not quite. Both are filled; the electron goes to the lowest empty orbital."
+     },
+     {
+      "t": "from a C–H bond to a C–C bond",
+      "ok": false,
+      "fb": "Not quite. UV moves π electrons between π orbitals."
+     }
     ]
-  }
-},
-{
-  "id": "p2",
-  "short": "Effect of conjugation",
-  "title": "More conjugation, longer wavelength",
-  "text": {
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Effect of conjugation",
+   "title": "More conjugation, longer wavelength",
+   "text": {
     "book": "<p>The wavelength of a π → π* absorption depends on the energy gap between the HOMO and the LUMO, and that gap depends on the conjugated system. As conjugation increases, the HOMO–LUMO gap decreases, so less energy is needed and the absorption moves to longer wavelength. (Remember: longer wavelength means lower energy.) 1,3-Butadiene absorbs at λ<sub>max</sub> = 217 nm, 1,3,5-hexatriene at 258 nm, and 1,3,5,7-octatetraene at 290 nm.</p><p>Table 14.2 lists other conjugated molecules: 2-methyl-1,3-butadiene, 220 nm; 1,3-cyclohexadiene, 256 nm; 3-buten-2-one, in which a C=C is conjugated with a C=O, 219 nm; and benzene, 254 nm. Measuring a UV spectrum therefore tells a chemist whether a molecule contains a conjugated π system, and roughly how extensive it is.</p>",
     "plain": "<p>The more double bonds in a row, the closer together the HOMO and LUMO get. A smaller gap needs less energy, which means a <b>longer wavelength</b>:</p><ul><li>1,3-butadiene (2 C=C): 217 nm</li><li>1,3,5-hexatriene (3 C=C): 258 nm</li><li>1,3,5,7-octatetraene (4 C=C): 290 nm</li></ul><p>Each extra C=C pushes λ<sub>max</sub> about 30–40 nm longer. Keep going and you leave the UV and reach visible light: that's color (Part 3). A C=C conjugated with a C=O (3-buten-2-one, 219 nm) or a benzene ring (254 nm) also absorbs in the 200–400 nm window; an isolated C=C doesn't.</p>"
-  },
-  "examples": {
+   },
+   "examples": {
     "sports": "A longer swing (more conjugation) gives a lower-energy, slower-pitched 'whoosh': longer wavelength.",
     "music": "Longer strings play lower notes; longer conjugated chains absorb lower-energy, longer-wavelength light.",
     "food": "Carrots, tomatoes and saffron get their color from very long conjugated chains whose absorption has moved all the way into the visible.",
     "gaming": "Each added C=C is like adding a rung to a ladder: the rungs crowd closer, so smaller jumps (longer wavelength) are enough.",
     "health": "Many drugs are identified in the lab by their λmax, because it reflects the size of their conjugated system.",
     "racing": "Longer gear ratio, lower revs: a longer conjugated chain needs a lower-energy photon to excite."
-  },
-  "visual": [{"type": "conj"}, {"type": "figure", "view": "hexatriene", "caption": "Computed π orbitals of ethylene to octatetraene. Compare the HOMO–LUMO gaps as the chain grows."}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "conj"
+    },
+    {
+     "type": "figure",
+     "view": "hexatriene",
+     "caption": "Computed π orbitals of ethylene to octatetraene. Compare the HOMO–LUMO gaps as the chain grows."
+    }
+   ],
+   "check": {
     "q": "1,3,5,7-Octatetraene absorbs at a longer wavelength than 1,3-butadiene because:",
     "options": [
-      {"t": "Its HOMO–LUMO gap is smaller", "ok": true, "fb": "Right. More conjugation brings the HOMO and LUMO closer together."},
-      {"t": "Its HOMO–LUMO gap is larger", "ok": false, "fb": "Not quite. A larger gap would need more energy: shorter wavelength."},
-      {"t": "It has no π electrons", "ok": false, "fb": "Not quite. It has 8 π electrons."}
+     {
+      "t": "Its HOMO–LUMO gap is smaller",
+      "ok": true,
+      "fb": "Right. More conjugation brings the HOMO and LUMO closer together."
+     },
+     {
+      "t": "Its HOMO–LUMO gap is larger",
+      "ok": false,
+      "fb": "Not quite. A larger gap would need more energy: shorter wavelength."
+     },
+     {
+      "t": "It has no π electrons",
+      "ok": false,
+      "fb": "Not quite. It has 8 π electrons."
+     }
     ]
-  }
-},
-{
-  "id": "p3",
-  "short": "Color and vision",
-  "title": "Conjugation, color, and the chemistry of vision",
-  "text": {
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Color and vision",
+   "title": "Conjugation, color, and the chemistry of vision",
+   "text": {
     "book": "<p>Next to the ultraviolet lies the visible region, from about 400 to 800 nm. Compounds with extended conjugation absorb at wavelengths long enough to reach into it, and so they are colored. White light contains all visible wavelengths; a colored compound absorbs some of them and transmits the rest, and we see what is transmitted. β-Carotene, the orange pigment of carrots, has 11 double bonds in conjugation and λ<sub>max</sub> = 455 nm. It absorbs from 400 to 500 nm, the blue, and we see white light with the blue removed, which looks yellow-orange. Cholesterol, with no extended conjugation, is colorless.</p><p>Conjugation is also the key to vision. Dietary β-carotene is converted by liver enzymes into vitamin A, which is oxidized to the aldehyde <i>trans</i>-retinal; isomerization of its C11–C12 double bond gives <b>11-<i>cis</i>-retinal</b>, the light-sensitive form. The retina has two kinds of light-sensitive cells: rods, for dim light and shades of gray, and cones, for bright light and color. In rod cells, 11-<i>cis</i>-retinal joins the protein opsin to form <b>rhodopsin</b>. When light strikes it, the C11–C12 double bond isomerizes to give <i>trans</i>-rhodopsin (metarhodopsin II). Without light this cis–trans isomerization would take about 1100 years; with light it happens within 2 × 10<sup>−13</sup> s. The change in shape sends a nerve impulse through the optic nerve to the brain, where it is perceived as vision. Metarhodopsin II is then cleaved to all-<i>trans</i>-retinal, which is converted back to 11-<i>cis</i>-retinal in several steps.</p>",
     "plain": "<p>Extend conjugation far enough and λ<sub>max</sub> moves out of the UV into <b>visible light (about 400–800 nm)</b>. The compound absorbs some colors and you see the rest.</p><p><b>β-Carotene</b> (carrots) has 11 conjugated C=C. It absorbs blue light (400–500 nm, λ<sub>max</sub> 455 nm), so what reaches your eye is white light minus blue: yellow-orange.</p><p><b>Vision</b> runs on the same chemistry. Your body turns β-carotene into vitamin A and then into <b>11-<i>cis</i>-retinal</b>, which sits inside the protein opsin as <b>rhodopsin</b>. A photon flips its C11=C12 double bond from cis to trans. That snap in shape triggers a nerve signal. Without light, that flip would take about 1100 years; light does it in 2 × 10<sup>−13</sup> s. Rods (dim light, grays) and cones (bright light, color) both use this trick.</p>"
-  },
-  "examples": {
+   },
+   "examples": {
     "sports": "Rod cells handle dim light, which is why a fly ball under stadium lights at dusk looks gray before it looks white.",
     "music": "Stage-light gels look colored because they absorb part of the spectrum and pass the rest, just as β-carotene removes the blue.",
     "food": "Carrots are orange because β-carotene absorbs blue light (400–500 nm) and we see the rest.",
     "gaming": "Your screen mixes red, green and blue light; your cones and their retinal-based pigments decode the mix.",
     "health": "Vitamin A deficiency causes night blindness: without enough retinal, rod cells can't make rhodopsin.",
     "racing": "A light flips retinal's C11=C12 bond in 2 × 10⁻¹³ s, which is the first event in seeing the start lights go out."
-  },
-  "visual": [{"type": "color"}, {"type": "vision"}, {"type": "drill", "kinds": ["uvenergy", "beer", "conj", "color"], "title": "Practice: UV and color"}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "color"
+    },
+    {
+     "type": "vision"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "uvenergy",
+      "beer",
+      "conj",
+      "color"
+     ],
+     "title": "Practice: UV and color"
+    }
+   ],
+   "check": {
     "q": "β-Carotene absorbs blue light (400–500 nm). It looks:",
     "options": [
-      {"t": "Yellow-orange", "ok": true, "fb": "Right. We see white light with the blue removed."},
-      {"t": "Blue", "ok": false, "fb": "Not quite. Blue is absorbed, so it does not reach your eye."},
-      {"t": "Colorless", "ok": false, "fb": "Not quite. It absorbs visible light, so it is colored."}
+     {
+      "t": "Yellow-orange",
+      "ok": true,
+      "fb": "Right. We see white light with the blue removed."
+     },
+     {
+      "t": "Blue",
+      "ok": false,
+      "fb": "Not quite. Blue is absorbed, so it does not reach your eye."
+     },
+     {
+      "t": "Colorless",
+      "ok": false,
+      "fb": "Not quite. It absorbs visible light, so it is colored."
+     }
     ]
+   }
   }
-}
-],
-
-"quiz": [
-  {"q": "UV spectroscopy applies to:", "options": ["conjugated π-electron systems", "every organic molecule", "only alkanes", "only ionic compounds"], "a": 0, "why": "Only conjugated systems absorb in the 200–400 nm window.", "part": "p1"},
-  {"q": "The UV range most useful to organic chemists is:", "options": ["200–400 nm", "400–800 nm", "2.5–15 μm", "60–500 MHz"], "a": 0, "why": "2 × 10⁻⁷ to 4 × 10⁻⁷ m.", "part": "p1"},
-  {"q": "In a UV spectrum, absorbance is plotted:", "options": ["with the baseline at the bottom, so absorptions are peaks", "with the baseline at the top, like IR", "against chemical shift", "against m/z"], "a": 0, "why": "The reverse of an IR spectrum.", "part": "p1"},
-  {"q": "Molar absorptivity is:", "options": ["ε = A/(c × l)", "ε = c × l × A", "ε = A × λ", "ε = log(I/I₀)"], "a": 0, "why": "c in mol/L, l in cm.", "part": "p1"},
-  {"q": "Vitamin A (ε = 50,100) shows A = 0.735 at 325 nm in a 1.00 cm cell. Its concentration is:", "options": ["1.47 × 10⁻⁵ mol/L", "3.68 × 10⁴ mol/L", "6.81 × 10⁴ mol/L", "1.47 × 10⁻³ mol/L"], "a": 0, "why": "c = A/(ε × l) = 0.735 / (50,100 × 1.00).", "part": "p1"},
-  {"q": "1,3-Butadiene absorbs at:", "options": ["217 nm", "258 nm", "290 nm", "455 nm"], "a": 0, "why": "λmax = 217 nm.", "part": "p1"},
-  {"q": "As conjugation increases, the HOMO–LUMO gap:", "options": ["decreases, so λmax increases", "increases, so λmax decreases", "stays the same", "disappears"], "a": 0, "why": "Smaller gap, lower energy, longer wavelength.", "part": "p2"},
-  {"q": "1,3,5-Hexatriene absorbs at:", "options": ["258 nm", "217 nm", "290 nm", "180 nm"], "a": 0, "why": "Table 14.2.", "part": "p2"},
-  {"q": "Which would NOT absorb between 200 and 400 nm?", "options": ["1,4-cyclohexadiene (nonconjugated)", "1,3-cyclohexadiene", "benzene", "3-buten-2-one"], "a": 0, "why": "Its double bonds are not conjugated.", "part": "p2"},
-  {"q": "The visible region spans about:", "options": ["400–800 nm", "200–400 nm", "100–200 nm", "800–1600 nm"], "a": 0, "why": "Just beyond the UV.", "part": "p3"},
-  {"q": "In rhodopsin, light causes:", "options": ["cis–trans isomerization of the C11–C12 double bond of retinal", "oxidation of retinal", "loss of opsin", "hydrogenation of retinal"], "a": 0, "why": "11-cis becomes trans in about 2 × 10⁻¹³ s.", "part": "p3"},
-  {"q": "β-Carotene is converted in the body to:", "options": ["vitamin A", "cholesterol", "opsin", "glucose"], "a": 0, "why": "Liver enzymes convert it to vitamin A, which is oxidized to retinal.", "part": "p3"}
-],
-
-"slides": [
-  {"title": "What UV sees", "body": "UV spectroscopy detects {{conjugated}} π systems, at {{200}}–400 nm.", "say": "UV spectroscopy detects conjugated pi systems, between two hundred and four hundred nanometers."},
-  {"title": "The jump", "body": "A UV photon moves a π electron from the {{HOMO}} to the {{LUMO}}: π → π*.", "say": "A UV photon moves a pi electron from the HOMO to the LUMO."},
-  {"title": "Butadiene", "body": "1,3-Butadiene: λmax = {{217}} nm.", "say": "One-three-butadiene absorbs at two hundred seventeen nanometers."},
-  {"title": "How strong", "body": "ε = A / (c × {{l}}); c in {{mol/L}}, l in cm.", "say": "Molar absorptivity is absorbance divided by concentration times path length."},
-  {"title": "More conjugation", "body": "Gap {{decreases|smaller}}, λmax {{increases|longer}}: 217, 258, 290 nm.", "say": "More conjugation shrinks the gap and lengthens the wavelength: two seventeen, two fifty-eight, two ninety."},
-  {"title": "Color", "body": "Visible light: about {{400}}–800 nm. β-Carotene absorbs {{blue}} and looks yellow-orange.", "say": "Beta-carotene absorbs blue light and looks yellow-orange."},
-  {"title": "Vision", "body": "Light turns 11-{{cis}}-retinal in rhodopsin to {{trans}}.", "say": "Light turns eleven-cis-retinal into the trans form."},
-  {"title": "Speed", "body": "Without light: about {{1100}} years. With light: 2 × 10⁻¹³ s.", "say": "Without light the flip takes about eleven hundred years; with light, two times ten to the minus thirteen seconds."}
-],
-
-"dialogue": [
-  {"who": "S", "text": "Why is UV only for conjugated compounds?"},
-  {"who": "T", "text": "Because the jump it measures is a pi electron going from the HOMO to the LUMO. For an isolated double bond that gap is too big; it absorbs below two hundred nanometers, outside the window we use."},
-  {"who": "S", "text": "And butadiene is inside the window?"},
-  {"who": "T", "text": "Just inside, at two seventeen. Add another double bond and you get two fifty-eight; another, two ninety. Each one shrinks the gap."},
-  {"who": "S", "text": "So what's the number besides λmax?"},
-  {"who": "T", "text": "Molar absorptivity, epsilon. It's absorbance divided by concentration times path length. If you know epsilon, you can measure concentration. That's how vitamin A is measured."},
-  {"who": "S", "text": "And color is just more conjugation?"},
-  {"who": "T", "text": "Yes. Beta-carotene has eleven conjugated double bonds. It absorbs blue light, around four fifty-five, so we see what's left: orange."},
-  {"who": "S", "text": "Where does vision come in?"},
-  {"who": "T", "text": "Your body turns beta-carotene into retinal. Eleven-cis-retinal sits in rhodopsin. A photon flips that one double bond to trans in about two times ten to the minus thirteen seconds, and the shape change starts the nerve signal."},
-  {"who": "S", "text": "And without light?"},
-  {"who": "T", "text": "About eleven hundred years. That's why your eye only fires when light arrives."}
-],
-
-"mindmap": {
-  "label": "UV and color", "part": "p1",
+ ],
+ "quiz": [
+  {
+   "q": "UV spectroscopy applies to:",
+   "options": [
+    "conjugated π-electron systems",
+    "every organic molecule",
+    "only alkanes",
+    "only ionic compounds"
+   ],
+   "a": 0,
+   "why": "Only conjugated systems absorb in the 200–400 nm window.",
+   "part": "p1"
+  },
+  {
+   "q": "The UV range most useful to organic chemists is:",
+   "options": [
+    "200–400 nm",
+    "400–800 nm",
+    "2.5–15 μm",
+    "60–500 MHz"
+   ],
+   "a": 0,
+   "why": "2 × 10⁻⁷ to 4 × 10⁻⁷ m.",
+   "part": "p1"
+  },
+  {
+   "q": "In a UV spectrum, absorbance is plotted:",
+   "options": [
+    "with the baseline at the bottom, so absorptions are peaks",
+    "with the baseline at the top, like IR",
+    "against chemical shift",
+    "against m/z"
+   ],
+   "a": 0,
+   "why": "The reverse of an IR spectrum.",
+   "part": "p1"
+  },
+  {
+   "q": "Molar absorptivity is:",
+   "options": [
+    "ε = A/(c × l)",
+    "ε = c × l × A",
+    "ε = A × λ",
+    "ε = log(I/I₀)"
+   ],
+   "a": 0,
+   "why": "c in mol/L, l in cm.",
+   "part": "p1"
+  },
+  {
+   "q": "Vitamin A (ε = 50,100) shows A = 0.735 at 325 nm in a 1.00 cm cell. Its concentration is:",
+   "options": [
+    "1.47 × 10⁻⁵ mol/L",
+    "3.68 × 10⁴ mol/L",
+    "6.81 × 10⁴ mol/L",
+    "1.47 × 10⁻³ mol/L"
+   ],
+   "a": 0,
+   "why": "c = A/(ε × l) = 0.735 / (50,100 × 1.00).",
+   "part": "p1"
+  },
+  {
+   "q": "1,3-Butadiene absorbs at:",
+   "options": [
+    "217 nm",
+    "258 nm",
+    "290 nm",
+    "455 nm"
+   ],
+   "a": 0,
+   "why": "λmax = 217 nm.",
+   "part": "p1"
+  },
+  {
+   "q": "As conjugation increases, the HOMO–LUMO gap:",
+   "options": [
+    "decreases, so λmax increases",
+    "increases, so λmax decreases",
+    "stays the same",
+    "disappears"
+   ],
+   "a": 0,
+   "why": "Smaller gap, lower energy, longer wavelength.",
+   "part": "p2"
+  },
+  {
+   "q": "1,3,5-Hexatriene absorbs at:",
+   "options": [
+    "258 nm",
+    "217 nm",
+    "290 nm",
+    "180 nm"
+   ],
+   "a": 0,
+   "why": "Table 14.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Which would NOT absorb between 200 and 400 nm?",
+   "options": [
+    "1,4-cyclohexadiene (nonconjugated)",
+    "1,3-cyclohexadiene",
+    "benzene",
+    "3-buten-2-one"
+   ],
+   "a": 0,
+   "why": "Its double bonds are not conjugated.",
+   "part": "p2"
+  },
+  {
+   "q": "The visible region spans about:",
+   "options": [
+    "400–800 nm",
+    "200–400 nm",
+    "100–200 nm",
+    "800–1600 nm"
+   ],
+   "a": 0,
+   "why": "Just beyond the UV.",
+   "part": "p3"
+  },
+  {
+   "q": "In rhodopsin, light causes:",
+   "options": [
+    "cis–trans isomerization of the C11–C12 double bond of retinal",
+    "oxidation of retinal",
+    "loss of opsin",
+    "hydrogenation of retinal"
+   ],
+   "a": 0,
+   "why": "11-cis becomes trans in about 2 × 10⁻¹³ s.",
+   "part": "p3"
+  },
+  {
+   "q": "β-Carotene is converted in the body to:",
+   "options": [
+    "vitamin A",
+    "cholesterol",
+    "opsin",
+    "glucose"
+   ],
+   "a": 0,
+   "why": "Liver enzymes convert it to vitamin A, which is oxidized to retinal.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "What UV sees",
+   "body": "UV spectroscopy detects {{conjugated}} π systems, at {{200}}–400 nm.",
+   "say": "UV spectroscopy detects conjugated pi systems, between two hundred and four hundred nanometers."
+  },
+  {
+   "title": "The jump",
+   "body": "A UV photon moves a π electron from the {{HOMO}} to the {{LUMO}}: π → π*.",
+   "say": "A UV photon moves a pi electron from the HOMO to the LUMO."
+  },
+  {
+   "title": "Butadiene",
+   "body": "1,3-Butadiene: λmax = {{217}} nm.",
+   "say": "One-three-butadiene absorbs at two hundred seventeen nanometers."
+  },
+  {
+   "title": "How strong",
+   "body": "ε = A / (c × {{l}}); c in {{mol/L}}, l in cm.",
+   "say": "Molar absorptivity is absorbance divided by concentration times path length."
+  },
+  {
+   "title": "More conjugation",
+   "body": "Gap {{decreases|smaller}}, λmax {{increases|longer}}: 217, 258, 290 nm.",
+   "say": "More conjugation shrinks the gap and lengthens the wavelength: two seventeen, two fifty-eight, two ninety."
+  },
+  {
+   "title": "Color",
+   "body": "Visible light: about {{400}}–800 nm. β-Carotene absorbs {{blue}} and looks yellow-orange.",
+   "say": "Beta-carotene absorbs blue light and looks yellow-orange."
+  },
+  {
+   "title": "Vision",
+   "body": "Light turns 11-{{cis}}-retinal in rhodopsin to {{trans}}.",
+   "say": "Light turns eleven-cis-retinal into the trans form."
+  },
+  {
+   "title": "Speed",
+   "body": "Without light: about {{1100}} years. With light: 2 × 10⁻¹³ s.",
+   "say": "Without light the flip takes about eleven hundred years; with light, two times ten to the minus thirteen seconds."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is UV only for conjugated compounds?"
+  },
+  {
+   "who": "T",
+   "text": "Because the jump it measures is a pi electron going from the HOMO to the LUMO. For an isolated double bond that gap is too big; it absorbs below two hundred nanometers, outside the window we use."
+  },
+  {
+   "who": "S",
+   "text": "And butadiene is inside the window?"
+  },
+  {
+   "who": "T",
+   "text": "Just inside, at two seventeen. Add another double bond and you get two fifty-eight; another, two ninety. Each one shrinks the gap."
+  },
+  {
+   "who": "S",
+   "text": "So what's the number besides λmax?"
+  },
+  {
+   "who": "T",
+   "text": "Molar absorptivity, epsilon. It's absorbance divided by concentration times path length. If you know epsilon, you can measure concentration. That's how vitamin A is measured."
+  },
+  {
+   "who": "S",
+   "text": "And color is just more conjugation?"
+  },
+  {
+   "who": "T",
+   "text": "Yes. Beta-carotene has eleven conjugated double bonds. It absorbs blue light, around four fifty-five, so we see what's left: orange."
+  },
+  {
+   "who": "S",
+   "text": "Where does vision come in?"
+  },
+  {
+   "who": "T",
+   "text": "Your body turns beta-carotene into retinal. Eleven-cis-retinal sits in rhodopsin. A photon flips that one double bond to trans in about two times ten to the minus thirteen seconds, and the shape change starts the nerve signal."
+  },
+  {
+   "who": "S",
+   "text": "And without light?"
+  },
+  {
+   "who": "T",
+   "text": "About eleven hundred years. That's why your eye only fires when light arrives."
+  }
+ ],
+ "mindmap": {
+  "label": "UV and color",
+  "part": "p1",
   "children": [
-    {"label": "UV spectroscopy", "part": "p1", "children": [
-      {"label": "200–400 nm", "part": "p1"},
-      {"label": "HOMO → LUMO, π → π*", "part": "p1"},
-      {"label": "ε = A/(c × l)", "part": "p1"}
-    ]},
-    {"label": "Conjugation", "part": "p2", "children": [
-      {"label": "217, 258, 290 nm", "part": "p2"},
-      {"label": "Smaller gap, longer λ", "part": "p2"},
-      {"label": "Table 14.2", "part": "p2"}
-    ]},
-    {"label": "Color and vision", "part": "p3", "children": [
-      {"label": "Visible: 400–800 nm", "part": "p3"},
-      {"label": "β-carotene: 455 nm", "part": "p3"},
-      {"label": "11-cis-retinal → trans", "part": "p3"}
-    ]}
+   {
+    "label": "UV spectroscopy",
+    "part": "p1",
+    "children": [
+     {
+      "label": "200–400 nm",
+      "part": "p1"
+     },
+     {
+      "label": "HOMO → LUMO, π → π*",
+      "part": "p1"
+     },
+     {
+      "label": "ε = A/(c × l)",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Conjugation",
+    "part": "p2",
+    "children": [
+     {
+      "label": "217, 258, 290 nm",
+      "part": "p2"
+     },
+     {
+      "label": "Smaller gap, longer λ",
+      "part": "p2"
+     },
+     {
+      "label": "Table 14.2",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Color and vision",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Visible: 400–800 nm",
+      "part": "p3"
+     },
+     {
+      "label": "β-carotene: 455 nm",
+      "part": "p3"
+     },
+     {
+      "label": "11-cis-retinal → trans",
+      "part": "p3"
+     }
+    ]
+   }
   ]
-}
-}
-</script>
+ }
+}</script>
 <script id="structs" type="application/json">{"table": {"butadiene": {"name": "1,3-butadiene", "lmax": 217, "svg": "<svg role=\"img\" aria-label=\"1,3-butadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='98px' height='22px' viewBox='0 0 98 22'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 13.6,13.1 L 38.1,2.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 15.2,16.7 L 37.6,7.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 38.1,2.6 L 59.4,18.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 59.4,18.6 L 83.9,8.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 60.0,14.1 L 82.3,4.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 36.9,3.2 L 38.1,2.6 L 39.2,3.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 58.3,17.8 L 59.4,18.6 L 60.6,18.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "isoprene": {"name": "2-methyl-1,3-butadiene", "lmax": 220, "svg": "<svg role=\"img\" aria-label=\"2-methyl-1,3-butadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='96px' height='55px' viewBox='0 0 96 55'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 12.0,20.3 L 35.7,6.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 14.1,23.8 L 35.7,11.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 35.7,6.6 L 59.4,20.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 59.4,20.3 L 83.0,6.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 57.3,19.1 L 57.3,47.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 61.4,19.1 L 61.4,47.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 34.5,7.3 L 35.7,6.6 L 36.9,7.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 58.2,19.6 L 59.4,20.3 L 60.5,19.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "chd13": {"name": "1,3-cyclohexadiene", "lmax": 256, "svg": "<svg role=\"img\" aria-label=\"1,3-cyclohexadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='74px' height='64px' viewBox='0 0 74 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 64.6,31.7 L 50.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 59.8,31.7 L 48.3,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 50.7,55.7 L 23.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 23.0,55.7 L 9.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 9.2,31.7 L 23.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 23.0,7.7 L 50.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 25.4,11.8 L 48.3,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 50.7,7.7 L 64.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 63.9,32.9 L 64.6,31.7 L 63.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 51.4,54.5 L 50.7,55.7 L 49.4,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 24.4,55.7 L 23.0,55.7 L 22.3,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 9.9,32.9 L 9.2,31.7 L 9.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 22.3,8.9 L 23.0,7.7 L 24.4,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.4,7.7 L 50.7,7.7 L 51.4,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "hexatriene": {"name": "1,3,5-hexatriene", "lmax": 258, "svg": "<svg role=\"img\" aria-label=\"1,3,5-hexatriene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='161px' height='25px' viewBox='0 0 161 25'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 19.3,7.9 L 44.3,20.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 21.2,4.2 L 44.0,15.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 44.3,20.7 L 67.8,5.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 67.8,5.5 L 92.8,18.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 68.1,10.3 L 90.9,22.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 92.8,18.2 L 116.4,3.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 116.4,3.0 L 141.3,15.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 116.6,7.9 L 139.4,19.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 43.0,20.1 L 44.3,20.7 L 45.5,19.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 66.7,6.2 L 67.8,5.5 L 69.1,6.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 91.6,17.6 L 92.8,18.2 L 94.0,17.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 115.2,3.8 L 116.4,3.0 L 117.6,3.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "octatetraene": {"name": "1,3,5,7-octatetraene", "lmax": 290, "svg": "<svg role=\"img\" aria-label=\"1,3,5,7-octatetraene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='225px' height='26px' viewBox='0 0 225 26'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 30.6,7.0 L 54.3,19.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 32.5,3.5 L 54.2,15.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 54.3,19.9 L 77.3,5.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 77.3,5.7 L 101.0,18.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 77.4,10.4 L 99.1,22.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 101.0,18.6 L 124.0,4.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 124.0,4.4 L 147.7,17.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 124.1,9.1 L 145.8,20.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 147.7,17.3 L 170.7,3.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 170.7,3.1 L 194.4,16.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 170.8,7.8 L 192.5,19.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 53.1,19.2 L 54.3,19.9 L 55.4,19.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 76.1,6.4 L 77.3,5.7 L 78.5,6.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 99.8,17.9 L 101.0,18.6 L 102.2,17.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 122.8,5.1 L 124.0,4.4 L 125.2,5.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 146.5,16.6 L 147.7,17.3 L 148.9,16.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 169.6,3.8 L 170.7,3.1 L 171.9,3.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "butenone": {"name": "3-buten-2-one", "lmax": 219, "svg": "<svg role=\"img\" aria-label=\"3-buten-2-one\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='96px' height='61px' viewBox='0 0 96 61'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 11.5,20.8 L 35.5,7.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 13.6,24.4 L 35.5,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 35.5,7.0 L 59.5,20.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 59.5,20.8 L 83.5,7.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 57.4,19.6 L 57.4,42.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 61.6,19.6 L 61.6,42.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 34.3,7.6 L 35.5,7.0 L 36.7,7.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 58.3,20.1 L 59.5,20.8 L 60.7,20.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-4' d='M 55.0 48.5\nQ 55.0 46.2, 56.1 44.8\nQ 57.3 43.5, 59.5 43.5\nQ 61.7 43.5, 62.9 44.8\nQ 64.1 46.2, 64.1 48.5\nQ 64.1 51.0, 62.9 52.3\nQ 61.7 53.7, 59.5 53.7\nQ 57.3 53.7, 56.1 52.3\nQ 55.0 51.0, 55.0 48.5\nM 59.5 52.6\nQ 61.0 52.6, 61.8 51.6\nQ 62.7 50.5, 62.7 48.5\nQ 62.7 46.6, 61.8 45.6\nQ 61.0 44.6, 59.5 44.6\nQ 58.0 44.6, 57.2 45.6\nQ 56.4 46.6, 56.4 48.5\nQ 56.4 50.6, 57.2 51.6\nQ 58.0 52.6, 59.5 52.6\n' fill='currentColor'/>\n</svg>\n"}, "benzene": {"name": "benzene", "lmax": 254, "svg": "<svg role=\"img\" aria-label=\"benzene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='74px' height='64px' viewBox='0 0 74 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 64.6,31.7 L 50.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 50.7,55.7 L 23.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 48.3,51.5 L 25.4,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 23.0,55.7 L 9.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 9.2,31.7 L 23.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 14.0,31.7 L 25.4,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 23.0,7.7 L 50.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 50.7,7.7 L 64.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 48.3,11.8 L 59.8,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 63.9,32.9 L 64.6,31.7 L 63.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 51.4,54.5 L 50.7,55.7 L 49.4,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 24.4,55.7 L 23.0,55.7 L 22.3,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 9.9,32.9 L 9.2,31.7 L 9.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 22.3,8.9 L 23.0,7.7 L 24.4,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.4,7.7 L 50.7,7.7 L 51.4,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}}, "window": {"chd14": {"name": "1,4-cyclohexadiene", "conj": false, "svg": "<svg role=\"img\" aria-label=\"1,4-cyclohexadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='74px' height='64px' viewBox='0 0 74 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 64.6,31.7 L 50.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 59.8,31.7 L 48.3,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 50.7,55.7 L 23.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 23.0,55.7 L 9.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 9.2,31.7 L 23.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 14.0,31.7 L 25.4,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 23.0,7.7 L 50.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 50.7,7.7 L 64.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 63.9,32.9 L 64.6,31.7 L 63.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 51.4,54.5 L 50.7,55.7 L 49.4,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 24.4,55.7 L 23.0,55.7 L 22.3,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 9.9,32.9 L 9.2,31.7 L 9.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 22.3,8.9 L 23.0,7.7 L 24.4,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.4,7.7 L 50.7,7.7 L 51.4,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "chd13": {"name": "1,3-cyclohexadiene", "conj": true, "svg": "<svg role=\"img\" aria-label=\"1,3-cyclohexadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='74px' height='64px' viewBox='0 0 74 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 64.6,31.7 L 50.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 59.8,31.7 L 48.3,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 50.7,55.7 L 23.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 23.0,55.7 L 9.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 9.2,31.7 L 23.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 23.0,7.7 L 50.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 25.4,11.8 L 48.3,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 50.7,7.7 L 64.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 63.9,32.9 L 64.6,31.7 L 63.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 51.4,54.5 L 50.7,55.7 L 49.4,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 24.4,55.7 L 23.0,55.7 L 22.3,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 9.9,32.9 L 9.2,31.7 L 9.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 22.3,8.9 L 23.0,7.7 L 24.4,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.4,7.7 L 50.7,7.7 L 51.4,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "aspirin": {"name": "aspirin", "conj": true, "svg": "<svg role=\"img\" aria-label=\"aspirin\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='174px' height='139px' viewBox='0 0 174 139'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 21.0,91.2 L 41.7,72.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 44.0,73.2 L 39.2,50.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 39.9,74.0 L 35.1,51.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 41.7,72.4 L 62.9,79.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 73.8,76.1 L 89.1,62.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 89.1,62.3 L 83.3,34.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 92.7,59.0 L 87.9,36.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 83.3,34.9 L 104.1,16.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 104.1,16.2 L 130.7,24.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 105.1,20.9 L 127.1,28.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 130.7,24.8 L 136.6,52.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 136.6,52.2 L 115.8,70.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 131.9,50.7 L 114.8,66.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 115.8,70.9 L 121.6,98.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-10 atom-11' d='M 119.8,99.9 L 142.1,107.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-10 atom-11' d='M 121.1,95.9 L 143.4,103.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-10 atom-12' d='M 121.6,98.3 L 106.3,112.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-9 atom-4' d='M 115.8,70.9 L 89.1,62.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 40.7,73.4 L 41.7,72.4 L 42.8,72.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 83.6,36.3 L 83.3,34.9 L 84.3,34.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 103.0,17.1 L 104.1,16.2 L 105.4,16.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 129.4,24.4 L 130.7,24.8 L 131.0,26.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 136.3,50.8 L 136.6,52.2 L 135.5,53.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 121.3,96.9 L 121.6,98.3 L 120.9,99.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-2' d='M 31.3 45.1\nQ 31.3 42.7, 32.5 41.4\nQ 33.7 40.0, 35.9 40.0\nQ 38.1 40.0, 39.3 41.4\nQ 40.4 42.7, 40.4 45.1\nQ 40.4 47.5, 39.2 48.9\nQ 38.1 50.2, 35.9 50.2\nQ 33.7 50.2, 32.5 48.9\nQ 31.3 47.5, 31.3 45.1\nM 35.9 49.1\nQ 37.4 49.1, 38.2 48.1\nQ 39.0 47.1, 39.0 45.1\nQ 39.0 43.1, 38.2 42.2\nQ 37.4 41.2, 35.9 41.2\nQ 34.4 41.2, 33.5 42.1\nQ 32.7 43.1, 32.7 45.1\nQ 32.7 47.1, 33.5 48.1\nQ 34.4 49.1, 35.9 49.1\n' fill='currentColor'/>\n<path class='atom-3' d='M 63.8 81.1\nQ 63.8 78.7, 65.0 77.4\nQ 66.2 76.0, 68.4 76.0\nQ 70.6 76.0, 71.7 77.4\nQ 72.9 78.7, 72.9 81.1\nQ 72.9 83.5, 71.7 84.8\nQ 70.5 86.2, 68.4 86.2\nQ 66.2 86.2, 65.0 84.8\nQ 63.8 83.5, 63.8 81.1\nM 68.4 85.1\nQ 69.9 85.1, 70.7 84.1\nQ 71.5 83.1, 71.5 81.1\nQ 71.5 79.1, 70.7 78.1\nQ 69.9 77.1, 68.4 77.1\nQ 66.9 77.1, 66.0 78.1\nQ 65.2 79.1, 65.2 81.1\nQ 65.2 83.1, 66.0 84.1\nQ 66.9 85.1, 68.4 85.1\n' fill='currentColor'/>\n<path class='atom-11' d='M 143.7 106.9\nQ 143.7 104.5, 144.9 103.2\nQ 146.1 101.9, 148.3 101.9\nQ 150.5 101.9, 151.6 103.2\nQ 152.8 104.5, 152.8 106.9\nQ 152.8 109.3, 151.6 110.7\nQ 150.4 112.1, 148.3 112.1\nQ 146.1 112.1, 144.9 110.7\nQ 143.7 109.3, 143.7 106.9\nM 148.3 110.9\nQ 149.8 110.9, 150.6 109.9\nQ 151.4 108.9, 151.4 106.9\nQ 151.4 105.0, 150.6 104.0\nQ 149.8 103.0, 148.3 103.0\nQ 146.7 103.0, 145.9 104.0\nQ 145.1 105.0, 145.1 106.9\nQ 145.1 108.9, 145.9 109.9\nQ 146.7 110.9, 148.3 110.9\n' fill='currentColor'/>\n<path class='atom-12' d='M 86.5 112.1\nL 87.9 112.1\nL 87.9 116.3\nL 92.9 116.3\nL 92.9 112.1\nL 94.3 112.1\nL 94.3 122.0\nL 92.9 122.0\nL 92.9 117.5\nL 87.9 117.5\nL 87.9 122.0\nL 86.5 122.0\nL 86.5 112.1\n' fill='currentColor'/>\n<path class='atom-12' d='M 96.3 117.1\nQ 96.3 114.7, 97.5 113.3\nQ 98.6 112.0, 100.8 112.0\nQ 103.0 112.0, 104.2 113.3\nQ 105.4 114.7, 105.4 117.1\nQ 105.4 119.5, 104.2 120.8\nQ 103.0 122.2, 100.8 122.2\nQ 98.7 122.2, 97.5 120.8\nQ 96.3 119.5, 96.3 117.1\nM 100.8 121.1\nQ 102.4 121.1, 103.2 120.1\nQ 104.0 119.0, 104.0 117.1\nQ 104.0 115.1, 103.2 114.1\nQ 102.4 113.1, 100.8 113.1\nQ 99.3 113.1, 98.5 114.1\nQ 97.7 115.1, 97.7 117.1\nQ 97.7 119.1, 98.5 120.1\nQ 99.3 121.1, 100.8 121.1\n' fill='currentColor'/>\n</svg>\n"}, "indole": {"name": "indole", "conj": true, "svg": "<svg role=\"img\" aria-label=\"indole\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='121px' height='84px' viewBox='0 0 121 84'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 14.5,60.8 L 14.5,32.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 18.7,58.4 L 18.7,35.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 14.5,32.9 L 38.6,19.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 38.6,19.0 L 62.7,32.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 38.6,23.9 L 58.5,35.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 62.7,32.9 L 84.5,25.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 93.4,30.2 L 105.5,46.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 105.5,46.9 L 89.2,69.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 100.4,46.9 L 87.6,64.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 89.2,69.4 L 62.7,60.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 62.7,60.8 L 38.6,74.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 58.5,58.4 L 38.6,69.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-0' d='M 38.6,74.7 L 14.5,60.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-7 atom-3' d='M 62.7,60.8 L 62.7,32.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 14.5,59.4 L 14.5,60.8 L 15.7,61.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 14.5,34.3 L 14.5,32.9 L 15.7,32.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 37.4,19.7 L 38.6,19.0 L 39.8,19.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 104.9,46.0 L 105.5,46.9 L 104.7,48.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 90.0,68.2 L 89.2,69.4 L 87.8,68.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 39.8,74.0 L 38.6,74.7 L 37.4,74.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-4' d='M 87.0 19.4\nL 90.2 24.6\nQ 90.5 25.2, 91.1 26.1\nQ 91.6 27.0, 91.6 27.1\nL 91.6 19.4\nL 92.9 19.4\nL 92.9 29.3\nL 91.6 29.3\nL 88.1 23.6\nQ 87.7 22.9, 87.2 22.1\nQ 86.8 21.3, 86.7 21.1\nL 86.7 29.3\nL 85.4 29.3\nL 85.4 19.4\nL 87.0 19.4\n' fill='currentColor'/>\n<path class='atom-4' d='M 85.3 8.5\nL 86.6 8.5\nL 86.6 12.7\nL 91.7 12.7\nL 91.7 8.5\nL 93.0 8.5\nL 93.0 18.4\nL 91.7 18.4\nL 91.7 13.8\nL 86.6 13.8\nL 86.6 18.4\nL 85.3 18.4\nL 85.3 8.5\n' fill='currentColor'/>\n</svg>\n"}, "cyclohexene": {"name": "cyclohexene", "conj": false, "svg": "<svg role=\"img\" aria-label=\"cyclohexene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='74px' height='64px' viewBox='0 0 74 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 64.6,31.7 L 50.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 59.8,31.7 L 48.3,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 50.7,55.7 L 23.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 23.0,55.7 L 9.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 9.2,31.7 L 23.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 23.0,7.7 L 50.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 50.7,7.7 L 64.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 63.9,32.9 L 64.6,31.7 L 63.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 51.4,54.5 L 50.7,55.7 L 49.4,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 24.4,55.7 L 23.0,55.7 L 22.3,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 9.9,32.9 L 9.2,31.7 L 9.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 22.3,8.9 L 23.0,7.7 L 24.4,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.4,7.7 L 50.7,7.7 L 51.4,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "pentadiene14": {"name": "1,4-pentadiene", "conj": false, "svg": "<svg role=\"img\" aria-label=\"1,4-pentadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='128px' height='23px' viewBox='0 0 128 23'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 17.1,16.3 L 40.5,2.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 19.1,19.8 L 40.5,7.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 40.5,2.8 L 63.9,16.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 63.9,16.3 L 87.2,2.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 87.2,2.8 L 110.6,16.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 87.2,7.4 L 108.6,19.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 39.3,3.4 L 40.5,2.8 L 41.7,3.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 62.7,15.6 L 63.9,16.3 L 65.0,15.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 86.1,3.4 L 87.2,2.8 L 88.4,3.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "ethylene": {"name": "ethylene", "conj": false, "svg": "<svg role=\"img\" aria-label=\"ethylene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='37px' height='5px' viewBox='0 0 37 5'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 8.4,0.6 L 28.4,0.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 8.4,3.6 L 28.4,3.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n</svg>\n"}, "butadiene": {"name": "1,3-butadiene", "conj": true, "svg": "<svg role=\"img\" aria-label=\"1,3-butadiene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='98px' height='22px' viewBox='0 0 98 22'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 13.6,13.1 L 38.1,2.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 15.2,16.7 L 37.6,7.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 38.1,2.6 L 59.4,18.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 59.4,18.6 L 83.9,8.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 60.0,14.1 L 82.3,4.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 36.9,3.2 L 38.1,2.6 L 39.2,3.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 58.3,17.8 L 59.4,18.6 L 60.6,18.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "butenone": {"name": "3-buten-2-one", "conj": true, "svg": "<svg role=\"img\" aria-label=\"3-buten-2-one\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='96px' height='61px' viewBox='0 0 96 61'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 11.5,20.8 L 35.5,7.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 13.6,24.4 L 35.5,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 35.5,7.0 L 59.5,20.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 59.5,20.8 L 83.5,7.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 57.4,19.6 L 57.4,42.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-2 atom-4' d='M 61.6,19.6 L 61.6,42.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 34.3,7.6 L 35.5,7.0 L 36.7,7.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 58.3,20.1 L 59.5,20.8 L 60.7,20.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-4' d='M 55.0 48.5\nQ 55.0 46.2, 56.1 44.8\nQ 57.3 43.5, 59.5 43.5\nQ 61.7 43.5, 62.9 44.8\nQ 64.1 46.2, 64.1 48.5\nQ 64.1 51.0, 62.9 52.3\nQ 61.7 53.7, 59.5 53.7\nQ 57.3 53.7, 56.1 52.3\nQ 55.0 51.0, 55.0 48.5\nM 59.5 52.6\nQ 61.0 52.6, 61.8 51.6\nQ 62.7 50.5, 62.7 48.5\nQ 62.7 46.6, 61.8 45.6\nQ 61.0 44.6, 59.5 44.6\nQ 58.0 44.6, 57.2 45.6\nQ 56.4 46.6, 56.4 48.5\nQ 56.4 50.6, 57.2 51.6\nQ 58.0 52.6, 59.5 52.6\n' fill='currentColor'/>\n</svg>\n"}, "benzene": {"name": "benzene", "conj": true, "svg": "<svg role=\"img\" aria-label=\"benzene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='74px' height='64px' viewBox='0 0 74 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 64.6,31.7 L 50.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 50.7,55.7 L 23.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 48.3,51.5 L 25.4,51.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 23.0,55.7 L 9.2,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 9.2,31.7 L 23.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 14.0,31.7 L 25.4,11.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 23.0,7.7 L 50.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 50.7,7.7 L 64.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 48.3,11.8 L 59.8,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 63.9,32.9 L 64.6,31.7 L 63.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 51.4,54.5 L 50.7,55.7 L 49.4,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 24.4,55.7 L 23.0,55.7 L 22.3,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 9.9,32.9 L 9.2,31.7 L 9.9,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 22.3,8.9 L 23.0,7.7 L 24.4,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.4,7.7 L 50.7,7.7 L 51.4,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "cyclohexanol": {"name": "cyclohexanol", "conj": false, "svg": "<svg role=\"img\" aria-label=\"cyclohexanol\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='126px' height='64px' viewBox='0 0 126 64'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 91.8,31.7 L 69.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 69.6,31.7 L 55.7,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 55.7,55.7 L 28.0,55.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 28.0,55.7 L 14.1,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 14.1,31.7 L 28.0,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 28.0,7.7 L 55.7,7.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-1' d='M 55.7,7.7 L 69.6,31.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 56.4,54.5 L 55.7,55.7 L 54.3,55.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 29.4,55.7 L 28.0,55.7 L 27.3,54.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 14.8,32.9 L 14.1,31.7 L 14.8,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 27.3,8.9 L 28.0,7.7 L 29.4,7.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 54.3,7.7 L 55.7,7.7 L 56.4,8.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 92.7 31.7\nQ 92.7 29.3, 93.9 28.0\nQ 95.1 26.7, 97.3 26.7\nQ 99.5 26.7, 100.6 28.0\nQ 101.8 29.3, 101.8 31.7\nQ 101.8 34.1, 100.6 35.5\nQ 99.4 36.8, 97.3 36.8\nQ 95.1 36.8, 93.9 35.5\nQ 92.7 34.1, 92.7 31.7\nM 97.3 35.7\nQ 98.8 35.7, 99.6 34.7\nQ 100.4 33.7, 100.4 31.7\nQ 100.4 29.8, 99.6 28.8\nQ 98.8 27.8, 97.3 27.8\nQ 95.8 27.8, 94.9 28.8\nQ 94.1 29.7, 94.1 31.7\nQ 94.1 33.7, 94.9 34.7\nQ 95.8 35.7, 97.3 35.7\n' fill='currentColor'/>\n<path class='atom-0' d='M 103.4 26.8\nL 104.7 26.8\nL 104.7 31.0\nL 109.8 31.0\nL 109.8 26.8\nL 111.1 26.8\nL 111.1 36.7\nL 109.8 36.7\nL 109.8 32.1\nL 104.7 32.1\nL 104.7 36.7\nL 103.4 36.7\nL 103.4 26.8\n' fill='currentColor'/>\n</svg>\n"}, "hexatriene": {"name": "1,3,5-hexatriene", "conj": true, "svg": "<svg role=\"img\" aria-label=\"1,3,5-hexatriene\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='161px' height='25px' viewBox='0 0 161 25'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 19.3,7.9 L 44.3,20.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 21.2,4.2 L 44.0,15.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 44.3,20.7 L 67.8,5.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 67.8,5.5 L 92.8,18.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 68.1,10.3 L 90.9,22.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 92.8,18.2 L 116.4,3.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 116.4,3.0 L 141.3,15.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 116.6,7.9 L 139.4,19.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 43.0,20.1 L 44.3,20.7 L 45.5,19.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 66.7,6.2 L 67.8,5.5 L 69.1,6.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 91.6,17.6 L 92.8,18.2 L 94.0,17.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 115.2,3.8 L 116.4,3.0 L 117.6,3.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}}, "retinal": {"all-trans": {"name": "all-trans-retinal", "formula": "C20H28O", "geo": {"C13=C14": "E", "C11=C12": "E", "C9=C10": "E", "C7=C8": "E"}, "svg": "<svg role=\"img\" aria-label=\"all-trans-retinal, C11 and C12 highlighted\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='391px' height='108px' viewBox='0 0 391 108'>\n<!-- END OF HEADER -->\n<ellipse cx='170.9' cy='45.7' rx='7.5' ry='7.5' class='atom-13'  style='fill:#D63F89;fill-rule:evenodd;stroke:#D63F89;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<ellipse cx='147.7' cy='61.4' rx='7.5' ry='7.5' class='atom-14'  style='fill:#D63F89;fill-rule:evenodd;stroke:#D63F89;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 271.7,95.0 L 295.0,79.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 295.0,79.3 L 293.1,51.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 299.0,76.6 L 297.4,53.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 293.1,51.3 L 316.3,35.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 316.3,35.6 L 341.5,47.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 341.5,47.9 L 343.5,75.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 343.5,75.9 L 320.2,91.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-3 atom-7' d='M 316.3,35.6 L 296.8,15.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-3 atom-8' d='M 316.3,35.6 L 332.8,13.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-2 atom-9' d='M 293.1,51.3 L 267.9,39.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 267.9,39.0 L 244.6,54.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 268.2,43.8 L 246.9,58.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-10 atom-11' d='M 244.6,54.7 L 219.4,42.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-11 atom-12' d='M 219.4,42.4 L 196.1,58.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-11 atom-12' d='M 215.0,40.2 L 195.8,53.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-12 atom-13' d='M 196.1,58.0 L 170.9,45.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-13 atom-13 atom-14' d='M 170.9,45.7 L 147.7,61.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-13 atom-13 atom-14' d='M 171.3,50.6 L 150.0,64.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-14 atom-14 atom-15' d='M 147.7,61.4 L 122.5,49.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-15 atom-15 atom-16' d='M 122.5,49.1 L 99.2,64.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-15 atom-15 atom-16' d='M 118.1,47.0 L 98.9,59.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-16 atom-16 atom-17' d='M 99.2,64.8 L 74.0,52.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 74.0,52.5 L 56.2,64.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 74.4,57.3 L 58.6,67.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-18 atom-15 atom-19' d='M 122.5,49.1 L 120.5,21.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-19 atom-11 atom-20' d='M 219.4,42.4 L 217.5,14.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-20 atom-6 atom-1' d='M 320.2,91.6 L 295.0,79.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 340.3,47.3 L 341.5,47.9 L 341.6,49.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 343.4,74.5 L 343.5,75.9 L 342.3,76.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 321.4,90.8 L 320.2,91.6 L 318.9,91.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 269.1,39.6 L 267.9,39.0 L 266.7,39.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 245.8,53.9 L 244.6,54.7 L 243.3,54.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 197.3,57.3 L 196.1,58.0 L 194.9,57.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 172.2,46.3 L 170.9,45.7 L 169.8,46.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 148.8,60.6 L 147.7,61.4 L 146.4,60.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 100.4,64.0 L 99.2,64.8 L 98.0,64.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 75.3,53.1 L 74.0,52.5 L 73.1,53.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-18' d='M 47.4 69.9\nQ 47.4 67.5, 48.6 66.2\nQ 49.7 64.9, 51.9 64.9\nQ 54.1 64.9, 55.3 66.2\nQ 56.5 67.5, 56.5 69.9\nQ 56.5 72.3, 55.3 73.7\nQ 54.1 75.0, 51.9 75.0\nQ 49.7 75.0, 48.6 73.7\nQ 47.4 72.3, 47.4 69.9\nM 51.9 73.9\nQ 53.4 73.9, 54.3 72.9\nQ 55.1 71.9, 55.1 69.9\nQ 55.1 68.0, 54.3 67.0\nQ 53.4 66.0, 51.9 66.0\nQ 50.4 66.0, 49.6 67.0\nQ 48.8 67.9, 48.8 69.9\nQ 48.8 71.9, 49.6 72.9\nQ 50.4 73.9, 51.9 73.9\n' fill='currentColor'/>\n</svg>\n"}, "11-cis": {"name": "11-cis-retinal", "formula": "C20H28O", "geo": {"C13=C14": "E", "C11=C12": "Z", "C9=C10": "E", "C7=C8": "E"}, "svg": "<svg role=\"img\" aria-label=\"11-cis-retinal, C11 and C12 highlighted\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='347px' height='137px' viewBox='0 0 347 137'>\n<!-- END OF HEADER -->\n<ellipse cx='140.0' cy='32.9' rx='7.5' ry='7.5' class='atom-8'  style='fill:#D63F89;fill-rule:evenodd;stroke:#D63F89;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<ellipse cx='113.1' cy='41.2' rx='7.5' ry='7.5' class='atom-9'  style='fill:#D63F89;fill-rule:evenodd;stroke:#D63F89;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 222.2,109.5 L 249.1,101.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 249.1,101.3 L 255.4,73.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 253.8,99.9 L 259.0,77.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 255.4,73.9 L 234.8,54.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 234.8,54.7 L 208.0,63.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 233.7,59.5 L 209.2,67.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 208.0,63.0 L 187.4,43.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 187.4,43.8 L 193.7,16.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-5 atom-7' d='M 187.4,43.8 L 160.5,52.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-5 atom-7' d='M 183.8,40.5 L 161.6,47.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 160.5,52.1 L 140.0,32.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 140.0,32.9 L 113.1,41.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 138.9,37.7 L 116.6,44.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 113.1,41.2 L 106.8,68.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-10 atom-11' d='M 106.8,68.5 L 127.3,87.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-10 atom-12' d='M 106.8,68.5 L 79.9,76.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-10 atom-12' d='M 105.7,73.3 L 83.5,80.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-12 atom-13' d='M 79.9,76.8 L 73.6,104.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-13 atom-13 atom-14' d='M 73.6,104.2 L 52.2,110.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-13 atom-13 atom-14' d='M 70.0,100.9 L 51.0,106.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-14 atom-2 atom-15' d='M 255.4,73.9 L 282.3,65.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-15 atom-15 atom-16' d='M 282.3,65.7 L 269.5,40.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-16 atom-15 atom-17' d='M 282.3,65.7 L 304.7,48.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-15 atom-18' d='M 282.3,65.7 L 302.9,84.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-18 atom-18 atom-19' d='M 302.9,84.8 L 296.6,112.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-19 atom-19 atom-20' d='M 296.6,112.2 L 269.7,120.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-20 atom-20 atom-1' d='M 269.7,120.4 L 249.1,101.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 235.9,55.7 L 234.8,54.7 L 233.5,55.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 209.3,62.6 L 208.0,63.0 L 206.9,62.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 161.9,51.7 L 160.5,52.1 L 159.5,51.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 141.0,33.9 L 140.0,32.9 L 138.6,33.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 114.4,40.7 L 113.1,41.2 L 112.8,42.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 81.3,76.4 L 79.9,76.8 L 79.6,78.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 73.9,102.8 L 73.6,104.2 L 72.5,104.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 301.8,83.9 L 302.9,84.8 L 302.5,86.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 296.9,110.8 L 296.6,112.2 L 295.2,112.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 271.0,120.0 L 269.7,120.4 L 268.7,119.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-14' d='M 41.6 110.4\nQ 41.6 108.0, 42.7 106.7\nQ 43.9 105.4, 46.1 105.4\nQ 48.3 105.4, 49.5 106.7\nQ 50.7 108.0, 50.7 110.4\nQ 50.7 112.8, 49.5 114.2\nQ 48.3 115.6, 46.1 115.6\nQ 43.9 115.6, 42.7 114.2\nQ 41.6 112.9, 41.6 110.4\nM 46.1 114.4\nQ 47.6 114.4, 48.4 113.4\nQ 49.3 112.4, 49.3 110.4\nQ 49.3 108.5, 48.4 107.5\nQ 47.6 106.5, 46.1 106.5\nQ 44.6 106.5, 43.8 107.5\nQ 43.0 108.5, 43.0 110.4\nQ 43.0 112.4, 43.8 113.4\nQ 44.6 114.4, 46.1 114.4\n' fill='currentColor'/>\n</svg>\n"}}}</script>
 <script id="uvdata" type="application/json">{
 "ethylene": {
@@ -978,10 +1301,10 @@ footer.ly-credit a { color: var(--accent); }
   var figs = [];
   function figureBlock(v, partId) {
     var wrap = el("div"), f = el("iframe", "figframe");
-    f.src = L.figureUrl + "?view=" + (v.view || "");
-    f.title = "Live figure: conjugated π systems, computed";
+    f.src = (v.url || L.figureUrl) + "?" + (v.param || "view") + "=" + encodeURIComponent(v.view || "");
+    f.title = v.title ? "Live figure: " + v.title : "Live figure: conjugated π systems, computed";
     f.loading = "lazy"; f.setAttribute("allow", "fullscreen");
-    figs.push({ part: partId, f: f });
+    figs.push({ part: partId, f: f, main: !v.url });
     wrap.appendChild(f);
     if (v.caption) wrap.appendChild(el("p", "figcap", v.caption));
     return wrap;
@@ -993,7 +1316,8 @@ footer.ly-credit a { color: var(--accent); }
   });
   function showInFigure(view, partId) {
     if (!figs.length) return;
-    var g = figs.filter(function (x) { return x.part === partId; }).pop() || figs[figs.length - 1];
+    var mains = figs.filter(function (x) { return x.main; }); var g = mains.filter(function (x) { return x.part === partId; }).pop() || mains[mains.length - 1];
+    if (!g) return;
     try { g.f.contentWindow.postMessage({ type: "live-figure-view", view: view }, "*"); } catch (e) {}
     g.f.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -1038,11 +1362,11 @@ footer.ly-credit a { color: var(--accent); }
     var qd = el("p", "dq"), opts = el("div", "opts"), fb = el("div", "fb"), row = el("div", "drow");
     var nxt = el("button", "btn ghost", "New problem"), tally = el("span", "tally");
     row.appendChild(nxt); row.appendChild(tally);
-    box.appendChild(qd); box.appendChild(opts); box.appendChild(fb); box.appendChild(row);
+    var qfig = el("div", "mols"); box.appendChild(qd); box.appendChild(qfig); box.appendChild(opts); box.appendChild(fb); box.appendChild(row);
     var cur, right = 0, tries = 0, done = false;
     function next() {
       cur = makeProblem(pick(v.kinds)); done = false;
-      qd.innerHTML = cur.q; fb.innerHTML = ""; opts.innerHTML = "";
+      qd.innerHTML = cur.q; fb.innerHTML = ""; opts.innerHTML = ""; qfig.innerHTML = cur.figure ? '<span class="mol">' + cur.figure + "</span>" : "";
       cur.options.forEach(function (o, j) {
         var b = el("button", "opt", o);
         b.addEventListener("click", function () {

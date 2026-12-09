@@ -544,10 +544,10 @@ footer.ly-credit a { color: var(--accent); }
   var figs = [];
   function figureBlock(v, partId) {
     var wrap = el("div"), f = el("iframe", "figframe");
-    f.src = L.figureUrl + "?view=" + (v.view || "");
-    f.title = "Live figure: aromatic π orbitals, computed";
+    f.src = (v.url || L.figureUrl) + "?" + (v.param || "view") + "=" + encodeURIComponent(v.view || "");
+    f.title = v.title ? "Live figure: " + v.title : "Live figure: aromatic π orbitals, computed";
     f.loading = "lazy"; f.setAttribute("allow", "fullscreen");
-    figs.push({ part: partId, f: f });
+    figs.push({ part: partId, f: f, main: !v.url });
     wrap.appendChild(f);
     if (v.caption) wrap.appendChild(el("p", "figcap", v.caption));
     return wrap;
@@ -559,7 +559,8 @@ footer.ly-credit a { color: var(--accent); }
   });
   function showInFigure(view, partId) {
     if (!figs.length) return;
-    var g = figs.filter(function (x) { return x.part === partId; }).pop() || figs[figs.length - 1];
+    var mains = figs.filter(function (x) { return x.main; }); var g = mains.filter(function (x) { return x.part === partId; }).pop() || mains[mains.length - 1];
+    if (!g) return;
     try { g.f.contentWindow.postMessage({ type: "live-figure-view", view: view }, "*"); } catch (e) {}
     g.f.scrollIntoView({ behavior: "smooth", block: "start" });
   }

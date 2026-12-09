@@ -450,6 +450,14 @@ footer.ly-credit a { color: var(--accent); }
      "type": "figure",
      "view": "benzene",
      "caption": "Computed π orbitals (B3LYP/6-31G*). Pick cyclobutadiene to see what happens to a 4 π-electron ring, or the aromatic ions."
+    },
+    {
+     "type": "figure",
+     "url": "../charge-maps/index.html",
+     "param": "set",
+     "view": "15.3",
+     "title": "charge maps, computed",
+     "caption": "Charge maps of cyclobutadiene, benzene and cyclooctatetraene, computed on one scale."
     }
    ],
    "check": {
@@ -492,6 +500,14 @@ footer.ly-credit a { color: var(--accent); }
    "visual": [
     {
      "type": "ions"
+    },
+    {
+     "type": "figure",
+     "url": "../charge-maps/index.html",
+     "param": "set",
+     "view": "15.8",
+     "title": "charge maps, computed",
+     "caption": "Figure 15.8 computed: the charge is spread evenly around both aromatic ions."
     }
    ],
    "check": {
@@ -539,6 +555,14 @@ footer.ly-credit a { color: var(--accent); }
      "type": "figure",
      "view": "pyridine",
      "caption": "Computed π orbitals of pyridine and pyrrole (B3LYP/6-31G*). In pyridine, click “N lone pair” to see that it lies in the ring plane."
+    },
+    {
+     "type": "figure",
+     "url": "../charge-maps/index.html",
+     "param": "set",
+     "view": "15.9",
+     "title": "charge maps, computed",
+     "caption": "Figures 15.9 and 15.10 computed: pyridine and pyrimidine here; pick Figure 15.10 for pyrrole and imidazole."
     },
     {
      "type": "worked",
@@ -1309,10 +1333,10 @@ footer.ly-credit a { color: var(--accent); }
   var figs = [];
   function figureBlock(v, partId) {
     var wrap = el("div"), f = el("iframe", "figframe");
-    f.src = L.figureUrl + "?view=" + (v.view || "");
-    f.title = "Live figure: aromatic π orbitals, computed";
+    f.src = (v.url || L.figureUrl) + "?" + (v.param || "view") + "=" + encodeURIComponent(v.view || "");
+    f.title = v.title ? "Live figure: " + v.title : "Live figure: aromatic π orbitals, computed";
     f.loading = "lazy"; f.setAttribute("allow", "fullscreen");
-    figs.push({ part: partId, f: f });
+    figs.push({ part: partId, f: f, main: !v.url });
     wrap.appendChild(f);
     if (v.caption) wrap.appendChild(el("p", "figcap", v.caption));
     return wrap;
@@ -1324,7 +1348,8 @@ footer.ly-credit a { color: var(--accent); }
   });
   function showInFigure(view, partId) {
     if (!figs.length) return;
-    var g = figs.filter(function (x) { return x.part === partId; }).pop() || figs[figs.length - 1];
+    var mains = figs.filter(function (x) { return x.main; }); var g = mains.filter(function (x) { return x.part === partId; }).pop() || mains[mains.length - 1];
+    if (!g) return;
     try { g.f.contentWindow.postMessage({ type: "live-figure-view", view: view }, "*"); } catch (e) {}
     g.f.scrollIntoView({ behavior: "smooth", block: "start" });
   }
