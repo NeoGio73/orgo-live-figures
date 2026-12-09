@@ -1,0 +1,59 @@
+"""UV figure data (uv_data.json) from the TD-DFT results.
+  - polyenes: ch14/conjugated-pi/source/conj_data/<key>.json (TD-B3LYP/6-31+G*)
+  - benzene, beta-carotene: UV_IN/<key>.json from compute.py
+Textbook values: butadiene 217 nm (Figure 14.13), hexatriene 258 nm and
+octatetraene 290 nm (Table 14.2 discussion), benzene 184, 202 and 255 nm
+(Section 15.7), beta-carotene 455 nm (Figure 14.14).
+Run: UV_IN=/path/to/uv_data python3 export.py
+"""
+import json, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+IN = os.environ.get("UV_IN", os.path.join(HERE, "uv_data"))
+CONJ = os.path.join(HERE, "..", "..", "conjugated-pi", "source", "conj_data")
+
+
+def conj(k):
+    d = json.load(open(os.path.join(CONJ, k + ".json")))
+    return [{"nm": s["nm"], "eV": s["eV"], "f": s["f"]} for s in d["tddft"]["states"]]
+
+
+def strongest(st, lo=0):
+    s = max([x for x in st if x["nm"] >= lo], key=lambda x: x["f"]); return s
+
+
+views = []
+bd = conj("butadiene"); sb = strongest(bd)
+views.append({"id": "butadiene", "tab": "Figure 14.13", "sub": "1,3-butadiene", "title": "1,3-Butadiene", "range": [160, 300],
+              "series": [{"name": "1,3-butadiene", "states": bd}], "book": [{"nm": 217, "label": "book 217 nm"}],
+              "calc": f"{sb['nm']:.0f} nm", "calcsub": f"oscillator strength {sb['f']:.2f}", "bookval": "217 nm", "booksub": "Figure 14.13",
+              "text": f"One strong π → π* transition (HOMO → LUMO) dominates, computed at {sb['nm']:.0f} nm against the measured 217 nm. The calculation is for one molecule in the gas phase; the textbook's spectrum is measured in solution."})
+ht, ot = conj("hexatriene"), conj("octatetraene")
+views.append({"id": "chain", "tab": "Section 14.8", "sub": "longer conjugation", "title": "Longer conjugation, longer wavelength", "range": [160, 380],
+              "series": [{"name": "1,3-butadiene", "states": bd, "color": "#1f77b4"}, {"name": "1,3,5-hexatriene", "states": ht, "color": "#2ca02c"},
+                         {"name": "1,3,5,7-octatetraene", "states": ot, "color": "#d62728"}],
+              "book": [{"nm": 217, "label": "217"}, {"nm": 258, "label": "258"}, {"nm": 290, "label": "290 nm"}],
+              "calc": " · ".join(f"{strongest(x)['nm']:.0f}" for x in (bd, ht, ot)) + " nm", "calcsub": "butadiene · hexatriene · octatetraene",
+              "bookval": "217 · 258 · 290 nm", "booksub": "textbook",
+              "text": "Each added C=C moves the strong band to longer wavelength, in the calculation as in the measured spectra. TD-B3LYP places the longer chains' bands a little too far to the red (311 against 290 nm for octatetraene), a known tendency of the method; the trend is the point."})
+if os.path.exists(os.path.join(IN, "benzene.json")):
+    bz = json.load(open(os.path.join(IN, "benzene.json")))["states"]
+    strong = strongest(bz)
+    dark = sorted([x for x in bz if x["nm"] > strong["nm"] + 10 and x["f"] < 0.001], key=lambda x: -x["nm"])
+    low, mid = (dark[0], dark[1]) if len(dark) > 1 else (dark[0] if dark else None, None)
+    views.append({"id": "benzene", "tab": "Figure 15.13", "sub": "benzene", "title": "Benzene", "range": [160, 300],
+                  "series": [{"name": "benzene", "states": bz}], "book": [{"nm": 184, "label": "184"}, {"nm": 202, "label": "202"}, {"nm": 255, "label": "255 nm"}],
+                  "calc": f"{strong['nm']:.0f} nm", "calcsub": f"oscillator strength {strong['f']:.2f}", "bookval": "184, 202, 255 nm", "booksub": "Section 15.7",
+                  "text": f"The strong computed band, {strong['nm']:.0f} nm, corresponds to the textbook's intense 184 nm band." +
+                          (f" The two weaker measured bands, near 202 and 255 nm, match computed transitions at {mid['nm']:.0f} and {low['nm']:.0f} nm, but both have a computed oscillator strength of zero: in perfectly hexagonal benzene these transitions are symmetry-forbidden. Real benzene absorbs there, weakly, because its vibrations break the symmetry for an instant, which also gives the 255 nm band its fine structure; a calculation at one fixed geometry cannot show that, so the curve shows no band there." if low and mid else "")})
+if os.path.exists(os.path.join(IN, "carotene.json")):
+    ca = json.load(open(os.path.join(IN, "carotene.json")))
+    st = ca["states"]; s = strongest(st)
+    views.append({"id": "carotene", "tab": "Figure 14.14", "sub": "β-carotene", "title": "β-Carotene", "range": [250, 700], "visible": True,
+                  "series": [{"name": "β-carotene", "states": st}], "book": [{"nm": 455, "label": "book 455 nm"}],
+                  "calc": f"{s['nm']:.0f} nm", "calcsub": f"oscillator strength {s['f']:.1f}", "bookval": "455 nm", "booksub": "Figure 14.14",
+                  "text": f"Eleven conjugated C=C bonds bring the strong π → π* band into the visible region (shaded): computed at {s['nm']:.0f} nm, measured at 455 nm. Absorbing blue light, β-carotene looks orange. For this large molecule the geometry is from a force field (MMFF), not optimized with DFT, so expect the computed wavelength to be less reliable than for the smaller molecules."})
+HOW = ("<p>Excited states from time-dependent density functional theory in PySCF. Polyenes: TD-B3LYP/6-31+G*, 10 singlet states, at B3LYP/6-31G* geometries (the same calculations as the Chapter 14 π-orbital figure). "
+       "Benzene: TD-B3LYP/6-31+G*, 12 singlet states, at the B3LYP/6-31G* geometry of the Chapter 15 aromatic figure. β-Carotene: TD-B3LYP/6-31G*, 4 singlet states, at an MMFF geometry (RDKit). "
+       "Each transition is drawn as a line of height equal to its oscillator strength, and the curve adds a Gaussian band of 0.20 eV standard deviation for each. These are vertical excitations of single molecules in the gas phase, without vibrational structure or solvent.</p>")
+json.dump({"views": views, "how": HOW}, open(os.path.join(HERE, "uv_data.json"), "w"), ensure_ascii=False)
+for v in views: print(v["id"], v["calc"], "|", v["bookval"])

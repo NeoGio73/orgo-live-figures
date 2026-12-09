@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UV Spectra Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*SHARED_CSS*/
+.tabs.views { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.tabs.views button { text-align: left; }
+svg.ediag { width: 100%; height: auto; display: block; }
+svg.ediag text { font: 12px var(--font-ui); fill: var(--ink); }
+svg.ediag text.m { fill: var(--muted); }
+svg.ediag .lvl { stroke: var(--ink); stroke-width: 3; }
+svg.ediag .lvlb { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 5 3; }
+svg.ediag .arr { stroke: var(--accent); stroke-width: 1.8; }
+svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
+.diagwrap { border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--paper, transparent); }
+.toggle { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1>UV spectra, computed</h1>
+    <span class="where">Live figure for Figures 14.13, 14.14 and 15.13: ultraviolet absorption of conjugated and aromatic compounds</span>
+  </header>
+  <div class="body">
+    <div class="stagewrap diagwrap" style="aspect-ratio:auto">
+      <svg class="ediag" id="diag" viewBox="0 0 640 400" role="img" aria-label="Computed UV absorption spectrum"></svg>
+    </div>
+    <div class="side">
+      <div class="tabs views" id="tabs" role="group" aria-label="Choose the molecule"></div>
+      <section class="pane on">
+        <h2 id="vname"></h2>
+        <div class="toggle">
+          <label class="check"><input type="checkbox" id="showsticks" checked> <span>Show each computed transition</span></label>
+        </div>
+        <div class="readout">
+          <div><div class="k">Computed λmax (strongest band)</div><div class="v" id="v1"></div><div class="s" id="s1"></div></div>
+          <div><div class="k">Textbook λmax</div><div class="v" id="v2"></div><div class="s" id="s2"></div></div>
+        </div>
+        <p id="vtext"></p>
+      </section>
+    </div>
+  </div>
+  <div class="wide">
+    <table class="cmp" id="cmp">
+      <caption>Computed transitions (singlet excited states) for this molecule</caption>
+      <thead><tr><th>State</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="caption"><b>Live figure.</b> Ultraviolet spectra computed with time-dependent density functional theory. Each vertical line is one computed electronic transition, its height the oscillator strength (how strongly it absorbs); the curve spreads each line into a band so the result looks like a measured spectrum. Compare with the textbook's measured spectra.</p>
+  <details class="how"><summary>How this was computed</summary><div id="how"></div></details>
+  <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+  <p class="credit">An original companion figure for Figures 14.13, 14.14 and 15.13 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
+</main>
+<script id="uv-data" type="application/json">/*DATA:uv_data.json*/</script>
+<script>
+/*SHARED_EMBED*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("uv-data").textContent);
+  function $(id) { return document.getElementById(id); }
+  $("how").innerHTML = D.how;
+  var q = new URLSearchParams(location.search), state = { v: D.views[0].id, sticks: true };
+  if (q.get("view") && D.views.some(function (v) { return v.id === q.get("view"); })) state.v = q.get("view");
+  D.views.forEach(function (v) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-v", v.id); b.innerHTML = v.tab + "<small>" + v.sub + "</small>";
+    b.addEventListener("click", function () { state.v = v.id; update(); }); $("tabs").appendChild(b);
+  });
+  $("showsticks").addEventListener("change", function (e) { state.sticks = e.target.checked; update(); });
+  function draw() {
+    var V = D.views.filter(function (v) { return v.id === state.v; })[0], W = 640, H = 400, L = 56, R = 16, T = 20, B = 56;
+    var lo = V.range[0], hi = V.range[1], X = function (nm) { return L + (W - L - R) * (nm - lo) / (hi - lo); };
+    var series = V.series, fmax = 0;
+    series.forEach(function (sr) { sr.states.forEach(function (st) { if (st.nm >= lo && st.nm <= hi) fmax = Math.max(fmax, st.f); }); });
+    if (fmax <= 0) fmax = 1;
+    var Y = function (v) { return T + (H - T - B) * (1 - v / (fmax * 1.12)); }, s = "";
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" style="stroke:var(--muted)"/>';
+    var step = (hi - lo) > 250 ? 50 : 20;
+    for (var t = Math.ceil(lo / step) * step; t <= hi; t += step) s += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + (H - B) + '" y2="' + (H - B + 5) + '" style="stroke:var(--muted)"/><text x="' + X(t) + '" y="' + (H - B + 20) + '" text-anchor="middle" class="m">' + t + "</text>";
+    s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 14) + '" text-anchor="middle" class="m">wavelength (nm)</text>';
+    s += '<text x="16" y="' + ((T + H - B) / 2) + '" transform="rotate(-90 16 ' + ((T + H - B) / 2) + ')" text-anchor="middle" class="m">absorption (oscillator strength)</text>';
+    if (V.visible) s += '<rect x="' + X(Math.max(lo, 400)) + '" y="' + T + '" width="' + (X(Math.min(hi, 700)) - X(Math.max(lo, 400))) + '" height="' + (H - T - B) + '" style="fill:url(#vis);opacity:.18"/>';
+    series.forEach(function (sr, k) {
+      var col = sr.color || "var(--ink)", pts = [];
+      for (var nm = lo; nm <= hi; nm += (hi - lo) / 400) {
+        var e = 1239.84 / nm, a = 0;
+        sr.states.forEach(function (st) { a += st.f * Math.exp(-0.5 * Math.pow((e - st.eV) / 0.20, 2)); });
+        pts.push(X(nm).toFixed(1) + "," + Y(Math.min(a, fmax * 1.1)).toFixed(1));
+      }
+      s += '<polyline points="' + pts.join(" ") + '" style="fill:none;stroke:' + col + ';stroke-width:2"/>';
+      if (state.sticks) sr.states.forEach(function (st) { if (st.nm < lo || st.nm > hi) return; s += '<line x1="' + X(st.nm) + '" x2="' + X(st.nm) + '" y1="' + (H - B) + '" y2="' + Y(Math.max(st.f, fmax * 0.006)) + '" style="stroke:' + col + ';stroke-width:1.4;opacity:.75"/>'; });
+      if (series.length > 1) s += '<text x="' + (W - R - 4) + '" y="' + (T + 14 + 16 * k) + '" text-anchor="end" style="fill:' + col + '">' + sr.name + "</text>";
+    });
+    (V.book || []).forEach(function (bk) { s += '<line x1="' + X(bk.nm) + '" x2="' + X(bk.nm) + '" y1="' + T + '" y2="' + (H - B) + '" style="stroke:#c0392b;stroke-dasharray:4 3"/><text x="' + (X(bk.nm) + 4) + '" y="' + (T + 12) + '" style="fill:#c0392b">' + bk.label + "</text>"; });
+    s = '<defs><linearGradient id="vis" x1="0" x2="1"><stop offset="0" stop-color="#7b2fbe"/><stop offset=".2" stop-color="#2f5fd6"/><stop offset=".4" stop-color="#2fb35a"/><stop offset=".6" stop-color="#e0d23a"/><stop offset=".8" stop-color="#ea8a2b"/><stop offset="1" stop-color="#d33"/></linearGradient></defs>' + s;
+    $("diag").innerHTML = s;
+    $("vname").textContent = V.title; $("vtext").innerHTML = V.text;
+    $("v1").textContent = V.calc; $("s1").textContent = V.calcsub; $("v2").textContent = V.bookval; $("s2").textContent = V.booksub;
+    var tb = document.querySelector("#cmp tbody"); tb.innerHTML = "";
+    series[0].states.forEach(function (st, i) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>S" + (i + 1) + "</td><td>" + Math.round(st.nm) + " nm</td><td>" + st.eV.toFixed(2) + " eV</td><td>" + (st.f < 0.0005 ? "0.000 (forbidden)" : st.f.toFixed(3)) + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+  function update() {
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === state.v)); });
+    draw(); try { parent.postMessage({ liveFigure: "uv-spectra", view: state.v }, "*"); } catch (e) {}
+  }
+  update();
+  window.__fig = { state: state, update: update };
+})();
+</script>
+</body>
+</html>

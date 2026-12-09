@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UV Spectra Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Shared styles for every live figure. Layout idea: one textbook figure. A 3D stage
+   on the left, a narrow column of controls and a plain-language readout on the right,
+   caption underneath. Stacks to a single column on a phone. */
+:root {
+  --bg: #f3f6f7;
+  --panel: #ffffff;
+  --stage: #e8eef0;
+  --ink: #17232a;
+  --muted: #55676f;
+  --line: #d3dce0;
+  --accent: #0d6e77;
+  --accent-ink: #ffffff;
+  --phase-a: #1c8a94;   /* orbital phase + */
+  --phase-b: #dd962a;   /* orbital phase - */
+  --spin-a: #b23a92;    /* unpaired-electron spin */
+  --spin-b: #5c9f4b;    /* opposite spin */
+  --atom-c: #38444a;
+  --atom-h: #fbfcfc;
+  --bond: #8d9aa0;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-read: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+    --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+    --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+    --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+  --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+  --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+  --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 15px; line-height: 1.5;
+  padding: 20px 16px 28px;
+}
+.figure { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.head h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+.head .where { color: var(--muted); font-size: 13px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.stagewrap {
+  position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; min-height: 320px; aspect-ratio: 4 / 3; align-self: start; width: 100%;
+}
+.stagewrap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stagewrap canvas:active { cursor: grabbing; }
+.atomlabel {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--line);
+  padding: 1px 6px; border-radius: 999px; transform: translate(-50%, -50%);
+}
+.atomlabel.spin-pos { border-color: var(--spin-a); }
+.atomlabel.spin-neg { border-color: var(--spin-b); }
+.stagetools { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+.stagetools button, .hint {
+  font: 500 12px var(--font-ui); color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 7px;
+}
+.stagetools button { min-width: 32px; height: 30px; padding: 0 9px; cursor: pointer; }
+.stagetools button:hover { border-color: var(--accent); }
+.hint { position: absolute; left: 8px; bottom: 8px; padding: 5px 9px; color: var(--muted); font-weight: 400; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tabs button {
+  font: 500 13.5px var(--font-ui); color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 8px; cursor: pointer; text-align: left;
+}
+.tabs button .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-size: 12px; }
+.tabs button:hover { border-color: var(--accent); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tabs button[aria-pressed="true"] .n { color: var(--accent-ink); opacity: .8; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pane { display: none; flex-direction: column; gap: 12px; }
+.pane.on { display: flex; }
+.pane p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 65ch; }
+.pane h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: .93em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+table.pop { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+table.pop th, table.pop td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+table.pop th { font-weight: 500; color: var(--muted); font-size: 12px; }
+table.pop td.num { text-align: right; }
+table.pop th:last-child { text-align: right; }
+.caption { font-family: var(--font-read); font-size: 14.5px; color: var(--ink); max-width: 78ch; margin: 0; }
+.caption b { font-family: var(--font-ui); font-weight: 600; }
+details { font-size: 13px; color: var(--muted); max-width: 78ch; }
+details summary { cursor: pointer; color: var(--ink); font-weight: 500; width: fit-content; }
+details p { margin: 6px 0 0; }
+.credit { font-size: 12.5px; color: var(--muted); max-width: 78ch; margin: 0; }
+.credit a { color: var(--accent); }
+.nogl { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); }
+@media (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .stagewrap { aspect-ratio: 1 / 1; min-height: 280px; }
+}
+
+/* ---- additions shared by the charge-map figures ---- */
+.tabs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tabs.four button, .tabs.center button { text-align: center; }
+.tabs button small { display: block; font-weight: 400; font-size: 11.5px; opacity: .8; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.readout > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.readout .k { font-size: 12px; color: var(--muted); }
+.readout .v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 19px; }
+.readout .s { font-size: 12px; color: var(--muted); }
+.scale { display: flex; flex-direction: column; gap: 4px; }
+.scale .bar { height: 12px; border-radius: 6px; border: 1px solid var(--line);
+  background: linear-gradient(90deg, rgb(199,41,33), rgb(242,240,230), rgb(33,84,204)); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+.scale .ends span:last-child { text-align: right; }
+.wide { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px 10px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+table.cmp caption { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; }
+table.cmp th, table.cmp td { text-align: right; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); }
+table.cmp th { font-weight: 500; color: var(--muted); font-size: 12px; vertical-align: bottom; }
+table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+table.cmp td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+table.cmp td:first-child { font-family: var(--font-ui); }
+table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+table.cmp tr:last-child td { border-bottom: 0; }
+.moltag { font-family: var(--font-ui); }
+
+.tabs.views { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.tabs.views button { text-align: left; }
+svg.ediag { width: 100%; height: auto; display: block; }
+svg.ediag text { font: 12px var(--font-ui); fill: var(--ink); }
+svg.ediag text.m { fill: var(--muted); }
+svg.ediag .lvl { stroke: var(--ink); stroke-width: 3; }
+svg.ediag .lvlb { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 5 3; }
+svg.ediag .arr { stroke: var(--accent); stroke-width: 1.8; }
+svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
+.diagwrap { border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--paper, transparent); }
+.toggle { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1>UV spectra, computed</h1>
+    <span class="where">Live figure for Figures 14.13, 14.14 and 15.13: ultraviolet absorption of conjugated and aromatic compounds</span>
+  </header>
+  <div class="body">
+    <div class="stagewrap diagwrap" style="aspect-ratio:auto">
+      <svg class="ediag" id="diag" viewBox="0 0 640 400" role="img" aria-label="Computed UV absorption spectrum"></svg>
+    </div>
+    <div class="side">
+      <div class="tabs views" id="tabs" role="group" aria-label="Choose the molecule"></div>
+      <section class="pane on">
+        <h2 id="vname"></h2>
+        <div class="toggle">
+          <label class="check"><input type="checkbox" id="showsticks" checked> <span>Show each computed transition</span></label>
+        </div>
+        <div class="readout">
+          <div><div class="k">Computed λmax (strongest band)</div><div class="v" id="v1"></div><div class="s" id="s1"></div></div>
+          <div><div class="k">Textbook λmax</div><div class="v" id="v2"></div><div class="s" id="s2"></div></div>
+        </div>
+        <p id="vtext"></p>
+      </section>
+    </div>
+  </div>
+  <div class="wide">
+    <table class="cmp" id="cmp">
+      <caption>Computed transitions (singlet excited states) for this molecule</caption>
+      <thead><tr><th>State</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="caption"><b>Live figure.</b> Ultraviolet spectra computed with time-dependent density functional theory. Each vertical line is one computed electronic transition, its height the oscillator strength (how strongly it absorbs); the curve spreads each line into a band so the result looks like a measured spectrum. Compare with the textbook's measured spectra.</p>
+  <details class="how"><summary>How this was computed</summary><div id="how"></div></details>
+  <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+  <p class="credit">An original companion figure for Figures 14.13, 14.14 and 15.13 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
+</main>
+<script id="uv-data" type="application/json">{"views": [{"id": "butadiene", "tab": "Figure 14.13", "sub": "1,3-butadiene", "title": "1,3-Butadiene", "range": [160, 300], "series": [{"name": "1,3-butadiene", "states": [{"nm": 220.3543034889012, "eV": 5.626583916762253, "f": 0.6530516473746284}, {"nm": 203.9085935549637, "eV": 6.080381206031906, "f": 2.699733006283916e-10}, {"nm": 195.55890834094106, "eV": 6.3399923353961265, "f": 0.02489190761948845}, {"nm": 195.11886715755645, "eV": 6.354290582257432, "f": 0.01622931517659981}, {"nm": 187.79350179292223, "eV": 6.602155922131745, "f": 6.699184132422483e-11}, {"nm": 174.02607477519766, "eV": 7.124460984376022, "f": 1.5336367437533234e-10}, {"nm": 172.02112753524364, "eV": 7.20749827515217, "f": 0.0002893732374123877}, {"nm": 167.2866829061749, "eV": 7.411480450571089, "f": 1.6916126022701694e-10}, {"nm": 162.90229079681654, "eV": 7.610954848673184, "f": 0.04093835890665029}, {"nm": 161.52479182517627, "eV": 7.675861804186212, "f": 2.731151387185626e-11}]}], "book": [{"nm": 217, "label": "book 217 nm"}], "calc": "220 nm", "calcsub": "oscillator strength 0.65", "bookval": "217 nm", "booksub": "Figure 14.13", "text": "One strong π → π* transition (HOMO → LUMO) dominates, computed at 220 nm against the measured 217 nm. The calculation is for one molecule in the gas phase; the textbook's spectrum is measured in solution."}, {"id": "chain", "tab": "Section 14.8", "sub": "longer conjugation", "title": "Longer conjugation, longer wavelength", "range": [160, 380], "series": [{"name": "1,3-butadiene", "states": [{"nm": 220.3543034889012, "eV": 5.626583916762253, "f": 0.6530516473746284}, {"nm": 203.9085935549637, "eV": 6.080381206031906, "f": 2.699733006283916e-10}, {"nm": 195.55890834094106, "eV": 6.3399923353961265, "f": 0.02489190761948845}, {"nm": 195.11886715755645, "eV": 6.354290582257432, "f": 0.01622931517659981}, {"nm": 187.79350179292223, "eV": 6.602155922131745, "f": 6.699184132422483e-11}, {"nm": 174.02607477519766, "eV": 7.124460984376022, "f": 1.5336367437533234e-10}, {"nm": 172.02112753524364, "eV": 7.20749827515217, "f": 0.0002893732374123877}, {"nm": 167.2866829061749, "eV": 7.411480450571089, "f": 1.6916126022701694e-10}, {"nm": 162.90229079681654, "eV": 7.610954848673184, "f": 0.04093835890665029}, {"nm": 161.52479182517627, "eV": 7.675861804186212, "f": 2.731151387185626e-11}], "color": "#1f77b4"}, {"name": "1,3,5-hexatriene", "states": [{"nm": 266.90376857067236, "eV": 4.645277159777934, "f": 1.0746442890326267}, {"nm": 222.10458263983895, "eV": 5.582244027852891, "f": 2.1632844785168542e-13}, {"nm": 220.65368068250118, "eV": 5.618949913570714, "f": 0.013267293444505545}, {"nm": 218.7741445387933, "eV": 5.667223531435862, "f": 9.555128352578303e-13}, {"nm": 214.34915322645875, "eV": 5.784216831918685, "f": 8.774588008383917e-14}, {"nm": 199.69859785662828, "eV": 6.208566275914129, "f": 0.003992444778226213}, {"nm": 195.394978611927, "eV": 6.345311372931666, "f": 0.010407726307706304}, {"nm": 192.98546369176768, "eV": 6.424535590826931, "f": 0.00794808095975539}, {"nm": 191.1310259530889, "eV": 6.4868692762854, "f": 4.956471969167358e-13}, {"nm": 181.08455517822063, "eV": 6.846757189091949, "f": 2.5399088105258696e-12}], "color": "#2ca02c"}, {"name": "1,3,5,7-octatetraene", "states": [{"nm": 310.70882893526345, "eV": 3.9903661065850256, "f": 1.4949915711598494}, {"nm": 256.4360287704488, "eV": 4.834897755766826, "f": 1.7771144054545067e-14}, {"nm": 243.20845658659445, "eV": 5.0978571937878066, "f": 4.821933418837615e-08}, {"nm": 231.67580779298163, "eV": 5.351624719952998, "f": 6.691074258409209e-11}, {"nm": 226.17373519253573, "eV": 5.481812372884743, "f": 0.015152039481358098}, {"nm": 215.9312944617979, "eV": 5.741835536577817, "f": 3.478365738754615e-12}, {"nm": 214.2188507190939, "eV": 5.787735186880496, "f": 7.24126966561483e-11}, {"nm": 211.6435536887221, "eV": 5.858160848232193, "f": 6.341329576642144e-12}, {"nm": 208.27190975663225, "eV": 5.952996644860881, "f": 0.0019379447047089594}, {"nm": 207.5445635267104, "eV": 5.973859102507572, "f": 7.227313858958979e-11}], "color": "#d62728"}], "book": [{"nm": 217, "label": "217"}, {"nm": 258, "label": "258"}, {"nm": 290, "label": "290 nm"}], "calc": "220 · 267 · 311 nm", "calcsub": "butadiene · hexatriene · octatetraene", "bookval": "217 · 258 · 290 nm", "booksub": "textbook", "text": "Each added C=C moves the strong band to longer wavelength, in the calculation as in the measured spectra. TD-B3LYP places the longer chains' bands a little too far to the red (311 against 290 nm for octatetraene), a known tendency of the method; the trend is the point."}, {"id": "benzene", "tab": "Figure 15.13", "sub": "benzene", "title": "Benzene", "range": [160, 300], "series": [{"name": "benzene", "states": [{"eV": 5.405303683047227, "nm": 229.3750828262515, "f": 1.7862674251539233e-10}, {"eV": 6.073801872392074, "nm": 204.12947377088335, "f": 1.7878812125521204e-08}, {"eV": 6.348716836500084, "nm": 195.29016838046587, "f": 2.2303284921731246e-23}, {"eV": 6.348782890954919, "nm": 195.28813652871906, "f": 4.68846573118933e-22}, {"eV": 6.845201198660396, "nm": 181.12571771340143, "f": 0.058998469560025565}, {"eV": 6.89024935208527, "nm": 179.9415255740742, "f": 2.2139506476732513e-07}, {"eV": 6.890253157346949, "nm": 179.94142619824925, "f": 1.6620957104849077e-07}, {"eV": 6.967373312318262, "nm": 177.9496984621118, "f": 6.411809902588893e-08}, {"eV": 6.970379934676611, "nm": 177.87294116235603, "f": 0.6116336529491662}, {"eV": 6.9703960355838905, "nm": 177.87253029391778, "f": 0.6116258603289515}, {"eV": 7.474750251979581, "nm": 165.87068974935255, "f": 1.0579099002993325e-18}, {"eV": 7.487257670999444, "nm": 165.5936037572617, "f": 1.7366632356529717e-22}]}], "book": [{"nm": 184, "label": "184"}, {"nm": 202, "label": "202"}, {"nm": 255, "label": "255 nm"}], "calc": "178 nm", "calcsub": "oscillator strength 0.61", "bookval": "184, 202, 255 nm", "booksub": "Section 15.7", "text": "The strong computed band, 178 nm, corresponds to the textbook's intense 184 nm band. The two weaker measured bands, near 202 and 255 nm, match computed transitions at 204 and 229 nm, but both have a computed oscillator strength of zero: in perfectly hexagonal benzene these transitions are symmetry-forbidden. Real benzene absorbs there, weakly, because its vibrations break the symmetry for an instant, which also gives the 255 nm band its fine structure; a calculation at one fixed geometry cannot show that, so the curve shows no band there."}], "how": "<p>Excited states from time-dependent density functional theory in PySCF. Polyenes: TD-B3LYP/6-31+G*, 10 singlet states, at B3LYP/6-31G* geometries (the same calculations as the Chapter 14 π-orbital figure). Benzene: TD-B3LYP/6-31+G*, 12 singlet states, at the B3LYP/6-31G* geometry of the Chapter 15 aromatic figure. β-Carotene: TD-B3LYP/6-31G*, 4 singlet states, at an MMFF geometry (RDKit). Each transition is drawn as a line of height equal to its oscillator strength, and the curve adds a Gaussian band of 0.20 eV standard deviation for each. These are vertical excitations of single molecules in the gas phase, without vibrational structure or solvent.</p>"}</script>
+<script>
+/* When a figure is shown inside another page, tell that page how tall the figure is,
+   so the frame can fit it exactly. Harmless when the figure is opened by itself. */
+(function () {
+  "use strict";
+  if (window.parent === window) return;
+  var last = 0;
+  function post() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (h && h !== last) { last = h; window.parent.postMessage({ type: "live-figure-height", height: h }, "*"); }
+  }
+  if (window.ResizeObserver) new ResizeObserver(post).observe(document.body);
+  window.addEventListener("load", post);
+  post();
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("uv-data").textContent);
+  function $(id) { return document.getElementById(id); }
+  $("how").innerHTML = D.how;
+  var q = new URLSearchParams(location.search), state = { v: D.views[0].id, sticks: true };
+  if (q.get("view") && D.views.some(function (v) { return v.id === q.get("view"); })) state.v = q.get("view");
+  D.views.forEach(function (v) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-v", v.id); b.innerHTML = v.tab + "<small>" + v.sub + "</small>";
+    b.addEventListener("click", function () { state.v = v.id; update(); }); $("tabs").appendChild(b);
+  });
+  $("showsticks").addEventListener("change", function (e) { state.sticks = e.target.checked; update(); });
+  function draw() {
+    var V = D.views.filter(function (v) { return v.id === state.v; })[0], W = 640, H = 400, L = 56, R = 16, T = 20, B = 56;
+    var lo = V.range[0], hi = V.range[1], X = function (nm) { return L + (W - L - R) * (nm - lo) / (hi - lo); };
+    var series = V.series, fmax = 0;
+    series.forEach(function (sr) { sr.states.forEach(function (st) { if (st.nm >= lo && st.nm <= hi) fmax = Math.max(fmax, st.f); }); });
+    if (fmax <= 0) fmax = 1;
+    var Y = function (v) { return T + (H - T - B) * (1 - v / (fmax * 1.12)); }, s = "";
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" style="stroke:var(--muted)"/>';
+    var step = (hi - lo) > 250 ? 50 : 20;
+    for (var t = Math.ceil(lo / step) * step; t <= hi; t += step) s += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + (H - B) + '" y2="' + (H - B + 5) + '" style="stroke:var(--muted)"/><text x="' + X(t) + '" y="' + (H - B + 20) + '" text-anchor="middle" class="m">' + t + "</text>";
+    s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 14) + '" text-anchor="middle" class="m">wavelength (nm)</text>';
+    s += '<text x="16" y="' + ((T + H - B) / 2) + '" transform="rotate(-90 16 ' + ((T + H - B) / 2) + ')" text-anchor="middle" class="m">absorption (oscillator strength)</text>';
+    if (V.visible) s += '<rect x="' + X(Math.max(lo, 400)) + '" y="' + T + '" width="' + (X(Math.min(hi, 700)) - X(Math.max(lo, 400))) + '" height="' + (H - T - B) + '" style="fill:url(#vis);opacity:.18"/>';
+    series.forEach(function (sr, k) {
+      var col = sr.color || "var(--ink)", pts = [];
+      for (var nm = lo; nm <= hi; nm += (hi - lo) / 400) {
+        var e = 1239.84 / nm, a = 0;
+        sr.states.forEach(function (st) { a += st.f * Math.exp(-0.5 * Math.pow((e - st.eV) / 0.20, 2)); });
+        pts.push(X(nm).toFixed(1) + "," + Y(Math.min(a, fmax * 1.1)).toFixed(1));
+      }
+      s += '<polyline points="' + pts.join(" ") + '" style="fill:none;stroke:' + col + ';stroke-width:2"/>';
+      if (state.sticks) sr.states.forEach(function (st) { if (st.nm < lo || st.nm > hi) return; s += '<line x1="' + X(st.nm) + '" x2="' + X(st.nm) + '" y1="' + (H - B) + '" y2="' + Y(Math.max(st.f, fmax * 0.006)) + '" style="stroke:' + col + ';stroke-width:1.4;opacity:.75"/>'; });
+      if (series.length > 1) s += '<text x="' + (W - R - 4) + '" y="' + (T + 14 + 16 * k) + '" text-anchor="end" style="fill:' + col + '">' + sr.name + "</text>";
+    });
+    (V.book || []).forEach(function (bk) { s += '<line x1="' + X(bk.nm) + '" x2="' + X(bk.nm) + '" y1="' + T + '" y2="' + (H - B) + '" style="stroke:#c0392b;stroke-dasharray:4 3"/><text x="' + (X(bk.nm) + 4) + '" y="' + (T + 12) + '" style="fill:#c0392b">' + bk.label + "</text>"; });
+    s = '<defs><linearGradient id="vis" x1="0" x2="1"><stop offset="0" stop-color="#7b2fbe"/><stop offset=".2" stop-color="#2f5fd6"/><stop offset=".4" stop-color="#2fb35a"/><stop offset=".6" stop-color="#e0d23a"/><stop offset=".8" stop-color="#ea8a2b"/><stop offset="1" stop-color="#d33"/></linearGradient></defs>' + s;
+    $("diag").innerHTML = s;
+    $("vname").textContent = V.title; $("vtext").innerHTML = V.text;
+    $("v1").textContent = V.calc; $("s1").textContent = V.calcsub; $("v2").textContent = V.bookval; $("s2").textContent = V.booksub;
+    var tb = document.querySelector("#cmp tbody"); tb.innerHTML = "";
+    series[0].states.forEach(function (st, i) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>S" + (i + 1) + "</td><td>" + Math.round(st.nm) + " nm</td><td>" + st.eV.toFixed(2) + " eV</td><td>" + (st.f < 0.0005 ? "0.000 (forbidden)" : st.f.toFixed(3)) + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+  function update() {
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === state.v)); });
+    draw(); try { parent.postMessage({ liveFigure: "uv-spectra", view: state.v }, "*"); } catch (e) {}
+  }
+  update();
+  window.__fig = { state: state, update: update };
+})();
+</script>
+</body>
+</html>

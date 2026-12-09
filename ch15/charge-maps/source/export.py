@@ -51,6 +51,7 @@ def heavy(d, el=None): return [i for i, e in enumerate(d["_el"]) if e != "H" and
 def nH(d, i): return sum(1 for j in d["_nb"][i] if d["_el"][j] == "H")
 def cc(d): return [(i, j) for i, j, r in d["bonds"] if d["_el"][i] != "H" and d["_el"][j] != "H"]
 def blen(d, i, j): return float(np.linalg.norm(d["_X"][i] - d["_X"][j]))
+def sg(x): return f"{x:+.2f}".replace("-", "−")
 def kj(x): return f"{'−' if x < 0 else '+'}{abs(round(x))} kJ/mol"
 
 
@@ -148,7 +149,7 @@ def sets(T):
         {"id": "14.5", "tab": "Figure 14.5", "sub": "allylic cation", "mols": ["allylcation"],
          "title": "The allylic carbocation from H⁺ and 1,3-butadiene",
          "relative": True,
-         "text": f"The whole ion is positive, so here the colors show each region <i>relative to the ion's average</i> surface potential (blue: more positive than average). Computed surface potential near each carbon: C1 (the CH₂ end) {kj(T['a_c1'])}, C2 (middle) {kj(T['a_c2'])}, C3 (the end next to CH₃) {kj(T['a_c3'])}, and the CH₃ group {kj(T['a_me'])}. The two ends, C1 and C3, are more positive than the middle carbon, C2, as the resonance forms predict. (Partial charges on the carbon atoms alone point the same way, C2 being the least positive: C1 {q['C1']:+.2f}, C2 {q['C2']:+.2f}, C3 {q['C3']:+.2f}; the Chapter 14 π figure shows how much of the charge spreads onto the hydrogens.)"},
+         "text": f"The whole ion is positive, so here the colors show each region <i>relative to the ion's average</i> surface potential (blue: more positive than average). Computed surface potential near each carbon: C1 (the CH₂ end) {kj(T['a_c1'])}, C2 (middle) {kj(T['a_c2'])}, C3 (the end next to CH₃) {kj(T['a_c3'])}, and the CH₃ group {kj(T['a_me'])}. The two ends, C1 and C3, are more positive than the middle carbon, C2, as the resonance forms predict. (Partial charges on the carbon atoms alone point the same way, C2 being the least positive: C1 {sg(q['C1'])}, C2 {sg(q['C2'])}, C3 {sg(q['C3'])}; the Chapter 14 π figure shows how much of the charge spreads onto the hydrogens.)"},
         {"id": "14.9", "tab": "Figure 14.9", "sub": "dienophiles", "mols": ["ethylene", "propenal", "propenenitrile"],
          "title": "Ethylene, propenal and propenenitrile",
          "text": f"Figure 14.9 shows that an electron-withdrawing C=O or C≡N group makes the C=C carbons less electron-rich, which is what makes propenal and propenenitrile good dienophiles. Computed potential over the C=C bond: ethylene {kj(T['cc_ethylene'])}, propenal {kj(T['cc_propenal'])}, propenenitrile {kj(T['cc_propenenitrile'])}. The electron-rich (red) region in the two dienophiles has moved onto the O and the N."},
@@ -211,9 +212,9 @@ if __name__ == "__main__":
           "<b>Live figure.</b> Computed charge maps for the molecules in the textbook's Figures 14.4, 14.5 and 14.9. Pick a figure; the molecules in it share one color scale, red for electron-rich and blue for electron-poor, so they can be compared directly.",
           "An original companion figure for Figures 14.4, 14.5 and 14.9 of " + BOOK)
     write(os.path.join(HERE, "..", "esp_data.js"), ch15, "Charge maps, computed: Chapter 15",
-          "Live figure for Figures 15.4 and 15.8–15.11 and the charge maps of Sections 15.3 and 15.7",
-          "<b>Live figure.</b> Computed charge maps for the molecules in the textbook's Chapter 15 figures: benzene, cyclobutadiene and cyclooctatetraene, the aromatic ions, pyridine, pyrimidine, pyrrole, imidazole, naphthalene and [18]annulene. The molecules in one view share one color scale, red for electron-rich and blue for electron-poor.",
-          "An original companion figure for Figures 15.4 and 15.8–15.11 and the charge maps in Sections 15.3 and 15.7 of " + BOOK)
+          "Live figure for Figures 15.4 and 15.8–15.11 and the charge maps of Section 15.3",
+          "<b>Live figure.</b> Computed charge maps for the molecules in the textbook's Chapter 15 figures: benzene, cyclobutadiene and cyclooctatetraene, the aromatic ions, pyridine, pyrimidine, pyrrole, imidazole and naphthalene. The molecules in one view share one color scale, red for electron-rich and blue for electron-poor.",
+          "An original companion figure for Figures 15.4 and 15.8–15.11 and the charge maps in Section 15.3 of " + BOOK)
     os.makedirs(os.path.join(HERE, "esp_records"), exist_ok=True)
     for k, d in M.items():
         rec = {x: v for x, v in d.items() if not x.startswith("_") and x != "surface"}

@@ -162,6 +162,14 @@
     },
     {
      "type": "uvband"
+    },
+    {
+     "type": "figure",
+     "url": "../../ch14/uv-spectra/index.html",
+     "param": "view",
+     "view": "benzene",
+     "title": "UV spectra, computed",
+     "caption": "Figure 15.13 computed: benzene's UV spectrum from TD-DFT."
     }
    ],
    "check": {
@@ -204,14 +212,6 @@
    "visual": [
     {
      "type": "ringcurrent"
-    },
-    {
-     "type": "figure",
-     "url": "../charge-maps/index.html",
-     "param": "set",
-     "view": "15.7",
-     "title": "charge maps, computed",
-     "caption": "[18]annulene's charge map, computed."
     },
     {
      "type": "pbt"

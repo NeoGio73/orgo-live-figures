@@ -18,9 +18,14 @@ Maintained by John Picione, Daytona State College.
 | 10 Organohalides | The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br, and CH₃I with charge maps, bond lengths to scale, and dipoles | The C–X polarity figure and Table 10.1 (Section 10.1) | [ch10/halomethanes](ch10/halomethanes/) |
 | 10 Organohalides | The allyl radical: resonance forms, p orbitals, π orbitals, spin density | Figures 10.4 and 10.5 (Section 10.4) | [ch10/allyl-radical](ch10/allyl-radical/) |
 | 10 Organohalides | From electrophile to nucleophile: CH₃I beside CH₃MgI on one charge-map scale | The methylmagnesium iodide charge map (Section 10.6) | [ch10/grignard-polarity](ch10/grignard-polarity/) |
-| 12 Structure Determination | Molecular vibrations and IR spectra, computed: 16 small molecules with every vibration animated and a clickable computed spectrum, covering the functional groups of Table 12.1, ring strain in cyclic ketones, and conjugation | New figure for Sections 12.6–12.8 | [ch12/ir-vibrations](ch12/ir-vibrations/) |
+| 12 Structure Determination | Molecular vibrations and IR spectra, computed: 16 small molecules with every vibration animated and a clickable computed spectrum, covering the functional groups of Table 12.1, ring strain in cyclic ketones, and conjugation, plus toluene and o-, m- and p-xylene for the aromatic substitution patterns of Section 15.7 (Figure 15.12) | New figure for Sections 12.6–12.8 | [ch12/ir-vibrations](ch12/ir-vibrations/) |
+| 13 NMR Spectroscopy | The cyclohexane ring flip, computed: chair → half-chair transition state → twist-boat, with the energy along the path and the barrier (46 kJ/mol computed, 45 kJ/mol in the book) | New figure for Section 13.2 | [ch13/ring-flip](ch13/ring-flip/) |
 | 14 Conjugated Compounds | Conjugated π systems, computed: the π orbitals of ethylene, 1,3-butadiene, 1,3,5-hexatriene and 1,3,5,7-octatetraene, with orbital energies, HOMO–LUMO gaps and TD-DFT UV wavelengths beside the textbook's | New figure for Sections 14.1 and 14.7–14.8 | [ch14/conjugated-pi](ch14/conjugated-pi/) |
+| 14 Conjugated Compounds | Charge maps, computed: 1,3-butadiene and 1,4-pentadiene, the allylic carbocation, and ethylene, propenal and propenenitrile, each set on one color scale | Figures 14.4, 14.5 and 14.9 | [ch14/charge-maps](ch14/charge-maps/) |
+| 14 and 15 | UV spectra, computed: 1,3-butadiene, the polyene series, benzene (its symmetry-forbidden bands included) and β-carotene, from TD-DFT | Figures 14.13, 14.14 and 15.13 | [ch14/uv-spectra](ch14/uv-spectra/) |
 | 15 Benzene and Aromaticity | Aromatic π orbitals, computed: benzene, pyridine (with its in-plane nitrogen lone pair), pyrrole, the cyclopentadienyl anion, the cycloheptatrienyl cation, cyclobutadiene (a rectangle, with alternating bonds) and naphthalene, with nodal planes, degenerate pairs and bond lengths | New figure for Sections 15.2–15.6 | [ch15/aromatic-pi](ch15/aromatic-pi/) |
+| 15 Benzene and Aromaticity | Charge maps, computed: benzene; cyclobutadiene, benzene and cyclooctatetraene; the aromatic ions; pyridine and pyrimidine; pyrrole and imidazole; naphthalene | Figures 15.4 and 15.8–15.11 and the Section 15.3 maps | [ch15/charge-maps](ch15/charge-maps/) |
+| 14 and 15 | Heats of hydrogenation, computed: cyclohexene, 1,3-cyclohexadiene and benzene, and the dienes of Table 14.1, beside the book's values | Figure 15.3 and Table 14.1 | [ch15/hydrogenation](ch15/hydrogenation/) |
 
 ## Adapted section pages
 
@@ -111,6 +116,10 @@ python3 tools/build.py
 | IR vibrations | B3LYP/6-31G*, analytic Hessian, frequencies scaled by 0.9614 (Scott and Radom, 1996), intensities from finite differences of the dipole along each normal mode | PySCF |
 | Conjugated π systems | B3LYP/6-31G* geometries and orbitals; TD-B3LYP/6-31+G* excitations; IAO charges for the allylic cation | PySCF |
 | Aromatic π orbitals | B3LYP/6-31G* geometries (all flat; cyclobutadiene as the closed-shell singlet) and orbitals; π orbitals ≥95 % out-of-plane; nodal planes from pz-coefficient sign changes around the ring | PySCF |
+| Charge maps | B3LYP/6-31G* geometries (geomeTRIC) and electrostatic potential on the 0.002 e/bohr³ density surface | PySCF |
+| Heats of hydrogenation, HBr adducts | B3LYP/def2-TZVP energies at B3LYP/6-31G* geometries, with 6-31G* thermal corrections at 298 K | PySCF, geomeTRIC |
+| Ring flip, Diels–Alder | Transition states at B3LYP/6-31G* (geomeTRIC, analytic Hessian), followed downhill both ways; barriers with def2-TZVP energies | PySCF, geomeTRIC |
+| UV spectra | TD-B3LYP/6-31+G* (polyenes, benzene); TD-B3LYP/6-31G* at an MMFF geometry (β-carotene) | PySCF |
 
 Details for each figure, including the surface values used, are in the
 "How this was computed" note on the figure itself.
