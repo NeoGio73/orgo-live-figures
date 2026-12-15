@@ -55,6 +55,7 @@ SPOKEN = [
     (r"\b3D\b", "three D"),
     (r"\bMALDI\b", "maldy"),
     (r"\bbutanal\b", "butan-al"),              # otherwise it can sound like butanol
+    (r"\b([Cc])arbocation(s?)\b", r"\1arbo-cat-ion\2"),   # chosen by ear over carbo-cation
     (r"\b72\.0939\b", "seventy-two point oh nine three nine"),
     (r"\b72\.0575\b", "seventy-two point oh five seven five"),
     (r"m/z", "m over z"),

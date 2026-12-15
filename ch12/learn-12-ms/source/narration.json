@@ -58,10 +58,10 @@
   "d05": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Because hexane loves to break. Eighty-six minus fifty-seven is twenty-nine, so it lost an ethyl group. The piece that keeps the charge is a nice, stable carbocation.",
-   "hash": "665a55864c67810d",
-   "seconds": 9.98,
-   "heard": "Because hexane loves to break. 86 minus 57 is 29, so it lost an ethyl group. The piece that keeps the charge is a nice stable carbocation.",
+   "text": "Because hexane loves to break. Eighty-six minus fifty-seven is twenty-nine, so it lost an ethyl group. The piece that keeps the charge is a nice, stable carbo-cat-ion.",
+   "hash": "13cc561c15e78d9d",
+   "seconds": 10.4,
+   "heard": "Because hexane loves to break. 86 minus 57 is 29. So it lost an ethyl group. The piece that keeps the charge is a nice stable carbocation.",
    "match": 1.0
   },
   "d06": {
