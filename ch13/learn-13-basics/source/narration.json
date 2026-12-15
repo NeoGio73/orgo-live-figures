@@ -1,0 +1,221 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does NMR need such a giant magnet?",
+   "hash": "267591a5de55284a",
+   "seconds": 3.84,
+   "heard": "Why does NMR need such a giant magnet?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the nuclei are tiny magnets, and you need a strong field to line them up. In the field, each one points either with it or against it, and those two states differ slightly in energy.",
+   "hash": "c7e6f2535f6dfa01",
+   "seconds": 11.02,
+   "heard": "Because the nuclei are tiny magnets, and you need a strong field to line them up. In the field, each one points either with it or against it, and those two states differ slightly in energy.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the radio waves?",
+   "hash": "4524c8cbf3d4cdae",
+   "seconds": 2.17,
+   "heard": "And the radio waves?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hit the sample with exactly the right frequency and some nuclei flip from with-the-field to against it. That's the resonance. At four point seven tesla, hydrogen needs about two hundred megahertz.",
+   "hash": "d213976d33394164",
+   "seconds": 11.23,
+   "heard": "Hit the sample with exactly the right frequency and some nuclei flip from with the field to against it. That's the resonance. At 4.7 Tesla, hydrogen needs about 200 megahertz.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So every hydrogen flips at two hundred megahertz?",
+   "hash": "1f289da9565cd037",
+   "seconds": 4.47,
+   "heard": "So every hydrogen flips at 200 megahertz?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Almost, and the 'almost' is the whole point. Each hydrogen is wrapped in electrons, and they shield it a little from the magnet. Different hydrogens are shielded by different amounts, so each kind gives its own signal.",
+   "hash": "fb61b55f70e5b548",
+   "seconds": 12.09,
+   "heard": "Almost. And the almost is the whole point. Each hydrogen is wrapped in electrons, and they shield it a little from the magnet. Different hydrogens are shielded by different amounts, so each kind gives its own signal.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So I count the kinds of hydrogen to predict the number of signals.",
+   "hash": "234260c708635f37",
+   "seconds": 4.75,
+   "heard": "So I count the kinds of hydrogen to predict the number of signals.",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly. Methyl acetate has six hydrogens but only two kinds, so two signals. And three kinds of carbon, so three carbon signals.",
+   "hash": "bb709cedff8f89db",
+   "seconds": 8.7,
+   "heard": "Exactly. Methyl acetate has six hydrogens, but only two kinds, so two signals, and three kinds of carbons, so three carbon signals.",
+   "match": 0.995
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What's the delta scale? Why not just use hertz?",
+   "hash": "42ebed2f237b54f5",
+   "seconds": 5.12,
+   "heard": "What's the delta scale? Why not just use hertz?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because hertz depend on the instrument. A signal four hundred hertz from TMS on a two hundred megahertz machine is a thousand hertz away on a five hundred. Divide hertz by megahertz and you get two point oh delta on both.",
+   "hash": "b3773f905075960e",
+   "seconds": 12.83,
+   "heard": "Because Hertz depend on the instrument. A signal 400 Hertz from TMS on a 200 megahertz machine is a thousand Hertz away on a 500. Divide Hertz by megahertz and you get 2.0 delta on both.",
+   "match": 1.0
+  },
+  "d11": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Then what's the point of a bigger magnet?",
+   "hash": "2f5bcff0518616d1",
+   "seconds": 3.21,
+   "heard": "Then what's the point of a bigger magnet?",
+   "match": 1.0
+  },
+  "d12": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It spreads the signals farther apart in hertz, so peaks that would overlap get pulled apart. Same delta values, better resolution.",
+   "hash": "1348080ac6721dfe",
+   "seconds": 8.39,
+   "heard": "It spreads the signals farther apart in Hertz, so peaks that would overlap get pulled apart. Same delta values, better resolution.",
+   "match": 1.0
+  },
+  "d13": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And cyclohexane having one peak, then two when it's cold?",
+   "hash": "4525792a918d1990",
+   "seconds": 6.06,
+   "heard": "And cyclohexane having one peak, then two when it's cold.",
+   "match": 1.0
+  },
+  "d14": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "NMR is a slow camera, about a thousandth of a second. Warm cyclohexane flips its chairs much faster than that, so you get one blurred average. Cool it enough and the camera catches axial and equatorial hydrogens separately. Go try the temperature slider.",
+   "hash": "131d176ba2463154",
+   "seconds": 15.62,
+   "heard": "NMR is a slow camera, about a thousandth of a second. Warm cyclohexane flips its chairs much faster than that, so you get one blurred average. Cool it enough, and the camera catches axial and equatorial hydrogen separately. Go try the temperature slider.",
+   "match": 0.998
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Many nuclei spin, and because they're charged, a spinning nucleus is a tiny magnet. Hydrogen one and carbon thirteen are magnetic. Carbon twelve is not.",
+   "hash": "8391c2085e5614e5",
+   "seconds": 9.9,
+   "heard": "Many nuclei spin, and because they're charged, a spinning nucleus is a tiny magnet. Hydrogen 1 and carbon 13 are magnetic. Carbon 12 is not.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In a magnetic field, nuclear spins line up parallel or antiparallel to the field. Parallel is slightly lower in energy. Radio waves of exactly the right frequency flip them. That's resonance.",
+   "hash": "fe1b4245ce74ed6d",
+   "seconds": 11.34,
+   "heard": "In a magnetic field, nuclear spins line up parallel or anti-parallel to the field. Parallel is slightly lower in energy. Radio waves of exactly the right frequency flip them. That's resonance.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The stronger the magnet, the bigger the energy gap and the higher the frequency needed. At four point seven tesla, hydrogen resonates near two hundred megahertz.",
+   "hash": "0d3de7a651b80c0e",
+   "seconds": 9.17,
+   "heard": "The stronger the magnet, the bigger the energy gap, and the higher the frequency needed. At 4.7 Tesla, hydrogen resonates near 200 megahertz.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Electrons around a nucleus set up a small field that opposes the magnet. The nucleus is shielded, and each kind of nucleus is shielded by a different amount.",
+   "hash": "b8a2568989cba426",
+   "seconds": 9.06,
+   "heard": "Electrons around a nucleus set up a small field that opposes the magnet. The nucleus is shielded, and each kind of nucleus is shielded by a different amount.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Each chemically distinct nucleus gives its own signal. Methyl acetate has two kinds of hydrogen and three kinds of carbon.",
+   "hash": "bcbf2c9cac3264fd",
+   "seconds": 7.42,
+   "heard": "Each chemically distinct nucleus gives its own signal. Methyl acetate has two kinds of hydrogen and three kinds of carbon.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "NMR is slow, about a thousandth of a second, so faster changes are averaged. Cyclohexane gives one peak at room temperature but two at minus ninety degrees.",
+   "hash": "32ec6e91c7ae109e",
+   "seconds": 10.03,
+   "heard": "NMR is slow, about a thousandth of a second, so faster changes are averaged. Cyclohexane gives one peak at room temperature, but two at minus 90 degrees.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Chemical shifts are reported in delta units: the shift in hertz divided by the spectrometer frequency in megahertz. Tetramethylsilane sets the zero.",
+   "hash": "b62c670b3fe42090",
+   "seconds": 8.99,
+   "heard": "Chemical shifts are reported in delta units. The shift in hertz divided by the spectrometer frequency in megahertz. Tetramethylsilane sets to zero.",
+   "match": 0.988
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A shift in delta is the same on any instrument. A stronger magnet spreads signals farther apart in hertz, which makes crowded spectra easier to read.",
+   "hash": "9929cc23ec13889f",
+   "seconds": 8.83,
+   "heard": "A shift in delta is the same on any instrument. A stronger magnet spreads signals farther apart in Hertz, which makes crowded spectra easier to read.",
+   "match": 1.0
+  }
+ }
+}

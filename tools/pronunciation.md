@@ -23,6 +23,8 @@ How the table is used:
 |---|---|---|
 | carbocation | carbo-cat-ion | CAR-bo-CAT-eye-on. Chosen by ear over "carbo-cation" and "car-bo-cat-eye-on" (December 2026). |
 | butanal | butan-al | Otherwise it can sound like butanol. |
+| methylcyclohexene | methyl-cyclo-hexene | Said in parts so the -ene ending is clear (also fixes 1-methylcyclohexene). |
+| methylenecyclohexane | methylene-cyclo-hexane | Said in parts so the -ane ending is clear. |
 | MALDI | maldy | Said as a word, not spelled out. |
 | C–H | C H | Bond names are read letter by letter. |
 | O–H | O H | |
@@ -30,6 +32,10 @@ How the table is used:
 | S–H | S H | |
 | the OH | the O H | The hydroxyl group, read letter by letter. |
 | NH two | N H two | |
+| CH | C H | As in CH, CH two and CH three: read letter by letter, not as "ch". |
+| sp two | S P two | Hybridization, read letter by letter. |
+| sp three | S P three | |
+| DEPT | Depped | The NMR method, said as a word that rhymes with "kept", not spelled out or read as "department". |
 | 3D | three D | |
 | m/z | m over z | Mass-to-charge ratio. |
 | 72.0939 | seventy-two point oh nine three nine | Exact mass of pentane (Section 12.3). |

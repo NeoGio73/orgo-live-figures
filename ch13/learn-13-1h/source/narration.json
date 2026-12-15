@@ -1,0 +1,221 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "There's so much in a proton spectrum. Where do I even start?",
+   "hash": "cb3615dbdf35196a",
+   "seconds": 5.88,
+   "heard": "There's so much in a proton spectrum. Where do I even start?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Four questions, in order. How many signals? Where are they? How big are they? And how are they split?",
+   "hash": "0360d6a21f703a75",
+   "seconds": 7.03,
+   "heard": "Four questions in order. How many signals? Where are they? How big are they? And how are they split?",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Number of signals is the number of kinds of hydrogen.",
+   "hash": "4fe7e0c78835519b",
+   "seconds": 4.55,
+   "heard": "Number of signals is the number of kinds of hydrogen.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right. Then position. Anything near an oxygen, nitrogen or halogen moves left, downfield. A carbon with an oxygen on it puts its hydrogens around three and a half to four and a half.",
+   "hash": "7ec27141732b10ee",
+   "seconds": 11.81,
+   "heard": "Right. Then position. Anything near an oxygen, nitrogen, or halogen moves left, downfield. A carbon with an oxygen on it puts its hydrogens around three and a half to four and a half.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And size is the integration.",
+   "hash": "32d839ec99682999",
+   "seconds": 3.24,
+   "heard": "And size is the integration.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly, and it's a ratio. If the integrals are one to three and the formula has twelve hydrogens, the peaks are three and nine.",
+   "hash": "cfa1acf033cb753f",
+   "seconds": 7.6,
+   "heard": "Exactly. And it's a ratio. If the integrals are one to three and the formula has 12 hydrogens, the peaks are three and nine.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "The splitting is what confuses me. Why does a methyl next to a C H two become a triplet?",
+   "hash": "9e885af7f85b5d7a",
+   "seconds": 8.15,
+   "heard": "The splitting is what confuses me. Why does a methyl next to a CH2 become a triplet?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the two neighboring hydrogens are tiny magnets. Both can point with the field, both against, or one each way, and there are two ways to do one each way. Three arrangements, one to two to one. That's your triplet.",
+   "hash": "84dbd4359bc1b45b",
+   "seconds": 13.32,
+   "heard": "Because the two neighboring hydrogens are tiny magnets. Both can point with the field, both against, or one each way. And there are two ways to do one each way. Three arrangements, one to two to one. That's your triplet.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So n neighbors, n plus one lines.",
+   "hash": "e98bdc0feb5701db",
+   "seconds": 4.34,
+   "heard": "So, n neighbors, n plus one lines.",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "As long as the neighbors are equivalent. And here's the detective trick: two groups that split each other have the same J. A triplet and a quartet both at seven hertz? That's an ethyl group.",
+   "hash": "2b6ecf34f1519d3b",
+   "seconds": 10.79,
+   "heard": "As long as the neighbors are equivalent. And here's the detective trick. Two groups that split each other have the same J, a triplet and a quartet, both at seven hertz. That's an ethyl group.",
+   "match": 1.0
+  },
+  "d11": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What if a proton has two different kinds of neighbors?",
+   "hash": "9d77369e1cd49a60",
+   "seconds": 4.52,
+   "heard": "What if a proton has two different kinds of neighbors?",
+   "match": 1.0
+  },
+  "d12": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Then split one at a time. Big J first, then each line by the small J. Two different neighbors give a doublet of doublets, four lines. Draw it as a tree.",
+   "hash": "1ff5c3c5932fc322",
+   "seconds": 10.14,
+   "heard": "Then split one at a time. Big J first, then each line by the small j. Two different neighbors give a doublet of doublets, four lines. Draw it as a tree.",
+   "match": 1.0
+  },
+  "d13": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the C H two hydrogens in two-butanol give two signals?",
+   "hash": "fa9ab68c7838a7e7",
+   "seconds": 5.64,
+   "heard": "And the CH2 hydrogens in 2-butanone give two signals?",
+   "match": 0.968
+  },
+  "d14": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "They can, because the molecule already has a chirality center, so those two hydrogens are diastereotopic. Do the replacement test in the tool and you'll see you get diastereomers.",
+   "hash": "3016aaf22b002ad6",
+   "seconds": 10.92,
+   "heard": "They can, because the molecule already has a chirality center. So those two hydrogens are diastereotopic. Do the replacement test in the tool, and you'll see you get diastereomers.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Protons on saturated carbons are well shielded and absorb upfield, on the right. Protons near electronegative atoms or on S P two carbons are deshielded and absorb downfield.",
+   "hash": "d892024bf16f9a01",
+   "seconds": 11.39,
+   "heard": "Protons on saturated carbons are well shielded and absorb upfield on the right. Protons near electronegative atoms or on sp2 carbons are deshielded and absorb downfield.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A few landmarks: alkyl hydrogens near one, hydrogens on carbons bonded to oxygen from three point three to four point five, vinylic four point five to six point five, aromatic six point five to eight, and aldehydes near ten.",
+   "hash": "3ea73080bceb6285",
+   "seconds": 14.42,
+   "heard": "A few landmarks. Alkyl hydrogens near one, hydrogens on carbons bonded to oxygen from 3.3 to 4.5, vinylic 4.5 to 6.5, aromatic 6.5 to 8, and aldehydes near 10.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The area under each peak is proportional to the number of protons that cause it. Integration gives the ratio, and the formula turns that into numbers.",
+   "hash": "01b863794f0be85c",
+   "seconds": 8.93,
+   "heard": "The area under each peak is proportional to a number of protons that cause it. Integration gives the ratio, and the formula turns that into numbers.",
+   "match": 0.983
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A proton with n equivalent neighbors shows n plus one peaks. Two neighbors give a triplet, three give a quartet.",
+   "hash": "6a667fd4f5f8b254",
+   "seconds": 7.44,
+   "heard": "A proton with n equivalent neighbors shows n plus one peaks. Two neighbors give a triplet, three give a quartet.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The spacing between lines is the coupling constant J, measured in hertz. Groups that split each other share the same J.",
+   "hash": "24c247005ce620bd",
+   "seconds": 7.11,
+   "heard": "The spacing between lines is the coupling constant J, measured in hertz. Groups that split each other share the same J.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "To test whether two protons are equivalent, replace each with X. The same product means homotopic, enantiomers mean enantiotopic, and diastereomers mean diastereotopic.",
+   "hash": "eec9042f8c2d72cd",
+   "seconds": 11.15,
+   "heard": "To test whether two protons are equivalent, replace each with X. The same product means homotopic. Enantiomers mean enantiotopic. And diastereomers mean diastereotopic.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "When a proton has two kinds of neighbors with different coupling constants, split one at a time. Two different couplings give a doublet of doublets, drawn as a tree diagram.",
+   "hash": "0f9fc329ad5092f7",
+   "seconds": 10.14,
+   "heard": "When a proton has two kinds of neighbors with different coupling constants, split one at a time. Two different couplings give a doublet of doublets, drawn as a tree diagram.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "NMR tells reaction products apart. Cyclohexylmethanol shows a two proton peak at three point four zero delta and no methyl singlet near one delta.",
+   "hash": "be6d232c98db5ae2",
+   "seconds": 10.08,
+   "heard": "NMR tells reaction products apart. Cyclohexylmethanol shows a two-proton peak at 3.40 delta and no methyl singlet near one delta.",
+   "match": 1.0
+  }
+ }
+}

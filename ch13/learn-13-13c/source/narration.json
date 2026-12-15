@@ -1,0 +1,221 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does the carbon spectrum take so much longer to run than the proton one?",
+   "hash": "5bb01bd1ae7ffd07",
+   "seconds": 6.16,
+   "heard": "Why does the carbon spectrum take so much longer to run than the proton one?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because only about one carbon in a hundred is carbon thirteen. The rest is carbon twelve, which NMR can't see. The signal is weak, so we run the spectrum hundreds or thousands of times and add them up.",
+   "hash": "0bfc77439ef46ee3",
+   "seconds": 12.04,
+   "heard": "Because only about one carbon in 100 is carbon-13. The rest is carbon-12, which NMR can't see. The signal is weak, so we run the spectrum hundreds or thousands of times and add them up.",
+   "match": 0.987
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Doesn't the noise add up too?",
+   "hash": "5023ea6139bb92a6",
+   "seconds": 2.82,
+   "heard": "Doesn't the noise add up to...",
+   "match": 0.977
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It does, but more slowly. The real peaks are in the same place every time, so they grow steadily. Random noise partly cancels itself out. Run enough scans and the peaks stand out.",
+   "hash": "ced626c1c4606d9c",
+   "seconds": 10.89,
+   "heard": "It does, but more slowly. The real peaks are in the same place every time, so they grow steadily. Random noise partly cancels itself out. Run enough scans, and the peaks stand out.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the carbon peaks are all single lines?",
+   "hash": "fb9541d1128d5d81",
+   "seconds": 4.05,
+   "heard": "And the carbon peaks are all single lines?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. Carbon thirteen atoms are too rare to sit next to each other, and the instrument decouples the hydrogens. One line per different carbon.",
+   "hash": "a8730556e11e31c6",
+   "seconds": 8.18,
+   "heard": "Yes. Carbon-13 atoms are too rare to sit next to each other, and the instrument decouples the hydrogens. One line per different carbon.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So I can just count lines to count kinds of carbon.",
+   "hash": "41201c5c48a2f7ff",
+   "seconds": 5.04,
+   "heard": "So, I can just count lines to count kinds of carbon.",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly, and watch for symmetry. Para-bromoacetophenone has eight carbons but only six lines.",
+   "hash": "ea66c775616ff7ec",
+   "seconds": 6.61,
+   "heard": "Exactly, and watch for symmetry. Para-bromocetophenone has eight carbons, but only six lines.",
+   "match": 0.993
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Can I use the peak heights like integrals?",
+   "hash": "c87f91576a428c68",
+   "seconds": 3.89,
+   "heard": "Can I use the peak heights like integrals?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No, that's the classic trap. Carbon peak sizes depend on relaxation, and carbons with no hydrogens are usually small. Count lines, don't measure heights.",
+   "hash": "72b9a9b08dc75b8b",
+   "seconds": 10.32,
+   "heard": "No, that's the classic trap. Carbon peak sizes depend on relaxation, and carbons with no hydrogens are usually small. Count lines, don't measure heights.",
+   "match": 1.0
+  },
+  "d11": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I know how many hydrogens are on each carbon, then?",
+   "hash": "94f3af122f92bba0",
+   "seconds": 4.52,
+   "heard": "How do I know how many hydrogens are on each carbon then?",
+   "match": 1.0
+  },
+  "d12": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Depped. Depped ninety shows only C H carbons. Depped one thirty five shows C H three and C H up, C H two down, and drops carbons with no hydrogens. Compare the three spectra and every carbon gets its label.",
+   "hash": "559f080312ce2a57",
+   "seconds": 13.69,
+   "heard": "Depth, depth 90 shows only CH carbons. Depth 135 shows CH3 and CH up, CH2 down, and drops carbons with no hydrogens. Compare the three spectra, and every carbon gets its label.",
+   "match": 0.933
+  },
+  "d13": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And carbonyls are always way out past one sixty.",
+   "hash": "b760583369bf815f",
+   "seconds": 5.3,
+   "heard": "And carbonyls are always way out past 160.",
+   "match": 0.918
+  },
+  "d14": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Always. Look there first. Then go flip through the Depped spectra in the tool.",
+   "hash": "5bb2ba4978b99aea",
+   "seconds": 5.17,
+   "heard": "Always. Look there first. Then go flip through the depth spectrum in the tool.",
+   "match": 0.935
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Only one point one percent of carbon atoms are carbon thirteen, so a single carbon spectrum is mostly noise.",
+   "hash": "ad3051a3130ccf44",
+   "seconds": 6.4,
+   "heard": "Only 1.1% of carbon atoms are carbon-13, so a single carbon spectrum is mostly noise.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Signal averaging adds many runs together. The real signals add up, while random noise grows much more slowly.",
+   "hash": "272cdfda454f4e91",
+   "seconds": 6.74,
+   "heard": "Signal averaging adds many runs together. The real signals add up, while random noise grows much more slowly.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Fourier transform NMR excites every nucleus at once with a short radio pulse, and a Fourier transform turns the signal into a spectrum in seconds.",
+   "hash": "0047dc5841b54f1c",
+   "seconds": 8.36,
+   "heard": "Fourier transform NMR excites every nucleus at once with a short radio pulse, and a Fourier transform turns the signal into a spectrum in seconds.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Broadband decoupling removes splitting by hydrogens, so each different carbon gives one line.",
+   "hash": "eb57af278a906fa1",
+   "seconds": 5.43,
+   "heard": "Broadband decoupling removes splitting by hydrogens, so each different carbon gives one line.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "S P three carbons absorb from zero to ninety delta, S P two carbons from one ten to two twenty, and carbonyl carbons from one sixty to two twenty.",
+   "hash": "ebcec87a5a0d1234",
+   "seconds": 9.69,
+   "heard": "sp3 carbons absorb from 0 to 90 delta, sp2 carbons from 110 to 220, and carbonyl carbons from 160 to 220.",
+   "match": 0.891
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Carbon peaks can't be integrated. Their sizes depend on relaxation, and quaternary carbons give small peaks.",
+   "hash": "5fe15065129a7f17",
+   "seconds": 6.66,
+   "heard": "Carbon peaks can't be integrated. Their sizes depend on relaxation, and quaternary carbons give small peaks.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Depped ninety shows only C H carbons. Depped one thirty five shows C H three and C H pointing up, C H two pointing down, and leaves out quaternary carbons.",
+   "hash": "38b975de92512488",
+   "seconds": 10.97,
+   "heard": "DEPT 90 shows only CH carbons. DEPT 135 shows CH3 and CH pointing up, CH2 pointing down, and leaves out quaternary carbons.",
+   "match": 0.939
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Counting carbon lines tells isomers apart. One-methyl-cyclo-hexene shows seven lines, methylene-cyclo-hexane five.",
+   "hash": "0c8164e40db167f5",
+   "seconds": 7.81,
+   "heard": "Counting carbon lines tells isomers apart. One methylcyclohexene shows seven lines. Methylene cyclohexane five.",
+   "match": 1.0
+  }
+ }
+}
