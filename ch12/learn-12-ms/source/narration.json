@@ -1,0 +1,248 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Here's a spectrum of hexane. Which peak gives the molecular weight?",
+   "hash": "1ecabbe389a3cfa2",
+   "seconds": 4.02,
+   "heard": "Here's a spectrum of hexane. Which peak gives the molecular weight?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "The tallest one, at fifty-seven?",
+   "hash": "fc68cf70f012981c",
+   "seconds": 3.4,
+   "heard": "The tallest one, at 57.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "That's the most common mix-up. The tallest peak is the base peak. The molecular weight comes from the molecular ion, the whole molecule that lost one electron, which is the peak at eighty-six.",
+   "hash": "6923e1a035780f0f",
+   "seconds": 10.97,
+   "heard": "That's the most common mix-up. The tallest peak is the base peak. The molecular weight comes from the molecular ion. The whole molecule that lost one electron, which is the peak at 86.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So why is fifty-seven so big?",
+   "hash": "69d1d8eddd2fcc7d",
+   "seconds": 4.47,
+   "heard": "So why is 57 so big?",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because hexane loves to break. Eighty-six minus fifty-seven is twenty-nine, so it lost an ethyl group. The piece that keeps the charge is a nice, stable carbocation.",
+   "hash": "665a55864c67810d",
+   "seconds": 9.98,
+   "heard": "Because hexane loves to break. 86 minus 57 is 29, so it lost an ethyl group. The piece that keeps the charge is a nice stable carbocation.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So I subtract to see what fell off.",
+   "hash": "30711712d8e77cd7",
+   "seconds": 3.11,
+   "heard": "So I subtract to see what fell off.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly. Fifteen is a methyl, eighteen is water, twenty-nine is an ethyl, forty-three is a propyl. Those cover a lot of problems.",
+   "hash": "d3e98c81b13eb504",
+   "seconds": 8.59,
+   "heard": "Exactly. 15 is a methyl, 18 is water, 29 is an ethyl, 43 is a propyl. Those cover a lot of problems.",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What's the tiny peak one unit above the molecular ion?",
+   "hash": "6ecb59e9e648605b",
+   "seconds": 4.86,
+   "heard": "What's the tiny peak one unit above the molecular ion?",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "That's M plus one. About one point one percent of carbon atoms are carbon thirteen, so each carbon adds about one percent to that peak. Hexane has six carbons, so M plus one is about seven percent.",
+   "hash": "648c7f14fdc8603b",
+   "seconds": 12.67,
+   "heard": "That's M plus one. About 1.1% of carbon atoms are carbon-13, so each carbon adds about 1% to that peak. Hexane has six carbons, so M plus one is about 7%.",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And when there's a big peak two units up?",
+   "hash": "1e3d4bade753c813",
+   "seconds": 4.0,
+   "heard": "And when there's a big peak, two units up.",
+   "match": 1.0
+  },
+  "d11": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Think halogen. If it's about a third as tall, chlorine. If it's about the same height, bromine.",
+   "hash": "708e6c8d97deec77",
+   "seconds": 6.3,
+   "heard": "Think halogen. If it's about a third as tall, chlorine. If it's about the same height, bromine.",
+   "match": 1.0
+  },
+  "d12": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I spot an amine?",
+   "hash": "9b98010cea563ea6",
+   "seconds": 3.06,
+   "heard": "How do I spot an amine?",
+   "match": 1.0
+  },
+  "d13": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Check the molecular weight. If it's odd, you probably have one nitrogen. That's the nitrogen rule.",
+   "hash": "162f2c9e3e7d8627",
+   "seconds": 5.64,
+   "heard": "Check the molecular weight. If it's odd, you probably have one nitrogen. That's the nitrogen rule.",
+   "match": 1.0
+  },
+  "d14": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And alcohols lose water, so eighteen below the molecular ion.",
+   "hash": "4cc1bacc87ae68c7",
+   "seconds": 6.3,
+   "heard": "And alcohols lose water, so 18 below the molecular ion.",
+   "match": 1.0
+  },
+  "d15": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right, though sometimes that peak is tiny. Alcohols also do alpha cleavage next to the carbon with the O H.",
+   "hash": "1463043ab499aa99",
+   "seconds": 6.5,
+   "heard": "Right, though sometimes that peak is tiny. Alcohols also do alpha cleavage next to the carbon with the OH.",
+   "match": 1.0
+  },
+  "d16": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What about ketones?",
+   "hash": "b97a31bbcda053f6",
+   "seconds": 2.32,
+   "heard": "What about ketones?",
+   "match": 1.0
+  },
+  "d17": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Alpha cleavage next to the carbonyl, and the McLafferty rearrangement, where a hydrogen three carbons away hops to the oxygen and an alkene falls off. Now go turn the magnet in the simulator and watch a spectrum build.",
+   "hash": "68eb73c42497d69e",
+   "seconds": 12.98,
+   "heard": "Alpha cleavage next to the carbonyl, and the McLafferty rearrangement, where a hydrogen three carbons away hops to the oxygen, and an alkene falls off. Now go turn the magnet in the simulator and watch a spectrum built.",
+   "match": 0.994
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Every mass spectrometer has three parts: an ionization source that gives the molecules a charge, a mass analyzer that sorts the ions by mass to charge ratio, and a detector that counts them.",
+   "hash": "14a2ccfcdba625bb",
+   "seconds": 11.99,
+   "heard": "Every mass spectrometer has three parts: an ionization source that gives the molecules a charge, a mass analyzer that sorts the ions by mass-to-charge ratio, and a detector that counts them.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In electron impact ionization, a seventy electron volt electron knocks one electron out of a molecule. What's left is a cation radical, the molecular ion. Most molecular ions carry so much energy that they break apart into fragments.",
+   "hash": "332114930700d53e",
+   "seconds": 14.76,
+   "heard": "In electron impact ionization, a 70 electron volt electron knocks one electron out of a molecule. What's left is a cation radical, the molecular ion. Most molecular ions carry so much energy that they break apart into fragments.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In the spectrum, the tallest peak is the base peak, set to one hundred percent. The molecular ion peak gives the molecular weight, but it's often not the tallest peak.",
+   "hash": "d54b3ef904d0b24e",
+   "seconds": 9.64,
+   "heard": "In the spectrum, the tallest peak is the base peak, set to 100%. The molecular ion peak gives the molecular weight, but it's often not the tallest peak.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "High resolution instruments measure exact masses. Pentane and butan-al both have a molecular weight of seventy-two, but their exact masses, seventy-two point oh nine three nine and seventy-two point oh five seven five, are easy to tell apart.",
+   "hash": "d2f52c2712a8056d",
+   "seconds": 14.42,
+   "heard": "High-resolution instruments measure exact masses. Pentane and butanal both have a molecular weight of 72, but their exact masses, 72.0939 and 72.0575, are easy to tell apart.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Isotopes add small peaks above the molecular ion. Each carbon adds about one point one percent to the M plus one peak. Chlorine gives an M plus two peak about one third as tall as M, and bromine gives an M plus two peak about the same height.",
+   "hash": "480a1bfb9a030a25",
+   "seconds": 15.02,
+   "heard": "Isotopes add small peaks above the molecular ion. Each carbon adds about 1.1% to the M plus one peak. Chlorine gives an M plus two peak about one third as tall as M, and bromine gives an M plus two peak about the same height.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "To read fragments, subtract. Hexane at eighty-six gives a big peak at fifty-seven, so it lost twenty-nine, an ethyl group. A loss of eighteen means water.",
+   "hash": "91b469701ef7de59",
+   "seconds": 10.21,
+   "heard": "To read fragments, subtract. Hexane at 86 gives a big peak at 57, so it lost 29, an ethyl group. A loss of 18 means water.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Functional groups have signature fragmentations. Alcohols undergo alpha cleavage and dehydration. Amines follow the nitrogen rule. Ketones and aldehydes undergo alpha cleavage and the McLafferty rearrangement.",
+   "hash": "1e5c9574175581ed",
+   "seconds": 12.38,
+   "heard": "Functional groups have signature fragmentations. Alcohols undergo alpha cleavage and dehydration. Amines follow the nitrogen rule. Ketones and aldehydes undergo alpha cleavage and the McLafferty rearrangement.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Large biological molecules are ionized gently, by electrospray or maldy, and measured by time of flight. Every ion gets the same push, so lighter ions arrive first.",
+   "hash": "72a19dd28d54c6bc",
+   "seconds": 10.79,
+   "heard": "Large biological molecules are ionized gently by electrospray or MALDI and measured by time of flight. Every ion gets the same push, so lighter ions arrive first.",
+   "match": 0.992
+  }
+ }
+}

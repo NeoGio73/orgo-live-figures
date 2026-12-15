@@ -1,0 +1,221 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "I see a huge dip near three thousand. Does that tell me the functional group?",
+   "hash": "def6206584ec9522",
+   "seconds": 6.79,
+   "heard": "I see a huge dip near 3000. Does that tell me the functional group?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Not much, honestly. That's C H stretching, and almost every organic molecule has C H bonds. Look past it.",
+   "hash": "e157d551345402d3",
+   "seconds": 7.47,
+   "heard": "Not much, honestly. That CH stretching and almost every organic molecule has CH bonds. Look past it.",
+   "match": 0.994
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Okay. Then what should I look for first?",
+   "hash": "c254c2bfac4c8c6f",
+   "seconds": 4.52,
+   "heard": "Okay. Then what should I look for first?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Start with the big three. Is there a broad dip around thirty-four hundred? That's an O H. Is there a tall, sharp one near seventeen hundred? That's a carbonyl. And anything between two thousand and twenty-five hundred is a triple bond.",
+   "hash": "0bd126f2fd827f1e",
+   "seconds": 13.06,
+   "heard": "Start with the big three. Is there a broad dip around 3400? That's an O-H. Is there a tall sharp one near 1700? That's a carbonyl. And anything between 2000 and 2500 is a triple bond.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are the bonds to hydrogen all way out on the left?",
+   "hash": "6d48b6de918ad706",
+   "seconds": 4.68,
+   "heard": "Why are the bonds to hydrogen all the way out on the left?",
+   "match": 0.966
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Picture two balls on a spring. Hydrogen is a tiny ball, so the spring bounces fast. Fast vibration means high frequency, and high frequency means a big wavenumber.",
+   "hash": "a65121b565d2f273",
+   "seconds": 10.89,
+   "heard": "Picture two balls on a spring. Hydrogen is a tiny ball, so the spring bounces fast. Fast vibration means high frequency, and high frequency means a big wave number.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And triple bonds are next because they're stiff springs.",
+   "hash": "c86506fdc682c8d9",
+   "seconds": 4.62,
+   "heard": "And triple bonds are next, because they're stiff springs.",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly. Stiffer spring, faster bounce. Triple bonds beat double bonds, and double bonds beat single bonds.",
+   "hash": "5aba612a79f6a60c",
+   "seconds": 7.11,
+   "heard": "Exactly. Stiffer spring, faster bounce. Triple bonds beat double bonds, and double bonds beat single bonds.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I tell an alcohol from an amine? They're both around thirty-three to thirty-four hundred.",
+   "hash": "b29c048a3fea9bcd",
+   "seconds": 7.6,
+   "heard": "How do I tell an alcohol from an amine? They're both around 33 to 3400.",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Shape. An alcohol's O H is broad and strong because of hydrogen bonding. An amine's N H is sharper and weaker. And a primary amine, with an N H two, gives you two prongs.",
+   "hash": "3c3f3d4176ca70fd",
+   "seconds": 11.78,
+   "heard": "Shape. An alcohol's O-H is broad and strong because of hydrogen bonding. An amine's N-H is sharper and weaker. And a primary amine with an N-H2 gives you two prongs.",
+   "match": 1.0
+  },
+  "d11": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What about the carbonyl? Ketone, aldehyde, ester, they're all near seventeen hundred.",
+   "hash": "6959ce518d9b7aea",
+   "seconds": 8.83,
+   "heard": "What about the carbonyl? Ketone, aldehyde, ester, they're all near 1700.",
+   "match": 1.0
+  },
+  "d12": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Close, but not identical. Ketone about seventeen fifteen, aldehyde seventeen thirty, ester seventeen thirty-five. An aldehyde also has two little C H peaks at twenty-seven fifty and twenty-eight fifty.",
+   "hash": "a49e88b929d2203a",
+   "seconds": 13.53,
+   "heard": "Close but not identical. Ketone about 1715, aldehyde 1730, ester 1735. And aldehyde also has two little CH peaks at 2750 and 2850.",
+   "match": 0.997
+  },
+  "d13": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the fingerprint region?",
+   "hash": "6a0882f18cb03d91",
+   "seconds": 2.27,
+   "heard": "And the fingerprint region.",
+   "match": 1.0
+  },
+  "d14": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It's unique to each molecule, so it's great for matching a known spectrum. But don't try to assign every peak there. Now go open the three D figure and click the carbonyl peak of acetone. Watch that bond stretch.",
+   "hash": "f0ed19f5321a6b4c",
+   "seconds": 12.62,
+   "heard": "It's unique to each molecule, so it's great for matching a known spectrum. But don't try to assign every peak there. Now go open the 3D figure and click the carbonyl peak of acetone. Watch that bond stretch.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Light carries energy in packets called photons. The energy is h times nu, or h c over lambda. So the shorter the wavelength, the higher the energy.",
+   "hash": "58f4a2dac048deba",
+   "seconds": 9.43,
+   "heard": "Light carries energy in packets called photons. The energy is h times nu, or hc over lambda. So the shorter the wavelength, the higher the energy.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A molecule absorbs only photons whose energy matches a change it can make. An IR spectrum plots percent transmittance, so every absorption shows up as a dip.",
+   "hash": "40acd7b46b7e3a44",
+   "seconds": 9.61,
+   "heard": "A molecule absorbs only photons whose energy matches a change it can make. An IR spectrum plots percent transmittance, so every absorption shows up as a dip.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "IR spectra use wavenumbers, one over the wavelength in centimeters, from four thousand down to four hundred inverse centimeters. Bigger wavenumber means higher energy.",
+   "hash": "df6181ce33536515",
+   "seconds": 10.11,
+   "heard": "IR spectra use wave numbers, one over the wavelength in centimeters, from 4000 down to 400 inverse centimeters. Bigger wave number means higher energy.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Infrared light doesn't break bonds. It makes them stretch and bend with larger amplitude, but only at the frequencies they already vibrate at.",
+   "hash": "b7114bb3e5a2ae2f",
+   "seconds": 7.89,
+   "heard": "Infrared light doesn't break bonds. It makes them stretch and bend with larger amplitude, but only at the frequencies they already vibrate at.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Read an IR spectrum in four regions. Bonds to hydrogen from four thousand to twenty-five hundred. Triple bonds from twenty-five hundred to two thousand. Double bonds from two thousand to fifteen hundred. And below fifteen hundred, the fingerprint region.",
+   "hash": "63d2f33ef23fd1a4",
+   "seconds": 13.98,
+   "heard": "Read an IR spectrum in four regions. Bonds to hydrogen from 4000 to 2500. Triple bonds from 2500 to 2000. Double bonds from 2000 to 1500. And below 1500, the fingerprint region.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Think of a bond as two balls on a spring. A stiffer spring, or lighter balls, means a faster vibration and a higher wavenumber.",
+   "hash": "af29c4edb2d54e94",
+   "seconds": 8.12,
+   "heard": "Think of a bond as two balls on a spring. A stiffer spring or lighter balls means a faster vibration and a higher wave number.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "An alcohol's O H stretch is strong and broad, from about thirty-four hundred to thirty-six fifty. Amines absorb in the same area but sharper. A primary amine shows two bands, a secondary amine one.",
+   "hash": "5167f15ccb7d92fd",
+   "seconds": 12.96,
+   "heard": "An alcohol's O-H stretch is strong and broad, from about 3400 to 3650. Amines absorb in the same area but sharper. A primary amine shows two bands, a secondary amine one.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The carbonyl stretch is the easiest peak to spot: strong and sharp between sixteen seventy and seventeen eighty. Ketones near seventeen fifteen, aldehydes seventeen thirty, esters seventeen thirty-five. Conjugation lowers it, and ring strain raises it.",
+   "hash": "461ecb7e51b8bd02",
+   "seconds": 15.96,
+   "heard": "The carbonyl stretch is the easiest peak to spot. Strong and sharp between 1670 and 1780. Ketones near 1715, aldehyde 1730, ester 1735. Conjugation lowers it, and ring strain raises it.",
+   "match": 0.995
+  }
+ }
+}

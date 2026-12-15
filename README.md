@@ -33,11 +33,17 @@ Maintained by John Picione, Daytona State College.
 These pages contain text adapted from the book, so they carry the book's
 license (see "License" below).
 
+Each page's slides and professor–student conversation can be read aloud. Pages
+with recorded narration (Chapter 12 so far) play the recordings; the others
+use the browser's built-in voice. The recordings were made with Fish Audio
+(model s2.1-pro). The professor and the slides use the Wise Professor voice,
+and the student uses Luminous Expressive Female by Cheryl Gardner Coppe.
+
 | Section | What it is | Open |
 |---|---|---|
 | 10.4 Stability of the Allyl Radical | The section as one page students can tailor: two reading styles (textbook or plain language), examples matched to an interest (sports, music, food, gaming, health and medicine, cars and racing), the allyl radical live figure in place, check-yourself questions, a step-through worked example, fill-in slides, a narrated professor–student conversation, a mind map, and a quiz | [ch10/learn-10-4](ch10/learn-10-4/) |
-| 12.1–12.4 Mass Spectrometry | The same format for the four mass spectrometry sections, with a magnetic-sector instrument students run (pick a compound, turn the magnet or scan, and watch the spectrum build), an exact-mass and isotope-pattern calculator computed from isotope masses and abundances, simplified spectra of the textbook's examples, two step-through worked examples, and new-every-time practice (fragment losses, carbons from M+1, exact-mass formulas, the nitrogen rule, Cl and Br patterns) | [ch12/learn-12-ms](ch12/learn-12-ms/) |
-| 12.5–12.8 Infrared Spectroscopy | The IR sections in the same format, with a photon-energy calculator worked in full units, a ball-and-spring model of bond strength and atom mass, an IR region map, an interactive Table 12.1, computed spectra of the textbook's examples, the live vibrations figure in place, a worked example telling two isomers apart, and new-every-time practice | [ch12/learn-12-ir](ch12/learn-12-ir/) |
+| 12.1–12.4 Mass Spectrometry | The same format for the four mass spectrometry sections, with a magnetic-sector instrument students run (pick a compound, turn the magnet or scan, and watch the spectrum build), an exact-mass and isotope-pattern calculator computed from isotope masses and abundances, simplified spectra of the textbook's examples, two step-through worked examples, and new-every-time practice (fragment losses, carbons from M+1, exact-mass formulas, the nitrogen rule, Cl and Br patterns). Slides and conversation have recorded narration | [ch12/learn-12-ms](ch12/learn-12-ms/) |
+| 12.5–12.8 Infrared Spectroscopy | The IR sections in the same format, with a photon-energy calculator worked in full units, a ball-and-spring model of bond strength and atom mass, an IR region map, an interactive Table 12.1, computed spectra of the textbook's examples, the live vibrations figure in place, a worked example telling two isomers apart, and new-every-time practice. Slides and conversation have recorded narration | [ch12/learn-12-ir](ch12/learn-12-ir/) |
 | 13.1–13.3 NMR Basics | Why nuclei absorb radio waves, with a magnet-and-radio-frequency simulator that shows the energy gap (with full unit work) and the Boltzmann excess, an equivalence explorer that colors each kind of H and C, a cyclohexane ring-flip simulation from slow to fast exchange, a field-strength waterfall (60 to 1000 MHz), a Hz ↔ δ converter, and new-every-time practice | [ch13/learn-13-basics](ch13/learn-13-basics/) |
 | 13.4–13.9 ¹H NMR | Proton NMR in one page: an interactive Table 13.3 shift chart, first-order simulated spectra with integrals and splitting at 60, 200 or 500 MHz, an n + 1 splitting builder, a tree-diagram builder, a computed replacement test (homotopic, enantiotopic, diastereotopic), a product-identification example, a step-through worked example, and new-every-time practice | [ch13/learn-13-1h](ch13/learn-13-1h/) |
 | 13.10–13.13 ¹³C NMR | Carbon NMR: a signal-averaging simulator with a decoupler switch, an FID and Fourier-transform demonstration computed in the page, a chart of carbon shift ranges, line-assignment and DEPT exercises on the textbook's examples, the E2 product question from Section 13.13, and new-every-time practice | [ch13/learn-13-13c](ch13/learn-13-13c/) |
@@ -88,6 +94,7 @@ shared/
 tools/
   build.py                    builds every figure's and page's index.html, and the Contents page
   contents.template.html      the Contents page without its chapter list
+  narrate.py                  records an adapted page's narration with Fish Audio
   esp_surface.py              shared charge-map calculation (PySCF)
 ch10/<figure>/
   index.html                  the figure (this is what you embed)
@@ -95,6 +102,12 @@ ch10/<figure>/
     figure.template.html      the page without its shared parts and data
     *_data.json               computed surfaces and values used by the page
     compute.py or opt.py + surf.py   the calculation that produced the data
+ch12/<adapted page>/
+  index.html                  the page
+  audio/                      recorded narration: s01.mp3, ... for the slides, d01.mp3, ... for the conversation
+  source/
+    content.json              the page's text, slides, conversation and questions
+    narration.json            what each recording says, its voice, and its speech-to-text check
 ```
 
 To add a new page or figure to the Contents and the Previous/Next order, add it
@@ -112,6 +125,14 @@ To rerun a calculation from scratch (needs `pyscf`, `geometric`,
 python3 ch10/halomethanes/source/compute.py
 python3 ch10/grignard-polarity/source/compute.py
 (cd ch10/allyl-radical/source && python3 opt.py && python3 surf.py)
+python3 tools/build.py
+```
+
+To record a page's narration, or record again the lines whose text changed
+(needs `ffmpeg` and a Fish Audio API key in `FISH_API_KEY`), then rebuild:
+
+```
+python3 tools/narrate.py ch12/learn-12-ms ch12/learn-12-ir
 python3 tools/build.py
 ```
 
@@ -164,6 +185,9 @@ Copyright 2026 John Picione.
   `content.js` or `content.json`) are shared under the same license, as it
   requires. Each page carries the OpenStax attribution and a note of the
   changes made. The adapted text was written with the help of generative AI.
+  The recorded narration (each page's `audio` folder) reads this adapted text
+  in synthetic voices made with Fish Audio and is shared under the same
+  license. The voices themselves are not part of this license.
 
 For a use the license does not cover, such as including a figure in a
 commercial product, please ask the author through GitHub.
