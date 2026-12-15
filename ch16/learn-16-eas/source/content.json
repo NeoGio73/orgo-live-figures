@@ -1,0 +1,186 @@
+{
+ "title": "Electrophilic Aromatic Substitution",
+ "section": "16.1–16.3",
+ "chapter": "Chapter 16",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/16-1-electrophilic-aromatic-substitution-reactions-bromination",
+ "figureUrl": "../directing-effects/index.html",
+ "interests": [
+  {"id": "book", "label": "Textbook examples"},
+  {"id": "sports", "label": "Sports"},
+  {"id": "music", "label": "Music"},
+  {"id": "food", "label": "Food"},
+  {"id": "gaming", "label": "Gaming"},
+  {"id": "health", "label": "Health & medicine"},
+  {"id": "racing", "label": "Cars & racing"}
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Bromination in two steps",
+   "title": "Bromination of benzene: the two-step mechanism",
+   "text": {
+    "book": "<p>Recall how an alkene adds HCl: the electrophilic H<sup>+</sup> takes the π electrons of the double bond, a carbocation forms, and Cl<sup>−</sup> then bonds to it to give an addition product. An <b>electrophilic aromatic substitution</b> begins the same way, but with two important differences.</p><p>First, an aromatic ring is far less reactive toward electrophiles than an alkene. Br<sub>2</sub> in CH<sub>2</sub>Cl<sub>2</sub> reacts instantly with most alkenes, yet it does not react with benzene at room temperature. A catalyst such as FeBr<sub>3</sub> is needed: it polarizes the Br<sub>2</sub> molecule so that the far bromine reacts as if it were Br<sup>+</sup>. The benzene ring's π electrons attack this electrophile, forming a nonaromatic carbocation that is doubly allylic and has three resonance forms. That intermediate is more stable than an ordinary alkyl carbocation, but it is much less stable than benzene itself, which has about 150 kJ/mol (36 kcal/mol) of aromatic stabilization. Forming it is therefore endergonic, with a large activation energy, and slow.</p><p>Second, the carbocation does not add Br<sup>−</sup>. Instead it loses H<sup>+</sup> from the carbon that carries the bromine, as in the second step of an E1 reaction, and the aromatic ring is restored. The net change is the substitution of an H<sup>+</sup> on the ring by Br<sup>+</sup>. Addition would have thrown away the 150 kJ/mol of aromatic stabilization and made the overall reaction endergonic; substitution keeps the ring and is exergonic.</p>",
+    "plain": "<p><b>The big idea:</b> benzene trades one of its H's for an electrophile, E<sup>+</sup>. It does this in two steps.</p><p><b>Step 1 (slow):</b> the ring's π electrons grab the electrophile. The ring is no longer aromatic: you get a carbocation whose + charge is shared by three ring carbons (three resonance forms). This costs the ring its special aromatic stability (about 150 kJ/mol), which is why benzene is much slower than an alkene and needs a catalyst. For bromination, FeBr<sub>3</sub> pulls on Br<sub>2</sub> so one end acts like Br<sup>+</sup>.</p><p><b>Step 2 (fast):</b> a base pulls off the H<sup>+</sup> next to the new group, and the aromatic ring snaps back.</p><p><b>Why substitution, not addition?</b> Adding Br<sup>−</sup> (like an alkene would) would leave a non-aromatic product, uphill in energy. Losing H<sup>+</sup> keeps the aromatic ring, downhill in energy.</p>"
+   },
+   "examples": {
+    "sports": "Think of benzene as a team that won't break its formation: it lets one player be substituted, but it never gives up the formation (the aromatic ring) itself.",
+    "music": "The carbocation's three resonance forms are like one chord spread over three notes: the positive charge is heard on the two ortho carbons and the para carbon at the same time.",
+    "food": "Bromination needs FeBr₃ the way bread dough needs yeast: without the catalyst, nothing much happens at room temperature.",
+    "gaming": "Step 1 is the boss fight (high barrier, costs the ring its aromatic 'shield'); step 2 is the quick loot pickup that restores the shield.",
+    "health": "Many drug molecules are built on aromatic rings decorated by exactly this kind of substitution: chlorination, fluorination and nitration (Section 16.2).",
+    "racing": "Like a pit stop: the car (the aromatic ring) swaps one tire (an H for an E) and leaves the pits as the same car, rather than being rebuilt into something else."
+   },
+   "visual": [
+    {"type": "eas"},
+    {"type": "profile"},
+    {"type": "figure", "view": "H", "caption": "The carbocation intermediate, computed: benzene with a proton added (the simplest arenium ion, H⁺ standing in for the electrophile). The charge map (B3LYP/6-31G*) shows where the positive charge sits: on the carbons ortho and para to the sp³ carbon, as the three resonance forms say."}
+   ],
+   "check": {
+    "q": "Why doesn't the carbocation in benzene bromination add Br⁻, as an alkene's carbocation would?",
+    "options": [
+     {"t": "Loss of H⁺ restores the aromatic ring; addition would make an endergonic, nonaromatic product", "ok": true, "fb": "Right. Keeping the 150 kJ/mol of aromatic stabilization makes substitution downhill."},
+     {"t": "There is no Br⁻ present", "ok": false, "fb": "Not quite. FeBr₄⁻ is present; the point is which product is lower in energy."},
+     {"t": "The carbocation is too stable to react", "ok": false, "fb": "Not quite. It reacts quickly; the question is how."}
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Other substitutions",
+   "title": "Halogenation, nitration, sulfonation and hydroxylation",
+   "text": {
+    "book": "<p>Every other electrophilic aromatic substitution follows the same two steps; only the electrophile changes.</p><p><b>Halogenation.</b> Chlorine is introduced with Cl<sub>2</sub> and FeCl<sub>3</sub>, just as bromine is with Br<sub>2</sub> and FeBr<sub>3</sub>; this reaction is used, for example, in making the antiallergy drug loratadine (Claritin). Iodine is unreactive by itself, so an oxidizing agent such as H<sub>2</sub>O<sub>2</sub> or a copper salt such as CuCl<sub>2</sub> is added to convert I<sub>2</sub> into a species that reacts as I<sup>+</sup>. Fluorine is too reactive to use directly; instead, a reagent in which fluorine is bonded to a positively charged nitrogen, such as F-TEDA-BF<sub>4</sub> (Selectfluor), serves as an “F<sup>+</sup>” source. More than 20% of pharmaceuticals contain fluorine, among them sitagliptin, fluoxetine and atorvastatin. In the thyroid gland, the enzyme thyroid peroxidase iodinates the amino acid tyrosine on the way to the hormone thyroxine.</p><p><b>Nitration.</b> A mixture of concentrated HNO<sub>3</sub> and H<sub>2</sub>SO<sub>4</sub> produces the nitronium ion, NO<sub>2</sub><sup>+</sup>, by protonating nitric acid and removing water. Nitration does not occur in nature but is valuable in the laboratory because the nitro group can be reduced (with Fe, Sn or SnCl<sub>2</sub>) to an amino group, giving arylamines such as aniline, starting points for many dyes and drugs.</p><p><b>Sulfonation.</b> Fuming sulfuric acid (H<sub>2</sub>SO<sub>4</sub> plus SO<sub>3</sub>) sulfonates the ring; the electrophile is HSO<sub>3</sub><sup>+</sup> or SO<sub>3</sub> itself. Unlike the other substitutions, sulfonation is readily reversible: strong acid favors it, and hot, dilute aqueous acid removes the sulfonic acid group again. The sulfa drugs, such as sulfanilamide, are made by routes built on aromatic sulfonation.</p><p><b>Hydroxylation.</b> Putting an OH directly on a ring is hard in the laboratory but common in living cells. An enzyme converts <i>p</i>-hydroxyphenylacetate into 3,4-dihydroxyphenylacetate using O<sub>2</sub> and the coenzyme FADH<sub>2</sub>; the electrophile is an “OH<sup>+</sup> equivalent” made by protonating FAD hydroperoxide.</p>",
+    "plain": "<p><b>Same two steps, different electrophile.</b> Pick the reagent, and you know the electrophile:</p><p>• <b>Cl<sub>2</sub>/FeCl<sub>3</sub></b> → Cl<sup>+</sup> (chlorobenzene)<br>• <b>Br<sub>2</sub>/FeBr<sub>3</sub></b> → Br<sup>+</sup> (bromobenzene)<br>• <b>I<sub>2</sub> + an oxidizer</b> (H<sub>2</sub>O<sub>2</sub> or CuCl<sub>2</sub>) → I<sup>+</sup> (iodobenzene)<br>• <b>F</b>: F<sub>2</sub> is too wild; use an “F<sup>+</sup>” reagent such as Selectfluor<br>• <b>HNO<sub>3</sub>/H<sub>2</sub>SO<sub>4</sub></b> → NO<sub>2</sub><sup>+</sup> (nitrobenzene). Bonus: reduce NO<sub>2</sub> to NH<sub>2</sub> later to make anilines.<br>• <b>SO<sub>3</sub>/H<sub>2</sub>SO<sub>4</sub></b> → benzenesulfonic acid. The one that <i>reverses</i> in hot dilute acid.</p><p>Living cells do some of these too: the thyroid iodinates tyrosine, and enzymes add OH groups using an “OH<sup>+</sup>” made from O<sub>2</sub>.</p>"
+   },
+   "examples": {
+    "sports": "Fluorinated drugs are common in sports medicine too: about 1 in 5 drugs carries a fluorine, often put on an aromatic ring.",
+    "music": "One melody, many lyrics: the two-step mechanism is the melody, and Br⁺, Cl⁺, NO₂⁺ and SO₃ are the different words sung to it.",
+    "food": "Iodized salt matters because your thyroid needs iodine to iodinate tyrosine rings, an electrophilic aromatic substitution, to make thyroxine.",
+    "gaming": "Each reagent is a different weapon, but the attack animation is the same: hit the π cloud, then drop an H⁺.",
+    "health": "Sulfa drugs (sulfanilamide) were among the first useful antibiotics, and their synthesis depends on aromatic sulfonation.",
+    "racing": "TNT (2,4,6-trinitrotoluene) is made by nitrating toluene three times with HNO₃/H₂SO₄: the same nitronium ion every time."
+   },
+   "visual": [
+    {"type": "reagents"}
+   ],
+   "check": {
+    "q": "Which electrophilic substitution can be reversed by heating with dilute aqueous acid?",
+    "options": [
+     {"t": "Sulfonation", "ok": true, "fb": "Right. Strong acid favors sulfonation; hot dilute acid removes the SO₃H group."},
+     {"t": "Nitration", "ok": false, "fb": "Not quite. Nitration is not reversible under these conditions."},
+     {"t": "Chlorination", "ok": false, "fb": "Not quite. The C–Cl bond stays."}
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Friedel–Crafts alkylation",
+   "title": "Friedel–Crafts alkylation and its limitations",
+   "text": {
+    "book": "<p>Introducing an alkyl group onto an aromatic ring is called <b>alkylation</b>. In the <b>Friedel–Crafts reaction</b>, discovered by Charles Friedel and James Crafts in 1877, the aromatic compound is treated with an alkyl chloride, RCl, and AlCl<sub>3</sub>. The aluminum chloride helps the alkyl halide ionize to a carbocation, R<sup>+</sup>, much as FeBr<sub>3</sub> polarizes Br<sub>2</sub>; the ring attacks R<sup>+</sup> and then loses H<sup>+</sup>. Benzene and 2-chloropropane, for instance, give isopropylbenzene (cumene).</p><p>The reaction has four limitations.</p><p>1. <b>Only alkyl halides work.</b> Aryl and vinylic halides do not react, because aryl and vinylic carbocations are too high in energy to form.</p><p>2. <b>Some rings won't react.</b> A ring with a strongly electron-withdrawing group (such as C=O, CN, NO<sub>2</sub>, SO<sub>3</sub>H or NR<sub>3</sub><sup>+</sup>) or with a basic amino group (NH<sub>2</sub>, NHR, NR<sub>2</sub>), which is protonated or complexed under the conditions, does not undergo Friedel–Crafts reactions.</p><p>3. <b>Polyalkylation.</b> Once one alkyl group is on the ring, the ring becomes more reactive (Section 16.4), so it is hard to stop after a single substitution. With one equivalent of 2-chloro-2-methylpropane, benzene gives mainly <i>p</i>-di-<i>tert</i>-butylbenzene; good yields of the monoalkylated product require a large excess of benzene.</p><p>4. <b>Rearrangement.</b> The carbocation can rearrange before it reacts, especially from a primary alkyl halide, by a hydride shift or an alkyl shift, just as in electrophilic additions to alkenes. 1-Chlorobutane at 0 °C gives about 2 : 1 <i>sec</i>-butylbenzene to butylbenzene, because the primary butyl cation becomes a secondary one when H:<sup>−</sup> moves from C2 to C1. 1-Chloro-2,2-dimethylpropane gives (1,1-dimethylpropyl)benzene, after a methyl shift turns a primary cation into a tertiary one.</p>",
+    "plain": "<p><b>Friedel–Crafts alkylation</b> = ring + R–Cl + AlCl<sub>3</sub> → ring–R. AlCl<sub>3</sub> helps make a carbocation, R<sup>+</sup>, which the ring attacks.</p><p><b>Four things that go wrong:</b></p><p>1. <b>Wrong halide.</b> Aryl or vinylic halides (Cl on a ring or on a C=C) won't make a cation. ✗<br>2. <b>Wrong ring.</b> Rings with strong electron-withdrawers (C=O, CN, NO<sub>2</sub>, SO<sub>3</sub>H) or with an NH<sub>2</sub>-type group don't react. ✗<br>3. <b>Too much of a good thing.</b> Adding an alkyl group makes the ring <i>more</i> reactive, so you get two or three alkyl groups unless benzene is in big excess.<br>4. <b>The cation reshuffles.</b> A primary cation will slide an H or a CH<sub>3</sub> over to become more stable. 1-Chlorobutane mostly gives <i>sec</i>-butylbenzene, not butylbenzene.</p><p>Try every combination in the checker below.</p>"
+   },
+   "examples": {
+    "sports": "Polyalkylation is like a runner who gets faster after each lap: once one alkyl group is on, the ring is quicker to take another.",
+    "music": "A carbocation rearrangement is like a band member switching instruments before the show: what goes on stage (the ring) is not what you started with.",
+    "food": "Cumene (isopropylbenzene), made by Friedel–Crafts-type alkylation, is the industrial starting point for phenol and acetone.",
+    "gaming": "A primary carbocation 'respawns' as a secondary or tertiary one (a hydride or methyl shift) before it attacks: plan for the respawned version.",
+    "health": "Rings with a basic amino group, common in drugs, simply won't do a Friedel–Crafts reaction: the NH₂ ties up the AlCl₃.",
+    "racing": "Alkylbenzenes such as cumene, toluene and xylenes are high-octane components of gasoline."
+   },
+   "visual": [
+    {"type": "fc"}
+   ],
+   "check": {
+    "q": "Benzene + 1-chlorobutane + AlCl₃ gives mostly:",
+    "options": [
+     {"t": "sec-butylbenzene, from a rearranged secondary carbocation", "ok": true, "fb": "Right. About 2 : 1 sec-butyl to butyl at 0 °C."},
+     {"t": "butylbenzene only", "ok": false, "fb": "Not quite. The primary cation rearranges by a hydride shift."},
+     {"t": "no reaction, because the halide is primary", "ok": false, "fb": "Not quite. Primary alkyl halides react, but they often rearrange."}
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Acylation",
+   "title": "Friedel–Crafts acylation, and Friedel–Crafts reactions in cells",
+   "text": {
+    "book": "<p>An aromatic ring is <b>acylated</b> by a carboxylic acid chloride, RCOCl, with AlCl<sub>3</sub>: an <b>acyl group</b>, –COR, is put on the ring. Benzene and acetyl chloride give acetophenone (95% at 80 °C). The same limitations on the aromatic substrate apply as for alkylation. The electrophile is an acyl cation, made from the acid chloride and AlCl<sub>3</sub> and stabilized by the lone-pair electrons of the neighboring oxygen, which can share the positive charge. Because of that stabilization, an acyl cation never rearranges. And because the ketone product is less reactive than the starting ring, acylation never happens more than once.</p><p>Alkylations of aromatic rings also occur in living organisms, without AlCl<sub>3</sub>. There the carbocation usually comes from an organodiphosphate, which loses diphosphate with the help of a metal ion such as Mg<sup>2+</sup>. In the biosynthesis of vitamin K<sub>1</sub> (phylloquinone), the blood-clotting factor, phytyl diphosphate gives an allylic carbocation that substitutes onto the ring of 1,4-dihydroxynaphthoic acid.</p>",
+    "plain": "<p><b>Acylation</b> = ring + RCOCl + AlCl<sub>3</sub> → ring–COR (a ketone, such as acetophenone).</p><p>It's the well-behaved cousin of alkylation:</p><p>• <b>No rearrangements.</b> The acyl cation, R–C≡O<sup>+</sup>, is stabilized by oxygen's lone pair, so it stays put.<br>• <b>Stops at one.</b> The C=O product is <i>less</i> reactive than the start, so no second acylation.<br>• Same ring limits as alkylation (no strongly deactivated rings, no NH<sub>2</sub> rings).</p><p>Nature does Friedel–Crafts too, using a diphosphate leaving group and Mg<sup>2+</sup> instead of Cl and AlCl<sub>3</sub>, for example in making vitamin K<sub>1</sub>.</p>"
+   },
+   "examples": {
+    "sports": "Acylation is the disciplined athlete: one move, no improvising (no rearrangement), and it knows when to stop.",
+    "music": "The acyl cation's charge is shared with oxygen, like a duet: neither singer carries the whole note, so neither falls apart (no rearrangement).",
+    "food": "Vitamin K₁, from leafy greens, is assembled in plants by a Friedel–Crafts-like alkylation with a diphosphate leaving group.",
+    "gaming": "Acylation is a one-time power-up: once the C=O is on, the ring is weakened and can't take another.",
+    "health": "Vitamin K₁ is the human blood-clotting factor; its side chain is joined to the ring by a biological Friedel–Crafts reaction.",
+    "racing": "Acylation, then reduction of the C=O (Section 16.9), is how chemists put a straight propyl chain on a ring without rearrangement."
+   },
+   "visual": [
+    {"type": "worked", "id": "ex161"},
+    {"type": "drill", "kinds": ["electrophile", "fc", "steps"], "title": "Practice: electrophiles and Friedel–Crafts reactions"}
+   ],
+   "check": {
+    "q": "Why doesn't an acyl cation rearrange?",
+    "options": [
+     {"t": "Oxygen's lone pair shares the positive charge, stabilizing it", "ok": true, "fb": "Right. The resonance-stabilized acyl cation has no reason to shift."},
+     {"t": "It has no hydrogens", "ok": false, "fb": "Not quite. CH₃CO⁺ has hydrogens; stability is the reason."},
+     {"t": "AlCl₃ holds it in place", "ok": false, "fb": "Not quite. AlCl₃ helps make it, but the oxygen stabilizes it."}
+    ]
+   }
+  }
+ ],
+ "worked": {
+  "ex161": {
+   "title": "Worked Example 16.1: predicting the product of a carbocation rearrangement",
+   "steps": [
+    {"text": "<b>Problem.</b> Benzene reacts with 2-chloro-3-methylbutane and AlCl₃, with a carbocation rearrangement. What is the product?", "html": ""},
+    {"text": "<b>Strategy.</b> Draw the carbocation that first forms, judge how stable it is, and see whether a hydride or alkyl shift from a neighboring carbon would give a more stable one.", "html": ""},
+    {"text": "<b>Rearrange.</b> Loss of Cl⁻ gives a secondary carbocation. Moving a hydride (H:⁻) from the neighboring CH carbon gives a more stable tertiary carbocation.", "html": ""},
+    {"text": "<b>Answer.</b> The tertiary carbocation alkylates the ring: the product is (1,1-dimethylpropyl)benzene, also called 2-methyl-2-phenylbutane.", "html": ""}
+   ]
+  }
+ },
+ "quiz": [
+  {"q": "Br₂ does not react with benzene at room temperature unless which is added?", "options": ["FeBr₃", "light", "water", "NaOH"], "a": 0, "why": "FeBr₃ polarizes Br₂ so it reacts as Br⁺.", "part": "p1"},
+  {"q": "The intermediate in electrophilic aromatic substitution is:", "options": ["a resonance-stabilized carbocation", "a carbanion", "a radical", "a benzyne"], "a": 0, "why": "The ring attacks E⁺ and becomes a doubly allylic carbocation.", "part": "p1"},
+  {"q": "About how much aromatic stabilization does benzene have?", "options": ["150 kJ/mol", "15 kJ/mol", "1500 kJ/mol", "50 kJ/mol"], "a": 0, "why": "150 kJ/mol (36 kcal/mol).", "part": "p1"},
+  {"q": "In the second step, the carbocation loses H⁺ from which carbon?", "options": ["the carbon bonded to the new group", "the carbon para to the new group", "any ring carbon", "the carbon meta to the new group"], "a": 0, "why": "Losing the H on the sp³ carbon rebuilds the aromatic ring.", "part": "p1"},
+  {"q": "Which reagent introduces fluorine onto an aromatic ring?", "options": ["F-TEDA-BF₄ (Selectfluor)", "F₂ alone", "HF", "NaF"], "a": 0, "why": "F₂ is too reactive; an F⁺ source with F on a positive N is used.", "part": "p2"},
+  {"q": "The electrophile in aromatic nitration is:", "options": ["NO₂⁺", "NO₃⁻", "HNO₃", "NO₂⁻"], "a": 0, "why": "HNO₃ is protonated by H₂SO₄ and loses water.", "part": "p2"},
+  {"q": "Iodination needs an oxidizing agent such as H₂O₂ or CuCl₂ because:", "options": ["I₂ itself is unreactive toward aromatic rings", "I₂ is too reactive", "it removes HI", "it activates the ring"], "a": 0, "why": "The oxidizer turns I₂ into an I⁺-like species.", "part": "p2"},
+  {"q": "Why is nitration so useful in the laboratory?", "options": ["the nitro group can be reduced to an amino group", "it is reversible", "it happens in nature", "it activates the ring"], "a": 0, "why": "ArNO₂ → ArNH₂ with Fe, Sn or SnCl₂.", "part": "p2"},
+  {"q": "Which alkyl halide can't be used in a Friedel–Crafts alkylation?", "options": ["chlorobenzene", "2-chloropropane", "chloroethane", "2-chloro-2-methylpropane"], "a": 0, "why": "Aryl cations are too unstable.", "part": "p3"},
+  {"q": "Which ring won't undergo Friedel–Crafts alkylation?", "options": ["nitrobenzene", "toluene", "chlorobenzene", "benzene"], "a": 0, "why": "NO₂ deactivates the ring too strongly.", "part": "p3"},
+  {"q": "Benzene + 1-chloro-2,2-dimethylpropane + AlCl₃ gives:", "options": ["(1,1-dimethylpropyl)benzene", "neopentylbenzene", "tert-butylbenzene", "no reaction"], "a": 0, "why": "A methyl shift turns the primary cation into a tertiary one.", "part": "p3"},
+  {"q": "Why does Friedel–Crafts acylation not give multiple substitution?", "options": ["the acylated product is less reactive than the starting ring", "AlCl₃ is consumed", "acyl cations rearrange", "the ring becomes nonaromatic"], "a": 0, "why": "The C=O group deactivates the ring.", "part": "p4"}
+ ],
+ "slides": [
+  {"title": "Two steps", "body": "Step 1 (slow): the ring attacks {{E⁺|E+}} and becomes a carbocation. Step 2 (fast): it loses {{H⁺|H+}}.", "say": "Electrophilic aromatic substitution happens in two steps. The ring attacks the electrophile, then loses a proton."},
+  {"title": "Why a catalyst?", "body": "Benzene has about {{150}} kJ/mol of aromatic stabilization, so step 1 is slow; FeBr₃ makes Br₂ act like {{Br⁺|Br+}}.", "say": "Benzene's aromatic stabilization makes the first step slow, so bromination needs iron tribromide."},
+  {"title": "Substitution, not addition", "body": "Losing H⁺ keeps the {{aromatic}} ring, so substitution is {{exergonic}}.", "say": "Addition would destroy the aromatic ring and be uphill; substitution keeps it and is downhill."},
+  {"title": "Nitration", "body": "HNO₃ + H₂SO₄ make the {{nitronium}} ion, NO₂⁺. Reduce ArNO₂ to {{ArNH₂|ArNH2}} later.", "say": "Nitric and sulfuric acids make the nitronium ion. Nitro groups can be reduced to amino groups."},
+  {"title": "Sulfonation", "body": "SO₃ in H₂SO₄ adds SO₃H; the reaction is {{reversible}} in hot dilute acid.", "say": "Sulfonation is the reversible one."},
+  {"title": "Friedel–Crafts alkylation", "body": "R–Cl + {{AlCl₃|AlCl3}} makes a carbocation, R⁺, that alkylates the ring.", "say": "Aluminum chloride helps an alkyl chloride form a carbocation."},
+  {"title": "Alkylation limits", "body": "No aryl or {{vinylic}} halides; no strongly deactivated rings; {{polyalkylation}}; rearrangements.", "say": "Remember the four limits: wrong halide, wrong ring, polyalkylation, rearrangement."},
+  {"title": "Acylation", "body": "RCOCl + AlCl₃ gives a ketone; the acyl cation never {{rearranges}}, and acylation happens only {{once}}.", "say": "Acylation is cleaner: no rearrangement and no multiple substitution."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "If benzene has double bonds, why doesn't it just add bromine like cyclohexene does?"},
+  {"who": "T", "text": "Two reasons. Benzene's aromatic stabilization, about 150 kilojoules per mole, makes the first step slow, so you need iron tribromide. And once the carbocation forms, adding bromide would wreck the aromatic ring for good."},
+  {"who": "S", "text": "So it loses a proton instead?"},
+  {"who": "T", "text": "Exactly. Losing H plus from the carbon that got the bromine rebuilds the aromatic ring. Net result: one H swapped for one Br."},
+  {"who": "S", "text": "And nitration, sulfonation, chlorination are all the same?"},
+  {"who": "T", "text": "Same two steps. The only question is what the electrophile is: nitronium ion for nitration, Cl plus for chlorination, SO3 or HSO3 plus for sulfonation."},
+  {"who": "S", "text": "Friedel–Crafts alkylation sounds easy. Ring plus alkyl chloride plus aluminum chloride."},
+  {"who": "T", "text": "It is, until it isn't. Primary carbocations rearrange, the product is more reactive than the starting ring so you get polyalkylation, and deactivated rings or rings with amino groups don't react at all."},
+  {"who": "S", "text": "So how would I put a straight propyl chain on benzene?"},
+  {"who": "T", "text": "Acylate first with propanoyl chloride. Acyl cations don't rearrange, and acylation stops at one. Then reduce the ketone, which you'll see in Section 16.9."}
+ ],
+ "mindmap": {"label": "Electrophilic aromatic substitution", "part": "p1", "children": [
+  {"label": "Mechanism", "part": "p1", "children": [{"label": "Step 1: slow, carbocation", "part": "p1"}, {"label": "Step 2: lose H⁺", "part": "p1"}, {"label": "Substitution keeps aromaticity", "part": "p1"}]},
+  {"label": "Electrophiles", "part": "p2", "children": [{"label": "Cl⁺, Br⁺, I⁺, “F⁺”", "part": "p2"}, {"label": "NO₂⁺ → reduce to NH₂", "part": "p2"}, {"label": "SO₃: reversible", "part": "p2"}, {"label": "“OH⁺” in cells", "part": "p2"}]},
+  {"label": "Friedel–Crafts alkylation", "part": "p3", "children": [{"label": "R–Cl + AlCl₃ → R⁺", "part": "p3"}, {"label": "No aryl/vinylic halides", "part": "p3"}, {"label": "No deactivated or NH₂ rings", "part": "p3"}, {"label": "Polyalkylation", "part": "p3"}, {"label": "Rearrangement", "part": "p3"}]},
+  {"label": "Acylation", "part": "p4", "children": [{"label": "RCOCl + AlCl₃", "part": "p4"}, {"label": "No rearrangement", "part": "p4"}, {"label": "Only once", "part": "p4"}]}
+ ]}
+}

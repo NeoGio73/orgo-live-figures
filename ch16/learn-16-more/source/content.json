@@ -1,0 +1,224 @@
+{
+ "title": "Nucleophilic Substitution, Benzyne, Oxidation, Reduction and Synthesis",
+ "section": "16.6–16.10",
+ "chapter": "Chapter 16",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/16-6-nucleophilic-aromatic-substitution",
+ "figureUrl": "../directing-effects/index.html",
+ "interests": [
+  {"id": "book", "label": "Textbook examples"},
+  {"id": "sports", "label": "Sports"},
+  {"id": "music", "label": "Music"},
+  {"id": "food", "label": "Food"},
+  {"id": "gaming", "label": "Gaming"},
+  {"id": "health", "label": "Health & medicine"},
+  {"id": "racing", "label": "Cars & racing"}
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Nucleophilic substitution",
+   "title": "Nucleophilic aromatic substitution",
+   "text": {
+    "book": "<p>Most aromatic substitutions are electrophilic, but an aryl halide that carries electron-withdrawing groups can undergo <b>nucleophilic aromatic substitution</b>. 2,4,6-Trinitrochlorobenzene, for example, reacts with aqueous NaOH at room temperature to give 2,4,6-trinitrophenol: OH<sup>−</sup> replaces Cl<sup>−</sup>. A practical use is Sanger's reagent, 2,4-dinitrofluorobenzene, which attaches a label to the free NH<sub>2</sub> group at one end of a protein chain.</p><p>This cannot be an S<sub>N</sub>1 or S<sub>N</sub>2 reaction. S<sub>N</sub>1 would require an aryl cation, which is too unstable to form. S<sub>N</sub>2 would require backside attack through the ring and inversion of a ring carbon, a geometric impossibility. Instead, the nucleophile first <b>adds</b> to the electron-poor ring carbon that carries the halogen, giving a resonance-stabilized, negatively charged intermediate called a <b>Meisenheimer complex</b>; the halide ion is then <b>eliminated</b>.</p><p>The reaction works only if an electron-withdrawing group is <b>ortho or para</b> to the leaving group, where it can stabilize the negative charge by resonance. A meta group cannot. So <i>o</i>- and <i>p</i>-chloronitrobenzene react with hydroxide at 130 °C, but <i>m</i>-chloronitrobenzene is inert.</p><p>Compare the two kinds of aromatic substitution. Electrophilic substitution is favored by electron-donating groups, which stabilize a carbocation; nucleophilic substitution is favored by electron-withdrawing groups, which stabilize a carbanion. The groups that deactivate a ring for electrophilic substitution (nitro, carbonyl, cyano) activate it for nucleophilic substitution, and while they are meta directors in electrophilic reactions they act at the ortho and para positions in nucleophilic ones. Finally, electrophilic substitution replaces an H; nucleophilic substitution replaces a leaving group, usually a halide.</p>",
+    "plain": "<p><b>Flip the script:</b> instead of an electrophile attacking an electron-rich ring, a <b>nucleophile</b> (like OH<sup>−</sup>) attacks an <b>electron-poor</b> ring and kicks out a halide.</p><p><b>How:</b> add, then eliminate. The nucleophile adds to the carbon with the halogen → an anion called a <b>Meisenheimer complex</b> → the halide leaves.</p><p><b>When:</b> only if there's a strong electron-withdrawer (like NO<sub>2</sub>) <b>ortho or para</b> to the halogen, to soak up the negative charge. Meta doesn't work.</p><p><b>Not S<sub>N</sub>1</b> (aryl cations are too unstable), <b>not S<sub>N</sub>2</b> (you can't attack through the back of a ring).</p><p>Mirror image of Section 16.4: withdrawing groups now <i>help</i>, and they act at ortho/para.</p>"
+   },
+   "examples": {
+    "sports": "Electrophilic and nucleophilic substitution are home and away games: the same groups (like NO₂) that hurt the ring at home help it on the road.",
+    "music": "The Meisenheimer complex's negative charge plays on the ortho and para carbons, the same three notes as the arenium ion's positive charge, in a minor key.",
+    "food": "Food chemists use Sanger-type reactions to label amino groups when analyzing proteins.",
+    "gaming": "Nucleophilic substitution needs a 'shield' (an electron-withdrawing group) in the right slot, ortho or para; in the meta slot the shield does nothing.",
+    "health": "Frederick Sanger used 2,4-dinitrofluorobenzene to label the end of insulin's chains, part of the work that won him a Nobel Prize.",
+    "racing": "Picric acid (2,4,6-trinitrophenol), an old explosive, forms easily from 2,4,6-trinitrochlorobenzene by this reaction."
+   },
+   "visual": [
+    {"type": "nas"}
+   ],
+   "check": {
+    "q": "Why is m-chloronitrobenzene inert to OH⁻ while the ortho and para isomers react?",
+    "options": [
+     {"t": "Only ortho or para nitro groups can stabilize the anion intermediate by resonance", "ok": true, "fb": "Right. The negative charge never reaches the meta carbon."},
+     {"t": "The meta isomer has no leaving group", "ok": false, "fb": "Not quite. All three have Cl."},
+     {"t": "The meta isomer reacts by S<sub>N</sub>2 instead", "ok": false, "fb": "Not quite. Aryl halides never react by S<sub>N</sub>2."}
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Benzyne",
+   "title": "Benzyne",
+   "text": {
+    "book": "<p>Halobenzenes without electron-withdrawing groups don't react with nucleophiles under ordinary conditions, but they can be forced. In 1928, chemists at Dow Chemical found they could make phenol industrially by treating chlorobenzene with dilute aqueous NaOH at 340 °C and 170 atm. Bromobenzene reacts with potassium amide (KNH<sub>2</sub>) in liquid NH<sub>3</sub> to give aniline.</p><p>The mechanism is not addition–elimination. When bromobenzene labeled with radioactive <sup>14</sup>C at C1 is used, the aniline has the label equally at C1 and C2, which implies a symmetrical intermediate in which C1 and C2 are equivalent. Trapping experiments identify it: in the presence of a conjugated diene such as furan, a Diels–Alder product forms. The intermediate is <b>benzyne</b>, formed by elimination of HBr from bromobenzene. Benzyne is too reactive to isolate; with water it gives phenol, and with a diene it gives a Diels–Alder adduct.</p><p>Benzyne's electronic structure is that of a highly distorted alkyne. Its triple-bond carbons are sp<sup>2</sup>-hybridized, not sp. One π bond is the usual p–p overlap; the other is a weak overlap of two sp<sup>2</sup> orbitals in the plane of the ring.</p>",
+    "plain": "<p><b>No helpful groups? Use brute force.</b> Chlorobenzene + NaOH at 340 °C and 170 atm → phenol (the Dow process). Bromobenzene + KNH<sub>2</sub> → aniline.</p><p><b>The twist:</b> label C1 (the carbon with Br) and the NH<sub>2</sub> ends up half on C1, half on C2. So the intermediate must be symmetrical.</p><p><b>The intermediate is benzyne:</b> a strong base yanks off HBr, leaving a ring with a triple bond. The nucleophile then adds to either end, 50 : 50. Furan traps it as a Diels–Alder product.</p><p><b>Weird triple bond:</b> one normal π bond, plus a weak in-plane bond between sp<sup>2</sup> orbitals. Very strained, very reactive.</p>"
+   },
+   "examples": {
+    "sports": "The ¹⁴C label is like a tracking chip in a race bib: it shows the 'runner' crossed to C2 half the time, so there must be a symmetric checkpoint (benzyne).",
+    "music": "Benzyne's two triple-bond carbons are like a palindrome: read from either end, they are the same, so the nucleophile adds to either one.",
+    "food": "Phenol made by the Dow process is a building block for many food-safe plastics and resins.",
+    "gaming": "Benzyne is a glass-cannon intermediate: extremely reactive, never lasts long enough to collect.",
+    "health": "Phenol, the product of the Dow process, was one of the first antiseptics used in surgery (by Joseph Lister).",
+    "racing": "The Dow process needs 340 °C and 170 atm: brute-force conditions, like a drag car's launch."
+   },
+   "visual": [
+    {"type": "benzyne"}
+   ],
+   "check": {
+    "q": "What evidence shows that benzyne is an intermediate?",
+    "options": [
+     {"t": "A ¹⁴C label at C1 ends up equally at C1 and C2, and furan traps it in a Diels–Alder reaction", "ok": true, "fb": "Right. Both point to a symmetrical, alkyne-like intermediate."},
+     {"t": "Benzyne can be isolated and stored", "ok": false, "fb": "Not quite. It is far too reactive to isolate."},
+     {"t": "The reaction needs a nitro group", "ok": false, "fb": "Not quite. Benzyne forms from halobenzenes without such groups."}
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Side chains",
+   "title": "Oxidation and bromination of alkyl side chains",
+   "text": {
+    "book": "<p>The benzene ring itself is inert to strong oxidizing agents such as KMnO<sub>4</sub>, which cleaves alkene C=C bonds. But the ring has a dramatic effect on an attached alkyl side chain: the chain is oxidized rapidly and converted into a carboxyl group, –CO<sub>2</sub>H. Butylbenzene and aqueous KMnO<sub>4</sub> give benzoic acid, for example. Industrially, about 118 million tons of terephthalic acid, for polyester, are made each year by oxidizing <i>p</i>-xylene with air and a Co(III) catalyst. The mechanism is complex, but it begins at the C–H bonds next to the ring, the <b>benzylic</b> position, forming benzylic radicals. <i>tert</i>-Butylbenzene has no benzylic hydrogens and is inert. In the body, the neurotransmitter norepinephrine is made from dopamine by a benzylic hydroxylation, catalyzed by the copper enzyme dopamine β-monooxygenase through a radical mechanism.</p><p><b>Benzylic bromination.</b> N-Bromosuccinimide (NBS) brominates an alkylbenzene only at the benzylic position. Propylbenzene, NBS and benzoyl peroxide, (PhCO<sub>2</sub>)<sub>2</sub>, a radical initiator, give (1-bromopropyl)benzene in 97% yield. As in allylic bromination, a benzylic hydrogen is abstracted to give a benzylic radical, which takes a Br from Br<sub>2</sub> to give the product and a Br· radical that carries on the chain; the Br<sub>2</sub> comes from the reaction of HBr with NBS. The reaction is selective because the benzylic radical is stabilized by resonance with the ring: its unpaired electron is shared by the ortho and para carbons.</p>",
+    "plain": "<p><b>The ring is tough; the carbon next to it is not.</b> That carbon is the <b>benzylic</b> position.</p><p><b>KMnO<sub>4</sub>:</b> any alkyl chain with at least one benzylic H → <b>–CO<sub>2</sub>H</b>, no matter how long the chain. (Butylbenzene → benzoic acid.) No benzylic H, as in <i>tert</i>-butylbenzene → no reaction.</p><p><b>NBS:</b> puts a Br on the benzylic carbon, and only there. (Propylbenzene → (1-bromopropyl)benzene, 97%.)</p><p><b>Why the benzylic spot?</b> Both reactions go through a <b>benzylic radical</b>, stabilized by resonance with the ring.</p>"
+   },
+   "examples": {
+    "sports": "Polyester sportswear starts with terephthalic acid, made by oxidizing both methyl groups of p-xylene.",
+    "music": "Polyester (from terephthalic acid) is also used in recording tape and some instrument strings.",
+    "food": "PET bottles for soft drinks are made from terephthalic acid, from the side-chain oxidation of p-xylene.",
+    "gaming": "The benzylic position is the weak spot in the armor: the ring itself shrugs off KMnO₄, but the carbon next to it doesn't.",
+    "health": "Your body makes norepinephrine from dopamine by a benzylic hydroxylation, a biological side-chain oxidation.",
+    "racing": "Seat-belt webbing and tire cords are often polyester, made from terephthalic acid from p-xylene oxidation."
+   },
+   "visual": [
+    {"type": "side"}
+   ],
+   "check": {
+    "q": "tert-Butylbenzene does not react with KMnO₄ because:",
+    "options": [
+     {"t": "it has no benzylic hydrogen", "ok": true, "fb": "Right. The reaction starts at a benzylic C–H."},
+     {"t": "the ring is deactivated", "ok": false, "fb": "Not quite. The ring isn't attacked in any case."},
+     {"t": "tert-butyl groups are meta directors", "ok": false, "fb": "Not quite. That's about electrophilic substitution."}
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Reductions",
+   "title": "Reduction of aromatic compounds",
+   "text": {
+    "book": "<p><b>Catalytic hydrogenation of the ring.</b> Aromatic rings are inert to catalytic hydrogenation under conditions that reduce ordinary alkene double bonds. An alkene C=C can therefore be reduced selectively in the presence of a ring: 4-phenyl-3-buten-2-one gives 4-phenyl-2-butanone with H<sub>2</sub> and a palladium catalyst at room temperature and 1 atm, with neither the ring nor the ketone affected. To hydrogenate the ring itself, a platinum catalyst with H<sub>2</sub> at several hundred atmospheres, or a more effective catalyst such as rhodium on carbon, is needed; the ring becomes a cyclohexane. <i>o</i>-Xylene gives 1,2-dimethylcyclohexane, and 4-<i>tert</i>-butylphenol gives 4-<i>tert</i>-butylcyclohexanol.</p><p><b>Reduction of aryl alkyl ketones.</b> Just as the ring activates a neighboring C–H toward oxidation, it activates a neighboring carbonyl group toward reduction. An aryl alkyl ketone, such as one made by Friedel–Crafts acylation, is converted into an alkylbenzene by catalytic hydrogenation over palladium: propiophenone gives propylbenzene. Acylation followed by reduction thus makes primary alkylbenzenes without the carbocation rearrangements of direct alkylation. The method works only for aryl alkyl ketones (dialkyl ketones are not reduced), and a nitro group on the ring is reduced to an amino group at the same time: <i>m</i>-nitroacetophenone gives <i>m</i>-ethylaniline.</p>",
+    "plain": "<p><b>Rings resist H<sub>2</sub>.</b> With Pd at 1 atm, a C=C bond is reduced but the ring isn't.</p><p><b>To reduce the ring:</b> Rh/C, or Pt with H<sub>2</sub> at hundreds of atmospheres → a cyclohexane.</p><p><b>Aryl ketones → CH<sub>2</sub>:</b> H<sub>2</sub>/Pd turns Ar–CO–R into Ar–CH<sub>2</sub>–R. That's the second half of the acylate-then-reduce trick for putting a straight chain on a ring. Catch: a NO<sub>2</sub> on the ring becomes NH<sub>2</sub> too, and ordinary (dialkyl) ketones aren't touched.</p>"
+   },
+   "examples": {
+    "sports": "Acylate-then-reduce is the two-step move that gets a straight chain on the ring without the rearrangement 'fumble' of direct alkylation.",
+    "music": "Hydrogenation is selective, like a mixer turning down only one track: Pd reduces the C=C but leaves the ring and C=O alone.",
+    "food": "Food chemists hydrogenate C=C bonds in oils with nickel or palladium; aromatic rings in the same molecules would survive.",
+    "gaming": "The ring has high defense against H₂; you need the Rh/C 'legendary weapon' or high pressure to break through.",
+    "health": "Reducing an aromatic nitro group to NH₂ is a key step in making many drugs, such as the anilines that become acetaminophen.",
+    "racing": "Cyclohexanes from ring hydrogenation are fuel components too; hydrogenating aromatics lowers a fuel's aromatic content."
+   },
+   "visual": [
+    {"type": "reduce"}
+   ],
+   "check": {
+    "q": "H₂ with Pd/C converts propiophenone into:",
+    "options": [
+     {"t": "propylbenzene", "ok": true, "fb": "Right. The aryl ketone C=O becomes CH₂."},
+     {"t": "propylcyclohexane", "ok": false, "fb": "Not quite. The ring needs Rh/C or high-pressure Pt."},
+     {"t": "no reaction", "ok": false, "fb": "Not quite. A ketone next to the ring is activated toward reduction."}
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Synthesis",
+   "title": "Synthesis of polysubstituted benzenes",
+   "text": {
+    "book": "<p>Planning a multistep synthesis requires knowing not only which reactions to use but also <b>when</b> to use them, because the order of steps is often critical. That is especially true for substituted aromatic rings, where each new substituent is placed by the directing effects of those already there.</p><p>It is usually best to work <b>backward</b> (retrosynthetically): look at the target and ask, “What is an immediate precursor of this compound?” Choose a likely answer and keep working backward until you reach a simple starting material.</p><p>For <b>4-bromo-2-nitrotoluene</b>, the last step could introduce Br, CH<sub>3</sub> or NO<sub>2</sub>. Brominating <i>o</i>-nitrotoluene would give a mixture. A Friedel–Crafts methylation can't be last, because it fails on a nitro-substituted ring. The best precursor is <i>p</i>-bromotoluene, which nitrates ortho to the activating methyl group to give a single product. <i>p</i>-Bromotoluene comes from brominating toluene, or from methylating bromobenzene (both give ortho/para mixtures that must be separated), and both come from benzene.</p><p>For <b>4-chloro-2-propylbenzenesulfonic acid</b>, chlorinating <i>o</i>-propylbenzenesulfonic acid would go to the wrong position, and a Friedel–Crafts step can't be last on a sulfonated ring. So the precursor is <i>m</i>-chloropropylbenzene, which is sulfonated (giving isomers to separate). Its two groups are meta to each other, so a meta director must go on first; and a primary propyl group can't be put on directly. The route: Friedel–Crafts acylation of benzene with propanoyl chloride, meta-chlorination of propiophenone, catalytic reduction of the ketone, and sulfonation.</p><p>Planning a synthesis has been compared with chess: no tricks, just knowing the allowed moves (the reactions) and thinking ahead. A related modern idea, <b>combinatorial chemistry</b>, makes many compounds at once, in parallel (each compound in its own well, often by robot) or by split synthesis, where beads are repeatedly divided, given different building blocks and recombined: with 4 building blocks per step, 64 compounds after 3 steps and more than a million after 10.</p>",
+    "plain": "<p><b>Order matters.</b> Each group you add steers the next one, so plan the order.</p><p><b>Work backward</b> from the target: \"What could the last step have been?\" Then repeat.</p><p><b>Checklist for each step:</b><br>• Will the groups already on the ring send the new group to the right spot?<br>• Is it a Friedel–Crafts step on a deactivated ring? (Won't work.)<br>• Do you need a straight chain? (Acylate, then reduce.)<br>• Need a meta relationship? Put the meta director on first.<br>• Need an NH<sub>2</sub> or CO<sub>2</sub>H? Make it from NO<sub>2</sub> (reduce) or an alkyl group (KMnO<sub>4</sub>), at the right time.</p><p>Try the planner, then step through the two worked examples.</p>"
+   },
+   "examples": {
+    "sports": "Planning a synthesis is like planning plays: the order of moves decides whether you score (the target) or end up with a mixture.",
+    "music": "A synthesis route is a chord progression: the same notes (reactions) in a different order give a different result.",
+    "food": "Flavor chemists plan syntheses of substituted aromatics, like vanillin analogs, using exactly these ordering rules.",
+    "gaming": "Like a puzzle game: the same moves, in the wrong order, lock you out of the solution (for example, Friedel–Crafts after nitration).",
+    "health": "Combinatorial chemistry builds libraries of related drug candidates, such as benzodiazepines, to screen many at once.",
+    "racing": "Like a pit strategy: the order of stops (steps) decides the outcome as much as what you do at each one."
+   },
+   "visual": [
+    {"type": "synth"},
+    {"type": "worked", "id": "ex164"},
+    {"type": "worked", "id": "ex165"},
+    {"type": "drill", "kinds": ["nas", "side", "reduce", "order"], "title": "Practice: Sections 16.6–16.10"}
+   ],
+   "check": {
+    "q": "To make m-bromonitrobenzene from benzene, you should:",
+    "options": [
+     {"t": "nitrate first, then brominate", "ok": true, "fb": "Right. –NO₂ is a meta director; it places the Br meta."},
+     {"t": "brominate first, then nitrate", "ok": false, "fb": "Not quite. –Br directs ortho/para, so you'd get o- and p-bromonitrobenzene."},
+     {"t": "either order gives the same product", "ok": false, "fb": "Not quite. The first group decides where the second goes."}
+    ]
+   }
+  }
+ ],
+ "worked": {
+  "ex164": {
+   "title": "Worked Example 16.4: synthesizing 4-bromo-2-nitrotoluene from benzene",
+   "steps": [
+    {"text": "<b>Problem.</b> How would you synthesize 4-bromo-2-nitrotoluene from benzene?", "html": ""},
+    {"text": "<b>Strategy.</b> Identify the groups and how each is introduced: Br with Br₂/FeBr₃, CH₃ with CH₃Cl/AlCl₃, NO₂ with HNO₃/H₂SO₄. Then work backward.", "html": ""},
+    {"text": "<b>Last step.</b> Brominating o-nitrotoluene would give a mixture; a Friedel–Crafts step fails on a nitro-substituted ring. Nitrating p-bromotoluene puts NO₂ ortho to the activating CH₃: one product.", "html": ""},
+    {"text": "<b>Earlier steps.</b> p-Bromotoluene comes from brominating toluene or methylating bromobenzene (each gives o and p isomers to separate); toluene and bromobenzene come from benzene. Two valid routes.", "html": ""}
+   ]
+  },
+  "ex165": {
+   "title": "Worked Example 16.5: synthesizing 4-chloro-2-propylbenzenesulfonic acid from benzene",
+   "steps": [
+    {"text": "<b>Problem.</b> Synthesize 4-chloro-2-propylbenzenesulfonic acid from benzene.", "html": ""},
+    {"text": "<b>Strategy.</b> Cl comes from Cl₂/FeCl₃; propyl from Friedel–Crafts acylation with CH₃CH₂COCl/AlCl₃ followed by H₂/Pd; SO₃H from SO₃/H₂SO₄. Work backward.", "html": ""},
+    {"text": "<b>Last step.</b> Chlorinating o-propylbenzenesulfonic acid would go to the wrong position, and Friedel–Crafts fails on a sulfonated ring. So sulfonate m-chloropropylbenzene (and separate the isomers).", "html": ""},
+    {"text": "<b>Earlier steps.</b> The Cl and propyl are meta to each other, so a meta director must go on first: acylate benzene to propiophenone, chlorinate it meta, then reduce the ketone to CH₂. Four steps in all.", "html": ""}
+   ]
+  }
+ },
+ "quiz": [
+  {"q": "The intermediate in nucleophilic aromatic substitution is:", "options": ["a Meisenheimer complex (an anion)", "an arenium ion (a cation)", "an aryl cation", "a benzylic radical"], "a": 0, "why": "The nucleophile adds first, giving a resonance-stabilized anion.", "part": "p1"},
+  {"q": "Nucleophilic aromatic substitution needs an electron-withdrawing group:", "options": ["ortho or para to the leaving group", "meta to the leaving group", "anywhere on the ring", "on the nucleophile"], "a": 0, "why": "Only o/p groups can delocalize the negative charge.", "part": "p1"},
+  {"q": "Why can't aryl halides react by S<sub>N</sub>2?", "options": ["backside attack would have to pass through the ring", "aryl cations are unstable", "they have no leaving group", "the halide is too strongly bonded"], "a": 0, "why": "Inverting a ring carbon is geometrically impossible.", "part": "p1"},
+  {"q": "Bromobenzene labeled with ¹⁴C at C1 + KNH₂ gives aniline labeled:", "options": ["50% at C1 and 50% at C2", "100% at C1", "100% at C2", "at C4"], "a": 0, "why": "The symmetrical benzyne intermediate.", "part": "p2"},
+  {"q": "Benzyne's second π bond is formed by:", "options": ["weak overlap of two sp² orbitals in the ring plane", "two p orbitals perpendicular to the ring", "two sp orbitals", "a d orbital"], "a": 0, "why": "Its carbons are sp², not sp.", "part": "p2"},
+  {"q": "Butylbenzene + KMnO₄, H₂O gives:", "options": ["benzoic acid", "4-phenylbutanoic acid", "butanoic acid", "no reaction"], "a": 0, "why": "The whole chain becomes –CO₂H.", "part": "p3"},
+  {"q": "Propylbenzene + NBS, (PhCO₂)₂ gives:", "options": ["(1-bromopropyl)benzene", "(3-bromopropyl)benzene", "p-bromopropylbenzene", "(2-bromopropyl)benzene"], "a": 0, "why": "Only the benzylic carbon is brominated (97%).", "part": "p3"},
+  {"q": "Benzylic bromination is selective because:", "options": ["the benzylic radical is stabilized by resonance with the ring", "the ring directs bromine", "the benzylic C–H is the strongest", "NBS is an electrophile"], "a": 0, "why": "The unpaired electron is shared with the o and p carbons.", "part": "p3"},
+  {"q": "With H₂ and Pd at 1 atm, 4-phenyl-3-buten-2-one gives:", "options": ["4-phenyl-2-butanone", "4-cyclohexyl-2-butanone", "4-phenyl-2-butanol", "no reaction"], "a": 0, "why": "Only the alkene C=C is reduced.", "part": "p4"},
+  {"q": "Which reduces a benzene ring to a cyclohexane?", "options": ["H₂ over Rh/C", "H₂ over Pd at 1 atm", "NBS", "KMnO₄"], "a": 0, "why": "Rings need Rh/C or high-pressure Pt.", "part": "p4"},
+  {"q": "The usual way to start planning a synthesis is to:", "options": ["work backward from the target", "add the most groups first", "always nitrate first", "use Friedel–Crafts last"], "a": 0, "why": "Retrosynthesis: ask what the immediate precursor is.", "part": "p5"},
+  {"q": "In split combinatorial synthesis with 4 building blocks per step, how many compounds after 3 steps?", "options": ["64", "12", "16", "256"], "a": 0, "why": "4 × 4 × 4 = 64.", "part": "p5"}
+ ],
+ "slides": [
+  {"title": "Nucleophilic substitution", "body": "Nucleophile {{adds}}, halide is {{eliminated}}; the intermediate is a Meisenheimer complex.", "say": "Nucleophilic aromatic substitution is addition followed by elimination."},
+  {"title": "Where it works", "body": "Needs an electron-withdrawing group {{ortho}} or {{para}} to the leaving group.", "say": "Only ortho and para groups can stabilize the anion."},
+  {"title": "Benzyne", "body": "Strong base removes {{HBr|HX}}: a ring with a triple bond, trapped by {{furan}} in a Diels–Alder reaction.", "say": "Elimination gives benzyne, which nucleophiles add to at either end."},
+  {"title": "KMnO₄", "body": "Any alkyl chain with a {{benzylic}} H becomes –{{CO₂H|CO2H}}.", "say": "Side chains are oxidized to carboxyl groups."},
+  {"title": "NBS", "body": "Brominates only the {{benzylic}} carbon, via a resonance-stabilized {{radical}}.", "say": "NBS gives benzylic bromides."},
+  {"title": "Hydrogenation", "body": "Pd at 1 atm reduces C=C, not the ring; the ring needs {{Rh/C}} or high-pressure Pt.", "say": "Rings are hard to hydrogenate."},
+  {"title": "Aryl ketones", "body": "H₂/Pd: Ar–CO–R → Ar–{{CH₂|CH2}}–R. A nitro group becomes {{NH₂|NH2}} too.", "say": "Acylation followed by reduction gives primary alkylbenzenes."},
+  {"title": "Synthesis", "body": "Work {{backward}}; the {{order}} of steps decides where each group goes.", "say": "Plan retrosynthetically and mind the order."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "Wait, now nitro groups make the ring react faster? I thought they were deactivators."},
+  {"who": "T", "text": "For electrophiles, yes. For nucleophiles it flips. A nitro group ortho or para to the halogen soaks up the negative charge of the Meisenheimer complex."},
+  {"who": "S", "text": "And plain chlorobenzene?"},
+  {"who": "T", "text": "No help from any group, so you need brute force, or a very strong base. That goes through benzyne: the base removes HCl or HBr and leaves a strained triple bond in the ring."},
+  {"who": "S", "text": "How do we know benzyne is real if it can't be isolated?"},
+  {"who": "T", "text": "A carbon-14 label at C1 ends up half at C1 and half at C2, and furan traps it as a Diels–Alder product."},
+  {"who": "S", "text": "KMnO4 doesn't touch the ring but destroys the side chain?"},
+  {"who": "T", "text": "Right, as long as there's a benzylic hydrogen. Any chain becomes a carboxylic acid. And NBS puts a bromine on that same benzylic carbon."},
+  {"who": "S", "text": "The synthesis problems are the hard part for me."},
+  {"who": "T", "text": "Work backward and keep asking which groups steer where. Put meta directors on first when you need meta, and never try Friedel–Crafts on a deactivated ring."}
+ ],
+ "mindmap": {"label": "More aromatic reactions", "part": "p1", "children": [
+  {"label": "Nucleophilic substitution", "part": "p1", "children": [{"label": "Add, then eliminate", "part": "p1"}, {"label": "Meisenheimer complex", "part": "p1"}, {"label": "EWG ortho/para", "part": "p1"}]},
+  {"label": "Benzyne", "part": "p2", "children": [{"label": "Elimination of HX", "part": "p2"}, {"label": "¹⁴C label 50 : 50", "part": "p2"}, {"label": "Trapped by furan", "part": "p2"}]},
+  {"label": "Side chains", "part": "p3", "children": [{"label": "KMnO₄ → CO₂H", "part": "p3"}, {"label": "NBS → benzylic Br", "part": "p3"}, {"label": "Needs benzylic H", "part": "p3"}]},
+  {"label": "Reductions", "part": "p4", "children": [{"label": "Ring: Rh/C or Pt, high P", "part": "p4"}, {"label": "Aryl ketone → CH₂", "part": "p4"}, {"label": "NO₂ → NH₂", "part": "p4"}]},
+  {"label": "Synthesis", "part": "p5", "children": [{"label": "Work backward", "part": "p5"}, {"label": "Order matters", "part": "p5"}, {"label": "Combinatorial chemistry", "part": "p5"}]}
+ ]}
+}

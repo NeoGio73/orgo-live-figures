@@ -1,0 +1,224 @@
+{
+ "title": "Substituent Effects in Electrophilic Substitution",
+ "section": "16.4–16.5",
+ "chapter": "Chapter 16",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/16-4-substituent-effects-in-electrophilic-substitutions",
+ "figureUrl": "../directing-effects/index.html",
+ "interests": [
+  {"id": "book", "label": "Textbook examples"},
+  {"id": "sports", "label": "Sports"},
+  {"id": "music", "label": "Music"},
+  {"id": "food", "label": "Food"},
+  {"id": "gaming", "label": "Gaming"},
+  {"id": "health", "label": "Health & medicine"},
+  {"id": "racing", "label": "Cars & racing"}
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Reactivity and orientation",
+   "title": "What a substituent already on the ring does",
+   "text": {
+    "book": "<p>Benzene can give only one substitution product. A ring that already carries a substituent is different, because that substituent has two effects.</p><p><b>It changes the ring's reactivity.</b> Some substituents <b>activate</b> the ring, making it more reactive than benzene; others <b>deactivate</b> it. In nitration, an –OH group makes the ring about 1000 times more reactive than benzene, while an –NO<sub>2</sub> group makes it more than 10 million times less reactive.</p><p><b>It controls the orientation.</b> The ortho, meta and para products are usually not formed in equal amounts. An –OH group sends the new substituent to the ortho and para positions, for example, while a carbonyl group such as –CHO sends it mainly to the meta position. Table 16.2 lists the results for nitrating a series of substituted benzenes.</p><p>Substituents fall into three groups: <b>ortho- and para-directing activators</b>, <b>ortho- and para-directing deactivators</b>, and <b>meta-directing deactivators</b>. There are no meta-directing activators. The directing effect correlates with reactivity: all meta directors are strongly deactivating, and most ortho/para directors are activating. The halogens are the odd ones: ortho/para directing, but weakly deactivating.</p>",
+    "plain": "<p>A group already on the ring does two jobs:</p><p><b>1. Speed.</b> It makes the ring faster (<b>activator</b>) or slower (<b>deactivator</b>) than benzene. –OH: about 1000× faster. –NO<sub>2</sub>: more than 10 million× slower.</p><p><b>2. Aim.</b> It decides where the next group goes: <b>ortho + para</b>, or <b>meta</b>.</p><p><b>Three bins to memorize:</b><br>• o,p-directing <b>activators</b> (–CH<sub>3</sub>, –OH, –NH<sub>2</sub>, –OR, –NHCOCH<sub>3</sub>)<br>• o,p-directing <b>deactivators</b> (the halogens, only)<br>• <b>meta</b>-directing deactivators (–NO<sub>2</sub>, –CN, –CHO, –COR, –CO<sub>2</sub>H, –CO<sub>2</sub>R, –SO<sub>3</sub>H, –NR<sub>3</sub><sup>+</sup>)</p><p>Shortcut: every activator aims o,p. Every deactivator except the halogens aims meta.</p>"
+   },
+   "examples": {
+    "sports": "Activators are like a home crowd (the ring plays faster); deactivators are like playing at altitude (everything is slower).",
+    "music": "A substituent is the key signature: it decides which positions (notes) the next group naturally lands on.",
+    "food": "Vanillin's ring carries –OH and –OCH₃, both strong ortho/para-directing activators: such rings react fast with electrophiles.",
+    "gaming": "Think of three classes in a game: o,p buffers (activators), o,p debuffers (halogens), and meta debuffers (everything else that withdraws).",
+    "health": "Acetaminophen's –NHCOCH₃ is an ortho/para-directing activator; in Table 16.2 nitration of acetanilide gives 79% para.",
+    "racing": "Nitrating toluene gives mostly ortho and para products (63% and 34%), the first steps on the way to TNT."
+   },
+   "visual": [
+    {"type": "t162"},
+    {"type": "worked", "id": "ex162"}
+   ],
+   "check": {
+    "q": "Which statement is true?",
+    "options": [
+     {"t": "There are no meta-directing activators", "ok": true, "fb": "Right. Every activator directs ortho and para."},
+     {"t": "Halogens are meta directors", "ok": false, "fb": "Not quite. Halogens deactivate, but they direct ortho and para."},
+     {"t": "All deactivators are meta directors", "ok": false, "fb": "Not quite. The halogens are the exception."}
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Inductive vs. resonance",
+   "title": "Activating and deactivating: inductive and resonance effects",
+   "text": {
+    "book": "<p>Every activating group <b>donates electrons</b> to the ring: the ring becomes more electron-rich, the carbocation intermediate is stabilized, and the activation energy for forming it drops. Every deactivating group <b>withdraws electrons</b>: the ring becomes electron-poor, the intermediate is destabilized, and the activation energy rises. Electrostatic potential maps show this: the ring of benzaldehyde (deactivated) or chlorobenzene (weakly deactivated) is more positive than benzene's, and the ring of phenol (activated) is more negative.</p><p>Two mechanisms carry the effect. An <b>inductive effect</b> acts through the σ bond and comes from electronegativity. Halogens, hydroxyl, carbonyl, cyano and nitro groups all withdraw electrons inductively, most strongly when the electronegative atom is bonded directly to the ring (halobenzenes, phenols). Alkyl groups donate electrons inductively, the same hyperconjugative effect that stabilizes alkenes and carbocations.</p><p>A <b>resonance effect</b> acts through the π system, by overlap of a p orbital on the substituent with the ring's p orbitals. Carbonyl, cyano and nitro groups withdraw π electrons from the ring by resonance; such groups have the general form –Y=Z, with Z more electronegative than Y. Halogen, hydroxyl, alkoxyl and amino groups donate lone-pair electrons to the ring by resonance.</p><p>The two effects need not agree. For –OH, –OR and –NH<sub>2</sub>, strong resonance donation beats weak inductive withdrawal: they are activators. For the halogens, strong inductive withdrawal beats weak resonance donation: they are deactivators.</p>",
+    "plain": "<p><b>Activators push electrons into the ring; deactivators pull them out.</b> More electrons = a more stable carbocation intermediate = faster reaction.</p><p>Electrons move two ways:</p><p>• <b>Inductive (through σ bonds):</b> an electronegative atom on the ring (O, N, halogen) pulls. Alkyl groups push a little.<br>• <b>Resonance (through π bonds):</b> a lone pair on the atom next to the ring (O, N, halogen) pushes in. A –Y=Z group (C=O, C≡N, N=O) pulls out.</p><p><b>When they fight, who wins?</b> For –OH, –OR, –NH<sub>2</sub>: resonance push wins → activator. For halogens: inductive pull wins → deactivator.</p>"
+   },
+   "examples": {
+    "sports": "OH vs. a halogen is a tug-of-war: both pull inductively, both push by resonance, but OH's push is much stronger and wins; the halogen's pull wins.",
+    "music": "Inductive and resonance effects are two instruments that can play in harmony (NO₂: both withdraw) or against each other (Cl: one pulls, one pushes).",
+    "food": "Phenol-type rings (like those in the antioxidants of olive oil) are electron-rich because oxygen's lone pair donates into the ring.",
+    "gaming": "Each substituent has two stats, inductive and resonance; add them up to get its overall effect on the ring.",
+    "health": "Many drug rings carry –OCH₃ or –NH₂ groups, strong resonance donors that make the ring electron-rich.",
+    "racing": "Electron-rich rings, like those of the anilines and phenols in some fuel additives, react fastest with electrophiles."
+   },
+   "visual": [
+    {"type": "effects"},
+    {"type": "figure", "url": "../directing-effects/index.html", "param": "view", "view": "maps", "title": "charge maps of substituted benzenes, computed", "caption": "Figure 16.13 computed: charge maps of benzaldehyde, chlorobenzene, benzene and phenol on one color scale (B3LYP/6-31G*). Compare the color over each ring."}
+   ],
+   "check": {
+    "q": "Why is chlorobenzene less reactive than benzene, even though chlorine has lone pairs?",
+    "options": [
+     {"t": "Its strong inductive withdrawal outweighs its weak resonance donation", "ok": true, "fb": "Right. Induction wins for the halogens."},
+     {"t": "Chlorine withdraws electrons by resonance", "ok": false, "fb": "Not quite. Chlorine's resonance effect is donating, just weak."},
+     {"t": "Chlorine blocks the ortho positions", "ok": false, "fb": "Not quite. The effect is electronic."}
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Ortho/para directors",
+   "title": "Why some groups direct ortho and para",
+   "text": {
+    "book": "<p>Inductive and resonance effects explain orientation as well as reactivity. The key is the carbocation intermediate: whichever position gives the more stable intermediate reacts faster.</p><p><b>Alkyl groups.</b> When toluene is nitrated (63% ortho, 3% meta, 34% para), all three intermediates are resonance-stabilized, but only the ortho and para intermediates have a resonance form with the positive charge directly on the methyl-bearing carbon. There the charge is <b>tertiary</b> and is stabilized by the methyl group's inductive donation. The ortho and para intermediates are lower in energy and form faster.</p><p><b>–OH, –OR and –NH<sub>2</sub>.</b> These are ortho/para activators for a different reason: resonance. In phenol nitration (50% ortho, 0% meta, 50% para), the ortho and para intermediates have an extra, fourth resonance form in which a lone pair of the oxygen shares the positive charge. The meta intermediate has no such form.</p><p><b>Halogens.</b> Halogens deactivate because their inductive withdrawal is strong, but their weak resonance donation is still felt, and only at the ortho and para positions. A halogen's lone pair can stabilize the ortho and para intermediates just as oxygen's can; the meta intermediate gets no help. Chlorobenzene nitrates 35% ortho, 1% meta and 64% para.</p><p>In short: halogens, –OH, –OR and –NH<sub>2</sub> all withdraw inductively and donate by resonance. The halogens' balance makes them deactivators, the others' makes them activators, and all of them direct ortho and para because of the lone pair on the atom bonded to the ring.</p>",
+    "plain": "<p><b>Rule of thumb: find the resonance form with the + on the carbon that carries the group.</b> That form only exists for ortho and para attack.</p><p>• <b>–CH<sub>3</sub>:</b> that form is a <b>tertiary</b> carbocation, extra stable. → o,p<br>• <b>–OH, –OR, –NH<sub>2</sub>:</b> the lone pair can grab the + and make a <b>4th resonance form</b>, very stable. → o,p, and fast<br>• <b>Halogens:</b> same 4th form, but weak. → o,p, though slower than benzene</p><p>Meta attack never puts the + on the group's carbon, so the group can't help. Try it in the explorer below, then check the computed energies.</p>"
+   },
+   "examples": {
+    "sports": "The ortho and para intermediates have a teammate (the substituent) right where the pressure (the + charge) is; meta attack leaves the charge without help.",
+    "music": "The fourth resonance form of the phenol intermediate is an extra voice in the chord, making it richer (more stable).",
+    "food": "Aspirin's precursor, salicylic acid, is made by putting a carboxyl group ortho to phenol's –OH: the OH directs ortho/para.",
+    "gaming": "Ortho and para are the squares where your support unit (the lone pair) can reach the + charge; meta is out of range.",
+    "health": "Acetaminophen has its two groups para to each other, the kind of pattern an –OH or –NHCOCH₃ director produces.",
+    "racing": "Toluene's methyl group makes its ortho and para intermediates tertiary carbocations, which is why nitration goes there."
+   },
+   "visual": [
+    {"type": "arenium"},
+    {"type": "figure", "view": "CH3", "caption": "Arenium ions, computed (B3LYP/6-31G*, with H⁺ as the electrophile). Pick a substituent and ortho, meta or para attack; the bars show how much easier or harder each site is to attack than benzene."}
+   ],
+   "check": {
+    "q": "In the para intermediate from phenol, the fourth resonance form has the positive charge on:",
+    "options": [
+     {"t": "the oxygen atom", "ok": true, "fb": "Right. Oxygen's lone pair forms a C=O⁺ bond, giving every atom an octet."},
+     {"t": "the meta carbon", "ok": false, "fb": "Not quite. The charge is never on the meta carbons in a para intermediate."},
+     {"t": "the sp³ carbon", "ok": false, "fb": "Not quite. The sp³ carbon carries H and E and no charge."}
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Meta directors",
+   "title": "Why some groups direct meta, and a summary",
+   "text": {
+    "book": "<p>The same reasoning explains meta directors. Take the nitration of benzaldehyde (19% ortho, 72% meta, 9% para). The meta intermediate has three favorable resonance forms. The ortho and para intermediates each have only two, because their third form puts the positive charge on the carbon bonded to the aldehyde group, right next to the positively polarized carbon of the C=O group, a strongly repulsive arrangement. So the meta intermediate is the more stable and forms faster.</p><p>In general, any substituent with a positively polarized atom (δ+) bonded directly to the ring makes one resonance form of the ortho and para intermediates unfavorable, and so acts as a meta director.</p><p><b>Summary (Table 16.3).</b> –CH<sub>3</sub>: activating, ortho/para; weak inductive donor, no resonance effect. –OH, –NH<sub>2</sub>: activating, ortho/para; weak inductive withdrawal, strong resonance donation. –F, –Cl, –Br, –I: deactivating, ortho/para; strong inductive withdrawal, weak resonance donation. –NO<sub>2</sub>, –CN, –CHO, –CO<sub>2</sub>R, –COR, –CO<sub>2</sub>H: deactivating, meta; withdrawing by both effects.</p>",
+    "plain": "<p><b>Meta directors have a δ+ atom attached to the ring</b> (the C of C=O, the C of C≡N, the N of NO<sub>2</sub>).</p><p>Ortho or para attack makes a resonance form with the + charge on the ring carbon right next to that δ+ atom: two positive charges side by side. Bad. Meta attack never does that, so meta wins, by default.</p><p><b>Table 16.3 in one line each:</b><br>CH<sub>3</sub>: activator, o,p · OH/NH<sub>2</sub>: activator, o,p · halogens: deactivator, o,p · NO<sub>2</sub>, CN, C=O groups: deactivator, meta.</p>"
+   },
+   "examples": {
+    "sports": "Meta attack is the safe play: it avoids putting two positive charges side by side, the way a defense avoids two players on one spot.",
+    "music": "The unfavorable form of a meta director is a dissonance (+ next to δ+); meta attack avoids it.",
+    "food": "Benzaldehyde (almond flavor) nitrates mainly meta, 72%, because its –CHO group is a meta director.",
+    "gaming": "A meta director doesn't help meta attack; it just punishes ortho and para more. Meta wins by being the least bad.",
+    "health": "Nitro groups, strong meta directors, are common steps in drug synthesis because they can later become –NH₂ (Section 16.2).",
+    "racing": "Nitrobenzene is about 6 × 10⁻⁸ times as reactive as benzene: adding a second nitro group needs much harsher conditions."
+   },
+   "visual": [
+    {"type": "figure", "view": "CHO", "caption": "Computed arenium ions of benzaldehyde: compare the ortho, meta and para ions. Pick –NO₂ or –CN to see the same pattern."}
+   ],
+   "check": {
+    "q": "What do all meta-directing groups have in common?",
+    "options": [
+     {"t": "a positively polarized (δ+) atom bonded to the ring", "ok": true, "fb": "Right. It makes ortho and para intermediates unfavorable."},
+     {"t": "a lone pair on the atom bonded to the ring", "ok": false, "fb": "Not quite. That describes ortho/para directors."},
+     {"t": "they are alkyl groups", "ok": false, "fb": "Not quite. Alkyl groups direct ortho and para."}
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Two groups on the ring",
+   "title": "Trisubstituted benzenes: additivity of effects",
+   "text": {
+    "book": "<p>Substituting a disubstituted benzene is governed by the same effects; we just have to add up two groups. Three rules usually suffice.</p><p><b>Rule 1.</b> If the two groups' directing effects reinforce each other, the answer is simple. In <i>p</i>-nitrotoluene, the methyl group and the nitro group both direct to the same position (ortho to methyl, which is meta to nitro), and bromination gives a single product, 2-bromo-4-nitrotoluene.</p><p><b>Rule 2.</b> If the directing effects oppose each other, the more powerful activating group dominates, though mixtures are common. Bromination of <i>p</i>-methylphenol gives mainly 2-bromo-4-methylphenol, because –OH is a stronger activator than –CH<sub>3</sub>.</p><p><b>Rule 3.</b> Further substitution rarely occurs between two groups that are meta to each other, because that site is too hindered. Chlorination of <i>m</i>-chlorotoluene gives 3,4-dichlorotoluene and 2,5-dichlorotoluene, not the 2,3-isomer. Rings with three adjacent substituents must be made another way, for example from an ortho-disubstituted compound: <i>o</i>-nitrotoluene gives 2-chloro-6-nitrotoluene and 4-chloro-2-nitrotoluene.</p>",
+    "plain": "<p><b>Two groups? Let each one vote.</b></p><p>1. <b>They agree</b> → that's your answer (often one product).<br>2. <b>They disagree</b> → the <b>stronger activator</b> wins. Ranking: –NH<sub>2</sub>, –OH > –OR > –NHCOR > alkyl > halogen > meta directors.<br>3. <b>Never between two meta-related groups</b>: that spot is too crowded.</p><p>The predictor below marks the positions each group points to, then applies the rules.</p>"
+   },
+   "examples": {
+    "sports": "Two coaches calling plays: if they agree, easy; if they disagree, the senior coach (the stronger activator) wins.",
+    "music": "Two directing groups are two voices: in unison (rule 1) the result is clear; in conflict (rule 2) the louder voice leads.",
+    "food": "Vanillin's –OH and –OCH₃ are both strong activators; their effects add up on the same ring.",
+    "gaming": "Rule 3 is the blocked square: the cell between two meta-related pieces is too crowded to move into.",
+    "health": "Drug chemists use these rules to decide which group to put on first so later substitutions land in the right place (Section 16.10).",
+    "racing": "Chlorinating m-chlorotoluene skips the crowded spot between the two groups, just as a car can't squeeze between two others side by side."
+   },
+   "visual": [
+    {"type": "additive"},
+    {"type": "worked", "id": "ex163"},
+    {"type": "drill", "kinds": ["direct", "class", "additive", "rate"], "title": "Practice: substituent effects"}
+   ],
+   "check": {
+    "q": "Bromination of p-methylphenol gives mainly 2-bromo-4-methylphenol because:",
+    "options": [
+     {"t": "–OH is a stronger activator than –CH₃, so it decides", "ok": true, "fb": "Right. Rule 2."},
+     {"t": "the methyl group blocks the other sites", "ok": false, "fb": "Not quite. It's the stronger activator that wins."},
+     {"t": "–OH is a meta director", "ok": false, "fb": "Not quite. –OH directs ortho and para."}
+    ]
+   }
+  }
+ ],
+ "worked": {
+  "ex162": {
+   "title": "Worked Example 16.2: predicting the product of an electrophilic aromatic substitution",
+   "steps": [
+    {"text": "<b>Problem.</b> Predict the major product(s) of the sulfonation of toluene.", "html": ""},
+    {"text": "<b>Strategy.</b> Identify the substituent and decide whether it is an ortho/para or a meta director. An alkyl group is an ortho/para director (Table 16.2, Figure 16.12).", "html": ""},
+    {"text": "<b>Answer.</b> Sulfonation of toluene gives mainly a mixture of o-toluenesulfonic acid and p-toluenesulfonic acid.", "html": ""}
+   ]
+  },
+  "ex163": {
+   "title": "Worked Example 16.3: predicting the product of substitution on a disubstituted benzene",
+   "steps": [
+    {"text": "<b>Problem.</b> What product would you expect from bromination of p-methylbenzoic acid?", "html": ""},
+    {"text": "<b>Strategy.</b> Identify the two groups and the direction each one sends the new substituent; if they disagree, the stronger activator wins.", "html": ""},
+    {"text": "<b>Analyze.</b> –CO₂H is a meta director: it points to the two carbons meta to itself. –CH₃ is an ortho/para director: its para position is taken, so it points to the two carbons ortho to itself. These are the same two carbons (★): the groups reinforce each other (rule 1).", "html": ""},
+    {"text": "<b>Answer.</b> 3-Bromo-4-methylbenzoic acid.", "html": ""}
+   ]
+  }
+ },
+ "quiz": [
+  {"q": "Compared with benzene, phenol nitrates about:", "options": ["1000 times faster", "1000 times slower", "at the same rate", "10 million times slower"], "a": 0, "why": "–OH is a strong activator.", "part": "p1"},
+  {"q": "Which substituent is an ortho/para-directing deactivator?", "options": ["–Br", "–CH₃", "–NO₂", "–OH"], "a": 0, "why": "Halogens are the only o,p-directing deactivators.", "part": "p1"},
+  {"q": "Nitration of benzaldehyde gives mostly the:", "options": ["meta product", "ortho product", "para product", "equal ortho and para products"], "a": 0, "why": "Table 16.2: 19% o, 72% m, 9% p.", "part": "p1"},
+  {"q": "An inductive effect is transmitted through:", "options": ["σ bonds, by electronegativity", "π bonds, by orbital overlap", "space, by sterics", "hydrogen bonds"], "a": 0, "why": "Resonance effects use π bonds.", "part": "p2"},
+  {"q": "Which group withdraws electrons by resonance?", "options": ["–CN", "–OH", "–NH₂", "–Cl"], "a": 0, "why": "–Y=Z groups withdraw π electrons; lone-pair groups donate.", "part": "p2"},
+  {"q": "Why is –OCH₃ an activator?", "options": ["its resonance donation outweighs its inductive withdrawal", "it donates by induction only", "it is an alkyl group", "it withdraws by resonance"], "a": 0, "why": "Oxygen's lone pair donates strongly into the ring.", "part": "p2"},
+  {"q": "Toluene directs ortho/para because the ortho and para intermediates:", "options": ["have a tertiary carbocation resonance form", "have a fourth resonance form", "avoid the methyl group", "are aromatic"], "a": 0, "why": "The + sits on the methyl-bearing carbon.", "part": "p3"},
+  {"q": "Phenol's ortho and para intermediates are especially stable because:", "options": ["oxygen's lone pair gives a fourth resonance form", "oxygen withdraws electrons", "the meta position is blocked", "they are tertiary carbocations"], "a": 0, "why": "Lone-pair donation at o and p only.", "part": "p3"},
+  {"q": "Nitration of chlorobenzene gives mostly:", "options": ["para (64%) and ortho (35%)", "meta", "ortho only", "no reaction"], "a": 0, "why": "Halogens direct o,p: 35% o, 1% m, 64% p.", "part": "p3"},
+  {"q": "In benzaldehyde's ortho and para intermediates, the unfavorable resonance form puts the + charge:", "options": ["next to the δ+ carbonyl carbon", "on the oxygen", "on a meta carbon", "on the sp³ carbon"], "a": 0, "why": "Two positive centers side by side.", "part": "p4"},
+  {"q": "Bromination of p-nitrotoluene gives:", "options": ["2-bromo-4-nitrotoluene", "3-bromo-4-nitrotoluene", "a 1 : 1 mixture of isomers", "no reaction"], "a": 0, "why": "Both groups direct to the carbon ortho to CH₃ (rule 1).", "part": "p5"},
+  {"q": "Why does chlorination of m-chlorotoluene not give 2,3-dichlorotoluene?", "options": ["the site between two meta groups is too hindered", "the methyl group is a meta director", "chlorine deactivates that site by resonance", "it does, as the major product"], "a": 0, "why": "Rule 3.", "part": "p5"}
+ ],
+ "slides": [
+  {"title": "Two effects", "body": "A substituent changes the ring's {{reactivity}} and the {{orientation}} of the next substitution.", "say": "A substituent on the ring affects both how fast and where the next group goes."},
+  {"title": "Three classes", "body": "o,p-directing activators; o,p-directing {{deactivators}} (the halogens); {{meta}}-directing deactivators.", "say": "There are three classes, and no meta-directing activators."},
+  {"title": "Two mechanisms", "body": "{{Inductive}} effects act through σ bonds; {{resonance}} effects act through π bonds.", "say": "Inductive effects come from electronegativity; resonance effects come from p-orbital overlap."},
+  {"title": "Who wins?", "body": "–OH, –NH₂: {{resonance}} donation wins → activator. Halogens: {{inductive}} withdrawal wins → deactivator.", "say": "For oxygen and nitrogen, resonance wins. For halogens, induction wins."},
+  {"title": "Ortho/para", "body": "Only o and p attack put the + on the group's carbon: {{tertiary}} for alkyl, a 4th form for a lone pair.", "say": "Ortho and para intermediates get extra stabilization from the group."},
+  {"title": "Meta", "body": "A {{δ+|delta+}} atom on the ring makes the o and p intermediates unfavorable, so meta wins.", "say": "Meta directors have a positively polarized atom attached to the ring."},
+  {"title": "Two groups", "body": "Reinforce → easy. Oppose → the stronger {{activator}} wins. Never {{between}} two meta groups.", "say": "Three rules for disubstituted rings."},
+  {"title": "Rates", "body": "Nitration rates: phenol {{1000}}, benzene 1, chlorobenzene 0.033, nitrobenzene 6 × 10⁻⁸.", "say": "Phenol nitrates a thousand times faster than benzene."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "I memorized the list, but I don't see why OH is ortho/para and CHO is meta."},
+  {"who": "T", "text": "Draw the carbocation intermediate for each position. For ortho and para attack, one resonance form puts the plus charge on the carbon that carries the group."},
+  {"who": "S", "text": "And for OH that's good?"},
+  {"who": "T", "text": "Very good. Oxygen's lone pair can share the charge, giving a fourth resonance form. Meta attack never gets that form."},
+  {"who": "S", "text": "And CHO?"},
+  {"who": "T", "text": "Same form, opposite result. The carbonyl carbon is already slightly positive, so putting a plus charge right next to it is bad. Meta avoids it."},
+  {"who": "S", "text": "Then why are halogens ortho/para but slow?"},
+  {"who": "T", "text": "Two effects. Their electronegativity pulls electrons through the sigma bond, which slows everything down. But their lone pairs still help the ortho and para intermediates a little, so that's where they direct."},
+  {"who": "S", "text": "What about rings with two groups?"},
+  {"who": "T", "text": "Let each group vote. If they agree, done. If not, the stronger activator wins. And nothing goes between two groups that are meta to each other: too crowded."}
+ ],
+ "mindmap": {"label": "Substituent effects", "part": "p1", "children": [
+  {"label": "Reactivity", "part": "p1", "children": [{"label": "Activators donate e⁻", "part": "p2"}, {"label": "Deactivators withdraw e⁻", "part": "p2"}, {"label": "OH 1000×, NO₂ 6 × 10⁻⁸", "part": "p1"}]},
+  {"label": "Two mechanisms", "part": "p2", "children": [{"label": "Inductive: σ", "part": "p2"}, {"label": "Resonance: π", "part": "p2"}, {"label": "Halogens: induction wins", "part": "p2"}]},
+  {"label": "Orientation", "part": "p3", "children": [{"label": "Alkyl: tertiary cation", "part": "p3"}, {"label": "OH, NH₂, X: 4th form", "part": "p3"}, {"label": "δ+ groups: meta", "part": "p4"}]},
+  {"label": "Two groups", "part": "p5", "children": [{"label": "Reinforce", "part": "p5"}, {"label": "Stronger activator wins", "part": "p5"}, {"label": "Not between meta groups", "part": "p5"}]}
+ ]}
+}
