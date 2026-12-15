@@ -22,6 +22,7 @@ is negative when that site of C6H5Y is easier to attack than benzene
 (activated) and positive when harder (deactivated). Electronic energies only
 (no zero-point or thermal corrections), single gas-phase molecules.
 Each structure goes to OUT/<key>.json; finished ones are skipped on a rerun.
+Energies in water (IEF-PCM) come from solvent.py; export.py packages both.
 Run in an environment with pyscf, geometric, scikit-image and rdkit.
 """
 import base64, json, os, sys, time

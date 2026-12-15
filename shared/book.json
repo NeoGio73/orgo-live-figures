@@ -24,7 +24,8 @@
      "path": "ch10/grignard-polarity",
      "title": "From electrophile to nucleophile: CH₃I and CH₃MgI"
     }
-   ]
+   ],
+   "short": "Organohalides"
   },
   {
    "n": 12,
@@ -46,7 +47,8 @@
      "path": "ch12/ir-vibrations",
      "title": "Molecular vibrations and IR spectra, computed"
     }
-   ]
+   ],
+   "short": "Mass spec and IR"
   },
   {
    "n": 13,
@@ -73,7 +75,8 @@
      "path": "ch13/ring-flip",
      "title": "The cyclohexane ring flip, computed"
     }
-   ]
+   ],
+   "short": "NMR"
   },
   {
    "n": 14,
@@ -112,7 +115,8 @@
      "path": "ch14/uv-spectra",
      "title": "UV spectra, computed"
     }
-   ]
+   ],
+   "short": "Conjugated compounds"
   },
   {
    "n": 15,
@@ -147,7 +151,8 @@
      "path": "ch15/hydrogenation",
      "title": "Heats of hydrogenation, computed"
     }
-   ]
+   ],
+   "short": "Benzene and aromaticity"
   },
   {
    "n": 16,
@@ -174,7 +179,8 @@
      "path": "ch16/directing-effects",
      "title": "Directing effects, computed: arenium ions of substituted benzenes"
     }
-   ]
+   ],
+   "short": "Aromatic substitution"
   }
  ]
 }

@@ -3,105 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Organic Chemistry Live Figures — Contents</title>
+<title>Organic Chemistry, Computed — Live Figures and Study Pages</title>
+<meta name="description" content="Computed 3D figures and adapted study pages for McMurry's Organic Chemistry (OpenStax).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #f3f6f7; --panel: #ffffff; --ink: #17232a; --muted: #55676f; --line: #d3dce0; --accent: #0d6e77;
-  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --font-read: "IBM Plex Serif", Georgia, serif; }
+:root {
+  --bg: #f3f6f7; --panel: #ffffff; --stage: #e8eef0; --ink: #17232a; --muted: #55676f; --line: #d3dce0;
+  --accent: #0d6e77; --accent-ink: #ffffff; --neg: #c72921; --pos: #2154cc;
+  --atom-c: #38444a; --atom-h: #fbfcfc; --bond: #8d9aa0;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --font-read: "IBM Plex Serif", Georgia, serif;
+}
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #11181c; --panel: #182126; --ink: #e3eaed; --muted: #9db0b8; --line: #2c3a41; --accent: #4fb6bf; }
+  :root { --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7; --line: #293840;
+    --accent: #5ec6ce; --accent-ink: #062a2e; --neg: #ef6a5f; --pos: #7aa2ff; --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73; }
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--font-ui); }
-main { max-width: 860px; margin: 0 auto; padding: 28px 18px 40px; }
-h1 { font-size: 26px; font-weight: 600; margin: 0 0 4px; }
-.lede { font-family: var(--font-read); font-size: 16px; color: var(--ink); margin: 0 0 6px; max-width: 70ch; }
-.small { font-size: 13px; color: var(--muted); margin: 0 0 22px; max-width: 80ch; }
-.small a, a { color: var(--accent); }
-.ch { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 8px; margin: 0 0 14px; }
-.ch h2 { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
-.ch h2 .num { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.ch h3 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 10px 0 4px; }
-ul { list-style: none; margin: 0 0 6px; padding: 0; }
-li { padding: 4px 0; }
-li a { text-decoration: none; }
-li a:hover, li a:focus-visible { text-decoration: underline; }
-.sec { display: inline-block; min-width: 6.5em; font-variant-numeric: tabular-nums; color: var(--muted); }
-li.seen a::after { content: " ✓"; color: var(--muted); font-size: 12px; }
-footer { font-size: 12.5px; color: var(--muted); margin-top: 22px; max-width: 90ch; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--font-ui); }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* hero: the computed molecule is the one loud thing on the page */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; padding-top: 44px; padding-bottom: 36px; }
+.hero h1 { font: 300 clamp(40px, 6vw, 68px)/1.02 var(--font-read); letter-spacing: -0.015em; margin: 0 0 22px; }
+.hero .lede { font: 400 18px/1.6 var(--font-read); margin: 0 0 26px; max-width: 34em; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.go a.primary { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 500; padding: 11px 18px; border-radius: 8px; }
+.go a.primary:hover { filter: brightness(1.08); }
+.go .then { font-size: 14px; color: var(--muted); }
+.mol { position: relative; aspect-ratio: 1 / 0.86; }
+.mol canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.mol canvas:active { cursor: grabbing; }
+.mol .atomlabel { display: none; }
+.molcap { font-size: 13px; color: var(--muted); margin: 10px auto 0; max-width: 30em; text-align: center; }
+.molcap .r { color: var(--neg); font-weight: 600; } .molcap .b { color: var(--pos); font-weight: 600; }
+
+/* chapter jump bar */
+.jump { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.jump ol { list-style: none; display: flex; gap: 4px; margin: 0; padding: 8px 0; overflow-x: auto; }
+.jump a { display: block; text-decoration: none; color: var(--ink); padding: 6px 12px; border-radius: 6px; white-space: nowrap; font-size: 14px; }
+.jump a:hover { background: var(--panel); }
+.jump a b { font-weight: 600; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.jump a span { color: var(--muted); }
+
+/* chapters */
+.ch { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 0 28px; padding: 40px 0 34px; border-bottom: 1px solid var(--line); scroll-margin-top: 56px; }
+.ch:last-of-type { border-bottom: 0; }
+.ch .n { font: 300 88px/0.9 var(--font-read); color: var(--accent); font-variant-numeric: lining-nums; }
+.ch h2 { font: 400 26px/1.2 var(--font-read); margin: 4px 0 18px; max-width: 30em; }
+.ch h3 { font-size: 14px; font-weight: 600; margin: 0 0 10px; }
+.figs { list-style: none; margin: 0 0 26px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 16px; }
+.figs a { display: block; text-decoration: none; color: var(--ink); }
+.figs img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--stage); }
+.figs a:hover img { border-color: var(--accent); }
+.figs a:hover .t { color: var(--accent); }
+.figs .t { display: block; font-size: 13.5px; line-height: 1.4; margin-top: 7px; }
+.pages { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pages li { border-bottom: 1px solid var(--line); }
+.pages a { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 2px; text-decoration: none; color: var(--ink); }
+.pages a:hover .t { color: var(--accent); text-decoration: underline; }
+.pages .sec { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; }
+.pages .t { font: 400 16.5px/1.4 var(--font-read); }
+.seen-mark { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.figs .seen-mark { display: inline; margin-left: 6px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+footer { font-size: 12.5px; color: var(--muted); padding: 28px 0 44px; border-top: 1px solid var(--line); }
+footer p { max-width: 90ch; margin: 0 0 8px; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; gap: 18px; padding-top: 28px; }
+  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .mol { max-width: 420px; width: 100%; margin: 0 auto; }
+  .ch { grid-template-columns: 1fr; padding-top: 30px; }
+  .ch .n { font-size: 56px; margin-bottom: 4px; }
+  .pages a { grid-template-columns: 6em minmax(0, 1fr); }
+  .pages .seen-mark { grid-column: 2; }
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>Organic Chemistry Live Figures</h1>
-  <p class="lede">Interactive companions to John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax): computed 3D figures, and adapted section pages you can study your way.</p>
-  <p class="small">The figures are computed, not drawn: shapes and numbers come from quantum-chemical calculations. The textbook itself is free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org</a>. A ✓ marks pages you have opened on this device. More chapters are being added.</p>
-<section class="ch" aria-labelledby="ch10"><h2 id="ch10"><span class="num">Chapter 10</span> Organohalides</h2>
-<h3>Study it your way: adapted sections</h3><ul class="pages">
-<li data-path="ch10/learn-10-4"><a href="ch10/learn-10-4/"><span class="sec">10.4</span> Stability of the Allyl Radical</a></li>
-</ul><h3>Live figures</h3><ul class="figs">
-<li data-path="ch10/halomethanes"><a href="ch10/halomethanes/">The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br and CH₃I</a></li>
-<li data-path="ch10/allyl-radical"><a href="ch10/allyl-radical/">The allyl radical: resonance, p orbitals, π orbitals, spin density</a></li>
-<li data-path="ch10/grignard-polarity"><a href="ch10/grignard-polarity/">From electrophile to nucleophile: CH₃I and CH₃MgI</a></li>
-</ul></section>
-<section class="ch" aria-labelledby="ch12"><h2 id="ch12"><span class="num">Chapter 12</span> Structure Determination: Mass Spectrometry and Infrared Spectroscopy</h2>
-<h3>Study it your way: adapted sections</h3><ul class="pages">
-<li data-path="ch12/learn-12-ms"><a href="ch12/learn-12-ms/"><span class="sec">12.1–12.4</span> Mass Spectrometry</a></li>
-<li data-path="ch12/learn-12-ir"><a href="ch12/learn-12-ir/"><span class="sec">12.5–12.8</span> Infrared Spectroscopy</a></li>
-</ul><h3>Live figures</h3><ul class="figs">
-<li data-path="ch12/ir-vibrations"><a href="ch12/ir-vibrations/">Molecular vibrations and IR spectra, computed</a></li>
-</ul></section>
-<section class="ch" aria-labelledby="ch13"><h2 id="ch13"><span class="num">Chapter 13</span> Structure Determination: Nuclear Magnetic Resonance Spectroscopy</h2>
-<h3>Study it your way: adapted sections</h3><ul class="pages">
-<li data-path="ch13/learn-13-basics"><a href="ch13/learn-13-basics/"><span class="sec">13.1–13.3</span> NMR Basics</a></li>
-<li data-path="ch13/learn-13-1h"><a href="ch13/learn-13-1h/"><span class="sec">13.4–13.9</span> ¹H NMR Spectroscopy</a></li>
-<li data-path="ch13/learn-13-13c"><a href="ch13/learn-13-13c/"><span class="sec">13.10–13.13</span> ¹³C NMR Spectroscopy</a></li>
-</ul><h3>Live figures</h3><ul class="figs">
-<li data-path="ch13/ring-flip"><a href="ch13/ring-flip/">The cyclohexane ring flip, computed</a></li>
-</ul></section>
-<section class="ch" aria-labelledby="ch14"><h2 id="ch14"><span class="num">Chapter 14</span> Conjugated Compounds and Ultraviolet Spectroscopy</h2>
-<h3>Study it your way: adapted sections</h3><ul class="pages">
-<li data-path="ch14/learn-14-dienes"><a href="ch14/learn-14-dienes/"><span class="sec">14.1–14.3</span> Conjugated Dienes</a></li>
-<li data-path="ch14/learn-14-diels-alder"><a href="ch14/learn-14-diels-alder/"><span class="sec">14.4–14.6</span> The Diels–Alder Reaction</a></li>
-<li data-path="ch14/learn-14-uv"><a href="ch14/learn-14-uv/"><span class="sec">14.7–14.9</span> UV Spectroscopy and Color</a></li>
-</ul><h3>Live figures</h3><ul class="figs">
-<li data-path="ch14/conjugated-pi"><a href="ch14/conjugated-pi/">Conjugated π systems, computed</a></li>
-<li data-path="ch14/charge-maps"><a href="ch14/charge-maps/">Charge maps of conjugated compounds, computed</a></li>
-<li data-path="ch14/diels-alder-ts"><a href="ch14/diels-alder-ts/">Reaction paths: the Diels–Alder transition state, computed</a></li>
-<li data-path="ch14/uv-spectra"><a href="ch14/uv-spectra/">UV spectra, computed</a></li>
-</ul></section>
-<section class="ch" aria-labelledby="ch15"><h2 id="ch15"><span class="num">Chapter 15</span> Benzene and Aromaticity</h2>
-<h3>Study it your way: adapted sections</h3><ul class="pages">
-<li data-path="ch15/learn-15-benzene"><a href="ch15/learn-15-benzene/"><span class="sec">15.1–15.2</span> Naming Aromatic Compounds and the Stability of Benzene</a></li>
-<li data-path="ch15/learn-15-aromaticity"><a href="ch15/learn-15-aromaticity/"><span class="sec">15.3–15.5</span> Aromaticity, Aromatic Ions and Heterocycles</a></li>
-<li data-path="ch15/learn-15-polycyclic"><a href="ch15/learn-15-polycyclic/"><span class="sec">15.6–15.7</span> Polycyclic Aromatics and Spectroscopy</a></li>
-</ul><h3>Live figures</h3><ul class="figs">
-<li data-path="ch15/aromatic-pi"><a href="ch15/aromatic-pi/">Aromatic π orbitals, computed</a></li>
-<li data-path="ch15/charge-maps"><a href="ch15/charge-maps/">Charge maps of aromatic compounds, computed</a></li>
-<li data-path="ch15/hydrogenation"><a href="ch15/hydrogenation/">Heats of hydrogenation, computed</a></li>
-</ul></section>
-<section class="ch" aria-labelledby="ch16"><h2 id="ch16"><span class="num">Chapter 16</span> Chemistry of Benzene: Electrophilic Aromatic Substitution</h2>
-<h3>Study it your way: adapted sections</h3><ul class="pages">
-<li data-path="ch16/learn-16-eas"><a href="ch16/learn-16-eas/"><span class="sec">16.1–16.3</span> Electrophilic Aromatic Substitution</a></li>
-<li data-path="ch16/learn-16-effects"><a href="ch16/learn-16-effects/"><span class="sec">16.4–16.5</span> Substituent Effects</a></li>
-<li data-path="ch16/learn-16-more"><a href="ch16/learn-16-more/"><span class="sec">16.6–16.10</span> Nucleophilic Substitution, Benzyne, Oxidation, Reduction and Synthesis</a></li>
-</ul><h3>Live figures</h3><ul class="figs">
-<li data-path="ch16/directing-effects"><a href="ch16/directing-effects/">Directing effects, computed: arenium ions of substituted benzenes</a></li>
-</ul></section>
-  <footer>
-    <p>Maintained by John Picione, Daytona State College. Figures and text are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; code is MIT-licensed. The adapted section pages contain text adapted from <i>Organic Chemistry: A Tenth Edition</i>, © OpenStax (Rice University), CC BY-NC-SA 4.0. Not affiliated with or endorsed by OpenStax. Source and details: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
-  </footer>
+<header class="wrap hero">
+  <div>
+    <h1>Organic chemistry, computed</h1>
+    <p class="lede">Live 3D figures and study-your-way pages for John McMurry’s <i>Organic Chemistry</i> (OpenStax), Chapters 10–16. The molecules on these pages were calculated, not drawn. Try turning the one on this page.</p>
+    <div class="go" id="go"><a class="primary" id="golink" href="#ch10">Start with Chapter 10</a><span class="then" id="gothen"></span></div>
+  </div>
+  <figure style="margin:0">
+    <div class="mol" id="mol"><canvas id="hero" role="img" aria-label="Benzene with its computed charge map. Drag to turn it."></canvas></div>
+    <figcaption class="molcap">Benzene’s computed charge map: the faces of the ring are <span class="r">electron-rich</span>, the hydrogens around the rim <span class="b">electron-poor</span>. <a href="ch16/directing-effects/?view=H">See it beside its arenium ion</a>.</figcaption>
+  </figure>
+</header>
+
+<nav class="jump" aria-label="Chapters"><div class="wrap"><ol>
+<li><a href="#ch10"><b>10</b><span>Organohalides</span></a></li>
+<li><a href="#ch12"><b>12</b><span>Mass spec and IR</span></a></li>
+<li><a href="#ch13"><b>13</b><span>NMR</span></a></li>
+<li><a href="#ch14"><b>14</b><span>Conjugated compounds</span></a></li>
+<li><a href="#ch15"><b>15</b><span>Benzene and aromaticity</span></a></li>
+<li><a href="#ch16"><b>16</b><span>Aromatic substitution</span></a></li>
+</ol></div></nav>
+
+<main class="wrap">
+<section class="ch" id="ch10" aria-labelledby="h10"><div class="n" aria-hidden="true">10</div><div>
+<h2 id="h10"><span class="visually-hidden">Chapter 10: </span>Organohalides</h2>
+<h3>Live figures</h3><ul class="figs">
+<li data-path="ch10/halomethanes"><a href="ch10/halomethanes/"><img src="shared/thumbs/ch10-halomethanes.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br and CH₃I</span></a></li>
+<li data-path="ch10/allyl-radical"><a href="ch10/allyl-radical/"><img src="shared/thumbs/ch10-allyl-radical.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">The allyl radical: resonance, p orbitals, π orbitals, spin density</span></a></li>
+<li data-path="ch10/grignard-polarity"><a href="ch10/grignard-polarity/"><img src="shared/thumbs/ch10-grignard-polarity.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">From electrophile to nucleophile: CH₃I and CH₃MgI</span></a></li>
+</ul>
+<h3>Study pages, adapted from the textbook</h3><ul class="pages">
+<li data-path="ch10/learn-10-4"><a href="ch10/learn-10-4/"><span class="sec">10.4</span><span class="t">Stability of the Allyl Radical</span></a></li>
+</ul>
+</div></section>
+<section class="ch" id="ch12" aria-labelledby="h12"><div class="n" aria-hidden="true">12</div><div>
+<h2 id="h12"><span class="visually-hidden">Chapter 12: </span>Structure Determination: Mass Spectrometry and Infrared Spectroscopy</h2>
+<h3>Live figures</h3><ul class="figs">
+<li data-path="ch12/ir-vibrations"><a href="ch12/ir-vibrations/"><img src="shared/thumbs/ch12-ir-vibrations.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">Molecular vibrations and IR spectra, computed</span></a></li>
+</ul>
+<h3>Study pages, adapted from the textbook</h3><ul class="pages">
+<li data-path="ch12/learn-12-ms"><a href="ch12/learn-12-ms/"><span class="sec">12.1–12.4</span><span class="t">Mass Spectrometry</span></a></li>
+<li data-path="ch12/learn-12-ir"><a href="ch12/learn-12-ir/"><span class="sec">12.5–12.8</span><span class="t">Infrared Spectroscopy</span></a></li>
+</ul>
+</div></section>
+<section class="ch" id="ch13" aria-labelledby="h13"><div class="n" aria-hidden="true">13</div><div>
+<h2 id="h13"><span class="visually-hidden">Chapter 13: </span>Structure Determination: Nuclear Magnetic Resonance Spectroscopy</h2>
+<h3>Live figures</h3><ul class="figs">
+<li data-path="ch13/ring-flip"><a href="ch13/ring-flip/"><img src="shared/thumbs/ch13-ring-flip.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">The cyclohexane ring flip, computed</span></a></li>
+</ul>
+<h3>Study pages, adapted from the textbook</h3><ul class="pages">
+<li data-path="ch13/learn-13-basics"><a href="ch13/learn-13-basics/"><span class="sec">13.1–13.3</span><span class="t">NMR Basics</span></a></li>
+<li data-path="ch13/learn-13-1h"><a href="ch13/learn-13-1h/"><span class="sec">13.4–13.9</span><span class="t">¹H NMR Spectroscopy</span></a></li>
+<li data-path="ch13/learn-13-13c"><a href="ch13/learn-13-13c/"><span class="sec">13.10–13.13</span><span class="t">¹³C NMR Spectroscopy</span></a></li>
+</ul>
+</div></section>
+<section class="ch" id="ch14" aria-labelledby="h14"><div class="n" aria-hidden="true">14</div><div>
+<h2 id="h14"><span class="visually-hidden">Chapter 14: </span>Conjugated Compounds and Ultraviolet Spectroscopy</h2>
+<h3>Live figures</h3><ul class="figs">
+<li data-path="ch14/conjugated-pi"><a href="ch14/conjugated-pi/"><img src="shared/thumbs/ch14-conjugated-pi.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">Conjugated π systems, computed</span></a></li>
+<li data-path="ch14/charge-maps"><a href="ch14/charge-maps/"><img src="shared/thumbs/ch14-charge-maps.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">Charge maps of conjugated compounds, computed</span></a></li>
+<li data-path="ch14/diels-alder-ts"><a href="ch14/diels-alder-ts/"><img src="shared/thumbs/ch14-diels-alder-ts.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">Reaction paths: the Diels–Alder transition state, computed</span></a></li>
+<li data-path="ch14/uv-spectra"><a href="ch14/uv-spectra/"><img src="shared/thumbs/ch14-uv-spectra.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">UV spectra, computed</span></a></li>
+</ul>
+<h3>Study pages, adapted from the textbook</h3><ul class="pages">
+<li data-path="ch14/learn-14-dienes"><a href="ch14/learn-14-dienes/"><span class="sec">14.1–14.3</span><span class="t">Conjugated Dienes</span></a></li>
+<li data-path="ch14/learn-14-diels-alder"><a href="ch14/learn-14-diels-alder/"><span class="sec">14.4–14.6</span><span class="t">The Diels–Alder Reaction</span></a></li>
+<li data-path="ch14/learn-14-uv"><a href="ch14/learn-14-uv/"><span class="sec">14.7–14.9</span><span class="t">UV Spectroscopy and Color</span></a></li>
+</ul>
+</div></section>
+<section class="ch" id="ch15" aria-labelledby="h15"><div class="n" aria-hidden="true">15</div><div>
+<h2 id="h15"><span class="visually-hidden">Chapter 15: </span>Benzene and Aromaticity</h2>
+<h3>Live figures</h3><ul class="figs">
+<li data-path="ch15/aromatic-pi"><a href="ch15/aromatic-pi/"><img src="shared/thumbs/ch15-aromatic-pi.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">Aromatic π orbitals, computed</span></a></li>
+<li data-path="ch15/charge-maps"><a href="ch15/charge-maps/"><img src="shared/thumbs/ch15-charge-maps.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">Charge maps of aromatic compounds, computed</span></a></li>
+<li data-path="ch15/hydrogenation"><a href="ch15/hydrogenation/"><img src="shared/thumbs/ch15-hydrogenation.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">Heats of hydrogenation, computed</span></a></li>
+</ul>
+<h3>Study pages, adapted from the textbook</h3><ul class="pages">
+<li data-path="ch15/learn-15-benzene"><a href="ch15/learn-15-benzene/"><span class="sec">15.1–15.2</span><span class="t">Naming Aromatic Compounds and the Stability of Benzene</span></a></li>
+<li data-path="ch15/learn-15-aromaticity"><a href="ch15/learn-15-aromaticity/"><span class="sec">15.3–15.5</span><span class="t">Aromaticity, Aromatic Ions and Heterocycles</span></a></li>
+<li data-path="ch15/learn-15-polycyclic"><a href="ch15/learn-15-polycyclic/"><span class="sec">15.6–15.7</span><span class="t">Polycyclic Aromatics and Spectroscopy</span></a></li>
+</ul>
+</div></section>
+<section class="ch" id="ch16" aria-labelledby="h16"><div class="n" aria-hidden="true">16</div><div>
+<h2 id="h16"><span class="visually-hidden">Chapter 16: </span>Chemistry of Benzene: Electrophilic Aromatic Substitution</h2>
+<h3>Live figures</h3><ul class="figs">
+<li data-path="ch16/directing-effects"><a href="ch16/directing-effects/"><img src="shared/thumbs/ch16-directing-effects.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">Directing effects, computed: arenium ions of substituted benzenes</span></a></li>
+</ul>
+<h3>Study pages, adapted from the textbook</h3><ul class="pages">
+<li data-path="ch16/learn-16-eas"><a href="ch16/learn-16-eas/"><span class="sec">16.1–16.3</span><span class="t">Electrophilic Aromatic Substitution</span></a></li>
+<li data-path="ch16/learn-16-effects"><a href="ch16/learn-16-effects/"><span class="sec">16.4–16.5</span><span class="t">Substituent Effects</span></a></li>
+<li data-path="ch16/learn-16-more"><a href="ch16/learn-16-more/"><span class="sec">16.6–16.10</span><span class="t">Nucleophilic Substitution, Benzyne, Oxidation, Reduction and Synthesis</span></a></li>
+</ul>
+</div></section>
 </main>
+
+<footer class="wrap">
+  <p>The textbook is free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org</a>. Figures are computed with quantum chemistry (each figure says how). A ✓ marks pages you have opened on this device. More chapters are on the way.</p>
+  <p>Maintained by John Picione, Daytona State College. Figures and text are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; code is MIT-licensed. The adapted section pages contain text adapted from <i>Organic Chemistry: A Tenth Edition</i>, © OpenStax (Rice University), CC BY-NC-SA 4.0. Not affiliated with or endorsed by OpenStax. Source and details: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+</footer>
+
 <script>
+var TITLES = {"ch10/halomethanes": "Chapter 10: The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br and CH₃I", "ch10/allyl-radical": "Chapter 10: The allyl radical: resonance, p orbitals, π orbitals, spin density", "ch10/grignard-polarity": "Chapter 10: From electrophile to nucleophile: CH₃I and CH₃MgI", "ch10/learn-10-4": "Section 10.4: Stability of the Allyl Radical", "ch12/ir-vibrations": "Chapter 12: Molecular vibrations and IR spectra, computed", "ch12/learn-12-ms": "Section 12.1–12.4: Mass Spectrometry", "ch12/learn-12-ir": "Section 12.5–12.8: Infrared Spectroscopy", "ch13/ring-flip": "Chapter 13: The cyclohexane ring flip, computed", "ch13/learn-13-basics": "Section 13.1–13.3: NMR Basics", "ch13/learn-13-1h": "Section 13.4–13.9: ¹H NMR Spectroscopy", "ch13/learn-13-13c": "Section 13.10–13.13: ¹³C NMR Spectroscopy", "ch14/conjugated-pi": "Chapter 14: Conjugated π systems, computed", "ch14/charge-maps": "Chapter 14: Charge maps of conjugated compounds, computed", "ch14/diels-alder-ts": "Chapter 14: Reaction paths: the Diels–Alder transition state, computed", "ch14/uv-spectra": "Chapter 14: UV spectra, computed", "ch14/learn-14-dienes": "Section 14.1–14.3: Conjugated Dienes", "ch14/learn-14-diels-alder": "Section 14.4–14.6: The Diels–Alder Reaction", "ch14/learn-14-uv": "Section 14.7–14.9: UV Spectroscopy and Color", "ch15/aromatic-pi": "Chapter 15: Aromatic π orbitals, computed", "ch15/charge-maps": "Chapter 15: Charge maps of aromatic compounds, computed", "ch15/hydrogenation": "Chapter 15: Heats of hydrogenation, computed", "ch15/learn-15-benzene": "Section 15.1–15.2: Naming Aromatic Compounds and the Stability of Benzene", "ch15/learn-15-aromaticity": "Section 15.3–15.5: Aromaticity, Aromatic Ions and Heterocycles", "ch15/learn-15-polycyclic": "Section 15.6–15.7: Polycyclic Aromatics and Spectroscopy", "ch16/directing-effects": "Chapter 16: Directing effects, computed: arenium ions of substituted benzenes", "ch16/learn-16-eas": "Section 16.1–16.3: Electrophilic Aromatic Substitution", "ch16/learn-16-effects": "Section 16.4–16.5: Substituent Effects", "ch16/learn-16-more": "Section 16.6–16.10: Nucleophilic Substitution, Benzyne, Oxidation, Reduction and Synthesis"};
 (function () {
   try {
-    var seen = JSON.parse(localStorage.getItem("ly-visited") || "[]");
-    Array.prototype.forEach.call(document.querySelectorAll("li[data-path]"), function (li) {
-      if (seen.indexOf(li.getAttribute("data-path")) >= 0) { li.className = "seen"; li.querySelector("a").setAttribute("aria-description", "opened before"); }
+    var seen = JSON.parse(localStorage.getItem("ly-visited") || "[]"), last = localStorage.getItem("ly-last");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-path]"), function (li) {
+      if (seen.indexOf(li.getAttribute("data-path")) >= 0) {
+        var m = document.createElement("span"); m.className = "seen-mark"; m.textContent = "✓ opened";
+        (li.querySelector(".t") || li.querySelector("a")).insertAdjacentElement("afterend", m);
+      }
     });
+    if (last && TITLES[last]) {
+      var a = document.getElementById("golink");
+      a.href = last + "/"; a.textContent = "Pick up where you left off";
+      document.getElementById("gothen").textContent = TITLES[last];
+    }
   } catch (e) {}
+})();
+</script>
+<script src="shared/hero.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="shared/viewer.js"></script>
+<script>
+(function () {
+  var H = window.HERO, box = document.getElementById("mol");
+  if (!H || !window.LiveFigure || !window.THREE) { box.style.display = "none"; return; }
+  var st = LiveFigure.stage({ stage: box, canvas: document.getElementById("hero"), home: [0, -9.4, 12.6], target: [0, 0, 0], fov: 32, fovNarrow: 32 });
+  if (!st) { box.style.display = "none"; return; }
+  st.onTheme(function () { st.renderer.setClearColor(new THREE.Color(LiveFigure.css("--bg")), 1); });
+  st.scene.add(st.molecule(H.atoms, H.bonds));
+  var mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, transparent: true, opacity: 0.82 });
+  var surf = new THREE.Mesh(LiveFigure.surface(H.surface, H.range), mat); surf.renderOrder = 2; st.scene.add(surf);
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  st.controls.autoRotate = !still; st.controls.autoRotateSpeed = 0.9;
+  st.controls.addEventListener("start", function () { st.controls.autoRotate = false; });
 })();
 </script>
 </body>

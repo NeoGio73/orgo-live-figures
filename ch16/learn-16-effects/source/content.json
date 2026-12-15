@@ -61,7 +61,7 @@
    },
    "visual": [
     {"type": "effects"},
-    {"type": "figure", "url": "../directing-effects/index.html", "param": "view", "view": "maps", "title": "charge maps of substituted benzenes, computed", "caption": "Figure 16.13 computed: charge maps of benzaldehyde, chlorobenzene, benzene and phenol on one color scale (B3LYP/6-31G*). Compare the color over each ring."}
+    {"type": "figure", "url": "../directing-effects/index.html", "param": "view", "view": "maps", "title": "charge maps of substituted benzenes, computed", "caption": "Figure 16.13 computed: charge maps of benzaldehyde, chlorobenzene, benzene and phenol on one color scale (B3LYP/6-31G*). Compare the color over each ring: benzaldehyde and chlorobenzene are clearly less electron-rich than benzene. For phenol the computed map differs less from benzene than the book's does; the panel beside the figure explains why."}
    ],
    "check": {
     "q": "Why is chlorobenzene less reactive than benzene, even though chlorine has lone pairs?",

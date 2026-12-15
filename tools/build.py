@@ -52,15 +52,30 @@ for tpl in sorted(root.glob('ch*/*/source/figure.template.html')):
 # the Contents page
 contents = (root / 'tools' / 'contents.template.html').read_text()
 e = htmlmod.escape
-rows = []
+rows, jump, titles = [], [], {}
 for c in book['chapters']:
-    rows.append(f'<section class="ch" aria-labelledby="ch{c["n"]}"><h2 id="ch{c["n"]}"><span class="num">Chapter {c["n"]}</span> {e(c["title"])}</h2>')
-    rows.append('<h3>Study it your way: adapted sections</h3><ul class="pages">')
-    for pg in c['pages']:
-        rows.append(f'<li data-path="{pg["path"]}"><a href="{pg["path"]}/"><span class="sec">{e(pg["sections"])}</span> {e(pg["title"])}</a></li>')
-    rows.append('</ul><h3>Live figures</h3><ul class="figs">')
-    for f in c['figures']:
-        rows.append(f'<li data-path="{f["path"]}"><a href="{f["path"]}/">{e(f["title"])}</a></li>')
-    rows.append('</ul></section>')
-(root / 'index.html').write_text(contents.replace('<!--CHAPTERS-->', '\n'.join(rows)))
+    n = c['n']
+    jump.append(f'<li><a href="#ch{n}"><b>{n}</b><span>{e(c.get("short", c["title"]))}</span></a></li>')
+    rows.append(f'<section class="ch" id="ch{n}" aria-labelledby="h{n}"><div class="n" aria-hidden="true">{n}</div><div>')
+    rows.append(f'<h2 id="h{n}"><span class="visually-hidden">Chapter {n}: </span>{e(c["title"])}</h2>')
+    if c['figures']:
+        rows.append('<h3>Live figures</h3><ul class="figs">')
+        for f in c['figures']:
+            thumb = 'shared/thumbs/' + f['path'].replace('/', '-') + '.jpg'
+            img = f'<img src="{thumb}" alt="" loading="lazy" width="480" height="320">' if (root / thumb).exists() else ''
+            rows.append(f'<li data-path="{f["path"]}"><a href="{f["path"]}/">{img}<span class="t">{e(f["title"])}</span></a></li>')
+            titles[f['path']] = f'Chapter {n}: {f["title"]}'
+        rows.append('</ul>')
+    if c['pages']:
+        rows.append('<h3>Study pages, adapted from the textbook</h3><ul class="pages">')
+        for pg in c['pages']:
+            rows.append(f'<li data-path="{pg["path"]}"><a href="{pg["path"]}/"><span class="sec">{e(pg["sections"])}</span><span class="t">{e(pg["title"])}</span></a></li>')
+            titles[pg['path']] = f'Section {pg["sections"]}: {pg["title"]}'
+        rows.append('</ul>')
+    rows.append('</div></section>')
+ns = [c['n'] for c in book['chapters']]
+out = (contents.replace('<!--CHAPTERS-->', '\n'.join(rows)).replace('<!--JUMP-->', '\n'.join(jump))
+       .replace('<!--TITLES-->', json.dumps(titles, ensure_ascii=False)).replace('<!--FIRST-->', str(ns[0]))
+       .replace('<!--RANGE-->', f'{ns[0]}–{ns[-1]}'))
+(root / 'index.html').write_text(out)
 print('built index.html (Contents)')

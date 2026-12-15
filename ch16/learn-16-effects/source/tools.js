@@ -240,7 +240,7 @@
     AR.forEach(function (a) { var b = el("button", "chip", "–" + a.lab); b.setAttribute("data-y", a.k); b.addEventListener("click", function () { cur.y = a; go(); }); ins.appendChild(b); });
     [["o", "ortho attack"], ["m", "meta attack"], ["p", "para attack"]].forEach(function (s) { var b = el("button", "chip", s[1]); b.setAttribute("data-s", s[0]); b.addEventListener("click", function () { cur.site = s[0]; go(); }); ins2.appendChild(b); });
     box.appendChild(ins); box.appendChild(ins2); box.appendChild(row); box.appendChild(say); box.appendChild(comp); box.appendChild(note);
-    note.innerHTML = "The electrophile E has bonded to carbon 1 (top). Each resonance form puts the positive charge on carbon 2, 4 or 6. A charge circled in green is stabilized by the group on that carbon; one circled in red is destabilized. Computed energies: B3LYP/6-31G* protonation energies (H<span class=\"fc\">+</span> as the electrophile) relative to benzene; see the live figure.";
+    note.innerHTML = "The electrophile E has bonded to carbon 1 (top). Each resonance form puts the positive charge on carbon 2, 4 or 6. A charge circled in green is stabilized by the group on that carbon; one circled in red is destabilized. Computed energies: B3LYP/6-31G* protonation energies in water (IEF-PCM) (H<span class=\"fc\">+</span> as the electrophile) relative to benzene; see the live figure.";
     function go() {
       each(ins.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-y") === cur.y.k)); });
       each(ins2.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-s") === cur.site)); });
@@ -265,10 +265,11 @@
       if (C) {
         var vals = ["o", "m", "p"].map(function (s) { return [s, C.dE[s]]; });
         var min = Math.min.apply(null, vals.map(function (v) { return v[1]; }));
-        var h = '<p class="out"><b>Computed</b> (energy to protonate that site, relative to benzene; negative = easier than benzene): ' + vals.map(function (v) {
-          var txt = { o: "ortho", m: "meta", p: "para" }[v[0]] + " " + (v[1] > 0 ? "+" : "−") + Math.abs(v[1]).toFixed(0) + " kJ/mol";
+        var h = '<p class="out"><b>Computed</b> (energy to protonate that site in water, relative to benzene; negative = easier than benzene): ' + vals.map(function (v) {
+          var txt = { o: "ortho", m: "meta", p: "para" }[v[0]] + " " + (v[1] > 0 ? "+" : v[1] < 0 ? "−" : "") + Math.abs(v[1]) + " kJ/mol";
           return v[1] === min ? "<b>" + txt + "</b>" : txt;
-        }).join(", ") + ". Lowest: <b>" + { o: "ortho", m: "meta", p: "para" }[vals.filter(function (v) { return v[1] === min; })[0][0]] + "</b>.</p>";
+        }).join(", ") + ". Lowest: <b>" + vals.filter(function (v) { return v[1] === min; }).map(function (v) { return { o: "ortho", m: "meta", p: "para" }[v[0]]; }).join("</b> and <b>") + "</b>" + (vals.filter(function (v) { return v[1] === min; }).length > 1 ? " (a tie)" : "") + ".</p>";
+        if (y.kind !== "alkyl" && y.kind !== "lp" && C.dE.o - C.dE.m <= 6) h += '<p class="out">Ortho is close to meta here, and para is the hardest. Table 16.2 also shows a real amount of ortho product but very little para: these groups are sometimes called ortho, meta directors with a preference for meta (P. R. Rablen, <i>J. Org. Chem.</i> 2025).</p>';
         comp.innerHTML = h;
         var go3 = el("button", "goto", "Show this ion in the 3D figure");
         go3.addEventListener("click", function () { showInFigure(y.k + ":" + cur.site, "p3"); });

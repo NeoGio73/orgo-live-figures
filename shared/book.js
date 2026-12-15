@@ -15,6 +15,7 @@
   try {
     var seen = JSON.parse(localStorage.getItem("ly-visited") || "[]");
     if (seen.indexOf(HERE) < 0) { seen.push(HERE); localStorage.setItem("ly-visited", JSON.stringify(seen)); }
+    localStorage.setItem("ly-last", HERE);
   } catch (e) {}
 
   var css = ".bk-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:13.5px;padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line,#ddd)}" +

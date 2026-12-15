@@ -50,7 +50,7 @@ for k, s, n in [("toluene", "Cc1ccccc1", "toluene"),
                 ("benzene", "c1ccccc1", "benzene")]:
     OUT[k] = entry(s, n)
 
-summ = os.path.join(HERE, "..", "..", "directing-effects", "source", "dir_summary.json")
+summ = os.path.join(HERE, "dir_summary.json")   # written by ../../directing-effects/source/export.py
 if os.path.exists(summ):
     OUT["computed"] = json.load(open(summ))
     print("computed energies included")

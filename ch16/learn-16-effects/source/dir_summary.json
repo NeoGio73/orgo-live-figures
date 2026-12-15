@@ -1,0 +1,117 @@
+{
+ "method": "B3LYP/6-31G* (density fitting), H⁺ as the electrophile; electronic energies",
+ "groups": {
+  "CH3": {
+   "label": "–CH₃",
+   "parent": "toluene",
+   "dE": {
+    "o": -20,
+    "m": -6,
+    "p": -23
+   },
+   "dE_gas": {
+    "o": -29,
+    "m": -14,
+    "p": -34
+   }
+  },
+  "OH": {
+   "label": "–OH",
+   "parent": "phenol",
+   "dE": {
+    "o": -50,
+    "m": 5,
+    "p": -59
+   },
+   "dE_gas": {
+    "o": -57,
+    "m": -1,
+    "p": -67
+   }
+  },
+  "Cl": {
+   "label": "–Cl",
+   "parent": "chlorobenzene",
+   "dE": {
+    "o": 11,
+    "m": 27,
+    "p": 7
+   },
+   "dE_gas": {
+    "o": 6,
+    "m": 31,
+    "p": 0
+   }
+  },
+  "Br": {
+   "label": "–Br",
+   "parent": "bromobenzene",
+   "dE": {
+    "o": 14,
+    "m": 27,
+    "p": 10
+   },
+   "dE_gas": {
+    "o": 6,
+    "m": 29,
+    "p": 0
+   }
+  },
+  "CHO": {
+   "label": "–CHO",
+   "parent": "benzaldehyde",
+   "dE": {
+    "o": 31,
+    "m": 26,
+    "p": 38
+   },
+   "dE_gas": {
+    "o": 34,
+    "m": 35,
+    "p": 40
+   }
+  },
+  "CN": {
+   "label": "–CN",
+   "parent": "benzonitrile",
+   "dE": {
+    "o": 43,
+    "m": 43,
+    "p": 49
+   },
+   "dE_gas": {
+    "o": 54,
+    "m": 65,
+    "p": 56
+   }
+  },
+  "COOH": {
+   "label": "–COOH",
+   "parent": "benzoic acid",
+   "dE": {
+    "o": 30,
+    "m": 24,
+    "p": 35
+   },
+   "dE_gas": {
+    "o": 24,
+    "m": 22,
+    "p": 28
+   }
+  },
+  "NO2": {
+   "label": "–NO₂",
+   "parent": "nitrobenzene",
+   "dE": {
+    "o": 58,
+    "m": 50,
+    "p": 64
+   },
+   "dE_gas": {
+    "o": 75,
+    "m": 70,
+    "p": 80
+   }
+  }
+ }
+}
