@@ -48,8 +48,8 @@ license (see "License" below).
 | 15.3–15.5 Aromaticity, Aromatic Ions and Heterocycles | A Hückel ring-orbital (Frost circle) tool for rings of 3 to 8 atoms, an ion builder with every resonance form drawn, a heterocycle π-electron counter with lone pairs placed in the p orbital or the ring plane, Worked Example 15.1 step by step, the computed figure in place, and new-every-time practice | [ch15/learn-15-aromaticity](ch15/learn-15-aromaticity/) |
 | 15.6–15.7 Polycyclic Aromatics and Spectroscopy | Fused aromatics with naphthalene's three resonance forms enumerated by RDKit, a nitrogen counter for quinoline, isoquinoline, indole and purine with the biomolecules that contain them, schematic IR (substitution pattern) and UV spectra with photon energies in full units, a ring-current explorer, a simulated ¹H spectrum of p-bromotoluene, and new-every-time practice | [ch15/learn-15-polycyclic](ch15/learn-15-polycyclic/) |
 
-Once GitHub Pages is turned on for this repository, each figure has its own
-address, for example:
+The figures and pages are published with GitHub Pages, and each one has its
+own address, for example:
 
 ```
 https://neogio73.github.io/orgo-live-figures/ch10/allyl-radical/
