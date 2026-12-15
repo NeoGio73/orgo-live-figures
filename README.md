@@ -35,7 +35,8 @@ license (see "License" below).
 
 Each page's slides and professor–student conversation can be read aloud. Pages
 with recorded narration (Chapter 12 so far) play the recordings; the others
-use the browser's built-in voice. The recordings were made with Fish Audio
+use the browser's built-in voice. The recordings are not covered by the
+Creative Commons license (see "License"). They were made with Fish Audio
 (model s2.1-pro). The professor and the slides use the Wise Professor voice,
 and the student uses Luminous Expressive Female by Cheryl Gardner Coppe.
 
@@ -185,9 +186,10 @@ Copyright 2026 John Picione.
   `content.js` or `content.json`) are shared under the same license, as it
   requires. Each page carries the OpenStax attribution and a note of the
   changes made. The adapted text was written with the help of generative AI.
-  The recorded narration (each page's `audio` folder) reads this adapted text
-  in synthetic voices made with Fish Audio and is shared under the same
-  license. The voices themselves are not part of this license.
+  The recorded narration (each page's `audio` folder) is **not** covered by
+  this license. It reads the adapted text in synthetic voices made with Fish
+  Audio and is used under [Fish Audio's Terms of Use](https://fish.audio/terms).
+  The recordings are not shared for reuse outside these pages.
 
 For a use the license does not cover, such as including a figure in a
 commercial product, please ask the author through GitHub.
