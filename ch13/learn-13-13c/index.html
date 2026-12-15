@@ -369,6 +369,7 @@ footer.ly-credit a { color: var(--accent); }
       <button class="btn ghost" id="sshow">Show answers</button>
       <button class="btn ghost" id="ssay">&#9654; Narrate</button>
     </div>
+    <p class="bar note" id="sstat" role="status" aria-live="polite" style="margin:0;min-height:1.4em"></p>
     <p class="bar note" style="margin:0" id="snote">Fill in the blanks, then check. Narration uses your browser's built-in voice.</p>
   </section>
 
@@ -599,7 +600,8 @@ footer.ly-credit a { color: var(--accent); }
 <script id="audio-ok" type="application/json">{}</script>
 <script>
 /* When a figure is shown inside another page, tell that page how tall the figure is,
-   so the frame can fit it exactly. Harmless when the figure is opened by itself. */
+   so the frame can fit it exactly, and tell it once the figure has loaded and can
+   take "live-figure-view" messages. Harmless when the figure is opened by itself. */
 (function () {
   "use strict";
   if (window.parent === window) return;
@@ -609,7 +611,7 @@ footer.ly-credit a { color: var(--accent); }
     if (h && h !== last) { last = h; window.parent.postMessage({ type: "live-figure-height", height: h }, "*"); }
   }
   if (window.ResizeObserver) new ResizeObserver(post).observe(document.body);
-  window.addEventListener("load", post);
+  window.addEventListener("load", function () { post(); window.parent.postMessage({ type: "live-figure-ready" }, "*"); });
   post();
 })();
 
@@ -629,8 +631,8 @@ footer.ly-credit a { color: var(--accent); }
 
   // ================= preferences (kept in this browser only) =================
   var prefs = { interest: "book", level: "book" };
-  try { var saved = JSON.parse(localStorage.getItem("ly-13-13c") || "{}"); if (saved.interest) prefs.interest = saved.interest; if (saved.level) prefs.level = saved.level; } catch (e) {}
-  function savePrefs() { try { localStorage.setItem("ly-13-13c", JSON.stringify(prefs)); } catch (e) {} }
+  try { var saved = JSON.parse((localStorage.getItem("ly-prefs") || localStorage.getItem("ly-13-13c")) || "{}"); if (saved.interest) prefs.interest = saved.interest; if (saved.level) prefs.level = saved.level; } catch (e) {}
+  function savePrefs() { try { localStorage.setItem("ly-prefs", JSON.stringify(prefs)); } catch (e) {} }
 
   $("title").textContent = L.chapter + " " + L.title;
   document.title = L.chapter + ": " + L.title + " — Study It Your Way";
@@ -1206,6 +1208,7 @@ footer.ly-credit a { color: var(--accent); }
     $("slide").innerHTML = "<h3>" + sl.title + '</h3><div class="sb">' + body + '</div><div class="count">' + (si + 1) + " / " + L.slides.length + "</div>";
     $("sprev").disabled = si === 0; $("snext").disabled = si === L.slides.length - 1;
     $("scheck").disabled = $("sshow").disabled = !$("slide").querySelector(".blank");
+    $("sstat").textContent = "";
   }
   $("sprev").addEventListener("click", function () { stopAudio(); if (si > 0) { si--; renderSlide(); } });
   $("snext").addEventListener("click", function () { stopAudio(); if (si < L.slides.length - 1) { si++; renderSlide(); } });
@@ -1214,6 +1217,10 @@ footer.ly-credit a { color: var(--accent); }
       var ok = b.getAttribute("data-ans").split("|").some(function (a) { return norm(a) === norm(b.value); });
       b.classList.toggle("good", ok); b.classList.toggle("bad", !ok);
     });
+    var bl = $("slide").querySelectorAll(".blank"), right = 0, empty = 0;
+    Array.prototype.forEach.call(bl, function (b) { if (b.classList.contains("good")) right++; if (!b.value.trim()) empty++; });
+    $("sstat").textContent = empty === bl.length ? "Type an answer in each blank first, then check." :
+      right + " of " + bl.length + (bl.length === 1 ? " blank" : " blanks") + " correct" + (right === bl.length ? ". Well done!" : (empty ? " (" + empty + " still empty)." : ". Try the red ones again."));
   });
   $("sshow").addEventListener("click", function () { each($("slide").querySelectorAll(".blank"), function (b) { b.value = b.getAttribute("data-ans").split("|")[0]; b.classList.add("good"); b.classList.remove("bad"); }); });
   $("ssay").addEventListener("click", function () { stopAudio(); playClip("s" + pad(si + 1), L.slides[si].say, "T"); });
@@ -1336,6 +1343,72 @@ footer.ly-credit a { color: var(--accent); }
   window.__c13 = { makeProblem: makeProblem, deptSpectra: deptSpectra, linesOf: linesOf, fidData: fidData, ftMag: ftMag, S: S };
 
   syncPrefs(); renderParts(); renderSlide(); drawMap(); renderQuiz();
+})();
+</script>
+<script>
+var BOOK = {"title": "Organic Chemistry Live Figures", "chapters": [{"n": 10, "title": "Organohalides", "pages": [{"path": "ch10/learn-10-4", "sections": "10.4", "title": "Stability of the Allyl Radical"}], "figures": [{"path": "ch10/halomethanes", "title": "The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br and CH₃I"}, {"path": "ch10/allyl-radical", "title": "The allyl radical: resonance, p orbitals, π orbitals, spin density"}, {"path": "ch10/grignard-polarity", "title": "From electrophile to nucleophile: CH₃I and CH₃MgI"}]}, {"n": 12, "title": "Structure Determination: Mass Spectrometry and Infrared Spectroscopy", "pages": [{"path": "ch12/learn-12-ms", "sections": "12.1–12.4", "title": "Mass Spectrometry"}, {"path": "ch12/learn-12-ir", "sections": "12.5–12.8", "title": "Infrared Spectroscopy"}], "figures": [{"path": "ch12/ir-vibrations", "title": "Molecular vibrations and IR spectra, computed"}]}, {"n": 13, "title": "Structure Determination: Nuclear Magnetic Resonance Spectroscopy", "pages": [{"path": "ch13/learn-13-basics", "sections": "13.1–13.3", "title": "NMR Basics"}, {"path": "ch13/learn-13-1h", "sections": "13.4–13.9", "title": "¹H NMR Spectroscopy"}, {"path": "ch13/learn-13-13c", "sections": "13.10–13.13", "title": "¹³C NMR Spectroscopy"}], "figures": [{"path": "ch13/ring-flip", "title": "The cyclohexane ring flip, computed"}]}, {"n": 14, "title": "Conjugated Compounds and Ultraviolet Spectroscopy", "pages": [{"path": "ch14/learn-14-dienes", "sections": "14.1–14.3", "title": "Conjugated Dienes"}, {"path": "ch14/learn-14-diels-alder", "sections": "14.4–14.6", "title": "The Diels–Alder Reaction"}, {"path": "ch14/learn-14-uv", "sections": "14.7–14.9", "title": "UV Spectroscopy and Color"}], "figures": [{"path": "ch14/conjugated-pi", "title": "Conjugated π systems, computed"}, {"path": "ch14/charge-maps", "title": "Charge maps of conjugated compounds, computed"}, {"path": "ch14/diels-alder-ts", "title": "Reaction paths: the Diels–Alder transition state, computed"}, {"path": "ch14/uv-spectra", "title": "UV spectra, computed"}]}, {"n": 15, "title": "Benzene and Aromaticity", "pages": [{"path": "ch15/learn-15-benzene", "sections": "15.1–15.2", "title": "Naming Aromatic Compounds and the Stability of Benzene"}, {"path": "ch15/learn-15-aromaticity", "sections": "15.3–15.5", "title": "Aromaticity, Aromatic Ions and Heterocycles"}, {"path": "ch15/learn-15-polycyclic", "sections": "15.6–15.7", "title": "Polycyclic Aromatics and Spectroscopy"}], "figures": [{"path": "ch15/aromatic-pi", "title": "Aromatic π orbitals, computed"}, {"path": "ch15/charge-maps", "title": "Charge maps of aromatic compounds, computed"}, {"path": "ch15/hydrogenation", "title": "Heats of hydrogenation, computed"}]}]};
+var HERE = "ch13/learn-13-13c";
+/* Book shell, added to every page by tools/build.py (BOOK and HERE are set there).
+   Adapted section pages get a navigation bar at the top and bottom: Contents,
+   Previous and Next. A figure opened by itself gets a link back to the Contents;
+   a figure shown inside another page gets nothing visible, and its own title is
+   announced as a second-level heading so the embedding page keeps one h1. */
+(function () {
+  "use strict";
+  var ROOT = "../../";
+  var pages = [], figs = [];
+  BOOK.chapters.forEach(function (c) {
+    c.pages.forEach(function (p) { pages.push({ path: p.path, label: p.sections + " " + p.title, ch: c.n }); });
+    c.figures.forEach(function (f) { figs.push({ path: f.path, label: f.title, ch: c.n }); });
+  });
+  var embedded = window.parent !== window;
+  try {
+    var seen = JSON.parse(localStorage.getItem("ly-visited") || "[]");
+    if (seen.indexOf(HERE) < 0) { seen.push(HERE); localStorage.setItem("ly-visited", JSON.stringify(seen)); }
+  } catch (e) {}
+
+  var css = ".bk-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:13.5px;padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line,#ddd)}" +
+    ".bk-nav.bottom{border-bottom:0;border-top:1px solid var(--line,#ddd);margin:18px 0 6px;padding-top:12px}" +
+    ".bk-nav a{color:var(--accent,#0f766e);text-decoration:none}.bk-nav a:hover,.bk-nav a:focus-visible{text-decoration:underline}" +
+    ".bk-nav .bk-home{font-weight:600}.bk-nav .bk-step{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 16px}" +
+    ".bk-nav .bk-off{color:var(--muted,#777)}" +
+    "@media (max-width:640px){.bk-nav .bk-step{margin-left:0;width:100%;justify-content:space-between}}";
+  function addStyle() { var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); }
+  function link(href, text, cls) { var a = document.createElement("a"); a.href = href; a.textContent = text; if (cls) a.className = cls; return a; }
+
+  var i = -1;
+  pages.forEach(function (p, k) { if (p.path === HERE) i = k; });
+
+  if (i >= 0) {
+    addStyle();
+    var prev = pages[i - 1], next = pages[i + 1];
+    var make = function (bottom) {
+      var nav = document.createElement("nav");
+      nav.className = "bk-nav" + (bottom ? " bottom" : "");
+      nav.setAttribute("aria-label", bottom ? "Book, end of page" : "Book");
+      nav.appendChild(link(ROOT, "☰ Contents", "bk-home"));
+      var step = document.createElement("span"); step.className = "bk-step";
+      if (prev) { var a = link(ROOT + prev.path + "/", "← " + prev.label); a.rel = "prev"; step.appendChild(a); }
+      else { var s1 = document.createElement("span"); s1.className = "bk-off"; s1.textContent = "First section"; step.appendChild(s1); }
+      if (next) { var b = link(ROOT + next.path + "/", next.label + " →"); b.rel = "next"; step.appendChild(b); }
+      else { var s2 = document.createElement("span"); s2.className = "bk-off"; s2.textContent = "Last section so far"; step.appendChild(s2); }
+      nav.appendChild(step);
+      return nav;
+    };
+    var main = document.querySelector("main") || document.body;
+    main.insertBefore(make(false), main.firstChild);
+    var foot = main.querySelector("footer.ly-credit");
+    if (foot) main.insertBefore(make(true), foot); else main.appendChild(make(true));
+  } else if (!embedded) {
+    addStyle();
+    var bar = document.createElement("nav");
+    bar.className = "bk-nav"; bar.setAttribute("aria-label", "Book");
+    bar.appendChild(link(ROOT, "☰ Contents: all figures and section pages", "bk-home"));
+    document.body.insertBefore(bar, document.body.firstChild);
+  } else {
+    var h = document.querySelector("h1");
+    if (h) { h.setAttribute("role", "heading"); h.setAttribute("aria-level", "2"); }
+  }
 })();
 </script>
 </body>

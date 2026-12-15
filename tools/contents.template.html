@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organic Chemistry Live Figures — Contents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #f3f6f7; --panel: #ffffff; --ink: #17232a; --muted: #55676f; --line: #d3dce0; --accent: #0d6e77;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --font-read: "IBM Plex Serif", Georgia, serif; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11181c; --panel: #182126; --ink: #e3eaed; --muted: #9db0b8; --line: #2c3a41; --accent: #4fb6bf; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--font-ui); }
+main { max-width: 860px; margin: 0 auto; padding: 28px 18px 40px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 4px; }
+.lede { font-family: var(--font-read); font-size: 16px; color: var(--ink); margin: 0 0 6px; max-width: 70ch; }
+.small { font-size: 13px; color: var(--muted); margin: 0 0 22px; max-width: 80ch; }
+.small a, a { color: var(--accent); }
+.ch { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 8px; margin: 0 0 14px; }
+.ch h2 { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+.ch h2 .num { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.ch h3 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 10px 0 4px; }
+ul { list-style: none; margin: 0 0 6px; padding: 0; }
+li { padding: 4px 0; }
+li a { text-decoration: none; }
+li a:hover, li a:focus-visible { text-decoration: underline; }
+.sec { display: inline-block; min-width: 6.5em; font-variant-numeric: tabular-nums; color: var(--muted); }
+li.seen a::after { content: " ✓"; color: var(--muted); font-size: 12px; }
+footer { font-size: 12.5px; color: var(--muted); margin-top: 22px; max-width: 90ch; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Organic Chemistry Live Figures</h1>
+  <p class="lede">Interactive companions to John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax): computed 3D figures, and adapted section pages you can study your way.</p>
+  <p class="small">The figures are computed, not drawn: shapes and numbers come from quantum-chemical calculations. The textbook itself is free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org</a>. A ✓ marks pages you have opened on this device. More chapters are being added.</p>
+<!--CHAPTERS-->
+  <footer>
+    <p>Maintained by John Picione, Daytona State College. Figures and text are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; code is MIT-licensed. The adapted section pages contain text adapted from <i>Organic Chemistry: A Tenth Edition</i>, © OpenStax (Rice University), CC BY-NC-SA 4.0. Not affiliated with or endorsed by OpenStax. Source and details: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  try {
+    var seen = JSON.parse(localStorage.getItem("ly-visited") || "[]");
+    Array.prototype.forEach.call(document.querySelectorAll("li[data-path]"), function (li) {
+      if (seen.indexOf(li.getAttribute("data-path")) >= 0) { li.className = "seen"; li.querySelector("a").setAttribute("aria-description", "opened before"); }
+    });
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

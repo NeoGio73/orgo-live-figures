@@ -151,7 +151,8 @@
           if (l.occ >= 1) s += arr(xa + 20, true);
           if (l.occ === 2) s += arr(xa + 34, false);
         });
-        if (g.length === 2) s += '<text class="sub" x="' + (x0 + 132) + '" y="' + (y + 4).toFixed(1) + '">degenerate pair</text>';
+        // label beside the pair; above the dashed line when the pair is nonbonding, so the two never collide
+        if (g.length === 2) s += '<text class="sub" x="' + (x0 + 140) + '" y="' + (Math.abs(y - cy) < 1 ? y - 7 : y + 4).toFixed(1) + '">degenerate pair</text>';
       });
       pic.innerHTML = '<svg class="ir" viewBox="0 0 ' + W + " " + Hh + '" role="img" aria-label="π orbital energies of a ' + n + '-membered ring with ' + e + ' π electrons">' + s + "</svg>";
       var nm = RINGNAME[n + "," + e];

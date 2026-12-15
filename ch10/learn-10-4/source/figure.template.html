@@ -172,6 +172,7 @@ footer.ly-credit a { color: var(--accent); }
       <button class="btn ghost" id="sshow">Show answers</button>
       <button class="btn ghost" id="ssay">&#9654; Narrate</button>
     </div>
+    <p class="bar note" id="sstat" role="status" aria-live="polite" style="margin:0;min-height:1.4em"></p>
     <p class="bar note" style="margin:0">Fill in the blanks, then check. Narration uses your browser's built-in voice.</p>
   </section>
 
@@ -220,8 +221,8 @@ footer.ly-credit a { color: var(--accent); }
 
   // ---------- preferences (kept in this browser only) ----------
   var prefs = { interest: "book", level: "book" };
-  try { var saved = JSON.parse(localStorage.getItem("ly-10-4") || "{}"); if (saved.interest) prefs.interest = saved.interest; if (saved.level) prefs.level = saved.level; } catch (e) {}
-  function savePrefs() { try { localStorage.setItem("ly-10-4", JSON.stringify(prefs)); } catch (e) {} }
+  try { var saved = JSON.parse((localStorage.getItem("ly-prefs") || localStorage.getItem("ly-10-4")) || "{}"); if (saved.interest) prefs.interest = saved.interest; if (saved.level) prefs.level = saved.level; } catch (e) {}
+  function savePrefs() { try { localStorage.setItem("ly-prefs", JSON.stringify(prefs)); } catch (e) {} }
 
   $("title").textContent = L.section + " " + L.title;
   $("booklink").href = L.bookUrl; $("booklink2").href = L.bookUrl;
@@ -297,7 +298,7 @@ footer.ly-credit a { color: var(--accent); }
   }
 
   // ---------- the 3D figure (one copy, shared by every part) ----------
-  var fig = null;
+  var fig = null, figReady = false, figPending = null;
   function figure(view) {
     var f = el("iframe", "figframe");
     f.src = L.figureUrl + "?view=" + (view || "p");
@@ -311,10 +312,15 @@ footer.ly-credit a { color: var(--accent); }
     if (fig && e.source === fig.contentWindow && e.data && e.data.type === "live-figure-height") {
       fig.style.height = (e.data.height + 4) + "px"; fig.style.minHeight = "0";
     }
+    if (fig && e.source === fig.contentWindow && e.data && e.data.type === "live-figure-ready") {
+      figReady = true; if (figPending) { try { fig.contentWindow.postMessage(figPending, "*"); } catch (x) {} figPending = null; }
+    }
   });
   function showInFigure(view, mo) {
     if (!fig) return;
-    try { fig.contentWindow.postMessage({ type: "live-figure-view", view: view, mo: mo }, "*"); } catch (e) {}
+    var msg = { type: "live-figure-view", view: view, mo: mo };
+    if (figReady) { try { fig.contentWindow.postMessage(msg, "*"); } catch (e) {} }
+    else { figPending = msg; fig.loading = "eager"; }
     fig.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
@@ -461,6 +467,7 @@ footer.ly-credit a { color: var(--accent); }
     $("slide").innerHTML = "<h3>" + sl.title + '</h3><div class="sb">' + body + '</div><div class="count">' + (si + 1) + " / " + L.slides.length + "</div>";
     $("sprev").disabled = si === 0; $("snext").disabled = si === L.slides.length - 1;
     $("scheck").disabled = $("sshow").disabled = !$("slide").querySelector(".blank");
+    $("sstat").textContent = "";
   }
   $("sprev").addEventListener("click", function () { stopAudio(); if (si > 0) { si--; renderSlide(); } });
   $("snext").addEventListener("click", function () { stopAudio(); if (si < L.slides.length - 1) { si++; renderSlide(); } });
@@ -469,9 +476,14 @@ footer.ly-credit a { color: var(--accent); }
       var ok = b.getAttribute("data-ans").split("|").some(function (a) { return norm(a) === norm(b.value); });
       b.classList.toggle("good", ok); b.classList.toggle("bad", !ok);
     });
+    var bl = $("slide").querySelectorAll(".blank"), right = 0, empty = 0;
+    Array.prototype.forEach.call(bl, function (b) { if (b.classList.contains("good")) right++; if (!b.value.trim()) empty++; });
+    $("sstat").textContent = empty === bl.length ? "Type an answer in each blank first, then check." :
+      right + " of " + bl.length + (bl.length === 1 ? " blank" : " blanks") + " correct" + (right === bl.length ? ". Well done!" : (empty ? " (" + empty + " still empty)." : ". Try the red ones again."));
   });
   $("sshow").addEventListener("click", function () {
     Array.prototype.forEach.call($("slide").querySelectorAll(".blank"), function (b) { b.value = b.getAttribute("data-ans").split("|")[0]; b.classList.add("good"); b.classList.remove("bad"); });
+    $("sstat").textContent = "Answers shown.";
   });
   $("ssay").addEventListener("click", function () { stopAudio(); speak(L.slides[si].say, "T"); });
 

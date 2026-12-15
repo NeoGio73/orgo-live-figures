@@ -48,7 +48,10 @@ license (see "License" below).
 | 15.3–15.5 Aromaticity, Aromatic Ions and Heterocycles | A Hückel ring-orbital (Frost circle) tool for rings of 3 to 8 atoms, an ion builder with every resonance form drawn, a heterocycle π-electron counter with lone pairs placed in the p orbital or the ring plane, Worked Example 15.1 step by step, the computed figure in place, and new-every-time practice | [ch15/learn-15-aromaticity](ch15/learn-15-aromaticity/) |
 | 15.6–15.7 Polycyclic Aromatics and Spectroscopy | Fused aromatics with naphthalene's three resonance forms enumerated by RDKit, a nitrogen counter for quinoline, isoquinoline, indole and purine with the biomolecules that contain them, schematic IR (substitution pattern) and UV spectra with photon energies in full units, a ring-current explorer, a simulated ¹H spectrum of p-bromotoluene, and new-every-time practice | [ch15/learn-15-polycyclic](ch15/learn-15-polycyclic/) |
 
-The figures and pages are published with GitHub Pages, and each one has its
+The figures and pages are published with GitHub Pages. The Contents page,
+<https://neogio73.github.io/orgo-live-figures/>, lists every chapter's adapted
+sections and live figures, and each adapted section page has Contents,
+Previous and Next links at its top and bottom. Each figure and page also has its
 own address, for example:
 
 ```
@@ -79,9 +82,12 @@ The figures need a browser with WebGL. They load three.js from public CDNs
 shared/
   base.css                    styles used by every figure
   viewer.js                   three.js helpers used by the charge-map figures
-  embed.js                    reports a figure's height to a page that embeds it
+  embed.js                    tells a page that embeds a figure its height, and when it has loaded
+  book.json                   the contents: chapters, adapted section pages and figures, in order
+  book.js                     the Contents / Previous / Next links added to every page
 tools/
-  build.py                    builds every figure's index.html
+  build.py                    builds every figure's and page's index.html, and the Contents page
+  contents.template.html      the Contents page without its chapter list
   esp_surface.py              shared charge-map calculation (PySCF)
 ch10/<figure>/
   index.html                  the figure (this is what you embed)
@@ -91,7 +97,9 @@ ch10/<figure>/
     compute.py or opt.py + surf.py   the calculation that produced the data
 ```
 
-To rebuild every figure after editing a template or a shared file:
+To add a new page or figure to the Contents and the Previous/Next order, add it
+to `shared/book.json`. To rebuild every figure after editing a template or a
+shared file:
 
 ```
 python3 tools/build.py

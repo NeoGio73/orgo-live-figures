@@ -83,6 +83,7 @@ svg.eplot .mk { stroke: var(--muted); stroke-dasharray: 3 3; }
     b.addEventListener("click", function () { state.p = p.id; state.i = p.start || 0; stop(); newPath(); });
     $("tabs").appendChild(b);
   });
+  if (D.paths.length < 2) $("tabs").style.display = "none";   // one path: no chooser
   function kj(x) { return (x < 0 ? "−" : x > 0 ? "+" : "") + Math.abs(x).toFixed(Math.abs(x) < 10 ? 1 : 0) + " kJ/mol"; }
   function plot() {
     var p = P(), E = p.energies, n = E.length, W = 360, H = 170, L = 44, R = 12, T = 12, B = 34;

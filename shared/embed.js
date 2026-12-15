@@ -1,5 +1,6 @@
 /* When a figure is shown inside another page, tell that page how tall the figure is,
-   so the frame can fit it exactly. Harmless when the figure is opened by itself. */
+   so the frame can fit it exactly, and tell it once the figure has loaded and can
+   take "live-figure-view" messages. Harmless when the figure is opened by itself. */
 (function () {
   "use strict";
   if (window.parent === window) return;
@@ -9,6 +10,6 @@
     if (h && h !== last) { last = h; window.parent.postMessage({ type: "live-figure-height", height: h }, "*"); }
   }
   if (window.ResizeObserver) new ResizeObserver(post).observe(document.body);
-  window.addEventListener("load", post);
+  window.addEventListener("load", function () { post(); window.parent.postMessage({ type: "live-figure-ready" }, "*"); });
   post();
 })();
