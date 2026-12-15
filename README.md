@@ -96,6 +96,7 @@ tools/
   build.py                    builds every figure's and page's index.html, and the Contents page
   contents.template.html      the Contents page without its chapter list
   narrate.py                  records an adapted page's narration with Fish Audio
+  pronunciation.md            how tricky words are read aloud in the narration
   esp_surface.py              shared charge-map calculation (PySCF)
 ch10/<figure>/
   index.html                  the figure (this is what you embed)
@@ -130,7 +131,10 @@ python3 tools/build.py
 ```
 
 To record a page's narration, or record again the lines whose text changed
-(needs `ffmpeg` and a Fish Audio API key in `FISH_API_KEY`), then rebuild:
+(needs `ffmpeg` and a Fish Audio API key in `FISH_API_KEY`), then rebuild. If
+a word is read aloud wrong, add it to the table in
+[`tools/pronunciation.md`](tools/pronunciation.md) first; every line that uses
+it, on any page, is then recorded again with the new spelling.
 
 ```
 python3 tools/narrate.py ch12/learn-12-ms ch12/learn-12-ir

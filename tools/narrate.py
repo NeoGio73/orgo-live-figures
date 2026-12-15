@@ -18,10 +18,11 @@ Every word that differs is listed: "listen" for a small difference (often the
 transcriber's spelling, but check names such as butanal/butanol), "RETAKE"
 when the match is below --min-match. Record a line again with --only.
 
-The text sent to the voice is the page's text with a few spellings changed so
-they are read aloud correctly (SPOKEN below). What was sent, and a hash of
-it, is kept in <page>/source/narration.json, so a rerun records only the
-lines whose text, voice or settings changed.
+The text sent to the voice is the page's text with some words spelled so they
+are read aloud correctly, from the table in tools/pronunciation.md. What was
+sent, and a hash of it, is kept in <page>/source/narration.json, so a rerun
+records only the lines whose text, voice or settings changed; adding a word
+to the pronunciation guide records again every line that uses it.
 
 Needs FISH_API_KEY in the environment, unless a proxy adds the key, and ffmpeg.
 
@@ -47,25 +48,39 @@ LEAD, TAIL = 0.10, 0.35          # seconds of silence before and after each line
 LOUDNESS = "I=-16:TP=-1.5:LRA=11"
 BITRATE = "64k"
 
-# Spellings that read aloud better than the page's text does.
-SPOKEN = [
-    (r"\b([CONS])–H\b", r"\1 H"),               # C–H, O–H, N–H bonds
-    (r"\bthe OH\b", "the O H"),
-    (r"\bNH two\b", "N H two"),
-    (r"\b3D\b", "three D"),
-    (r"\bMALDI\b", "maldy"),
-    (r"\bbutanal\b", "butan-al"),              # otherwise it can sound like butanol
-    (r"\b([Cc])arbocation(s?)\b", r"\1arbo-cat-ion\2"),   # chosen by ear over carbo-cation
-    (r"\b72\.0939\b", "seventy-two point oh nine three nine"),
-    (r"\b72\.0575\b", "seventy-two point oh five seven five"),
-    (r"m/z", "m over z"),
-]
+GUIDE = root / "tools" / "pronunciation.md"
+
+
+def load_guide(path=GUIDE):
+    """The pronunciation guide's table, as {text on the page: text read aloud}.
+
+    Each row also covers the word with a capital first letter and with a
+    plural s, as the guide describes.
+    """
+    rows = [[c.strip().strip("`") for c in ln.strip().strip("|").split("|")]
+            for ln in path.read_text().splitlines() if ln.lstrip().startswith("|")]
+    sep = next(i for i, r in enumerate(rows) if all(set(c) <= set("-: ") for c in r))
+    table = {}
+    for r in rows[sep + 1:]:
+        word, say = r[0], r[1] if len(r) > 1 else ""
+        if not word or not say:
+            sys.exit(f"{path.name}: a row needs both the word and how to read it: {r}")
+        forms = [(word, say)]
+        if word[0].islower():
+            forms.append((word[0].upper() + word[1:], say[0].upper() + say[1:]))
+        for w, sp in forms:
+            table.setdefault(w, sp)
+            table.setdefault(w + "s", sp + "s")
+    return table
+
+
+SPOKEN = load_guide()
+SPOKEN_RE = re.compile(r"(?<!\w)(?:" + "|".join(
+    re.escape(w) for w in sorted(SPOKEN, key=len, reverse=True)) + r")(?!\w)")
 
 
 def spoken(text):
-    for pat, rep in SPOKEN:
-        text = re.sub(pat, rep, text)
-    return text
+    return SPOKEN_RE.sub(lambda m: SPOKEN[m.group(0)], text)
 
 
 def lines(page):

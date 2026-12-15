@@ -1,0 +1,36 @@
+# Pronunciation guide for the recorded narration
+
+The recordings on the adapted pages are made by `tools/narrate.py`. Before a
+line is sent to the voice, the script changes each word in the first column
+below to the spelling in the second, so the voice says it correctly. The text
+students read on the page is not changed.
+
+To fix a word that is read wrong, add a row (or change one), then record the
+page again. The script records again only the lines whose spoken text
+changed; see "To record a page's narration" in the README.
+
+How the table is used:
+
+- A word matches only as a whole word, exactly as written here, or with a
+  capital first letter at the start of a sentence: *carbocation* also fixes
+  *Carbocation*.
+- A plural with *s* is covered too: *carbocation* also fixes *carbocations*.
+- When two rows could apply to the same words, the longer one wins.
+- Bond names such as C–H are written with an en dash, as on the pages.
+- The Note column is for people; the script ignores it.
+
+| On the page | Read aloud as | Note |
+|---|---|---|
+| carbocation | carbo-cat-ion | CAR-bo-CAT-eye-on. Chosen by ear over "carbo-cation" and "car-bo-cat-eye-on" (December 2026). |
+| butanal | butan-al | Otherwise it can sound like butanol. |
+| MALDI | maldy | Said as a word, not spelled out. |
+| C–H | C H | Bond names are read letter by letter. |
+| O–H | O H | |
+| N–H | N H | |
+| S–H | S H | |
+| the OH | the O H | The hydroxyl group, read letter by letter. |
+| NH two | N H two | |
+| 3D | three D | |
+| m/z | m over z | Mass-to-charge ratio. |
+| 72.0939 | seventy-two point oh nine three nine | Exact mass of pentane (Section 12.3). |
+| 72.0575 | seventy-two point oh five seven five | Exact mass of butanal (Section 12.3). |
