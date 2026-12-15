@@ -23,6 +23,7 @@ How the table is used:
 |---|---|---|
 | carbocation | carbo-cat-ion | CAR-bo-CAT-eye-on. Chosen by ear over "carbo-cation" and "car-bo-cat-eye-on" (December 2026). |
 | butanal | butan-al | Otherwise it can sound like butanol. |
+| butanol | bute-a-nol | BYOOT-uh-nol. Chosen by ear (December 2026); "butte-a-nol" was close, and "byoo-tuh-nol", "byoo-tuh-nawl" and "beauty-nol" were wrong. Also fixes 2-butanol. |
 | methylcyclohexene | methyl-cyclo-hexene | Said in parts so the -ene ending is clear (also fixes 1-methylcyclohexene). |
 | methylenecyclohexane | methylene-cyclo-hexane | Said in parts so the -ane ending is clear. |
 | MALDI | maldy | Said as a word, not spelled out. |

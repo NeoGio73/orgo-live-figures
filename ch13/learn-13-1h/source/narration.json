@@ -130,11 +130,11 @@
   "d13": {
    "who": "S",
    "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
-   "text": "And the C H two hydrogens in two-butanol give two signals?",
-   "hash": "fa9ab68c7838a7e7",
-   "seconds": 5.64,
-   "heard": "And the CH2 hydrogens in 2-butanone give two signals?",
-   "match": 0.968
+   "text": "And the C H two hydrogens in two-bute-a-nol give two signals?",
+   "hash": "fdccc3edc8e5643b",
+   "seconds": 6.97,
+   "heard": "And the CH2 hydrogens in 2-butanone give two signals.",
+   "match": 0.957
   },
   "d14": {
    "who": "T",
