@@ -7,6 +7,9 @@ self-contained file:
   /*SHARED_JS*/         -> shared/viewer.js
   /*SHARED_EMBED*/      -> shared/embed.js
   /*DATA:<file>.json*/  -> the named data file from the figure's source folder
+An adapted page's recorded narration, <page>/audio/*.mp3 (made by
+tools/narrate.py), is listed in the page's "audio-ok" script, so the page plays
+those clips and uses the browser's voice for any line without one.
 It also adds the book shell (shared/book.js, with the contents in shared/book.json)
 before </body> of every page, and writes the Contents page, index.html, at the top.
 
@@ -41,6 +44,11 @@ for tpl in sorted(root.glob('ch*/*/source/figure.template.html')):
     except FileNotFoundError as err:      # data not computed yet: leave this figure as it is
         print('skipped', src.parent.relative_to(root), '(missing', Path(err.filename).name + ')')
         continue
+    tag = '<script id="audio-ok" type="application/json">{}</script>'
+    clips = sorted(a.stem for a in (src.parent / 'audio').glob('*.mp3'))
+    if clips:
+        assert tag in html, f'{src.parent}: audio but no audio-ok script'
+        html = html.replace(tag, tag.replace('{}', json.dumps({c: 1 for c in clips})))
     here = src.parent.relative_to(root).as_posix()
     shell = '<script>\nvar BOOK = ' + json.dumps(book, ensure_ascii=False) + ';\nvar HERE = ' + json.dumps(here) + ';\n' + book_js + '</script>\n'
     assert html.count('</body>') == 1
