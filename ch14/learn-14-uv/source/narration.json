@@ -1,0 +1,203 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is UV only for conjugated compounds?",
+   "hash": "b99e80cfd9c5cad1",
+   "seconds": 4.23,
+   "heard": "Why is UV only for conjugated compounds?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the jump it measures is a pi electron going from the HOMO to the LUMO. For an isolated double bond that gap is too big; it absorbs below two hundred nanometers, outside the window we use.",
+   "hash": "d3b0c5af0808344a",
+   "seconds": 11.68,
+   "heard": "Because the jump in measures is a pi electron going from the homo to the lumo. For an isolated double bond, that gap is too big. It absorbs below 200 nanometers, outside the window we use.",
+   "match": 0.994
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And butadiene is inside the window?",
+   "hash": "2864ab981d53ff22",
+   "seconds": 3.74,
+   "heard": "And butadiene is inside the window.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Just inside, at two seventeen. Add another double bond and you get two fifty-eight; another, two ninety. Each one shrinks the gap.",
+   "hash": "f8eb9831d2b88b13",
+   "seconds": 9.14,
+   "heard": "Just inside at 217. Add another double bond and you get 258. Another 290. Each one shrinks the gap.",
+   "match": 0.907
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So what's the number besides λmax?",
+   "hash": "5bb50e9130a9ff2d",
+   "seconds": 3.63,
+   "heard": "So what's the number besides, lambda max?",
+   "match": 0.897
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Molar absorptivity, epsilon. It's absorbance divided by concentration times path length. If you know epsilon, you can measure concentration. That's how vitamin A is measured.",
+   "hash": "9affdd5d0cbff951",
+   "seconds": 10.66,
+   "heard": "Molar absorptivity, epsilon. It's absorbance divided by concentration times path length. If you know epsilon, you can measure concentration. That's how vitamin A is measured.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And color is just more conjugation?",
+   "hash": "713aa7aa5b8e065d",
+   "seconds": 3.63,
+   "heard": "And color is just more conjugation?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. Beta-carotene has eleven conjugated double bonds. It absorbs blue light, around four fifty-five, so we see what's left: orange.",
+   "hash": "db0f8043e1c44ffe",
+   "seconds": 9.33,
+   "heard": "Yes, beta-carotene has 11 conjugated double bonds. It absorbs blue light around 455, so we see what's left, orange.",
+   "match": 0.967
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Where does vision come in?",
+   "hash": "0f99cb27b3bbb04b",
+   "seconds": 2.38,
+   "heard": "Where does vision come in?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Your body turns beta-carotene into retinal. Eleven-sis-retinal sits in rhodopsin. A photon flips that one double bond to trans in about two times ten to the minus thirteen seconds, and the shape change starts the nerve signal.",
+   "hash": "0aa65d357be20f9f",
+   "seconds": 13.77,
+   "heard": "Your body turns beta-carotene into retinal. 11-cis retinal sits in rhodopsin. A photon flips that one double bond to trans in about two times ten to the minus thirteen seconds, and the shape change starts the nerve signal.",
+   "match": 0.995
+  },
+  "d11": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And without light?",
+   "hash": "7cc3ff52db18894e",
+   "seconds": 1.96,
+   "heard": "And without light.",
+   "match": 1.0
+  },
+  "d12": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "About eleven hundred years. That's why your eye only fires when light arrives.",
+   "hash": "0f7e5aefc2210934",
+   "seconds": 4.44,
+   "heard": "About 1100 years. That's why your eye only fires when light arrives.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "UV spectroscopy detects conjugated pi systems, between two hundred and four hundred nanometers.",
+   "hash": "7ff289658c051e31",
+   "seconds": 6.45,
+   "heard": "UV spectroscopy detects conjugated pi systems between 200 and 400 nanometers.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A UV photon moves a pi electron from the HOMO to the LUMO.",
+   "hash": "2f8b9cdb6046d7e5",
+   "seconds": 4.7,
+   "heard": "A UV photon moves a pi electron from the HOMO to the LUMO.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "One-three-butadiene absorbs at two hundred seventeen nanometers.",
+   "hash": "72a08975cac28a59",
+   "seconds": 3.84,
+   "heard": "1,3-butadiene absorbs at 217 nanometers.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Molar absorptivity is absorbance divided by concentration times path length.",
+   "hash": "142df026e38a06d5",
+   "seconds": 5.28,
+   "heard": "Molar absorptivity is absorbance divided by concentration times path length.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "More conjugation shrinks the gap and lengthens the wavelength: two seventeen, two fifty-eight, two ninety.",
+   "hash": "6ef253a23e6bef3e",
+   "seconds": 6.48,
+   "heard": "More conjugation shrinks the gap and lengthens the wavelength. 217, 258, 290.",
+   "match": 0.892
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Beta-carotene absorbs blue light and looks yellow-orange.",
+   "hash": "b69ac63c5753d507",
+   "seconds": 3.66,
+   "heard": "Beta carotene absorbs blue light and looks yellow-orange.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Light turns eleven-sis-retinal into the trans form.",
+   "hash": "c81facdc8381a772",
+   "seconds": 3.6,
+   "heard": "Light turns 11-cis retinal into the trans form.",
+   "match": 0.976
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Without light the flip takes about eleven hundred years; with light, two times ten to the minus thirteen seconds.",
+   "hash": "c3316d79ce320ea2",
+   "seconds": 6.48,
+   "heard": "Without light, the flip takes about 1100 years. With light, 2 times 10 to the minus 13 seconds.",
+   "match": 1.0
+  }
+ }
+}

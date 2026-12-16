@@ -1,0 +1,221 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What's so special about the Diels–Alder reaction?",
+   "hash": "55b827aec01aa8ba",
+   "seconds": 4.52,
+   "heard": "What's so special about the Diels-Alder reaction?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It builds a six-membered ring in one step. Two new carbon–carbon bonds at once. Diels and Alder won a Nobel Prize for it in 1950.",
+   "hash": "d24a9d09e8c899a3",
+   "seconds": 8.54,
+   "heard": "It builds a six-membered ring in one step. Two new carbon-carbon bonds at once. Diels and Alder won a Nobel Prize for it in 1950.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I keep track of the bonds?",
+   "hash": "50c3d48d5831292c",
+   "seconds": 3.89,
+   "heard": "How do I keep track of the bonds?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Count them. Three pi bonds break: two in the diene, one in the dienophile. Two sigma bonds form at the ends of the diene, and one new pi bond forms between carbons two and three.",
+   "hash": "72ce9e6a69d82634",
+   "seconds": 11.28,
+   "heard": "Count them. Three pi bonds break, two in the diene, one in the dienophile. Two sigma bonds form at the ends of the diene, and one new pi bond forms between carbons two and three.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And any alkene works as the dienophile?",
+   "hash": "eb7c0f56e52dff86",
+   "seconds": 3.81,
+   "heard": "And any alkene works as the dienophile?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The good ones have an electron-withdrawing group, like a carbonyl or a nitrile, right next to the double bond. Ethylene by itself is sluggish.",
+   "hash": "006f25a24dfa242f",
+   "seconds": 9.04,
+   "heard": "The good ones have an electron withdrawing group, like a carbonyl or a nitrile, right next to the double bond. Ethylene by itself is sluggish.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What happens to sis and trans groups?",
+   "hash": "3ac2f3ea365b4e67",
+   "seconds": 3.5,
+   "heard": "What happens to cis and trans groups?",
+   "match": 0.967
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "They keep their relationship. Both bonds form at the same time, so nothing can rotate. Sis stays sis, trans stays trans.",
+   "hash": "b930ee922e0cfc22",
+   "seconds": 8.62,
+   "heard": "They keep their relationship. Both bonds form at the same time, so nothing can rotate. Cis stays cis, trans stays trans.",
+   "match": 0.979
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What's the endo rule?",
+   "hash": "e5dc128b5ad1707e",
+   "seconds": 2.25,
+   "heard": "What's the endo rule?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "With a ring diene like cyclopentadiene, the dienophile's carbonyl groups tuck underneath the diene as the bonds form, so they end up on the side of the bigger bridge. That's endo.",
+   "hash": "91d23bda814a447b",
+   "seconds": 10.5,
+   "heard": "With a ring diene like cyclopentadiene, the dienophile's carbonyl groups tuck underneath the diene as the bonds form, so they end up on the side of the bigger bridge. That's endo.",
+   "match": 1.0
+  },
+  "d11": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And ess-sis?",
+   "hash": "5e028a107b5e2ee5",
+   "seconds": 1.99,
+   "heard": "And sssis?",
+   "match": 0.941
+  },
+  "d12": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The diene has to turn about its middle single bond so both ends face the dienophile. If it can't, like the Z,Z hexadiene with its methyls in the way, it doesn't react. Cyclopentadiene is locked ess-sis, so it reacts with almost anything, even itself.",
+   "hash": "b77814bcf1cebd9d",
+   "seconds": 15.86,
+   "heard": "The diene has to turn about its middle single bond so both ends face the dienophile. If it can't, like the Z,Z-hexadiene with its methyls in the way, it doesn't react. Cyclopentadiene is locked as cis, so it reacts with almost anything, even itself.",
+   "match": 0.987
+  },
+  "d13": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And rubber is just dienes linked together?",
+   "hash": "c50168a1149f753b",
+   "seconds": 3.58,
+   "heard": "And rubber is just dienes linked together?",
+   "match": 1.0
+  },
+  "d14": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Polyisoprene, with Z double bonds. Heat it with sulfur and the chains cross-link. A little gives tires, a lot gives a bowling ball.",
+   "hash": "9bed8c00cf481e3b",
+   "seconds": 9.06,
+   "heard": "Polyisoprene with Z double bonds. Heat it with sulfur and the chains cross-link. A little gives tires, a lot gives a bowling ball.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A conjugated diene and an alkene give a cyclohexene in one step.",
+   "hash": "256ea142fdfbff24",
+   "seconds": 4.39,
+   "heard": "A conjugated diene and an alkene give a cyclohexene in one step.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two new sigma bonds form at the diene's ends, and a new pi bond forms between carbons two and three.",
+   "hash": "943b2d62b54b3d42",
+   "seconds": 6.16,
+   "heard": "Two new sigma bonds form at the diene's ends, and a new pi bond forms between carbons two and three.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It is a pericyclic reaction, through a cyclic transition state.",
+   "hash": "6d3903d1873ba047",
+   "seconds": 4.08,
+   "heard": "It is a pericyclic reaction through a cyclic transition state.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The dienophile reacts fastest with an electron-withdrawing group; ethylene is sluggish.",
+   "hash": "b2b4576a81c06545",
+   "seconds": 5.41,
+   "heard": "The dienophile reacts fastest with an electron withdrawing group. Ethylene is sluggish.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The dienophile's stereochemistry is kept: sis stays sis and trans stays trans.",
+   "hash": "6cb511d32c13bd38",
+   "seconds": 5.43,
+   "heard": "The dienophile stereochemistry is kept. Cis stays cis and trans stays trans.",
+   "match": 0.961
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "With cyclic dienes the endo product forms.",
+   "hash": "3f18a8650cbea4be",
+   "seconds": 2.8,
+   "heard": "With cyclic dienes, the endo product forms.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The diene must be ess-sis. Cyclopentadiene is locked that way and even dimerizes at room temperature.",
+   "hash": "55381d169aa6233b",
+   "seconds": 6.84,
+   "heard": "The diene must be s cis. Cyclopentadiene is locked that way, and even dimerizes at room temperature.",
+   "match": 0.976
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Natural rubber is polyisoprene with Z double bonds, and vulcanization with sulfur cross-links it.",
+   "hash": "1ed5714b3f0d5cd5",
+   "seconds": 5.9,
+   "heard": "Natural rubber is polyisoprene with Z double bonds and vulcanization with sulfur crosslinks it.",
+   "match": 1.0
+  }
+ }
+}

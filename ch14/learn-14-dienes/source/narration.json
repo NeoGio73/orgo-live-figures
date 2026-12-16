@@ -1,0 +1,203 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does it matter that the double bonds are next to each other?",
+   "hash": "49ca64a11bc163a0",
+   "seconds": 4.31,
+   "heard": "Why does it matter that the double bonds are next to each other?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because they start sharing electrons. The middle single bond in butadiene is shorter than a normal single bond, and the whole molecule is about sixteen kilojoules per mole more stable than two separate double bonds.",
+   "hash": "bc94b3426b03fc9e",
+   "seconds": 12.67,
+   "heard": "Because they start sharing electrons. The middle single bond in butadiene is shorter than a normal single bond, and the whole molecule is about 16 kilojoules per mole more stable than two separate double bonds.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do we know it's more stable?",
+   "hash": "f9da248b017c1c3a",
+   "seconds": 2.9,
+   "heard": "How do we know it's more stable?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hydrogenate it and measure the heat. Two isolated double bonds release about two hundred fifty-two kilojoules per mole. Butadiene releases only two thirty-six. Less heat out means it started lower in energy.",
+   "hash": "a176d962ca6148c0",
+   "seconds": 12.64,
+   "heard": "Hydrogenate it and measure the heat. Two isolated double bonds release about 252 kilojoules per mole. Butadiene releases only 236. Less heat out means it started lower in energy.",
+   "match": 0.98
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the molecular orbitals explain that?",
+   "hash": "b3fa7ff4619d6be1",
+   "seconds": 3.71,
+   "heard": "And the molecular orbitals explain that.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. Four p orbitals make four pi orbitals. The lowest one, psi one, has no nodes at all, so the p orbitals on carbons two and three overlap too. The electrons spread over all four carbons.",
+   "hash": "1358fc1659dd9312",
+   "seconds": 12.83,
+   "heard": "Yes, four p orbitals make four pi orbitals. The lowest one, psi one, has no nodes at all. So the p orbitals on carbons two and three overlap two. The electrons spread over all four carbons.",
+   "match": 0.993
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Then why does H B R give two products?",
+   "hash": "a575bdd0da8cb9b8",
+   "seconds": 4.23,
+   "heard": "Then why does HBr give two products?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Protonation gives an allylic carbo-cat-ion. Resonance shares the positive charge between two carbons, so bromide can bond to either one: one-two addition or one-four addition.",
+   "hash": "1dc12cbe5669144a",
+   "seconds": 11.28,
+   "heard": "Protonation gives an allylic carbocation. Resonance shares the positive charge between two carbons, so bromide can bond to either one. One-two addition or one-four addition.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "But the ratio changes with temperature?",
+   "hash": "3139f93465106407",
+   "seconds": 3.03,
+   "heard": "But the ratio changes with temperature?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right. At zero degrees the one-two product wins because it forms faster. That's kinetic control. At forty degrees the reaction can run backward, so everything drains into the more stable one-four product. That's thermodynamic control.",
+   "hash": "98e673bd70e26e45",
+   "seconds": 14.42,
+   "heard": "Right. At zero degrees, the 1,2 product wins because it forms faster. That's kinetic control. At 40 degrees, the reaction can run backward, so everything drains into the more stable 1,4 product. That's thermodynamic control.",
+   "match": 1.0
+  },
+  "d11": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So fast versus stable.",
+   "hash": "0f644a4872cfadae",
+   "seconds": 3.16,
+   "heard": "So fast versus stable.",
+   "match": 1.0
+  },
+  "d12": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly. Try the temperature slider in the simulation and watch it happen.",
+   "hash": "447d9935fd8766df",
+   "seconds": 4.7,
+   "heard": "Exactly. Try the temperature slider in the simulation and watch it happen.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A conjugated diene has two double bonds separated by one single bond, as in one-three-butadiene.",
+   "hash": "602f3cec86eac5f0",
+   "seconds": 6.22,
+   "heard": "A conjugated diene has two double bonds separated by one single bond, as in 1,3-butadiene.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The middle bond of butadiene is one forty-seven picometers, shorter than butane's one fifty-three.",
+   "hash": "fa1694c9ddddda30",
+   "seconds": 5.8,
+   "heard": "The middle bond of butadiene is 147 picometers, shorter than butane's 153.",
+   "match": 0.92
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Butadiene releases about sixteen kilojoules per mole less than expected, so it is more stable.",
+   "hash": "0f41edd82c4043d1",
+   "seconds": 6.19,
+   "heard": "Butadiene releases about 16 kilojoules per mole less than expected, so it is more stable.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Four p orbitals give four pi molecular orbitals, and energy rises with the number of nodes.",
+   "hash": "bb749d1d3e460364",
+   "seconds": 5.56,
+   "heard": "Four p orbitals give four pi molecular orbitals, and energy rises with the number of nodes.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The four pi electrons fill psi one and psi two; the antibonding orbitals are empty.",
+   "hash": "e584985c8809831f",
+   "seconds": 5.38,
+   "heard": "The four pi electrons fill psi one and psi two. The antibonding orbitals are empty.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "H B R and butadiene give a one-two adduct and a one-four adduct.",
+   "hash": "d468c42c7aafad1b",
+   "seconds": 4.91,
+   "heard": "HBR and butadiene give a 1,2-adduct and a 1,4-adduct.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The allylic cation shares its positive charge between carbons one and three through resonance.",
+   "hash": "a7a4bd32ca2f872f",
+   "seconds": 5.49,
+   "heard": "The allylic cation shares its positive charge between carbons one and three through resonance.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "At low temperature the kinetic product wins; at higher temperature the thermodynamic product wins.",
+   "hash": "abb9f9b77c2c25f7",
+   "seconds": 5.49,
+   "heard": "At low temperature, the kinetic product wins. At higher temperature, the thermodynamic product wins.",
+   "match": 1.0
+  }
+ }
+}

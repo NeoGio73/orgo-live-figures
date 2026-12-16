@@ -33,6 +33,9 @@ How the table is used:
 | S–H | S H | |
 | the OH | the O H | The hydroxyl group, read letter by letter. |
 | NH two | N H two | |
+| HBr | H B R | Read letter by letter. |
+| cis | sis | Said "sis"; the voice otherwise sometimes spells it out, C-I-S. Also fixes eleven-cis. |
+| s-cis | ess-sis | The s-cis conformation. Written "s cis", the voice can ramble; check s-cis lines by ear. |
 | CH | C H | As in CH, CH two and CH three: read letter by letter, not as "ch". |
 | sp two | S P two | Hybridization, read letter by letter. |
 | sp three | S P three | |
