@@ -1,0 +1,432 @@
+{
+ "title": "The Aldol Reaction and Aldol Condensation",
+ "section": "23.1–23.4",
+ "chapter": "Chapter 23",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/23-1-carbonyl-condensations-the-aldol-reaction",
+ "figureUrl": "../condense/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Aldol",
+   "title": "Carbonyl condensations: the aldol reaction",
+   "text": {
+    "book": "<p>Almost all classes of biomolecules are biosynthesized through pathways that involve carbonyl condensation reactions, one of the few general ways to form carbon–carbon bonds. In nucleophilic addition and acyl substitution a carbonyl compound is an electrophile; in α substitution it is a nucleophile; in a <b>carbonyl condensation</b> it is both. One partner becomes an enolate-ion nucleophile, the <i>donor</i>, and adds to the carbonyl group of the second partner, the <i>acceptor</i>; protonation gives a β-hydroxy carbonyl compound (Figure 23.2).</p><p>Aldehydes and ketones with an α hydrogen undergo the base-catalyzed <b>aldol reaction</b>: acetaldehyde with sodium ethoxide or hydroxide in a protic solvent gives 3-hydroxybutanal, <i>aldol</i> (<i>ald</i>ehyde + alcoh<i>ol</i>), rapidly and reversibly. The equilibrium generally favors the product for aldehydes with no α substituent (RCH<sub>2</sub>CHO) but the reactants for disubstituted aldehydes (R<sub>2</sub>CHCHO) and most ketones, probably for steric reasons: phenylacetaldehyde gives 90% of its aldol, cyclohexanone only 22%. To predict an aldol product (Worked Example 23.1), bond the α carbon of one partner to the carbonyl carbon of the other; the two oxygens end up 1,3. Propanal gives 3-hydroxy-2-methylpentanal.</p><p><b>Condensation or α substitution?</b> Both use enolates under basic conditions. An α substitution needs a full equivalent of strong base, such as LDA in THF at −78 °C, so the carbonyl compound is converted completely and quickly to its enolate, and the electrophile is added at once; no unreacted carbonyl compound remains to condense. A condensation needs only a catalytic amount of a relatively weak base, such as 0.05 equivalent of sodium methoxide in methanol, so a little enolate forms beside plenty of unreacted carbonyl compound, and the base is regenerated.</p>",
+    "plain": "<p><b>Aldol:</b> enolate of one molecule + C=O of another → β-hydroxy carbonyl (oxygens 1,3).</p><p><b>Equilibrium:</b> favors the aldol for RCH₂CHO (phenylacetaldehyde 90%); disfavors it for most ketones (cyclohexanone 22%).</p><p><b>Condensation vs α substitution:</b> catalytic weak base → condensation; full equivalent of LDA at −78 °C, then R–X → α substitution.</p>"
+   },
+   "examples": {
+    "sports": "A handoff between two identical players: one becomes the runner (donor), the other takes the hit (acceptor).",
+    "music": "A duet where one voice leads and the other answers: the same molecule in two roles.",
+    "food": "Caramel and some flavor compounds form partly by aldol-type condensations of sugars and aldehydes.",
+    "gaming": "Same unit, two classes: donor and acceptor, decided by who gets deprotonated.",
+    "health": "Your cells build and break sugars with aldolase enzymes (Section 23.13).",
+    "racing": "Catalytic base is a small spark that keeps the engine running; a full equivalent of LDA is a full tank used at once."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "aldol"
+    },
+    {
+     "type": "figure",
+     "view": "aldol",
+     "caption": "Computed (B3LYP/6-31+G* at B3LYP/6-31G* geometries, in water as a continuous medium): the energy of the aldol addition step for two aldehydes and two ketones."
+    }
+   ],
+   "check": {
+    "q": "Why does an aldol reaction need only a catalytic amount of base?",
+    "options": [
+     {
+      "t": "the base is regenerated when the alkoxide is protonated",
+      "ok": true,
+      "fb": "Right. So a little enolate forms beside plenty of acceptor."
+     },
+     {
+      "t": "it doesn't need base at all",
+      "ok": false,
+      "fb": "Not quite. Base makes the enolate."
+     },
+     {
+      "t": "the product is acidic",
+      "ok": false,
+      "fb": "Not quite. Not the reason."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Dehydration",
+   "title": "Dehydration of aldol products: synthesis of enones",
+   "text": {
+    "book": "<p>Heated under acidic or basic conditions, β-hydroxy aldehydes and ketones lose water to give α,β-unsaturated products, conjugated <b>enones</b>; it is this loss of water that gives the carbonyl <i>condensation</i> its name. Most alcohols resist dehydration by base because hydroxide is a poor leaving group, but aldol products dehydrate easily: in base an acidic α hydrogen is removed and the enolate expels the nearby <sup>−</sup>OH (an E1cB reaction); in acid an enol forms, the –OH is protonated, and water leaves by E1 or E2. The conditions are often only slightly more vigorous than for the aldol itself, so enones are usually obtained directly.</p><p>Conjugated enones are more stable than nonconjugated enones, for the same reason conjugated dienes are: their π bonding orbitals spread over all four atoms (Figure 23.3). The real value of dehydration is that removing water drives the aldol equilibrium toward the product even when the aldol step itself is unfavorable, as it usually is for ketones: cyclohexanone gives cyclohexylidenecyclohexanone in 92% yield. The aldol condensation of acetaldehyde gives 2-butenal (Worked Example 23.2).</p>",
+    "plain": "<p><b>Aldol → enone + H₂O</b> on heating (acid or base).</p><p><b>Base:</b> enolate expels ⁻OH (E1cB). <b>Acid:</b> enol, then lose H₂O.</p><p><b>Why it matters:</b> conjugation stabilizes the enone, and losing water pulls an unfavorable aldol forward (cyclohexanone → 92%).</p>"
+   },
+   "examples": {
+    "sports": "Losing water pulls the game your way: the dehydration step decides the score.",
+    "music": "Conjugation spreads the π electrons over four atoms, like a chord voiced across four strings.",
+    "food": "2-Butenal (crotonaldehyde) is an aldehyde found in many foods and in smoke.",
+    "gaming": "A weak first move (the aldol) becomes a winning combo with the follow-up (dehydration).",
+    "health": "Enones are common in steroids such as testosterone and progesterone.",
+    "racing": "Dehydration is the downhill stretch that carries momentum through an uphill first step."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "dehyd"
+    },
+    {
+     "type": "figure",
+     "view": "aldol:1",
+     "caption": "Computed: the dehydration step, aldol → enone + water, and the two steps together."
+    }
+   ],
+   "check": {
+    "q": "Cyclohexanone gives 92% cyclohexylidenecyclohexanone even though its aldol equilibrium gives only 22%. Why?",
+    "options": [
+     {
+      "t": "dehydration removes the aldol and pulls the equilibrium forward",
+      "ok": true,
+      "fb": "Right. Le Châtelier, with a conjugated product."
+     },
+     {
+      "t": "the aldol step is fast",
+      "ok": false,
+      "fb": "Not quite. Rate doesn't change an equilibrium."
+     },
+     {
+      "t": "cyclohexanone is an aldehyde",
+      "ok": false,
+      "fb": "Not quite. It's a ketone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Synthesis",
+   "title": "Using aldol reactions in synthesis",
+   "text": {
+    "book": "<p>The aldol reaction gives either a β-hydroxy aldehyde or ketone or an α,β-unsaturated aldehyde or ketone, depending on the conditions. Working backward, any target that contains one of these groups might come from an aldol reaction, and later steps can change the product further: a saturated ketone, for example, can come from hydrogenating an aldol enone.</p><p>The industrial preparation of 2-ethyl-1-hexanol, an alcohol used to make plasticizers, is a good example. It bears little resemblance to an aldol product, but it comes from butanal: aldol condensation gives 2-ethyl-2-hexenal, catalytic hydrogenation (H<sub>2</sub>, Pt) gives 2-ethylhexanal, and reduction of the aldehyde gives 2-ethyl-1-hexanol.</p>",
+    "plain": "<p><b>Spot an aldol product:</b> β-hydroxy carbonyl, or a conjugated enone.</p><p><b>Disconnect</b> between the α carbon and the carbon with (or that had) the –OH.</p><p><b>Example:</b> butanal → 2-ethyl-2-hexenal → 2-ethylhexanal → 2-ethyl-1-hexanol.</p>"
+   },
+   "examples": {
+    "sports": "Reverse-engineer the play: find the C–C bond that the aldol made.",
+    "music": "Hear the final chord and work back to the progression that built it.",
+    "food": "Plasticizers from 2-ethyl-1-hexanol keep vinyl soft, including in some food packaging.",
+    "gaming": "Retrosynthesis is planning backward from the boss fight to the first move.",
+    "health": "Many drug syntheses use aldol steps to join carbon fragments.",
+    "racing": "Vinyl parts in car interiors are softened with plasticizers made from 2-ethyl-1-hexanol."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "aldol"
+    },
+    {
+     "type": "plan",
+     "id": "back"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:aldol",
+      "plan:back",
+      "ald"
+     ],
+     "title": "Practice: aldol reactions"
+    }
+   ],
+   "check": {
+    "q": "2-Ethyl-1-hexanol is made from butanal by:",
+    "options": [
+     {
+      "t": "aldol condensation, then reductions",
+      "ok": true,
+      "fb": "Right. Two C₄ pieces make the C₈ skeleton."
+     },
+     {
+      "t": "Grignard addition",
+      "ok": false,
+      "fb": "Not quite. Not this route."
+     },
+     {
+      "t": "a Claisen condensation",
+      "ok": false,
+      "fb": "Not quite. That needs esters."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In a carbonyl condensation, the carbonyl compound acts as:",
+   "options": [
+    "both nucleophile and electrophile",
+    "only an electrophile",
+    "only a nucleophile",
+    "a leaving group"
+   ],
+   "a": 0,
+   "why": "Section 23.1.",
+   "part": "p1"
+  },
+  {
+   "q": "The aldol product of acetaldehyde is:",
+   "options": [
+    "3-hydroxybutanal",
+    "2-butenal",
+    "butanal",
+    "2-hydroxybutanal"
+   ],
+   "a": 0,
+   "why": "Aldol = aldehyde + alcohol.",
+   "part": "p1"
+  },
+  {
+   "q": "Phenylacetaldehyde gives about this much aldol at equilibrium:",
+   "options": [
+    "90%",
+    "22%",
+    "1%",
+    "50%"
+   ],
+   "a": 0,
+   "why": "Section 23.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Propanal's aldol product is:",
+   "options": [
+    "3-hydroxy-2-methylpentanal",
+    "3-hydroxyhexanal",
+    "2-methylpentanal",
+    "3-hydroxypentanal"
+   ],
+   "a": 0,
+   "why": "Worked Example 23.1.",
+   "part": "p1"
+  },
+  {
+   "q": "To favor α alkylation over condensation, use:",
+   "options": [
+    "1 equivalent of LDA at −78 °C, then R–X",
+    "0.05 equivalent of NaOMe",
+    "aqueous NaOH, heat",
+    "acid"
+   ],
+   "a": 0,
+   "why": "Section 23.2.",
+   "part": "p1"
+  },
+  {
+   "q": "Base-catalyzed dehydration of an aldol goes by:",
+   "options": [
+    "E1cB",
+    "S<sub>N</sub>2",
+    "E1 only",
+    "radical elimination"
+   ],
+   "a": 0,
+   "why": "Section 23.3.",
+   "part": "p2"
+  },
+  {
+   "q": "Conjugated enones are more stable than nonconjugated ones because:",
+   "options": [
+    "their π orbitals spread over four atoms",
+    "they are aromatic",
+    "they have no C=O",
+    "they are ions"
+   ],
+   "a": 0,
+   "why": "Figure 23.3.",
+   "part": "p2"
+  },
+  {
+   "q": "Cyclohexanone + NaOH, ethanol gives cyclohexylidenecyclohexanone in:",
+   "options": [
+    "92% yield",
+    "22% yield",
+    "1% yield",
+    "no yield"
+   ],
+   "a": 0,
+   "why": "Section 23.3.",
+   "part": "p2"
+  },
+  {
+   "q": "Which group could come from an aldol reaction?",
+   "options": [
+    "a conjugated enone",
+    "a 1,4-diketone",
+    "an ether",
+    "a nitrile"
+   ],
+   "a": 0,
+   "why": "Section 23.4.",
+   "part": "p3"
+  },
+  {
+   "q": "2-Ethyl-1-hexanol is used to make:",
+   "options": [
+    "plasticizers",
+    "soaps",
+    "explosives",
+    "antibiotics"
+   ],
+   "a": 0,
+   "why": "Section 23.4.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Condensation",
+   "body": "Enolate {{donor}} + carbonyl {{acceptor}}.",
+   "say": "The carbonyl plays both roles."
+  },
+  {
+   "title": "Aldol",
+   "body": "Product: a {{β-hydroxy|beta-hydroxy}} aldehyde or ketone.",
+   "say": "Oxygens 1,3."
+  },
+  {
+   "title": "Equilibrium",
+   "body": "Aldehydes favor the aldol; most {{ketones}} don't.",
+   "say": "90% vs 22%."
+  },
+  {
+   "title": "Which reaction?",
+   "body": "Catalytic base → condensation; {{LDA}} at −78 °C → α substitution.",
+   "say": "Section 23.2."
+  },
+  {
+   "title": "Dehydration",
+   "body": "Aldol → conjugated {{enone}} + H₂O.",
+   "say": "E1cB in base."
+  },
+  {
+   "title": "In synthesis",
+   "body": "Butanal → 2-ethyl-1-{{hexanol}}.",
+   "say": "Work backward."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "How can the same molecule be both the nucleophile and the electrophile?"
+  },
+  {
+   "who": "T",
+   "text": "Not the same molecule at the same moment. A little base turns a few molecules into enolates, the donors. Everything else is still a plain aldehyde, the acceptor. A donor finds an acceptor, and you get the aldol."
+  },
+  {
+   "who": "S",
+   "text": "Then why does LDA give alkylation instead?"
+  },
+  {
+   "who": "T",
+   "text": "LDA converts every molecule to the enolate at once, at −78 °C. No plain aldehyde or ketone is left to be an acceptor, so when you add the alkyl halide, alkylation is the only option."
+  },
+  {
+   "who": "S",
+   "text": "Why do ketones give so little aldol?"
+  },
+  {
+   "who": "T",
+   "text": "The equilibrium. Crowding two ketone pieces together around a new carbon is unfavorable, so cyclohexanone sits at about 22% aldol. But if you heat it, the aldol loses water to a conjugated enone, and that pulls everything forward: 92%."
+  },
+  {
+   "who": "S",
+   "text": "So the dehydration is doing the heavy lifting?"
+  },
+  {
+   "who": "T",
+   "text": "For ketones, yes. That's why we usually see enones from aldol reactions, and why they're called condensations: water condenses out."
+  }
+ ],
+ "mindmap": {
+  "label": "Aldol",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Aldol reaction",
+    "part": "p1",
+    "children": [
+     {
+      "label": "donor + acceptor",
+      "part": "p1"
+     },
+     {
+      "label": "equilibrium",
+      "part": "p1"
+     },
+     {
+      "label": "vs α substitution",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Dehydration",
+    "part": "p2",
+    "children": [
+     {
+      "label": "E1cB",
+      "part": "p2"
+     },
+     {
+      "label": "conjugated enone",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Synthesis",
+    "part": "p3",
+    "children": [
+     {
+      "label": "work backward",
+      "part": "p3"
+     },
+     {
+      "label": "2-ethyl-1-hexanol",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

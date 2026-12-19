@@ -1,0 +1,432 @@
+{
+ "title": "Michael, Stork Enamine and Robinson Reactions; Biological Condensations",
+ "section": "23.10–23.13",
+ "chapter": "Chapter 23",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/23-10-conjugate-carbonyl-additions-the-michael-reaction",
+ "figureUrl": "../condense/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Michael",
+   "title": "Conjugate carbonyl additions: the Michael reaction",
+   "text": {
+    "book": "<p>Some nucleophiles, such as amines, add to α,β-unsaturated aldehydes and ketones to give conjugate addition products rather than direct addition products. A nucleophilic enolate ion can do the same, in the <b>Michael reaction</b>, named for Arthur Michael. The best Michael reactions use a particularly stable enolate, from a β-keto ester or other 1,3-dicarbonyl compound, and an unhindered α,β-unsaturated ketone: ethyl acetoacetate and 3-buten-2-one, with sodium ethoxide, give the conjugate addition product. The enolate donor adds to the β carbon of the unsaturated acceptor (Figure 23.7).</p><p>Many α,β-unsaturated compounds can be acceptors: aldehydes, ketones, esters, thioesters, nitriles, amides and nitro compounds. Donors include β-diketones, β-keto esters, malonic esters, β-keto nitriles and nitro compounds (Table 23.1). The product of a Michael reaction is a 1,5-dicarbonyl compound, and the new C–C bond joins the α carbon of the acidic donor to the β carbon of the acceptor (Worked Example 23.5).</p>",
+    "plain": "<p><b>Michael:</b> stable enolate (β-dicarbonyl) + α,β-unsaturated carbonyl → adds at the <b>β carbon</b>.</p><p><b>Product:</b> 1,5-dicarbonyl compound.</p><p><b>New bond:</b> donor's α C — acceptor's β C.</p>"
+   },
+   "examples": {
+    "sports": "The Michael donor doesn't go for the obvious target (the C=O); it hits the far post (the β carbon).",
+    "music": "A conjugate addition lands on the off-beat: the β carbon, not the carbonyl.",
+    "food": "Some flavor molecules and natural toxins act as Michael acceptors toward proteins.",
+    "gaming": "Table 23.1 is your loadout list: six acceptors, five donors.",
+    "health": "Several anticancer drugs work as Michael acceptors that bond to a cysteine in their target protein.",
+    "racing": "The electrons travel through the conjugated system like power through a drivetrain, out to the β carbon."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "michael"
+    },
+    {
+     "type": "names",
+     "id": "mich"
+    },
+    {
+     "type": "figure",
+     "view": "michael",
+     "caption": "Computed: 3-buten-2-one, a Michael acceptor. Where is its lowest empty orbital, the one a nucleophile fills?"
+    }
+   ],
+   "check": {
+    "q": "In a Michael reaction, the enolate adds to the:",
+    "options": [
+     {
+      "t": "β carbon of the unsaturated carbonyl",
+      "ok": true,
+      "fb": "Right. Conjugate addition."
+     },
+     {
+      "t": "carbonyl carbon",
+      "ok": false,
+      "fb": "Not quite. That's direct (1,2) addition."
+     },
+     {
+      "t": "α carbon",
+      "ok": false,
+      "fb": "Not quite. Not quite."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Stork, Robinson",
+   "title": "The Stork enamine reaction and the Robinson annulation",
+   "text": {
+    "book": "<p>Other carbon nucleophiles also add in Michael-like reactions. Among the most important, especially in biology, are <b>enamines</b>, made from a ketone and a secondary amine (cyclohexanone and pyrrolidine give 1-pyrrolidinocyclohexene, 87%). Enamines are electronically like enolates: overlap of the nitrogen lone pair with the C=C p orbitals raises the electron density on the α carbon, as the potential map of <i>N</i>,<i>N</i>-dimethylaminoethylene shows. In the <b>Stork enamine reaction</b>, the enamine adds to an α,β-unsaturated carbonyl acceptor, and aqueous acid then hydrolyzes the product to a 1,5-dicarbonyl compound: cyclohexanone, pyrrolidine and 3-buten-2-one give a 1,5-diketone (71%, Figure 23.8). The net result is a Michael addition of a ketone. Enamines have two advantages: they are neutral and easy to make and handle, and an enamine from a simple <i>mono</i>ketone can be used, while only β-dicarbonyl enolates work well otherwise (Worked Example 23.6).</p><p>The <b>Robinson annulation</b>, named for Robert Robinson (Nobel Prize, 1947), builds a new ring: a Michael reaction between a donor (a β-keto ester, enamine or β-diketone) and an α,β-unsaturated ketone such as 3-buten-2-one gives a 1,5-diketone, which then undergoes an intramolecular aldol condensation to a substituted 2-cyclohexenone. A Robinson annulation between 2-methyl-1,3-cyclopentanedione and an aryl-substituted enone is a key step in a synthesis of the steroid hormone estrone (Figure 23.9).</p>",
+    "plain": "<p><b>Enamine</b> (ketone + 2° amine) ≈ a neutral enolate: N's lone pair makes the α C nucleophilic.</p><p><b>Stork:</b> enamine + enone → hydrolyze → 1,5-diketone (a Michael addition of a plain ketone).</p><p><b>Robinson annulation:</b> Michael + intramolecular aldol → new cyclohexenone ring (estrone).</p>"
+   },
+   "examples": {
+    "sports": "The Robinson annulation is a two-play combination that scores a whole new ring.",
+    "music": "Michael, then aldol: two familiar movements combined into one piece.",
+    "food": "Enamine chemistry happens in the browning reactions of cooking, between amines and carbonyls.",
+    "gaming": "Enamines are a neutral, easy-to-handle version of the enolate: same moves, less risk.",
+    "health": "The Robinson annulation was a key step in a synthesis of the hormone estrone.",
+    "racing": "An enamine is the reliable street version of the high-strung enolate race engine."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "enamine",
+     "caption": "Computed: an enamine beside the Chapter 22 enol and propene. Which gives up electrons most readily?"
+    },
+    {
+     "type": "rx",
+     "id": "michael"
+    }
+   ],
+   "check": {
+    "q": "The Robinson annulation is:",
+    "options": [
+     {
+      "t": "a Michael reaction followed by an intramolecular aldol condensation",
+      "ok": true,
+      "fb": "Right. It builds a cyclohexenone."
+     },
+     {
+      "t": "two Claisen condensations",
+      "ok": false,
+      "fb": "Not quite. Not quite."
+     },
+     {
+      "t": "a Diels–Alder reaction",
+      "ok": false,
+      "fb": "Not quite. Not quite."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Biological",
+   "title": "Biological carbonyl condensations, and a prologue to metabolism",
+   "text": {
+    "book": "<p>Aldol reactions are especially common in carbohydrate metabolism, catalyzed by <b>aldolases</b>. Type I aldolases, in animals and higher plants, work through an enamine; type II, in fungi and bacteria, use a metal ion (usually Zn<sup>2+</sup>) as a Lewis acid and work through an enolate. In glucose biosynthesis, dihydroxyacetone phosphate and glyceraldehyde 3-phosphate give fructose 1,6-bisphosphate. These are mixed aldol reactions, which would give mixtures in the laboratory but are selective in living systems because of the enzyme.</p><p>Claisen condensations occur in many pathways too. In fatty-acid biosynthesis, decarboxylation of malonyl ACP gives an enolate that adds to an acyl group bonded through a thioester to a synthase enzyme; the tetrahedral intermediate expels the synthase, giving acetoacetyl ACP (ACP, acyl carrier protein). Butyryl synthase and malonyl ACP likewise give 3-ketohexanoyl ACP.</p><p><b>Biochemistry is carbonyl chemistry.</b> Almost all metabolic pathways use the four fundamental carbonyl reactions: nucleophilic addition, nucleophilic acyl substitution, α substitution and carbonyl condensation. In glycolysis, glucose opens from its cyclic hemiacetal to its open-chain aldehyde, tautomerizes through an enol to fructose, and fructose, a β-hydroxy ketone, is cleaved by a retro-aldol reaction into two three-carbon molecules, one ketone and one aldehyde; further carbonyl reactions lead to pyruvate.</p>",
+    "plain": "<p><b>Aldolases:</b> type I (enamine, animals), type II (Zn²⁺, enolate; fungi, bacteria). DHAP + G3P → fructose 1,6-bisphosphate.</p><p><b>Claisen in fat synthesis:</b> malonyl ACP → acetoacetyl ACP + CO₂.</p><p><b>Glycolysis:</b> fructose is split by a retro-aldol.</p><p>Biochemistry is carbonyl chemistry.</p>"
+   },
+   "examples": {
+    "sports": "Every sprint burns glucose through glycolysis, including a retro-aldol step.",
+    "music": "Metabolism is a symphony written with four carbonyl reactions.",
+    "food": "Fats you eat and fats you make: the second kind are built by Claisen condensations.",
+    "gaming": "Enzymes are the referees that make a messy mixed aldol come out clean.",
+    "health": "Aldolase deficiencies and fatty-acid synthesis are both active areas of medical research.",
+    "racing": "Glycolysis is the cell's quick-start fuel system."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "bio"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:michael",
+      "rx:bio",
+      "mb"
+     ],
+     "title": "Practice: Michael, Stork, Robinson and biological condensations"
+    }
+   ],
+   "check": {
+    "q": "Why do aldolase-catalyzed mixed aldols give one product?",
+    "options": [
+     {
+      "t": "the enzyme is selective",
+      "ok": true,
+      "fb": "Right. In the laboratory they would give mixtures."
+     },
+     {
+      "t": "the partners have no α hydrogens",
+      "ok": false,
+      "fb": "Not quite. Both have α hydrogens."
+     },
+     {
+      "t": "they use LDA",
+      "ok": false,
+      "fb": "Not quite. Not in cells."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The Michael reaction is a:",
+   "options": [
+    "conjugate addition",
+    "direct addition",
+    "Claisen condensation",
+    "α alkylation"
+   ],
+   "a": 0,
+   "why": "Section 23.10.",
+   "part": "p1"
+  },
+  {
+   "q": "Ethyl acetoacetate + 3-buten-2-one gives a:",
+   "options": [
+    "1,5-dicarbonyl compound",
+    "1,3-dicarbonyl compound",
+    "β-hydroxy ketone",
+    "cyclopropane"
+   ],
+   "a": 0,
+   "why": "Figure 23.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Which is a Michael acceptor?",
+   "options": [
+    "propenenitrile",
+    "diethyl malonate",
+    "2,4-pentanedione",
+    "nitroethane"
+   ],
+   "a": 0,
+   "why": "Table 23.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Which is a Michael donor?",
+   "options": [
+    "a β-keto ester",
+    "3-buten-2-one",
+    "propenal",
+    "nitroethylene"
+   ],
+   "a": 0,
+   "why": "Table 23.1.",
+   "part": "p1"
+  },
+  {
+   "q": "An enamine is made from a ketone and:",
+   "options": [
+    "a secondary amine",
+    "a primary amine",
+    "ammonia",
+    "a tertiary amine"
+   ],
+   "a": 0,
+   "why": "Section 23.11.",
+   "part": "p2"
+  },
+  {
+   "q": "The Stork reaction of cyclohexanone, pyrrolidine and 3-buten-2-one gives:",
+   "options": [
+    "a 1,5-diketone (71%)",
+    "a 1,3-diketone",
+    "an amide",
+    "cyclohexanol"
+   ],
+   "a": 0,
+   "why": "Figure 23.8.",
+   "part": "p2"
+  },
+  {
+   "q": "Robinson annulation builds a:",
+   "options": [
+    "2-cyclohexenone ring",
+    "cyclopentane ring",
+    "lactone",
+    "benzene ring"
+   ],
+   "a": 0,
+   "why": "Section 23.12.",
+   "part": "p2"
+  },
+  {
+   "q": "A Robinson annulation was used in a synthesis of:",
+   "options": [
+    "estrone",
+    "penicillin",
+    "aspirin",
+    "nylon"
+   ],
+   "a": 0,
+   "why": "Figure 23.9.",
+   "part": "p2"
+  },
+  {
+   "q": "Type I aldolases work through:",
+   "options": [
+    "an enamine",
+    "a Zn²⁺ enolate",
+    "a radical",
+    "a carbocation"
+   ],
+   "a": 0,
+   "why": "Section 23.13.",
+   "part": "p3"
+  },
+  {
+   "q": "In glycolysis, fructose is split by a:",
+   "options": [
+    "retro-aldol reaction",
+    "Claisen condensation",
+    "Michael reaction",
+    "Dieckmann cyclization"
+   ],
+   "a": 0,
+   "why": "A Prologue to Metabolism.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Michael",
+   "body": "Stable enolate adds to the {{β carbon|beta carbon}}.",
+   "say": "Conjugate addition."
+  },
+  {
+   "title": "Products",
+   "body": "A 1,{{5}}-dicarbonyl compound.",
+   "say": "Worked Example 23.5."
+  },
+  {
+   "title": "Enamines",
+   "body": "Ketone + {{secondary amine}}: a neutral enolate.",
+   "say": "N's lone pair."
+  },
+  {
+   "title": "Stork",
+   "body": "Enamine + enone, then {{hydrolysis}}.",
+   "say": "Michael addition of a ketone."
+  },
+  {
+   "title": "Robinson",
+   "body": "Michael + intramolecular {{aldol}} → cyclohexenone.",
+   "say": "Estrone."
+  },
+  {
+   "title": "In cells",
+   "body": "Aldolases, {{Claisen}} in fat synthesis, retro-aldol in glycolysis.",
+   "say": "Biochemistry is carbonyl chemistry."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why does a Michael donor attack the β carbon instead of the carbonyl carbon?"
+  },
+  {
+   "who": "T",
+   "text": "In an α,β-unsaturated carbonyl the C=C and C=O are conjugated, so the β carbon carries some of the carbonyl's positive character. A soft, stabilized enolate prefers that end, and the product is a new enolate that just picks up a proton."
+  },
+  {
+   "who": "S",
+   "text": "Why do we need a β-dicarbonyl donor?"
+  },
+  {
+   "who": "T",
+   "text": "Its enolate is stable enough to form with ethoxide and selective enough to do clean conjugate addition. A plain ketone enolate is harder to control."
+  },
+  {
+   "who": "S",
+   "text": "And that's where enamines come in?"
+  },
+  {
+   "who": "T",
+   "text": "Right. Make an enamine from a simple ketone and a secondary amine. It's neutral and easy to handle, but its α carbon is nucleophilic like an enolate's. Add it to the enone, hydrolyze, and you have the Michael product of a plain ketone. That's the Stork reaction."
+  },
+  {
+   "who": "S",
+   "text": "Does any of this happen in my body?"
+  },
+  {
+   "who": "T",
+   "text": "Constantly. Aldolases make and break sugars, fatty acids are built by Claisen condensations, and glycolysis splits fructose with a retro-aldol. Biochemistry is carbonyl chemistry."
+  }
+ ],
+ "mindmap": {
+  "label": "Michael to metabolism",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Michael",
+    "part": "p1",
+    "children": [
+     {
+      "label": "β carbon",
+      "part": "p1"
+     },
+     {
+      "label": "Table 23.1",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Stork, Robinson",
+    "part": "p2",
+    "children": [
+     {
+      "label": "enamines",
+      "part": "p2"
+     },
+     {
+      "label": "annulation",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Biological",
+    "part": "p3",
+    "children": [
+     {
+      "label": "aldolases",
+      "part": "p3"
+     },
+     {
+      "label": "Claisen in fat synthesis",
+      "part": "p3"
+     },
+     {
+      "label": "glycolysis",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -211,7 +211,8 @@
       return P;
     }
     if (kind.indexOf("plan:") === 0) {
-      var dp = S.plan[kind.slice(5)], t = pick(dp.targets.filter(function (tt) { return tt.routes.some(function (r) { return r.ok; }) && tt.routes.some(function (r) { return !r.ok; }); }) || dp.targets);
+      var dp = S.plan[kind.slice(5)], both = dp.targets.filter(function (tt) { return tt.routes.some(function (r) { return r.ok; }) && tt.routes.some(function (r) { return !r.ok; }); });
+      var t = pick(both.length ? both : dp.targets);   // targets with a ✓ and a ✗ route make the question; an empty filter falls back
       var good = pick(t.routes.filter(function (r) { return r.ok; })), bad = t.routes.filter(function (r) { return !r.ok; });
       var opts = shuffle([good].concat(shuffle(bad).slice(0, 3)));
       P.q = (dp.q || "Which route works best for") + " <b>" + t.mol.name + "</b>?"; P.options = opts.map(function (r) { return r.label; }); P.a = opts.indexOf(good);

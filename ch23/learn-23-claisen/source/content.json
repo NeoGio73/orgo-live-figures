@@ -1,0 +1,443 @@
+{
+ "title": "Mixed and Intramolecular Aldols, Claisen and Dieckmann Reactions",
+ "section": "23.5–23.9",
+ "chapter": "Chapter 23",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/23-5-mixed-aldol-reactions",
+ "figureUrl": "../condense/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Mixed aldol",
+   "title": "Mixed and intramolecular aldol reactions",
+   "text": {
+    "book": "<p>An aldol reaction between two different but similar partners usually gives a mixture of four products: acetaldehyde and propanal give two symmetrical and two mixed aldols, which is of no practical value. A mixed aldol gives one product if (1) one partner has no α hydrogens, so it can't be a donor, but has an unhindered carbonyl group, so it is a good acceptor, as benzaldehyde and formaldehyde are (2-methylcyclohexanone and benzaldehyde give 2-benzylidene-6-methylcyclohexanone, 78%); or (2) one partner is much more acidic than the other and is converted to its enolate preferentially, as ethyl acetoacetate is (with cyclohexanone it gives ethyl 2-cyclohexylidene-3-oxobutanoate, 80%).</p><p>Certain dicarbonyl compounds undergo an <b>intramolecular aldol reaction</b>, giving a ring: a 1,4-diketone such as 2,5-hexanedione gives a cyclopentenone, and a 1,5-diketone such as 2,6-heptanedione gives a cyclohexenone. 2,5-Hexanedione could also, in principle, give the three-membered-ring product (2-methylcyclopropenyl)ethanone, but only the cyclopentenone forms (Figure 23.4). Every step is reversible, so equilibrium is reached, and the strain-free cyclopentenone is much more stable than the highly strained cyclopropene. For the same reason, 1,5-diketones give only cyclohexenones, not acylcyclobutenes.</p>",
+    "plain": "<p><b>Mixed aldol works if:</b> one partner has no α H (benzaldehyde, formaldehyde), or one is much more acidic (ethyl acetoacetate). Otherwise: four products.</p><p><b>Intramolecular:</b> 1,4-diketone → cyclopentenone; 1,5-diketone → cyclohexenone. Reversible, so the unstrained ring wins.</p>"
+   },
+   "examples": {
+    "sports": "Mixed doubles works only if each player has a clear role; two all-rounders give four possible pairings.",
+    "music": "One partner who can only play harmony (benzaldehyde) makes the duet clean.",
+    "food": "Benzaldehyde (almond flavor) is a classic acceptor in mixed aldol reactions.",
+    "gaming": "Ring closure is a respawn that always picks the most stable spawn point: five or six, never three.",
+    "health": "Many drugs contain cyclopentenone or cyclohexenone rings made by intramolecular aldols.",
+    "racing": "A five-membered ring is a smooth corner; a three-membered ring is a hairpin with no room."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "mixed"
+    },
+    {
+     "type": "figure",
+     "view": "ring",
+     "caption": "Computed: Figure 23.4. The two possible ring products from 2,5-hexanedione, and from 2,6-heptanedione."
+    }
+   ],
+   "check": {
+    "q": "2,5-Hexanedione gives 3-methyl-2-cyclopentenone, not the cyclopropene, because:",
+    "options": [
+     {
+      "t": "all steps are reversible, and the cyclopentenone is far more stable",
+      "ok": true,
+      "fb": "Right. An equilibrium picks the most stable product."
+     },
+     {
+      "t": "three-membered rings form faster",
+      "ok": false,
+      "fb": "Not quite. Speed doesn't decide an equilibrium."
+     },
+     {
+      "t": "the cyclopropene is aromatic",
+      "ok": false,
+      "fb": "Not quite. It isn't."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Claisen",
+   "title": "The Claisen condensation and mixed Claisen reactions",
+   "text": {
+    "book": "<p>Esters are weakly acidic too. With one equivalent of a base such as sodium ethoxide, an ester with an α hydrogen undergoes a reversible condensation to a β-keto ester, the <b>Claisen condensation</b>: ethyl acetate gives ethyl acetoacetate (75%). The mechanism is like the aldol's (Figure 23.5), except for the fate of the tetrahedral intermediate: in the aldol it is protonated to an alcohol, as for aldehydes and ketones, while in the Claisen it expels an alkoxide to give an acyl substitution product, as for esters.</p><p>If the starting ester has more than one acidic α hydrogen, the β-keto ester product has a highly acidic, doubly activated hydrogen that base removes. That deprotonation needs a full equivalent of base, not a catalytic amount, and it drives the equilibrium completely to the product side, so yields are high. Ethyl propanoate gives ethyl 2-methyl-3-oxopentanoate (Worked Example 23.3).</p><p><b>Mixed Claisen</b> condensations succeed only when one ester has no α hydrogens and so can't form an enolate: ethyl benzoate and ethyl formate can only be acceptors (ethyl benzoate and ethyl acetate, with NaH in THF, give ethyl benzoylacetate). Claisen-like reactions between an ester and a ketone give β-diketones, best with an ester that has no α hydrogens, such as ethyl formate. Diethyl oxalate also gives high yields: with ethyl acetate it gives diethyl 2-oxosuccinate (Worked Example 23.4).</p>",
+    "plain": "<p><b>Claisen:</b> 2 esters → β-keto ester + ROH.</p><p><b>Like the aldol,</b> except the tetrahedral intermediate expels ⁻OR (acyl substitution).</p><p><b>Full equivalent of base:</b> deprotonating the product (pKa 11) drives the reaction.</p><p><b>Mixed Claisen:</b> one ester with no α H (benzoate, formate, oxalate).</p>"
+   },
+   "examples": {
+    "sports": "The final whistle: deprotonating the product locks in the win.",
+    "music": "Same opening as the aldol, different ending: the intermediate drops an alkoxide.",
+    "food": "Your body makes acetoacetyl groups by a Claisen condensation when it builds fats.",
+    "gaming": "Ethyl formate is a support-only character: it can receive, never attack.",
+    "health": "Ketone bodies such as acetoacetate are β-keto acids, Claisen-type products.",
+    "racing": "The product's acidity is the downforce that holds the equilibrium on the track."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "claisen"
+    },
+    {
+     "type": "figure",
+     "view": "claisen",
+     "caption": "Computed: the Claisen condensation of ethyl acetate in two stages. The condensation itself, then the deprotonation that drives it."
+    }
+   ],
+   "check": {
+    "q": "Why does the Claisen condensation need a full equivalent of base?",
+    "options": [
+     {
+      "t": "the β-keto ester product is deprotonated, which drives the equilibrium",
+      "ok": true,
+      "fb": "Right. Figure 23.5, step 4."
+     },
+     {
+      "t": "the base is a reactant in step 1 only",
+      "ok": false,
+      "fb": "Not quite. It's regenerated in step 3."
+     },
+     {
+      "t": "esters are strong acids",
+      "ok": false,
+      "fb": "Not quite. They're weak acids."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Dieckmann",
+   "title": "Intramolecular Claisen condensations: the Dieckmann cyclization",
+   "text": {
+    "book": "<p>Diesters undergo intramolecular Claisen condensations, called <b>Dieckmann cyclizations</b>, just as diketones undergo intramolecular aldol reactions. It works best on 1,6-diesters, which give five-membered cyclic β-keto esters (diethyl hexanedioate gives ethyl 2-oxocyclopentanecarboxylate, 82%), and on 1,7-diesters, which give six-membered ones (ethyl 2-oxocyclohexanecarboxylate). The mechanism is the Claisen's (Figure 23.6): one ester group becomes an enolate, which carries out an acyl substitution on the other ester group at the far end of the chain.</p><p>The cyclic β-keto ester can then be alkylated and decarboxylated, as in the acetoacetic ester synthesis: ethyl 2-oxocyclohexanecarboxylate and allyl bromide give 2-allylcyclohexanone (83%). The sequence (1) Dieckmann cyclization, (2) β-keto ester alkylation, (3) decarboxylation is a powerful method for preparing 2-substituted cyclopentanones and cyclohexanones.</p>",
+    "plain": "<p><b>Dieckmann</b> = intramolecular Claisen.</p><p>1,6-diester → 5-ring β-keto ester; 1,7-diester → 6-ring.</p><p><b>Then:</b> alkylate and decarboxylate → 2-substituted cyclopentanone or cyclohexanone.</p>"
+   },
+   "examples": {
+    "sports": "A Dieckmann is a give-and-go to yourself: both ends of the same chain.",
+    "music": "A chain that resolves back on itself: the melody returns to its first note.",
+    "food": "Cyclic ketones from such routes are used in flavors and fragrances.",
+    "gaming": "Close the loop, then upgrade it: Dieckmann, alkylate, decarboxylate.",
+    "health": "Five- and six-membered carbocycles are the cores of many drug molecules.",
+    "racing": "A circuit, not a drag strip: the chain ends join to make the ring."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "claisen"
+    },
+    {
+     "type": "plan",
+     "id": "mixed"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:mixed",
+      "rx:claisen",
+      "plan:mixed",
+      "cl"
+     ],
+     "title": "Practice: mixed aldols, Claisen and Dieckmann"
+    }
+   ],
+   "check": {
+    "q": "Diethyl hexanedioate (a 1,6-diester) cyclizes to a:",
+    "options": [
+     {
+      "t": "five-membered cyclic β-keto ester",
+      "ok": true,
+      "fb": "Right. Ethyl 2-oxocyclopentanecarboxylate, 82%."
+     },
+     {
+      "t": "six-membered ring",
+      "ok": false,
+      "fb": "Not quite. That's from a 1,7-diester."
+     },
+     {
+      "t": "lactone",
+      "ok": false,
+      "fb": "Not quite. Not a lactone."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Acetaldehyde + propanal with base gives:",
+   "options": [
+    "a mixture of four aldols",
+    "one mixed aldol",
+    "no reaction",
+    "an ester"
+   ],
+   "a": 0,
+   "why": "Section 23.5.",
+   "part": "p1"
+  },
+  {
+   "q": "Which partner makes a mixed aldol clean?",
+   "options": [
+    "benzaldehyde",
+    "propanal",
+    "acetone",
+    "butanal"
+   ],
+   "a": 0,
+   "why": "No α hydrogens.",
+   "part": "p1"
+  },
+  {
+   "q": "A 1,5-diketone in base gives a:",
+   "options": [
+    "cyclohexenone",
+    "cyclopentenone",
+    "cyclobutene",
+    "lactone"
+   ],
+   "a": 0,
+   "why": "Section 23.6.",
+   "part": "p1"
+  },
+  {
+   "q": "The Claisen condensation of ethyl acetate gives:",
+   "options": [
+    "ethyl acetoacetate",
+    "ethyl butanoate",
+    "3-hydroxybutanoate",
+    "acetone"
+   ],
+   "a": 0,
+   "why": "75%.",
+   "part": "p2"
+  },
+  {
+   "q": "In the Claisen mechanism, the tetrahedral intermediate:",
+   "options": [
+    "expels ethoxide",
+    "is protonated",
+    "loses water",
+    "adds a second enolate"
+   ],
+   "a": 0,
+   "why": "Figure 23.5.",
+   "part": "p2"
+  },
+  {
+   "q": "Ethyl propanoate's Claisen product is:",
+   "options": [
+    "ethyl 2-methyl-3-oxopentanoate",
+    "ethyl 3-oxohexanoate",
+    "ethyl 2-ethyl-3-oxobutanoate",
+    "propyl propanoate"
+   ],
+   "a": 0,
+   "why": "Worked Example 23.3.",
+   "part": "p2"
+  },
+  {
+   "q": "Which ester can only be an acceptor in a mixed Claisen?",
+   "options": [
+    "ethyl formate",
+    "ethyl acetate",
+    "ethyl propanoate",
+    "ethyl butanoate"
+   ],
+   "a": 0,
+   "why": "No α hydrogens.",
+   "part": "p2"
+  },
+  {
+   "q": "Diethyl oxalate + ethyl acetate gives:",
+   "options": [
+    "diethyl 2-oxosuccinate",
+    "diethyl malonate",
+    "ethyl acetoacetate",
+    "diethyl succinate"
+   ],
+   "a": 0,
+   "why": "Worked Example 23.4.",
+   "part": "p2"
+  },
+  {
+   "q": "A Dieckmann cyclization of a 1,7-diester gives a:",
+   "options": [
+    "six-membered cyclic β-keto ester",
+    "five-membered ring",
+    "lactone",
+    "β-hydroxy ester"
+   ],
+   "a": 0,
+   "why": "Section 23.9.",
+   "part": "p3"
+  },
+  {
+   "q": "Ethyl 2-oxocyclohexanecarboxylate + allyl bromide, then H₃O⁺ and heat, gives:",
+   "options": [
+    "2-allylcyclohexanone",
+    "allylcyclohexane",
+    "cyclohexanone",
+    "2-allylcyclohexanol"
+   ],
+   "a": 0,
+   "why": "83%.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Mixed aldol",
+   "body": "Clean only if one partner has no {{α hydrogens|alpha hydrogens}} or is much more acidic.",
+   "say": "Otherwise four products."
+  },
+  {
+   "title": "Ring closure",
+   "body": "1,4-diketone → {{cyclopentenone}}; 1,5-diketone → cyclohexenone.",
+   "say": "Figure 23.4."
+  },
+  {
+   "title": "Claisen",
+   "body": "2 esters → {{β-keto ester|beta-keto ester}}.",
+   "say": "Ethyl acetoacetate, 75%."
+  },
+  {
+   "title": "Driving force",
+   "body": "Deprotonating the {{product}} pulls the equilibrium.",
+   "say": "A full equivalent of base."
+  },
+  {
+   "title": "Mixed Claisen",
+   "body": "Acceptors: ethyl {{benzoate}}, formate, oxalate.",
+   "say": "No α hydrogens."
+  },
+  {
+   "title": "Dieckmann",
+   "body": "1,6- and 1,7-{{diesters}} → cyclic β-keto esters.",
+   "say": "Then alkylate, decarboxylate."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is a mixed aldol usually useless?"
+  },
+  {
+   "who": "T",
+   "text": "If both partners can be donors and both can be acceptors, you get every combination: two symmetrical aldols and two mixed ones. The trick is to give one partner only one possible role."
+  },
+  {
+   "who": "S",
+   "text": "Like benzaldehyde, which has no α hydrogens."
+  },
+  {
+   "who": "T",
+   "text": "Exactly. It can only accept. Or use a partner so much more acidic, like ethyl acetoacetate, that it's the only enolate in the flask."
+  },
+  {
+   "who": "S",
+   "text": "Why doesn't 2,5-hexanedione make the three-membered ring?"
+  },
+  {
+   "who": "T",
+   "text": "Every step is reversible, so the reaction settles at equilibrium, and a cyclopropene is badly strained. The cyclopentenone is far more stable, so that's what you get."
+  },
+  {
+   "who": "S",
+   "text": "And the Claisen needs a full equivalent of base because…"
+  },
+  {
+   "who": "T",
+   "text": "The condensation step itself isn't very favorable. But the product has a hydrogen between two carbonyls, pKa about 11, and ethoxide rips it off. That deprotonation is what drives the reaction, and it uses up the base."
+  }
+ ],
+ "mindmap": {
+  "label": "Mixed, Claisen, Dieckmann",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Mixed aldol",
+    "part": "p1",
+    "children": [
+     {
+      "label": "no α H acceptor",
+      "part": "p1"
+     },
+     {
+      "label": "acidic donor",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Intramolecular aldol",
+    "part": "p1",
+    "children": [
+     {
+      "label": "5- and 6-rings",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Claisen",
+    "part": "p2",
+    "children": [
+     {
+      "label": "β-keto ester",
+      "part": "p2"
+     },
+     {
+      "label": "full equivalent of base",
+      "part": "p2"
+     },
+     {
+      "label": "mixed Claisen",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Dieckmann",
+    "part": "p3",
+    "children": [
+     {
+      "label": "1,6 → 5; 1,7 → 6",
+      "part": "p3"
+     },
+     {
+      "label": "alkylate, decarboxylate",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}
