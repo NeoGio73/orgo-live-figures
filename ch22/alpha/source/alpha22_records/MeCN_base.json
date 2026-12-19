@@ -1,0 +1,81 @@
+{
+"key": "MeCN_base",
+"smiles": "[CH2-]C#N",
+"charge": -1,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -132.15338196756633,
+"energy_water_hartree": -132.2532566688133,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+-1.3154,
+-0.0,
+-0.0
+]
+},
+{
+"el": "C",
+"xyz": [
+0.0614,
+0.0001,
+0.0
+]
+},
+{
+"el": "N",
+"xyz": [
+1.254,
+-0.0,
+-0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.8744,
+0.9316,
+0.0295
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.8744,
+-0.9317,
+-0.0297
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.3768
+],
+[
+0,
+3,
+1.0869
+],
+[
+0,
+4,
+1.0869
+],
+[
+1,
+2,
+1.1926
+]
+],
+"iao_charges": [
+-0.763,
+0.11,
+-0.573,
+0.113,
+0.113
+],
+"name": "acetonitrile anion",
+"seconds": 24
+}

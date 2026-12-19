@@ -1,0 +1,81 @@
+{
+"key": "MeOH_base",
+"smiles": "C[O-]",
+"charge": -1,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -115.10850970083985,
+"energy_water_hartree": -115.22384065602515,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+-0.654,
+0.0,
+-0.0
+]
+},
+{
+"el": "O",
+"xyz": [
+0.654,
+-0.0,
+0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.1957,
+0.7517,
+0.7044
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.1957,
+0.2341,
+-1.0032
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.1956,
+-0.9859,
+0.2988
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.308
+],
+[
+0,
+2,
+1.1639
+],
+[
+0,
+3,
+1.1639
+],
+[
+0,
+4,
+1.1639
+]
+],
+"iao_charges": [
+-0.053,
+-0.868,
+-0.026,
+-0.026,
+-0.026
+],
+"name": "methoxide",
+"seconds": 18
+}

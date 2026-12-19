@@ -336,6 +336,34 @@
      "title": "Carboxylic acid derivatives, computed"
     }
    ]
+  },
+  {
+   "n": 22,
+   "title": "Carbonyl Alpha-Substitution Reactions",
+   "short": "α Substitution",
+   "pages": [
+    {
+     "path": "ch22/learn-22-enols",
+     "sections": "22.1–22.4",
+     "title": "Keto–Enol Tautomerism, Enols and α Halogenation"
+    },
+    {
+     "path": "ch22/learn-22-enolates",
+     "sections": "22.5–22.6",
+     "title": "Acidity of α Hydrogens and Reactivity of Enolate Ions"
+    },
+    {
+     "path": "ch22/learn-22-alkylation",
+     "sections": "22.7",
+     "title": "Alkylation of Enolate Ions"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch22/alpha",
+     "title": "α Hydrogens, enols and enolates, computed"
+    }
+   ]
   }
  ]
 }

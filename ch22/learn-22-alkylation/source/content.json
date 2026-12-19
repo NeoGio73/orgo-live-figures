@@ -1,0 +1,423 @@
+{
+ "title": "Alkylation of Enolate Ions",
+ "section": "22.7",
+ "chapter": "Chapter 22",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/22-7-alkylation-of-enolate-ions",
+ "figureUrl": "../alpha/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Malonic ester",
+   "title": "Enolate alkylation and the malonic ester synthesis",
+   "text": {
+    "book": "<p>The most useful reaction of enolate ions is <b>alkylation</b> by an alkyl halide, which forms a new C–C bond and joins two smaller pieces. It is an S<sub>N</sub>2 reaction, with all of S<sub>N</sub>2's limits: the leaving group can be chloride, bromide, iodide or tosylate; the alkyl group should be methyl or primary, preferably allylic or benzylic; secondary halides react poorly, tertiary halides not at all (E2 elimination wins), and vinylic and aryl halides are unreactive because backside approach is blocked.</p><p>The <b>malonic ester synthesis</b> turns an alkyl halide into a carboxylic acid two carbons longer, RX → RCH<sub>2</sub>CO<sub>2</sub>H. Diethyl malonate (p<i>K</i><sub>a</sub> 13) is deprotonated by sodium ethoxide in ethanol, and the enolate is alkylated; with one α hydrogen left, a second alkylation is possible. Heating with aqueous HCl hydrolyzes both esters, and the malonic acid loses CO<sub>2</sub>. <b>Decarboxylation</b> is not a general reaction of acids: only substituted malonic acids and β-keto acids, with a second carbonyl two atoms from the –CO<sub>2</sub>H, lose CO<sub>2</sub> on heating, by a cyclic mechanism that first gives an enol. 1-Bromobutane gives hexanoic acid (and, with a second alkylation by CH<sub>3</sub>I, 2-methylhexanoic acid), and 1,4-dibromobutane with two equivalents of base gives cyclopentanecarboxylic acid, the second alkylation closing a ring. Three- to six-membered rings can be made, in falling yields. Heptanoic acid comes from 1-bromopentane (Worked Example 22.2).</p>",
+    "plain": "<p><b>Enolate + R–X (S<sub>N</sub>2):</b> new C–C bond. R = methyl, 1°, allylic, benzylic. Not 3° (E2), not vinyl or aryl.</p><p><b>Malonic ester synthesis:</b> RX → RCH₂CO₂H (+2 C).</p><ol><li>NaOEt, then RX (repeat for a second R)</li><li>H₃O⁺, heat: hydrolysis, then −CO₂</li></ol><p>Only malonic and β-keto acids decarboxylate.</p>"
+   },
+   "examples": {
+    "sports": "Malonic ester is a two-carbon relay leg: hand it an alkyl halide, and it comes back two carbons longer.",
+    "music": "Hydrolysis, then decarboxylation: the final cadence, with CO₂ released.",
+    "food": "Decarboxylation of β-keto acids happens in metabolism too, as in the citric acid cycle.",
+    "gaming": "Choose your halide carefully: tertiary ones trigger the E2 trap.",
+    "health": "Many drugs, including the barbiturates, start from alkylated malonic esters.",
+    "racing": "Chain extension by exactly two carbons: a precise length adjustment."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "decarb"
+    },
+    {
+     "type": "rx",
+     "id": "mal"
+    }
+   ],
+   "check": {
+    "q": "Which alkyl halide can't be used in a malonic ester synthesis?",
+    "options": [
+     {
+      "t": "2-bromo-2-methylpropane",
+      "ok": true,
+      "fb": "Right. Tertiary: E2 instead of S<sub>N</sub>2."
+     },
+     {
+      "t": "bromoethane",
+      "ok": false,
+      "fb": "Not quite. Primary: fine."
+     },
+     {
+      "t": "benzyl bromide",
+      "ok": false,
+      "fb": "Not quite. Benzylic: excellent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Acetoacetic ester",
+   "title": "The acetoacetic ester synthesis and direct alkylation",
+   "text": {
+    "book": "<p>The <b>acetoacetic ester synthesis</b> turns an alkyl halide into a methyl ketone three carbons longer, RX → RCH<sub>2</sub>COCH<sub>3</sub>. Ethyl acetoacetate (ethyl 3-oxobutanoate), like malonic ester, has α hydrogens between two carbonyls; its enolate is alkylated (once or twice), and heating with aqueous HCl hydrolyzes it to a β-keto acid that decarboxylates, through a ketone enol, to the ketone. The sequence of enolate formation, alkylation and hydrolysis/decarboxylation works for any β-keto ester with an α hydrogen: ethyl 2-oxocyclohexanecarboxylate and benzyl bromide give 2-benzylcyclohexanone. 2-Pentanone comes from bromoethane (Worked Example 22.3).</p><p>Monocarbonyl compounds can be alkylated directly with a strong, hindered base such as LDA in a nonprotic solvent such as THF, which converts them completely to enolates without adding to the carbonyl. Ketones, esters and nitriles work; aldehydes rarely do, because their enolates undergo carbonyl condensations instead (Chapter 23). Butyrolactone gives 2-methylbutyrolactone (88%), and ethyl 2-methylpropanoate gives ethyl 2,2-dimethylpropanoate (87%). 2-Methylcyclohexanone gives a mixture, because both enolates form: 2,6-dimethylcyclohexanone (56%) and 2,2-dimethylcyclohexanone (6%); alkylation occurs mainly at the less hindered position. To plan one (Worked Example 22.4), look for a methyl or primary alkyl group on an α carbon of the target: ethyl 1-methylcyclohexanecarboxylate comes from ethyl cyclohexanecarboxylate, LDA and iodomethane.</p><p>Alkylations are rare in biology, but in the biosynthesis of the antibiotic indolmycin, an enolate of indolylpyruvate is methylated by <i>S</i>-adenosylmethionine (SAM) (Figure 22.7). Free enolates probably don't last long in water, so proton removal and alkylation likely happen at nearly the same time.</p>",
+    "plain": "<p><b>Acetoacetic ester synthesis:</b> RX → RCH₂COCH₃ (+3 C).</p><p><b>Direct alkylation:</b> LDA, THF, then R–X. Works for ketones, esters, nitriles (not aldehydes). Unsymmetrical ketones: mainly the less hindered side.</p><p><b>Plan:</b> find a methyl or 1° group on an α carbon; that came from R–X.</p>"
+   },
+   "examples": {
+    "sports": "Acetoacetic ester adds three carbons and ends in a methyl ketone: a three-point play.",
+    "music": "LDA lets you play solo: direct alkylation without a β-dicarbonyl backing band.",
+    "food": "Acetoacetate is a ketone body that your body decarboxylates to acetone.",
+    "gaming": "Two enolates from 2-methylcyclohexanone: the less hindered path wins 56 to 6.",
+    "health": "Indolmycin, an antibiotic, is made in bacteria by an enolate methylation using SAM.",
+    "racing": "Pick the halide that fits the S<sub>N</sub>2 track: primary, allylic or benzylic."
+   },
+   "visual": [
+    {
+     "type": "plan",
+     "id": "make"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:mal",
+      "plan:make",
+      "alk"
+     ],
+     "title": "Practice: alkylations"
+    }
+   ],
+   "check": {
+    "q": "Acetoacetic ester + 1-bromobutane, then H₃O⁺ and heat, gives:",
+    "options": [
+     {
+      "t": "2-heptanone",
+      "ok": true,
+      "fb": "Right. Four carbons from the halide plus three."
+     },
+     {
+      "t": "2-hexanone",
+      "ok": false,
+      "fb": "Not quite. One carbon short."
+     },
+     {
+      "t": "hexanoic acid",
+      "ok": false,
+      "fb": "Not quite. That's the malonic ester synthesis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Barbiturates",
+   "title": "Chemistry Matters: barbiturates",
+   "text": {
+    "book": "<p>Herbal remedies go back thousands of years, but laboratory-made medicines have a much shorter history, and the barbiturates were one of medicinal chemistry's earliest successes. In 1904 Bayer marketed barbital, as Veronal, for insomnia. Since then more than 2500 barbiturate analogs have been made, more than 50 used in medicine, and about a dozen are still used as anesthetics, anticonvulsants, sedatives and anxiolytics.</p><p>Their synthesis uses familiar reactions: enolate alkylation of diethyl malonate gives disubstituted malonic esters, and a twofold nucleophilic acyl substitution of the two ester groups by the –NH<sub>2</sub> groups of urea closes the ring (Figure 22.9). Amobarbital, pentobarbital and secobarbital are typical examples. Many barbiturates have also been misused as street drugs, and most have now been replaced by safer, more potent medicines with quite different structures.</p>",
+    "plain": "<p><b>1904:</b> barbital (Veronal), for insomnia.</p><p><b>Chemistry:</b> malonic ester alkylation + urea (two acyl substitutions) → the barbiturate ring.</p><p><b>Today:</b> a dozen still in use; most replaced by safer drugs.</p>"
+   },
+   "examples": {
+    "sports": "Anticonvulsant barbiturates have been used to control seizures.",
+    "music": "Two reaction types from Chapters 21 and 22 play together in one synthesis.",
+    "food": "Urea, the partner in barbiturate synthesis, is the main nitrogen waste in urine.",
+    "gaming": "More than 2500 variants of one core structure: a huge skill tree.",
+    "health": "A few barbiturates are still used, for example in anesthesia and seizure control.",
+    "racing": "From 1904 to now: one of medicinal chemistry's longest-running models."
+   },
+   "visual": [],
+   "check": {
+    "q": "Barbiturates are made from a disubstituted malonic ester and:",
+    "options": [
+     {
+      "t": "urea",
+      "ok": true,
+      "fb": "Right. Two acyl substitutions close the ring."
+     },
+     {
+      "t": "ammonia",
+      "ok": false,
+      "fb": "Not quite. Not quite. Urea supplies both nitrogens."
+     },
+     {
+      "t": "ethanol",
+      "ok": false,
+      "fb": "Not quite. Not quite."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Enolate alkylation works best with:",
+   "options": [
+    "methyl or primary halides",
+    "tertiary halides",
+    "aryl halides",
+    "vinylic halides"
+   ],
+   "a": 0,
+   "why": "S<sub>N</sub>2 limits.",
+   "part": "p1"
+  },
+  {
+   "q": "The malonic ester synthesis adds how many carbons to R–X?",
+   "options": [
+    "two",
+    "one",
+    "three",
+    "four"
+   ],
+   "a": 0,
+   "why": "RX → RCH₂CO₂H.",
+   "part": "p1"
+  },
+  {
+   "q": "Diethyl malonate + 1,4-dibromobutane, 2 NaOEt, then H₃O⁺, heat, gives:",
+   "options": [
+    "cyclopentanecarboxylic acid",
+    "hexanedioic acid",
+    "cyclohexanecarboxylic acid",
+    "pentanoic acid"
+   ],
+   "a": 0,
+   "why": "An intramolecular second alkylation.",
+   "part": "p1"
+  },
+  {
+   "q": "Decarboxylation on heating requires:",
+   "options": [
+    "a second carbonyl two atoms from the CO₂H",
+    "any carboxylic acid",
+    "an ester",
+    "an aldehyde"
+   ],
+   "a": 0,
+   "why": "Malonic and β-keto acids.",
+   "part": "p1"
+  },
+  {
+   "q": "The acetoacetic ester synthesis turns RX into:",
+   "options": [
+    "a methyl ketone, RCH₂COCH₃",
+    "a carboxylic acid",
+    "an aldehyde",
+    "an alcohol"
+   ],
+   "a": 0,
+   "why": "Three carbons added.",
+   "part": "p2"
+  },
+  {
+   "q": "2-Pentanone by the acetoacetic ester synthesis uses which halide?",
+   "options": [
+    "bromoethane",
+    "bromomethane",
+    "1-bromopropane",
+    "2-bromopropane"
+   ],
+   "a": 0,
+   "why": "Worked Example 22.3.",
+   "part": "p2"
+  },
+  {
+   "q": "Direct alkylation of a ketone needs:",
+   "options": [
+    "LDA in THF",
+    "NaOH in water",
+    "H₃O⁺",
+    "NaBH₄"
+   ],
+   "a": 0,
+   "why": "Complete enolate formation, no protic solvent.",
+   "part": "p2"
+  },
+  {
+   "q": "Butyrolactone + LDA, then CH₃I, gives:",
+   "options": [
+    "2-methylbutyrolactone",
+    "4-methylbutyrolactone",
+    "butanoic acid",
+    "a ketone"
+   ],
+   "a": 0,
+   "why": "88%.",
+   "part": "p2"
+  },
+  {
+   "q": "In indolmycin biosynthesis, the methyl group comes from:",
+   "options": [
+    "S-adenosylmethionine",
+    "methyl iodide",
+    "acetyl CoA",
+    "methanol"
+   ],
+   "a": 0,
+   "why": "Figure 22.7.",
+   "part": "p2"
+  },
+  {
+   "q": "Barbital (Veronal) was first marketed by Bayer in:",
+   "options": [
+    "1904",
+    "1928",
+    "1945",
+    "1880"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Alkylation",
+   "body": "Enolate + R–X by {{SN2|S_N2}}: a new C–C bond.",
+   "say": "Methyl, primary, allylic, benzylic."
+  },
+  {
+   "title": "Malonic ester",
+   "body": "RX → RCH₂{{CO₂H|CO2H}}.",
+   "say": "Two carbons added."
+  },
+  {
+   "title": "Decarboxylation",
+   "body": "Only malonic and {{β-keto|beta-keto}} acids lose CO₂.",
+   "say": "Cyclic, through an enol."
+  },
+  {
+   "title": "Acetoacetic ester",
+   "body": "RX → RCH₂CO{{CH₃|CH3}}.",
+   "say": "A methyl ketone, three carbons added."
+  },
+  {
+   "title": "Direct alkylation",
+   "body": "{{LDA}}, THF, then R–X.",
+   "say": "Ketones, esters, nitriles; not aldehydes."
+  },
+  {
+   "title": "Barbiturates",
+   "body": "Alkylated malonic ester + {{urea}}.",
+   "say": "Since 1904."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is alkylating an enolate such a big deal?"
+  },
+  {
+   "who": "T",
+   "text": "Because it makes a carbon–carbon bond. Most reactions so far just swap functional groups. This one joins two pieces of carbon skeleton."
+  },
+  {
+   "who": "S",
+   "text": "What can go wrong?"
+  },
+  {
+   "who": "T",
+   "text": "It's an S<sub>N</sub>2 reaction, so the halide has to cooperate: methyl, primary, allylic or benzylic. A tertiary halide just eliminates, and aryl and vinyl halides don't react."
+  },
+  {
+   "who": "S",
+   "text": "How do I tell malonic ester from acetoacetic ester in a synthesis question?"
+  },
+  {
+   "who": "T",
+   "text": "Look at the product. A carboxylic acid with a new CH₂ in front of it: malonic ester, two carbons added. A methyl ketone: acetoacetic ester, three carbons added. Then count back to find the alkyl halide."
+  },
+  {
+   "who": "S",
+   "text": "Why do those esters lose CO₂ at the end?"
+  },
+  {
+   "who": "T",
+   "text": "After hydrolysis there's a carbonyl two atoms from the CO₂H. That lets the molecule break apart through a six-membered ring, giving CO₂ and an enol, which tautomerizes. A plain carboxylic acid can't do that."
+  }
+ ],
+ "mindmap": {
+  "label": "Alkylation",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Enolate + R–X",
+    "part": "p1",
+    "children": [
+     {
+      "label": "S<sub>N</sub>2 limits",
+      "part": "p1"
+     },
+     {
+      "label": "C–C bond",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Malonic ester",
+    "part": "p1",
+    "children": [
+     {
+      "label": "RX → RCH₂CO₂H",
+      "part": "p1"
+     },
+     {
+      "label": "decarboxylation",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Acetoacetic ester",
+    "part": "p2",
+    "children": [
+     {
+      "label": "RX → RCH₂COCH₃",
+      "part": "p2"
+     },
+     {
+      "label": "direct, with LDA",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Barbiturates",
+    "part": "p3",
+    "children": [
+     {
+      "label": "malonic ester + urea",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

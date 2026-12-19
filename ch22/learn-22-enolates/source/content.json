@@ -1,0 +1,378 @@
+{
+ "title": "Acidity of α Hydrogens and Reactivity of Enolate Ions",
+ "section": "22.5–22.6",
+ "chapter": "Chapter 22",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/22-5-acidity-of-alpha-hydrogen-atoms-enolate-ion-formation",
+ "figureUrl": "../alpha/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "α Acidity",
+   "title": "Acidity of α hydrogens: enolate ion formation",
+   "text": {
+    "book": "<p>An α hydrogen is weakly acidic: acetone (p<i>K</i><sub>a</sub> 19.3) is 10<sup>40</sup> times more acidic than ethane (p<i>K</i><sub>a</sub> about 60). The proton is removed when the α C–H bond lies roughly parallel to the carbonyl p orbitals; the α carbon becomes sp<sup>2</sup>, its p orbital overlaps the carbonyl π system, and the negative charge is shared by the electronegative oxygen (Figure 22.5).</p><p>Because carbonyl compounds are only weak acids, a strong base is needed. Sodium ethoxide deprotonates acetone only to about 0.1%, since acetone is a weaker acid than ethanol (p<i>K</i><sub>a</sub> 16). <b>Lithium diisopropylamide</b> (LDA), the lithium salt of diisopropylamine (p<i>K</i><sub>a</sub> 36), converts most carbonyl compounds completely to their enolate ions; it is made from butyllithium and diisopropylamine and is soluble in organic solvents. Aldehydes, ketones, esters, thioesters, acids and amides can all be deprotonated by LDA, and nitriles also form enolate-like anions (Table 22.1).</p><p>A hydrogen flanked by two carbonyl groups is more acidic still: 1,3-diketones (p<i>K</i><sub>a</sub> 9), 3-keto esters (11) and 1,3-diesters (13) are more acidic than water, because their enolates share the charge with two oxygens. The enolate of 2,4-pentanedione has three resonance forms. To find the most acidic hydrogen (Worked Example 22.1), look first for a CH between two carbonyls, then for a ketone or aldehyde α hydrogen, and last for an acid derivative's; remember that –OH hydrogens of alcohols, phenols and acids are acidic too.</p>",
+    "plain": "<p><b>α H is acidic</b> because the enolate shares the charge with oxygen. Acetone pKa 19 vs ethane ~60.</p><p><b>Order (Table 22.1):</b> 1,3-diketone 9 &lt; 3-keto ester 11 &lt; 1,3-diester 13 &lt; aldehyde 17 &lt; ketone 19 &lt; ester 25 &lt; amide 30.</p><p><b>Base:</b> LDA (from pKa 36) makes enolates completely; ethoxide (from pKa 16) doesn't, except for β-dicarbonyls.</p>"
+   },
+   "examples": {
+    "sports": "A hydrogen between two carbonyls is double-teamed: two oxygens share the charge once it leaves.",
+    "music": "The enolate's charge is a chord, shared between the α carbon and the oxygen.",
+    "food": "Acetoacetate, a 3-keto acid, is one of the ketone bodies your liver makes when fasting.",
+    "gaming": "LDA is the max-level key: pKa 36 opens every carbonyl lock in Table 22.1.",
+    "health": "Ketone bodies (acetoacetate, acetone) rise in diabetic ketoacidosis.",
+    "racing": "A factor of 10⁴⁰ from one carbonyl: a gearing change bigger than any transmission."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "pka"
+    },
+    {
+     "type": "figure",
+     "view": "acid",
+     "caption": "Computed (B3LYP/6-31+G* at B3LYP/6-31G* geometries, water as a continuous medium): the energy to remove H⁺ from one example of each row of Table 22.1, against its pKa."
+    },
+    {
+     "type": "steps",
+     "id": "enolate"
+    }
+   ],
+   "check": {
+    "q": "Which base converts acetone completely to its enolate?",
+    "options": [
+     {
+      "t": "LDA",
+      "ok": true,
+      "fb": "Right. Its conjugate acid has pKa 36."
+     },
+     {
+      "t": "sodium ethoxide",
+      "ok": false,
+      "fb": "Not quite. Only about 0.1%."
+     },
+     {
+      "t": "sodium hydroxide",
+      "ok": false,
+      "fb": "Not quite. Water, its conjugate acid, is more acidic than acetone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Enolates react",
+   "title": "Reactivity of enolate ions",
+   "text": {
+    "book": "<p>Enolate ions are more useful than enols for two reasons: stable solutions of pure enolates are easy to make with a strong base, while enols are only short-lived, scarce intermediates; and enolates, being negatively charged, are much better nucleophiles. An enolate is a resonance hybrid of a vinylic alkoxide (C=C–O<sup>−</sup>) and an α-keto carbanion (<sup>−</sup>C–C=O), so it can react with electrophiles on oxygen, giving an enol derivative, or on carbon, giving an α-substituted carbonyl compound. Both happen, but reaction on carbon is more common (Figure 22.6).</p><p>Aldehydes and ketones undergo base-promoted α halogenation. Even hydroxide works, because the little enolate formed reacts at once with the halogen, pulling the equilibrium along. The reaction is seldom used, because it is hard to stop at one halogen: an α-halo ketone is more acidic than the starting ketone, owing to the halogen's inductive pull, so it is halogenated again. With excess base and halogen, a methyl ketone is triply halogenated and then cleaved in the <b>haloform reaction</b>, giving a carboxylate and a haloform (chloroform, bromoform or iodoform). The second step is a nucleophilic acyl substitution in which a halogen-stabilized carbanion, <sup>−</sup>CX<sub>3</sub>, is the leaving group.</p>",
+    "plain": "<p><b>Enolates vs enols:</b> easy to make in full, and charged, so much better nucleophiles.</p><p><b>Two reactive sites:</b> O or α C; usually <b>C</b>.</p><p><b>Base + X₂:</b> keeps going (each X makes the next H more acidic). Methyl ketones → <b>haloform</b> + carboxylate.</p>"
+   },
+   "examples": {
+    "sports": "An enolate has two scoring positions, oxygen and carbon; most plays go through the carbon.",
+    "music": "Base-promoted halogenation is a song that won't end: each verse makes the next come faster.",
+    "food": "Excess halogen and base on a methyl ketone make iodoform, once used as a test for ethanol and acetone.",
+    "gaming": "A charged enolate is a powered-up enol.",
+    "health": "Iodoform, a haloform, was used as an antiseptic.",
+    "racing": "The haloform reaction cuts a methyl ketone down to a carboxylate: CX₃⁻ is the part that drops off."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "enolate",
+     "caption": "Computed: the acetone enolate ion. The negative charge is shared by the oxygen and the α carbon (Figure 22.6)."
+    },
+    {
+     "type": "rx",
+     "id": "enolate"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:enolate",
+      "acid"
+     ],
+     "title": "Practice: α acidity and enolates"
+    }
+   ],
+   "check": {
+    "q": "Why is base-promoted bromination of acetone hard to stop at one bromine?",
+    "options": [
+     {
+      "t": "bromoacetone is more acidic than acetone",
+      "ok": true,
+      "fb": "Right. So it forms its enolate faster."
+     },
+     {
+      "t": "Br⁻ is a good base",
+      "ok": false,
+      "fb": "Not quite. Not the reason."
+     },
+     {
+      "t": "the enol forms slowly",
+      "ok": false,
+      "fb": "Not quite. That's the acid-catalyzed case."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Acetone's pKa is about:",
+   "options": [
+    "19",
+    "9",
+    "25",
+    "60"
+   ],
+   "a": 0,
+   "why": "19.3.",
+   "part": "p1"
+  },
+  {
+   "q": "Ethane's pKa is about:",
+   "options": [
+    "60",
+    "19",
+    "36",
+    "16"
+   ],
+   "a": 0,
+   "why": "Section 22.5.",
+   "part": "p1"
+  },
+  {
+   "q": "Which has the lowest pKa?",
+   "options": [
+    "a 1,3-diketone",
+    "an ester",
+    "a ketone",
+    "an amide"
+   ],
+   "a": 0,
+   "why": "Table 22.1: 9.",
+   "part": "p1"
+  },
+  {
+   "q": "LDA is made from diisopropylamine and:",
+   "options": [
+    "butyllithium",
+    "sodium",
+    "LiAlH₄",
+    "lithium chloride"
+   ],
+   "a": 0,
+   "why": "Section 22.5.",
+   "part": "p1"
+  },
+  {
+   "q": "The enolate of 2,4-pentanedione has how many resonance forms?",
+   "options": [
+    "three",
+    "two",
+    "one",
+    "four"
+   ],
+   "a": 0,
+   "why": "Section 22.5.",
+   "part": "p1"
+  },
+  {
+   "q": "Which is NOT acidic enough for sodium ethoxide to deprotonate fully?",
+   "options": [
+    "acetone",
+    "2,4-pentanedione",
+    "ethyl acetoacetate",
+    "diethyl malonate"
+   ],
+   "a": 0,
+   "why": "Acetone pKa 19.3 > ethanol 16.",
+   "part": "p1"
+  },
+  {
+   "q": "Enolate ions are better nucleophiles than enols because they are:",
+   "options": [
+    "negatively charged",
+    "neutral",
+    "aromatic",
+    "less basic"
+   ],
+   "a": 0,
+   "why": "Section 22.6.",
+   "part": "p2"
+  },
+  {
+   "q": "Reaction of an enolate on oxygen gives:",
+   "options": [
+    "an enol derivative",
+    "an α-substituted carbonyl compound",
+    "an alcohol",
+    "an alkane"
+   ],
+   "a": 0,
+   "why": "Figure 22.6.",
+   "part": "p2"
+  },
+  {
+   "q": "Acetophenone with excess I₂ and NaOH gives benzoate and:",
+   "options": [
+    "iodoform",
+    "iodobenzene",
+    "acetone",
+    "methyl iodide"
+   ],
+   "a": 0,
+   "why": "The haloform reaction.",
+   "part": "p2"
+  },
+  {
+   "q": "In the haloform reaction, the leaving group is:",
+   "options": [
+    "⁻CX₃",
+    "X⁻",
+    "OH⁻",
+    "CO₂"
+   ],
+   "a": 0,
+   "why": "A halogen-stabilized carbanion.",
+   "part": "p2"
+  }
+ ],
+ "slides": [
+  {
+   "title": "α Acidity",
+   "body": "Acetone pKa {{19}}; ethane about {{60}}.",
+   "say": "A factor of 10⁴⁰."
+  },
+  {
+   "title": "Why?",
+   "body": "The enolate's charge is shared with {{oxygen}}.",
+   "say": "Resonance."
+  },
+  {
+   "title": "LDA",
+   "body": "From diisopropylamine, pKa {{36}}: complete enolate formation.",
+   "say": "Ethoxide: only 0.1% for acetone."
+  },
+  {
+   "title": "β-Dicarbonyls",
+   "body": "1,3-Diketone pKa {{9}}; malonic ester {{13}}.",
+   "say": "Two carbonyls share the charge."
+  },
+  {
+   "title": "Enolate reactivity",
+   "body": "Reacts on O or {{C|carbon}}; usually carbon.",
+   "say": "Figure 22.6."
+  },
+  {
+   "title": "Haloform",
+   "body": "Methyl ketone + excess X₂, base → carboxylate + {{CHX₃|CHX3}}.",
+   "say": "⁻CX₃ leaves."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "A C–H bond being acidic sounds wrong. Why is acetone's α hydrogen acidic at all?"
+  },
+  {
+   "who": "T",
+   "text": "Look at what's left behind. The carbanion sits next to a C=O, so its charge spreads onto the oxygen by resonance. That's worth 40 powers of ten compared with ethane."
+  },
+  {
+   "who": "S",
+   "text": "Then why can't I just use sodium ethoxide?"
+  },
+  {
+   "who": "T",
+   "text": "Ethanol is more acidic than acetone, 16 versus about 19, so the equilibrium lies on the ketone side: about 0.1% enolate. LDA's conjugate acid is up at 36, so with LDA it goes all the way."
+  },
+  {
+   "who": "S",
+   "text": "And malonic ester works with ethoxide?"
+  },
+  {
+   "who": "T",
+   "text": "Its pKa is 13, below ethanol's, because two carbonyls share the charge. That's why the malonic ester synthesis uses plain sodium ethoxide."
+  },
+  {
+   "who": "S",
+   "text": "Why doesn't base-promoted bromination stop after one bromine?"
+  },
+  {
+   "who": "T",
+   "text": "The bromine pulls electrons and makes the remaining α hydrogens more acidic, so the product is deprotonated faster than the starting ketone. A methyl ketone keeps going until it loses CX₃⁻ in the haloform reaction."
+  }
+ ],
+ "mindmap": {
+  "label": "Enolates",
+  "part": "p1",
+  "children": [
+   {
+    "label": "α acidity",
+    "part": "p1",
+    "children": [
+     {
+      "label": "Table 22.1",
+      "part": "p1"
+     },
+     {
+      "label": "LDA",
+      "part": "p1"
+     },
+     {
+      "label": "β-dicarbonyls",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Enolate reactions",
+    "part": "p2",
+    "children": [
+     {
+      "label": "C vs O",
+      "part": "p2"
+     },
+     {
+      "label": "base + X₂",
+      "part": "p2"
+     },
+     {
+      "label": "haloform",
+      "part": "p2"
+     }
+    ]
+   }
+  ]
+ }
+}

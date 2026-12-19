@@ -1,0 +1,427 @@
+{
+ "title": "Keto–Enol Tautomerism, Enols and α Halogenation",
+ "section": "22.1–22.4",
+ "chapter": "Chapter 22",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/22-1-keto-enol-tautomerism",
+ "figureUrl": "../alpha/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Tautomers",
+   "title": "Keto–enol tautomerism",
+   "text": {
+    "book": "<p>Alongside nucleophilic addition and nucleophilic acyl substitution, the <b>α-substitution reaction</b> is one of the four fundamental carbonyl reactions, and one of the few general ways to form carbon–carbon bonds. It replaces a hydrogen on the α position, next to the carbonyl group, with an electrophile, through an enol or an enolate ion intermediate.</p><p>A carbonyl compound with a hydrogen on its α carbon is in equilibrium with its <b>enol</b> isomer. This spontaneous interconversion, usually with a hydrogen changing position, is <i>tautomerism</i> (Greek <i>tauto</i>, the same, and <i>meros</i>, part), and the two isomers are <b>tautomers</b>. Tautomers are not resonance forms: they are different compounds, with their atoms arranged differently, whereas resonance forms differ only in where π and nonbonding electrons are drawn.</p><p>Most monocarbonyl compounds are almost entirely keto at equilibrium: cyclohexanone has only about 0.0001% enol, and acetone even less. Carboxylic acids, esters and amides have less still. An enol predominates only when conjugation or an intramolecular hydrogen bond stabilizes it: 2,4-pentanedione is about 76% enol. Scarce as they are, enols carry much of carbonyl chemistry because they are so reactive.</p><p>Tautomerism is catalyzed by acid and by base (Figure 22.2). In acid, the carbonyl oxygen is protonated and the cation loses H<sup>+</sup> from the α carbon, much like the loss of H<sup>+</sup> from a carbocation in E1. In base, an α hydrogen is removed to give a resonance-stabilized <b>enolate ion</b>; protonation on oxygen gives the enol, while protonation on carbon just regenerates the ketone. Only α hydrogens are acidic: anions at β, γ or δ can't be stabilized by the carbonyl group.</p>",
+    "plain": "<p><b>Tautomers</b> = isomers that interconvert by moving an H (keto ⇌ enol). Not resonance forms.</p><p><b>How much enol?</b> cyclohexanone 0.0001%; acetone less; 2,4-pentanedione 76% (conjugation + internal H bond).</p><p><b>Catalysts:</b> acid (protonate O, lose α H) or base (remove α H → enolate, protonate O).</p><p>Only <b>α</b> hydrogens are acidic.</p>"
+   },
+   "examples": {
+    "sports": "Keto and enol forms are teammates swapping positions; the keto form plays nearly every minute.",
+    "music": "The enol is a grace note: barely present, but it changes how the phrase is played.",
+    "food": "Sugars interconvert through enol (enediol) intermediates; it's why some sugars isomerize when heated with base.",
+    "gaming": "A rare form (0.0001%) that carries almost all the action: the enol is the hidden boss of carbonyl chemistry.",
+    "health": "Tautomers matter in DNA bases: a rare tautomer can pair with the wrong partner.",
+    "racing": "2,4-Pentanedione is mostly enol: an internal hydrogen bond acts like a roll cage that holds that shape together."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "enol"
+    },
+    {
+     "type": "figure",
+     "view": "enol",
+     "caption": "Computed (B3LYP/6-31+G* at B3LYP/6-31G* geometries, in water as a continuous medium): how much higher in energy each enol is than its keto form, beside the textbook's enol percentages."
+    }
+   ],
+   "check": {
+    "q": "Keto and enol tautomers are:",
+    "options": [
+     {
+      "t": "different compounds that interconvert",
+      "ok": true,
+      "fb": "Right. Their atoms are arranged differently."
+     },
+     {
+      "t": "two resonance forms of one compound",
+      "ok": false,
+      "fb": "Not quite. Resonance forms move only electrons."
+     },
+     {
+      "t": "mirror images",
+      "ok": false,
+      "fb": "Not quite. They're constitutional isomers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Enols react",
+   "title": "Reactivity of enols, and α halogenation",
+   "text": {
+    "book": "<p>Because their double bonds are electron-rich, enols are nucleophiles and react with electrophiles much as alkenes do, but more readily: a lone pair on the neighboring oxygen donates electrons by resonance. The electrostatic potential map of ethenol, H<sub>2</sub>C=CHOH, shows substantial electron density on the α carbon. With an alkene, the electrophile adds and the cation then adds a nucleophile. With an enol, only the first step is the same: the cation loses the –OH proton to give an α-substituted carbonyl compound (Figure 22.3).</p><p>Aldehydes and ketones are halogenated at the α position by Cl<sub>2</sub>, Br<sub>2</sub> or I<sub>2</sub> in acid, often Br<sub>2</sub> in acetic acid (acetophenone gives α-bromoacetophenone, 72%). Marine algae make dibromoacetaldehyde, bromoacetone and 1,1,1-tribromoacetone. The reaction goes through the enol (Figure 22.4), and the evidence is kinetic: the rate law is rate = <i>k</i>[ketone][H<sup>+</sup>], independent of halogen, so chlorination, bromination and iodination of a given ketone occur at the same rate. With D<sub>3</sub>O<sup>+</sup>, the α hydrogens are exchanged for deuterium at that same rate, pointing to a common intermediate, the enol.</p><p>α-Bromo ketones lose HBr when heated with base, by E2, giving α,β-unsaturated ketones: 2-methylcyclohexanone gives 2-bromo-2-methylcyclohexanone, and pyridine and heat then give 2-methyl-2-cyclohexenone (63%). Bromination occurs on the more substituted α position because the more substituted enol is favored.</p>",
+    "plain": "<p><b>Enols are nucleophiles</b>, better than alkenes: O's lone pair pushes electrons onto the α carbon.</p><p><b>Acid + X₂:</b> α-halo ketone. Rate = k[ketone][H⁺]: the slow step is making the enol, so Cl₂, Br₂ and I₂ react at the same rate.</p><p><b>Then base (E2):</b> α,β-unsaturated ketone.</p>"
+   },
+   "examples": {
+    "sports": "The enol is the playmaker: once it forms, the electrophile scores immediately. Forming it is the hard part.",
+    "music": "Cl₂, Br₂ or I₂: the tempo is the same, because the enol sets the beat.",
+    "food": "Red algae in the genus Asparagopsis make bromoacetone and tribromoacetone.",
+    "gaming": "A rate-limiting step is a bottleneck: speeding up the halogen doesn't help if the enol is the queue.",
+    "health": "Deuterium exchange at α hydrogens is used to make labeled compounds for metabolism studies.",
+    "racing": "Halogenation then elimination: two quick pit stops that install a C=C."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "enolmap",
+     "caption": "Computed: ethenol beside propene. Which is the better nucleophile, and why can the color map alone mislead you here?"
+    },
+    {
+     "type": "steps",
+     "id": "brom"
+    },
+    {
+     "type": "rx",
+     "id": "halo"
+    }
+   ],
+   "check": {
+    "q": "Acid-catalyzed bromination of a ketone has the rate law rate = k[ketone][H⁺]. So:",
+    "options": [
+     {
+      "t": "enol formation is the slow step",
+      "ok": true,
+      "fb": "Right. The halogen reacts after it."
+     },
+     {
+      "t": "bromine attack is the slow step",
+      "ok": false,
+      "fb": "Not quite. Then [Br₂] would appear."
+     },
+     {
+      "t": "the reaction is first order in Br₂",
+      "ok": false,
+      "fb": "Not quite. It's zero order in Br₂."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "HVZ",
+   "title": "α Bromination of carboxylic acids: the HVZ reaction",
+   "text": {
+    "book": "<p>Br<sub>2</sub> in acetic acid works only for aldehydes and ketones, because acids, esters and amides don't enolize enough. Carboxylic acids are α-brominated instead by Br<sub>2</sub> and PBr<sub>3</sub> in the <b>Hell–Volhard–Zelinskii (HVZ) reaction</b>: heptanoic acid gives 2-bromoheptanoic acid in 90% yield. The reaction actually goes through the enol of an acid bromide: PBr<sub>3</sub> converts the acid into the acid bromide and HBr, the HBr catalyzes enolization of the acid bromide, the enol reacts with Br<sub>2</sub> to give an α-bromo acid bromide, and water then hydrolyzes it, by nucleophilic acyl substitution, to the α-bromo acid.</p>",
+    "plain": "<p><b>Acids don't enolize enough</b> for Br₂ alone.</p><p><b>HVZ:</b> Br₂ + PBr₃, then H₂O → α-bromo acid.</p><p><b>Trick:</b> PBr₃ makes the acid bromide, which <i>does</i> enolize.</p>"
+   },
+   "examples": {
+    "sports": "A substitution through a substitute: the acid bromide plays the enol's role, then hands back.",
+    "music": "Three classic steps, one familiar refrain: enol, then electrophile.",
+    "food": "α-Bromo acids are starting points for making α-amino acids, the building blocks of proteins.",
+    "gaming": "Unlock a path by switching characters: acid → acid bromide → enol.",
+    "health": "α-Halo acids are intermediates in making some amino acids and drugs.",
+    "racing": "Swap the part that won't run (the acid) for one that does (the acid bromide), then swap back."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "hvz"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:halo",
+      "enol"
+     ],
+     "title": "Practice: enols and α halogenation"
+    }
+   ],
+   "check": {
+    "q": "Why does the HVZ reaction need PBr₃?",
+    "options": [
+     {
+      "t": "to make the acid bromide, which enolizes enough to react",
+      "ok": true,
+      "fb": "Right. Acids themselves barely enolize."
+     },
+     {
+      "t": "to make Br⁺",
+      "ok": false,
+      "fb": "Not quite. Not quite. Br₂ is the electrophile."
+     },
+     {
+      "t": "to remove water",
+      "ok": false,
+      "fb": "Not quite. Not quite."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "A tautomer differs from a resonance form in that tautomers:",
+   "options": [
+    "have atoms in different positions",
+    "have only electrons moved",
+    "are identical",
+    "can't interconvert"
+   ],
+   "a": 0,
+   "why": "Section 22.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Which is mostly enol at equilibrium?",
+   "options": [
+    "2,4-pentanedione",
+    "acetone",
+    "cyclohexanone",
+    "ethyl acetate"
+   ],
+   "a": 0,
+   "why": "About 76%.",
+   "part": "p1"
+  },
+  {
+   "q": "In acid-catalyzed enol formation, the first step is:",
+   "options": [
+    "protonation of the carbonyl oxygen",
+    "loss of an α hydrogen",
+    "attack of water",
+    "loss of OH⁻"
+   ],
+   "a": 0,
+   "why": "Figure 22.2a.",
+   "part": "p1"
+  },
+  {
+   "q": "Base removes which hydrogen of a ketone?",
+   "options": [
+    "an α hydrogen",
+    "a β hydrogen",
+    "a γ hydrogen",
+    "an aldehyde hydrogen only"
+   ],
+   "a": 0,
+   "why": "Only α anions are resonance-stabilized.",
+   "part": "p1"
+  },
+  {
+   "q": "Enols react with electrophiles at:",
+   "options": [
+    "the α carbon",
+    "the oxygen only",
+    "the carbonyl carbon",
+    "the β carbon"
+   ],
+   "a": 0,
+   "why": "Section 22.2.",
+   "part": "p2"
+  },
+  {
+   "q": "After an enol attacks an electrophile, the cation:",
+   "options": [
+    "loses the –OH proton",
+    "adds a nucleophile",
+    "rearranges",
+    "loses the electrophile"
+   ],
+   "a": 0,
+   "why": "Figure 22.3.",
+   "part": "p2"
+  },
+  {
+   "q": "Acetophenone + Br₂ in acetic acid gives:",
+   "options": [
+    "α-bromoacetophenone",
+    "m-bromoacetophenone",
+    "benzoic acid",
+    "bromobenzene"
+   ],
+   "a": 0,
+   "why": "72%.",
+   "part": "p2"
+  },
+  {
+   "q": "Deuterium exchange and halogenation of a ketone in acid occur at the same rate because:",
+   "options": [
+    "both go through the enol",
+    "both use D₂O",
+    "both are radical reactions",
+    "neither involves the α carbon"
+   ],
+   "a": 0,
+   "why": "Section 22.3.",
+   "part": "p2"
+  },
+  {
+   "q": "Heptanoic acid + Br₂, PBr₃, then H₂O, gives:",
+   "options": [
+    "2-bromoheptanoic acid",
+    "7-bromoheptanoic acid",
+    "heptanoyl bromide",
+    "1-bromohexane"
+   ],
+   "a": 0,
+   "why": "HVZ (90%).",
+   "part": "p3"
+  },
+  {
+   "q": "The HVZ reaction brominates the enol of:",
+   "options": [
+    "an acid bromide",
+    "the carboxylic acid",
+    "an ester",
+    "an alcohol"
+   ],
+   "a": 0,
+   "why": "Section 22.4.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "α Substitution",
+   "body": "Replace an α {{hydrogen}} with an electrophile, through an enol or {{enolate}}.",
+   "say": "One of the four carbonyl reactions."
+  },
+  {
+   "title": "Tautomers",
+   "body": "Keto ⇌ {{enol}}: different compounds, not resonance forms.",
+   "say": "A hydrogen moves."
+  },
+  {
+   "title": "How much enol?",
+   "body": "Cyclohexanone {{0.0001%}}; 2,4-pentanedione {{76%}}.",
+   "say": "Conjugation and an H bond."
+  },
+  {
+   "title": "Enols are nucleophiles",
+   "body": "Oxygen's lone pair makes the α carbon {{electron-rich|electron rich}}.",
+   "say": "Better than an alkene."
+  },
+  {
+   "title": "Halogenation",
+   "body": "Rate = k[ketone][{{H⁺|H+}}], no halogen.",
+   "say": "The enol forms slowly."
+  },
+  {
+   "title": "HVZ",
+   "body": "Br₂ + {{PBr₃|PBr3}}, then water → α-bromo acid.",
+   "say": "Through the acid bromide enol."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If acetone is almost never in its enol form, why does the enol matter?"
+  },
+  {
+   "who": "T",
+   "text": "Because it's the form that reacts. It's present at a tiny fraction of a percent, but it's a strong nucleophile, and as soon as one enol molecule reacts, the equilibrium makes another."
+  },
+  {
+   "who": "S",
+   "text": "How do we know the enol is really involved?"
+  },
+  {
+   "who": "T",
+   "text": "The kinetics. In acid, the halogenation rate depends on the ketone and the acid, but not on the halogen. Chlorine, bromine and iodine all react at the same rate, and so does deuterium exchange. Something before the halogen step is slow, and that's forming the enol."
+  },
+  {
+   "who": "S",
+   "text": "Why is an enol better than a plain alkene?"
+  },
+  {
+   "who": "T",
+   "text": "The oxygen's lone pair pushes electron density onto the α carbon. And after the electrophile adds, the cation doesn't wait for a nucleophile: it just loses the O–H proton and becomes a carbonyl again."
+  },
+  {
+   "who": "S",
+   "text": "And carboxylic acids?"
+  },
+  {
+   "who": "T",
+   "text": "They hardly enolize, so we cheat: PBr₃ turns the acid into an acid bromide, which enolizes, gets brominated, and is hydrolyzed back. That's the Hell–Volhard–Zelinskii reaction."
+  }
+ ],
+ "mindmap": {
+  "label": "Enols",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Tautomerism",
+    "part": "p1",
+    "children": [
+     {
+      "label": "acid or base catalyzed",
+      "part": "p1"
+     },
+     {
+      "label": "% enol",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Enol reactivity",
+    "part": "p2",
+    "children": [
+     {
+      "label": "α halogenation",
+      "part": "p2"
+     },
+     {
+      "label": "rate law",
+      "part": "p2"
+     },
+     {
+      "label": "E2 → enone",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "HVZ",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Br₂ + PBr₃",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}
