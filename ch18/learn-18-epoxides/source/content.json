@@ -1,0 +1,100 @@
+{
+ "title": "Epoxides, Ring-Opening Reactions and Crown Ethers",
+ "section": "18.4–18.6",
+ "chapter": "Chapter 18",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/18-4-cyclic-ethers-epoxides",
+ "figureUrl": "../ethers/index.html",
+ "interests": [{"id": "book", "label": "Textbook examples"}, {"id": "sports", "label": "Sports"}, {"id": "music", "label": "Music"}, {"id": "food", "label": "Food"}, {"id": "gaming", "label": "Gaming"}, {"id": "health", "label": "Health & medicine"}, {"id": "racing", "label": "Cars & racing"}],
+ "parts": [
+  {"id": "p1", "short": "Epoxides", "title": "Cyclic ethers: epoxides",
+   "text": {
+    "book": "<p>For the most part, cyclic ethers behave like open-chain ones. Tetrahydrofuran and dioxane are common solvents because they are inert, although strong acids can cleave them. The exception is the three-membered-ring ethers called <b>epoxides</b>, or <i>oxiranes</i>: the strain of the small ring gives them unique reactivity.</p><p>Ethylene oxide, the simplest epoxide, is an intermediate in making ethylene glycol (antifreeze) and polyester polymers. About 37 million tons are made each year, mostly by air oxidation of ethylene over a silver oxide catalyst at 300 °C, a process that doesn't work for other epoxides. The name <i>ethylene oxide</i> isn't systematic (the systematic name is 1,2-epoxyethane), but it is used because the compound is made from ethylene by adding an oxygen.</p><p>In the laboratory, epoxides are usually made by treating an alkene with a peroxyacid, typically <i>m</i>-chloroperoxybenzoic acid (mCPBA). They can also be made from halohydrins: base removes the –OH proton, and the alkoxide displaces the neighboring halide, an intramolecular Williamson ether synthesis.</p>",
+    "plain": "<p><b>Epoxide</b> = a three-membered ring of C, C and O. The ring is badly strained, so it opens easily.</p><p><b>Three ways to make one:</b></p><ul><li>Industry: ethylene + O₂ over silver (ethylene oxide only).</li><li>Lab: alkene + a peroxyacid such as mCPBA.</li><li>From a halohydrin + base: the O⁻ kicks out the halide next door (a Williamson reaction inside one molecule).</li></ul>"},
+   "examples": {
+    "sports": "Most of the world's ethylene oxide becomes ethylene glycol and polyester, the fiber in a lot of athletic wear.",
+    "music": "A three-membered ring is like a string tuned too tight: it wants to snap open.",
+    "food": "Ethylene oxide gas is used to sterilize some spices and medical equipment, because it reacts readily with the molecules of microbes.",
+    "gaming": "The halohydrin route is a combo inside one character: the O⁻ attacks its own neighbor.",
+    "health": "Ethylene oxide sterilizes heat-sensitive medical supplies.",
+    "racing": "Antifreeze (ethylene glycol) in a car's cooling system starts as ethylene oxide."},
+   "visual": [{"type": "rx", "id": "prep"}],
+   "check": {"q": "Treating trans-2-chlorocyclohexanol with NaOH gives:", "options": [{"t": "1,2-epoxycyclohexane", "ok": true, "fb": "Right. An intramolecular Williamson synthesis."}, {"t": "cyclohexene", "ok": false, "fb": "Not quite. The alkoxide displaces chloride from the neighboring carbon."}, {"t": "trans-1,2-cyclohexanediol", "ok": false, "fb": "Not quite. That comes from opening the epoxide with aqueous acid."}]}},
+  {"id": "p2", "short": "Acid opening", "title": "Acid-catalyzed epoxide opening",
+   "text": {
+    "book": "<p>Epoxides are cleaved by acid just as other ethers are, but under much milder conditions because of ring strain. Dilute aqueous acid at room temperature hydrolyzes an epoxide to a 1,2-diol, also called a <i>vicinal glycol</i>. The cleavage is an S<sub>N</sub>2-like backside attack of the nucleophile on the protonated epoxide, so a cyclic epoxide gives a trans-1,2-diol: 1,2-epoxycyclohexane gives trans-1,2-cyclohexanediol (86%). With anhydrous HX instead, the product is a trans halohydrin.</p><p>The regiochemistry depends on the epoxide's structure. When both epoxide carbons are primary or secondary, attack occurs mainly at the less substituted site, an S<sub>N</sub>2-like result: 1,2-epoxypropane and HCl give mainly 1-chloro-2-propanol. When one carbon is tertiary, attack occurs mainly at the <i>more</i> substituted site, an S<sub>N</sub>1-like result: 2-methyl-1,2-epoxypropane gives 2-chloro-2-methyl-1-propanol.</p><p>The mechanism is neither purely S<sub>N</sub>1 nor S<sub>N</sub>2. 1,2-Epoxy-1-methylcyclohexane and HBr give a single stereoisomer of 2-bromo-2-methylcyclohexanol with –Br and –OH trans (S<sub>N</sub>2-like, backside attack), yet Br<sup>−</sup> attacks the more hindered tertiary carbon (S<sub>N</sub>1-like). The transition state has S<sub>N</sub>2-like geometry with a high degree of carbocation character: the positive charge of the protonated epoxide is shared most by the more substituted carbon, so that is where the nucleophile attacks (Figure 18.4).</p>",
+    "plain": "<p><b>Acid opens epoxides easily</b> (dilute H₃O⁺, room temperature) because of ring strain.</p><p><b>Always from the back side:</b> rings give <b>trans</b> products.</p><p><b>Which carbon?</b></p><ul><li>Both carbons primary or secondary: the <b>less</b> substituted one (S<sub>N</sub>2-like).</li><li>One carbon tertiary: the <b>tertiary</b> one (S<sub>N</sub>1-like), because it holds more of the + charge.</li></ul><p>The real mechanism is in between S<sub>N</sub>1 and S<sub>N</sub>2.</p>"},
+   "examples": {
+    "sports": "A hybrid mechanism is a two-way player: S<sub>N</sub>2 footwork (backside attack) with S<sub>N</sub>1 instincts (go for the carbon with the most positive charge).",
+    "music": "S<sub>N</sub>1 and S<sub>N</sub>2 aren't two separate songs here; acid epoxide opening is a blend, with a little of each.",
+    "food": "Glycols, 1,2-diols like propylene glycol, are common food additives; they come from opening epoxides with water.",
+    "gaming": "The nucleophile aims for the carbon with the biggest positive charge, but it still has to approach from behind.",
+    "health": "Epoxides made from drugs or pollutants in the liver are opened by water with enzyme help, giving trans diols that the body can excrete.",
+    "racing": "Ethylene glycol antifreeze is made by acid-catalyzed hydrolysis of ethylene oxide."},
+   "visual": [{"type": "steps", "id": "mech"}, {"type": "figure", "view": "epox", "caption": "Computed in water (B3LYP/6-31+G*): 2,2-dimethyloxirane and its protonated form. Adding H⁺ to the oxygen stretches the bond to the tertiary carbon much more than the bond to the CH₂, the S<sub>N</sub>1-like character that sends the nucleophile to the tertiary carbon."}],
+   "check": {"q": "2-Methyl-1,2-epoxypropane + HCl gives mainly:", "options": [{"t": "2-chloro-2-methyl-1-propanol", "ok": true, "fb": "Right. One carbon is tertiary, so chloride attacks there."}, {"t": "1-chloro-2-methyl-2-propanol", "ok": false, "fb": "Not quite. That is attack at the CH₂, which wins only when neither carbon is tertiary."}, {"t": "2-methylpropene", "ok": false, "fb": "Not quite. The epoxide opens with chloride."}]}},
+  {"id": "p3", "short": "Base opening", "title": "Base-catalyzed epoxide opening",
+   "text": {
+    "book": "<p>Unlike other ethers, epoxides can be cleaved by bases and nucleophiles as well as by acids. An ether oxygen is normally a poor leaving group in S<sub>N</sub>2 reactions, but the strain of the three-membered ring lets epoxides react with hydroxide ion at elevated temperatures: methylenecyclohexane oxide gives 1-(hydroxymethyl)cyclohexanol (70%).</p><p>Base-catalyzed opening is a typical S<sub>N</sub>2 reaction, with attack at the less hindered epoxide carbon. 1,2-Epoxypropane reacts with ethoxide ion exclusively at the primary carbon to give 1-ethoxy-2-propanol (83%).</p><p>Many nucleophiles work, including amines and Grignard reagents. The commercial synthesis of metoprolol, a <i>β</i>-blocker used for cardiac arrhythmias, hypertension and heart attacks, opens an epoxide with an amine; <i>β</i>-blockers are among the most widely prescribed drugs in the world. With Grignard reagents, ethylene oxide converts an alkyl halide into a primary alcohol two carbons longer: 1-bromobutane, through its Grignard reagent, gives 1-hexanol (62%).</p>",
+    "plain": "<p><b>Base or nucleophile:</b> plain S<sub>N</sub>2, so the nucleophile attacks the <b>less hindered</b> carbon. No exceptions for tertiary carbons here.</p><p><b>Useful nucleophiles:</b> HO⁻ (needs heat), RO⁻, amines (the β-blocker metoprolol), and Grignard reagents.</p><p><b>Grignard + ethylene oxide</b> → a primary alcohol with <b>two more carbons</b>.</p>"},
+   "examples": {
+    "sports": "Base opening is a straight S<sub>N</sub>2 drive: the nucleophile always takes the open lane, the less hindered carbon.",
+    "music": "Grignard plus ethylene oxide adds two carbons, like extending a melody by exactly two notes.",
+    "food": "Propylene glycol, used in foods and flavorings, is made by opening propylene oxide.",
+    "gaming": "Ethylene oxide is a +2 carbons upgrade for any Grignard reagent.",
+    "health": "Metoprolol, a β-blocker for high blood pressure and heart rhythm problems, is made by opening an epoxide with an amine.",
+    "racing": "Base or acid, the epoxide opens; only the lane the nucleophile takes changes."},
+   "visual": [{"type": "rx", "id": "open"}],
+   "check": {"q": "1,2-Epoxypropane + CH₃CH₂O⁻ in ethanol gives:", "options": [{"t": "1-ethoxy-2-propanol", "ok": true, "fb": "Right. S<sub>N</sub>2 at the less substituted, primary carbon (83%)."}, {"t": "2-ethoxy-1-propanol", "ok": false, "fb": "Not quite. Base opening goes to the less hindered carbon."}, {"t": "no reaction without acid", "ok": false, "fb": "Not quite. Ring strain lets nucleophiles open epoxides."}]}},
+  {"id": "p4", "short": "Crown ethers", "title": "Crown ethers",
+   "text": {
+    "book": "<p><b>Crown ethers</b>, discovered in the early 1960s by Charles Pedersen at DuPont, are named <i>x</i>-crown-<i>y</i>, where <i>x</i> is the total number of atoms in the ring and <i>y</i> the number of oxygens: 18-crown-6 is an 18-membered ring with 6 ether oxygens. Its electrostatic potential map shows a cavity lined with negative (red) oxygen.</p><p>Crown ethers matter because they hold specific metal cations in the center of the ring. 18-Crown-6 binds K<sup>+</sup> strongly, so a solution of it in a nonpolar solvent dissolves many potassium salts. KMnO<sub>4</sub> dissolves in toluene with 18-crown-6, giving a valuable reagent for oxidizing alkenes.</p><p>The effect is like dissolving the salt in a polar aprotic solvent such as DMSO, DMF or HMPA: the cation is strongly solvated and the anion left bare, so the S<sub>N</sub>2 reactivity of the anion is tremendously enhanced. Crown ethers don't occur naturally, but <i>ionophores</i> made by microorganisms bind ions in a similar way and carry them through cell membranes. The antibiotic valinomycin binds K<sup>+</sup> with a ten-thousandfold selectivity over Na<sup>+</sup>.</p>",
+    "plain": "<p><b>x-crown-y:</b> x atoms in the ring, y of them oxygen.</p><p><b>What they do:</b> the ring of oxygens grabs a metal cation (18-crown-6 grabs K⁺).</p><p><b>Why that's useful:</b> salts like KMnO₄ dissolve in nonpolar solvents, and the anion, left without its partner, becomes a much more reactive nucleophile.</p><p><b>In nature:</b> ionophores such as valinomycin do the same job, carrying K⁺ through membranes.</p>"},
+   "examples": {
+    "sports": "A crown ether is a goalie that holds on to the K⁺ ball, leaving the anion free to score in S<sub>N</sub>2.",
+    "music": "The cation sits in the crown like a gem in a setting, a perfect fit of size.",
+    "food": "Potassium is everywhere in food; ionophores show how selectively a molecule can pick K⁺ over Na⁺.",
+    "gaming": "18-crown-6 is a K⁺-only inventory slot: Na⁺ doesn't fit as well.",
+    "health": "Valinomycin carries K⁺ across membranes ten thousand times better than Na⁺, which is how it acts as an antibiotic.",
+    "racing": "A bare anion is like a car with its parachute cut: suddenly much faster in S<sub>N</sub>2."},
+   "visual": [{"type": "crown"}, {"type": "drill", "kinds": ["rx:open", "rx:prep", "epox"], "title": "Practice: epoxides and crown ethers"}],
+   "check": {"q": "KMnO₄ dissolves in toluene when 18-crown-6 is added because:", "options": [{"t": "the crown ether holds K⁺ in its cavity", "ok": true, "fb": "Right. The salt can then dissolve, with MnO₄⁻ left bare."}, {"t": "the crown ether reacts with permanganate", "ok": false, "fb": "Not quite. It only binds the cation."}, {"t": "toluene becomes polar", "ok": false, "fb": "Not quite. The solvent doesn't change."}]}}
+ ],
+ "worked": {},
+ "quiz": [
+  {"q": "The usual laboratory reagent for making an epoxide from an alkene is:", "options": ["mCPBA", "H₂SO₄", "NaBH₄", "HBr"], "a": 0, "why": "A peroxyacid adds one oxygen to the double bond.", "part": "p1"},
+  {"q": "The systematic name of ethylene oxide is:", "options": ["1,2-epoxyethane", "ethene oxide", "oxyethylene", "dimethyl ether"], "a": 0, "why": "The -ene name implies a double bond that isn't there.", "part": "p1"},
+  {"q": "A halohydrin + base gives an epoxide by:", "options": ["intramolecular Williamson synthesis", "E2", "radical cyclization", "oxidation"], "a": 0, "why": "The alkoxide displaces the halide on the neighboring carbon.", "part": "p1"},
+  {"q": "Aqueous acid opens 1,2-epoxycyclohexane to:", "options": ["trans-1,2-cyclohexanediol", "cis-1,2-cyclohexanediol", "cyclohexanone", "cyclohexene"], "a": 0, "why": "Back-side attack gives trans (86%).", "part": "p2"},
+  {"q": "1,2-Epoxypropane + HCl gives mainly:", "options": ["1-chloro-2-propanol", "2-chloro-1-propanol", "propene", "1,2-dichloropropane"], "a": 0, "why": "Neither carbon is tertiary: attack at the less substituted carbon.", "part": "p2"},
+  {"q": "The acid-catalyzed opening of 1,2-epoxy-1-methylcyclohexane by HBr is described as:", "options": ["between S<sub>N</sub>1 and S<sub>N</sub>2", "pure S<sub>N</sub>2", "pure S<sub>N</sub>1 with a free cation", "E2"], "a": 0, "why": "Backside attack (S<sub>N</sub>2-like) at the tertiary carbon (S<sub>N</sub>1-like).", "part": "p2"},
+  {"q": "Base-catalyzed opening of an epoxide occurs at:", "options": ["the less hindered carbon", "the more substituted carbon", "the oxygen", "both carbons equally"], "a": 0, "why": "S<sub>N</sub>2.", "part": "p3"},
+  {"q": "Butylmagnesium bromide + ethylene oxide, then H₃O⁺, gives:", "options": ["1-hexanol", "1-butanol", "2-hexanol", "hexane"], "a": 0, "why": "Two carbons are added (62%).", "part": "p3"},
+  {"q": "Metoprolol, a β-blocker, is made by opening an epoxide with:", "options": ["an amine", "a Grignard reagent", "water", "hydride"], "a": 0, "why": "Section 18.5.", "part": "p3"},
+  {"q": "In 18-crown-6, the numbers mean:", "options": ["18 ring atoms, 6 oxygens", "18 carbons, 6 oxygens", "18 oxygens, 6 carbons", "18 hydrogens, 6 oxygens"], "a": 0, "why": "x-crown-y.", "part": "p4"},
+  {"q": "A crown ether speeds up S<sub>N</sub>2 reactions of a salt in a nonpolar solvent because:", "options": ["the anion is left bare and more reactive", "the cation becomes a nucleophile", "the crown ether is an acid", "it heats the solution"], "a": 0, "why": "Like a polar aprotic solvent.", "part": "p4"}
+ ],
+ "slides": [
+  {"title": "Epoxides", "body": "Three-membered C–C–O rings; ring {{strain}} makes them reactive.", "say": "Epoxides aren't ordinary ethers."},
+  {"title": "Making epoxides", "body": "Alkene + {{mCPBA}}; or a halohydrin + {{base}} (intramolecular Williamson).", "say": "Two lab routes."},
+  {"title": "Acid opening", "body": "Backside attack gives {{trans}} products; at the less substituted carbon unless one is {{tertiary}}.", "say": "Between S<sub>N</sub>1 and S<sub>N</sub>2."},
+  {"title": "Base opening", "body": "Plain S<sub>N</sub>2 at the {{less hindered|less substituted}} carbon.", "say": "Hydroxide, alkoxides, amines, Grignards."},
+  {"title": "Grignard + ethylene oxide", "body": "RMgX + ethylene oxide → a primary alcohol with {{two|2}} more carbons.", "say": "A two-carbon extension."},
+  {"title": "Crown ethers", "body": "18-crown-6 binds {{K⁺|K+}}; the anion is left {{bare}} and more reactive.", "say": "Salts dissolve in nonpolar solvents."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "Why are epoxides so much more reactive than other ethers?"},
+  {"who": "T", "text": "The three-membered ring is strained. Opening it releases that strain, so acid at room temperature, or even hydroxide with some heat, is enough."},
+  {"who": "S", "text": "How do I know which carbon the nucleophile hits?"},
+  {"who": "T", "text": "With base, it's plain S<sub>N</sub>2: the less hindered carbon, every time. With acid, it's the less substituted carbon too, unless one carbon is tertiary. Then the nucleophile goes to the tertiary carbon."},
+  {"who": "S", "text": "Wait, a hindered carbon in an S<sub>N</sub>2 reaction?"},
+  {"who": "T", "text": "That's why it's called a hybrid. Protonating the oxygen weakens the bond to the tertiary carbon most, so that carbon carries most of the positive charge. The nucleophile goes there, but still from the back side, so ring products come out trans."},
+  {"who": "S", "text": "And crown ethers?"},
+  {"who": "T", "text": "Big rings of oxygens that hold a cation, like 18-crown-6 with K⁺. The salt then dissolves in nonpolar solvents, and the anion, with no cation around it, reacts much faster."}
+ ],
+ "mindmap": {"label": "Epoxides", "part": "p1", "children": [
+  {"label": "Making them", "part": "p1", "children": [{"label": "mCPBA", "part": "p1"}, {"label": "halohydrin + base", "part": "p1"}, {"label": "ethylene + O₂, Ag", "part": "p1"}]},
+  {"label": "Acid opening", "part": "p2", "children": [{"label": "trans products", "part": "p2"}, {"label": "tertiary C wins", "part": "p2"}, {"label": "S<sub>N</sub>1/S<sub>N</sub>2 hybrid", "part": "p2"}]},
+  {"label": "Base opening", "part": "p3", "children": [{"label": "less hindered C", "part": "p3"}, {"label": "Grignard +2 C", "part": "p3"}]},
+  {"label": "Crown ethers", "part": "p4", "children": [{"label": "x-crown-y", "part": "p4"}, {"label": "18-crown-6 · K⁺", "part": "p4"}]}
+ ]}
+}

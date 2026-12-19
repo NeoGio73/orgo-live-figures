@@ -1,0 +1,124 @@
+"""Shared drawing helpers for the section pages from Chapter 18 on (RDKit).
+Copied from ../ch16/common16.py, with charged oxygen and magnesium labels that
+draw formal charges circled (⊖, ⊕), the user's convention:
+  [Om] -> O with a circled minus (alkoxide, phenoxide), [Sm] -> S with a circled
+  minus (thiolate), [Ox] -> OH2 with a circled plus (oxonium), [Mb] -> MgBr.
+The circled charge is drawn as an SVG circle with a line (two for plus), so it
+needs no special font glyph.
+
+draw(smiles, name): an SVG skeletal structure with currentColor ink.
+Charged groups that would need formal charges are written as condensed labels
+instead, so no drawing shows an uncircled charge: in a SMILES string,
+  [Nh]  -> "NO2" label (nitro), [Sh] -> "SO3H" label, [Th] -> "CO2H" label is not
+  needed (carboxylic acids are drawn in full).
+The placeholder atoms are dummy atoms whose atomLabel is set before drawing.
+formula(smiles) gives the molecular formula with the placeholders expanded.
+"""
+import re
+from rdkit import Chem
+from rdkit.Chem import rdMolDescriptors
+from rdkit.Chem.Draw import rdMolDraw2D
+
+LABELS = {"[Nh]": ("NO<sub>2</sub>", "[N+]([O-])(=O)"), "[Sh]": ("SO<sub>3</sub>H", "S(=O)(=O)(O)"),
+          "[Om]": ("O", "[O-]"), "[Ox]": ("OH<sub>2</sub>", "[OH2+]"), "[Sm]": ("S", "[S-]"), "[Mb]": ("MgBr", "[Mg]Br"),
+          "[Ts]": ("OTos", "OS(=O)(=O)c1ccc(C)cc1"), "[Tm]": ("OSi(CH<sub>3</sub>)<sub>3</sub>", "O[Si](C)(C)C")}
+
+
+CHARGE = {"[Om]": -1, "[Sm]": -1, "[Ox]": 1}
+
+
+def _labelled(smiles):
+    s, marks = smiles, []
+    for tag, (lab, _real) in LABELS.items():
+        while tag in s:
+            s = s.replace(tag, f"[{len(marks) + 1}*]", 1)
+            marks.append((lab, CHARGE.get(tag, 0)))
+    m = Chem.MolFromSmiles(s)
+    assert m is not None, smiles
+    for a in m.GetAtoms():
+        if a.GetAtomicNum() == 0 and a.GetIsotope():
+            a.SetProp("atomLabel", marks[a.GetIsotope() - 1][0]); a.SetIntProp("fc", marks[a.GetIsotope() - 1][1]); a.SetIsotope(0)
+    return m
+
+
+def real(smiles):
+    s = smiles
+    for tag, (_lab, r) in LABELS.items():
+        if r: s = s.replace(tag, r)
+    m = Chem.MolFromSmiles(s)
+    assert m is not None, smiles
+    return m
+
+
+def formula(smiles):
+    return rdMolDescriptors.CalcMolFormula(real(smiles))
+
+
+def draw(smiles, name, scale=30, hl=None):
+    """SVG of the structure; every formal charge is drawn circled. hl: atom indices to highlight."""
+    m = _labelled(smiles)
+    Chem.Kekulize(m, clearAromaticFlags=True)   # keep the drawn double bonds as written
+    fcs = {}
+    for a in m.GetAtoms():
+        if a.HasProp("fc") and a.GetIntProp("fc"):
+            fcs[a.GetIdx()] = a.GetIntProp("fc")
+        elif a.GetFormalCharge():
+            fcs[a.GetIdx()] = a.GetFormalCharge()
+            h = a.GetTotalNumHs(); a.SetFormalCharge(0); a.SetNoImplicit(True); a.SetNumExplicitHs(h)
+    m.UpdatePropertyCache(strict=False)
+    m = rdMolDraw2D.PrepareMolForDrawing(m, kekulize=False, addChiralHs=True)
+    d = rdMolDraw2D.MolDraw2DSVG(-1, -1)
+    o = d.drawOptions()
+    o.prepareMolsBeforeDrawing = False
+    o.fixedBondLength = scale; o.padding = 0.2; o.bondLineWidth = 2; o.minFontSize = 14
+    o.useBWAtomPalette(); o.clearBackground = False
+    if sum(1 for a in m.GetAtoms() if a.GetAtomicNum() != 1) <= 3: o.explicitMethyl = True
+    if hl:
+        o.setHighlightColour((0.05, 0.43, 0.47, 0.35)); o.highlightRadius = 0.45
+        d.DrawMolecule(m, highlightAtoms=list(hl), highlightBonds=[])
+    else:
+        d.DrawMolecule(m)
+    d.FinishDrawing()
+    svg = re.sub(r"<\?xml[^>]*\?>\s*", "", d.GetDrawingText()).replace("#000000", "currentColor")
+    assert "+" not in re.sub(r"<[^>]+>", "", svg), name   # no uncircled charge text
+    marks = ""
+    for i, fc in fcs.items():
+        a = m.GetAtomWithIdx(i)
+        p = d.GetDrawCoords(i)
+        lab = re.sub(r"<[^>]+>", "", a.GetProp("atomLabel")) if a.HasProp("atomLabel") else ("" if a.GetAtomicNum() == 6 else a.GetSymbol() + "H" * a.GetTotalNumHs())
+        import math
+        angs = sorted(math.atan2(d.GetDrawCoords(nb.GetIdx()).y - p.y, d.GetDrawCoords(nb.GetIdx()).x - p.x) for nb in a.GetNeighbors())
+        if len(angs) >= 2:   # in the widest gap between its bonds, the upper one when gaps tie
+            gaps = [((angs[(k + 1) % len(angs)] - angs[k]) % (2 * math.pi) or 2 * math.pi, angs[k]) for k in range(len(angs))]
+            gmax = max(g for g, _ in gaps)
+            g, a0 = min((x for x in gaps if x[0] > 0.9 * gmax), key=lambda x: math.sin(x[1] + x[0] / 2))
+            t = a0 + g / 2
+            dist = 13 if not lab else 14 + 2.5 * (len(lab) - 1)
+            x, y = p.x + dist * math.cos(t), p.y + dist * math.sin(t)
+        elif lab:            # one bond: beyond the label, away from the bond, lifted a little when the bond is level
+            q = d.GetDrawCoords(a.GetNeighbors()[0].GetIdx()) if angs else None
+            ax, ay = (p.x - q.x, p.y - q.y) if q else (1.0, -1.0)
+            L = (ax * ax + ay * ay) ** 0.5 or 1; ax, ay = ax / L, ay / L
+            right = ax > -0.3
+            x = p.x + (9 + 6.5 * (len(lab) - 1) if right else -9)
+            y = p.y + (12 if ay > 0.75 else -12)   # below only when the label hangs straight down
+        else:
+            x, y = p.x + 9, p.y - 9
+        marks += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/>'
+        marks += f'<line x1="{x - 3.3:.1f}" y1="{y:.1f}" x2="{x + 3.3:.1f}" y2="{y:.1f}" stroke="currentColor" stroke-width="1.5"/>'
+        if fc > 0:
+            marks += f'<line x1="{x:.1f}" y1="{y - 3.3:.1f}" x2="{x:.1f}" y2="{y + 3.3:.1f}" stroke="currentColor" stroke-width="1.5"/>'
+    if marks:   # widen the view box so a mark at the edge is not cut off
+        vb = re.search(r"viewBox='([\d.\s-]+)'", svg)
+        x0, y0, w, h = map(float, vb.group(1).split())
+        svg = svg.replace(vb.group(0), f"viewBox='{x0 - 12:g} {y0 - 12:g} {w + 24:g} {h + 24:g}'", 1)
+        svg = re.sub(r"width='([\d.]+)px' height='([\d.]+)px'", lambda mm: f"width='{float(mm.group(1)) + 24:g}px' height='{float(mm.group(2)) + 24:g}px'", svg, 1)
+        svg = re.sub(r"<rect style='opacity:1.0;fill:#FFFFFF[^>]*>", "", svg)
+        svg = svg.replace("</svg>", marks + "</svg>")
+    return svg.replace("<svg ", f'<svg role="img" aria-label="{name}" ', 1)
+
+
+def entry(smiles, name, hl=None, **kw):
+    e = {"name": name, "smiles": smiles, "formula": formula(smiles), "svg": draw(smiles, name, hl=hl)}
+    e.update(kw)
+    return e

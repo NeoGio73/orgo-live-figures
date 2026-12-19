@@ -1,0 +1,99 @@
+{
+ "title": "Ethers: Names, Properties, Preparation and Acidic Cleavage",
+ "section": "18.1–18.3",
+ "chapter": "Chapter 18",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/18-1-names-and-properties-of-ethers",
+ "figureUrl": "../ethers/index.html",
+ "interests": [{"id": "book", "label": "Textbook examples"}, {"id": "sports", "label": "Sports"}, {"id": "music", "label": "Music"}, {"id": "food", "label": "Food"}, {"id": "gaming", "label": "Gaming"}, {"id": "health", "label": "Health & medicine"}, {"id": "racing", "label": "Cars & racing"}],
+ "parts": [
+  {"id": "p1", "short": "Names", "title": "Names and properties of ethers",
+   "text": {
+    "book": "<p>An <b>ether</b> has two organic groups bonded to the same oxygen atom, R–O–R′. The groups can be alkyl, aryl or vinylic, and the oxygen can sit in an open chain or a ring. Simple ethers are named by naming the two groups and adding the word <i>ether</i>: isopropyl methyl ether, ethyl phenyl ether. When other functional groups are present, the ether part becomes an <i>alkoxy</i> substituent, as in <i>p</i>-dimethoxybenzene or 4-<i>tert</i>-butoxy-1-cyclohexene.</p><p>Like alcohols, ethers have nearly the same geometry as water. The C–O–C angle is close to tetrahedral (112° in dimethyl ether), and the oxygen is sp<sup>3</sup>-hybridized. The electronegative oxygen gives ethers a slight dipole moment, so they boil a little higher than comparable alkanes (Table 18.1).</p><p>Ethers are fairly unreactive, which makes them useful solvents, but some react slowly with air to form <i>peroxides</i>, compounds with an O–O bond. Peroxides from low-molecular-weight ethers such as diisopropyl ether and tetrahydrofuran are explosive even in small amounts, so ethers must be used cautiously and not stored for long periods.</p>",
+    "plain": "<p><b>Ether = R–O–R′:</b> two carbon groups on one oxygen.</p><p><b>Naming:</b> name both groups, then add <i>ether</i> (ethyl phenyl ether). If something else is in charge, call the ether part <i>alkoxy</i> (methoxy, ethoxy, tert-butoxy).</p><p><b>Shape:</b> bent like water, C–O–C about 112°.</p><p><b>Boiling points:</b> a bit higher than alkanes of the same size (small dipole), much lower than alcohols (no O–H for hydrogen bonds).</p><p><b>Safety:</b> old ethers can contain explosive peroxides.</p>"},
+   "examples": {
+    "sports": "Diethyl ether, the classic anesthetic, was first used for surgery in the 1840s, long before sports medicine had better options.",
+    "music": "Ether names work like a duet's billing: list both performers (the two groups) in alphabetical order, then the act (ether).",
+    "food": "Anethole, the flavor of anise, fennel and licorice, is an aromatic ether closely related to anisole.",
+    "gaming": "Think of an ether as water with both hydrogens swapped for character skins: same bent shape, different stats.",
+    "health": "Diethyl ether has a long history of medical use as an anesthetic.",
+    "racing": "tert-Butyl methyl ether was used in the 1990s as an octane booster in gasoline."},
+   "visual": [{"type": "names", "id": "eth"}, {"type": "bars", "id": "bp"}, {"type": "figure", "view": "Me2O", "caption": "Computed: dimethyl ether and dimethyl sulfide on one color scale (B3LYP/6-31+G*). The C–O–C angle comes out near the textbook's 112°; sulfur's C–S–C angle is much narrower."}],
+   "check": {"q": "Why does diethyl ether boil far lower than 1-butanol, though they have the same formula?", "options": [{"t": "ethers can't hydrogen-bond to each other", "ok": true, "fb": "Right. They have no O–H to donate a hydrogen bond."}, {"t": "ethers have no dipole moment", "ok": false, "fb": "Not quite. Ethers have a small dipole."}, {"t": "the oxygen in an ether is sp²", "ok": false, "fb": "Not quite. It is sp³, like an alcohol's."}]}},
+  {"id": "p2", "short": "Williamson", "title": "Preparing ethers: acid and the Williamson synthesis",
+   "text": {
+    "book": "<p>Diethyl ether and other simple symmetrical ethers are made industrially by the sulfuric-acid-catalyzed reaction of alcohols. A protonated ethanol molecule loses water in an S<sub>N</sub>2 displacement by the oxygen of a second ethanol. The method is limited to primary alcohols, because secondary and tertiary alcohols dehydrate by an E1 mechanism to alkenes.</p><p>The most generally useful method is the <b>Williamson ether synthesis</b>: an alkoxide ion reacts with a primary alkyl halide or tosylate in an S<sub>N</sub>2 reaction. The alkoxide is usually made from the alcohol with a strong base such as sodium hydride, NaH; cyclopentanol and NaH, then iodomethane, gives cyclopentyl methyl ether in 74% yield. A useful variation uses silver oxide, Ag<sub>2</sub>O, as a mild base, so the free alcohol reacts directly with the alkyl halide. Sugars react especially well: glucose and excess iodomethane give a pentaether in 85% yield.</p><p>Because the Williamson synthesis is S<sub>N</sub>2, it has the usual limits. Primary halides and tosylates work best, since E2 elimination competes with more hindered ones. An unsymmetrical ether should therefore be made from the more hindered alkoxide and the less hindered halide. <i>tert</i>-Butyl methyl ether is best made from <i>tert</i>-butoxide and iodomethane, not from methoxide and 2-chloro-2-methylpropane, which gives 2-methylpropene.</p>",
+    "plain": "<p><b>Acid route (industrial):</b> 2 ROH → ROR + H₂O with H₂SO₄. Primary alcohols only; others just eliminate.</p><p><b>Williamson synthesis:</b> RO⁻ + R′–X → R–O–R′. It's S<sub>N</sub>2, so:</p><ul><li>make the alkoxide with NaH (or use Ag₂O with the free alcohol);</li><li>the halide must be methyl or primary;</li><li>put the bulky group on the <b>alkoxide</b>, the small one on the <b>halide</b>.</li></ul><p>Get it backwards with a tertiary halide and you get an alkene (E2), not an ether.</p>"},
+   "examples": {
+    "sports": "Williamson strategy is like a pick-and-roll: the bulky player (the hindered alkoxide) sets up, and the small, quick one (the methyl or primary halide) gets attacked from behind.",
+    "music": "Getting the partners the right way round matters like a duet's parts: swap them and the song (the ether) turns into a different one (an alkene).",
+    "food": "Sugars are methylated so easily with Ag₂O and CH₃I that chemists use the reaction to study their structures; glucose gives a pentamethyl ether in 85% yield.",
+    "gaming": "Two ways to build the same item; one recipe fails every time because the tertiary halide drops an alkene instead.",
+    "health": "Many drugs contain ethers, and S<sub>N</sub>2 reactions of alkoxides or phenoxides are a standard way to put them together.",
+    "racing": "tert-Butyl methyl ether, the old octane booster, is a textbook test of Williamson strategy: tert-butoxide plus iodomethane, never the other way."},
+   "visual": [{"type": "steps", "id": "acidcat"}],
+   "check": {"q": "To make tert-butyl methyl ether by a Williamson synthesis, you should use:", "options": [{"t": "tert-butoxide and iodomethane", "ok": true, "fb": "Right. The halide is methyl, so S<sub>N</sub>2 works."}, {"t": "methoxide and 2-chloro-2-methylpropane", "ok": false, "fb": "Not quite. A tertiary halide gives E2: 2-methylpropene."}, {"t": "either pair works equally", "ok": false, "fb": "Not quite. Only one pair can do S<sub>N</sub>2."}]}},
+  {"id": "p3", "short": "Alkoxymercuration", "title": "Alkoxymercuration, and planning an ether synthesis",
+   "text": {
+    "book": "<p>Alkenes react with water and mercuric acetate to give a hydroxymercuration product, and NaBH<sub>4</sub> then replaces the mercury with hydrogen to give an alcohol (Section 8.4). An alcohol does the same in place of water: treating an alkene with an alcohol and mercuric acetate, or better mercuric trifluoroacetate, (CF<sub>3</sub>CO<sub>2</sub>)<sub>2</sub>Hg, followed by NaBH<sub>4</sub> gives an ether. This <b>alkoxymercuration</b> is a Markovnikov addition of the alcohol to the alkene: styrene and methanol give 1-methoxy-1-phenylethane (97%), and cyclohexene and ethanol give cyclohexyl ethyl ether (100%).</p><p>The reaction starts with electrophilic addition of Hg<sup>2+</sup> to the alkene; the alcohol then attacks the intermediate cation, and NaBH<sub>4</sub> reduces the C–Hg bond. Primary, secondary and even tertiary alcohols react well, but ditertiary ethers can't be made because of steric hindrance.</p><p>To plan a synthesis, identify the two groups on oxygen and recall each method's limits. A Williamson synthesis needs one group to be primary (or at worst secondary) for the halide; alkoxymercuration needs one group that can come from an alkene, added the Markovnikov way. Ethyl phenyl ether can be made either way (Worked Example 18.1).</p>",
+    "plain": "<p><b>Alkoxymercuration:</b> alkene + ROH with (CF₃CO₂)₂Hg, then NaBH₄ → ether. The OR goes to the <b>more substituted</b> carbon (Markovnikov), and there are no rearrangements to worry about.</p><p><b>Planning checklist:</b></p><ul><li>Look at the two groups on the oxygen.</li><li>Williamson: one of them must work as a primary (or methyl) halide.</li><li>Alkoxymercuration: one of them must come from an alkene.</li><li>Two tertiary groups? Neither method works.</li></ul>"},
+   "examples": {
+    "sports": "Planning a synthesis is like choosing a play: check what each method can't do, then pick the one the defense (sterics) allows.",
+    "music": "Two routes to ethyl phenyl ether are like two arrangements of the same song: the tune (the product) is identical.",
+    "food": "Markovnikov addition always puts the new group on the more substituted carbon, as reliably as salt goes on the side that needs it.",
+    "gaming": "Ditertiary ethers are a locked level: neither method can reach them because both tertiary groups block the way.",
+    "health": "Mercury reagents are toxic, which is one reason chemists favor Williamson routes when either would work.",
+    "racing": "Pick the line through the corner that fits the car: the bulky group goes where it won't get in the way."},
+   "visual": [{"type": "plan", "id": "make"}],
+   "check": {"q": "Alkoxymercuration of propene with methanol gives:", "options": [{"t": "isopropyl methyl ether", "ok": true, "fb": "Right. Markovnikov: the methoxy goes to the middle carbon."}, {"t": "methyl propyl ether", "ok": false, "fb": "Not quite. That would be anti-Markovnikov."}, {"t": "no reaction", "ok": false, "fb": "Not quite. Alkenes and alcohols react well this way."}]}},
+  {"id": "p4", "short": "Cleavage", "title": "Reactions of ethers: acidic cleavage",
+   "text": {
+    "book": "<p>Ethers are unreactive toward many reagents, which is why they are such common solvents: halogens, dilute acids, bases and nucleophiles leave most ethers alone. Their one truly general reaction is cleavage by strong acids. Aqueous HBr and HI both work well; HCl does not. Ethyl phenyl ether and HBr give phenol and bromoethane.</p><p>Acidic cleavages are nucleophilic substitutions, S<sub>N</sub>1 or S<sub>N</sub>2 depending on the substrate. Ethers with only primary and secondary groups react by S<sub>N</sub>2: I<sup>−</sup> or Br<sup>−</sup> attacks the protonated ether at the less hindered site, usually giving a single alcohol and a single alkyl halide. Ethyl isopropyl ether and HI give only isopropyl alcohol and iodoethane.</p><p>Ethers with a tertiary, benzylic or allylic group cleave by S<sub>N</sub>1 or E1, because they can form stable carbocations; these reactions are often fast at moderate temperatures. <i>tert</i>-Butyl ethers react by E1 with trifluoroacetic acid at 0 °C, a reaction used in peptide synthesis (Section 26.7): <i>tert</i>-butyl cyclohexyl ether gives cyclohexanol (90%) and 2-methylpropene. In Worked Example 18.2, <i>tert</i>-butyl propyl ether and HBr give 2-bromo-2-methylpropane and 1-propanol by S<sub>N</sub>1, with some E1 alkene possible.</p>",
+    "plain": "<p><b>Ethers survive almost everything</b> except strong acid: HBr or HI (not HCl).</p><p><b>Step 1:</b> the acid protonates the oxygen. <b>Step 2:</b> which C–O bond breaks?</p><ul><li>Only primary/secondary groups: S<sub>N</sub>2, halide attacks the <b>less hindered</b> carbon.</li><li>A tertiary, benzylic or allylic group: S<sub>N</sub>1 or E1 at <b>that</b> carbon.</li><li>An aryl–O bond never breaks: you get a phenol.</li></ul>"},
+   "examples": {
+    "sports": "Acid cleavage is a tackle at the weakest point: the smaller defender (the less hindered carbon) gets hit in S<sub>N</sub>2.",
+    "music": "Ethers sit quietly in the background as solvents, like a bass line, until strong acid cuts in.",
+    "food": "Ethers are inert enough to be used as extraction solvents, and pulled back off by evaporation.",
+    "gaming": "The tert-butyl group is a rage-quit: give it trifluoroacetic acid and it leaves as a gas (2-methylpropene).",
+    "health": "Peptide chemists protect groups as tert-butyl ethers and remove them with trifluoroacetic acid at 0 °C.",
+    "racing": "Old tert-butyl methyl ether in fuel was valued partly because ethers don't react under most conditions."},
+   "visual": [{"type": "rx", "id": "cleave"}, {"type": "drill", "kinds": ["plan:make", "rx:cleave", "eth"], "title": "Practice: ethers"}],
+   "check": {"q": "Ethyl isopropyl ether and HI give:", "options": [{"t": "isopropyl alcohol and iodoethane", "ok": true, "fb": "Right. S<sub>N</sub>2 at the less hindered ethyl carbon."}, {"t": "ethanol and 2-iodopropane", "ok": false, "fb": "Not quite. Iodide attacks the primary carbon, not the secondary one."}, {"t": "no reaction", "ok": false, "fb": "Not quite. HI cleaves ethers."}]}}
+ ],
+ "worked": {},
+ "quiz": [
+  {"q": "The name of CH₃OCH(CH₃)₂ is:", "options": ["isopropyl methyl ether", "methyl propyl ether", "2-methoxyethane", "dimethyl ether"], "a": 0, "why": "Name the two groups on oxygen, alphabetically, then add ether.", "part": "p1"},
+  {"q": "The C–O–C angle of dimethyl ether is about:", "options": ["112°", "180°", "90°", "120°"], "a": 0, "why": "Nearly tetrahedral; oxygen is sp³.", "part": "p1"},
+  {"q": "Which can form explosive peroxides on storage?", "options": ["tetrahydrofuran", "pentane", "benzene", "sodium chloride"], "a": 0, "why": "Low-molecular-weight ethers such as THF and diisopropyl ether.", "part": "p1"},
+  {"q": "The Williamson ether synthesis is an example of:", "options": ["S<sub>N</sub>2", "S<sub>N</sub>1", "E1", "radical substitution"], "a": 0, "why": "An alkoxide displaces a halide or tosylate.", "part": "p2"},
+  {"q": "Cyclopentanol + NaH, then CH₃I gives:", "options": ["cyclopentyl methyl ether", "methylcyclopentane", "cyclopentene", "dimethyl ether"], "a": 0, "why": "74% in the textbook.", "part": "p2"},
+  {"q": "Why can't 2-butanol be turned into di-sec-butyl ether with H₂SO₄?", "options": ["secondary alcohols dehydrate by E1 to alkenes", "secondary alcohols don't protonate", "the product is too volatile", "H₂SO₄ oxidizes it"], "a": 0, "why": "The acid route works only for primary alcohols.", "part": "p2"},
+  {"q": "Alkoxymercuration adds the alcohol with which regiochemistry?", "options": ["Markovnikov", "anti-Markovnikov", "random", "syn only"], "a": 0, "why": "The –OR ends up on the more substituted carbon.", "part": "p3"},
+  {"q": "Which ether can't be made by alkoxymercuration?", "options": ["di-tert-butyl ether", "cyclohexyl ethyl ether", "isopropyl methyl ether", "1-methoxy-1-phenylethane"], "a": 0, "why": "Ditertiary ethers are too hindered.", "part": "p3"},
+  {"q": "Ethyl phenyl ether + HBr gives:", "options": ["phenol + bromoethane", "bromobenzene + ethanol", "benzene + ethanol", "no reaction"], "a": 0, "why": "S<sub>N</sub>2 can't occur at the aryl carbon.", "part": "p4"},
+  {"q": "tert-Butyl ethers cleave with trifluoroacetic acid at 0 °C by:", "options": ["E1", "S<sub>N</sub>2", "radical chain", "E2"], "a": 0, "why": "The tert-butyl cation loses H⁺ to give 2-methylpropene.", "part": "p4"},
+  {"q": "tert-Butyl propyl ether + HBr gives mainly:", "options": ["2-bromo-2-methylpropane + 1-propanol", "1-bromopropane + tert-butyl alcohol", "propene + tert-butyl alcohol", "no reaction"], "a": 0, "why": "S<sub>N</sub>1 at the tertiary carbon.", "part": "p4"}
+ ],
+ "slides": [
+  {"title": "Ethers", "body": "R–O–R′: two groups on one {{oxygen}}; C–O–C about {{112°|112}} in dimethyl ether.", "say": "Ethers are organic relatives of water."},
+  {"title": "Properties", "body": "Small dipole; no {{O–H|OH}}, so no hydrogen bonds between ether molecules. Old ethers can hold explosive {{peroxides}}.", "say": "Ethers boil close to alkanes."},
+  {"title": "Williamson synthesis", "body": "RO⁻ + R′X → ROR′ by {{SN2|S_N2}}; the halide should be methyl or {{primary}}.", "say": "Put the bulky group on the alkoxide."},
+  {"title": "Alkoxymercuration", "body": "Alkene + ROH, (CF₃CO₂)₂Hg, then {{NaBH₄|NaBH4}}: {{Markovnikov}} addition.", "say": "Mercury makes ethers from alkenes."},
+  {"title": "Acidic cleavage", "body": "{{HBr}} or {{HI}} (not HCl). Primary/secondary: S<sub>N</sub>2 at the less hindered carbon.", "say": "Strong acids cleave ethers."},
+  {"title": "Tertiary ethers", "body": "Tertiary groups leave by S<sub>N</sub>1 or {{E1}}; trifluoroacetic acid at 0 °C removes tert-butyl groups.", "say": "Carbocations make it fast."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "Are ethers basically alcohols?"},
+  {"who": "T", "text": "Cousins. Both are water with hydrogens swapped out, but an ether has no O–H left. So no hydrogen bonds between ether molecules, and they boil much lower than alcohols."},
+  {"who": "S", "text": "How do I make one?"},
+  {"who": "T", "text": "Usually by the Williamson synthesis: an alkoxide attacks an alkyl halide by S<sub>N</sub>2. The trick is which partner gets which group: the halide must be methyl or primary, so put the bulky group on the alkoxide."},
+  {"who": "S", "text": "And if one group comes from an alkene?"},
+  {"who": "T", "text": "Then alkoxymercuration: alcohol plus mercuric trifluoroacetate, then sodium borohydride. The alkoxy group lands Markovnikov, on the more substituted carbon."},
+  {"who": "S", "text": "Do ethers react with anything?"},
+  {"who": "T", "text": "Strong acid: HBr or HI. With primary and secondary groups the halide attacks the less hindered carbon. With a tertiary group, the tertiary carbon leaves as a cation, by S<sub>N</sub>1 or E1. And an aryl–oxygen bond never breaks, so you get a phenol."}
+ ],
+ "mindmap": {"label": "Ethers", "part": "p1", "children": [
+  {"label": "Names and properties", "part": "p1", "children": [{"label": "alkyl alkyl ether", "part": "p1"}, {"label": "alkoxy substituent", "part": "p1"}, {"label": "C–O–C 112°", "part": "p1"}, {"label": "peroxides", "part": "p1"}]},
+  {"label": "Preparation", "part": "p2", "children": [{"label": "H₂SO₄ (primary only)", "part": "p2"}, {"label": "Williamson (S<sub>N</sub>2)", "part": "p2"}, {"label": "Alkoxymercuration", "part": "p3"}]},
+  {"label": "Cleavage by HBr, HI", "part": "p4", "children": [{"label": "S<sub>N</sub>2 at less hindered C", "part": "p4"}, {"label": "S<sub>N</sub>1/E1 at tertiary C", "part": "p4"}]}
+ ]}
+}

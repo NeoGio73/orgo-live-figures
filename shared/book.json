@@ -214,6 +214,34 @@
      "title": "Alcohols and phenols, computed"
     }
    ]
+  },
+  {
+   "n": 18,
+   "title": "Ethers and Epoxides; Thiols and Sulfides",
+   "short": "Ethers and sulfides",
+   "pages": [
+    {
+     "path": "ch18/learn-18-ethers",
+     "sections": "18.1–18.3",
+     "title": "Ethers: Names, Properties, Preparation and Acidic Cleavage"
+    },
+    {
+     "path": "ch18/learn-18-epoxides",
+     "sections": "18.4–18.6",
+     "title": "Epoxides, Ring-Opening Reactions and Crown Ethers"
+    },
+    {
+     "path": "ch18/learn-18-sulfur",
+     "sections": "18.7–18.8",
+     "title": "Thiols and Sulfides, and the Spectroscopy of Ethers"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch18/ethers",
+     "title": "Ethers, epoxides and sulfides, computed"
+    }
+   ]
   }
  ]
 }
