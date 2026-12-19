@@ -50,9 +50,11 @@ legend = [("carboxylic acids", "#167a78", 0), ("benzoic acids (Table 20.4)", "#c
 allk = have
 yw = rng([A[k]["dw"] for k in allk]); yg = rng([A[k]["dg"] for k in allk], step=40)
 line = [[x0, (x0 - a0) / b] for x0 in (-0.5, 17)]
-svg_w = scatter(pts(allk, "dw"), "measured pK<tspan baseline-shift='sub' font-size='9'>a</tspan> (Tables 20.3, 20.4; ethanol from Section 20.2) → weaker acid",
+few = lambda k: SHORT[k] if k in ("TFA", "EtOH") else ""
+OFF["EtOH"] = (-10, 20, "end")
+svg_w = scatter(pts(allk, "dw", label=few), "measured pK<tspan baseline-shift='sub' font-size='9'>a</tspan> (Tables 20.3, 20.4; ethanol from Section 20.2) → weaker acid",
                 "ΔE to remove H⁺, kJ/mol, relative to acetic acid (in water)", (-0.5, 17), yw, line=line + [f"fit to the carboxylic acids, R² = {r2:.2f}"], legend=legend, xstep=2, ystep=20)
-svg_g = scatter(pts(allk, "dg"), "measured pK<tspan baseline-shift='sub' font-size='9'>a</tspan> → weaker acid", "ΔE to remove H⁺, kJ/mol, relative to acetic acid (gas phase)", (-0.5, 17), yg, legend=legend, xstep=2, ystep=40)
+svg_g = scatter(pts(allk, "dg", label=few), "measured pK<tspan baseline-shift='sub' font-size='9'>a</tspan> → weaker acid", "ΔE to remove H⁺, kJ/mol, relative to acetic acid (gas phase)", (-0.5, 17), yg, legend=legend, xstep=2, ystep=40)
 OFFB = {"PhCOOH": (9, -9, "start"), "pNO2": (9, 4, "start"), "pCN": (9, 4, "start"), "pCl": (9, 4, "start"), "pMe": (-9, -9, "end"), "pOMe": (9, 4, "start")}
 bk = [k for k in BENZ if k in A]
 by_ = rng([A[k]["dw"] for k in bk], pad=4, step=5)
@@ -66,14 +68,14 @@ same_order = border_calc == border_book
 v1 = {"id": "scale", "kind": "plot", "tab": "Tables 20.3, 20.4", "sub": "acidity, computed", "title": "How hard is it to take H⁺ off a carboxylic acid?",
       "text": (f"Each point is one acid: across, its measured pK<sub>a</sub>; up, the computed energy to remove H⁺ in water, relative to acetic acid. The carboxylic acids fall near one line (R² = {r2:.2f}), "
                f"with trifluoroacetic acid far to the strong side. As in Chapter 17, water modeled as a continuous medium exaggerates the spread: about {1 / b:.1f} kJ/mol per measured pK<sub>a</sub> unit against the ideal {RT10:.2f}. "
-               + (f"Ethanol (open circle) is {kj(eth['dw']).lstrip('+')} harder to deprotonate than acetic acid, the alkoxide-versus-carboxylate gap of Section 20.2. " if eth else "")
-               + "The second tab zooms in on the benzoic acids of Table 20.4."),
+               + (f"Ethanol (open circle) comes out {kj(eth['dw']).lstrip('+')} harder to deprotonate than acetic acid, the alkoxide-versus-carboxylate gap of Section 20.2; the measured gap of about 11 pK<sub>a</sub> units is about {kj((16.0 - 4.76) * RT10).lstrip('+')} in free energy, so here too the model exaggerates. " if eth else "")
+               + "The points crowded near pK<sub>a</sub> 4–5 are named in the table (hover over a point to see its name), and the second tab zooms in on the benzoic acids of Table 20.4."),
       "table": tbl,
       "variants": [{"label": "In water", "svg": svg_w},
                    {"label": "Benzoic acids", "svg": svg_b, "text": (f"The six p-Y-benzoic acids computed. "
                      + ("The calculation puts them in exactly Table 20.4's order, " if same_order else "The calculation keeps the main trend of Table 20.4, though not every neighbor is in order, ")
                      + f"from p-nitro (strongest) to p-methoxy (weakest), R² = {br2:.2f}. Electron-withdrawing groups stabilize the carboxylate; donating groups destabilize it: the same groups that deactivate or activate the ring in Chapter 16.")},
-                   {"label": "Gas phase", "svg": svg_g, "text": "Without solvent, every energy is far larger and the order shifts, because isolated anions have nothing around them to stabilize their charge; large, polarizable groups such as the benzene ring help more in the gas phase. The comparison shows how much water shapes real acidity."}]}
+                   {"label": "Gas phase", "svg": svg_g, "text": "Without solvent, most of the differences grow and some neighbors change places, because an isolated anion has nothing around it to stabilize its charge; larger, more polarizable groups such as the benzene ring help more there. The comparison shows how much water shapes real acidity."}]}
 
 # ---- formate and formic acid; ethoxide and acetate
 def CO(d):
