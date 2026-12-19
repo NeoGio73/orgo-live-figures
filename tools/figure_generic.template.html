@@ -157,23 +157,35 @@
   }
   var groups = {};
   function build(v) {
-    var M = window.FIG_MOLS[v.id], g = new THREE.Group(), ext = [], subs = {};
-    v.mols.forEach(function (k) { var xs = M[k].atoms.map(function (a) { return a.xyz[0]; }); ext.push(Math.max.apply(null, xs) - Math.min.apply(null, xs) + 4.4); });
-    var total = ext.reduce(function (a, b) { return a + b; }, 0) + 0.6 * (ext.length - 1), cur = -total / 2, maxh = 0;
+    var M = window.FIG_MOLS[v.id], g = new THREE.Group(), ext = [], hts = [], subs = {};
+    v.mols.forEach(function (k) {
+      var xs = M[k].atoms.map(function (a) { return a.xyz[0]; }), ys = M[k].atoms.map(function (a) { return a.xyz[1]; });
+      ext.push(Math.max.apply(null, xs) - Math.min.apply(null, xs) + 4.4); hts.push(Math.max.apply(null, ys) - Math.min.apply(null, ys) + 4.4);
+    });
+    // one row for up to four molecules; more than four wrap into two rows (e.g. 3 + 2)
+    var per = v.mols.length > 4 ? Math.ceil(v.mols.length / 2) : v.mols.length, nrows = Math.ceil(v.mols.length / per);
+    var maxh = Math.max.apply(null, hts), rowH = maxh + 3.2, widest = 0, rowTotal = [];
+    for (var r = 0; r < nrows; r++) {
+      var t = 0; for (var j = r * per; j < Math.min(v.mols.length, (r + 1) * per); j++) t += ext[j] + (j > r * per ? 0.6 : 0);
+      rowTotal.push(t); widest = Math.max(widest, t);
+    }
+    var cur = 0, row = -1;
     v.mols.forEach(function (k, i) {
+      if (i % per === 0) { row++; cur = -rowTotal[row] / 2; }
+      var y0 = nrows > 1 ? ((nrows - 1) / 2 - row) * rowH + 0.2 * rowH : 0;   // nudged up: the tilted camera enlarges the near (lower) row
       var m = M[k], sub = new THREE.Group();
       sub.add(st.molecule(m.atoms, m.bonds));
       var geo = LiveFigure.surface(m.surface, null); colors(geo, m.surface, v.colors[k][0], v.colors[k][1]);
       var surf = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, transparent: true, opacity: 0.86, depthWrite: true }));
       surf.renderOrder = 2; sub.add(surf);
-      var cx = cur + ext[i] / 2; sub.position.x = cx; cur += ext[i] + 0.6;
+      var cx = cur + ext[i] / 2; sub.position.set(cx, y0, 0); cur += ext[i] + 0.6;
       sub.userData = { surf: surf }; g.add(sub); subs[k] = sub;
       var ys = m.atoms.map(function (a) { return a.xyz[1]; }), ymin = Math.min.apply(null, ys) - 3.3;
-      var lab = st.addLabel(function () { return state.view === v.id ? new THREE.Vector3(cx, ymin, 0) : null; }, 0);
+      var lab = st.addLabel(function () { return state.view === v.id ? new THREE.Vector3(cx, y0 + ymin, 0) : null; }, 0);
       lab.classList.add("nm"); lab.innerHTML = m.name; sub.userData.label = lab;
-      maxh = Math.max(maxh, Math.max.apply(null, ys) - Math.min.apply(null, ys) + 4.4);
     });
-    g.userData = { span: Math.max(total, maxh * 1.3), subs: subs };
+    var total = widest;
+    g.userData = { span: Math.max(total, nrows > 1 ? nrows * rowH * 1.5 : maxh * 1.3), subs: subs };
     st.scene.add(g); groups[v.id] = g;
   }
   sync3d = function () {

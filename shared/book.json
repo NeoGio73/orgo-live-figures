@@ -303,6 +303,39 @@
      "title": "Carboxylic acids, computed"
     }
    ]
+  },
+  {
+   "n": 21,
+   "title": "Carboxylic Acid Derivatives: Nucleophilic Acyl Substitution Reactions",
+   "short": "Acid derivatives",
+   "pages": [
+    {
+     "path": "ch21/learn-21-basics",
+     "sections": "21.1–21.2",
+     "title": "Naming Acid Derivatives and Nucleophilic Acyl Substitution"
+    },
+    {
+     "path": "ch21/learn-21-acids",
+     "sections": "21.3–21.5",
+     "title": "Reactions of Carboxylic Acids, Acid Halides and Anhydrides"
+    },
+    {
+     "path": "ch21/learn-21-esters",
+     "sections": "21.6–21.7",
+     "title": "Chemistry of Esters and Amides"
+    },
+    {
+     "path": "ch21/learn-21-more",
+     "sections": "21.8–21.10",
+     "title": "Thioesters, Polymers, Spectroscopy and β-Lactams"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch21/acyl",
+     "title": "Carboxylic acid derivatives, computed"
+    }
+   ]
   }
  ]
 }

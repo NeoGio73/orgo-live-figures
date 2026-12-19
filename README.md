@@ -32,6 +32,7 @@ Maintained by John Picione, Daytona State College.
 | 18 Ethers and Epoxides; Thiols and Sulfides | Ethers, epoxides and sulfides, computed: dimethyl ether beside dimethyl sulfide (bond angles, charge maps), 2,2-dimethyloxirane before and after protonation in water (which C–O bond stretches), and the trimethylsulfonium ion | Sections 18.1, 18.5 and 18.7 | [ch18/ethers](ch18/ethers/) |
 | 19 Aldehydes and Ketones | Aldehydes and ketones, computed: charge maps of formaldehyde, acetaldehyde, acetone and benzaldehyde with the potential over each carbonyl carbon, their hydration energies in water and the gas phase beside the textbook's equilibria, and propenal's α and β carbons | Sections 19.4, 19.5 and 19.13 | [ch19/carbonyls](ch19/carbonyls/) |
 | 20 Carboxylic Acids and Nitriles | Carboxylic acids, computed: the acids of Tables 20.3 and 20.4 (and ethanol) in water and the gas phase against their measured pKa values, formic acid and formate's two equal C–O bonds, and ethoxide beside acetate | Sections 20.2 and 20.4 | [ch20/acids](ch20/acids/) |
+| 21 Carboxylic Acid Derivatives | Carboxylic acid derivatives, computed: charge maps of acetamide, methyl acetate, S-methyl thioacetate, acetic anhydride and acetyl chloride with the potential over each carbonyl carbon, the energy of adding water across each C=O (an acyl phosphate included), and harmonic C=O stretches for every compound of the textbook's IR table | Section 21.2 maps and Table 21.3 | [ch21/acyl](ch21/acyl/) |
 
 ## Adapted section pages
 
@@ -76,6 +77,10 @@ and the student uses Luminous Expressive Female by Cheryl Gardner Coppe.
 | 20.1–20.3 Carboxylic Acids: Naming, Structure, Acidity and the Henderson–Hasselbalch Equation | A naming tool for acids and nitriles, the dimer boiling-point gap, the computed formate and acetate, a Henderson–Hasselbalch calculator, and new-every-time practice | [ch20/learn-20-acids](ch20/learn-20-acids/) |
 | 20.4–20.5 Substituent Effects on Acidity and Preparing Carboxylic Acids | pKa charts for the chlorobutanoic acids and Table 20.4, the computed acidity plot, a preparation explorer, a cyanide-or-Grignard planner, and new-every-time practice | [ch20/learn-20-effects](ch20/learn-20-effects/) |
 | 20.6–20.8 Reactions of Carboxylic Acids, Chemistry of Nitriles and Spectroscopy | A nitrile reaction explorer, Figure 20.5 step by step, a ketone-from-nitrile planner, schematic IR and ¹H NMR spectra from the textbook's values, vitamin C, and new-every-time practice | [ch20/learn-20-nitriles](ch20/learn-20-nitriles/) |
+| 21.1–21.2 Naming Acid Derivatives and Nucleophilic Acyl Substitution | A naming tool, the mechanism step by step (Worked Example 21.1), the computed reactivity maps and addition energies, a downhill-conversion planner, a product predictor, and new-every-time practice | [ch21/learn-21-basics](ch21/learn-21-basics/) |
+| 21.3–21.5 Reactions of Carboxylic Acids, Acid Halides and Anhydrides | Reaction explorers for acids, acid chlorides and anhydrides, Fischer esterification step by step (Figure 21.5), an ester and amide planner, and new-every-time practice | [ch21/learn-21-acids](ch21/learn-21-acids/) |
+| 21.6–21.7 Chemistry of Esters and Amides | Reaction explorers for esters and amides, saponification step by step (Figure 21.8), an amine-from-amide planner, the computed maps, and new-every-time practice | [ch21/learn-21-esters](ch21/learn-21-esters/) |
+| 21.8–21.10 Thioesters, Polymers, Spectroscopy and β-Lactams | Biological acyl transfers, step-growth polymers, schematic IR and ¹H NMR spectra and ¹³C shifts from the textbook's values, the computed C=O stretches, the β-lactam antibiotics, and new-every-time practice | [ch21/learn-21-more](ch21/learn-21-more/) |
 
 The figures and pages are published with GitHub Pages. The Contents page,
 <https://neogio73.github.io/orgo-live-figures/>, lists every chapter's adapted
@@ -182,6 +187,7 @@ python3 tools/build.py
 | Ethers, epoxides, sulfides | B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting, geomeTRIC); the 2,2-dimethyloxirane pair optimized in water (IEF-PCM); IAO charges; electrostatic potential on the 0.002 e/bohr³ density surface | PySCF, geomeTRIC, RDKit |
 | Aldehydes and ketones | B3LYP/6-31+G* single points at B3LYP/6-31G* geometries; hydration energies E(hydrate) − E(carbonyl) − E(H₂O) in water (IEF-PCM) and the gas phase, electronic only; IAO charges; electrostatic potential on the 0.002 e/bohr³ density surface | PySCF, geomeTRIC, RDKit |
 | Carboxylic acids | B3LYP/6-31+G* single points at B3LYP/6-31G* geometries; deprotonation energies E(A⁻) − E(HA) in water (IEF-PCM) and the gas phase, relative to acetic acid, with a straight-line fit to the measured pKa values; IAO charges; electrostatic potential on the 0.002 e/bohr³ density surface | PySCF, geomeTRIC, RDKit |
+| Carboxylic acid derivatives | B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (the acyl phosphate anion and its adduct optimized in water, IEF-PCM); addition energies E(adduct) − E(derivative) − E(H₂O) in water and the gas phase, electronic only; IAO charges; electrostatic potential on the 0.002 e/bohr³ surface; C=O stretches from the analytic B3LYP/6-31G* Hessian, scaled by 0.9614 | PySCF, geomeTRIC |
 
 Details for each figure, including the surface values used, are in the
 "How this was computed" note on the figure itself.

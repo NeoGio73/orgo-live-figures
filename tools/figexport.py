@@ -93,8 +93,8 @@ def records(M, d):
 def esc(s): return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def scatter(points, xlab, ylab, xr, yr, line=None, legend=None, W=640, H=470, xstep=1, ystep=None, note=None):
-    """points: [{x, y, label, color, open?, dx, dy, anchor}]; line: [[x0, y0], [x1, y1], label]."""
+def scatter(points, xlab, ylab, xr, yr, line=None, legend=None, W=640, H=470, xstep=1, ystep=None, note=None, signed=True):
+    """points: [{x, y, label, color, open?, dx, dy, anchor}]; line: [[x0, y0], [x1, y1], label]. signed=False: plain y tick labels (no + sign), e.g. for wavenumbers."""
     L, R, T, B = 74, 620, 26, 410
     X = lambda x: L + (x - xr[0]) / (xr[1] - xr[0]) * (R - L)
     Y = lambda y: B - (y - yr[0]) / (yr[1] - yr[0]) * (B - T)
@@ -102,7 +102,7 @@ def scatter(points, xlab, ylab, xr, yr, line=None, legend=None, W=640, H=470, xs
     s = [f'<rect x="{L}" y="{T}" width="{R - L}" height="{B - T}" fill="none" stroke="currentColor" opacity=".25"/>']
     y = np.ceil(yr[0] / ystep) * ystep
     while y <= yr[1] + 1e-9:
-        lab = ("−" if y < 0 else "+" if y > 0 else "") + f"{abs(y):g}"
+        lab = (("−" if y < 0 else "+" if y > 0 else "") + f"{abs(y):g}") if signed else f"{y:g}"
         s.append(f'<line x1="{L}" x2="{R}" y1="{Y(y):.1f}" y2="{Y(y):.1f}" stroke="currentColor" opacity="{0.35 if y == 0 else 0.08}"/><text x="{L - 6}" y="{Y(y) + 4:.1f}" text-anchor="end" class="muted">{lab}</text>')
         y += ystep
     x = np.ceil(xr[0] / xstep) * xstep

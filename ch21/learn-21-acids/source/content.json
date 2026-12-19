@@ -1,0 +1,436 @@
+{
+ "title": "Reactions of Carboxylic Acids, Acid Halides and Anhydrides",
+ "section": "21.3–21.5",
+ "chapter": "Chapter 21",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/21-3-reactions-of-carboxylic-acids",
+ "figureUrl": "../acyl/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Acids",
+   "title": "Reactions of carboxylic acids",
+   "text": {
+    "book": "<p>Direct acyl substitution on a carboxylic acid is difficult because –OH is a poor leaving group, so the acid is usually activated, either by a strong acid catalyst that protonates the carboxyl or by turning –OH into a better leaving group.</p><p><b>Acid chlorides</b> are made with thionyl chloride, SOCl<sub>2</sub>: the acid first becomes an acyl chlorosulfite, which chloride then attacks (2,4,6-trimethylbenzoic acid gives its acid chloride in 90% yield). <b>Anhydrides</b> can be made by heating two acids to drive off water, but the 800 °C needed limits this to acetic anhydride. <b>Esters</b> form by S<sub>N</sub>2 reaction of a carboxylate with a primary alkyl halide (sodium butanoate and iodomethane, 97%) or by <b>Fischer esterification</b>, the acid-catalyzed reaction of an acid with an alcohol (benzoic acid and ethanol with HCl, 91%). In the Fischer mechanism (Figure 21.5) the acid protonates the carbonyl oxygen, the alcohol adds, a proton moves, and water leaves. Every step is reversible and <i>K</i> is close to 1, so excess alcohol drives ester formation and excess water drives hydrolysis; the need for the alcohol as solvent limits the method to methyl, ethyl, propyl and butyl esters. When <sup>18</sup>O-labeled methanol reacts with benzoic acid, the label ends up in the ester, not the water: the acid's C–OH bond and the alcohol's O–H bond are the ones that break.</p><p><b>Amides</b> are hard to make directly, because amines are bases that turn the acid into its unreactive carboxylate. Instead the acid is activated with a carbodiimide such as DCC (Figure 21.6), the key step in laboratory peptide synthesis. <b>Reduction</b> by LiAlH<sub>4</sub> is also an acyl substitution (–H replaces –OH, giving an aldehyde that is reduced again), but it happens on the carboxylate and gives a high-energy dianion, so it needs heat and time. Borane in THF reduces acids quickly at room temperature, and faster than any other group: <i>p</i>-nitrophenylacetic acid gives 2-(<i>p</i>-nitrophenyl)ethanol (94%) with the nitro group untouched. In living things, acids are activated by ATP, which turns them into acyl adenylates (Figure 21.7).</p>",
+    "plain": "<p><b>Problem:</b> –OH is a poor leaving group. <b>Fix:</b> activate the acid.</p><ul><li>SOCl₂ → <b>acid chloride</b></li><li>R′OH + H⁺ (Fischer) → <b>ester</b> (reversible; excess alcohol)</li><li>RCO₂⁻ + R′X (S<sub>N</sub>2) → <b>ester</b></li><li>R′NH₂ + DCC → <b>amide</b></li><li>LiAlH₄ or BH₃ → <b>1° alcohol</b> (BH₃ leaves NO₂ alone)</li></ul><p>In cells: ATP makes an acyl adenylate.</p>"
+   },
+   "examples": {
+    "sports": "Fischer esterification is a tug-of-war at K ≈ 1: whichever side has more players (alcohol or water) wins.",
+    "music": "DCC is the session player that makes the amide band possible: it's left over (as a urea) when the track is done.",
+    "food": "Fruit flavors such as ethyl esters are made in industry by Fischer-type esterification.",
+    "gaming": "A pre-buff: activate the acid (SOCl₂, H⁺, DCC or ATP) before it can attack.",
+    "health": "The DCC method makes small peptides, the building blocks of many drugs.",
+    "racing": "Borane is a precision tool: it reduces the –CO₂H and leaves the nitro group alone."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "acid"
+    },
+    {
+     "type": "steps",
+     "id": "fischer"
+    }
+   ],
+   "check": {
+    "q": "Why does an amine plus a carboxylic acid give a salt instead of an amide?",
+    "options": [
+     {
+      "t": "the amine deprotonates the acid to an unreactive carboxylate",
+      "ok": true,
+      "fb": "Right. So the acid is activated with DCC instead."
+     },
+     {
+      "t": "amines can't be nucleophiles",
+      "ok": false,
+      "fb": "Not quite. They're good nucleophiles."
+     },
+     {
+      "t": "amides are unstable",
+      "ok": false,
+      "fb": "Not quite. Amides are very stable."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Acid halides",
+   "title": "Chemistry of acid halides",
+   "text": {
+    "book": "<p>Acid chlorides are made from acids with SOCl<sub>2</sub>, and acid bromides with PBr<sub>3</sub>. They are among the most reactive acid derivatives. With <b>water</b> they give carboxylic acids plus HCl, usually with pyridine or NaOH present to take up the HCl. With a <b>carboxylate</b> they give anhydrides, symmetrical or not (sodium formate and acetyl chloride give acetic formic anhydride, 64%). With <b>alcohols</b> they give esters, probably the most common lab route to esters (benzoyl chloride and cyclohexanol, 97%). The reaction is sensitive to steric hindrance, primary &gt; secondary &gt; tertiary, so an unhindered –OH can be esterified selectively. With <b>ammonia and amines</b> (but not trisubstituted amines) they give amides, the most common lab route to amides; two equivalents of amine are needed, one to react and one to take up the HCl, or one equivalent plus cheap NaOH, as in the commercial synthesis of the sedative trimetozine.</p><p><b>LiAlH<sub>4</sub></b> reduces acid chlorides to primary alcohols (benzoyl chloride → benzyl alcohol, 96%): hydride replaces –Cl to give an aldehyde, which is reduced again. <b>Grignard reagents</b> give tertiary alcohols with two identical groups, because the ketone formed by the first equivalent adds a second equivalent at once (benzoyl chloride and CH<sub>3</sub>MgBr give 2-phenyl-2-propanol, 92%). A ketone can be isolated by using a lithium diorganocopper (Gilman) reagent at −78 °C: lithium diethylcopper and (<i>E</i>)-2,4-dimethyl-2-hexenoyl chloride give manicone, an ant pheromone, in 92% yield. Only acid chlorides react with diorganocopper reagents.</p>",
+    "plain": "<p><b>Acid chloride + …</b></p><ul><li>H₂O → acid</li><li>RCO₂⁻ → anhydride</li><li>R′OH → ester (1° &gt; 2° &gt; 3°)</li><li>2 R′NH₂ → amide (one equivalent takes the HCl)</li><li>LiAlH₄ → 1° alcohol</li><li>2 R′MgX → 3° alcohol</li><li>R′₂CuLi → <b>ketone</b> (stops there)</li></ul>"
+   },
+   "examples": {
+    "sports": "An acid chloride is the team's most versatile player: it can become an acid, anhydride, ester, amide, alcohol or ketone.",
+    "music": "Two equivalents of amine: one to play the part, one to clean up the HCl afterward.",
+    "food": "Many flavor esters can be made in the lab from acid chlorides and alcohols.",
+    "gaming": "Grignard on an acid chloride is a combo you can't stop at one hit; a Gilman reagent lets you stop at the ketone.",
+    "health": "The sedative trimetozine is made from an acid chloride and morpholine.",
+    "racing": "Ants use manicone, made in the lab from an acid chloride and a Gilman reagent, to signal each other."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "halide"
+    },
+    {
+     "type": "plan",
+     "id": "ester"
+    }
+   ],
+   "check": {
+    "q": "To make a ketone from an acid chloride, use:",
+    "options": [
+     {
+      "t": "a lithium diorganocopper reagent",
+      "ok": true,
+      "fb": "Right. It stops at the ketone."
+     },
+     {
+      "t": "a Grignard reagent",
+      "ok": false,
+      "fb": "Not quite. It adds twice and gives a tertiary alcohol."
+     },
+     {
+      "t": "LiAlH₄",
+      "ok": false,
+      "fb": "Not quite. That gives a primary alcohol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Anhydrides",
+   "title": "Chemistry of acid anhydrides",
+   "text": {
+    "book": "<p>Anhydrides are usually made from an acid chloride and a carboxylate anion (benzoyl chloride and sodium acetate give acetic benzoic anhydride). Their chemistry is like that of acid chlorides, only slower: they react with water to give acids, with alcohols to give esters, with amines to give amides, and with LiAlH<sub>4</sub> to give primary alcohols. Only the ester- and amide-forming reactions are commonly used.</p><p>Acetic anhydride makes acetate esters: aspirin is made commercially by acetylating salicylic acid. It also makes <i>N</i>-substituted acetamides: acetaminophen comes from <i>p</i>-hydroxyaniline, and only the more nucleophilic –NH<sub>2</sub> reacts, not the –OH. In both, only half of the anhydride is used; the other half leaves as acetate. That makes anhydrides inefficient, so acid chlorides are usually preferred for any acyl group other than acetyl.</p>",
+    "plain": "<p><b>Anhydrides</b> = slower acid chlorides.</p><ul><li>+ R′OH → ester (aspirin)</li><li>+ R′NH₂ → amide (acetaminophen; –NH₂ beats –OH)</li></ul><p><b>Downside:</b> half the anhydride leaves as acetate.</p>"
+   },
+   "examples": {
+    "sports": "An anhydride passes off half its roster every play: one acyl group goes in, the other leaves as acetate.",
+    "music": "Aspirin and acetaminophen: two hits from the same producer, acetic anhydride.",
+    "food": "Acetic anhydride and vinegar share the same acetyl group; one is just far more reactive.",
+    "gaming": "A weaker but cheaper version of the acid chloride item.",
+    "health": "Both aspirin and acetaminophen (Tylenol) are made with acetic anhydride.",
+    "racing": "Selective tuning: acetic anhydride hits the –NH₂ and leaves the –OH alone."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "anh"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:acid",
+      "rx:halide",
+      "rx:anh",
+      "plan:ester",
+      "acyl"
+     ],
+     "title": "Practice: acids, acid halides and anhydrides"
+    }
+   ],
+   "check": {
+    "q": "When p-hydroxyaniline reacts with acetic anhydride, which group is acetylated?",
+    "options": [
+     {
+      "t": "the –NH₂ group",
+      "ok": true,
+      "fb": "Right. It's the more nucleophilic group."
+     },
+     {
+      "t": "the –OH group",
+      "ok": false,
+      "fb": "Not quite. Less nucleophilic."
+     },
+     {
+      "t": "both equally",
+      "ok": false,
+      "fb": "Not quite. Only –NH₂ reacts."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "SOCl₂ converts a carboxylic acid into:",
+   "options": [
+    "an acid chloride",
+    "an ester",
+    "an alkyl chloride",
+    "an amide"
+   ],
+   "a": 0,
+   "why": "Through a chlorosulfite.",
+   "part": "p1"
+  },
+  {
+   "q": "Fischer esterification has an equilibrium constant near:",
+   "options": [
+    "1",
+    "10⁶",
+    "10⁻⁶",
+    "0"
+   ],
+   "a": 0,
+   "why": "So excess alcohol is used.",
+   "part": "p1"
+  },
+  {
+   "q": "In Fischer esterification, the first step is:",
+   "options": [
+    "protonation of the carbonyl oxygen",
+    "loss of water",
+    "attack by water",
+    "deprotonation of the alcohol"
+   ],
+   "a": 0,
+   "why": "Figure 21.5.",
+   "part": "p1"
+  },
+  {
+   "q": "Which reagent reduces a carboxylic acid at room temperature without touching a nitro group?",
+   "options": [
+    "BH₃ in THF",
+    "LiAlH₄",
+    "H₂, Pd",
+    "NaOH"
+   ],
+   "a": 0,
+   "why": "94% for p-nitrophenylacetic acid.",
+   "part": "p1"
+  },
+  {
+   "q": "Acid chloride + alcohol: which alcohol reacts fastest?",
+   "options": [
+    "a primary alcohol",
+    "a secondary alcohol",
+    "a tertiary alcohol",
+    "all the same"
+   ],
+   "a": 0,
+   "why": "Steric hindrance.",
+   "part": "p2"
+  },
+  {
+   "q": "Acid chlorides do NOT form amides with:",
+   "options": [
+    "trisubstituted amines (R₃N)",
+    "ammonia",
+    "primary amines",
+    "secondary amines"
+   ],
+   "a": 0,
+   "why": "No N–H to lose.",
+   "part": "p2"
+  },
+  {
+   "q": "Benzoyl chloride + LiAlH₄, then acid, gives:",
+   "options": [
+    "benzyl alcohol",
+    "benzaldehyde",
+    "toluene",
+    "benzoic acid"
+   ],
+   "a": 0,
+   "why": "96%.",
+   "part": "p2"
+  },
+  {
+   "q": "Manicone, an ant pheromone, was made from an acid chloride and:",
+   "options": [
+    "lithium diethylcopper",
+    "ethylmagnesium bromide",
+    "LiAlH₄",
+    "ethanol"
+   ],
+   "a": 0,
+   "why": "92% at −78 °C.",
+   "part": "p2"
+  },
+  {
+   "q": "Aspirin is made from salicylic acid and:",
+   "options": [
+    "acetic anhydride",
+    "acetyl CoA",
+    "methanol",
+    "acetamide"
+   ],
+   "a": 0,
+   "why": "Section 21.5.",
+   "part": "p3"
+  },
+  {
+   "q": "Anhydrides are inefficient because:",
+   "options": [
+    "half of each molecule leaves as a carboxylate",
+    "they don't react",
+    "they need 800 °C",
+    "they explode"
+   ],
+   "a": 0,
+   "why": "Section 21.5.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Activate first",
+   "body": "–OH is a poor {{leaving group}}: use H⁺, SOCl₂, DCC or ATP.",
+   "say": "Section 21.3."
+  },
+  {
+   "title": "Fischer esterification",
+   "body": "RCO₂H + R′OH ⇌ RCO₂R′ + H₂O, K ≈ {{1}}.",
+   "say": "Excess alcohol pushes it forward."
+  },
+  {
+   "title": "Labels",
+   "body": "¹⁸O from methanol ends up in the {{ester}}.",
+   "say": "The acid's C–OH breaks."
+  },
+  {
+   "title": "Acid chloride uses",
+   "body": "H₂O, RCO₂⁻, ROH, {{amines|amine}}, LiAlH₄, RMgX, {{R₂CuLi|R2CuLi}}.",
+   "say": "The most versatile derivative."
+  },
+  {
+   "title": "Stop at the ketone",
+   "body": "Use a {{Gilman|diorganocopper}} reagent at −78 °C.",
+   "say": "Grignards add twice."
+  },
+  {
+   "title": "Anhydrides",
+   "body": "Aspirin and {{acetaminophen}} from acetic anhydride.",
+   "say": "Half the anhydride is wasted."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If an acid chloride is so reactive, why not just use the carboxylic acid?"
+  },
+  {
+   "who": "T",
+   "text": "Because –OH is a bad leaving group. You have to activate the acid first: protonate it with a strong acid, or turn the –OH into something that leaves better, like the chlorosulfite from SOCl₂."
+  },
+  {
+   "who": "S",
+   "text": "Fischer esterification just mixes the acid and alcohol with HCl, though."
+  },
+  {
+   "who": "T",
+   "text": "Yes, and it's an equilibrium with K near 1. You win by using the alcohol as the solvent. Run it with lots of water and it goes backward: that's ester hydrolysis."
+  },
+  {
+   "who": "S",
+   "text": "How do we know which oxygen ends up where?"
+  },
+  {
+   "who": "T",
+   "text": "Label the methanol with oxygen-18. The label shows up in the ester, not in the water. So the acid loses its OH, and the alcohol loses only its H."
+  },
+  {
+   "who": "S",
+   "text": "And for a ketone from an acid chloride?"
+  },
+  {
+   "who": "T",
+   "text": "A Grignard reagent won't stop: the ketone it makes reacts faster than the acid chloride. A Gilman reagent, lithium diorganocopper, stops at the ketone, and it only reacts with acid chlorides."
+  }
+ ],
+ "mindmap": {
+  "label": "Acids, halides, anhydrides",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Carboxylic acids",
+    "part": "p1",
+    "children": [
+     {
+      "label": "SOCl₂",
+      "part": "p1"
+     },
+     {
+      "label": "Fischer",
+      "part": "p1"
+     },
+     {
+      "label": "DCC",
+      "part": "p1"
+     },
+     {
+      "label": "BH₃",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Acid halides",
+    "part": "p2",
+    "children": [
+     {
+      "label": "hydrolysis, alcoholysis, aminolysis",
+      "part": "p2"
+     },
+     {
+      "label": "LiAlH₄, RMgX",
+      "part": "p2"
+     },
+     {
+      "label": "R₂CuLi → ketone",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Anhydrides",
+    "part": "p3",
+    "children": [
+     {
+      "label": "aspirin",
+      "part": "p3"
+     },
+     {
+      "label": "acetaminophen",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

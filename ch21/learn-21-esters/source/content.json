@@ -1,0 +1,383 @@
+{
+ "title": "Chemistry of Esters and Amides",
+ "section": "21.6–21.7",
+ "chapter": "Chapter 21",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters",
+ "figureUrl": "../acyl/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Esters",
+   "title": "Chemistry of esters",
+   "text": {
+    "book": "<p>Esters are among the most widespread natural compounds. Many simple esters are pleasant-smelling liquids: methyl butanoate is in pineapple oil and isopentyl acetate in banana oil, and the ester linkage is also present in animal fats. Industry uses ethyl acetate as a solvent and dialkyl phthalates as plasticizers. Esters are prepared by the methods already seen: S<sub>N</sub>2 of a carboxylate with a primary alkyl halide, Fischer esterification, or an acid chloride and an alcohol with base. They are less reactive toward nucleophiles than acid chlorides or anhydrides, and their reactions apply equally to cyclic esters, called <b>lactones</b>.</p><p><b>Hydrolysis</b> in aqueous base is called <b>saponification</b> (Latin <i>sapo</i>, soap; soap is made by boiling fat with base). Hydroxide adds to the ester carbonyl, alkoxide is lost to give the acid, and the acid is deprotonated to its carboxylate (Figure 21.8); aqueous HCl in a separate step gives the acid. When ethyl propanoate labeled with <sup>18</sup>O in the ether oxygen is saponified, the label shows up only in the ethanol, so the C–OR′ bond breaks. Acid-catalyzed hydrolysis usually runs as the reverse of Fischer esterification (Figure 21.9). Lipases digest fats by two acyl substitutions, a transesterification onto the enzyme and then hydrolysis.</p><p>With ammonia and amines, esters give amides, though acid chlorides are usually easier. <b>LiAlH<sub>4</sub></b> reduces esters to primary alcohols, through an aldehyde (ethyl 2-pentenoate → 2-penten-1-ol, 92%; a lactone → 1,4-pentanediol, 86%). One equivalent of <b>DIBAH</b> at −78 °C stops at the aldehyde (ethyl dodecanoate → dodecanal, 88%); in living things such partial reductions use a thioester or acyl phosphate instead. Two equivalents of a <b>Grignard reagent</b> give a tertiary alcohol with two identical groups (methyl benzoate and phenylmagnesium bromide give triphenylmethanol, 96%).</p>",
+    "plain": "<p><b>Esters + …</b></p><ul><li>NaOH, H₂O → carboxylate + alcohol (<b>saponification</b>); then H₃O⁺ → acid</li><li>H₃O⁺, H₂O → acid + alcohol (reverse Fischer)</li><li>NH₃ → amide</li><li>LiAlH₄ → 1° alcohol; <b>DIBAH, −78 °C → aldehyde</b></li><li>2 RMgX → 3° alcohol</li></ul><p>Cyclic esters are <b>lactones</b>.</p>"
+   },
+   "examples": {
+    "sports": "Bananas, the athlete's snack, smell of isopentyl acetate, an ester.",
+    "music": "Old recording tape was Mylar, a polyester (Section 21.9).",
+    "food": "Pineapple's smell is methyl butanoate; banana's is isopentyl acetate.",
+    "gaming": "DIBAH is the 'stop at level 1' option: the aldehyde, not the alcohol.",
+    "health": "Your lipases hydrolyze dietary fats by two acyl substitutions.",
+    "racing": "Ethyl acetate is a common solvent in paints and coatings."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "ester"
+    },
+    {
+     "type": "steps",
+     "id": "sapon"
+    }
+   ],
+   "check": {
+    "q": "Saponification of an ester gives, before acid workup:",
+    "options": [
+     {
+      "t": "a carboxylate and an alcohol",
+      "ok": true,
+      "fb": "Right. The acid is deprotonated by base."
+     },
+     {
+      "t": "a carboxylic acid and an alkoxide",
+      "ok": false,
+      "fb": "Not quite. The acid can't survive in base."
+     },
+     {
+      "t": "an aldehyde",
+      "ok": false,
+      "fb": "Not quite. No hydride is present."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Amides",
+   "title": "Chemistry of amides",
+   "text": {
+    "book": "<p>Amides are abundant in all living organisms: proteins, nucleic acids and many drugs contain them, because they are stable in water. They are the least reactive common acid derivatives and undergo relatively few acyl substitutions. They are usually made from an acid chloride and ammonia or an amine.</p><p><b>Hydrolysis</b> to a carboxylic acid plus ammonia or an amine needs heating in aqueous acid or base, harsher conditions than for acid chlorides or esters. In acid, water adds to the protonated amide, a proton moves from oxygen to nitrogen to make it a better leaving group, and the amine leaves. In base, hydroxide adds and amide ion (<sup>−</sup>NH<sub>2</sub>) is eliminated; the equilibrium is pulled forward by deprotonation of the acid, but the reaction is substantially harder than in acid because amide ion is such a poor leaving group. Protease enzymes digest proteins by a mechanism almost identical to fat hydrolysis.</p><p><b>LiAlH<sub>4</sub></b> reduces amides to amines: C=O becomes CH<sub>2</sub> (<i>N</i>-methyldodecanamide → dodecylmethylamine, 95%). Hydride adds, then the <i>oxygen</i> leaves, as an aluminate, to give an iminium ion that is reduced again. Only amides do this, and it works for cyclic amides, <b>lactams</b>, too, giving cyclic amines. To plan an amine synthesis (Worked Example 21.4), look for a CH<sub>2</sub> next to the nitrogen and replace it with C=O: <i>N</i>-ethylaniline comes from <i>N</i>-phenylacetamide.</p>",
+    "plain": "<p><b>Amides:</b> least reactive, stable in water (proteins!).</p><ul><li>H₃O⁺ or NaOH, <b>heat</b> → acid + amine</li><li>LiAlH₄ → <b>amine</b> (C=O → CH₂; only amides)</li></ul><p><b>Plan an amine:</b> CH₂ next to N ← it was a C=O.</p>"
+   },
+   "examples": {
+    "sports": "Muscle proteins are long chains of amides, stable enough to last through every workout.",
+    "music": "Amides are the bass line of biochemistry: steady, stable, hard to disrupt.",
+    "food": "Cooking denatures proteins but doesn't hydrolyze their amide bonds; digestion needs enzymes.",
+    "gaming": "Amide reduction is a unique skill: only amides turn C=O into CH₂ this way.",
+    "health": "Proteases digest proteins by hydrolyzing amide bonds; many drugs block proteases.",
+    "racing": "Kevlar and nylon, both polyamides, are used in race-car and tire construction."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "amide"
+    },
+    {
+     "type": "plan",
+     "id": "amine"
+    },
+    {
+     "type": "figure",
+     "view": "maps",
+     "caption": "Computed: the five acetyl derivatives on one color scale. Compare acetamide, the least reactive, with acetyl chloride, the most reactive."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:ester",
+      "rx:amide",
+      "plan:amine",
+      "ea"
+     ],
+     "title": "Practice: esters and amides"
+    }
+   ],
+   "check": {
+    "q": "LiAlH₄ reduction of CH₃CONHCH₃ gives:",
+    "options": [
+     {
+      "t": "CH₃CH₂NHCH₃",
+      "ok": true,
+      "fb": "Right. C=O becomes CH₂."
+     },
+     {
+      "t": "CH₃CH₂OH + CH₃NH₂",
+      "ok": false,
+      "fb": "Not quite. Not quite. The nitrogen stays."
+     },
+     {
+      "t": "CH₃CHO",
+      "ok": false,
+      "fb": "Not quite. Not quite. That's no amine."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Isopentyl acetate is found in:",
+   "options": [
+    "banana oil",
+    "pineapple oil",
+    "vinegar",
+    "soap"
+   ],
+   "a": 0,
+   "why": "Section 21.6.",
+   "part": "p1"
+  },
+  {
+   "q": "Cyclic esters are called:",
+   "options": [
+    "lactones",
+    "lactams",
+    "anhydrides",
+    "acetals"
+   ],
+   "a": 0,
+   "why": "Section 21.6.",
+   "part": "p1"
+  },
+  {
+   "q": "In saponification, the leaving group is:",
+   "options": [
+    "an alkoxide ion",
+    "hydroxide",
+    "a carboxylate",
+    "water"
+   ],
+   "a": 0,
+   "why": "Figure 21.8.",
+   "part": "p1"
+  },
+  {
+   "q": "Acid-catalyzed ester hydrolysis is the reverse of:",
+   "options": [
+    "Fischer esterification",
+    "saponification",
+    "aminolysis",
+    "reduction"
+   ],
+   "a": 0,
+   "why": "Figure 21.9.",
+   "part": "p1"
+  },
+  {
+   "q": "Ethyl dodecanoate + 1 equivalent DIBAH at −78 °C gives:",
+   "options": [
+    "dodecanal",
+    "1-dodecanol",
+    "dodecanoic acid",
+    "dodecane"
+   ],
+   "a": 0,
+   "why": "88%.",
+   "part": "p1"
+  },
+  {
+   "q": "Methyl benzoate + 2 PhMgBr, then H₃O⁺, gives:",
+   "options": [
+    "triphenylmethanol",
+    "benzophenone",
+    "benzyl alcohol",
+    "benzoic acid"
+   ],
+   "a": 0,
+   "why": "96%.",
+   "part": "p1"
+  },
+  {
+   "q": "Amides are common in living organisms because they:",
+   "options": [
+    "are stable in water",
+    "react quickly with water",
+    "are gases",
+    "are strong acids"
+   ],
+   "a": 0,
+   "why": "Section 21.7.",
+   "part": "p2"
+  },
+  {
+   "q": "Amide hydrolysis requires:",
+   "options": [
+    "heating in aqueous acid or base",
+    "room-temperature water",
+    "LiAlH₄",
+    "a Gilman reagent"
+   ],
+   "a": 0,
+   "why": "Harsher than for esters.",
+   "part": "p2"
+  },
+  {
+   "q": "N-Methyldodecanamide + LiAlH₄ gives:",
+   "options": [
+    "dodecylmethylamine",
+    "dodecanol",
+    "dodecanoic acid",
+    "dodecanal"
+   ],
+   "a": 0,
+   "why": "95%.",
+   "part": "p2"
+  },
+  {
+   "q": "N-Ethylaniline is best made by LiAlH₄ reduction of:",
+   "options": [
+    "N-phenylacetamide",
+    "N-phenylformamide",
+    "acetanilide oxide",
+    "aniline"
+   ],
+   "a": 0,
+   "why": "Worked Example 21.4.",
+   "part": "p2"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Esters",
+   "body": "Fruity smells, fats, solvents; cyclic esters are {{lactones}}.",
+   "say": "Less reactive than acid chlorides."
+  },
+  {
+   "title": "Saponification",
+   "body": "Ester + {{NaOH}} → carboxylate + alcohol.",
+   "say": "The C–OR′ bond breaks."
+  },
+  {
+   "title": "Reduce",
+   "body": "LiAlH₄ → 1° alcohol; {{DIBAH}} at −78 °C → aldehyde.",
+   "say": "One equivalent, cold."
+  },
+  {
+   "title": "Grignard",
+   "body": "2 RMgX → {{3° alcohol|tertiary alcohol}}.",
+   "say": "Triphenylmethanol, 96%."
+  },
+  {
+   "title": "Amides",
+   "body": "Least reactive; hydrolysis needs {{heat}}.",
+   "say": "Proteins are amides."
+  },
+  {
+   "title": "Amide → amine",
+   "body": "LiAlH₄: C=O → {{CH₂}}.",
+   "say": "Only amides."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is soap-making called saponification?"
+  },
+  {
+   "who": "T",
+   "text": "Soap is made by boiling fat, which is a triple ester, with base. Hydroxide cleaves the ester bonds and you get the carboxylate salts. Those salts are soap."
+  },
+  {
+   "who": "S",
+   "text": "Which bond breaks, the acyl C–O or the alkyl O–C?"
+  },
+  {
+   "who": "T",
+   "text": "Put oxygen-18 in the ether oxygen of ethyl propanoate and saponify it. The label comes out in the ethanol. So it's the acyl carbon to oxygen bond, just as the addition-elimination mechanism predicts."
+  },
+  {
+   "who": "S",
+   "text": "LiAlH₄ makes alcohols from esters, but amines from amides?"
+  },
+  {
+   "who": "T",
+   "text": "Right, and that's unique to amides. In an ester the alkoxide leaves. In an amide the nitrogen hangs on and the oxygen leaves instead, bound to aluminum, giving an iminium ion that gets reduced again."
+  },
+  {
+   "who": "S",
+   "text": "Why are amides so hard to hydrolyze?"
+  },
+  {
+   "who": "T",
+   "text": "The nitrogen's lone pair is shared with the C=O, which makes the carbonyl less reactive, and amide ion is a terrible leaving group. That's what keeps your proteins intact in water."
+  }
+ ],
+ "mindmap": {
+  "label": "Esters and amides",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Esters",
+    "part": "p1",
+    "children": [
+     {
+      "label": "saponification",
+      "part": "p1"
+     },
+     {
+      "label": "LiAlH₄ / DIBAH",
+      "part": "p1"
+     },
+     {
+      "label": "2 RMgX",
+      "part": "p1"
+     },
+     {
+      "label": "lactones",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Amides",
+    "part": "p2",
+    "children": [
+     {
+      "label": "hydrolysis (heat)",
+      "part": "p2"
+     },
+     {
+      "label": "LiAlH₄ → amine",
+      "part": "p2"
+     },
+     {
+      "label": "lactams",
+      "part": "p2"
+     }
+    ]
+   }
+  ]
+ }
+}

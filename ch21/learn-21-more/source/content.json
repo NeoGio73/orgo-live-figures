@@ -1,0 +1,493 @@
+{
+ "title": "Thioesters, Polymers, Spectroscopy and β-Lactams",
+ "section": "21.8–21.10",
+ "chapter": "Chapter 21",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/21-8-chemistry-of-thioesters-and-acyl-phosphates-biological-carboxylic-acid-derivatives",
+ "figureUrl": "../acyl/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Biological",
+   "title": "Thioesters and acyl phosphates: biological acid derivatives",
+   "text": {
+    "book": "<p>In living organisms the substrate for nucleophilic acyl substitution is usually a thioester (RCOSR′) or an acyl phosphate (RCO<sub>2</sub>PO<sub>3</sub><sup>2−</sup> or RCO<sub>2</sub>PO<sub>3</sub>R′<sup>−</sup>). Neither is as reactive as an acid chloride or anhydride, yet both are stable enough to exist in organisms while still reactive enough to undergo acyl substitution.</p><p>Acyl CoA's, such as acetyl CoA, are the most common natural thioesters. Coenzyme A is a thiol formed by a phosphoric anhydride linkage between phosphopantetheine and adenosine 3′,5′-bisphosphate. Its reaction with an acyl phosphate or acyl adenylate gives the acyl CoA (Figure 21.10). Acyl CoA's then undergo further substitutions: <i>N</i>-acetylglucosamine, a component of cartilage and other connective tissue, is made by aminolysis of acetyl CoA by glucosamine; and in terpenoid biosynthesis, NADPH delivers hydride to (3<i>S</i>)-3-hydroxy-3-methylglutaryl CoA to give mevaldehyde, a partial reduction of a thioester to an aldehyde.</p>",
+    "plain": "<p><b>Nature's acyl donors:</b> thioesters (acyl CoA) and acyl phosphates.</p><p><b>Why:</b> reactive enough to transfer acyl groups, stable enough to survive in water.</p><ul><li>CoA–SH + acyl adenylate → acyl CoA</li><li>acetyl CoA + glucosamine → N-acetylglucosamine (aminolysis)</li><li>HMG-CoA + NADPH → mevaldehyde (thioester → aldehyde)</li></ul>"
+   },
+   "examples": {
+    "sports": "Acetyl CoA feeds the citric acid cycle, the engine that powers your muscles during exercise.",
+    "music": "Acetyl CoA is the conductor of metabolism, handing acetyl groups to many pathways.",
+    "food": "Fat and sugar both end up as acetyl CoA in your cells.",
+    "gaming": "Thioesters are the balanced build: not overpowered like acid chlorides, not too tanky like amides.",
+    "health": "Cholesterol-lowering statins block the enzyme that reduces HMG-CoA.",
+    "racing": "Acetyl CoA is the fuel injector of cellular metabolism."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "bio"
+    },
+    {
+     "type": "figure",
+     "view": "add:1",
+     "caption": "Computed, in water as a continuous medium: where an acyl phosphate (as its methyl ester anion) sits among the lab derivatives, by the energy of adding water across its C=O."
+    }
+   ],
+   "check": {
+    "q": "Why do cells use thioesters rather than acid chlorides?",
+    "options": [
+     {
+      "t": "thioesters are stable in water but still reactive enough",
+      "ok": true,
+      "fb": "Right. The right balance."
+     },
+     {
+      "t": "thioesters are more reactive",
+      "ok": false,
+      "fb": "Not quite. They're less reactive."
+     },
+     {
+      "t": "cells can't make chlorine compounds",
+      "ok": false,
+      "fb": "Not quite. That's not the reason."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Polymers",
+   "title": "Polyamides and polyesters: step-growth polymers",
+   "text": {
+    "book": "<p>A diamine and a diacid chloride each form two amide bonds, linking more and more molecules into a polyamide; a diol and a diacid give a polyester. Alkene polymers such as polyethylene are <b>chain-growth polymers</b>, made by chain reactions in which an initiator adds to a C=C bond to give a reactive intermediate that adds to the next monomer. Polyamides and polyesters are <b>step-growth polymers</b>: each bond forms independently, between two difunctional monomers.</p><p>The best-known step-growth polymers are the nylons, first made in 1930 by Wallace Carothers at DuPont. Nylon 66 comes from adipic acid (hexanedioic acid) and hexamethylenediamine heated to 280 °C; \"66\" counts the carbons in the diamine and the diacid. Nylon's impact strength and abrasion resistance make it a metal substitute for bearings and gears, and as fiber it goes into clothing, tire cord and ropes. The most useful polyester, from dimethyl terephthalate and ethylene glycol, is Dacron (fiber) and Mylar (film); its film nearly matches steel's tensile strength. Lexan, a polycarbonate from diphenyl carbonate and bisphenol A, has unusually high impact strength, for bicycle helmets and laptop cases. Biodegradable polyesters, poly(glycolic acid), poly(lactic acid) and poly(hydroxybutyrate), are broken down by ester hydrolysis; PGA–PLA copolymers make dissolving sutures, and poly(hydroxybutyrate) degrades within four weeks in landfills but costs about four times as much as polypropylene.</p>",
+    "plain": "<p><b>Step-growth:</b> two-ended monomers link one bond at a time.</p><ul><li>diacid + diamine → <b>nylon</b> (nylon 66: 6 C + 6 C)</li><li>diacid + diol → <b>polyester</b> (Dacron, Mylar)</li><li>Lexan = polycarbonate</li><li>PGA, PLA, PHB: biodegradable (ester hydrolysis)</li></ul><p><b>Chain-growth</b> (polyethylene) is different: a chain reaction at C=C.</p>"
+   },
+   "examples": {
+    "sports": "Nylon climbing ropes and polycarbonate bike helmets: both step-growth polymers.",
+    "music": "Nylon guitar strings; Mylar was the base of recording tape.",
+    "food": "PLA, made from lactic acid, is used for compostable cups and food containers.",
+    "gaming": "Lexan polycarbonate is used in tough cases and housings.",
+    "health": "Dissolving stitches are PGA–PLA copolymers that hydrolyze in the body.",
+    "racing": "Tire cord is nylon or polyester; polycarbonate makes impact-resistant windows."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "poly"
+    }
+   ],
+   "check": {
+    "q": "Nylon 66 is made from:",
+    "options": [
+     {
+      "t": "adipic acid and hexamethylenediamine",
+      "ok": true,
+      "fb": "Right. Six carbons in each."
+     },
+     {
+      "t": "ethylene glycol and terephthalic acid",
+      "ok": false,
+      "fb": "Not quite. That's a polyester."
+     },
+     {
+      "t": "ethylene",
+      "ok": false,
+      "fb": "Not quite. That's a chain-growth polymer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Spectroscopy",
+   "title": "Spectroscopy of carboxylic acid derivatives",
+   "text": {
+    "book": "<p>All carbonyl compounds absorb strongly in the IR from 1650 to 1850 cm<sup>−1</sup>, and the exact position identifies the kind of carbonyl (Table 21.3). Acid chlorides absorb near 1810 cm<sup>−1</sup> (aromatic ones, 1770); anhydrides show a pair, at 1820 and 1760 cm<sup>−1</sup>. Both carry a strongly electron-withdrawing group, whose inductive pull shortens the C=O bond and raises its frequency. Esters absorb at 1735 cm<sup>−1</sup> (aromatic, 1720), a little higher than aldehydes (1730) or ketones (1715). Amides absorb at the low end, and substitution on nitrogen matters: acetamide 1690, benzamide 1675, <i>N</i>-methylacetamide 1680 and <i>N</i>,<i>N</i>-dimethylacetamide 1650 cm<sup>−1</sup>. In amides, resonance from nitrogen into the carbonyl lengthens the C=O bond and lowers its frequency.</p><p>In <sup>1</sup>H NMR, hydrogens on the carbon next to a carbonyl absorb near 2 <i>δ</i>, but the kind of carbonyl can't be told from them (ethyl acetate: 1.23, triplet; 2.01, singlet; 4.10, quartet, Figure 21.11). In <sup>13</sup>C NMR, aldehydes and ketones absorb near 200 <i>δ</i>, while the carbonyl carbons of acid derivatives fall between 160 and 180 <i>δ</i>.</p>",
+    "plain": "<p><b>IR C=O (cm⁻¹):</b> acid chloride 1810; anhydride <b>1820 + 1760</b>; ester 1735; ketone 1715; amide 1650–1690.</p><p><b>Trend:</b> electron-withdrawing Y → higher; resonance from N → lower.</p><p><b>NMR:</b> H next to C=O ≈ 2 δ; ¹³C of C=O: acid derivatives 160–180, aldehydes/ketones ≈ 200.</p>"
+   },
+   "examples": {
+    "sports": "Two bands for an anhydride: a double play, easy to spot on the scoreboard.",
+    "music": "The C=O note is tuned by its neighbors: Cl sharpens it, N flattens it.",
+    "food": "IR can identify fats and oils by their ester C=O near 1735 cm⁻¹.",
+    "gaming": "The anhydride's twin bands are a unique tell.",
+    "health": "IR checks the purity of drugs such as aspirin (an ester and an acid).",
+    "racing": "Oil analysis by IR watches the ester bands of synthetic lubricants."
+   },
+   "visual": [
+    {
+     "type": "ir",
+     "id": "deriv"
+    },
+    {
+     "type": "figure",
+     "view": "ir",
+     "caption": "Computed: B3LYP/6-31G* harmonic C=O stretching frequencies, scaled by 0.9614, for every compound of the textbook's IR table, against the textbook's values."
+    },
+    {
+     "type": "nmr",
+     "id": "etoac"
+    },
+    {
+     "type": "bars",
+     "id": "c13"
+    }
+   ],
+   "check": {
+    "q": "A compound shows two C=O bands, at 1820 and 1760 cm⁻¹. It's:",
+    "options": [
+     {
+      "t": "an acid anhydride",
+      "ok": true,
+      "fb": "Right. The pair is the tell."
+     },
+     {
+      "t": "an ester",
+      "ok": false,
+      "fb": "Not quite. One band near 1735."
+     },
+     {
+      "t": "an amide",
+      "ok": false,
+      "fb": "Not quite. Below 1700."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "β-Lactams",
+   "title": "Chemistry Matters: β-lactam antibiotics",
+   "text": {
+    "book": "<p>Luck plays a role in many breakthroughs, and the discovery of penicillin has been called \"the supreme example of luck in all scientific history.\" In late summer 1928 Alexander Fleming went on vacation, leaving a culture plate of <i>Staphylococcus aureus</i>. A nine-day cold spell kept the bacteria from growing, spores of the mold <i>Penicillium notatum</i> from a lab on the floor below drifted onto the plate, and when the temperature rose both grew. Back from vacation, Fleming dropped the plate into antiseptic, but it didn't sink deeply enough, and a few days later he noticed that the mold seemed to dissolve the staphylococci. He spent years trying to isolate the active substance; in 1939 Howard Florey and Ernst Chain isolated penicillin. It cured infections in mice, then in humans; by 1943 it was produced on a large scale for military use and by 1944 for civilians. Fleming, Florey and Chain shared the 1945 Nobel Prize in Physiology or Medicine.</p><p>Benzylpenicillin, or penicillin G, is one of the <b>β-lactam antibiotics</b>, which have a four-membered lactam (cyclic amide) ring. In penicillins it is fused to a five-membered sulfur ring, and the carbon next to the lactam carbonyl carries an acylamino group, RCONH–, which can be varied to give hundreds of analogs; ampicillin has PhCH(NH<sub>2</sub>)CONH–. The cephalosporins, such as cephalexin (Keflex), have an unsaturated six-membered sulfur ring instead and are generally more active, particularly against resistant bacteria. Their activity comes from the strained β-lactam ring, which reacts with and deactivates the transpeptidase enzyme that builds and repairs bacterial cell walls. With the wall incomplete or weakened, the cell ruptures and dies.</p>",
+    "plain": "<p><b>1928:</b> Fleming's lucky mold. <b>1939:</b> Florey and Chain isolate penicillin. <b>1945:</b> Nobel Prize.</p><p><b>β-Lactam:</b> a strained four-membered cyclic amide.</p><p><b>How it works:</b> the ring acylates (and kills) the transpeptidase that builds bacterial cell walls: a nucleophilic acyl substitution.</p><p>Penicillins: 5-membered S ring. Cephalosporins: 6-membered S ring.</p>"
+   },
+   "examples": {
+    "sports": "Turf burns can get infected; β-lactam antibiotics have treated such skin infections for decades.",
+    "music": "A lucky accident in the lab, like a happy accident in a recording session, changed history.",
+    "food": "Penicillium molds are cousins of the molds that ripen blue cheese.",
+    "gaming": "The β-lactam is a one-use trap: it springs open on the enzyme and locks it out.",
+    "health": "Penicillins and cephalosporins are among the most prescribed antibiotics.",
+    "racing": "From lab bench to mass production in about four years, 1939 to 1943."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "lactam"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:bio",
+      "rx:poly",
+      "more"
+     ],
+     "title": "Practice: biological derivatives, polymers, spectroscopy and antibiotics"
+    }
+   ],
+   "check": {
+    "q": "Penicillin's activity comes from:",
+    "options": [
+     {
+      "t": "its strained β-lactam ring, which acylates the transpeptidase",
+      "ok": true,
+      "fb": "Right. A nucleophilic acyl substitution."
+     },
+     {
+      "t": "its sulfur atom",
+      "ok": false,
+      "fb": "Not quite. The sulfur ring is not the reactive part."
+     },
+     {
+      "t": "its carboxylic acid",
+      "ok": false,
+      "fb": "Not quite. Not the reactive group."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The most common thioesters in nature are:",
+   "options": [
+    "acyl CoA's",
+    "lactones",
+    "acyl phosphates",
+    "anhydrides"
+   ],
+   "a": 0,
+   "why": "Section 21.8.",
+   "part": "p1"
+  },
+  {
+   "q": "Acetyl CoA is formed from CoA and:",
+   "options": [
+    "acetyl adenylate",
+    "acetic anhydride",
+    "acetyl chloride",
+    "ethyl acetate"
+   ],
+   "a": 0,
+   "why": "Figure 21.10.",
+   "part": "p1"
+  },
+  {
+   "q": "HMG-CoA + NADPH gives mevaldehyde: a thioester is reduced to:",
+   "options": [
+    "an aldehyde",
+    "an alcohol",
+    "an amine",
+    "an alkane"
+   ],
+   "a": 0,
+   "why": "A partial reduction.",
+   "part": "p1"
+  },
+  {
+   "q": "Polyamides and polyesters are:",
+   "options": [
+    "step-growth polymers",
+    "chain-growth polymers",
+    "made from alkenes",
+    "natural only"
+   ],
+   "a": 0,
+   "why": "Section 21.9.",
+   "part": "p2"
+  },
+  {
+   "q": "Nylons were first made in 1930 by:",
+   "options": [
+    "Wallace Carothers",
+    "Alexander Fleming",
+    "Ernst Chain",
+    "Emil Fischer"
+   ],
+   "a": 0,
+   "why": "At DuPont.",
+   "part": "p2"
+  },
+  {
+   "q": "Lexan is a:",
+   "options": [
+    "polycarbonate",
+    "polyamide",
+    "polyalkene",
+    "polyether"
+   ],
+   "a": 0,
+   "why": "From diphenyl carbonate and bisphenol A.",
+   "part": "p2"
+  },
+  {
+   "q": "Acid chlorides absorb in the IR near:",
+   "options": [
+    "1810 cm⁻¹",
+    "1735 cm⁻¹",
+    "1690 cm⁻¹",
+    "2250 cm⁻¹"
+   ],
+   "a": 0,
+   "why": "Table 21.3.",
+   "part": "p3"
+  },
+  {
+   "q": "The C=O of N,N-dimethylacetamide absorbs at 1650 cm⁻¹ because:",
+   "options": [
+    "nitrogen's lone pair delocalizes into the C=O",
+    "it has no hydrogens",
+    "it is an acid chloride",
+    "nitrogen withdraws electrons"
+   ],
+   "a": 0,
+   "why": "Resonance lengthens the C=O.",
+   "part": "p3"
+  },
+  {
+   "q": "Penicillin was isolated in 1939 by:",
+   "options": [
+    "Florey and Chain",
+    "Fleming alone",
+    "Carothers",
+    "Pasteur"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p4"
+  },
+  {
+   "q": "A β-lactam is a:",
+   "options": [
+    "four-membered cyclic amide",
+    "five-membered cyclic ester",
+    "six-membered sulfur ring",
+    "cyclic anhydride"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Nature's acyl donors",
+   "body": "{{Thioesters|thioester}} and acyl phosphates.",
+   "say": "Stable but reactive enough."
+  },
+  {
+   "title": "Acetyl CoA",
+   "body": "CoA–SH + acyl {{adenylate}} → acyl CoA.",
+   "say": "Figure 21.10."
+  },
+  {
+   "title": "Step-growth polymers",
+   "body": "Nylon 66 from adipic acid + {{hexamethylenediamine}}.",
+   "say": "Carothers, 1930."
+  },
+  {
+   "title": "IR",
+   "body": "Acid chloride {{1810}}; anhydride 1820 + 1760; ester 1735; amide {{1650–1690|1650-1690}}.",
+   "say": "Table 21.3."
+  },
+  {
+   "title": "NMR",
+   "body": "Acid-derivative C=O at {{160–180|160-180}} δ.",
+   "say": "Aldehydes and ketones near 200."
+  },
+  {
+   "title": "β-Lactams",
+   "body": "A strained ring that acylates {{transpeptidase}}.",
+   "say": "Penicillin, 1928–1945."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If acid chlorides are the best acyl donors, why doesn't my body use them?"
+  },
+  {
+   "who": "T",
+   "text": "They'd react with water before they got anywhere. Cells use thioesters like acetyl CoA and acyl phosphates: stable enough to last in water, reactive enough to hand off an acyl group when an enzyme asks."
+  },
+  {
+   "who": "S",
+   "text": "How does nylon connect to this chapter?"
+  },
+  {
+   "who": "T",
+   "text": "Each nylon link is an amide bond, made by the same acyl substitution, just with molecules that have two reactive ends. Diacid plus diamine, over and over: a step-growth polymer."
+  },
+  {
+   "who": "S",
+   "text": "Can IR tell an ester from an amide?"
+  },
+  {
+   "who": "T",
+   "text": "Easily. The ester C=O is near 1735. An amide's is down at 1650 to 1690, because nitrogen's lone pair weakens the C=O. An anhydride shows two bands, 1820 and 1760."
+  },
+  {
+   "who": "S",
+   "text": "And penicillin?"
+  },
+  {
+   "who": "T",
+   "text": "Its four-membered lactam is so strained that it acylates the enzyme bacteria need to build their walls. A nucleophilic acyl substitution, aimed at the enemy."
+  }
+ ],
+ "mindmap": {
+  "label": "Thioesters to β-lactams",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Biological",
+    "part": "p1",
+    "children": [
+     {
+      "label": "acetyl CoA",
+      "part": "p1"
+     },
+     {
+      "label": "acyl phosphates",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Polymers",
+    "part": "p2",
+    "children": [
+     {
+      "label": "nylon 66",
+      "part": "p2"
+     },
+     {
+      "label": "polyesters",
+      "part": "p2"
+     },
+     {
+      "label": "biodegradable",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Spectroscopy",
+    "part": "p3",
+    "children": [
+     {
+      "label": "IR C=O",
+      "part": "p3"
+     },
+     {
+      "label": "NMR",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "β-Lactams",
+    "part": "p4",
+    "children": [
+     {
+      "label": "penicillin",
+      "part": "p4"
+     },
+     {
+      "label": "cephalosporins",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,436 @@
+{
+ "title": "Naming Acid Derivatives and Nucleophilic Acyl Substitution",
+ "section": "21.1–21.2",
+ "chapter": "Chapter 21",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/21-1-naming-carboxylic-acid-derivatives",
+ "figureUrl": "../acyl/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Naming",
+   "title": "Carboxylic acid derivatives and their names",
+   "text": {
+    "book": "<p><b>Carboxylic acid derivatives</b> are compounds in which an acyl group, RC=O, is bonded to an electronegative atom or group, –Y, that can act as a leaving group. They are among the most widely occurring molecules in both laboratory and biological chemistry. The four most common are <b>acid halides</b> (RCOX), <b>acid anhydrides</b> (RCO<sub>2</sub>COR′), <b>esters</b> (RCO<sub>2</sub>R′) and <b>amides</b> (RCONH<sub>2</sub>). Acid halides and anhydrides are used only in the laboratory; esters and amides are common in both. <b>Thioesters</b> (RCOSR′) and <b>acyl phosphates</b> (RCO<sub>2</sub>PO<sub>3</sub><sup>2−</sup>) are found mainly in biological chemistry; note how an acyl phosphate resembles an anhydride.</p><p><b>Acid halides</b> name the acyl group, then the halide: -ic acid or -oic acid becomes -oyl (benzoyl bromide), and -carboxylic acid becomes -carbonyl (cyclohexanecarbonyl chloride). IUPAC keeps eight -yl exceptions: formyl, acetyl, propionyl, butyryl, oxalyl, malonyl, succinyl and glutaryl. Symmetrical <b>anhydrides</b> replace <i>acid</i> with <i>anhydride</i> (acetic anhydride, succinic anhydride); unsymmetrical ones list both acids alphabetically (acetic benzoic anhydride). <b>Esters</b> name the alkyl group on oxygen first, then the acid with -ic acid changed to -ate (ethyl acetate, <i>tert</i>-butyl cyclohexanecarboxylate). <b>Amides</b> change -oic acid or -ic acid to -amide, or -carboxylic acid to -carboxamide; substituents on nitrogen get an <i>N</i> (<i>N</i>-methylpropanamide). <b>Thioesters</b> add thio- to a common name (methyl thioacetate) or use -thioate and -carbothioate (ethyl butanethioate). <b>Acyl phosphates</b> name the acyl group, then <i>phosphate</i> (benzoyl phosphate).</p>",
+    "plain": "<p><b>Acid derivative = acyl group + leaving group Y.</b></p><ul><li>Acid halide RCOCl: <b>-oyl chloride</b> (acetyl chloride)</li><li>Anhydride RCO–O–COR′: <b>anhydride</b></li><li>Ester RCO–OR′: <b>alkyl …-ate</b> (ethyl acetate)</li><li>Amide RCONH₂: <b>-amide</b>; N-substituents get <i>N</i></li><li>Thioester RCO–SR′: <b>-thioate</b></li><li>Acyl phosphate: <b>-oyl phosphate</b></li></ul><p>Lab only: acid halides, anhydrides. In living things: thioesters, acyl phosphates, esters, amides.</p>"
+   },
+   "examples": {
+    "sports": "The ropes that hold rock climbers are nylon, made by a nucleophilic acyl substitution (the chapter's opening photo).",
+    "music": "Many violin and guitar strings are nylon: a polyamide, the same amide linkage named here.",
+    "food": "Ethyl acetate and isopentyl acetate (banana oil) are esters that give fruits their smells.",
+    "gaming": "Naming is a cheat code: the ending tells you the class. -oyl chloride, -ate, -amide, -thioate.",
+    "health": "Acetaminophen is an amide, aspirin an ester, penicillin a cyclic amide: all acid derivatives.",
+    "racing": "Biodiesel is a mixture of methyl esters made from vegetable oils."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "deriv"
+    }
+   ],
+   "check": {
+    "q": "CH₃CH₂CH₂CO–SCH₂CH₃ is named:",
+    "options": [
+     {
+      "t": "ethyl butanethioate",
+      "ok": true,
+      "fb": "Right. Systematic -oate becomes -thioate."
+     },
+     {
+      "t": "ethyl butanoate",
+      "ok": false,
+      "fb": "Not quite. That's the oxygen ester."
+     },
+     {
+      "t": "butanoyl ethyl sulfide",
+      "ok": false,
+      "fb": "Not quite. Thioesters are named like esters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Mechanism",
+   "title": "Nucleophilic acyl substitution",
+   "text": {
+    "book": "<p>Addition of a nucleophile to the polar C=O bond is the key step in three of the four major carbonyl reactions. With an aldehyde or ketone, the tetrahedral alkoxide intermediate is protonated to give an alcohol. With a carboxylic acid derivative, the intermediate instead expels one of the two groups originally on the carbonyl carbon, giving a net <b>nucleophilic acyl substitution</b> (Figure 21.2).</p><p>The difference is structural: an acid derivative has a group –Y that can leave, often as a stable anion, so as soon as the tetrahedral intermediate forms, –Y is expelled and a new carbonyl compound results. Aldehydes and ketones have no such leaving group and don't undergo substitution. The overall result looks like an S<sub>N</sub>2 substitution, but the mechanisms are completely different: S<sub>N</sub>2 is a single backside displacement, while acyl substitution takes two steps through a tetrahedral intermediate.</p><p>To predict a product (Worked Example 21.1), identify the leaving group and the nucleophile and replace one with the other: benzoyl chloride and 2-propanol give isopropyl benzoate.</p>",
+    "plain": "<p><b>Two steps:</b></p><ol><li><b>Add:</b> Nu⁻ attacks the C=O carbon → tetrahedral intermediate (O⁻).</li><li><b>Eliminate:</b> C=O comes back, Y⁻ leaves.</li></ol><p><b>Net:</b> Nu replaces Y. Aldehydes and ketones stop after step 1 (no Y to lose).</p><p><b>Predict:</b> find Y, find Nu, swap them.</p>"
+   },
+   "examples": {
+    "sports": "A substitution in two moves: the new player steps onto the court before the old one leaves. That's the tetrahedral intermediate.",
+    "music": "Addition, then elimination: the chord resolves only after the extra note is dropped.",
+    "food": "Your digestive enzymes hydrolyze fats and proteins by nucleophilic acyl substitution.",
+    "gaming": "Step 1 adds a party member; step 2 makes another leave. The party size (three groups plus C=O) stays the same.",
+    "health": "Aspirin works by transferring its acetyl group to an enzyme: an acyl substitution.",
+    "racing": "Like a driver change where the new driver climbs in before the old one climbs out: add first, then lose the leaving group."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "nas"
+    }
+   ],
+   "check": {
+    "q": "After a nucleophile adds to an ester, the tetrahedral intermediate usually:",
+    "options": [
+     {
+      "t": "expels the alkoxide leaving group",
+      "ok": true,
+      "fb": "Right. Elimination re-forms the C=O."
+     },
+     {
+      "t": "is protonated to an alcohol",
+      "ok": false,
+      "fb": "Not quite. That's what aldehydes and ketones do."
+     },
+     {
+      "t": "undergoes backside attack",
+      "ok": false,
+      "fb": "Not quite. That's S<sub>N</sub>2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Reactivity",
+   "title": "Relative reactivity of carboxylic acid derivatives",
+   "text": {
+    "book": "<p>Both steps can affect the rate, but addition is usually rate-limiting, so anything that makes the carbonyl more reactive toward nucleophiles favors substitution. <b>Sterically</b>, unhindered, accessible carbonyl groups react faster than hindered ones. <b>Electronically</b>, strongly polarized acyl compounds react more readily: acid chlorides are most reactive, because the electronegative chlorine withdraws electrons from the carbonyl carbon, and amides are least reactive. The order is <b>acid halide &gt; acid anhydride &gt; thioester &gt; ester &gt; amide</b>. Electrostatic potential maps show the differences, subtly, as the blueness of the C=O carbon. Acyl phosphates are hard to place because they are rarely used in the lab, but in biological systems they appear somewhat more reactive than thioesters.</p><p>Substituents affect an acyl group much as they affect an aromatic ring in electrophilic substitution: chlorine withdraws electrons inductively, while amino, methoxyl and methylthio groups donate electrons by resonance. As a result, a more reactive derivative can be converted into a less reactive one but not the reverse (Figure 21.3): acid chlorides can be turned directly into anhydrides, thioesters, esters and amides, but amides can't be turned directly into any of the others. It is also why only acyl phosphates, thioesters, esters and amides are common in nature; acid halides and anhydrides react too fast with water to last in living organisms.</p><p>The same few reactions recur (Figure 21.4): <b>hydrolysis</b> (water, giving an acid), <b>alcoholysis</b> (an alcohol, giving an ester), <b>aminolysis</b> (ammonia or an amine, giving an amide), <b>reduction</b> (a hydride reagent, giving an aldehyde or alcohol) and the <b>Grignard reaction</b> (giving a ketone or alcohol).</p>",
+    "plain": "<p><b>Most → least reactive:</b> acid chloride &gt; anhydride &gt; thioester &gt; ester &gt; amide.</p><p><b>Why:</b> Cl pulls electrons from the C=O carbon (more reactive); N, O and S donate lone pairs by resonance (less reactive).</p><p><b>Rule:</b> go downhill only. Acid chloride → anything below it; amide → none of the others.</p><p><b>Five reactions:</b> hydrolysis, alcoholysis, aminolysis, reduction, Grignard.</p>"
+   },
+   "examples": {
+    "sports": "A reactivity ladder: you can always move a player down to a less demanding position, never straight up from the bench.",
+    "music": "Acid chlorides are the loudest instrument in the section; amides barely play at all.",
+    "food": "Proteins (amides) survive cooking in water; an acid chloride would be destroyed in seconds.",
+    "gaming": "Downhill-only crafting: an acid chloride can craft any lower derivative, an amide can craft none.",
+    "health": "Amide bonds make proteins stable in water; the strained amide of penicillin is the reactive exception.",
+    "racing": "Higher reactivity, like a higher gear: easy to shift down, no shifting straight up from the lowest."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "maps",
+     "caption": "Computed (B3LYP/6-31+G* at B3LYP/6-31G* geometries): electrostatic potential maps of the five acetyl derivatives of Section 21.2 on one shared color scale."
+    },
+    {
+     "type": "figure",
+     "view": "add",
+     "caption": "Computed: the energy of adding water across each C=O to give the tetrahedral adduct, in water as a continuous medium. The addition step usually sets the rate."
+    },
+    {
+     "type": "plan",
+     "id": "conv"
+    },
+    {
+     "type": "rx",
+     "id": "pred"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:pred",
+      "plan:conv",
+      "nas"
+     ],
+     "title": "Practice: naming and acyl substitution"
+    }
+   ],
+   "check": {
+    "q": "Which conversion can be done directly?",
+    "options": [
+     {
+      "t": "acetic anhydride → methyl acetate",
+      "ok": true,
+      "fb": "Right. Downhill: anhydride → ester."
+     },
+     {
+      "t": "acetamide → acetyl chloride",
+      "ok": false,
+      "fb": "Not quite. Uphill: amides are the least reactive."
+     },
+     {
+      "t": "methyl acetate → acetic anhydride",
+      "ok": false,
+      "fb": "Not quite. Uphill."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The ending for an ester is:",
+   "options": [
+    "-ate",
+    "-oyl",
+    "-amide",
+    "-thioate"
+   ],
+   "a": 0,
+   "why": "Ethyl acetate.",
+   "part": "p1"
+  },
+  {
+   "q": "Which pair is used only in the laboratory?",
+   "options": [
+    "acid halides and anhydrides",
+    "esters and amides",
+    "thioesters and acyl phosphates",
+    "amides and thioesters"
+   ],
+   "a": 0,
+   "why": "Section 21.1.",
+   "part": "p1"
+  },
+  {
+   "q": "An acyl phosphate is structurally similar to:",
+   "options": [
+    "an acid anhydride",
+    "an amide",
+    "an ether",
+    "a ketone"
+   ],
+   "a": 0,
+   "why": "Section 21.1.",
+   "part": "p1"
+  },
+  {
+   "q": "CH₃CH₂C(=O)NHCH₃ is named:",
+   "options": [
+    "N-methylpropanamide",
+    "methyl propanamide",
+    "N-ethylacetamide",
+    "propyl methylamide"
+   ],
+   "a": 0,
+   "why": "N marks the nitrogen substituent.",
+   "part": "p1"
+  },
+  {
+   "q": "Nucleophilic acyl substitution happens in:",
+   "options": [
+    "two steps, through a tetrahedral intermediate",
+    "one backside step",
+    "a carbocation step",
+    "a radical chain"
+   ],
+   "a": 0,
+   "why": "Figure 21.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Benzoyl chloride + 2-propanol gives:",
+   "options": [
+    "isopropyl benzoate",
+    "2-chloropropane",
+    "benzyl alcohol",
+    "benzoic acid only"
+   ],
+   "a": 0,
+   "why": "Worked Example 21.1.",
+   "part": "p2"
+  },
+  {
+   "q": "The most reactive acid derivative is the:",
+   "options": [
+    "acid chloride",
+    "anhydride",
+    "ester",
+    "amide"
+   ],
+   "a": 0,
+   "why": "Chlorine withdraws electrons.",
+   "part": "p3"
+  },
+  {
+   "q": "Amides are the least reactive derivatives because nitrogen:",
+   "options": [
+    "donates electrons to the C=O by resonance",
+    "is a great leaving group",
+    "withdraws electrons inductively",
+    "is bulky"
+   ],
+   "a": 0,
+   "why": "Like –NH₂ activating a benzene ring.",
+   "part": "p3"
+  },
+  {
+   "q": "Which can't be converted directly into an ester?",
+   "options": [
+    "an amide",
+    "an acid chloride",
+    "an anhydride",
+    "a thioester"
+   ],
+   "a": 0,
+   "why": "Figure 21.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Reaction with an amine to give an amide is called:",
+   "options": [
+    "aminolysis",
+    "alcoholysis",
+    "hydrolysis",
+    "reduction"
+   ],
+   "a": 0,
+   "why": "Figure 21.4.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Acid derivatives",
+   "body": "Acyl group + {{leaving group|Y}}: acid halide, anhydride, ester, amide, thioester, acyl phosphate.",
+   "say": "All share RC=O–Y."
+  },
+  {
+   "title": "Names",
+   "body": "Acetyl {{chloride}}, acetic anhydride, ethyl {{acetate}}, acet{{amide}}.",
+   "say": "The ending tells you the class."
+  },
+  {
+   "title": "The mechanism",
+   "body": "{{Addition}} → tetrahedral intermediate → {{elimination}} of Y.",
+   "say": "Two steps, not S<sub>N</sub>2."
+  },
+  {
+   "title": "Why not ketones?",
+   "body": "No {{leaving group}}: the intermediate is protonated instead.",
+   "say": "That's Chapter 19."
+  },
+  {
+   "title": "Reactivity",
+   "body": "Acid chloride > anhydride > {{thioester}} > ester > {{amide}}.",
+   "say": "Polarization sets the order."
+  },
+  {
+   "title": "Downhill only",
+   "body": "More reactive → {{less reactive}}, never the reverse.",
+   "say": "Figure 21.3."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why do acid chlorides, esters and amides all count as one family?"
+  },
+  {
+   "who": "T",
+   "text": "Each has an acyl group, R–C=O, attached to a group that can leave: chloride, alkoxide, amide ion. That leaving group is what lets them do substitution."
+  },
+  {
+   "who": "S",
+   "text": "And ketones can't?"
+  },
+  {
+   "who": "T",
+   "text": "Right. A nucleophile adds to a ketone and the intermediate has nothing to kick out, so it just gets protonated. An acid derivative kicks out Y and re-forms the C=O. Addition, then elimination."
+  },
+  {
+   "who": "S",
+   "text": "So it's like S<sub>N</sub>2?"
+  },
+  {
+   "who": "T",
+   "text": "Same overall swap, completely different path. S<sub>N</sub>2 is one backside step. This goes through a tetrahedral intermediate, in two steps."
+  },
+  {
+   "who": "S",
+   "text": "Why is an acid chloride so much more reactive than an amide?"
+  },
+  {
+   "who": "T",
+   "text": "Chlorine pulls electron density off the carbonyl carbon, so nucleophiles love it. Nitrogen pushes its lone pair into the C=O, which calms it down. That's why proteins, which are amides, survive in water, and why you can go from an acid chloride down to an amide but never back up."
+  }
+ ],
+ "mindmap": {
+  "label": "Acid derivatives",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Names",
+    "part": "p1",
+    "children": [
+     {
+      "label": "-oyl chloride",
+      "part": "p1"
+     },
+     {
+      "label": "-ate, -amide",
+      "part": "p1"
+     },
+     {
+      "label": "-thioate",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Mechanism",
+    "part": "p2",
+    "children": [
+     {
+      "label": "addition",
+      "part": "p2"
+     },
+     {
+      "label": "elimination of Y",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Reactivity",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Cl > anhydride > S > O > N",
+      "part": "p3"
+     },
+     {
+      "label": "downhill only",
+      "part": "p3"
+     },
+     {
+      "label": "five reactions",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}
