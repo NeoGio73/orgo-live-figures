@@ -1,0 +1,134 @@
+{
+ "title": "Alcohols from Carbonyl Compounds: Reduction and Grignard Reaction",
+ "section": "17.4–17.5",
+ "chapter": "Chapter 17",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/17-4-alcohols-from-carbonyl-compounds-reduction",
+ "figureUrl": "../../ch10/grignard-polarity/index.html",
+ "interests": [{"id": "book", "label": "Textbook examples"}, {"id": "sports", "label": "Sports"}, {"id": "music", "label": "Music"}, {"id": "food", "label": "Food"}, {"id": "gaming", "label": "Gaming"}, {"id": "health", "label": "Health & medicine"}, {"id": "racing", "label": "Cars & racing"}],
+ "parts": [
+  {"id": "p1", "short": "Reducing C=O", "title": "Reducing aldehydes and ketones",
+   "text": {
+    "book": "<p>The most general way to make alcohols, both in the laboratory and in living organisms, is to <b>reduce a carbonyl compound</b>. Just as reducing an alkene adds hydrogen across a C=C bond, reducing a carbonyl compound adds hydrogen across the C=O bond. Aldehydes, ketones, carboxylic acids and esters can all be reduced.</p><p>Aldehydes are easily reduced to <b>primary</b> alcohols, and ketones to <b>secondary</b> alcohols. Many reagents work, but <b>sodium borohydride, NaBH<sub>4</sub></b>, is usually chosen because it is safe and easy to handle: a white crystalline solid that can be weighed in open air and used in water or alcohol solution. Butanal gives 1-butanol, and dicyclohexyl ketone gives dicyclohexylmethanol. <b>Lithium aluminum hydride, LiAlH<sub>4</sub></b>, a grayish powder soluble in ether and THF, also reduces aldehydes and ketones; it is far more reactive than NaBH<sub>4</sub> but also more dangerous, reacting violently with water and decomposing explosively above 120 °C. LiAlH<sub>4</sub> reduces 2-cyclohexenone to 2-cyclohexenol (94%) without touching the C=C bond.</p><p>Both reagents work by adding a nucleophilic <b>hydride ion, :H<sup>−</sup></b>, to the positively polarized, electrophilic carbonyl carbon. The first product is an alkoxide ion, which is protonated by H<sub>3</sub>O<sup>+</sup> in a second step to give the alcohol (details in Chapter 19).</p><p>In living organisms, aldehyde and ketone reductions are carried out by the coenzymes <b>NADH</b> or <b>NADPH</b>. They are far larger than NaBH<sub>4</sub>, but the mechanism is similar: the coenzyme donates a hydride ion and an acid protonates the alkoxide. In fat biosynthesis, NADPH reduces acetoacetyl ACP to β-hydroxybutyryl ACP (Figure 17.5), transferring its pro-<i>R</i> hydrogen. Enzyme reactions are usually highly specific, though the stereochemical result can rarely be predicted in advance.</p>",
+    "plain": "<p><b>Reduction</b> = add H across C=O. The C=O becomes CH–OH.</p><ul><li><b>Aldehyde → 1° alcohol.</b></li><li><b>Ketone → 2° alcohol.</b></li></ul><p><b>Reagents:</b> NaBH<sub>4</sub> (safe, easy, works in water or alcohol) or LiAlH<sub>4</sub> (much stronger, reacts violently with water). Neither touches a C=C.</p><p><b>How:</b> two steps. (1) Hydride, H<sup>−</sup>, attacks the δ+ carbonyl carbon → alkoxide. (2) Acid workup (H<sub>3</sub>O<sup>+</sup>) → alcohol.</p><p>Your cells do the same thing with <b>NADH/NADPH</b> as the hydride donor.</p>"},
+   "examples": {
+    "sports": "Hydride is the striker: it attacks the δ+ carbonyl carbon, the open goal of the molecule.",
+    "music": "Reduction and oxidation are a call and response: NADPH reduces a ketone in fat synthesis, and NAD⁺ oxidizes an alcohol back in fat metabolism (Section 17.7).",
+    "food": "Sorbitol, a sweetener in sugar-free gum, comes from reducing the aldehyde group of glucose to a primary alcohol.",
+    "gaming": "NaBH₄ is the safe starter weapon; LiAlH₄ is the overpowered one that can blow up if you get it wet.",
+    "health": "Your liver's alcohol dehydrogenase runs this reaction in reverse to oxidize ethanol, using NAD⁺.",
+    "racing": "Lithium aluminum hydride's violent reaction with water is why it's handled under dry nitrogen, never near an open flame."},
+   "visual": [{"type": "reduce"}, {"type": "hydride"}],
+   "check": {"q": "Reducing a ketone with NaBH₄, then H₃O⁺, gives:", "options": [{"t": "a secondary alcohol", "ok": true, "fb": "Right. The carbonyl carbon keeps its two carbon groups and gains one H."}, {"t": "a primary alcohol", "ok": false, "fb": "Not quite. Aldehydes give primary alcohols."}, {"t": "a tertiary alcohol", "ok": false, "fb": "Not quite. Reduction adds H, not a carbon group, so it can never give a 3° alcohol."}]}},
+  {"id": "p2", "short": "Acids and esters", "title": "Reducing carboxylic acids and esters",
+   "text": {
+    "book": "<p>Carboxylic acids and esters are reduced to <b>primary</b> alcohols. These reactions are slower than aldehyde and ketone reductions: NaBH<sub>4</sub> reduces esters very slowly and does not reduce carboxylic acids at all, so they are usually carried out with the more reactive <b>LiAlH<sub>4</sub></b>, which reduces every kind of carbonyl group. 9-Octadecenoic acid gives 9-octadecen-1-ol, and methyl 2-pentenoate gives 2-penten-1-ol plus methanol.</p><p>Notice the difference in hydrogen count: one hydrogen is delivered to the carbonyl carbon when an aldehyde or ketone is reduced, but <b>two</b> hydrogens end up on the former carbonyl carbon when an acid or ester is reduced (mechanisms in Chapter 21).</p><p>To plan a reduction backward, classify the target alcohol. A <b>primary</b> alcohol can come from an aldehyde, an ester or a carboxylic acid; a <b>secondary</b> alcohol only from a ketone; a <b>tertiary</b> alcohol cannot be made by reduction at all.</p>",
+    "plain": "<p><b>Acids and esters → 1° alcohols</b>, but you need <b>LiAlH<sub>4</sub></b>. (NaBH<sub>4</sub>: esters crawl, acids don't react.)</p><p>The carbonyl carbon gains <b>two</b> H's this time.</p><p><b>Working backward:</b></p><ul><li>1° alcohol ← aldehyde, ester or acid</li><li>2° alcohol ← ketone</li><li>3° alcohol ← can't be made by reduction (use a Grignard, next).</li></ul>"},
+   "examples": {
+    "sports": "Reverse-engineering a target is film study: look at the final play (the alcohol) and ask which formation (carbonyl) it could have started from.",
+    "music": "An ester reduction splits the ester like taking a duet apart: two alcohols come out, one from each half.",
+    "food": "Fatty alcohols in shampoos and lotions are made by reducing the esters of fats and oils, the same reaction as on this page.",
+    "gaming": "Tertiary alcohols are locked behind a different quest: reduction can't reach them, only Grignard additions can.",
+    "health": "Many drug syntheses use LiAlH₄ to turn an ester into a primary alcohol in one step.",
+    "racing": "Fatty-acid methyl esters are biodiesel; reduce the same esters with LiAlH₄ and you get long-chain alcohols instead of fuel."},
+   "visual": [{"type": "worked", "id": "ex172"}],
+   "check": {"q": "Which can't be made by reducing a carbonyl compound?", "options": [{"t": "2-methyl-2-butanol (a 3° alcohol)", "ok": true, "fb": "Right. Reduction only adds H, so the alcohol carbon can carry at most two carbon groups."}, {"t": "2-butanol", "ok": false, "fb": "Not quite. It comes from 2-butanone."}, {"t": "1-butanol", "ok": false, "fb": "Not quite. It comes from butanal, butanoic acid or a butanoate ester."}]}},
+  {"id": "p3", "short": "Grignard", "title": "Grignard reagents add to carbonyl compounds",
+   "text": {
+    "book": "<p><b>Grignard reagents</b> (RMgX, made from an organohalide and magnesium, Section 10.6) react with carbonyl compounds to give alcohols in much the same way hydride reagents do. Where a reduction adds a hydride nucleophile to the C=O bond, a Grignard reaction adds a <b>carbanion</b> nucleophile, R:<sup>−</sup> <sup>+</sup>MgX. The live figure shows why: magnesium is so much less electronegative than carbon that the carbon of a Grignard reagent becomes electron-rich.</p><p>The pattern depends on the carbonyl compound. <b>Formaldehyde</b> gives a <b>primary</b> alcohol (cyclohexylmagnesium bromide gives cyclohexylmethanol); other <b>aldehydes</b> give <b>secondary</b> alcohols (phenylmagnesium bromide and 3-methylbutanal give 3-methyl-1-phenyl-1-butanol); <b>ketones</b> give <b>tertiary</b> alcohols (ethylmagnesium bromide and cyclohexanone give 1-ethylcyclohexanol). All are run in ether and worked up with H<sub>3</sub>O<sup>+</sup>.</p><p><b>Esters</b> react twice and give tertiary alcohols in which two of the groups on the alcohol carbon come from the Grignard reagent, just as LiAlH<sub>4</sub> adds two hydrogens: ethyl pentanoate and two equivalents of CH<sub>3</sub>MgBr give 2-methyl-2-hexanol (85%) and ethanol. <b>Carboxylic acids</b> don't add at all: their acidic –CO<sub>2</sub>H hydrogen simply protonates the basic Grignard reagent, giving a hydrocarbon and the magnesium salt of the acid.</p><p>There's no direct biological version, because organomagnesium compounds are too basic to survive in water. But the addition of stabilized carbon nucleophiles to carbonyl groups is the main way cells form C–C bonds (Chapter 23).</p>",
+    "plain": "<p><b>Grignard reagent</b> R–MgBr: the R carbon acts like R<sup>−</sup>, a carbon nucleophile.</p><p>It attacks a C=O just like hydride does, but adds a <b>carbon</b> group. Then H<sub>3</sub>O<sup>+</sup> workup gives the alcohol.</p><ul><li>Formaldehyde → <b>1°</b> alcohol</li><li>Aldehyde → <b>2°</b></li><li>Ketone → <b>3°</b></li><li>Ester → <b>3°</b>, and two R's come from the Grignard (it adds twice)</li><li>Carboxylic acid → no addition; the Grignard just gets protonated.</li></ul><p>Big deal: it makes a new <b>C–C bond</b>.</p>"},
+   "examples": {
+    "sports": "A Grignard reaction is a substitution in reverse: you bring a new player (a carbon group) onto the field and the roster gets bigger.",
+    "music": "Formaldehyde, aldehyde, ketone: the more groups the carbonyl already has, the higher the alcohol's class, like adding voices to a chord.",
+    "food": "A Grignard addition is like adding a topping: the carbonyl compound arrives with some groups, and the Grignard reagent adds one more to the same carbon.",
+    "gaming": "Grignard = crafting a bigger item: carbonyl compound plus carbon group gives a new C–C bond and an alcohol.",
+    "health": "Early syntheses of tamoxifen, a breast-cancer drug, built its central carbon by adding a Grignard reagent to a ketone.",
+    "racing": "Grignard reagents have to be kept bone-dry, like a race car's ignition in the rain: a trace of water and they're dead (protonated to R–H)."},
+   "visual": [{"type": "figure", "caption": "From Chapter 10, computed: iodomethane and methylmagnesium iodide on one color scale. When magnesium slips between carbon and the halogen, the carbon turns electron-rich (red): that's why a Grignard carbon attacks a carbonyl carbon."}, {"type": "grig"}],
+   "check": {"q": "Ethyl pentanoate + excess CH₃MgBr, then H₃O⁺, gives:", "options": [{"t": "2-methyl-2-hexanol (and ethanol)", "ok": true, "fb": "Right. An ester takes two equivalents; two methyl groups end up on the alcohol carbon."}, {"t": "2-hexanone", "ok": false, "fb": "Not quite. The ketone formed after the first addition reacts again."}, {"t": "no reaction", "ok": false, "fb": "Not quite. That's what a carboxylic acid does, not an ester."}]}},
+  {"id": "p4", "short": "Planning", "title": "Planning a Grignard synthesis",
+   "text": {
+    "book": "<p>To plan a Grignard synthesis, draw the target and identify the groups bonded to the alcohol carbon. One of them will come from the Grignard reagent and the rest from the carbonyl compound.</p><p><b>Worked Example 17.3</b>: 2-phenyl-2-butanol has a methyl, an ethyl and a phenyl group on its alcohol carbon. Three routes work: ethylmagnesium bromide with acetophenone, methylmagnesium bromide with propiophenone, or phenylmagnesium bromide with 2-butanone.</p><p><b>Worked Example 17.4</b>: 2-methyl-2-pentanol is a tertiary alcohol with two methyl groups and a propyl group. If all three groups were different, the carbonyl compound would have to be a ketone; because two are identical, an ester also works. From a ketone: methylmagnesium bromide with 2-pentanone, or propylmagnesium bromide with acetone. From an ester: two equivalents of methylmagnesium bromide with an ester of butanoic acid, such as methyl butanoate.</p>",
+    "plain": "<p><b>Work backward:</b></p><ol><li>Find the alcohol carbon.</li><li>List its carbon groups.</li><li>Pick one to come from R–MgBr; the others stay on the carbonyl compound.</li></ol><p>Three different groups → several ketone routes. Two <b>identical</b> groups → you can also use an <b>ester</b> + 2 R–MgBr.</p><p>Example: 2-phenyl-2-butanol (Me, Et, Ph) → three routes.</p>"},
+   "examples": {
+    "sports": "Planning backward is like designing a set play from where you want the ball to end up.",
+    "music": "Every target alcohol can be split at any of its C–C bonds to the alcohol carbon, like a song that can start from any of its themes.",
+    "food": "A recipe can often be made more than one way; so can most tertiary alcohols. Pick the route with the cheapest ingredients.",
+    "gaming": "Each bond to the alcohol carbon is a branch in the skill tree: break it and you see which two pieces you'd need to craft it.",
+    "health": "Medicinal chemists list every disconnection of a target before choosing the one with available, safe starting materials.",
+    "racing": "Triphenylmethanol, the classic student Grignard product, can be made from benzophenone or from methyl benzoate: two pit strategies, same finish."},
+   "visual": [{"type": "worked", "id": "ex173"}, {"type": "worked", "id": "ex174"}, {"type": "plan"}],
+   "check": {"q": "Which pair gives 1-ethylcyclohexanol?", "options": [{"t": "cyclohexanone + CH₃CH₂MgBr", "ok": true, "fb": "Right. The ethyl group comes from the Grignard reagent; the ring carbon was the ketone carbon."}, {"t": "cyclohexylmagnesium bromide + acetaldehyde", "ok": false, "fb": "Not quite. That gives 1-cyclohexylethanol, a secondary alcohol."}, {"t": "cyclohexanone + CH₃MgBr", "ok": false, "fb": "Not quite. That gives 1-methylcyclohexanol."}]}},
+  {"id": "p5", "short": "Limitations", "title": "What a Grignard reagent can't tolerate",
+   "text": {
+    "book": "<p>The Grignard reaction is broad and useful, but it has limits. A Grignard reagent can't be prepared from an organohalide that also contains another reactive group. A compound that is both an alkyl halide and a ketone can't form a Grignard reagent because it would react with itself. Similarly, a halide that also contains a carboxylic acid, an alcohol, a thiol or an amine can't form one, because the acidic RCO<sub>2</sub>H, ROH, RSH or RNH<sub>2</sub> hydrogen would protonate the basic Grignard reagent as fast as it formed.</p><p>In general, Grignard reagents can't be made from halides containing –OH, –NH<sub>2</sub>, –SH or –CO<sub>2</sub>H groups (they are protonated), or –CHO, –COR, –CONR<sub>2</sub>, –C≡N, –NO<sub>2</sub> or –SO<sub>2</sub>R groups (the Grignard reagent adds to them). The way around this, for an –OH group, is to <b>protect</b> it first (Section 17.8).</p>",
+    "plain": "<p>A Grignard reagent is a very strong base <b>and</b> a nucleophile, so it destroys:</p><ul><li><b>Acidic H's</b> in the same molecule: –OH, –NH<sub>2</sub>, –SH, –CO<sub>2</sub>H (it gets protonated).</li><li><b>Electrophilic groups</b>: –CHO, ketones, esters, amides, nitriles, nitro, sulfonyl (it adds to them).</li></ul><p>Fix for an –OH: protect it (Section 17.8), then make the Grignard.</p>"},
+   "examples": {
+    "sports": "A Grignard reagent in a molecule with an –OH is like a team with an own-goal machine: it scores against itself before the game starts.",
+    "music": "Two incompatible instruments in one band: the halide can't become a Grignard if a reactive group in the same molecule drowns it out.",
+    "food": "Even moisture in the air ruins a Grignard; flasks are flame-dried and ether is kept anhydrous.",
+    "gaming": "A Grignard has friendly fire on: acidic H's and carbonyls in its own molecule take it out.",
+    "health": "Drug chemists often protect alcohols and amines before a Grignard step, then remove the protecting groups at the end.",
+    "racing": "Ether is the right fuel for a Grignard because it has no acidic hydrogens and helps stabilize the magnesium."},
+   "visual": [{"type": "fg"}, {"type": "drill", "kinds": ["reduce", "gclass", "gplan", "fg"], "title": "Practice: reductions and Grignard reactions"}],
+   "check": {"q": "Why can't 3-bromo-1-propanol be turned into a Grignard reagent directly?", "options": [{"t": "Its –OH hydrogen protonates the Grignard carbon as it forms", "ok": true, "fb": "Right. Protect the –OH first (Section 17.8)."}, {"t": "Primary bromides never react with Mg", "ok": false, "fb": "Not quite. They react fine when nothing else interferes."}, {"t": "The –OH adds to the Grignard carbon", "ok": false, "fb": "Not quite. It's an acid–base reaction, not an addition."}]}}
+ ],
+ "worked": {
+  "ex172": {"title": "Worked Example 17.2: identifying a reactant, given the product", "steps": [
+   {"text": "<b>Problem.</b> What carbonyl compounds would you reduce to get (a) 4-methylhexan-2-ol and (b) trans-4-methylpent-2-en-1-ol?", "html": ""},
+   {"text": "<b>Strategy.</b> Classify each target. A primary alcohol can come from an aldehyde, an ester or a carboxylic acid; a secondary alcohol only from a ketone; a tertiary alcohol can't be made by reduction.", "html": ""},
+   {"text": "<b>(a)</b> A secondary alcohol, so reduce the ketone 4-methylhexan-2-one, with NaBH<sub>4</sub> or LiAlH<sub>4</sub>.", "html": ""},
+   {"text": "<b>(b)</b> A primary alcohol: reduce the aldehyde (NaBH<sub>4</sub> or LiAlH<sub>4</sub>), or the ester or carboxylic acid (LiAlH<sub>4</sub> needed). The C=C bond is untouched.", "html": ""}]},
+  "ex173": {"title": "Worked Example 17.3: making 2-phenyl-2-butanol from a ketone", "steps": [
+   {"text": "<b>Problem.</b> How could you use a Grignard addition to a ketone to make 2-phenyl-2-butanol?", "html": ""},
+   {"text": "<b>Strategy.</b> Identify the three groups on the alcohol carbon. One comes from the Grignard reagent, the other two from the ketone.", "html": ""},
+   {"text": "<b>Solution.</b> The groups are methyl, ethyl and phenyl, so there are three routes: ethylmagnesium bromide + acetophenone, methylmagnesium bromide + propiophenone, or phenylmagnesium bromide + 2-butanone.", "html": ""}]},
+  "ex174": {"title": "Worked Example 17.4: making 2-methyl-2-pentanol", "steps": [
+   {"text": "<b>Problem.</b> How could you use a Grignard reaction with a carbonyl compound to make 2-methyl-2-pentanol?", "html": ""},
+   {"text": "<b>Strategy.</b> If all three groups on the alcohol carbon were different, the carbonyl compound would have to be a ketone. When two are the same, an ester also works.", "html": ""},
+   {"text": "<b>From a ketone.</b> Two methyls and a propyl: methylmagnesium bromide + 2-pentanone, or propylmagnesium bromide + acetone.", "html": ""},
+   {"text": "<b>From an ester.</b> Two equivalents of methylmagnesium bromide + an ester of butanoic acid, such as methyl butanoate.", "html": ""}]}
+ },
+ "quiz": [
+  {"q": "Reducing an aldehyde gives:", "options": ["a primary alcohol", "a secondary alcohol", "a tertiary alcohol", "a carboxylic acid"], "a": 0, "why": "The aldehyde carbon has one carbon group and gains one H.", "part": "p1"},
+  {"q": "Why is NaBH₄ usually preferred over LiAlH₄ for aldehydes and ketones?", "options": ["It's safer and easier to handle, and works in water or alcohol", "It's more reactive", "It also reduces C=C bonds", "It gives tertiary alcohols"], "a": 0, "why": "LiAlH₄ reacts violently with water; NaBH₄ is a stable solid.", "part": "p1"},
+  {"q": "In a hydride reduction, the first intermediate is:", "options": ["an alkoxide ion", "a carbocation", "a radical", "an enol"], "a": 0, "why": "Hydride adds to carbon; the C=O electrons move onto oxygen.", "part": "p1"},
+  {"q": "NaBH₄ with a carboxylic acid:", "options": ["does not react", "gives a primary alcohol", "gives an aldehyde", "gives a secondary alcohol"], "a": 0, "why": "Acids need LiAlH₄.", "part": "p2"},
+  {"q": "Reducing methyl 2-pentenoate with LiAlH₄, then H₃O⁺, gives:", "options": ["2-penten-1-ol and methanol", "pentanoic acid", "1-pentanol and methanol", "2-pentenal"], "a": 0, "why": "The ester becomes a primary alcohol; the C=C is untouched.", "part": "p2"},
+  {"q": "A Grignard reagent adds to formaldehyde to give:", "options": ["a primary alcohol", "a secondary alcohol", "a tertiary alcohol", "a ketone"], "a": 0, "why": "Formaldehyde has no carbon groups; the product carbon gets one.", "part": "p3"},
+  {"q": "PhMgBr + 3-methylbutanal, then H₃O⁺, gives:", "options": ["3-methyl-1-phenyl-1-butanol", "2-methyl-1-phenyl-1-butanol", "3-methyl-1-phenylbutan-2-ol", "benzyl alcohol"], "a": 0, "why": "The phenyl group bonds to the former aldehyde carbon.", "part": "p3"},
+  {"q": "A carboxylic acid treated with a Grignard reagent gives:", "options": ["a hydrocarbon (R–H) and the acid's magnesium salt", "a tertiary alcohol", "a ketone", "an ester"], "a": 0, "why": "The acidic –CO₂H hydrogen protonates the Grignard reagent.", "part": "p3"},
+  {"q": "How many routes from a ketone and a Grignard reagent make 2-phenyl-2-butanol?", "options": ["three", "one", "two", "four"], "a": 0, "why": "Any one of its three different groups can come from the Grignard reagent.", "part": "p4"},
+  {"q": "Which target can be made from an ester and two equivalents of a Grignard reagent?", "options": ["2-methyl-2-pentanol", "2-phenyl-2-butanol", "1-butanol", "cyclohexylmethanol"], "a": 0, "why": "It has two identical groups (methyls) on the alcohol carbon.", "part": "p4"},
+  {"q": "A Grignard reagent can be prepared from a bromide that also contains:", "options": ["an ether (–OCH₃)", "an –OH group", "a ketone", "a –CO₂H group"], "a": 0, "why": "Ethers have no acidic H and aren't attacked; the others destroy the reagent.", "part": "p5"},
+  {"q": "Why does a ketone in the same molecule stop a Grignard reagent from forming?", "options": ["The Grignard reagent would add to it (react with itself)", "Ketones protonate Grignard reagents", "Ketones react with magnesium first", "It does not; ketones are fine"], "a": 0, "why": "The carbanion adds to the electrophilic C=O.", "part": "p5"}
+ ],
+ "slides": [
+  {"title": "Reduction", "body": "Add H across C=O: aldehyde → {{1°|primary}} alcohol; ketone → {{2°|secondary}} alcohol.", "say": "Reduction turns carbonyl compounds into alcohols."},
+  {"title": "Reagents", "body": "{{NaBH₄|NaBH4}}: safe, aldehydes and ketones only. {{LiAlH₄|LiAlH4}}: reduces acids and esters too, but reacts violently with water.", "say": "Choose the reagent by what needs reducing."},
+  {"title": "Mechanism", "body": "Hydride adds to the carbonyl {{carbon}} → {{alkoxide}} ion → H₃O⁺ protonates it.", "say": "Two steps: hydride addition, then protonation."},
+  {"title": "Acids and esters", "body": "Give {{primary|1°}} alcohols with LiAlH₄; the carbonyl carbon gains {{two|2}} hydrogens.", "say": "Acids and esters need LiAlH4."},
+  {"title": "Grignard additions", "body": "Formaldehyde → 1°, aldehyde → {{2°|secondary}}, ketone → {{3°|tertiary}}, ester (2 equivalents) → 3°.", "say": "The carbonyl compound decides the alcohol class."},
+  {"title": "Acids and Grignards", "body": "A carboxylic acid just {{protonates}} the Grignard reagent: R–H and a magnesium salt.", "say": "Acids don't give addition products."},
+  {"title": "Planning", "body": "Pick one group on the alcohol carbon to come from {{R–MgBr|the Grignard reagent}}; two identical groups allow an {{ester}} route.", "say": "Work backward from the target."},
+  {"title": "Limitations", "body": "No Grignard from halides with acidic H's (–OH, –NH₂, –SH, –CO₂H) or {{carbonyl|electrophilic}} groups; {{protect|block}} an –OH first.", "say": "Grignard reagents are destroyed by reactive groups."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "So NaBH4 and LiAlH4 both reduce ketones. Why have two?"},
+  {"who": "T", "text": "Because they're very different in strength. NaBH4 is gentle and safe: you can weigh it on the bench and use it in ethanol. LiAlH4 reduces everything, acids and esters included, but it reacts violently with water."},
+  {"who": "S", "text": "And both work by adding hydride?"},
+  {"who": "T", "text": "Yes. H minus attacks the carbonyl carbon, you get an alkoxide, and the acid workup protonates it. A Grignard does the exact same two steps, just with a carbon group instead of hydride."},
+  {"who": "S", "text": "That's how you get tertiary alcohols, then. Reduction can only add H."},
+  {"who": "T", "text": "Right. Formaldehyde gives primary, other aldehydes secondary, ketones tertiary. And an ester adds two Grignards, so you get a tertiary alcohol with two identical groups."},
+  {"who": "S", "text": "How do I plan one, like 2-phenyl-2-butanol?"},
+  {"who": "T", "text": "List the groups on the alcohol carbon: methyl, ethyl, phenyl. Any one can come from the Grignard, so there are three ways. The tool on this page finds them all."},
+  {"who": "S", "text": "And if my halide also has an OH?"},
+  {"who": "T", "text": "Then the Grignard protonates itself as fast as it forms. You protect the OH first, which is Section 17.8."}
+ ],
+ "mindmap": {"label": "Alcohols from carbonyl compounds", "part": "p1", "children": [
+  {"label": "Reduction", "part": "p1", "children": [{"label": "Aldehyde → 1°", "part": "p1"}, {"label": "Ketone → 2°", "part": "p1"}, {"label": "Hydride, then H₃O⁺", "part": "p1"}, {"label": "NADH, NADPH", "part": "p1"}]},
+  {"label": "Acids and esters", "part": "p2", "children": [{"label": "LiAlH₄ only", "part": "p2"}, {"label": "→ 1°", "part": "p2"}, {"label": "No 3° by reduction", "part": "p2"}]},
+  {"label": "Grignard", "part": "p3", "children": [{"label": "R⁻ adds to C=O", "part": "p3"}, {"label": "HCHO → 1°", "part": "p3"}, {"label": "Ester ×2 → 3°", "part": "p3"}]},
+  {"label": "Planning", "part": "p4", "children": [{"label": "Work backward", "part": "p4"}, {"label": "Identical groups: ester", "part": "p4"}]},
+  {"label": "Limitations", "part": "p5", "children": [{"label": "Acidic H's", "part": "p5"}, {"label": "Electrophiles", "part": "p5"}, {"label": "Protect –OH", "part": "p5"}]}
+ ]}
+}

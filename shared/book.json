@@ -181,6 +181,39 @@
     }
    ],
    "short": "Aromatic substitution"
+  },
+  {
+   "n": 17,
+   "title": "Alcohols and Phenols",
+   "short": "Alcohols and phenols",
+   "pages": [
+    {
+     "path": "ch17/learn-17-properties",
+     "sections": "17.1–17.3",
+     "title": "Naming, Properties and Preparation"
+    },
+    {
+     "path": "ch17/learn-17-synthesis",
+     "sections": "17.4–17.5",
+     "title": "Alcohols from Carbonyl Compounds: Reduction and Grignard Reaction"
+    },
+    {
+     "path": "ch17/learn-17-reactions",
+     "sections": "17.6–17.8",
+     "title": "Reactions of Alcohols: Substitution, Dehydration, Oxidation and Protection"
+    },
+    {
+     "path": "ch17/learn-17-phenols",
+     "sections": "17.9–17.11",
+     "title": "Phenols: Uses, Reactions and the Spectroscopy of Alcohols and Phenols"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch17/alcohols",
+     "title": "Alcohols and phenols, computed"
+    }
+   ]
   }
  ]
 }

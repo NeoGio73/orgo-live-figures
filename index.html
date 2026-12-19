@@ -47,6 +47,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .jump ol { list-style: none; display: flex; gap: 4px; margin: 0; padding: 8px 0; overflow-x: auto; }
 .jump a { display: block; text-decoration: none; color: var(--ink); padding: 6px 12px; border-radius: 6px; white-space: nowrap; font-size: 14px; }
 .jump a:hover { background: var(--panel); }
+@media (min-width: 900px) { .jump ol { flex-wrap: wrap; overflow-x: visible; } }
 .jump a b { font-weight: 600; margin-right: 6px; font-variant-numeric: tabular-nums; }
 .jump a span { color: var(--muted); }
 
@@ -90,7 +91,7 @@ footer p { max-width: 90ch; margin: 0 0 8px; }
 <header class="wrap hero">
   <div>
     <h1>Organic chemistry, computed</h1>
-    <p class="lede">Live 3D figures and study-your-way pages for John McMurry’s <i>Organic Chemistry</i> (OpenStax), Chapters 10–16. The molecules on these pages were calculated, not drawn. Try turning the one on this page.</p>
+    <p class="lede">Live 3D figures and study-your-way pages for John McMurry’s <i>Organic Chemistry</i> (OpenStax), Chapters 10–17. The molecules on these pages were calculated, not drawn. Try turning the one on this page.</p>
     <div class="go" id="go"><a class="primary" id="golink" href="#ch10">Start with Chapter 10</a><span class="then" id="gothen"></span></div>
   </div>
   <figure style="margin:0">
@@ -106,6 +107,7 @@ footer p { max-width: 90ch; margin: 0 0 8px; }
 <li><a href="#ch14"><b>14</b><span>Conjugated compounds</span></a></li>
 <li><a href="#ch15"><b>15</b><span>Benzene and aromaticity</span></a></li>
 <li><a href="#ch16"><b>16</b><span>Aromatic substitution</span></a></li>
+<li><a href="#ch17"><b>17</b><span>Alcohols and phenols</span></a></li>
 </ol></div></nav>
 
 <main class="wrap">
@@ -179,6 +181,18 @@ footer p { max-width: 90ch; margin: 0 0 8px; }
 <li data-path="ch16/learn-16-more"><a href="ch16/learn-16-more/"><span class="sec">16.6–16.10</span><span class="t">Nucleophilic Substitution, Benzyne, Oxidation, Reduction and Synthesis</span></a></li>
 </ul>
 </div></section>
+<section class="ch" id="ch17" aria-labelledby="h17"><div class="n" aria-hidden="true">17</div><div>
+<h2 id="h17"><span class="visually-hidden">Chapter 17: </span>Alcohols and Phenols</h2>
+<h3>Live figures</h3><ul class="figs">
+<li data-path="ch17/alcohols"><a href="ch17/alcohols/"><img src="shared/thumbs/ch17-alcohols.jpg" alt="" loading="lazy" width="480" height="320"><span class="t">Alcohols and phenols, computed</span></a></li>
+</ul>
+<h3>Study pages, adapted from the textbook</h3><ul class="pages">
+<li data-path="ch17/learn-17-properties"><a href="ch17/learn-17-properties/"><span class="sec">17.1–17.3</span><span class="t">Naming, Properties and Preparation</span></a></li>
+<li data-path="ch17/learn-17-synthesis"><a href="ch17/learn-17-synthesis/"><span class="sec">17.4–17.5</span><span class="t">Alcohols from Carbonyl Compounds: Reduction and Grignard Reaction</span></a></li>
+<li data-path="ch17/learn-17-reactions"><a href="ch17/learn-17-reactions/"><span class="sec">17.6–17.8</span><span class="t">Reactions of Alcohols: Substitution, Dehydration, Oxidation and Protection</span></a></li>
+<li data-path="ch17/learn-17-phenols"><a href="ch17/learn-17-phenols/"><span class="sec">17.9–17.11</span><span class="t">Phenols: Uses, Reactions and the Spectroscopy of Alcohols and Phenols</span></a></li>
+</ul>
+</div></section>
 </main>
 
 <footer class="wrap">
@@ -187,7 +201,7 @@ footer p { max-width: 90ch; margin: 0 0 8px; }
 </footer>
 
 <script>
-var TITLES = {"ch10/halomethanes": "Chapter 10: The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br and CH₃I", "ch10/allyl-radical": "Chapter 10: The allyl radical: resonance, p orbitals, π orbitals, spin density", "ch10/grignard-polarity": "Chapter 10: From electrophile to nucleophile: CH₃I and CH₃MgI", "ch10/learn-10-4": "Section 10.4: Stability of the Allyl Radical", "ch12/ir-vibrations": "Chapter 12: Molecular vibrations and IR spectra, computed", "ch12/learn-12-ms": "Section 12.1–12.4: Mass Spectrometry", "ch12/learn-12-ir": "Section 12.5–12.8: Infrared Spectroscopy", "ch13/ring-flip": "Chapter 13: The cyclohexane ring flip, computed", "ch13/learn-13-basics": "Section 13.1–13.3: NMR Basics", "ch13/learn-13-1h": "Section 13.4–13.9: ¹H NMR Spectroscopy", "ch13/learn-13-13c": "Section 13.10–13.13: ¹³C NMR Spectroscopy", "ch14/conjugated-pi": "Chapter 14: Conjugated π systems, computed", "ch14/charge-maps": "Chapter 14: Charge maps of conjugated compounds, computed", "ch14/diels-alder-ts": "Chapter 14: Reaction paths: the Diels–Alder transition state, computed", "ch14/uv-spectra": "Chapter 14: UV spectra, computed", "ch14/learn-14-dienes": "Section 14.1–14.3: Conjugated Dienes", "ch14/learn-14-diels-alder": "Section 14.4–14.6: The Diels–Alder Reaction", "ch14/learn-14-uv": "Section 14.7–14.9: UV Spectroscopy and Color", "ch15/aromatic-pi": "Chapter 15: Aromatic π orbitals, computed", "ch15/charge-maps": "Chapter 15: Charge maps of aromatic compounds, computed", "ch15/hydrogenation": "Chapter 15: Heats of hydrogenation, computed", "ch15/learn-15-benzene": "Section 15.1–15.2: Naming Aromatic Compounds and the Stability of Benzene", "ch15/learn-15-aromaticity": "Section 15.3–15.5: Aromaticity, Aromatic Ions and Heterocycles", "ch15/learn-15-polycyclic": "Section 15.6–15.7: Polycyclic Aromatics and Spectroscopy", "ch16/directing-effects": "Chapter 16: Directing effects, computed: arenium ions of substituted benzenes", "ch16/learn-16-eas": "Section 16.1–16.3: Electrophilic Aromatic Substitution", "ch16/learn-16-effects": "Section 16.4–16.5: Substituent Effects", "ch16/learn-16-more": "Section 16.6–16.10: Nucleophilic Substitution, Benzyne, Oxidation, Reduction and Synthesis"};
+var TITLES = {"ch10/halomethanes": "Chapter 10: The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br and CH₃I", "ch10/allyl-radical": "Chapter 10: The allyl radical: resonance, p orbitals, π orbitals, spin density", "ch10/grignard-polarity": "Chapter 10: From electrophile to nucleophile: CH₃I and CH₃MgI", "ch10/learn-10-4": "Section 10.4: Stability of the Allyl Radical", "ch12/ir-vibrations": "Chapter 12: Molecular vibrations and IR spectra, computed", "ch12/learn-12-ms": "Section 12.1–12.4: Mass Spectrometry", "ch12/learn-12-ir": "Section 12.5–12.8: Infrared Spectroscopy", "ch13/ring-flip": "Chapter 13: The cyclohexane ring flip, computed", "ch13/learn-13-basics": "Section 13.1–13.3: NMR Basics", "ch13/learn-13-1h": "Section 13.4–13.9: ¹H NMR Spectroscopy", "ch13/learn-13-13c": "Section 13.10–13.13: ¹³C NMR Spectroscopy", "ch14/conjugated-pi": "Chapter 14: Conjugated π systems, computed", "ch14/charge-maps": "Chapter 14: Charge maps of conjugated compounds, computed", "ch14/diels-alder-ts": "Chapter 14: Reaction paths: the Diels–Alder transition state, computed", "ch14/uv-spectra": "Chapter 14: UV spectra, computed", "ch14/learn-14-dienes": "Section 14.1–14.3: Conjugated Dienes", "ch14/learn-14-diels-alder": "Section 14.4–14.6: The Diels–Alder Reaction", "ch14/learn-14-uv": "Section 14.7–14.9: UV Spectroscopy and Color", "ch15/aromatic-pi": "Chapter 15: Aromatic π orbitals, computed", "ch15/charge-maps": "Chapter 15: Charge maps of aromatic compounds, computed", "ch15/hydrogenation": "Chapter 15: Heats of hydrogenation, computed", "ch15/learn-15-benzene": "Section 15.1–15.2: Naming Aromatic Compounds and the Stability of Benzene", "ch15/learn-15-aromaticity": "Section 15.3–15.5: Aromaticity, Aromatic Ions and Heterocycles", "ch15/learn-15-polycyclic": "Section 15.6–15.7: Polycyclic Aromatics and Spectroscopy", "ch16/directing-effects": "Chapter 16: Directing effects, computed: arenium ions of substituted benzenes", "ch16/learn-16-eas": "Section 16.1–16.3: Electrophilic Aromatic Substitution", "ch16/learn-16-effects": "Section 16.4–16.5: Substituent Effects", "ch16/learn-16-more": "Section 16.6–16.10: Nucleophilic Substitution, Benzyne, Oxidation, Reduction and Synthesis", "ch17/alcohols": "Chapter 17: Alcohols and phenols, computed", "ch17/learn-17-properties": "Section 17.1–17.3: Naming, Properties and Preparation", "ch17/learn-17-synthesis": "Section 17.4–17.5: Alcohols from Carbonyl Compounds: Reduction and Grignard Reaction", "ch17/learn-17-reactions": "Section 17.6–17.8: Reactions of Alcohols: Substitution, Dehydration, Oxidation and Protection", "ch17/learn-17-phenols": "Section 17.9–17.11: Phenols: Uses, Reactions and the Spectroscopy of Alcohols and Phenols"};
 (function () {
   try {
     var seen = JSON.parse(localStorage.getItem("ly-visited") || "[]"), last = localStorage.getItem("ly-last");

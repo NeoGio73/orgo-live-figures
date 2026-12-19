@@ -1,0 +1,119 @@
+{
+ "title": "Phenols: Uses, Reactions and the Spectroscopy of Alcohols and Phenols",
+ "section": "17.9–17.11",
+ "chapter": "Chapter 17",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/17-9-phenols-and-their-uses",
+ "figureUrl": "../alcohols/index.html",
+ "interests": [{"id": "book", "label": "Textbook examples"}, {"id": "sports", "label": "Sports"}, {"id": "music", "label": "Music"}, {"id": "food", "label": "Food"}, {"id": "gaming", "label": "Gaming"}, {"id": "health", "label": "Health & medicine"}, {"id": "racing", "label": "Cars & racing"}],
+ "parts": [
+  {"id": "p1", "short": "Making phenol", "title": "Phenols and their uses",
+   "text": {
+    "book": "<p>World War I created a demand for huge amounts of synthetic phenol, the raw material for the explosive picric acid (2,4,6-trinitrophenol). Today about 132 million tons of phenol are made each year, for products such as Bakelite resin and the adhesives that bind plywood.</p><p>For many years phenol was made by the <b>Dow process</b>, in which chlorobenzene reacts with NaOH at high temperature and pressure (Section 16.7). It is now made from isopropylbenzene, commonly called <b>cumene</b>. Cumene reacts with air at high temperature by benzylic oxidation, through a radical mechanism, to form cumene hydroperoxide, which acid converts into phenol and acetone. Making two valuable chemicals at once makes the process particularly efficient.</p><p>The acid step (Figure 17.11) begins with protonation of oxygen, followed by a shift of the phenyl group from carbon to oxygen with simultaneous loss of water. Water then adds to give a <b>hemiacetal</b>, a compound with one –OR group and one –OH group on the same carbon, which breaks down to phenol and acetone.</p><p>Phenol is also the starting material for chlorinated phenols and for the food preservatives BHT and BHA. Pentachlorophenol, a wood preservative, comes from phenol and excess Cl<sub>2</sub>; the herbicide 2,4-D from 2,4-dichlorophenol; the hospital antiseptic hexachlorophene from 2,4,5-trichlorophenol. BHT is made by Friedel–Crafts alkylation of <i>p</i>-cresol with 2-methylpropene and acid, and BHA the same way from <i>p</i>-methoxyphenol.</p>",
+    "plain": "<p><b>How phenol is made today:</b> the <b>cumene process</b>. Cumene + air → cumene hydroperoxide → (acid) → <b>phenol + acetone</b>. Two useful products for the price of one.</p><p><b>The trick step:</b> after protonation, a phenyl group jumps from carbon to oxygen as water leaves. Water adds back, and the hemiacetal falls apart into phenol and acetone.</p><p><b>Uses:</b> resins and plywood glue, preservatives (BHT, BHA), wood preservatives, herbicides (2,4-D), antiseptics.</p>"},
+   "examples": {
+    "sports": "Bakelite, the first fully synthetic plastic, made from phenol and formaldehyde, was used for early billiard balls.",
+    "music": "Old radios, telephones and parts of some early electric guitars were molded from Bakelite, a phenol–formaldehyde resin.",
+    "food": "BHT and BHA keep cereal and snack oils from going rancid; their phenol –OH traps the radicals that start the damage.",
+    "gaming": "The cumene process is a two-for-one quest: one run drops both phenol and acetone.",
+    "health": "Hexachlorophene was a widely used hospital antiseptic made from a trichlorophenol.",
+    "racing": "Phenolic resins hold together the friction material in many brake pads."},
+   "visual": [{"type": "cumene"}, {"type": "uses"}],
+   "check": {"q": "In the cumene process, phenol is formed together with:", "options": [{"t": "acetone", "ok": true, "fb": "Right. Both are valuable, which makes the process efficient."}, {"t": "benzene", "ok": false, "fb": "Not quite. The isopropyl group ends up as acetone."}, {"t": "chlorobenzene", "ok": false, "fb": "Not quite. That's the starting material of the older Dow process."}]}},
+  {"id": "p2", "short": "Reactions", "title": "Reactions of phenols: substitution and quinones",
+   "text": {
+    "book": "<p>The hydroxyl group is a strongly <b>activating, ortho- and para-directing</b> substituent in electrophilic aromatic substitution (Section 16.4). Phenols are therefore highly reactive in halogenation, nitration, sulfonation and Friedel–Crafts reactions.</p><p>Phenols don't oxidize the way alcohols do, because there is no hydrogen on the carbon that carries the –OH. Instead, oxidation gives a 2,5-cyclohexadiene-1,4-dione, or <b>quinone</b>. Many oxidants work; Na<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> is a common choice for simple phenols (benzoquinone, 79%), and Fremy's salt, potassium nitrosodisulfonate, is also used.</p><p>Quinones are valuable for their <b>redox</b> properties. They are easily reduced to <b>hydroquinones</b> (<i>p</i>-dihydroxybenzenes) by NaBH<sub>4</sub> or SnCl<sub>2</sub>, and hydroquinones are easily oxidized back by Na<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>.</p><p>That redox chemistry is essential to living cells. <b>Ubiquinones</b>, also called coenzymes Q, are present in every aerobic organism. In mitochondria they mediate the transport of electrons from the biological reducing agent NADH to O<sub>2</sub>: through a complex series of steps, NADH is oxidized to NAD<sup>+</sup>, O<sub>2</sub> is reduced to water, and energy is produced, while ubiquinone acts only as an intermediary and comes out unchanged.</p>",
+    "plain": "<p><b>Substitution:</b> –OH is a strong activator and an ortho/para director, so phenols react fast with electrophiles.</p><p><b>Oxidation:</b> no H on the –OH carbon, so phenols give <b>quinones</b> instead (Na<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>).</p><p><b>Quinone ⇌ hydroquinone:</b> add 2 H<sup>+</sup> + 2 e<sup>−</sup> to reduce, remove them to oxidize. Easy both ways.</p><p><b>Biology:</b> ubiquinone (coenzyme Q) shuttles electrons from NADH toward O<sub>2</sub> in your mitochondria.</p>"},
+   "examples": {
+    "sports": "Coenzyme Q is at work in every muscle cell, shuttling electrons in the mitochondria that power exercise.",
+    "music": "Quinone and hydroquinone switch back and forth like a toggle on a pedal: two electrons and two protons each way.",
+    "food": "Cut apples brown when enzymes oxidize their phenols to quinones, which then form colored polymers.",
+    "gaming": "Ubiquinone is a respawning item: it carries electrons, hands them off, and comes back unchanged.",
+    "health": "Coenzyme Q10 (a ubiquinone with ten isoprene units) is sold as a supplement; your body makes its own.",
+    "racing": "Hydroquinone was the classic photographic developer: it reduces silver ions to silver and is oxidized to a quinone."},
+   "visual": [{"type": "figure", "url": "../../ch16/directing-effects/index.html", "param": "view", "view": "OH", "title": "arenium ions, computed", "caption": "From Chapter 16, computed: the arenium ions of phenol. Ortho and para attack are much easier than on benzene, because the oxygen's lone pair stabilizes the positive charge."}, {"type": "quinone"}],
+   "check": {"q": "Oxidizing hydroquinone with Na₂Cr₂O₇ gives:", "options": [{"t": "benzoquinone", "ok": true, "fb": "Right. The pair interconverts easily."}, {"t": "phenol", "ok": false, "fb": "Not quite. That would remove an oxygen."}, {"t": "no reaction", "ok": false, "fb": "Not quite. Hydroquinones are easily oxidized."}]}},
+  {"id": "p3", "short": "IR", "title": "Infrared spectroscopy",
+   "text": {
+    "book": "<p>Alcohols have a strong C–O stretching absorption near 1050 cm<sup>−1</sup> and a characteristic O–H stretching absorption at 3300 to 3600 cm<sup>−1</sup>. Its exact position depends on hydrogen bonding: unassociated alcohols show a fairly sharp band near 3600 cm<sup>−1</sup>, while hydrogen-bonded alcohols show a broader one in the 3300 to 3400 cm<sup>−1</sup> range. Cyclohexanol's hydrogen-bonded O–H absorbs at 3350 cm<sup>−1</sup> (Figure 17.12).</p><p>Phenols also show a characteristic broad absorption at 3500 cm<sup>−1</sup> from the –OH group, plus the usual aromatic bands at 1500 and 1600 cm<sup>−1</sup>. Phenol itself shows the monosubstituted-ring peaks at 690 and 760 cm<sup>−1</sup> (Figure 17.13).</p>",
+    "plain": "<p><b>Alcohol IR fingerprints:</b></p><ul><li><b>O–H:</b> 3300–3600 cm<sup>−1</sup>. Broad (≈3350) when hydrogen-bonded, as in a liquid; sharp (≈3600) when free.</li><li><b>C–O:</b> strong, near 1050 cm<sup>−1</sup>.</li></ul><p><b>Phenol:</b> broad O–H near 3500, plus aromatic bands at 1500 and 1600 (and 690, 760 for a monosubstituted ring).</p>"},
+   "examples": {
+    "sports": "A breath alcohol tester at a traffic stop measures the C–H and C–O absorptions of ethanol in your breath.",
+    "music": "A broad O–H band is a chord of many slightly different notes: each hydrogen-bonded O–H vibrates at its own frequency.",
+    "food": "Infrared analyzers measure the alcohol content of wine and beer from these same bands.",
+    "gaming": "The O–H band is a status effect: 'free' gives a sharp spike, 'hydrogen-bonded' gives a wide smear.",
+    "health": "Law-enforcement breath analyzers use IR spectroscopy to measure blood alcohol (Chemistry Matters).",
+    "racing": "Labs use infrared spectra to check how much ethanol is in fuel blends such as E85."},
+   "visual": [{"type": "ir"}, {"type": "figure", "url": "../../ch12/ir-vibrations/index.html", "param": "view", "view": "ethanol", "title": "IR spectra, computed", "caption": "From Chapter 12, computed: the IR spectrum of a single ethanol molecule. With no neighbors to hydrogen-bond to, its O–H stretch is a sharp band at high frequency, like a free O–H; tap the band to watch the vibration."}],
+   "check": {"q": "A sharp band near 3600 cm⁻¹ in an alcohol's IR spectrum indicates:", "options": [{"t": "a free (non-hydrogen-bonded) O–H", "ok": true, "fb": "Right. Hydrogen bonding would broaden it and shift it lower."}, {"t": "a hydrogen-bonded O–H", "ok": false, "fb": "Not quite. That's broad, near 3300–3400."}, {"t": "a C–O stretch", "ok": false, "fb": "Not quite. That's near 1050 cm⁻¹."}]}},
+  {"id": "p4", "short": "NMR", "title": "NMR spectroscopy",
+   "text": {
+    "book": "<p>Carbons bonded to the electron-withdrawing –OH group are deshielded and absorb downfield of typical alkane carbons in the <sup>13</sup>C NMR spectrum, mostly in the range 50 to 80 δ. In cyclohexanol, C1 absorbs at 69.5 δ, and C2, C3 and C4 at 35.5, 24.4 and 25.9 δ.</p><p>In the <sup>1</sup>H NMR spectrum, hydrogens on the oxygen-bearing carbon are deshielded and absorb at 3.4 to 4.5 δ. Spin–spin splitting is usually <b>not</b> seen between the O–H proton and its neighbors on carbon: traces of acid catalyze an exchange of the O–H proton so rapid that the splitting is averaged out. That exchange can be used to find the O–H signal: add a little D<sub>2</sub>O to the sample, the O–H proton is replaced by deuterium, and its absorption disappears.</p><p>Normal splitting <b>is</b> seen between the protons on the oxygen-bearing carbon and other neighbors. In 1-propanol (Figure 17.14) the –CH<sub>2</sub>O– protons are a triplet at 3.58 δ, split by the neighboring –CH<sub>2</sub>–.</p><p>Phenols, like other aromatic compounds, show ring protons near 7 to 8 δ, and their O–H protons absorb at 3 to 8 δ. Neither absorption is uniquely diagnostic, since other kinds of protons absorb in the same ranges.</p>",
+    "plain": "<p><b>¹³C:</b> the carbon bonded to OH shows up at <b>50–80 δ</b> (cyclohexanol: 69.5).</p><p><b>¹H:</b> H's on the carbon bonded to O: <b>3.4–4.5 δ</b>.</p><p><b>The OH proton</b> usually doesn't split anything (fast exchange) and shows as a singlet. Shake with <b>D<sub>2</sub>O</b> and it vanishes: an easy ID trick.</p><p>Phenols: ring H's at 7–8 δ, OH anywhere from 3 to 8 δ.</p>"},
+   "examples": {
+    "sports": "The D₂O shake is a substitution: deuterium comes off the bench for the O–H proton, and deuterium is invisible in ¹H NMR.",
+    "music": "Fast exchange averages the O–H coupling away, like rapid tremolo blurring into one sustained note.",
+    "food": "NMR can tell real vanilla from synthetic and spot added sugar in honey or juice.",
+    "gaming": "D₂O is a stealth potion for the O–H proton: one shake and it disappears from the ¹H spectrum.",
+    "health": "MRI is ¹H NMR of the water and fat in your body; proton exchange matters there too.",
+    "racing": "Fuel chemists use ¹H NMR to measure how much ethanol or methanol is blended into gasoline."},
+   "visual": [{"type": "nmr"}],
+   "check": {"q": "In 1-propanol's ¹H NMR spectrum, the –CH₂O– signal is a triplet because:", "options": [{"t": "it's split by the neighboring –CH₂–, but not by the fast-exchanging –OH", "ok": true, "fb": "Right. Two neighbors on carbon give a triplet."}, {"t": "it's split by the –CH₃ group", "ok": false, "fb": "Not quite. The CH₃ is two carbons away."}, {"t": "it's split by the –OH and the –CH₂–", "ok": false, "fb": "Not quite. That would give more lines; the –OH coupling is averaged away."}]}},
+  {"id": "p5", "short": "Mass spec", "title": "Mass spectrometry, and ethanol in the body",
+   "text": {
+    "book": "<p>Alcohols fragment in the mass spectrometer by two characteristic pathways (Section 12.3). In <b>alpha cleavage</b>, a C–C bond nearest the hydroxyl group breaks, giving a neutral radical and a resonance-stabilized, oxygen-containing cation. In <b>dehydration</b>, water is eliminated, giving an alkene radical cation. Both appear in the spectrum of 1-butanol (M<sup>+</sup> = 74, Figure 17.15): the peak at <i>m/z</i> = 56 comes from loss of water, and the peak at <i>m/z</i> = 31 from alpha cleavage.</p><p><b>Chemistry Matters: ethanol.</b> Fermentation of grains and sugars, in which yeast enzymes break carbohydrates into ethanol and CO<sub>2</sub>, is one of the oldest known organic reactions, going back 8000 to 9000 years. About 26 billion gallons of ethanol are produced this way each year, almost all of it for fuel. In the body, ethanol is a central nervous system depressant. It is oxidized mainly in the liver, first to acetaldehyde and then to acetic acid; when continuously present, ethanol and acetaldehyde are toxic, and the liver usually suffers the worst damage. All 50 states make it illegal to drive with a blood alcohol concentration above 0.08%. The first breath analyzer measured the color change as bright-orange K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> was reduced to blue-green chromium(III) by ethanol; police instruments now use IR spectroscopy.</p>",
+    "plain": "<p><b>Alcohols in the mass spec break two ways:</b></p><ul><li><b>Alpha cleavage:</b> snap the C–C bond next to the C–OH carbon. For 1-butanol: CH<sub>2</sub>=OH<sup>+</sup>, <i>m/z</i> 31.</li><li><b>Dehydration:</b> lose H<sub>2</sub>O (18). For 1-butanol: 74 − 18 = <b>56</b>.</li></ul><p><b>Ethanol facts:</b> made by fermentation; oxidized in the liver to acetaldehyde, then acetic acid; legal driving limit 0.08% BAC. The old breathalyzer used orange dichromate turning green (an alcohol oxidation, Section 17.7); today's police instruments use IR.</p>"},
+   "examples": {
+    "sports": "Alpha cleavage is the quick give-and-go next to the oxygen: the C–C bond right beside it breaks most easily.",
+    "music": "74 − 18 = 56: the dehydration peak is the molecular ion minus one water, a fixed interval like a musical third.",
+    "food": "Fermentation turns the sugar in grape juice into ethanol and CO₂; sparkling wines keep some of the CO₂.",
+    "gaming": "The base peak at m/z 31 is the most common drop: CH₂=OH⁺ is so stable that most 1-butanol ions end up there.",
+    "health": "At 0.3–0.4% blood alcohol, nausea and loss of consciousness occur; above 0.6%, breathing and heart regulation are affected.",
+    "racing": "Nearly all fermentation ethanol, about 26 billion gallons a year, goes into vehicle fuel."},
+   "visual": [{"type": "ms"}, {"type": "drill", "kinds": ["phenol", "quin", "spec"], "title": "Practice: phenols and spectroscopy"}],
+   "check": {"q": "In 1-butanol's mass spectrum, the peak at m/z 56 is from:", "options": [{"t": "loss of water from the molecular ion", "ok": true, "fb": "Right. 74 − 18 = 56."}, {"t": "alpha cleavage", "ok": false, "fb": "Not quite. That gives m/z 31."}, {"t": "the molecular ion", "ok": false, "fb": "Not quite. That's m/z 74."}]}}
+ ],
+ "worked": {},
+ "quiz": [
+  {"q": "Phenol is made industrially today by:", "options": ["the cumene process", "the Dow process", "fermentation", "oxidation of benzene with KMnO₄"], "a": 0, "why": "Cumene hydroperoxide gives phenol and acetone.", "part": "p1"},
+  {"q": "In the cumene process, the group that migrates from carbon to oxygen is:", "options": ["phenyl", "methyl", "hydroxyl", "hydrogen"], "a": 0, "why": "The phenyl shift happens as water leaves.", "part": "p1"},
+  {"q": "BHT and BHA are used as:", "options": ["food preservatives", "herbicides", "explosives", "antiseptics"], "a": 0, "why": "Both are made by Friedel–Crafts alkylation of phenols.", "part": "p1"},
+  {"q": "The –OH group in electrophilic aromatic substitution is:", "options": ["strongly activating, ortho/para-directing", "deactivating, meta-directing", "deactivating, ortho/para-directing", "weakly activating, meta-directing"], "a": 0, "why": "Its lone pairs donate into the ring.", "part": "p2"},
+  {"q": "Oxidation of a phenol gives:", "options": ["a quinone", "a ketone at the –OH carbon", "a carboxylic acid", "an aldehyde"], "a": 0, "why": "A 2,5-cyclohexadiene-1,4-dione.", "part": "p2"},
+  {"q": "Ubiquinones mediate electron transport from:", "options": ["NADH to O₂", "O₂ to NAD⁺", "ATP to NADH", "glucose to CO₂ directly"], "a": 0, "why": "They're intermediaries in mitochondrial respiration.", "part": "p2"},
+  {"q": "A hydrogen-bonded alcohol O–H absorbs at about:", "options": ["3300–3400 cm⁻¹, broad", "3600 cm⁻¹, sharp", "1050 cm⁻¹", "1700 cm⁻¹"], "a": 0, "why": "Hydrogen bonding broadens and lowers the band.", "part": "p3"},
+  {"q": "Phenol's monosubstituted-ring peaks appear at:", "options": ["690 and 760 cm⁻¹", "1050 and 3600 cm⁻¹", "1700 and 2200 cm⁻¹", "3000 and 3100 cm⁻¹"], "a": 0, "why": "Out-of-plane C–H bends of a monosubstituted ring.", "part": "p3"},
+  {"q": "Alcohol carbons absorb in the ¹³C NMR spectrum at about:", "options": ["50–80 δ", "0–30 δ", "100–150 δ", "170–210 δ"], "a": 0, "why": "Deshielded by the electronegative oxygen.", "part": "p4"},
+  {"q": "After a D₂O shake, an alcohol's ¹H NMR spectrum:", "options": ["loses its O–H peak", "gains a new peak", "loses its –CH₂O– peak", "is unchanged"], "a": 0, "why": "O–H exchanges to O–D.", "part": "p4"},
+  {"q": "Alpha cleavage of 1-butanol gives the cation at m/z:", "options": ["31", "56", "74", "43"], "a": 0, "why": "CH₂=OH⁺.", "part": "p5"},
+  {"q": "In the liver, ethanol is oxidized first to:", "options": ["acetaldehyde", "acetic acid", "methanol", "carbon dioxide"], "a": 0, "why": "Then acetaldehyde is oxidized to acetic acid.", "part": "p5"}
+ ],
+ "slides": [
+  {"title": "The cumene process", "body": "Cumene + O₂ → hydroperoxide; acid → {{phenol}} + {{acetone}}.", "say": "Phenol is made from cumene."},
+  {"title": "The key step", "body": "After protonation, a {{phenyl}} group shifts from carbon to oxygen as {{water}} leaves; the hemiacetal then breaks down.", "say": "A phenyl shift drives the cumene process."},
+  {"title": "Substitution", "body": "–OH is strongly {{activating}} and ortho/para-{{directing}}.", "say": "Phenols react fast with electrophiles."},
+  {"title": "Quinones", "body": "Phenol + Na₂Cr₂O₇ → {{quinone|benzoquinone}}; quinone + SnCl₂ → {{hydroquinone}}.", "say": "Quinones and hydroquinones interconvert."},
+  {"title": "Ubiquinone", "body": "Carries {{electrons}} from NADH to O₂ in mitochondria, unchanged itself.", "say": "Coenzyme Q is a biological quinone."},
+  {"title": "IR", "body": "O–H: broad ≈{{3350}} cm⁻¹ when H-bonded, sharp ≈3600 free; C–O ≈{{1050}} cm⁻¹.", "say": "Hydrogen bonding broadens the O–H band."},
+  {"title": "NMR", "body": "¹³C: C–OH at {{50–80|50-80}} δ. ¹H: H–C–O at 3.4–4.5 δ; the O–H vanishes with {{D₂O|D2O}}.", "say": "Deshielding and exchange identify alcohols."},
+  {"title": "Mass spec", "body": "1-Butanol: alpha cleavage → m/z {{31}}; dehydration → m/z {{56}}.", "say": "Alcohols fragment two ways."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "Why do they make phenol from cumene instead of something simpler?"},
+  {"who": "T", "text": "Because you get acetone at the same time, and both sell. Air oxidizes cumene to a hydroperoxide, and then acid rearranges it into phenol and acetone."},
+  {"who": "S", "text": "The rearrangement step looks weird. The benzene ring just moves?"},
+  {"who": "T", "text": "The phenyl group shifts from carbon to oxygen as water leaves. Then water adds back, you get a hemiacetal, and that falls apart."},
+  {"who": "S", "text": "And phenols can't be oxidized like alcohols?"},
+  {"who": "T", "text": "Not the same way: the carbon holding the OH has no hydrogen. They oxidize to quinones instead, and quinones and hydroquinones flip back and forth easily. Your mitochondria use that with ubiquinone."},
+  {"who": "S", "text": "For spectroscopy, what's the fastest way to spot an alcohol?"},
+  {"who": "T", "text": "IR: a broad O–H band near 3300 to 3400 and a strong C–O near 1050. In proton NMR, the H's on the carbon with the oxygen sit at 3.4 to 4.5, and the OH peak disappears if you shake the sample with D2O."},
+  {"who": "S", "text": "And the mass spectrum?"},
+  {"who": "T", "text": "Look for the molecular ion minus 18, from losing water, and an alpha-cleavage peak. For 1-butanol that's 56 and 31, and 31 is the biggest peak."}
+ ],
+ "mindmap": {"label": "Phenols and spectroscopy", "part": "p1", "children": [
+  {"label": "Making phenol", "part": "p1", "children": [{"label": "Cumene process", "part": "p1"}, {"label": "Phenyl shift", "part": "p1"}, {"label": "BHT, BHA, 2,4-D", "part": "p1"}]},
+  {"label": "Reactions", "part": "p2", "children": [{"label": "EAS: o/p, activated", "part": "p2"}, {"label": "Quinones", "part": "p2"}, {"label": "Ubiquinone", "part": "p2"}]},
+  {"label": "IR", "part": "p3", "children": [{"label": "O–H 3300–3600", "part": "p3"}, {"label": "C–O 1050", "part": "p3"}]},
+  {"label": "NMR", "part": "p4", "children": [{"label": "C–O 50–80 δ", "part": "p4"}, {"label": "H–C–O 3.4–4.5 δ", "part": "p4"}, {"label": "D₂O shake", "part": "p4"}]},
+  {"label": "Mass spec", "part": "p5", "children": [{"label": "Alpha cleavage", "part": "p5"}, {"label": "M − 18", "part": "p5"}]}
+ ]}
+}

@@ -168,11 +168,20 @@
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); return m;
   }
   function b64(s, Type) { var bin = atob(s), buf = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i); return new Type(buf.buffer); }
+  function outward(pos, idx) {   // marching cubes wound these triangles inward; flip them so the near side is drawn and lit
+    var vol = 0;
+    for (var t = 0; t < idx.length; t += 3) {
+      var a = 3 * idx[t], b = 3 * idx[t + 1], c = 3 * idx[t + 2];
+      vol += pos[a] * (pos[b + 1] * pos[c + 2] - pos[b + 2] * pos[c + 1]) - pos[a + 1] * (pos[b] * pos[c + 2] - pos[b + 2] * pos[c]) + pos[a + 2] * (pos[b] * pos[c + 1] - pos[b + 1] * pos[c]);
+    }
+    if (vol < 0) for (var u = 0; u < idx.length; u += 3) { var x = idx[u + 1]; idx[u + 1] = idx[u + 2]; idx[u + 2] = x; }
+    return idx;
+  }
   function surface(s, mat) {
     var qv = b64(s.p, Int16Array), pos = new Float32Array(qv.length);
     for (var i = 0; i < qv.length; i++) pos[i] = qv[i] * 8 / 32767;
     var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    g.setIndex(new THREE.BufferAttribute(b64(s.i, s.w === 4 ? Uint32Array : Uint16Array), 1)); g.computeVertexNormals();
+    g.setIndex(new THREE.BufferAttribute(outward(pos, b64(s.i, s.w === 4 ? Uint32Array : Uint16Array)), 1)); g.computeVertexNormals();
     var m = new THREE.Mesh(g, mat); m.renderOrder = 2; return m;
   }
   var groups = {}, surfs = {}, ext = {};

@@ -17,12 +17,21 @@ var LiveFigure = (function () {
     arr[o] = MID[0] + (a[0] - MID[0]) * w; arr[o + 1] = MID[1] + (a[1] - MID[1]) * w; arr[o + 2] = MID[2] + (a[2] - MID[2]) * w;
   }
   // Decode a packed surface. If it carries potentials, color every vertex on the range +-rangeAu.
+  function outward(pos, idx) {   // marching cubes wound these triangles inward; flip them so the near side is drawn and lit
+    var vol = 0;
+    for (var t = 0; t < idx.length; t += 3) {
+      var a = 3 * idx[t], b = 3 * idx[t + 1], c = 3 * idx[t + 2];
+      vol += pos[a] * (pos[b + 1] * pos[c + 2] - pos[b + 2] * pos[c + 1]) - pos[a + 1] * (pos[b] * pos[c + 2] - pos[b + 2] * pos[c]) + pos[a + 2] * (pos[b] * pos[c + 1] - pos[b + 1] * pos[c]);
+    }
+    if (vol < 0) for (var u = 0; u < idx.length; u += 3) { var x = idx[u + 1]; idx[u + 1] = idx[u + 2]; idx[u + 2] = x; }
+    return idx;
+  }
   function surface(s, rangeAu) {
     var q = bytes(s.p, Int16Array), pos = new Float32Array(q.length);
     for (var i = 0; i < q.length; i++) pos[i] = q[i] * 8 / 32767;
     var g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    g.setIndex(new THREE.BufferAttribute(bytes(s.i, s.w === 4 ? Uint32Array : Uint16Array), 1));
+    g.setIndex(new THREE.BufferAttribute(outward(pos, bytes(s.i, s.w === 4 ? Uint32Array : Uint16Array)), 1));
     g.computeVertexNormals();
     if (s.esp && rangeAu) {
       var v = bytes(s.esp, Int16Array), col = new Float32Array(v.length * 3);
