@@ -1,0 +1,84 @@
+{
+ "title": "Imines, Enamines, the Wolff–Kishner Reaction and Acetals",
+ "section": "19.8–19.10",
+ "chapter": "Chapter 19",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation",
+ "figureUrl": "../carbonyls/index.html",
+ "interests": [{"id": "book", "label": "Textbook examples"}, {"id": "sports", "label": "Sports"}, {"id": "music", "label": "Music"}, {"id": "food", "label": "Food"}, {"id": "gaming", "label": "Gaming"}, {"id": "health", "label": "Health & medicine"}, {"id": "racing", "label": "Cars & racing"}],
+ "parts": [
+  {"id": "p1", "short": "Imines", "title": "Amines: imines and enamines",
+   "text": {
+    "book": "<p>Primary amines, RNH<sub>2</sub>, add to aldehydes and ketones to give <b>imines</b>, R<sub>2</sub>C=NR. Secondary amines, R<sub>2</sub>NH, give <b>enamines</b>, R<sub>2</sub>N–CR=CR<sub>2</sub> (<i>ene</i> + <i>amine</i>). Imines are common in biological pathways, where they are called <b>Schiff bases</b>: the amino acid alanine is metabolized by reaction with pyridoxal phosphate (PLP), a derivative of vitamin B<sub>6</sub>.</p><p>The two reactions are closely related: in both, water is eliminated from the tetrahedral intermediate and a new C=Nu double bond forms. Imine formation is reversible and acid-catalyzed (Figure 19.9). The amine adds to the carbonyl group, a proton moves from N to O to give a neutral amino alcohol, or <b>carbinolamine</b>, the acid catalyst protonates the –OH, E1-like loss of water gives an iminium ion, and loss of H<sup>+</sup> from nitrogen gives the imine. With a secondary amine, the iminium ion has no N–H, so a proton is lost from the neighboring <i>α</i> carbon instead, giving the enamine.</p><p>Hydroxylamine and 2,4-dinitrophenylhydrazine give <i>oximes</i> and <i>2,4-DNPs</i>, often crystalline derivatives once used to purify and identify liquid aldehydes and ketones. Imine and enamine formation are slow at both high and low pH and fastest at weakly acidic pH: acetone and hydroxylamine react fastest at pH 4.5. Some acid is needed to protonate the carbinolamine –OH in the rate-limiting loss of water, but too much acid protonates the amine, which then can't add at all.</p>",
+    "plain": "<p><b>Primary amine (RNH₂) → imine</b> (C=N–R). <b>Secondary amine (R₂NH) → enamine</b> (N on a C=C).</p><p><b>Same path at first:</b> add → carbinolamine → lose water → iminium ion. Then: N–H available? Lose it (imine). No N–H? Lose an α C–H (enamine).</p><p><b>pH sweet spot ≈ 4.5:</b> enough acid to push out water, not so much that the amine is all protonated.</p>"},
+   "examples": {
+    "sports": "Your muscles break down amino acids such as alanine through Schiff bases with vitamin B₆.",
+    "music": "Imines and enamines are the same song with a different last bar: which proton leaves at the end.",
+    "food": "Browning of food (the Maillard reaction) begins with sugars and amino groups forming imines.",
+    "gaming": "pH 4.5 is the sweet spot: too much acid stuns the amine, too little and water won't leave.",
+    "health": "Pyridoxal phosphate, the active form of vitamin B₆, works by forming Schiff bases with amino acids.",
+    "racing": "Like a gear ratio, the pH has to be tuned: maximum rate at 4.5."},
+   "visual": [{"type": "steps", "id": "imine"}, {"type": "ph"}],
+   "check": {"q": "Why does a secondary amine give an enamine instead of an imine?", "options": [{"t": "the iminium ion has no N–H to lose", "ok": true, "fb": "Right. It loses an α C–H instead."}, {"t": "secondary amines can't add to C=O", "ok": false, "fb": "Not quite. They add just like primary amines."}, {"t": "enamines are always more stable", "ok": false, "fb": "Not quite. It's about which proton is available."}]}},
+  {"id": "p2", "short": "Wolff–Kishner", "title": "Hydrazine: the Wolff–Kishner reaction",
+   "text": {
+    "book": "<p>Treating an aldehyde or ketone with hydrazine, H<sub>2</sub>N–NH<sub>2</sub>, and KOH converts it into an alkane, R<sub>2</sub>C=O → R<sub>2</sub>CH<sub>2</sub>. This <b>Wolff–Kishner reaction</b> turns propiophenone into propylbenzene and cyclopropanecarbaldehyde into methylcyclopropane.</p><p>A <i>hydrazone</i>, R<sub>2</sub>C=N–NH<sub>2</sub>, forms first. Base removes a weakly acidic N–H proton; the hydrazone anion has an allylic resonance form with the negative charge on carbon, and reprotonation on carbon moves the double bond between the nitrogens. Loss of N<sub>2</sub> gas then gives a carbanion, which is protonated to the alkane.</p><p>The Wolff–Kishner reduction does the same job as catalytic hydrogenation of an acylbenzene to an alkylbenzene (Section 16.9), but it is more general: it works well with both alkyl and aryl ketones.</p>",
+    "plain": "<p><b>Wolff–Kishner:</b> C=O → CH₂ with H₂NNH₂ and KOH (heat).</p><p><b>How:</b> make a hydrazone, shuffle protons with base, lose N₂ gas (a great driving force), protonate the carbanion.</p><p>Works for alkyl and aryl ketones and for aldehydes.</p>"},
+   "examples": {
+    "sports": "Losing N₂ gas is the finishing move: once it bubbles away, there's no going back.",
+    "music": "The C=O disappears completely, like taking an instrument out of the arrangement.",
+    "food": "Removing a carbonyl group entirely is rare in food chemistry; Wolff–Kishner is a laboratory tool.",
+    "gaming": "Wolff–Kishner deletes the carbonyl and leaves a plain CH₂.",
+    "health": "Chemists use deoxygenations like this when building drug skeletons where a C=O was only needed temporarily.",
+    "racing": "Nitrogen gas leaving the flask drives the reaction forward, like exhaust leaving an engine."},
+   "visual": [],
+   "check": {"q": "Propiophenone + H₂NNH₂, KOH gives:", "options": [{"t": "propylbenzene", "ok": true, "fb": "Right. C=O becomes CH₂."}, {"t": "1-phenyl-1-propanol", "ok": false, "fb": "Not quite. That would be a reduction to an alcohol."}, {"t": "a hydrazone that stops there", "ok": false, "fb": "Not quite. Base and heat take it on, with loss of N₂."}]}},
+  {"id": "p3", "short": "Acetals", "title": "Alcohols: acetals, and protecting groups",
+   "text": {
+    "book": "<p>Aldehydes and ketones react reversibly with 2 equivalents of an alcohol and an acid catalyst to give <b>acetals</b>, R<sub>2</sub>C(OR′)<sub>2</sub>, often called ketals when made from ketones: cyclohexanone and methanol with HCl give the dimethyl acetal. Like water, alcohols are weak nucleophiles, but protonating the carbonyl makes it reactive enough. The first addition gives a <b>hemiacetal</b>, a hydroxy ether like the gem diol from water; equilibrium usually favors the carbonyl compound. With acid, the hemiacetal –OH is protonated, E1-like loss of water gives an oxonium ion, R<sub>2</sub>C=O<sup>+</sup>R, and a second alcohol adds; loss of a proton gives the acetal.</p><p>Every step is reversible. Removing water, often by distilling it off, drives the reaction forward; a large excess of aqueous acid drives it back to the carbonyl compound. That makes acetals useful <i>protecting groups</i>, just as trimethylsilyl ethers protect alcohols. Like other ethers, acetals are unaffected by bases, hydride reagents, Grignard reagents and catalytic hydrogenation, but acid cleaves them. To reduce only the ester of ethyl 4-oxopentanoate, protect the ketone as a cyclic acetal with ethylene glycol, reduce the ester with LiAlH<sub>4</sub>, and remove the acetal with aqueous acid. Acetals and hemiacetals are especially common in carbohydrates: glucose exists mainly as a cyclic hemiacetal.</p>",
+    "plain": "<p><b>Acetal:</b> C=O + 2 ROH (acid) ⇌ C(OR)₂ + H₂O. A hemiacetal (one OR, one OH) forms on the way.</p><p><b>Control it with water:</b> remove water → acetal; add lots of aqueous acid → back to C=O.</p><p><b>Protecting groups:</b> an acetal hides a ketone from LiAlH₄, Grignards and bases, then acid takes it off again.</p>"},
+   "examples": {
+    "sports": "A protecting group is like a mouthguard: on for the rough part (LiAlH₄), off afterwards (aqueous acid).",
+    "music": "Distilling off water is like holding the sustain pedal: it keeps the equilibrium moving forward.",
+    "food": "Glucose in your food exists mostly as a cyclic hemiacetal, not as an open-chain aldehyde.",
+    "gaming": "Acetal = a temporary shield that blocks hydride and Grignard attacks but breaks on acid.",
+    "health": "Sugar chemistry in the body is full of hemiacetals and acetals; the bonds linking sugars in starch are acetals.",
+    "racing": "Drive the equilibrium by removing water, the way a pit crew clears the track."},
+   "visual": [{"type": "rx", "id": "amine"}, {"type": "plan", "id": "protect"}, {"type": "drill", "kinds": ["rx:amine", "nit"], "title": "Practice: imines, enamines and acetals"}],
+   "check": {"q": "To turn an acetal back into a ketone, use:", "options": [{"t": "excess aqueous acid", "ok": true, "fb": "Right. Water and acid drive the equilibrium back."}, {"t": "LiAlH₄", "ok": false, "fb": "Not quite. Acetals are stable to hydride."}, {"t": "NaOH", "ok": false, "fb": "Not quite. Acetals are stable to base."}]}}
+ ],
+ "worked": {},
+ "quiz": [
+  {"q": "3-Pentanone + CH₃NH₂ (acid catalyst) gives:", "options": ["an imine", "an enamine", "an acetal", "an alkane"], "a": 0, "why": "Primary amine → imine.", "part": "p1"},
+  {"q": "The neutral amino alcohol intermediate in imine formation is a:", "options": ["carbinolamine", "hemiacetal", "hydrazone", "betaine"], "a": 0, "why": "Figure 19.9.", "part": "p1"},
+  {"q": "At very low pH, imine formation is slow because:", "options": ["the amine is protonated and can't add", "water can't leave", "the imine hydrolyzes instantly", "the carbonyl is deprotonated"], "a": 0, "why": "Too much acid.", "part": "p1"},
+  {"q": "Hydroxylamine + a ketone gives:", "options": ["an oxime", "an enamine", "a cyanohydrin", "an acetal"], "a": 0, "why": "Often crystalline.", "part": "p1"},
+  {"q": "The gas lost in the Wolff–Kishner reaction is:", "options": ["N₂", "CO₂", "H₂", "NH₃"], "a": 0, "why": "From the hydrazone.", "part": "p2"},
+  {"q": "The Wolff–Kishner reduction is more general than hydrogenation of acylbenzenes because:", "options": ["it works with alkyl and aryl ketones", "it is faster", "it uses no reagents", "it gives alcohols"], "a": 0, "why": "Section 19.9.", "part": "p2"},
+  {"q": "The first addition product of an alcohol to a ketone is a:", "options": ["hemiacetal", "acetal", "ether", "enol"], "a": 0, "why": "One OR and one OH.", "part": "p3"},
+  {"q": "Acetal formation is driven forward by:", "options": ["removing water", "adding water", "adding base", "cooling"], "a": 0, "why": "Le Châtelier.", "part": "p3"},
+  {"q": "To reduce only the ester of a keto ester, first:", "options": ["protect the ketone as an acetal", "oxidize the ester", "add NaOH", "add a Grignard reagent"], "a": 0, "why": "Then LiAlH₄, then H₃O⁺.", "part": "p3"}
+ ],
+ "slides": [
+  {"title": "Imines and enamines", "body": "RNH₂ → {{imine}} (C=NR); R₂NH → {{enamine}} (R₂N–C=C).", "say": "Same start, different last proton."},
+  {"title": "The mechanism", "body": "Add → {{carbinolamine}} → protonate OH → lose water → {{iminium|iminium ion}} ion → lose H⁺.", "say": "Figure 19.9."},
+  {"title": "pH", "body": "Fastest near pH {{4.5}}.", "say": "A compromise."},
+  {"title": "Wolff–Kishner", "body": "H₂NNH₂, KOH: C=O → {{CH₂|CH2}}, with loss of {{N₂|N2}}.", "say": "Through a hydrazone."},
+  {"title": "Acetals", "body": "C=O + 2 ROH, H⁺ ⇌ {{acetal}} + H₂O; first a {{hemiacetal}}.", "say": "All steps reversible."},
+  {"title": "Protecting groups", "body": "Acetals survive bases, {{hydride|hydrides}} and Grignards; {{acid}} removes them.", "say": "Hide the ketone, then reveal it."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "Imines and enamines look totally different. Why are they in the same section?"},
+  {"who": "T", "text": "Because the mechanism is the same until the very end. Amine adds, you get a carbinolamine, acid helps water leave, and you're at an iminium ion. A primary amine still has an N–H to lose, so you get the imine. A secondary amine doesn't, so a C–H next door goes instead: enamine."},
+  {"who": "S", "text": "Why pH 4.5?"},
+  {"who": "T", "text": "Water leaving needs acid. But too much acid protonates the amine, and then it can't attack. About pH 4.5 balances the two."},
+  {"who": "S", "text": "And the Wolff–Kishner?"},
+  {"who": "T", "text": "Hydrazine makes a hydrazone, then base shuffles protons and N₂ gas leaves. The C=O ends up as CH₂."},
+  {"who": "S", "text": "Why would I want an acetal?"},
+  {"who": "T", "text": "To hide a ketone or aldehyde. An acetal ignores hydride, Grignards and base. Do your chemistry elsewhere in the molecule, then aqueous acid gives the carbonyl back."}
+ ],
+ "mindmap": {"label": "N and O nucleophiles", "part": "p1", "children": [
+  {"label": "Amines", "part": "p1", "children": [{"label": "imines (RNH₂)", "part": "p1"}, {"label": "enamines (R₂NH)", "part": "p1"}, {"label": "pH 4.5", "part": "p1"}]},
+  {"label": "Hydrazine", "part": "p2", "children": [{"label": "Wolff–Kishner", "part": "p2"}]},
+  {"label": "Alcohols", "part": "p3", "children": [{"label": "hemiacetal, acetal", "part": "p3"}, {"label": "protecting groups", "part": "p3"}]}
+ ]}
+}

@@ -1,0 +1,82 @@
+{
+ "title": "Aldehydes and Ketones: Naming, Preparation and Oxidation",
+ "section": "19.1–19.3",
+ "chapter": "Chapter 19",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/19-1-naming-aldehydes-and-ketones",
+ "figureUrl": "../carbonyls/index.html",
+ "interests": [{"id": "book", "label": "Textbook examples"}, {"id": "sports", "label": "Sports"}, {"id": "music", "label": "Music"}, {"id": "food", "label": "Food"}, {"id": "gaming", "label": "Gaming"}, {"id": "health", "label": "Health & medicine"}, {"id": "racing", "label": "Cars & racing"}],
+ "parts": [
+  {"id": "p1", "short": "Names", "title": "Naming aldehydes and ketones",
+   "text": {
+    "book": "<p><b>Aldehydes</b> (RCHO) and <b>ketones</b> (R<sub>2</sub>CO) are among the most widely occurring compounds. The aldehyde pyridoxal phosphate is a coenzyme in many metabolic reactions, and the ketone hydrocortisone is a steroid hormone. Industry makes more than 50 million tons of formaldehyde a year, for insulation and the resins that bind particle board and plywood, and about 8 million tons of acetone, a solvent.</p><p>Aldehydes are named by replacing the -<i>e</i> of the alkane name with -<i>al</i>. The parent chain must contain the –CHO group, which is carbon 1: the longest chain of 2-ethyl-4-methylpentanal is a hexane, but that chain doesn't include the –CHO. When –CHO is attached to a ring, the ring name is followed by <i>carbaldehyde</i>, as in cyclohexanecarbaldehyde. A few common names are kept: formaldehyde, acetaldehyde, acrolein, crotonaldehyde and benzaldehyde (Table 19.1).</p><p>Ketones replace -<i>e</i> with -<i>one</i>. The parent chain is the longest one containing the ketone, numbered from the end nearer the carbonyl carbon (3-hexanone, or hexan-3-one by the newer rules). Acetone, acetophenone and benzophenone keep their common names. As a substituent, R–C=O is an <b>acyl group</b>: –COCH<sub>3</sub> is acetyl, –CHO formyl, –COC<sub>6</sub>H<sub>5</sub> benzoyl. When the C=O oxygen is a substituent on another parent, the prefix <i>oxo</i>- is used, as in 3-oxohexanal.</p>",
+    "plain": "<p><b>Aldehydes:</b> -<i>al</i>; the CHO carbon is always C1 and must be in the parent chain. On a ring: -<i>carbaldehyde</i>.</p><p><b>Ketones:</b> -<i>one</i>; number from the end nearer the C=O.</p><p><b>Keep these common names:</b> formaldehyde, acetaldehyde, benzaldehyde, acetone, acetophenone, benzophenone.</p><p><b>As substituents:</b> acyl groups (acetyl, formyl, benzoyl), or <i>oxo</i>- for a C=O on another parent.</p>"},
+   "examples": {
+    "sports": "Hydrocortisone, a ketone steroid hormone, helps regulate the body's use of fat, protein and carbohydrate during hard training.",
+    "music": "The fragrance of roses, often used to describe a beautiful melody, comes partly from the ketone β-damascenone.",
+    "food": "Benzaldehyde is the smell of almonds and cherries; cinnamaldehyde is cinnamon.",
+    "gaming": "The CHO carbon is player one: it is always C1 and must be in the parent chain.",
+    "health": "Pyridoxal phosphate, the active form of vitamin B₆, is an aldehyde coenzyme.",
+    "racing": "Acetone is a common shop solvent for degreasing metal parts."},
+   "visual": [{"type": "names", "id": "ald"}, {"type": "figure", "view": "maps", "caption": "Computed (B3LYP/6-31+G*): formaldehyde, acetaldehyde, acetone and benzaldehyde on one color scale. The carbonyl oxygen is the red, electron-rich end of each."}],
+   "check": {"q": "The name of CH₃CH₂CH₂COCH₂CH₃ is:", "options": [{"t": "3-hexanone", "ok": true, "fb": "Right. Number from the end nearer the C=O."}, {"t": "4-hexanone", "ok": false, "fb": "Not quite. Number from the end nearer the carbonyl."}, {"t": "hexanal", "ok": false, "fb": "Not quite. The C=O is inside the chain: a ketone."}]}},
+  {"id": "p2", "short": "Preparation", "title": "Preparing aldehydes and ketones",
+   "text": {
+    "book": "<p>Perhaps the best way to make an aldehyde is to oxidize a primary alcohol, usually with the Dess–Martin periodinane in dichloromethane at room temperature: geraniol gives geranial (84%). Certain carboxylic acid derivatives can also be <i>partially</i> reduced to aldehydes. Diisobutylaluminum hydride (DIBAH) reduces an ester to an aldehyde at −78 °C in toluene (Section 21.6): methyl dodecanoate gives dodecanal (88%).</p><p>Ketones are made in much the same ways. Secondary alcohols are oxidized by a variety of reagents, chosen by scale, cost and the alcohol's sensitivity to acid or base; the Dess–Martin periodinane is common, and chromic acid was often used in older work. Ozonolysis of an alkene with a disubstituted carbon gives a ketone, and Friedel–Crafts acylation of an aromatic ring with an acid chloride and AlCl<sub>3</sub> gives an aryl ketone: benzene and acetyl chloride give acetophenone (95%). Acid chlorides also react with lithium diorganocopper reagents to give ketones (Section 21.4): hexanoyl chloride and (CH<sub>3</sub>)<sub>2</sub>CuLi give 2-heptanone (81%).</p>",
+    "plain": "<p><b>Aldehydes:</b> oxidize a primary alcohol (Dess–Martin), or partly reduce an ester (DIBAH, −78 °C).</p><p><b>Ketones:</b> oxidize a secondary alcohol; ozonolysis of a disubstituted alkene carbon; Friedel–Crafts acylation; or an acid chloride + R₂CuLi.</p>"},
+   "examples": {
+    "sports": "Choosing an oxidant is like choosing training intensity: Dess–Martin stops at the aldehyde, while harsher reagents go on to the acid.",
+    "music": "DIBAH at −78 °C is a fermata: hold the reaction still so it stops at the aldehyde.",
+    "food": "Geranial, made from geraniol in the textbook's example, is one of the lemony-smelling compounds in lemongrass.",
+    "gaming": "Four ketone recipes, each with its own required ingredient: an alcohol, an alkene, an arene or an acid chloride.",
+    "health": "Many drug syntheses rely on Friedel–Crafts acylation to attach an aryl ketone.",
+    "racing": "Dry-ice temperature, −78 °C, is cold enough to stop DIBAH from over-reducing; precise control, like a tuned engine."},
+   "visual": [{"type": "rx", "id": "prep"}],
+   "check": {"q": "Which reagent oxidizes a primary alcohol to an aldehyde without going on to the acid?", "options": [{"t": "Dess–Martin periodinane", "ok": true, "fb": "Right. It stops at the aldehyde."}, {"t": "hot KMnO₄", "ok": false, "fb": "Not quite. That would oxidize on to the acid."}, {"t": "NaBH₄", "ok": false, "fb": "Not quite. That's a reducing agent."}]}},
+  {"id": "p3", "short": "Oxidation", "title": "Oxidation of aldehydes and ketones",
+   "text": {
+    "book": "<p>Aldehydes are easily oxidized to carboxylic acids, but ketones are generally inert toward oxidation. The difference is structural: an aldehyde has a –CHO hydrogen that can be removed during oxidation, and a ketone does not. Many oxidizing agents, including alkaline KMnO<sub>4</sub> and hot HNO<sub>3</sub>, convert aldehydes to acids, rapidly at room temperature; CrO<sub>3</sub> in aqueous acid converts hexanal to hexanoic acid (85%).</p><p>Aldehyde oxidations go through intermediate 1,1-diols, or <i>hydrates</i>, formed by reversible nucleophilic addition of water to the carbonyl group. Even though only a little hydrate is present at equilibrium, it reacts like any primary or secondary alcohol and is oxidized.</p><p>Ketones resist most oxidizing agents, but hot alkaline KMnO<sub>4</sub> slowly cleaves the C–C bond next to the carbonyl: cyclohexanone gives hexanedioic acid (79%). The reaction is seldom used.</p>",
+    "plain": "<p><b>Aldehyde → carboxylic acid:</b> easy, with almost any oxidant, because of the –CHO hydrogen. It goes through the hydrate.</p><p><b>Ketones:</b> no H on the C=O carbon, so they mostly don't react. Only harsh hot KMnO₄ breaks them apart.</p>"},
+   "examples": {
+    "sports": "An aldehyde is like an unguarded player: the –CHO hydrogen is easy to steal. A ketone has no such opening.",
+    "music": "Oxidation plays one extra note on an aldehyde (adds an O) but skips the ketone entirely.",
+    "food": "Old cooking oil and stale beer taste off partly because aldehydes form and oxidize further in air.",
+    "gaming": "Ketones have high oxidation resistance; only the hot KMnO₄ boss can break them.",
+    "health": "In the body, aldehyde dehydrogenases oxidize aldehydes such as acetaldehyde to acids.",
+    "racing": "Acetone survives as a solvent around oxidizers that would destroy an aldehyde."},
+   "visual": [{"type": "rx", "id": "ox"}, {"type": "drill", "kinds": ["rx:prep", "rx:ox", "ald1"], "title": "Practice: naming, preparing and oxidizing"}],
+   "check": {"q": "Why are aldehydes easily oxidized but ketones are not?", "options": [{"t": "aldehydes have a hydrogen on the carbonyl carbon", "ok": true, "fb": "Right. It can be removed during oxidation."}, {"t": "ketones have no lone pairs", "ok": false, "fb": "Not quite. Both have lone pairs on oxygen."}, {"t": "aldehydes are more stable", "ok": false, "fb": "Not quite. It's about the C–H bond on the carbonyl carbon."}]}}
+ ],
+ "worked": {},
+ "quiz": [
+  {"q": "In 2-ethyl-4-methylpentanal, why is the parent a pentane and not a hexane?", "options": ["the parent chain must contain the –CHO group", "hexanes can't be aldehydes", "ethyl groups are never part of the parent", "it's an old naming rule"], "a": 0, "why": "The longest chain without the CHO isn't the parent.", "part": "p1"},
+  {"q": "The systematic name of acrolein is:", "options": ["propenal", "propanal", "2-butenal", "ethanal"], "a": 0, "why": "Table 19.1.", "part": "p1"},
+  {"q": "–COC₆H₅ as a substituent is called:", "options": ["benzoyl", "benzyl", "phenyl", "acetyl"], "a": 0, "why": "An acyl group.", "part": "p1"},
+  {"q": "Methyl dodecanoate + DIBAH at −78 °C, then H₃O⁺, gives:", "options": ["dodecanal", "1-dodecanol", "dodecanoic acid", "dodecane"], "a": 0, "why": "Partial reduction (88%).", "part": "p2"},
+  {"q": "Benzene + acetyl chloride + AlCl₃ gives:", "options": ["acetophenone", "benzaldehyde", "ethylbenzene", "benzoic acid"], "a": 0, "why": "Friedel–Crafts acylation (95%).", "part": "p2"},
+  {"q": "An acid chloride + (CH₃)₂CuLi gives a:", "options": ["methyl ketone", "tertiary alcohol", "carboxylic acid", "alkane"], "a": 0, "why": "Hexanoyl chloride gives 2-heptanone (81%).", "part": "p2"},
+  {"q": "Hexanal + CrO₃, H₃O⁺ gives:", "options": ["hexanoic acid", "1-hexanol", "hexane", "no reaction"], "a": 0, "why": "85%.", "part": "p3"},
+  {"q": "Aldehyde oxidation goes through:", "options": ["the hydrate", "an enol", "a carbocation", "an ester"], "a": 0, "why": "The hydrate is oxidized like an alcohol.", "part": "p3"},
+  {"q": "Cyclohexanone + hot alkaline KMnO₄, then H₃O⁺, gives:", "options": ["hexanedioic acid", "cyclohexanol", "no reaction", "cyclohexene"], "a": 0, "why": "C–C cleavage next to the C=O (79%).", "part": "p3"}
+ ],
+ "slides": [
+  {"title": "Naming aldehydes", "body": "-{{al}} ending; the CHO carbon is {{C1}}; on a ring, -{{carbaldehyde}}.", "say": "The CHO carbon leads."},
+  {"title": "Naming ketones", "body": "-{{one}} ending; number from the end {{nearer|closer}} the C=O.", "say": "Acetone, acetophenone, benzophenone keep their names."},
+  {"title": "Acyl groups", "body": "–COCH₃ {{acetyl}}, –CHO {{formyl}}, –COC₆H₅ {{benzoyl}}.", "say": "R–C=O as a substituent."},
+  {"title": "Making aldehydes", "body": "Primary alcohol + {{Dess–Martin|Dess-Martin}}; ester + {{DIBAH}} at −78 °C.", "say": "Stop at the aldehyde."},
+  {"title": "Making ketones", "body": "Secondary alcohol oxidation, ozonolysis, Friedel–Crafts {{acylation}}, RCOCl + {{R₂CuLi|R2CuLi}}.", "say": "Four routes."},
+  {"title": "Oxidation", "body": "Aldehydes → {{carboxylic acids|acids}}; ketones are {{inert}} to most oxidants.", "say": "The CHO hydrogen makes the difference."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "How do I tell an aldehyde name from a ketone name?"},
+  {"who": "T", "text": "Aldehydes end in -al and the CHO carbon is always carbon 1. Ketones end in -one, with a number for where the C=O sits in the chain."},
+  {"who": "S", "text": "And making them?"},
+  {"who": "T", "text": "Oxidize alcohols: primary gives an aldehyde with Dess–Martin, secondary gives a ketone. You can also partly reduce an ester with DIBAH at minus 78, or do Friedel–Crafts acylation, or add a Gilman reagent to an acid chloride for a ketone."},
+  {"who": "S", "text": "Why do aldehydes oxidize so easily?"},
+  {"who": "T", "text": "They have a hydrogen on the carbonyl carbon. Water adds to make a little hydrate, and that hydrate oxidizes like an alcohol. Ketones have no such hydrogen, so most oxidants leave them alone."}
+ ],
+ "mindmap": {"label": "Aldehydes and ketones", "part": "p1", "children": [
+  {"label": "Names", "part": "p1", "children": [{"label": "-al, -carbaldehyde", "part": "p1"}, {"label": "-one", "part": "p1"}, {"label": "acyl, oxo", "part": "p1"}]},
+  {"label": "Preparation", "part": "p2", "children": [{"label": "oxidize alcohols", "part": "p2"}, {"label": "DIBAH on esters", "part": "p2"}, {"label": "Friedel–Crafts, R₂CuLi", "part": "p2"}]},
+  {"label": "Oxidation", "part": "p3", "children": [{"label": "aldehyde → acid", "part": "p3"}, {"label": "ketones resist", "part": "p3"}]}
+ ]}
+}

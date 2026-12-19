@@ -1,0 +1,116 @@
+{
+ "title": "The Wittig Reaction, Biological Reductions, Conjugate Addition and Spectroscopy",
+ "section": "19.11–19.14",
+ "chapter": "Chapter 19",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/19-11-nucleophilic-addition-of-phosphorus-ylides-the-wittig-reaction",
+ "figureUrl": "../carbonyls/index.html",
+ "interests": [{"id": "book", "label": "Textbook examples"}, {"id": "sports", "label": "Sports"}, {"id": "music", "label": "Music"}, {"id": "food", "label": "Food"}, {"id": "gaming", "label": "Gaming"}, {"id": "health", "label": "Health & medicine"}, {"id": "racing", "label": "Cars & racing"}],
+ "parts": [
+  {"id": "p1", "short": "Wittig", "title": "Phosphorus ylides: the Wittig reaction",
+   "text": {
+    "book": "<p>The <b>Wittig reaction</b>, named for Georg Wittig (Nobel Prize, 1979), converts aldehydes and ketones into alkenes. A triphenylphosphorus <i>ylide</i>, R<sub>2</sub>C<sup>−</sup>–P<sup>+</sup>Ph<sub>3</sub> (also called a <b>phosphorane</b> and written R<sub>2</sub>C=PPh<sub>3</sub>), adds to the carbonyl compound to give a four-membered <i>oxaphosphetane</i>, which falls apart to the alkene and triphenylphosphine oxide, O=PPh<sub>3</sub>. In effect, the carbonyl oxygen and the ylide's R<sub>2</sub>C= swap places. (An ylide is a neutral, dipolar compound with adjacent positive and negative charges.) The first step may be a one-step cycloaddition or a nucleophilic addition to a dipolar <i>betaine</i> that then closes the ring.</p><p>Ylides are made by S<sub>N</sub>2 reaction of a primary (or some secondary) alkyl halide with triphenylphosphine, then a strong base such as butyllithium, which removes the weakly acidic hydrogen next to the positive phosphorus. The reaction is very general, though tetrasubstituted alkenes can't be made this way because of steric hindrance.</p><p>Its real value is that it gives one pure alkene of predictable structure: the C=C is always exactly where the C=O was, with no other isomers except <i>E</i>/<i>Z</i>. Cyclohexanone and methylenetriphenylphosphorane give only methylenecyclohexane, while methylmagnesium bromide and then dehydration with POCl<sub>3</sub> give a roughly 9 : 1 mixture favoring 1-methylcyclohexene. BASF makes vitamin A with a Wittig reaction between a 15-carbon ylide and a 5-carbon aldehyde.</p>",
+    "plain": "<p><b>Wittig:</b> C=O + Ph₃P=CR₂ → C=CR₂ + Ph₃P=O. The O and the CR₂ trade places.</p><p><b>Make the ylide:</b> Ph₃P + RCH₂X (S<sub>N</sub>2) → phosphonium salt → BuLi → ylide.</p><p><b>Why use it?</b> The new C=C lands exactly where the C=O was: one alkene, no mixtures. (Not for tetrasubstituted alkenes.)</p>"},
+   "examples": {
+    "sports": "The Wittig reaction is a clean substitution play: the oxygen goes off and the CR₂ comes on in exactly the same spot.",
+    "music": "Wittig gives one clear note (a single alkene); Grignard plus dehydration gives a chord (a 9 : 1 mixture).",
+    "food": "Vitamin A, added to many foods, is made industrially by a Wittig reaction.",
+    "gaming": "Swap the item in slot C=O for C=CR₂, with no random drops.",
+    "health": "Wittig reactions are widely used in drug manufacture.",
+    "racing": "Precision placement: the double bond goes exactly where you put the C=O."},
+   "visual": [{"type": "rx", "id": "wittig"}, {"type": "plan", "id": "alkene"}],
+   "check": {"q": "To make 3-ethyl-2-pentene by a Wittig reaction you could use:", "options": [{"t": "3-pentanone + Ph₃P=CHCH₃", "ok": true, "fb": "Right. The disubstituted alkene carbon comes from the ketone."}, {"t": "acetaldehyde + a tetrasubstituted ylide", "ok": false, "fb": "Not quite. Ylides are usually primary, made from primary halides."}, {"t": "3-pentanol + Ph₃P", "ok": false, "fb": "Not quite. You need a carbonyl compound and an ylide."}]}},
+  {"id": "p2", "short": "Biological reductions", "title": "Biological reductions",
+   "text": {
+    "book": "<p>As a rule, nucleophilic addition is characteristic of aldehydes and ketones, not of carboxylic acid derivatives. A derivative's tetrahedral intermediate can expel an electronegative leaving group (–Br, –Cl, –OR, –NR<sub>2</sub>), giving net nucleophilic acyl substitution; an aldehyde's or ketone's intermediate has only alkyl groups or hydrogens and usually can't.</p><p>One exception is the <b>Cannizzaro reaction</b>. Hydroxide adds to an aldehyde, and the tetrahedral intermediate expels hydride ion, which adds to a second aldehyde. One molecule is oxidized and the other reduced: benzaldehyde heated with aqueous NaOH gives benzoic acid and benzyl alcohol.</p><p>The Cannizzaro reaction is rarely used today, but it is a simple laboratory analogy for how carbonyl groups are reduced in living organisms. In nature an important reducing agent is NADH, reduced nicotinamide adenine dinucleotide. A lone pair on one of its nitrogens pushes out H<sup>−</sup>, which adds to the carbonyl group of another molecule: pyruvate is reduced this way to (<i>S</i>)-lactate.</p>",
+    "plain": "<p><b>Rule:</b> aldehydes and ketones add nucleophiles; acid derivatives substitute them (they have a leaving group).</p><p><b>Exception: Cannizzaro.</b> OH⁻ adds to one aldehyde, which hands H⁻ to another: one acid + one alcohol.</p><p><b>In your cells:</b> NADH hands H⁻ to a C=O the same way (pyruvate → (S)-lactate).</p>"},
+   "examples": {
+    "sports": "Pyruvate → lactate by NADH is the reaction that builds up lactate in hard-working muscles.",
+    "music": "In the Cannizzaro reaction one aldehyde leads and the other follows: one is oxidized while its partner is reduced.",
+    "food": "Fermentation and lactic-acid foods such as yogurt rely on NADH reducing pyruvate.",
+    "gaming": "NADH is a hydride dispenser that cells reload by metabolism.",
+    "health": "Lactate dehydrogenase, which runs the pyruvate-to-lactate reduction, is measured in blood tests as a marker of tissue damage.",
+    "racing": "When muscles run short of oxygen in a hard sprint, NADH reduces pyruvate to lactate so energy production can continue."},
+   "visual": [],
+   "check": {"q": "In the Cannizzaro reaction, what acts as the leaving group?", "options": [{"t": "hydride ion", "ok": true, "fb": "Right. It transfers to a second aldehyde."}, {"t": "hydroxide ion", "ok": false, "fb": "Not quite. Hydroxide is the nucleophile."}, {"t": "water", "ok": false, "fb": "Not quite."}]}},
+  {"id": "p3", "short": "Conjugate addition", "title": "Conjugate addition to α,β-unsaturated aldehydes and ketones",
+   "text": {
+    "book": "<p>So far every addition has been directly to the carbonyl group: a <b>1,2-addition</b>. In a <b>conjugate</b> or <b>1,4-addition</b>, the nucleophile adds instead to the C=C of an <i>α</i>,<i>β</i>-unsaturated aldehyde or ketone. (The carbon next to the carbonyl is <i>α</i>, the next one <i>β</i>.) The nucleophile bonds to the <i>β</i> carbon, giving a resonance-stabilized enolate ion that is protonated on the <i>α</i> carbon. The electronegative oxygen withdraws electrons from the <i>β</i> carbon, making it more electrophilic than an ordinary alkene carbon; without the carbonyl group, no reaction would occur.</p><p>Primary and secondary amines add to give <i>β</i>-amino ketones rather than imines: both additions happen quickly, but because they are reversible, the more stable conjugate product wins (thermodynamic control). Water adds reversibly too, though the equilibrium usually favors the unsaturated compound; in the citric acid cycle, <i>cis</i>-aconitate becomes isocitrate by conjugate addition of water.</p><p>Alkyl groups are added to the <i>β</i> carbon of <i>α</i>,<i>β</i>-unsaturated ketones (not aldehydes) with lithium diorganocopper (Gilman) reagents, R<sub>2</sub>CuLi, made from 2 equivalents of RLi and CuI. Primary, secondary and tertiary alkyl, aryl and alkenyl groups work; alkynyl groups react poorly. Grignard reagents and organolithiums, by contrast, add directly to the C=O.</p>",
+    "plain": "<p><b>1,2 vs. 1,4:</b> attack the C=O carbon (1,2) or the β carbon of a C=C–C=O (1,4, conjugate).</p><p><b>Who goes 1,4?</b> Amines (the more stable product wins), water (in cells), and Gilman reagents R₂CuLi.</p><p><b>Who goes 1,2?</b> Grignard reagents and RLi.</p>"},
+   "examples": {
+    "sports": "Conjugate addition is a pass to the far post: the nucleophile skips the C=O and hits the β carbon.",
+    "music": "The C=O and C=C are in harmony (conjugated), so a note played at one end is heard at the other.",
+    "food": "Your cells run a conjugate addition of water in every turn of the citric acid cycle (cis-aconitate to isocitrate).",
+    "gaming": "Gilman reagents have a special ability: they always target the β carbon. Grignards hit the carbonyl.",
+    "health": "Many drugs and toxins react with proteins by conjugate addition of a thiol to an α,β-unsaturated carbonyl group.",
+    "racing": "Choose your reagent like a line through a chicane: R₂CuLi takes the 1,4 line, RMgX the 1,2 line."},
+   "visual": [{"type": "figure", "view": "acro", "caption": "Computed (B3LYP/6-31+G*): propenal, an α,β-unsaturated aldehyde. The table gives the partial charges on the carbonyl, α and β carbons; compare the β carbon with an ordinary alkene carbon."}, {"type": "rx", "id": "conj"}],
+   "check": {"q": "2-Cyclohexenone + (CH₃)₂CuLi, then H₃O⁺, gives:", "options": [{"t": "3-methylcyclohexanone", "ok": true, "fb": "Right. 1,4-addition at the β carbon."}, {"t": "1-methyl-2-cyclohexen-1-ol", "ok": false, "fb": "Not quite. That's the Grignard (1,2) product."}, {"t": "2-methylcyclohexanone", "ok": false, "fb": "Not quite. The methyl goes to the β carbon."}]}},
+  {"id": "p4", "short": "Spectroscopy", "title": "Spectroscopy of aldehydes and ketones",
+   "text": {
+    "book": "<p>Aldehydes and ketones show a strong C=O absorption between 1660 and 1770 cm<sup>−1</sup>. Aldehydes also show two characteristic C–H absorptions, at 2700–2760 and 2800–2860 cm<sup>−1</sup>, which tell them apart from ketones; the lower one is almost always visible. The exact C=O position is diagnostic (Table 19.2): saturated aldehydes near 1730 cm<sup>−1</sup>, aromatic and conjugated aldehydes about 25 cm<sup>−1</sup> lower (1705); saturated ketones and cyclohexanone near 1715, conjugated and aromatic ketones about 30 cm<sup>−1</sup> lower (1685–1690). Ring strain raises the value: cyclopentanone 1750, cyclobutanone 1785 cm<sup>−1</sup>.</p><p>Aldehyde protons absorb near 10 <i>δ</i> in <sup>1</sup>H NMR, where nothing else absorbs, and couple to neighboring protons with <i>J</i> ≈ 3 Hz: acetaldehyde's CHO is a quartet at 9.79 <i>δ</i>. Hydrogens next to a carbonyl absorb near 2.0–2.3 <i>δ</i>, and methyl ketones always show a sharp three-proton singlet near 2.1 <i>δ</i>. Carbonyl carbons absorb at 190–215 <i>δ</i> in <sup>13</sup>C NMR: 200–215 for saturated, 190–200 for aromatic and <i>α</i>,<i>β</i>-unsaturated.</p><p>In mass spectrometry, aliphatic aldehydes and ketones with a <i>γ</i> hydrogen undergo the <b>McLafferty rearrangement</b>: the <i>γ</i> hydrogen moves to the carbonyl oxygen, the <i>α</i>–<i>β</i> bond breaks, and a neutral alkene is lost. They also undergo <i>α</i> cleavage, giving a resonance-stabilized acyl cation. 5-Methyl-2-hexanone (M<sup>+</sup> = 114, very small) shows a McLafferty peak at <i>m/z</i> = 58 and an <i>α</i>-cleavage peak at <i>m/z</i> = 43.</p>",
+    "plain": "<p><b>IR:</b> C=O 1660–1770 cm⁻¹. Aldehydes add two C–H bands near 2720 and 2820. Conjugation lowers the C=O; small rings raise it.</p><p><b>¹H NMR:</b> CHO near 10 δ; H next to C=O near 2.0–2.3 δ.</p><p><b>¹³C NMR:</b> C=O at 190–215 δ.</p><p><b>MS:</b> McLafferty rearrangement and α cleavage.</p>"},
+   "examples": {
+    "sports": "An IR C=O band is like a jersey number: 1730 says aldehyde, 1750 says cyclopentanone.",
+    "music": "Conjugation lowers the C=O frequency, like lengthening a string lowers its pitch.",
+    "food": "Food chemists spot aldehyde off-flavors by their distinctive signals near 10 δ.",
+    "gaming": "The 10 δ region is a private room: only aldehyde protons go there.",
+    "health": "Clinical labs use mass spectrometry, including fragmentations like the McLafferty rearrangement, to identify small molecules.",
+    "racing": "Ketone C=O bands are so consistent from one compound to another that IR identifies the carbonyl type quickly."},
+   "visual": [{"type": "ir", "id": "co"}, {"type": "nmr", "id": "ald"}],
+   "check": {"q": "An unknown shows a strong IR band at 1730 cm⁻¹ and weaker bands near 2720 and 2820 cm⁻¹. It is most likely:", "options": [{"t": "a saturated aldehyde", "ok": true, "fb": "Right."}, {"t": "a cyclopentanone", "ok": false, "fb": "Not quite. That's 1750, with no aldehyde C–H bands."}, {"t": "an aromatic ketone", "ok": false, "fb": "Not quite. That's about 1690."}]}},
+  {"id": "p5", "short": "Enantioselective", "title": "Chemistry Matters: enantioselective synthesis",
+   "text": {
+    "book": "<p>When a chiral product forms from achiral reagents, it is racemic: epoxidation of geraniol with <i>m</i>-chloroperoxybenzoic acid gives equal amounts of the (2<i>S</i>,3<i>S</i>) and (2<i>R</i>,3<i>R</i>) epoxides. Usually only one enantiomer of a drug has the desired effect, and the other may be inactive or even dangerous, so <i>enantioselective</i> methods that give one enantiomer are important; the 2001 Nobel Prize in Chemistry went to three pioneers, William S. Knowles, K. Barry Sharpless and Ryoji Noyori.</p><p>The most efficient methods use chiral catalysts that hold a substrate in an unsymmetrical environment, as enzymes do, so one face reacts more easily. (Like a coffee mug: achiral by itself, but chiral once you hold it by the handle.) In the <b>Sharpless epoxidation</b>, an allylic alcohol such as geraniol reacts with <i>tert</i>-butyl hydroperoxide, titanium tetraisopropoxide and diethyl tartrate (DET). With (<i>R</i>,<i>R</i>) tartrate, geraniol gives its 2<i>S</i>,3<i>S</i> epoxide with 98% selectivity, an <i>enantiomeric excess</i> of 96%: 4% of the product is racemic and the other 96% is the one enantiomer. (<i>S</i>,<i>S</i>) tartrate gives the 2<i>R</i>,3<i>R</i> epoxide. The tartaric acid comes from the deposits at the bottom of wine vats.</p>",
+    "plain": "<p><b>Achiral reagents → racemic products</b> (50 : 50).</p><p><b>Chiral catalyst → mostly one enantiomer.</b> Sharpless epoxidation: Ti(O-iPr)₄ + diethyl tartrate + tert-butyl hydroperoxide. (R,R)-DET gives geraniol's 2S,3S epoxide, 98 : 2, an enantiomeric excess of 96%.</p>"},
+   "examples": {
+    "sports": "A chiral catalyst is like a left-handed glove: it only fits one way, so only one product forms.",
+    "music": "Enantiomers are like mirror-image melodies; a chiral catalyst plays only one of them.",
+    "food": "The tartaric acid behind the Sharpless reaction comes from wine-vat deposits.",
+    "gaming": "Enantiomeric excess 96% means 98 : 2 drops in favor of the item you want.",
+    "health": "Often only one enantiomer of a drug works, and the other may be inactive or harmful.",
+    "racing": "Holding the mug by the handle (the chiral catalyst) decides which side faces you."},
+   "visual": [{"type": "drill", "kinds": ["rx:wittig", "rx:conj", "more"], "title": "Practice: Wittig, conjugate addition and spectroscopy"}],
+   "check": {"q": "A product that is 98% one enantiomer and 2% the other has an enantiomeric excess of:", "options": [{"t": "96%", "ok": true, "fb": "Right. 98 − 2 = 96."}, {"t": "98%", "ok": false, "fb": "Not quite. Subtract the minor enantiomer."}, {"t": "49%", "ok": false, "fb": "Not quite."}]}}
+ ],
+ "worked": {},
+ "quiz": [
+  {"q": "The by-product of a Wittig reaction is:", "options": ["triphenylphosphine oxide", "water", "N₂", "HBr"], "a": 0, "why": "O=PPh₃.", "part": "p1"},
+  {"q": "Ylides are made by S<sub>N</sub>2 of Ph₃P with an alkyl halide followed by:", "options": ["a strong base such as BuLi", "H₃O⁺", "LiAlH₄", "heat alone"], "a": 0, "why": "The C–H next to P⁺ is weakly acidic.", "part": "p1"},
+  {"q": "Cyclohexanone + CH₃MgBr, then POCl₃, gives mainly:", "options": ["1-methylcyclohexene", "methylenecyclohexane", "cyclohexanol", "methylcyclohexane"], "a": 0, "why": "About 9 : 1.", "part": "p1"},
+  {"q": "Benzaldehyde heated with aqueous NaOH gives:", "options": ["benzoic acid + benzyl alcohol", "benzene + formate", "mandelic acid", "no reaction"], "a": 0, "why": "The Cannizzaro reaction.", "part": "p2"},
+  {"q": "NADH reduces pyruvate to:", "options": ["(S)-lactate", "(R)-lactate", "acetaldehyde", "acetyl CoA"], "a": 0, "why": "Hydride transfer to the ketone.", "part": "p2"},
+  {"q": "In conjugate addition the nucleophile bonds to the:", "options": ["β carbon", "carbonyl carbon", "α carbon", "oxygen"], "a": 0, "why": "Then the enolate is protonated on the α carbon.", "part": "p3"},
+  {"q": "Amines add to α,β-unsaturated ketones mainly 1,4 because:", "options": ["the reactions are reversible and the conjugate product is more stable", "1,2-addition is impossible", "amines are too bulky", "the imine is more stable"], "a": 0, "why": "Thermodynamic control.", "part": "p3"},
+  {"q": "Which reagent gives 1,2-addition to 2-cyclohexenone?", "options": ["CH₃MgBr", "(CH₃)₂CuLi", "CH₃NH₂", "none"], "a": 0, "why": "Grignard and organolithium reagents add to the C=O.", "part": "p3"},
+  {"q": "Cyclobutanone's C=O absorbs near:", "options": ["1785 cm⁻¹", "1715 cm⁻¹", "1690 cm⁻¹", "1650 cm⁻¹"], "a": 0, "why": "Ring strain raises it.", "part": "p4"},
+  {"q": "Acetaldehyde's CHO proton is a quartet at:", "options": ["9.79 δ", "2.20 δ", "5.0 δ", "7.3 δ"], "a": 0, "why": "Split by the CH₃.", "part": "p4"},
+  {"q": "In 5-methyl-2-hexanone's mass spectrum, the McLafferty peak is at m/z:", "options": ["58", "43", "114", "71"], "a": 0, "why": "Loss of 2-methylpropene.", "part": "p4"},
+  {"q": "The 2001 Nobel Prize for enantioselective synthesis went to Knowles, Noyori and:", "options": ["Sharpless", "Wittig", "Grignard", "Pedersen"], "a": 0, "why": "K. Barry Sharpless.", "part": "p5"}
+ ],
+ "slides": [
+  {"title": "Wittig reaction", "body": "C=O + Ph₃P=CR₂ → {{C=CR₂}} + Ph₃P=O, through an {{oxaphosphetane}}.", "say": "The C=C goes exactly where the C=O was."},
+  {"title": "Ylides", "body": "Ph₃P + RCH₂X → phosphonium salt; + {{BuLi}} → ylide.", "say": "Primary halides work best."},
+  {"title": "Cannizzaro", "body": "OH⁻ adds; the intermediate expels {{hydride|H⁻}} to a second aldehyde.", "say": "A model for NADH."},
+  {"title": "Conjugate addition", "body": "Nu: adds to the {{β|beta}} carbon; R₂CuLi does 1,4, RMgX does {{1,2}}.", "say": "α,β-Unsaturated carbonyls."},
+  {"title": "IR", "body": "C=O 1660–1770; aldehyde C–H at about {{2720}} and 2820 cm⁻¹.", "say": "Conjugation lowers, strain raises."},
+  {"title": "NMR and MS", "body": "CHO near {{10}} δ; C=O carbon 190–215 δ; {{McLafferty}} rearrangement.", "say": "Unmistakable signals."},
+  {"title": "Sharpless epoxidation", "body": "(R,R)-DET: 98 : 2, enantiomeric excess {{96%|96}}.", "say": "A chiral catalyst picks one face."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "Why not just make alkenes by adding a Grignard and dehydrating?"},
+  {"who": "T", "text": "Because dehydration gives mixtures. Cyclohexanone with methylmagnesium bromide and then POCl₃ gives about 9 to 1 the wrong alkene. A Wittig reaction swaps the oxygen for the CH₂ right where it was: one product."},
+  {"who": "S", "text": "How do cells reduce a ketone? They don't have NaBH₄."},
+  {"who": "T", "text": "They use NADH as the hydride donor. A nitrogen lone pair pushes out hydride onto the C=O, much like the Cannizzaro reaction, where an alkoxide pushes hydride onto a second aldehyde."},
+  {"who": "S", "text": "What decides 1,2 versus 1,4 addition?"},
+  {"who": "T", "text": "The reagent. Grignards and organolithiums hit the carbonyl. Gilman reagents go to the β carbon. Amines can do both, but it's reversible, so the more stable 1,4 product wins."},
+  {"who": "S", "text": "And how do I recognize an aldehyde in spectra?"},
+  {"who": "T", "text": "A proton near 10 in the NMR, and in IR a C=O near 1730 with two extra C–H bands around 2720 and 2820."}
+ ],
+ "mindmap": {"label": "More carbonyl chemistry", "part": "p1", "children": [
+  {"label": "Wittig", "part": "p1", "children": [{"label": "ylides", "part": "p1"}, {"label": "one alkene", "part": "p1"}]},
+  {"label": "Biological reductions", "part": "p2", "children": [{"label": "Cannizzaro", "part": "p2"}, {"label": "NADH", "part": "p2"}]},
+  {"label": "Conjugate addition", "part": "p3", "children": [{"label": "R₂CuLi", "part": "p3"}, {"label": "amines, water", "part": "p3"}]},
+  {"label": "Spectroscopy", "part": "p4", "children": [{"label": "IR 1660–1770", "part": "p4"}, {"label": "CHO ≈ 10 δ", "part": "p4"}]},
+  {"label": "Enantioselective", "part": "p5", "children": [{"label": "Sharpless", "part": "p5"}]}
+ ]}
+}

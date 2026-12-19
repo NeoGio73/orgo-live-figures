@@ -143,7 +143,7 @@ def hbars(rows, xlab, xr, W=640, rowh=40, note=None, L=210, xstep=None):
         x0, x1 = X(0), X(v)
         s.append(f'<text x="{L - 10}" y="{y + rowh / 2 + 4}" text-anchor="end">{lab}</text>')
         s.append(f'<rect x="{min(x0, x1):.1f}" y="{y + 8}" width="{max(1, abs(x1 - x0)):.1f}" height="{rowh - 16}" rx="3" fill="{col}" opacity=".85"/>')
-        tx = x1 + (6 if v >= 0 else -6)
-        s.append(f'<text x="{tx:.1f}" y="{y + rowh / 2 + 4}" text-anchor="{"start" if v >= 0 else "end"}">{vt}</text>')
+        tx = max(x0, x1) + 6   # always to the right of the bar's right end, clear of the names on the left
+        s.append(f'<text x="{tx:.1f}" y="{y + rowh / 2 + 4}" text-anchor="start">{vt}</text>')
     s.append(f'<text x="{(L + R) / 2}" y="{H - 6}" text-anchor="middle">{xlab}</text>')
     return f'<svg viewBox="0 0 {W} {H}" role="img" style="color:var(--ink)">' + "".join(s) + "</svg>"

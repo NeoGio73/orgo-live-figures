@@ -242,6 +242,39 @@
      "title": "Ethers, epoxides and sulfides, computed"
     }
    ]
+  },
+  {
+   "n": 19,
+   "title": "Aldehydes and Ketones: Nucleophilic Addition Reactions",
+   "short": "Aldehydes and ketones",
+   "pages": [
+    {
+     "path": "ch19/learn-19-basics",
+     "sections": "19.1–19.3",
+     "title": "Aldehydes and Ketones: Naming, Preparation and Oxidation"
+    },
+    {
+     "path": "ch19/learn-19-addition",
+     "sections": "19.4–19.7",
+     "title": "Nucleophilic Addition: Water, HCN, Hydride and Grignard Reagents"
+    },
+    {
+     "path": "ch19/learn-19-nitrogen",
+     "sections": "19.8–19.10",
+     "title": "Imines, Enamines, the Wolff–Kishner Reaction and Acetals"
+    },
+    {
+     "path": "ch19/learn-19-more",
+     "sections": "19.11–19.14",
+     "title": "The Wittig Reaction, Biological Reductions, Conjugate Addition and Spectroscopy"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch19/carbonyls",
+     "title": "Aldehydes and ketones, computed"
+    }
+   ]
   }
  ]
 }
