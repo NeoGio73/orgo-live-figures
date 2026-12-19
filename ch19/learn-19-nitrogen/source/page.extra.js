@@ -1,13 +1,13 @@
-  // ---------- Figure 19.10: why imine formation is fastest near pH 4.5 ----------
+  // ---------- Figure 19.9: why imine formation is fastest near pH 4.5 ----------
   TOOLS.ph = function () {
     var box = el("div", "tool");
-    box.appendChild(el("h3", null, "Figure 19.10: rate of acetone + hydroxylamine against pH"));
+    box.appendChild(el("h3", null, "Figure 19.9: rate of acetone + hydroxylamine against pH"));
     var plot = el("div", "mols"), ins = el("div", "ins"), say = el("p", "out");
     var lab = el("label", "lab", "pH "), sl = document.createElement("input"), val = el("b", null, "4.5");
     sl.type = "range"; sl.min = "1"; sl.max = "8"; sl.step = "0.1"; sl.value = "4.5"; sl.setAttribute("aria-label", "pH");
     lab.appendChild(sl); lab.appendChild(val); ins.appendChild(lab);
     box.appendChild(plot); box.appendChild(ins); box.appendChild(say);
-    noteP(box, "Schematic curve with its maximum at pH 4.5, as in Figure 19.10; its exact shape is not taken from the measured data.");
+    noteP(box, "Schematic curve with its maximum at pH 4.5, as in Figure 19.9; its exact shape is not taken from the measured data.");
     var W = 560, H = 200, L = 40, R = 540, X = function (p) { return L + (p - 1) / 7 * (R - L); };
     function rate(p) { return Math.exp(-Math.pow((p - 4.5) / 1.1, 2)); }
     function draw() {

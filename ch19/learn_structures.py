@@ -64,7 +64,7 @@ P1["bank"]["ald1"] = [
 
 # ================================================================ page 2: 19.4-19.7
 P2 = {"rx": {}, "steps": {}, "bank": {}}
-P2["steps"]["hyd"] = {"title": "Hydration under basic and acidic conditions (Figure 19.6)", "note": "Formal charges circled. Base makes a better nucleophile (OH⁻); acid makes a better electrophile (protonated C=O).", "steps": [
+P2["steps"]["hyd"] = {"title": "Hydration under basic and acidic conditions (Figure 19.5)", "note": "Formal charges circled. Base makes a better nucleophile (OH⁻); acid makes a better electrophile (protonated C=O).", "steps": [
     {"d": [acetone, "+ OH⁻ →", M("CC(C)(O)[O-]", "alkoxide intermediate")], "t": "<b>Base, step 1.</b> Hydroxide adds to the carbonyl carbon, which rehybridizes from sp² to sp³; the π electrons move onto oxygen."},
     {"d": [M("CC(C)(O)[O-]", "alkoxide intermediate"), "+ H₂O →", M("CC(C)(O)O", "hydrate (gem diol)"), "+ OH⁻"], "t": "<b>Base, step 2.</b> Water protonates the alkoxide, giving the gem diol and regenerating hydroxide."},
     {"d": [acetone, "+ H₃O⁺ →", M("CC(C)=[OH+]", "protonated ketone")], "t": "<b>Acid, step 1.</b> Protonating the carbonyl oxygen makes the carbon a much stronger electrophile."},
@@ -101,7 +101,7 @@ P3["rx"]["amine"] = {"title": "Nitrogen and oxygen nucleophiles: imines, enamine
     case("cyclopropanecarbaldehyde + hydrazine", [M("O=CC1CC1", "cyclopropanecarbaldehyde")], "H₂NNH₂, KOH", [M("CC1CC1", "methylcyclopropane")], "Wolff–Kishner on an aldehyde: –CHO becomes –CH₃.", alt=["cyclopropylmethanol"]),
     case("cyclohexanone + methanol", [chone, PLUS, M("CO", "methanol (2 equiv)")], "HCl", [M("COC1(OC)CCCCC1", "cyclohexanone dimethyl acetal"), PLUS, M("O", "water")], "Two alcohols add, with loss of water: an acetal. Every step is reversible; removing water drives it forward.", alt=["a hemiacetal"]),
     case("2-pentanone + 1,3-propanediol", [M("CCCC(C)=O", "2-pentanone"), PLUS, M("OCCCO", "1,3-propanediol")], "H⁺ (cat.)", [M("CCCC1(C)OCCCO1", "a cyclic acetal")], "One diol supplies both –OR groups, giving a six-membered ring with two oxygens on the old carbonyl carbon (Worked Example 19.2).", alt=["an ether"])]}
-P3["steps"]["imine"] = {"title": "Figure 19.9, step by step: an imine from cyclohexanone and methylamine", "note": "The textbook draws the mechanism for a general aldehyde or ketone and primary amine; cyclohexanone and methylamine are used here as the example. Formal charges circled.", "steps": [
+P3["steps"]["imine"] = {"title": "Figure 19.7, step by step: an imine from cyclohexanone and methylamine", "note": "The textbook draws the mechanism for a general aldehyde or ketone and primary amine; cyclohexanone and methylamine are used here as the example. Formal charges circled.", "steps": [
     {"d": [chone, "+", M("CN", "methylamine"), "→", M("C[NH2+]C1([O-])CCCCC1", "dipolar intermediate")], "t": "<b>1. Nucleophilic addition.</b> The amine's nitrogen adds to the carbonyl carbon."},
     {"d": [M("C[NH2+]C1([O-])CCCCC1", "dipolar intermediate"), "→", M("CNC1(O)CCCCC1", "carbinolamine")], "t": "<b>2. Proton transfer</b> from N to O gives a neutral amino alcohol, a carbinolamine."},
     {"d": [M("CNC1(O)CCCCC1", "carbinolamine"), "+ H₃O⁺ →", M("CNC1([OH2+])CCCCC1", "protonated carbinolamine")], "t": "<b>3. Acid catalyst</b> protonates the –OH, making it a good leaving group. This is why some acid is needed."},
@@ -147,7 +147,7 @@ P4["ir"]["co"] = {"title": "IR: where does the C=O absorb?", "note": "Positions 
     {"label": "acetone, 1715", "bands": [[2960, 40, 0.4, "C–H"], [1715, 25, 0.95, "C=O 1715"], [1360, 20, 0.4, ""]], "text": "Saturated ketones and cyclohexanone absorb near 1715 cm⁻¹; no aldehyde C–H bands."},
     {"label": "cyclopentanone, 1750", "bands": [[2960, 40, 0.4, "C–H"], [1750, 25, 0.95, "C=O 1750"]], "text": "Ring strain raises the C=O: cyclopentanone 1750, cyclobutanone 1785 cm⁻¹."},
     {"label": "PhCOCH₃, 1690", "bands": [[3060, 30, 0.3, ""], [1690, 25, 0.95, "C=O 1690"], [1600, 15, 0.4, ""]], "text": "Aromatic and α,β-unsaturated ketones: about 30 cm⁻¹ lower, 1685–1690 cm⁻¹."}]}
-P4["nmr"]["ald"] = {"title": "¹H NMR of acetaldehyde", "note": "Shifts and areas from Figure 19.15 (the text gives the CH₃ as 2.20 δ, the figure 2.23 δ), drawn schematically.", "spectra": [
+P4["nmr"]["ald"] = {"title": "¹H NMR of acetaldehyde", "note": "Shifts and areas from Figure 19.16 (the text gives the CH₃ as 2.20 δ, the figure 2.23 δ), drawn schematically.", "spectra": [
     {"label": "acetaldehyde", "max": 10.5, "mol": M("CC=O", "acetaldehyde"), "signals": [[9.79, 4, 1, "–CHO, q (1H)"], [2.20, 2, 3, "–CH₃, d (3H)"]],
      "text": "The aldehyde proton absorbs near 10 δ, where nothing else does: a quartet, split by the three CH₃ protons (J ≈ 3 Hz). Protons next to a C=O absorb near 2.0–2.3 δ; methyl ketones show a sharp 3H singlet near 2.1 δ. In ¹³C NMR, carbonyl carbons absorb at 190–215 δ."}]}
 P4["bank"]["more"] = [

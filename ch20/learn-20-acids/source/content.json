@@ -1,0 +1,83 @@
+{
+ "title": "Carboxylic Acids: Naming, Structure, Acidity and the Henderson–Hasselbalch Equation",
+ "section": "20.1–20.3",
+ "chapter": "Chapter 20",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/20-1-naming-carboxylic-acids-and-nitriles",
+ "figureUrl": "../acids/index.html",
+ "interests": [{"id": "book", "label": "Textbook examples"}, {"id": "sports", "label": "Sports"}, {"id": "music", "label": "Music"}, {"id": "food", "label": "Food"}, {"id": "gaming", "label": "Gaming"}, {"id": "health", "label": "Health & medicine"}, {"id": "racing", "label": "Cars & racing"}],
+ "parts": [
+  {"id": "p1", "short": "Names", "title": "Naming carboxylic acids and nitriles",
+   "text": {
+    "book": "<p><b>Carboxylic acids</b>, RCO<sub>2</sub>H, sit at the center of carbonyl chemistry: they are the starting materials for acid chlorides, esters, amides and thioesters, and they appear in most biological pathways. Acetic acid is the main organic component of vinegar, butanoic acid gives sour butter its rancid odor, and hexanoic (caproic) acid the aroma of goats and dirty gym socks. About 20 million tons of acetic acid are made each year, about 20% by oxidizing acetaldehyde and much of the rest by the rhodium-catalyzed reaction of methanol with carbon monoxide.</p><p>Acids from open-chain alkanes are named by replacing the -<i>e</i> of the alkane with -<i>oic acid</i>; the –CO<sub>2</sub>H carbon is C1. When –CO<sub>2</sub>H is bonded to a ring, the suffix is -<i>carboxylic acid</i>, and the CO<sub>2</sub>H carbon is attached to C1 but not numbered. As a substituent, –CO<sub>2</sub>H is a <b>carboxyl group</b>. Many common names are still used (Table 20.1), especially formic and acetic acid; acyl groups take -<i>yl</i> endings for the first eight entries of the table and -<i>oyl</i> for the rest.</p><p><b>Nitriles</b>, R–C≡N, are named by adding -<i>nitrile</i> to the alkane name, with the nitrile carbon as C1, or from the acid name, replacing -<i>ic acid</i> or -<i>oic acid</i> with -<i>onitrile</i> (acetonitrile, benzonitrile) or -<i>carboxylic acid</i> with -<i>carbonitrile</i>. With another acid derivative present, –C≡N is a <i>cyano</i> group.</p>",
+    "plain": "<p><b>Acids:</b> -<i>oic acid</i> (CO₂H carbon = C1); on a ring, -<i>carboxylic acid</i>. Formic and acetic acid keep their names.</p><p><b>Nitriles:</b> -<i>nitrile</i> (C≡N carbon = C1), or from the acid: -<i>onitrile</i>, -<i>carbonitrile</i>. As a substituent: <i>cyano</i>.</p>"},
+   "examples": {
+    "sports": "Hexanoic acid, from the Latin for goat, is behind the smell of dirty gym socks.",
+    "music": "Vinyl acetate polymers, made from acetic acid, are used in paints and adhesives, including the glue in many instruments.",
+    "food": "Vinegar is mostly acetic acid in water; sour butter smells of butanoic acid.",
+    "gaming": "Every acid name has the same template: alkane stem + -oic acid.",
+    "health": "Cholic acid is a major component of human bile.",
+    "racing": "Acetic acid is made on a 20-million-ton scale, mostly from methanol and carbon monoxide."},
+   "visual": [{"type": "names", "id": "acid"}],
+   "check": {"q": "C₆H₅C≡N, named from benzoic acid, is:", "options": [{"t": "benzonitrile", "ok": true, "fb": "Right. -ic acid becomes -onitrile."}, {"t": "phenylnitrile", "ok": false, "fb": "Not quite."}, {"t": "cyanobenzoic acid", "ok": false, "fb": "Not quite. There is no CO₂H group."}]}},
+  {"id": "p2", "short": "Structure", "title": "Structure and properties of carboxylic acids",
+   "text": {
+    "book": "<p>Carboxylic acids resemble both ketones and alcohols. Like a ketone, the carboxyl carbon is sp<sup>2</sup>, so the group is planar, with C–C=O and O=C–O angles near 120°. Like alcohols, carboxylic acids are strongly hydrogen-bonded; most exist as cyclic dimers held by two hydrogen bonds, so they boil far above comparable alcohols (acetic acid 117.9 °C, ethanol 78.3 °C).</p><p>Carboxylic acids react with bases such as NaOH and NaHCO<sub>3</sub> to give carboxylate salts, RCO<sub>2</sub><sup>−</sup> M<sup>+</sup>. Acids with more than six carbons dissolve only slightly in water, but their alkali metal salts are often very soluble, so an acid can be purified by extracting its salt into aqueous base, then reacidifying and extracting the acid back into an organic solvent. In water they dissociate slightly: most have <i>K</i><sub>a</sub> near 10<sup>−4</sup> to 10<sup>−5</sup>; for acetic acid <i>K</i><sub>a</sub> = 1.75 × 10<sup>−5</sup> (p<i>K</i><sub>a</sub> 4.76), so only about 0.1% of the molecules in a 0.1 M solution are dissociated.</p><p>Though much weaker than mineral acids, carboxylic acids are much stronger than alcohols: acetic acid beats ethanol (<i>K</i><sub>a</sub> about 10<sup>−16</sup>) by a factor of 10<sup>11</sup>. An alkoxide ion has its charge on one oxygen, but a carboxylate ion spreads it equally over two, as a resonance hybrid of two equivalent structures, and is more stable. X-ray studies of sodium formate show both C–O bonds at 127 pm, midway between formic acid's C=O (120 pm) and C–O (134 pm).</p>",
+    "plain": "<p><b>Shape:</b> planar around the carboxyl carbon (sp², about 120°).</p><p><b>Hydrogen-bonded dimers:</b> high boiling points.</p><p><b>Acidity:</b> pKa about 4–5. Much weaker than HCl, but 10¹¹ times stronger than ethanol, because the carboxylate's negative charge is shared equally by two oxygens.</p><p><b>Proof:</b> both C–O bonds in formate are the same length, 127 pm.</p>"},
+   "examples": {
+    "sports": "Lactic acid from hard exercise is a carboxylic acid; in your blood it exists as lactate.",
+    "music": "The two oxygens of a carboxylate share the negative charge equally, like two singers holding one note in unison.",
+    "food": "Baking soda (NaHCO₃) neutralizes the acids in buttermilk or vinegar, turning them into carboxylate salts and releasing CO₂.",
+    "gaming": "Resonance splits the damage: the charge is shared by two oxygens, so neither takes the full hit.",
+    "health": "Many drugs with a carboxyl group, such as ibuprofen, are given as sodium salts to make them dissolve.",
+    "racing": "Acid–base extraction is a pit-stop swap: into the water as a salt, back out as the free acid."},
+   "visual": [{"type": "bars", "id": "bp"}, {"type": "figure", "view": "formate", "caption": "Computed (B3LYP/6-31+G* at B3LYP/6-31G* geometries): formic acid and formate, and ethoxide beside acetate. Formate's two C–O bonds come out equal; the table compares them with the textbook's 120, 134 and 127 pm."}],
+   "check": {"q": "Why are both C–O bonds in sodium formate 127 pm long?", "options": [{"t": "the charge and the π bond are shared equally by both oxygens", "ok": true, "fb": "Right. A resonance hybrid of two equivalent structures."}, {"t": "both are double bonds", "ok": false, "fb": "Not quite. Each is between a single and a double bond."}, {"t": "sodium pulls them apart", "ok": false, "fb": "Not quite."}]}},
+  {"id": "p3", "short": "Henderson–Hasselbalch", "title": "Biological acids and the Henderson–Hasselbalch equation",
+   "text": {
+    "book": "<p>At low pH a carboxylic acid is entirely undissociated, RCO<sub>2</sub>H; at high pH it is entirely RCO<sub>2</sub><sup>−</sup>. Inside cells the pH is buffered near neutral, 7.35–7.45. Which form is present there? The answer matters for understanding the acid catalysts in biological reactions.</p><p>If the p<i>K</i><sub>a</sub> of the acid and the pH are known, the <b>Henderson–Hasselbalch equation</b> gives the ratio of the two forms:</p><p style=\"text-align:center\">pH = p<i>K</i><sub>a</sub> + log ([A<sup>−</sup>]/[HA]), so log ([A<sup>−</sup>]/[HA]) = pH − p<i>K</i><sub>a</sub></p><p>When pH = p<i>K</i><sub>a</sub>, the two forms are present in equal amounts. For a 0.0010 M solution of acetic acid at pH 7.3: pH − p<i>K</i><sub>a</sub> = 7.3 − 4.76 = 2.54, so [A<sup>−</sup>]/[HA] = 3.5 × 10<sup>2</sup>; with [A<sup>−</sup>] + [HA] = 0.0010 M, [A<sup>−</sup>] = 0.0010 M and [HA] = 3 × 10<sup>−6</sup> M. At physiological pH, essentially all of the acetic acid is acetate. The same holds for other carboxylic acids in cells, so they are named as their anions: acetate, lactate, citrate.</p>",
+    "plain": "<p><b>log([A⁻]/[HA]) = pH − pKa.</b></p><ul><li>pH = pKa → half and half.</li><li>Each pH unit above the pKa → ten times more A⁻.</li></ul><p><b>In cells (pH ≈ 7.3):</b> acids with pKa near 4–5 are almost entirely carboxylate. That's why biochemists say acetate, lactate, citrate.</p>"},
+   "examples": {
+    "sports": "During exercise your muscles make lactate, not lactic acid: at pH 7.3 the acid is almost entirely ionized.",
+    "music": "Each pH unit is a tenfold step, like each octave doubles frequency: log scales in both.",
+    "food": "Citrus juice is acidic enough that much of its citric acid stays protonated; in your cells it is citrate.",
+    "gaming": "pH − pKa is the stat that decides which form wins: +2.5 means 350 : 1 for the carboxylate.",
+    "health": "Whether a drug is ionized at a given pH affects how well it crosses membranes; the Henderson–Hasselbalch equation predicts it.",
+    "racing": "Above the pKa the carboxylate pulls away fast: ten times further ahead for every pH unit."},
+   "visual": [{"type": "hh"}, {"type": "drill", "kinds": ["acid"], "title": "Practice: carboxylic acids"}],
+   "check": {"q": "At pH 5.76, acetic acid (pKa 4.76) has [A⁻]/[HA] equal to:", "options": [{"t": "10", "ok": true, "fb": "Right. pH − pKa = 1."}, {"t": "1", "ok": false, "fb": "Not quite. That's at pH = pKa."}, {"t": "0.1", "ok": false, "fb": "Not quite. Above the pKa, A⁻ is the larger."}]}}
+ ],
+ "worked": {},
+ "quiz": [
+  {"q": "The suffix for an acid with –CO₂H on a ring is:", "options": ["-carboxylic acid", "-oic acid", "-carbonitrile", "-oate"], "a": 0, "why": "Section 20.1.", "part": "p1"},
+  {"q": "CH₃C≡N is named:", "options": ["acetonitrile", "methyl cyanate", "propanenitrile", "acetamide"], "a": 0, "why": "From acetic acid.", "part": "p1"},
+  {"q": "Butanoic acid is responsible for the odor of:", "options": ["rancid butter", "vinegar", "goats", "roses"], "a": 0, "why": "Hexanoic acid is the goat smell.", "part": "p1"},
+  {"q": "Most carboxylic acids exist in the liquid as:", "options": ["hydrogen-bonded cyclic dimers", "ions", "monomers only", "esters"], "a": 0, "why": "Two hydrogen bonds.", "part": "p2"},
+  {"q": "The pKa of acetic acid is:", "options": ["4.76", "15.7", "9.9", "0.23"], "a": 0, "why": "Ka = 1.75 × 10⁻⁵.", "part": "p2"},
+  {"q": "Formic acid's C=O and C–O bonds are:", "options": ["120 and 134 pm", "both 127 pm", "both 134 pm", "110 and 150 pm"], "a": 0, "why": "In formate, both become 127 pm.", "part": "p2"},
+  {"q": "A carboxylate ion is more stable than an alkoxide ion because:", "options": ["its charge is delocalized over two oxygens", "it has more hydrogens", "it is smaller", "it is neutral"], "a": 0, "why": "Resonance.", "part": "p2"},
+  {"q": "The pH inside living cells is about:", "options": ["7.35–7.45", "4.5", "2", "10"], "a": 0, "why": "Section 20.3.", "part": "p3"},
+  {"q": "For acetic acid at pH 7.3, [A⁻]/[HA] is about:", "options": ["350", "1", "0.003", "3"], "a": 0, "why": "10^2.54.", "part": "p3"},
+  {"q": "Cellular carboxylic acids are named as anions (lactate, citrate) because:", "options": ["at cell pH they're almost entirely dissociated", "the acids don't exist", "it's a historical accident", "they're bonded to metals"], "a": 0, "why": "Henderson–Hasselbalch.", "part": "p3"}
+ ],
+ "slides": [
+  {"title": "Naming acids", "body": "-{{oic acid}}; on a ring, -{{carboxylic acid}}.", "say": "The CO₂H carbon is C1."},
+  {"title": "Naming nitriles", "body": "-{{nitrile}}; from acids, -onitrile or -{{carbonitrile}}.", "say": "Or cyano as a substituent."},
+  {"title": "Dimers", "body": "Two {{hydrogen bonds|H-bonds}}: acetic acid boils at {{117.9}} °C, ethanol at 78.3 °C.", "say": "Strong association."},
+  {"title": "Acidity", "body": "pKa ≈ 4–5; acetic acid {{4.76}}; 10¹¹ times stronger than {{ethanol}}.", "say": "Resonance-stabilized anion."},
+  {"title": "Formate", "body": "Both C–O bonds {{127}} pm.", "say": "Equal sharing of the charge."},
+  {"title": "Henderson–Hasselbalch", "body": "log([A⁻]/[HA]) = pH − {{pKa}}.", "say": "At cell pH, acids are anions."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "Why are carboxylic acids so much more acidic than alcohols? Both have an O–H."},
+  {"who": "T", "text": "It's about the anion. An alkoxide has the negative charge stuck on one oxygen. A carboxylate shares it between two equivalent oxygens. That spread-out anion is more stable, so losing the proton is easier, by a factor of about 10¹¹."},
+  {"who": "S", "text": "Is there proof the two oxygens are equal?"},
+  {"who": "T", "text": "Crystal structures of sodium formate: both C–O bonds are 127 picometers, right between formic acid's double bond at 120 and single bond at 134."},
+  {"who": "S", "text": "And in the body, are they acids or anions?"},
+  {"who": "T", "text": "Use Henderson–Hasselbalch: log of anion over acid equals pH minus pKa. For acetic acid at pH 7.3 that's 2.54, so about 350 acetate ions for every acetic acid molecule. That's why we say lactate and citrate."}
+ ],
+ "mindmap": {"label": "Carboxylic acids", "part": "p1", "children": [
+  {"label": "Names", "part": "p1", "children": [{"label": "-oic acid", "part": "p1"}, {"label": "nitriles", "part": "p1"}]},
+  {"label": "Structure", "part": "p2", "children": [{"label": "dimers", "part": "p2"}, {"label": "pKa ≈ 4–5", "part": "p2"}, {"label": "carboxylate resonance", "part": "p2"}]},
+  {"label": "Henderson–Hasselbalch", "part": "p3", "children": [{"label": "pH − pKa", "part": "p3"}, {"label": "acids in cells", "part": "p3"}]}
+ ]}
+}

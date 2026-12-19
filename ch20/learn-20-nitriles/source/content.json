@@ -1,0 +1,97 @@
+{
+ "title": "Reactions of Carboxylic Acids, Chemistry of Nitriles and Spectroscopy",
+ "section": "20.6–20.8",
+ "chapter": "Chapter 20",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/20-6-reactions-of-carboxylic-acids-an-overview",
+ "figureUrl": "../acids/index.html",
+ "interests": [{"id": "book", "label": "Textbook examples"}, {"id": "sports", "label": "Sports"}, {"id": "music", "label": "Music"}, {"id": "food", "label": "Food"}, {"id": "gaming", "label": "Gaming"}, {"id": "health", "label": "Health & medicine"}, {"id": "racing", "label": "Cars & racing"}],
+ "parts": [
+  {"id": "p1", "short": "Overview", "title": "Reactions of carboxylic acids: an overview",
+   "text": {
+    "book": "<p>Carboxylic acids resemble both alcohols and ketones. Like alcohols, they can be deprotonated to anions, which are good nucleophiles in S<sub>N</sub>2 reactions. Like ketones, they add nucleophiles to the carbonyl group. They also undergo reactions characteristic of neither.</p><p>Their reactions fall into four groups: deprotonation (their acidity, Sections 20.2–20.4), reduction to alcohols with LiAlH<sub>4</sub> (Section 17.4), and two fundamental carbonyl-group mechanisms still to come, <i>nucleophilic acyl substitution</i>, in which the –OH is replaced by another group (Chapter 21), and <i>α substitution</i>, in which a hydrogen on the carbon next to the carbonyl is replaced (Chapter 22).</p>",
+    "plain": "<p><b>Four things carboxylic acids do:</b></p><ul><li>lose H⁺ (acidity);</li><li>get reduced to alcohols (LiAlH₄);</li><li>swap their –OH for another group (nucleophilic acyl substitution, Chapter 21);</li><li>swap an α hydrogen (α substitution, Chapter 22).</li></ul>"},
+   "examples": {
+    "sports": "A carboxylic acid is a utility player: acid, electrophile and nucleophile, depending on the play.",
+    "music": "Four reaction types, four movements of a symphony; two are still to come in Chapters 21 and 22.",
+    "food": "Fats are esters of carboxylic acids: nucleophilic acyl substitution, coming in Chapter 21.",
+    "gaming": "Two of the four skill trees unlock in the next chapters.",
+    "health": "Aspirin is made by an acyl substitution on salicylic acid, a reaction type from Chapter 21.",
+    "racing": "Biodiesel is made from the fatty acids in vegetable oils by acyl substitution."},
+   "visual": [],
+   "check": {"q": "Replacing the –OH of a carboxylic acid with another group is called:", "options": [{"t": "nucleophilic acyl substitution", "ok": true, "fb": "Right. The topic of Chapter 21."}, {"t": "α substitution", "ok": false, "fb": "Not quite. That replaces a hydrogen on the α carbon."}, {"t": "reduction", "ok": false, "fb": "Not quite."}]}},
+  {"id": "p2", "short": "Nitriles", "title": "Chemistry of nitriles",
+   "text": {
+    "book": "<p>Nitriles resemble carboxylic acids: both have a carbon with three bonds to an electronegative atom, and both contain a π bond, so both are electrophiles that undergo nucleophilic additions. Nitriles are rare but not absent in nature: cyanocycline A, from <i>Streptomyces lavendulae</i>, has antimicrobial and antitumor activity, and more than 1000 cyanogenic glycosides, mainly from plants, release HCN when their acetal is hydrolyzed.</p><p>Nitriles are made by S<sub>N</sub>2 reaction of CN<sup>−</sup> with a primary or secondary alkyl halide, or by dehydrating a primary amide with thionyl chloride or POCl<sub>3</sub>: 2-ethylhexanamide gives 2-ethylhexanenitrile (94%). The amide route is more general, because steric hindrance doesn't limit it.</p><p>The polarized C≡N carbon is electrophilic, and nucleophiles add to give imine anions. <b>Hydrolysis</b> in aqueous base or acid gives an amide and then a carboxylic acid: hydroxide adds to the C≡N, protonation gives a hydroxy imine, which tautomerizes to the amide, and the amide is hydrolyzed further (Section 21.7). <b>Reduction</b> with LiAlH<sub>4</sub> adds hydride twice (an imine anion, then a dianion, both held by aluminum) and gives a primary amine after water. <b>Grignard reagents</b> add once to give an imine anion, which water hydrolyzes to a ketone. To make 2-methyl-3-pentanone, propionitrile and isopropylmagnesium bromide, or isobutyronitrile and ethylmagnesium bromide, both work (Worked Example 20.3).</p>",
+    "plain": "<p><b>Nitriles R–C≡N</b> behave like carboxylic acids: an electrophilic carbon.</p><p><b>Make:</b> R–X + CN⁻ (S<sub>N</sub>2), or dehydrate RCONH₂ with SOCl₂.</p><p><b>React:</b></p><ul><li>H₂O, acid or base → amide → <b>RCO₂H</b></li><li>LiAlH₄ → <b>RCH₂NH₂</b></li><li>R′MgX, then H₃O⁺ → <b>ketone RCOR′</b></li></ul>"},
+   "examples": {
+    "sports": "A nitrile is a versatile prospect: it can develop into an acid, an amine or a ketone.",
+    "music": "Grignard + nitrile: the nitrile carbon becomes the ketone's C=O, with one group from each partner, a duet.",
+    "food": "Cassava and bitter almonds contain cyanogenic glycosides, which is why they must be processed before eating.",
+    "gaming": "Branching upgrades from one item: hydrolyze, reduce or add a Grignard reagent.",
+    "health": "Cyanocycline A, a natural nitrile, has antimicrobial and antitumor activity.",
+    "racing": "Nitrile rubber, used in fuel hoses and gaskets, is made from acrylonitrile."},
+   "visual": [{"type": "rx", "id": "nit"}, {"type": "steps", "id": "hyd"}, {"type": "plan", "id": "ketone"}],
+   "check": {"q": "Benzonitrile + CH₃CH₂MgBr, then H₃O⁺, gives:", "options": [{"t": "propiophenone, a ketone", "ok": true, "fb": "Right. One addition, then hydrolysis of the imine."}, {"t": "a tertiary alcohol", "ok": false, "fb": "Not quite. Only one Grignard adds to a nitrile."}, {"t": "benzylamine", "ok": false, "fb": "Not quite. That's what LiAlH₄ gives."}]}},
+  {"id": "p3", "short": "Spectroscopy", "title": "Spectroscopy of carboxylic acids and nitriles",
+   "text": {
+    "book": "<p>Carboxylic acids have two easily identified IR absorptions: a very broad O–H band over 2500–3300 cm<sup>−1</sup> and a C=O band at 1710–1760 cm<sup>−1</sup>. Free (monomeric) carboxyl groups absorb at 1760 cm<sup>−1</sup>, but the more common hydrogen-bonded dimers absorb in a broad band near 1710 cm<sup>−1</sup>, as in butanoic acid. Nitriles show an intense C≡N band near 2250 cm<sup>−1</sup> (2230 when aromatic or conjugated), a region where few other groups absorb.</p><p>Carboxyl carbons absorb at 165–185 <i>δ</i> in <sup>13</sup>C NMR (aromatic and <i>α</i>,<i>β</i>-unsaturated acids near 165, saturated ones near 185), and nitrile carbons at 115–130 <i>δ</i>. In <sup>1</sup>H NMR the –CO<sub>2</sub>H proton is normally a singlet near 12 <i>δ</i>; its shift depends on concentration and solvent, it can be broadened almost beyond detection, and like an alcohol O–H it disappears when D<sub>2</sub>O is added. Phenylacetic acid shows signals at 12.0, 7.3 and 3.7 <i>δ</i>.</p>",
+    "plain": "<p><b>IR:</b> acid O–H, very broad, 2500–3300; C=O near 1710 (dimer) or 1760 (free). Nitrile C≡N near 2250.</p><p><b>¹H NMR:</b> CO₂H near 12 δ, gone with D₂O.</p><p><b>¹³C NMR:</b> CO₂H carbon 165–185 δ; C≡N carbon 115–130 δ.</p>"},
+   "examples": {
+    "sports": "The acid O–H band is so broad it's impossible to miss, like a full-court press across the spectrum.",
+    "music": "The nitrile band at 2250 cm⁻¹ plays in an empty register: nothing else sounds there.",
+    "food": "IR analyzers measure acidity-related bands in foods such as wine and vinegar.",
+    "gaming": "The 12 δ signal is a hidden achievement: add D₂O and it vanishes.",
+    "health": "NMR identifies drug metabolites, including the carboxylic acids many drugs become in the body.",
+    "racing": "A sharp band near 2250 cm⁻¹ flags a nitrile instantly."},
+   "visual": [{"type": "ir", "id": "acid"}, {"type": "nmr", "id": "acid"}],
+   "check": {"q": "Which IR feature best identifies a carboxylic acid?", "options": [{"t": "a very broad O–H band from 2500 to 3300 cm⁻¹ plus C=O near 1710", "ok": true, "fb": "Right."}, {"t": "a sharp band at 2250 cm⁻¹", "ok": false, "fb": "Not quite. That's a nitrile."}, {"t": "a sharp O–H at 3600 cm⁻¹", "ok": false, "fb": "Not quite. That's a free alcohol O–H."}]}},
+  {"id": "p4", "short": "Vitamin C", "title": "Chemistry Matters: vitamin C",
+   "text": {
+    "book": "<p>A vitamin is an organic substance an organism needs in small amounts, from a few micrograms to about 100 mg a day, but can't make and must get in its diet. Different organisms need different vitamins: more than 4000 species of mammals synthesize ascorbic acid, but humans can't, so it is our vitamin C.</p><p>Vitamin C was the first vitamin discovered (1912), isolated (1928), structurally characterized (1933) and synthesized (1933). More than 121,000 tons are made each year, more than all other vitamins combined, for supplements, as a food preservative, as a flour improver and as an animal-food additive. It prevents scurvy, a bleeding disease of people without fresh vegetables and citrus fruits; Vasco da Gama lost more than half his crew to scurvy on his 1497–1499 voyage around the Cape of Good Hope. Large doses have been claimed to prevent colds and other diseases, but none of these claims is backed by medical evidence: a meta-analysis of more than 100 trials covering 40,000 people found no difference in how often people who took it regularly caught colds.</p><p>Industrially, glucose is reduced to sorbitol, and the microorganism <i>Acetobacter suboxydans</i> oxidizes just one of sorbitol's six alcohol groups, something no chemical reagent can do selectively. Acetone and an acid catalyst then tie up four of the other –OH groups as acetals, and the route continues to ascorbic acid.</p>",
+    "plain": "<p><b>Vitamin C (ascorbic acid):</b> humans can't make it; most mammals can.</p><p><b>History:</b> first vitamin found, isolated, solved and synthesized (1912–1933). Prevents scurvy.</p><p><b>Claims vs evidence:</b> regular doses don't prevent colds (100+ trials, 40,000 people).</p><p><b>Industry:</b> glucose → sorbitol → a microbe oxidizes one OH → acetals (protecting groups!) → ascorbic acid.</p>"},
+   "examples": {
+    "sports": "Early polar expeditions suffered from scurvy, a vitamin C deficiency.",
+    "music": "One microbe plays the solo no chemical reagent can: oxidizing exactly one of six –OH groups.",
+    "food": "Vitamin C is added to foods as a preservative and to flour as a 'flour improver'.",
+    "gaming": "The industrial route uses acetal protecting groups, the same trick as in Section 19.10.",
+    "health": "Vitamin C prevents scurvy, but large doses haven't been shown to prevent colds.",
+    "racing": "Sailors in the Age of Exploration raced across oceans; many lost the race to scurvy."},
+   "visual": [{"type": "drill", "kinds": ["rx:nit", "plan:ketone", "nit"], "title": "Practice: nitriles, spectroscopy and vitamin C"}],
+   "check": {"q": "Why does the industrial synthesis of vitamin C use a microorganism?", "options": [{"t": "to oxidize only one of sorbitol's six –OH groups", "ok": true, "fb": "Right. No chemical reagent is that selective."}, {"t": "to reduce glucose", "ok": false, "fb": "Not quite. That step is chemical."}, {"t": "because it's cheaper to grow", "ok": false, "fb": "Not quite. Selectivity is the reason."}]}}
+ ],
+ "worked": {},
+ "quiz": [
+  {"q": "Carboxylate anions are good nucleophiles in:", "options": ["S<sub>N</sub>2 reactions", "electrophilic aromatic substitution", "radical reactions", "Diels–Alder reactions"], "a": 0, "why": "Like alkoxides.", "part": "p1"},
+  {"q": "Replacing a hydrogen on the carbon next to the C=O is:", "options": ["α substitution", "acyl substitution", "reduction", "hydration"], "a": 0, "why": "Chapter 22.", "part": "p1"},
+  {"q": "2-Ethylhexanamide + SOCl₂ gives:", "options": ["2-ethylhexanenitrile", "2-ethylhexanoic acid", "2-ethylhexylamine", "an ester"], "a": 0, "why": "Amide dehydration (94%).", "part": "p2"},
+  {"q": "Why is amide dehydration more general than cyanide S<sub>N</sub>2 for making nitriles?", "options": ["it isn't limited by steric hindrance", "it's faster", "it uses no reagents", "it works only on aldehydes"], "a": 0, "why": "Section 20.7.", "part": "p2"},
+  {"q": "Nitrile hydrolysis goes through which intermediate?", "options": ["an amide", "an aldehyde", "an alcohol", "an ester"], "a": 0, "why": "Then on to the acid.", "part": "p2"},
+  {"q": "Benzonitrile + LiAlH₄, then water, gives:", "options": ["benzylamine", "benzaldehyde", "benzoic acid", "toluene"], "a": 0, "why": "Two hydride additions.", "part": "p2"},
+  {"q": "A dimeric carboxylic acid's C=O absorbs near:", "options": ["1710 cm⁻¹", "1760 cm⁻¹", "2250 cm⁻¹", "1650 cm⁻¹"], "a": 0, "why": "Free acids: 1760.", "part": "p3"},
+  {"q": "Nitrile carbons absorb in ¹³C NMR at:", "options": ["115–130 δ", "165–185 δ", "190–215 δ", "50–80 δ"], "a": 0, "why": "Section 20.8.", "part": "p3"},
+  {"q": "The –CO₂H proton of phenylacetic acid appears at:", "options": ["12.0 δ", "7.3 δ", "3.7 δ", "2.1 δ"], "a": 0, "why": "A singlet; gone with D₂O.", "part": "p3"},
+  {"q": "Vitamin C was first synthesized in:", "options": ["1933", "1912", "1928", "1950"], "a": 0, "why": "The same year its structure was determined.", "part": "p4"}
+ ],
+ "slides": [
+  {"title": "Four reaction types", "body": "Deprotonation, {{reduction}}, nucleophilic {{acyl substitution|acyl}}, α substitution.", "say": "Chapters 21 and 22 cover the last two."},
+  {"title": "Making nitriles", "body": "R–X + CN⁻, or RCONH₂ + {{SOCl₂|SOCl2}}.", "say": "Dehydration is more general."},
+  {"title": "Nitrile reactions", "body": "H₃O⁺ → {{acid}}; LiAlH₄ → {{amine}}; RMgX → {{ketone}}.", "say": "An electrophilic carbon."},
+  {"title": "IR", "body": "Acid O–H {{2500–3300|2500-3300}}; C=O 1710; C≡N {{2250}}.", "say": "Easy to spot."},
+  {"title": "NMR", "body": "CO₂H near {{12}} δ; carboxyl C 165–185 δ; nitrile C 115–130 δ.", "say": "D₂O removes the CO₂H signal."},
+  {"title": "Vitamin C", "body": "Humans can't make it; it prevents {{scurvy}}.", "say": "A microbe does the selective oxidation."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "Why do nitriles show up in a carboxylic acid chapter?"},
+  {"who": "T", "text": "They're chemical cousins. Both have a carbon with three bonds to electronegative atoms and a π bond, so both carbons are electrophilic. And nitriles turn into acids when you hydrolyze them."},
+  {"who": "S", "text": "What else can a nitrile become?"},
+  {"who": "T", "text": "LiAlH₄ adds hydride twice and gives a primary amine. A Grignard adds once and, after water, gives a ketone, with the nitrile carbon as the C=O carbon."},
+  {"who": "S", "text": "How do I recognize these in spectra?"},
+  {"who": "T", "text": "A carboxylic acid has a hugely broad O–H from 2500 to 3300 and a C=O near 1710, and its proton sits near 12 in the NMR. A nitrile has a sharp band near 2250 where almost nothing else absorbs."}
+ ],
+ "mindmap": {"label": "Acids, nitriles, spectroscopy", "part": "p1", "children": [
+  {"label": "Acid reactions", "part": "p1", "children": [{"label": "four types", "part": "p1"}]},
+  {"label": "Nitriles", "part": "p2", "children": [{"label": "make: SN2, SOCl₂", "part": "p2"}, {"label": "→ acid, amine, ketone", "part": "p2"}]},
+  {"label": "Spectroscopy", "part": "p3", "children": [{"label": "IR O–H, C=O, C≡N", "part": "p3"}, {"label": "¹H 12 δ", "part": "p3"}]},
+  {"label": "Vitamin C", "part": "p4", "children": [{"label": "scurvy", "part": "p4"}, {"label": "industrial route", "part": "p4"}]}
+ ]}
+}

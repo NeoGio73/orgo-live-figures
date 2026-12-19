@@ -275,6 +275,34 @@
      "title": "Aldehydes and ketones, computed"
     }
    ]
+  },
+  {
+   "n": 20,
+   "title": "Carboxylic Acids and Nitriles",
+   "short": "Carboxylic acids",
+   "pages": [
+    {
+     "path": "ch20/learn-20-acids",
+     "sections": "20.1–20.3",
+     "title": "Carboxylic Acids: Naming, Structure, Acidity and the Henderson–Hasselbalch Equation"
+    },
+    {
+     "path": "ch20/learn-20-effects",
+     "sections": "20.4–20.5",
+     "title": "Substituent Effects on Acidity and Preparing Carboxylic Acids"
+    },
+    {
+     "path": "ch20/learn-20-nitriles",
+     "sections": "20.6–20.8",
+     "title": "Reactions of Carboxylic Acids, Chemistry of Nitriles and Spectroscopy"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch20/acids",
+     "title": "Carboxylic acids, computed"
+    }
+   ]
   }
  ]
 }

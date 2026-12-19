@@ -1,0 +1,84 @@
+{
+ "title": "Substituent Effects on Acidity and Preparing Carboxylic Acids",
+ "section": "20.4–20.5",
+ "chapter": "Chapter 20",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/20-4-substituent-effects-on-acidity",
+ "figureUrl": "../acids/index.html",
+ "interests": [{"id": "book", "label": "Textbook examples"}, {"id": "sports", "label": "Sports"}, {"id": "music", "label": "Music"}, {"id": "food", "label": "Food"}, {"id": "gaming", "label": "Gaming"}, {"id": "health", "label": "Health & medicine"}, {"id": "racing", "label": "Cars & racing"}],
+ "parts": [
+  {"id": "p1", "short": "Inductive effects", "title": "Substituent effects on acidity",
+   "text": {
+    "book": "<p>Carboxylic acids differ widely in acidity: trifluoroacetic acid (<i>K</i><sub>a</sub> = 0.59) is 33,000 times as strong as acetic acid (<i>K</i><sub>a</sub> = 1.75 × 10<sup>−5</sup>). Because dissociation is an equilibrium, anything that stabilizes the carboxylate anion relative to the acid increases acidity. Three electron-withdrawing fluorines delocalize the negative charge of trifluoroacetate and stabilize it; glycolic acid (HOCH<sub>2</sub>CO<sub>2</sub>H, p<i>K</i><sub>a</sub> 3.83) is stronger than acetic acid for the same reason, the electron-withdrawing effect of its electronegative oxygen.</p><p>Inductive effects operate through σ bonds and depend on distance, so they fade as the substituent moves away from the carboxyl group: 2-chlorobutanoic acid has p<i>K</i><sub>a</sub> 2.86, 3-chlorobutanoic acid 4.05, and 4-chlorobutanoic acid 4.52, similar to butanoic acid itself.</p>",
+    "plain": "<p><b>Rule:</b> whatever stabilizes the carboxylate makes the acid stronger.</p><p><b>Electron-withdrawing groups</b> (F, Cl, O) near the CO₂H pull charge away from the anion and lower the pKa: CF₃CO₂H is 33,000× stronger than acetic acid.</p><p><b>Distance matters:</b> Cl at C2 (pKa 2.86) ≫ C3 (4.05) &gt; C4 (4.52).</p>"},
+   "examples": {
+    "sports": "Inductive effects are like a team's influence on a player: strongest next to them, faded by the far end of the field.",
+    "music": "A substituent's pull dies away with distance, like a note decaying across a hall.",
+    "food": "Lactic and citric acids, with –OH groups near their carboxyl groups, are stronger acids than acetic acid.",
+    "gaming": "Three fluorines stack a big debuff on the anion's charge: pKa from 4.76 down to 0.23.",
+    "health": "Trifluoroacetic acid is strong enough to be used routinely to remove protecting groups in peptide synthesis.",
+    "racing": "Each carbon between the chlorine and the CO₂H costs it influence: like losing time per lap."},
+   "visual": [{"type": "bars", "id": "chloro"}, {"type": "figure", "view": "scale", "caption": "Computed (B3LYP/6-31+G* at B3LYP/6-31G* geometries, water as a continuous medium): the energy to remove H⁺ from each acid of Tables 20.3 and 20.4, plotted against the measured pKa."}],
+   "check": {"q": "Which is the strongest acid?", "options": [{"t": "2-chlorobutanoic acid", "ok": true, "fb": "Right. pKa 2.86: the chlorine is closest."}, {"t": "3-chlorobutanoic acid", "ok": false, "fb": "Not quite. pKa 4.05."}, {"t": "4-chlorobutanoic acid", "ok": false, "fb": "Not quite. pKa 4.52, close to butanoic acid."}]}},
+  {"id": "p2", "short": "Benzoic acids", "title": "Substituted benzoic acids, and predicting ring reactivity",
+   "text": {
+    "book": "<p>Substituent effects show up in substituted benzoic acids too, and they parallel the effects on electrophilic aromatic substitution (Section 16.4). An electron-donating, activating group such as methoxy decreases acidity by destabilizing the carboxylate; an electron-withdrawing, deactivating group such as nitro increases acidity by stabilizing it (Table 20.4): <i>p</i>-methoxybenzoic acid has p<i>K</i><sub>a</sub> 4.46, benzoic acid 4.19, and <i>p</i>-nitrobenzoic acid 3.41.</p><p>Because a benzoic acid's acidity is much easier to measure than a ring's reactivity in electrophilic substitution, the correlation is useful for prediction. In Worked Example 20.1, <i>p</i>-(trifluoromethyl)benzoic acid has p<i>K</i><sub>a</sub> 3.6, stronger than benzoic acid, so –CF<sub>3</sub> stabilizes the negative charge: it is an electron-withdrawing, deactivating group.</p>",
+    "plain": "<p><b>p-Y-benzoic acids:</b> Y withdraws electrons → stronger acid (lower pKa) → Y is <b>deactivating</b>. Y donates → weaker acid → Y is <b>activating</b>.</p><p><b>Shortcut:</b> compare with benzoic acid, pKa 4.19.</p>"},
+   "examples": {
+    "sports": "A benzoic acid's pKa is a quick scouting report on how a substituent will play in electrophilic substitution.",
+    "music": "The same group sounds the same note in both reactions: withdrawing groups strengthen the acid and slow the ring.",
+    "food": "Parabens, preservatives in some foods and cosmetics, are esters of p-hydroxybenzoic acid; its –OH makes it a weaker acid than benzoic acid.",
+    "gaming": "pKa below 4.19? The substituent is a deactivator. Above? An activator.",
+    "health": "Medicinal chemists use substituent effects like these to tune a drug's acidity.",
+    "racing": "Measuring pKa is a quick dyno test that predicts how the ring will perform."},
+   "visual": [{"type": "bars", "id": "benz"}, {"type": "figure", "view": "scale:1", "caption": "The computed benzoic acids alone: does the calculation keep Table 20.4's order?"}],
+   "check": {"q": "p-(Trifluoromethyl)benzoic acid has pKa 3.6. So –CF₃ is:", "options": [{"t": "electron-withdrawing and deactivating", "ok": true, "fb": "Right. It makes the acid stronger than benzoic acid (4.19)."}, {"t": "electron-donating and activating", "ok": false, "fb": "Not quite. Activators weaken the acid."}, {"t": "neither", "ok": false, "fb": "Not quite. 3.6 is clearly lower than 4.19."}]}},
+  {"id": "p3", "short": "Preparation", "title": "Preparing carboxylic acids",
+   "text": {
+    "book": "<p>Earlier chapters gave two routes: KMnO<sub>4</sub> oxidizes a substituted alkylbenzene to a substituted benzoic acid (primary and secondary alkyl groups react, tertiary ones don't), and primary alcohols and aldehydes are oxidized to acids.</p><p><b>Hydrolysis of nitriles.</b> Heating a nitrile with aqueous acid or base gives a carboxylic acid (Section 20.7). Nitriles are usually made by S<sub>N</sub>2 reaction of cyanide with a primary or secondary alkyl halide, so the two steps convert R–Br into R–CO<sub>2</sub>H with one more carbon. A commercial route to the anti-inflammatory drug ibuprofen works this way.</p><p><b>Carboxylation of Grignard reagents.</b> A Grignard reagent adds to a C=O bond of CO<sub>2</sub>, usually bubbled through as a dry gas, to give a metal carboxylate; aqueous HCl in a separate step gives the acid. Cells have no Grignard reagents, but they carboxylate stabilized carbanions: an early step of fatty-acid biosynthesis turns acetyl CoA into malonyl CoA.</p><p>To choose between the two routes from an alkyl halide (Worked Example 20.2): cyanide displacement is S<sub>N</sub>2 and so limited to primary and some secondary halides; the Grignard route needs a molecule with no acidic hydrogens or reactive groups elsewhere. Both work for phenylacetic acid from benzyl bromide.</p>",
+    "plain": "<p><b>Four routes to RCO₂H:</b></p><ul><li>Oxidize an alkylbenzene (KMnO₄).</li><li>Oxidize a 1° alcohol or an aldehyde.</li><li>R–X → R–CN (S<sub>N</sub>2) → R–CO₂H (hydrolysis): +1 carbon.</li><li>R–X → R–MgX → + CO₂ → R–CO₂H: +1 carbon.</li></ul><p><b>Choosing:</b> tertiary halide? use the Grignard route. Acidic H (OH, NH, CO₂H) in the molecule? use the cyanide route.</p>"},
+   "examples": {
+    "sports": "Two plays from the same position, each blocked by a different defense: sterics stop cyanide, acidic H's stop Grignards.",
+    "music": "Both routes add one carbon, a single note added to the end of the chain.",
+    "food": "Your body makes fat by carboxylating acetyl CoA to malonyl CoA, the first committed step.",
+    "gaming": "Cyanide route: blocked by tertiary halides. Grignard route: blocked by acidic hydrogens.",
+    "health": "Ibuprofen can be made by cyanide displacement and nitrile hydrolysis.",
+    "racing": "Bubbling dry CO₂ through a Grignard solution is like a pit crew bolting on one more part."},
+   "visual": [{"type": "rx", "id": "prep"}, {"type": "plan", "id": "make"}, {"type": "drill", "kinds": ["rx:prep", "plan:make", "eff"], "title": "Practice: acidity and preparation"}],
+   "check": {"q": "2-Bromo-2-methylpropane → 2,2-dimethylpropanoic acid works best by:", "options": [{"t": "Grignard formation, then CO₂ and acid", "ok": true, "fb": "Right. A tertiary halide can't undergo S<sub>N</sub>2 with cyanide."}, {"t": "NaCN, then hydrolysis", "ok": false, "fb": "Not quite. Cyanide would cause elimination."}, {"t": "KMnO₄", "ok": false, "fb": "Not quite. Nothing to oxidize here."}]}}
+ ],
+ "worked": {},
+ "quiz": [
+  {"q": "Trifluoroacetic acid is a stronger acid than acetic acid because:", "options": ["the fluorines stabilize the carboxylate", "it has more hydrogen bonds", "it is larger", "fluorine is a donor"], "a": 0, "why": "Electron withdrawal.", "part": "p1"},
+  {"q": "Glycolic acid's pKa is:", "options": ["3.83", "4.76", "0.23", "16"], "a": 0, "why": "Section 20.4.", "part": "p1"},
+  {"q": "Inductive effects operate through:", "options": ["σ bonds, and fade with distance", "π bonds only", "space only, not bonds", "hydrogen bonds"], "a": 0, "why": "Chlorobutanoic acids.", "part": "p1"},
+  {"q": "p-Nitrobenzoic acid has pKa:", "options": ["3.41", "4.19", "4.46", "4.76"], "a": 0, "why": "Table 20.4.", "part": "p2"},
+  {"q": "An activating group on a benzoic acid makes the acid:", "options": ["weaker", "stronger", "no different", "insoluble"], "a": 0, "why": "It destabilizes the carboxylate.", "part": "p2"},
+  {"q": "KMnO₄ oxidation of an alkylbenzene fails when the alkyl group is:", "options": ["tertiary", "primary", "secondary", "methyl"], "a": 0, "why": "No benzylic H.", "part": "p3"},
+  {"q": "R–Br → R–CN → R–CO₂H gives an acid with:", "options": ["one more carbon", "the same carbons", "one fewer carbon", "two more carbons"], "a": 0, "why": "The nitrile carbon becomes the carboxyl carbon.", "part": "p3"},
+  {"q": "A Grignard reagent can't be made from a halide that also has:", "options": ["an acidic O–H", "a methyl group", "a benzene ring", "a second alkyl group"], "a": 0, "why": "The O–H destroys it.", "part": "p3"},
+  {"q": "In fatty-acid biosynthesis, acetyl CoA is carboxylated to:", "options": ["malonyl CoA", "pyruvate", "citrate", "succinate"], "a": 0, "why": "Section 20.5.", "part": "p3"}
+ ],
+ "slides": [
+  {"title": "Stabilize the anion", "body": "Anything that stabilizes the {{carboxylate}} makes the acid stronger.", "say": "Equilibrium logic."},
+  {"title": "Inductive effects", "body": "CF₃CO₂H is {{33,000|33000}} times as strong as acetic acid.", "say": "Electron withdrawal."},
+  {"title": "Distance", "body": "Cl at C2: pKa {{2.86}}; C3: 4.05; C4: {{4.52}}.", "say": "σ effects fade."},
+  {"title": "Benzoic acids", "body": "Withdrawing Y → {{stronger|lower pKa}} acid → deactivating group.", "say": "Table 20.4."},
+  {"title": "Nitrile route", "body": "R–X + CN⁻ ({{SN2|S_N2}}), then hydrolysis: one more carbon.", "say": "Primary or some secondary halides."},
+  {"title": "Grignard route", "body": "R–MgX + {{CO₂|CO2}}, then H₃O⁺.", "say": "No acidic hydrogens allowed."}
+ ],
+ "dialogue": [
+  {"who": "S", "text": "How can one acid be 33,000 times stronger than another when both are carboxylic acids?"},
+  {"who": "T", "text": "Look at what's attached. Trifluoroacetic acid has three fluorines pulling electron density away from the carboxylate. That stabilizes the anion, so dissociation is much more favorable."},
+  {"who": "S", "text": "Does it matter where the substituent is?"},
+  {"who": "T", "text": "A lot. Chlorine on carbon 2 drops the pKa to 2.86. Move it to carbon 4 and it's 4.52, nearly like no chlorine at all."},
+  {"who": "S", "text": "And benzoic acids?"},
+  {"who": "T", "text": "Same idea. Electron-withdrawing groups make the acid stronger, and those are exactly the deactivating groups from Chapter 16. So a pKa below benzoic acid's 4.19 tells you the group deactivates the ring."},
+  {"who": "S", "text": "How do I make an acid from an alkyl halide?"},
+  {"who": "T", "text": "Two ways, each adding one carbon: cyanide then hydrolysis, or Grignard then CO₂. Cyanide needs S<sub>N</sub>2, so no tertiary halides; the Grignard can't tolerate acidic hydrogens elsewhere in the molecule."}
+ ],
+ "mindmap": {"label": "Acidity and preparation", "part": "p1", "children": [
+  {"label": "Inductive effects", "part": "p1", "children": [{"label": "CF₃CO₂H", "part": "p1"}, {"label": "distance", "part": "p1"}]},
+  {"label": "Benzoic acids", "part": "p2", "children": [{"label": "Table 20.4", "part": "p2"}, {"label": "predict EAS", "part": "p2"}]},
+  {"label": "Preparation", "part": "p3", "children": [{"label": "oxidation", "part": "p3"}, {"label": "nitrile hydrolysis", "part": "p3"}, {"label": "Grignard + CO₂", "part": "p3"}]}
+ ]}
+}

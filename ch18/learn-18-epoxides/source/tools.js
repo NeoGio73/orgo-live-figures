@@ -116,11 +116,12 @@
     var d = S.bars[v.id], box = el("div", "tool");
     box.appendChild(el("h3", null, d.title));
     var vals = []; d.rows.forEach(function (r) { vals.push(r[1], r[3]); });
-    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals), W = 640, rowH = 54, L = 250, R = 600;
+    var single = d.rows.every(function (r) { return !r[2]; }), lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals), W = 640, rowH = single ? 30 : 54, L = 250, R = 560;
     var X = function (x) { return L + (x - lo) / (hi - lo) * (R - L); }, s = "";
     d.rows.forEach(function (r, i) {
       var y = 14 + i * rowH;
       [[r[0], r[1], "var(--accent)", 0], [r[2], r[3], "#c0611a", 22]].forEach(function (b) {
+        if (!b[0]) return;   // a row with only one bar
         var x0 = X(0), x1 = X(b[1]);
         s += '<text x="' + (L - 8) + '" y="' + (y + b[3] + 13) + '" text-anchor="end" style="font:12.5px var(--font-ui)">' + b[0] + '</text>' +
           '<rect x="' + Math.min(x0, x1) + '" y="' + (y + b[3]) + '" width="' + Math.max(1, Math.abs(x1 - x0)) + '" height="18" rx="3" fill="' + b[2] + '" opacity=".85"/>' +
@@ -130,7 +131,7 @@
     s += '<line x1="' + X(0) + '" x2="' + X(0) + '" y1="6" y2="' + (d.rows.length * rowH + 6) + '" stroke="currentColor" opacity=".4"/>';
     var w = el("div", "mols"); w.innerHTML = '<svg viewBox="0 0 ' + W + " " + (d.rows.length * rowH + 14) + '" style="width:' + W + 'px;max-width:100%;color:var(--ink)" role="img" aria-label="' + d.title + '">' + s + "</svg>";
     box.appendChild(w);
-    var key = el("p", "lab", '<span style="color:var(--accent)">■</span> ' + d.keyA + ' &nbsp; <span style="color:#c0611a">■</span> ' + d.keyB); box.appendChild(key);
+    var key = el("p", "lab", '<span style="color:var(--accent)">■</span> ' + d.keyA + (d.keyB ? ' &nbsp; <span style="color:#c0611a">■</span> ' + d.keyB : "")); box.appendChild(key);
     if (d.text) box.appendChild(el("p", "out", d.text)); noteP(box, d.note);
     return box;
   }

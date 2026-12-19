@@ -63,7 +63,7 @@
  "quiz": [
   {"q": "During nucleophilic addition the carbonyl carbon changes from:", "options": ["sp² to sp³", "sp³ to sp²", "sp to sp²", "it doesn't change"], "a": 0, "why": "Trigonal to tetrahedral.", "part": "p1"},
   {"q": "Which is most reactive toward nucleophilic addition?", "options": ["formaldehyde", "acetone", "benzophenone", "acetophenone"], "a": 0, "why": "Least hindered and most polarized.", "part": "p1"},
-  {"q": "The two outcomes of nucleophilic addition are:", "options": ["an alcohol, or a C=Nu product after losing water", "always an alkene", "always an ester", "a carbocation"], "a": 0, "why": "Figure 19.5.", "part": "p1"},
+  {"q": "The two outcomes of nucleophilic addition are:", "options": ["an alcohol, or a C=Nu product after losing water", "always an alkene", "always an ester", "a carbocation"], "a": 0, "why": "Figure 19.3.", "part": "p1"},
   {"q": "Aqueous acetone at equilibrium is about:", "options": ["0.1% hydrate", "99.9% hydrate", "50% hydrate", "60% hydrate"], "a": 0, "why": "Steric reasons favor the ketone.", "part": "p2"},
   {"q": "Pyruvic acid in water is about:", "options": ["60% hydrate", "0.1% hydrate", "99.9% hydrate", "no hydrate"], "a": 0, "why": "The neighboring carboxyl destabilizes the keto form.", "part": "p2"},
   {"q": "Why doesn't HCl give a stable addition product with ketones?", "options": ["the equilibrium favors the carbonyl compound", "HCl is too weak an acid", "chloride can't be a nucleophile", "it gives an alkene"], "a": 0, "why": "Reversible additions of H–Y.", "part": "p2"},
