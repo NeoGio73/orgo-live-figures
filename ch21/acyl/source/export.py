@@ -229,6 +229,8 @@ index = {"title": "Carboxylic acid derivatives, computed", "where": "Live figure
          "credit": "An original companion figure for Chapter 21 of " + BOOK, "how": how, "views": views}
 write(os.path.join(HERE, "..", "data"), index, mols)
 records(M, os.path.join(HERE, "acyl21_records"))
+for k, f in FQ.items():   # the harmonic-frequency results too
+    json.dump(f, open(os.path.join(HERE, "acyl21_records", k + "_freq.json"), "w"), ensure_ascii=False)
 t = open(os.path.join(HERE, "..", "..", "..", "tools", "figure_generic.template.html")).read().replace("__TITLE__", "Carboxylic Acid Derivatives")
 open(os.path.join(HERE, "figure.template.html"), "w").write(t)
 for v in views: print(v["id"], "|", v["text"][:1500])
