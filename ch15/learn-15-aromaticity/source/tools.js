@@ -231,7 +231,7 @@
       cnt.textContent = all ? "Hide the counts" : "Count every atom";
       var fv = { pyridine: "pyridine", pyrrole: "pyrrole" }[cur];
       fig.style.display = fv ? "" : "none";
-      if (fv) { fig.textContent = "See the computed π orbitals of " + sp.name + (fv === "pyridine" ? " and its in-plane lone pair" : ""); fig.onclick = function () { showInFigure(fv, partId); }; }
+      if (fv) { fig.textContent = "See the computed π orbitals of " + sp.name + (fv === "pyridine" ? " and its in-plane lone pair" : ""); fig.onclick = function () { showInFigure(fv === "pyridine" ? "pyridine-lp" : fv, partId); }; }
     }
     note.innerHTML = "Facts from Section 15.5 and Worked Example 15.1 of the textbook. Each atom's contribution was counted from the structure and checked with RDKit.";
     go();

@@ -107,7 +107,7 @@ def scatter(points, xlab, ylab, xr, yr, line=None, legend=None, W=640, H=470, xs
         y += ystep
     x = np.ceil(xr[0] / xstep) * xstep
     while x <= xr[1] + 1e-9:
-        s.append(f'<line x1="{X(x):.1f}" x2="{X(x):.1f}" y1="{B}" y2="{B + 5}" stroke="currentColor" opacity=".4"/><text x="{X(x):.1f}" y="{B + 19}" text-anchor="middle" class="muted">{x:g}</text>')
+        s.append(f'<line x1="{X(x):.1f}" x2="{X(x):.1f}" y1="{B}" y2="{B + 5}" stroke="currentColor" opacity=".4"/><text x="{X(x):.1f}" y="{B + 19}" text-anchor="middle" class="muted">{(x + 0.0):g}</text>')
         x += xstep
     s.append(f'<text x="{(L + R) / 2}" y="{B + 42}" text-anchor="middle">{xlab}</text>')
     s.append(f'<text transform="translate(16 {(T + B) / 2}) rotate(-90)" text-anchor="middle">{ylab}</text>')

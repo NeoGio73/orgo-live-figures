@@ -202,6 +202,10 @@ python3 tools/build.py
 Details for each figure, including the surface values used, are in the
 "How this was computed" note on the figure itself.
 
+## Review notes
+
+Outside reviews and what became of each point are in [REVIEW.md](REVIEW.md).
+
 ## Relationship to the textbook
 
 The figures are original. They do not copy artwork or text from the book.

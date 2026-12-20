@@ -53,7 +53,12 @@ if os.path.exists(os.path.join(IN, "carotene.json")):
                   "calc": f"{s['nm']:.0f} nm", "calcsub": f"oscillator strength {s['f']:.1f}", "bookval": "455 nm", "booksub": "Figure 14.14",
                   "text": f"Eleven conjugated C=C bonds bring the strong π → π* band into the visible region (shaded): computed at {s['nm']:.0f} nm, measured at 455 nm. Absorbing blue light, β-carotene looks orange. For this large molecule the geometry is from a force field (MMFF), not optimized with DFT, so expect the computed wavelength to be less reliable than for the smaller molecules."})
 HOW = ("<p>Excited states from time-dependent density functional theory in PySCF. Polyenes: TD-B3LYP/6-31+G*, 10 singlet states, at B3LYP/6-31G* geometries (the same calculations as the Chapter 14 π-orbital figure). "
-       "Benzene: TD-B3LYP/6-31+G*, 12 singlet states, at the B3LYP/6-31G* geometry of the Chapter 15 aromatic figure. β-Carotene: TD-B3LYP/6-31G*, 4 singlet states, at an MMFF geometry (RDKit). "
-       "Each transition is drawn as a line of height equal to its oscillator strength, and the curve adds a Gaussian band of 0.20 eV standard deviation for each. These are vertical excitations of single molecules in the gas phase, without vibrational structure or solvent.</p>")
+       "Benzene: TD-B3LYP/6-31+G*, 12 singlet states, at the B3LYP/6-31G* geometry of the Chapter 15 aromatic figure. "
+       + ("β-Carotene: TD-B3LYP/6-31G*, 4 singlet states, at an MMFF geometry (RDKit). " if any(v["id"] == "carotene" for v in views) else "")
+       + "Each transition is drawn as a line of height equal to its oscillator strength, and the curve adds a Gaussian band of 0.20 eV standard deviation for each. These are vertical excitations of single molecules in the gas phase, without vibrational structure or solvent.</p>")
+import re
+FIGS = "14.13, 14.14 and 15.13" if any(v["id"] == "carotene" for v in views) else "14.13 and 15.13"
+T = os.path.join(HERE, "figure.template.html"); t = open(T).read()
+t = re.sub(r"Figures 14\.13(, 14\.14)? and 15\.13", "Figures " + FIGS, t); open(T, "w").write(t)
 json.dump({"views": views, "how": HOW}, open(os.path.join(HERE, "uv_data.json"), "w"), ensure_ascii=False)
 for v in views: print(v["id"], v["calc"], "|", v["bookval"])

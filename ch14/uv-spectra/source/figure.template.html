@@ -26,7 +26,7 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
 <main class="figure">
   <header class="head">
     <h1>UV spectra, computed</h1>
-    <span class="where">Live figure for Figures 14.13, 14.14 and 15.13: ultraviolet absorption of conjugated and aromatic compounds</span>
+    <span class="where">Live figure for Figures 14.13 and 15.13: ultraviolet absorption of conjugated and aromatic compounds</span>
   </header>
   <div class="body">
     <div class="stagewrap diagwrap" style="aspect-ratio:auto">
@@ -49,15 +49,15 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
   </div>
   <div class="wide">
     <table class="cmp" id="cmp">
-      <caption>Computed transitions (singlet excited states) for this molecule</caption>
-      <thead><tr><th>State</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr></thead>
+      <caption id="cmpcap">Computed transitions (singlet excited states) for this molecule</caption>
+      <thead id="cmphead"><tr><th>State</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
   <p class="caption"><b>Live figure.</b> Ultraviolet spectra computed with time-dependent density functional theory. Each vertical line is one computed electronic transition, its height the oscillator strength (how strongly it absorbs); the curve spreads each line into a band so the result looks like a measured spectrum. Compare with the textbook's measured spectra.</p>
   <details class="how"><summary>How this was computed</summary><div id="how"></div></details>
   <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
-  <p class="credit">An original companion figure for Figures 14.13, 14.14 and 15.13 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
+  <p class="credit">An original companion figure for Figures 14.13 and 15.13 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
 </main>
 <script id="uv-data" type="application/json">/*DATA:uv_data.json*/</script>
 <script>
@@ -113,11 +113,22 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
     $("vname").textContent = V.title; $("vtext").innerHTML = V.text;
     $("v1").textContent = V.calc; $("s1").textContent = V.calcsub; $("v2").textContent = V.bookval; $("s2").textContent = V.booksub;
     var tb = document.querySelector("#cmp tbody"); tb.innerHTML = "";
-    series[0].states.forEach(function (st, i) {
-      var tr = document.createElement("tr");
-      tr.innerHTML = "<td>S" + (i + 1) + "</td><td>" + Math.round(st.nm) + " nm</td><td>" + st.eV.toFixed(2) + " eV</td><td>" + (st.f < 0.0005 ? "0.000 (forbidden)" : st.f.toFixed(3)) + "</td>";
-      tb.appendChild(tr);
-    });
+    function cells(st) { return "<td>" + Math.round(st.nm) + " nm</td><td>" + st.eV.toFixed(2) + " eV</td><td>" + (st.f < 0.0005 ? "0.000 (forbidden)" : st.f.toFixed(3)) + "</td>"; }
+    if (series.length > 1) {
+      // several molecules: one row each, its strongest computed band
+      $("cmpcap").textContent = "Strongest computed band (π → π*) of each molecule";
+      $("cmphead").innerHTML = "<tr><th>Molecule</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr>";
+      series.forEach(function (sr) {
+        var best = sr.states.reduce(function (a, b) { return b.f > a.f ? b : a; });
+        var tr = document.createElement("tr"); tr.innerHTML = "<td>" + sr.name + "</td>" + cells(best); tb.appendChild(tr);
+      });
+    } else {
+      $("cmpcap").textContent = "Computed transitions (singlet excited states) of " + series[0].name;
+      $("cmphead").innerHTML = "<tr><th>State</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr>";
+      series[0].states.forEach(function (st, i) {
+        var tr = document.createElement("tr"); tr.innerHTML = "<td>S" + (i + 1) + "</td>" + cells(st); tb.appendChild(tr);
+      });
+    }
   }
   function update() {
     Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === state.v)); });

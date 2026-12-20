@@ -218,7 +218,7 @@ footer.ly-credit a { color: var(--accent); }
     <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
 
-  <section class="ly-view" id="view-slides" role="tabpanel" aria-label="Slides">
+  <section class="ly-view" id="view-slides" hidden role="tabpanel" aria-label="Slides">
     <div class="slide" id="slide" aria-live="polite"></div>
     <div class="bar">
       <button class="btn ghost" id="sprev">&larr; Back</button>
@@ -231,7 +231,7 @@ footer.ly-credit a { color: var(--accent); }
     <p class="bar note" style="margin:0" id="snote">Fill in the blanks, then check. Narration uses your browser's built-in voice.</p>
   </section>
 
-  <section class="ly-view" id="view-listen" role="tabpanel" aria-label="Listen">
+  <section class="ly-view" id="view-listen" hidden role="tabpanel" aria-label="Listen">
     <div class="bar">
       <button class="btn" id="lplay">&#9654; Play the conversation</button>
       <button class="btn ghost" id="lstop">Stop</button>
@@ -240,7 +240,7 @@ footer.ly-credit a { color: var(--accent); }
     <div class="transcript" id="transcript"></div>
   </section>
 
-  <section class="ly-view" id="view-map" role="tabpanel" aria-label="Mind map">
+  <section class="ly-view" id="view-map" hidden role="tabpanel" aria-label="Mind map">
     <p class="bar note" style="margin:0">Click a topic to fold or unfold it. Click a detail to jump to that part of the reading. Drag to move; use + and &minus; to zoom.</p>
     <div class="mapwrap" id="mapwrap">
       <svg id="map" aria-label="Mind map of phenols and spectroscopy"><g id="mapg"></g></svg>
@@ -248,7 +248,7 @@ footer.ly-credit a { color: var(--accent); }
     </div>
   </section>
 
-  <section class="ly-view" id="view-quiz" role="tabpanel" aria-label="Quiz">
+  <section class="ly-view" id="view-quiz" hidden role="tabpanel" aria-label="Quiz">
     <div class="score" id="score" aria-live="polite"></div>
     <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
     <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
@@ -307,7 +307,7 @@ footer.ly-credit a { color: var(--accent); }
   function setMode(m) {
     stopAudio();
     each(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
-    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { $("view-" + v).classList.toggle("on", v === m); });
+    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { var el = $("view-" + v); el.classList.toggle("on", v === m); el.hidden = v !== m; });
     if (m === "map") fitMap();
   }
   each(document.querySelectorAll(".ly-modes button"), function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });

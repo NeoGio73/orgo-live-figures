@@ -145,6 +145,26 @@ table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transpar
 table.cmp tr:last-child td { border-bottom: 0; }
 .moltag { font-family: var(--font-ui); }
 
+/* ---- a figure embedded in a section page (embed.js adds html.embedded) ----
+   The section page's column is under about 920 px wide. Two columns there leave
+   the 3D stage short beside a long explanation, so the figure stacks: a wide,
+   shorter stage on top, the controls and the explanation under it. */
+@media (max-width: 920px) {
+  html.embedded .body { grid-template-columns: minmax(0, 1fr); }
+  html.embedded .stagewrap { aspect-ratio: 16 / 9; min-height: 280px; }
+  html.embedded .tabs:not(.views) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  html.embedded .tabs.views { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+@media (max-width: 560px) {
+  html.embedded .stagewrap { aspect-ratio: 1 / 1; }
+}
+
+/* ---- table titles stay put while a wide table scrolls (embed.js moves each
+   caption out of its table into p.tcap, and the table into div.tscroll) ---- */
+.wide.split { overflow-x: visible; }
+.tscroll { overflow-x: auto; }
+p.tcap { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; margin: 0; }
+
 /* ---- Section page ("study it your way") ---- */
 .ly { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 .ly-top h1 { font-size: 22px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
@@ -344,7 +364,7 @@ footer.ly-credit a { color: var(--accent); }
     <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
 
-  <section class="ly-view" id="view-slides" role="tabpanel" aria-label="Slides">
+  <section class="ly-view" id="view-slides" hidden role="tabpanel" aria-label="Slides">
     <div class="slide" id="slide" aria-live="polite"></div>
     <div class="bar">
       <button class="btn ghost" id="sprev">&larr; Back</button>
@@ -357,7 +377,7 @@ footer.ly-credit a { color: var(--accent); }
     <p class="bar note" style="margin:0" id="snote">Fill in the blanks, then check. Narration uses your browser's built-in voice.</p>
   </section>
 
-  <section class="ly-view" id="view-listen" role="tabpanel" aria-label="Listen">
+  <section class="ly-view" id="view-listen" hidden role="tabpanel" aria-label="Listen">
     <div class="bar">
       <button class="btn" id="lplay">&#9654; Play the conversation</button>
       <button class="btn ghost" id="lstop">Stop</button>
@@ -366,7 +386,7 @@ footer.ly-credit a { color: var(--accent); }
     <div class="transcript" id="transcript"></div>
   </section>
 
-  <section class="ly-view" id="view-map" role="tabpanel" aria-label="Mind map">
+  <section class="ly-view" id="view-map" hidden role="tabpanel" aria-label="Mind map">
     <p class="bar note" style="margin:0">Click a topic to fold or unfold it. Click a detail to jump to that part of the reading. Drag to move; use + and &minus; to zoom.</p>
     <div class="mapwrap" id="mapwrap">
       <svg id="map" aria-label="Mind map of mass spectrometry"><g id="mapg"></g></svg>
@@ -374,7 +394,7 @@ footer.ly-credit a { color: var(--accent); }
     </div>
   </section>
 
-  <section class="ly-view" id="view-quiz" role="tabpanel" aria-label="Quiz">
+  <section class="ly-view" id="view-quiz" hidden role="tabpanel" aria-label="Quiz">
     <div class="score" id="score" aria-live="polite"></div>
     <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
     <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
@@ -1480,12 +1500,30 @@ footer.ly-credit a { color: var(--accent); }
 <script id="isodata" type="application/json">{"iso": {"H": [[0, 1.007825, 0.99985], [1, 2.014102, 0.00015]], "C": [[0, 12.0, 0.989], [1, 13.003355, 0.011]], "N": [[0, 14.003074, 0.99632], [1, 15.000109, 0.00368]], "O": [[0, 15.994915, 0.99757], [1, 16.999132, 0.00038], [2, 17.99916, 0.00205]], "F": [[0, 18.998403, 1.0]], "Si": [[0, 27.976927, 0.92223], [1, 28.976495, 0.04685], [2, 29.97377, 0.03092]], "P": [[0, 30.973762, 1.0]], "S": [[0, 31.972071, 0.9499], [1, 32.971459, 0.0075], [2, 33.967867, 0.0425]], "Cl": [[0, 34.968853, 0.7576], [2, 36.965903, 0.2424]], "Br": [[0, 78.918338, 0.507], [2, 80.916291, 0.493]], "I": [[0, 126.904473, 1.0]]}, "nominal": {"H": 1, "C": 12, "N": 14, "O": 16, "F": 19, "Si": 28, "P": 31, "S": 32, "Cl": 35, "Br": 79, "I": 127}, "V": 3000.0, "R": 0.3, "u": 1.66054e-27, "e": 1.602177e-19}</script>
 <script id="audio-ok" type="application/json">{"d01": 1, "d02": 1, "d03": 1, "d04": 1, "d05": 1, "d06": 1, "d07": 1, "d08": 1, "d09": 1, "d10": 1, "d11": 1, "d12": 1, "d13": 1, "d14": 1, "d15": 1, "d16": 1, "d17": 1, "s01": 1, "s02": 1, "s03": 1, "s04": 1, "s05": 1, "s06": 1, "s07": 1, "s08": 1}</script>
 <script>
-/* When a figure is shown inside another page, tell that page how tall the figure is,
-   so the frame can fit it exactly, and tell it once the figure has loaded and can
-   take "live-figure-view" messages. Harmless when the figure is opened by itself. */
+/* Shared by every figure.
+   1. Table titles: each wide table's caption moves out of the table into a
+      paragraph above it, so on a phone the title wraps and only the table
+      scrolls sideways. The paragraph keeps the caption's id, so code that
+      writes the title by id still works, and the table is labelled by it.
+   2. When a figure is shown inside another page, mark it (html.embedded, for
+      the stacked layout in base.css), tell that page how tall the figure is so
+      the frame fits it exactly, and tell it once the figure has loaded and can
+      take "live-figure-view" messages. Harmless when opened by itself. */
 (function () {
   "use strict";
+  var n = 0;
+  Array.prototype.forEach.call(document.querySelectorAll(".wide > table"), function (t) {
+    var cap = t.querySelector(":scope > caption"), wrap = t.parentNode;
+    var sc = document.createElement("div"); sc.className = "tscroll";
+    wrap.insertBefore(sc, t); sc.appendChild(t); wrap.classList.add("split");
+    if (!cap) return;
+    var p = document.createElement("p"); p.className = "tcap";
+    p.id = cap.id || ("tcap" + (++n)); cap.removeAttribute("id");
+    p.innerHTML = cap.innerHTML; wrap.insertBefore(p, sc); t.removeChild(cap);
+    t.setAttribute("aria-labelledby", p.id);
+  });
   if (window.parent === window) return;
+  document.documentElement.classList.add("embedded");
   var last = 0;
   function post() {
     var h = Math.ceil(document.body.getBoundingClientRect().height);
@@ -1584,7 +1622,7 @@ footer.ly-credit a { color: var(--accent); }
   function setMode(m) {
     stopAudio();
     each(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
-    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { $("view-" + v).classList.toggle("on", v === m); });
+    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { var el = $("view-" + v); el.classList.toggle("on", v === m); el.hidden = v !== m; });
     if (m === "map") fitMap();
   }
   each(document.querySelectorAll(".ly-modes button"), function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });

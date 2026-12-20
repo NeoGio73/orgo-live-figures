@@ -145,6 +145,26 @@ table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transpar
 table.cmp tr:last-child td { border-bottom: 0; }
 .moltag { font-family: var(--font-ui); }
 
+/* ---- a figure embedded in a section page (embed.js adds html.embedded) ----
+   The section page's column is under about 920 px wide. Two columns there leave
+   the 3D stage short beside a long explanation, so the figure stacks: a wide,
+   shorter stage on top, the controls and the explanation under it. */
+@media (max-width: 920px) {
+  html.embedded .body { grid-template-columns: minmax(0, 1fr); }
+  html.embedded .stagewrap { aspect-ratio: 16 / 9; min-height: 280px; }
+  html.embedded .tabs:not(.views) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  html.embedded .tabs.views { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+@media (max-width: 560px) {
+  html.embedded .stagewrap { aspect-ratio: 1 / 1; }
+}
+
+/* ---- table titles stay put while a wide table scrolls (embed.js moves each
+   caption out of its table into p.tcap, and the table into div.tscroll) ---- */
+.wide.split { overflow-x: visible; }
+.tscroll { overflow-x: auto; }
+p.tcap { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; margin: 0; }
+
 /* ---- Section page ("study it your way") ---- */
 .ly { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 .ly-top h1 { font-size: 22px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
@@ -347,7 +367,7 @@ footer.ly-credit a { color: var(--accent); }
     <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
 
-  <section class="ly-view" id="view-slides" role="tabpanel" aria-label="Slides">
+  <section class="ly-view" id="view-slides" hidden role="tabpanel" aria-label="Slides">
     <div class="slide" id="slide" aria-live="polite"></div>
     <div class="bar">
       <button class="btn ghost" id="sprev">&larr; Back</button>
@@ -360,7 +380,7 @@ footer.ly-credit a { color: var(--accent); }
     <p class="bar note" style="margin:0" id="snote">Fill in the blanks, then check. Narration uses your browser's built-in voice.</p>
   </section>
 
-  <section class="ly-view" id="view-listen" role="tabpanel" aria-label="Listen">
+  <section class="ly-view" id="view-listen" hidden role="tabpanel" aria-label="Listen">
     <div class="bar">
       <button class="btn" id="lplay">&#9654; Play the conversation</button>
       <button class="btn ghost" id="lstop">Stop</button>
@@ -369,7 +389,7 @@ footer.ly-credit a { color: var(--accent); }
     <div class="transcript" id="transcript"></div>
   </section>
 
-  <section class="ly-view" id="view-map" role="tabpanel" aria-label="Mind map">
+  <section class="ly-view" id="view-map" hidden role="tabpanel" aria-label="Mind map">
     <p class="bar note" style="margin:0">Click a topic to fold or unfold it. Click a detail to jump to that part of the reading. Drag to move; use + and &minus; to zoom.</p>
     <div class="mapwrap" id="mapwrap">
       <svg id="map" aria-label="Mind map of aromaticity"><g id="mapg"></g></svg>
@@ -377,7 +397,7 @@ footer.ly-credit a { color: var(--accent); }
     </div>
   </section>
 
-  <section class="ly-view" id="view-quiz" role="tabpanel" aria-label="Quiz">
+  <section class="ly-view" id="view-quiz" hidden role="tabpanel" aria-label="Quiz">
     <div class="score" id="score" aria-live="polite"></div>
     <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
     <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
@@ -935,12 +955,30 @@ footer.ly-credit a { color: var(--accent); }
 <script id="structs" type="application/json">{"cyclobutadiene":{"name":"cyclobutadiene","n":4,"doubles":[0,2],"atoms":[{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":4,"verdict":"antiaromatic","planar":true,"conj":true,"note":"Planar with 4 π electrons (4n, n = 1): antiaromatic. It dimerizes even at −78 °C.","formula":"C4H4","smiles":"C1=CC=C1","rdkitAromatic":false},"benzene":{"name":"benzene","n":6,"doubles":[0,2,4],"atoms":[{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":6,"verdict":"aromatic","planar":true,"conj":true,"note":"6 π electrons (4n + 2, n = 1) in a planar, fully conjugated ring.","formula":"C6H6","smiles":"c1ccccc1","rdkitAromatic":true},"cot":{"name":"cyclooctatetraene","n":8,"doubles":[0,2,4,6],"atoms":[{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":8,"verdict":"nonaromatic","planar":false,"conj":true,"note":"8 π electrons would be antiaromatic, but the molecule is tub-shaped: its p orbitals don't line up around the ring, so it acts like an ordinary polyene.","formula":"C8H8","smiles":"C1=CC=CC=CC=C1","rdkitAromatic":false},"cot2":{"name":"cyclooctatetraene dianion","n":8,"doubles":[1,3,6],"atoms":[{"el":"C","h":1,"q":-1,"rad":0,"pi":2,"plp":1,"ilp":0,"kind":"carbanion"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":-1,"rad":0,"pi":2,"plp":1,"ilp":0,"kind":"carbanion"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":10,"verdict":"aromatic","planar":true,"conj":true,"note":"10 π electrons (n = 2): aromatic and planar. Cyclooctatetraene takes up two electrons from potassium easily (Problem 15-7).","formula":"C8H8-2","smiles":"c1cc[cH-]cc[cH-]c1","rdkitAromatic":true},"cpd":{"name":"1,3-cyclopentadiene","n":5,"doubles":[1,3],"atoms":[{"el":"C","h":2,"q":0,"rad":0,"pi":null,"plp":0,"ilp":0,"kind":"sp3"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":4,"verdict":"nonaromatic","planar":true,"conj":false,"note":"The CH₂ carbon is sp³ and has no p orbital, so the ring isn't fully conjugated.","formula":"C5H6","smiles":"C1=CCC=C1","rdkitAromatic":false},"cpanion":{"name":"cyclopentadienyl anion","n":5,"doubles":[1,3],"atoms":[{"el":"C","h":1,"q":-1,"rad":0,"pi":2,"plp":1,"ilp":0,"kind":"carbanion"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":6,"verdict":"aromatic","planar":true,"conj":true,"note":"6 π electrons in 5 p orbitals: aromatic. This is why cyclopentadiene (pKa 16) is so acidic for a hydrocarbon.","formula":"C5H5-","smiles":"c1cc[cH-]c1","rdkitAromatic":true},"cpcation":{"name":"cyclopentadienyl cation","n":5,"doubles":[1,3],"atoms":[{"el":"C","h":1,"q":1,"rad":0,"pi":0,"plp":0,"ilp":0,"kind":"carbocation"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":4,"verdict":"antiaromatic","planar":true,"conj":true,"note":"Only 4 π electrons (4n): highly reactive and difficult to prepare.","formula":"C5H5+","smiles":"C1=C[CH+]C=C1","rdkitAromatic":false},"cpradical":{"name":"cyclopentadienyl radical","n":5,"doubles":[1,3],"atoms":[{"el":"C","h":1,"q":0,"rad":1,"pi":1,"plp":0,"ilp":0,"kind":"radical"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":5,"verdict":"radical","planar":true,"conj":true,"note":"5 π electrons, an odd number, can't fill the orbitals: highly reactive.","formula":"C5H5","smiles":"[CH]1C=CC=C1","rdkitAromatic":false},"cht":{"name":"1,3,5-cycloheptatriene","n":7,"doubles":[1,3,5],"atoms":[{"el":"C","h":2,"q":0,"rad":0,"pi":null,"plp":0,"ilp":0,"kind":"sp3"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":6,"verdict":"nonaromatic","planar":true,"conj":false,"note":"6 π electrons, but the CH₂ carbon is sp³ and breaks the ring of p orbitals.","formula":"C7H8","smiles":"C1=CC=CCC=C1","rdkitAromatic":false},"tropylium":{"name":"cycloheptatrienyl cation","n":7,"doubles":[1,3,5],"atoms":[{"el":"C","h":1,"q":1,"rad":0,"pi":0,"plp":0,"ilp":0,"kind":"carbocation"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":6,"verdict":"aromatic","planar":true,"conj":true,"note":"6 π electrons in 7 p orbitals: aromatic and extraordinarily stable.","formula":"C7H7+","smiles":"c1ccc[cH+]cc1","rdkitAromatic":true},"chtradical":{"name":"cycloheptatrienyl radical","n":7,"doubles":[1,3,5],"atoms":[{"el":"C","h":1,"q":0,"rad":1,"pi":1,"plp":0,"ilp":0,"kind":"radical"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":7,"verdict":"radical","planar":true,"conj":true,"note":"7 π electrons, an odd number: reactive and difficult to prepare.","formula":"C7H7","smiles":"[CH]1C=CC=CC=C1","rdkitAromatic":false},"chtanion":{"name":"cycloheptatrienyl anion","n":7,"doubles":[1,3,5],"atoms":[{"el":"C","h":1,"q":-1,"rad":0,"pi":2,"plp":1,"ilp":0,"kind":"carbanion"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":8,"verdict":"notaromatic","planar":true,"conj":true,"note":"8 π electrons (4n): not aromatic; reactive and difficult to prepare.","formula":"C7H7-","smiles":"C1=CC=C[CH-]C=C1","rdkitAromatic":false},"pyridine":{"name":"pyridine","n":6,"doubles":[0,2,4],"atoms":[{"el":"N","h":0,"q":0,"rad":0,"pi":1,"plp":0,"ilp":1,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":6,"verdict":"aromatic","planar":true,"conj":true,"note":"N is in a double bond: it gives 1 π electron, and its lone pair lies in the ring plane.","formula":"C5H5N","smiles":"c1ccncc1","rdkitAromatic":true},"pyrimidine":{"name":"pyrimidine","n":6,"doubles":[0,2,4],"atoms":[{"el":"N","h":0,"q":0,"rad":0,"pi":1,"plp":0,"ilp":1,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"N","h":0,"q":0,"rad":0,"pi":1,"plp":0,"ilp":1,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":6,"verdict":"aromatic","planar":true,"conj":true,"note":"Two pyridine-like N atoms, 1 π electron each. Parent ring of cytosine, thymine and uracil.","formula":"C4H4N2","smiles":"c1cncnc1","rdkitAromatic":true},"pyrrole":{"name":"pyrrole","n":5,"doubles":[1,3],"atoms":[{"el":"N","h":1,"q":0,"rad":0,"pi":2,"plp":1,"ilp":0,"kind":"lonepair"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":6,"verdict":"aromatic","planar":true,"conj":true,"note":"The N–H nitrogen gives its lone pair, 2 π electrons: 4 + 2 = 6.","formula":"C4H5N","smiles":"c1cc[nH]c1","rdkitAromatic":true},"imidazole":{"name":"imidazole","n":5,"doubles":[1,3],"atoms":[{"el":"N","h":1,"q":0,"rad":0,"pi":2,"plp":1,"ilp":0,"kind":"lonepair"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"N","h":0,"q":0,"rad":0,"pi":1,"plp":0,"ilp":1,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":6,"verdict":"aromatic","planar":true,"conj":true,"note":"One pyrrole-like N (2 π electrons) and one pyridine-like N (1 π electron). Part of histidine.","formula":"C3H4N2","smiles":"c1c[nH]cn1","rdkitAromatic":true},"furan":{"name":"furan","n":5,"doubles":[1,3],"atoms":[{"el":"O","h":0,"q":0,"rad":0,"pi":2,"plp":1,"ilp":1,"kind":"lonepair"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":6,"verdict":"aromatic","planar":true,"conj":true,"note":"One O lone pair is in a p orbital (2 π electrons); the other lies in the ring plane.","formula":"C4H4O","smiles":"c1ccoc1","rdkitAromatic":true},"thiophene":{"name":"thiophene","n":5,"doubles":[1,3],"atoms":[{"el":"S","h":0,"q":0,"rad":0,"pi":2,"plp":1,"ilp":1,"kind":"lonepair"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"},{"el":"C","h":1,"q":0,"rad":0,"pi":1,"plp":0,"ilp":0,"kind":"double"}],"pi":6,"verdict":"aromatic","planar":true,"conj":true,"note":"One S lone pair is in a p orbital (2 π electrons); the other lies in the ring plane (Worked Example 15.1).","formula":"C4H4S","smiles":"c1ccsc1","rdkitAromatic":true}}</script>
 <script id="audio-ok" type="application/json">{}</script>
 <script>
-/* When a figure is shown inside another page, tell that page how tall the figure is,
-   so the frame can fit it exactly, and tell it once the figure has loaded and can
-   take "live-figure-view" messages. Harmless when the figure is opened by itself. */
+/* Shared by every figure.
+   1. Table titles: each wide table's caption moves out of the table into a
+      paragraph above it, so on a phone the title wraps and only the table
+      scrolls sideways. The paragraph keeps the caption's id, so code that
+      writes the title by id still works, and the table is labelled by it.
+   2. When a figure is shown inside another page, mark it (html.embedded, for
+      the stacked layout in base.css), tell that page how tall the figure is so
+      the frame fits it exactly, and tell it once the figure has loaded and can
+      take "live-figure-view" messages. Harmless when opened by itself. */
 (function () {
   "use strict";
+  var n = 0;
+  Array.prototype.forEach.call(document.querySelectorAll(".wide > table"), function (t) {
+    var cap = t.querySelector(":scope > caption"), wrap = t.parentNode;
+    var sc = document.createElement("div"); sc.className = "tscroll";
+    wrap.insertBefore(sc, t); sc.appendChild(t); wrap.classList.add("split");
+    if (!cap) return;
+    var p = document.createElement("p"); p.className = "tcap";
+    p.id = cap.id || ("tcap" + (++n)); cap.removeAttribute("id");
+    p.innerHTML = cap.innerHTML; wrap.insertBefore(p, sc); t.removeChild(cap);
+    t.setAttribute("aria-labelledby", p.id);
+  });
   if (window.parent === window) return;
+  document.documentElement.classList.add("embedded");
   var last = 0;
   function post() {
     var h = Math.ceil(document.body.getBoundingClientRect().height);
@@ -992,7 +1030,7 @@ footer.ly-credit a { color: var(--accent); }
   function setMode(m) {
     stopAudio();
     each(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
-    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { $("view-" + v).classList.toggle("on", v === m); });
+    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { var el = $("view-" + v); el.classList.toggle("on", v === m); el.hidden = v !== m; });
     if (m === "map") fitMap();
   }
   each(document.querySelectorAll(".ly-modes button"), function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
@@ -1279,7 +1317,7 @@ footer.ly-credit a { color: var(--accent); }
       cnt.textContent = all ? "Hide the counts" : "Count every atom";
       var fv = { pyridine: "pyridine", pyrrole: "pyrrole" }[cur];
       fig.style.display = fv ? "" : "none";
-      if (fv) { fig.textContent = "See the computed π orbitals of " + sp.name + (fv === "pyridine" ? " and its in-plane lone pair" : ""); fig.onclick = function () { showInFigure(fv, partId); }; }
+      if (fv) { fig.textContent = "See the computed π orbitals of " + sp.name + (fv === "pyridine" ? " and its in-plane lone pair" : ""); fig.onclick = function () { showInFigure(fv === "pyridine" ? "pyridine-lp" : fv, partId); }; }
     }
     note.innerHTML = "Facts from Section 15.5 and Worked Example 15.1 of the textbook. Each atom's contribution was counted from the structure and checked with RDKit.";
     go();

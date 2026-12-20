@@ -134,3 +134,23 @@ table.cmp td:first-child { font-family: var(--font-ui); }
 table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transparent); }
 table.cmp tr:last-child td { border-bottom: 0; }
 .moltag { font-family: var(--font-ui); }
+
+/* ---- a figure embedded in a section page (embed.js adds html.embedded) ----
+   The section page's column is under about 920 px wide. Two columns there leave
+   the 3D stage short beside a long explanation, so the figure stacks: a wide,
+   shorter stage on top, the controls and the explanation under it. */
+@media (max-width: 920px) {
+  html.embedded .body { grid-template-columns: minmax(0, 1fr); }
+  html.embedded .stagewrap { aspect-ratio: 16 / 9; min-height: 280px; }
+  html.embedded .tabs:not(.views) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  html.embedded .tabs.views { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+@media (max-width: 560px) {
+  html.embedded .stagewrap { aspect-ratio: 1 / 1; }
+}
+
+/* ---- table titles stay put while a wide table scrolls (embed.js moves each
+   caption out of its table into p.tcap, and the table into div.tscroll) ---- */
+.wide.split { overflow-x: visible; }
+.tscroll { overflow-x: auto; }
+p.tcap { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; margin: 0; }

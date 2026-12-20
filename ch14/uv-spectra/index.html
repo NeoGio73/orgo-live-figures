@@ -145,6 +145,26 @@ table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transpar
 table.cmp tr:last-child td { border-bottom: 0; }
 .moltag { font-family: var(--font-ui); }
 
+/* ---- a figure embedded in a section page (embed.js adds html.embedded) ----
+   The section page's column is under about 920 px wide. Two columns there leave
+   the 3D stage short beside a long explanation, so the figure stacks: a wide,
+   shorter stage on top, the controls and the explanation under it. */
+@media (max-width: 920px) {
+  html.embedded .body { grid-template-columns: minmax(0, 1fr); }
+  html.embedded .stagewrap { aspect-ratio: 16 / 9; min-height: 280px; }
+  html.embedded .tabs:not(.views) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  html.embedded .tabs.views { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+@media (max-width: 560px) {
+  html.embedded .stagewrap { aspect-ratio: 1 / 1; }
+}
+
+/* ---- table titles stay put while a wide table scrolls (embed.js moves each
+   caption out of its table into p.tcap, and the table into div.tscroll) ---- */
+.wide.split { overflow-x: visible; }
+.tscroll { overflow-x: auto; }
+p.tcap { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; margin: 0; }
+
 .tabs.views { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .tabs.views button { text-align: left; }
 svg.ediag { width: 100%; height: auto; display: block; }
@@ -162,7 +182,7 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
 <main class="figure">
   <header class="head">
     <h1>UV spectra, computed</h1>
-    <span class="where">Live figure for Figures 14.13, 14.14 and 15.13: ultraviolet absorption of conjugated and aromatic compounds</span>
+    <span class="where">Live figure for Figures 14.13 and 15.13: ultraviolet absorption of conjugated and aromatic compounds</span>
   </header>
   <div class="body">
     <div class="stagewrap diagwrap" style="aspect-ratio:auto">
@@ -185,24 +205,42 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
   </div>
   <div class="wide">
     <table class="cmp" id="cmp">
-      <caption>Computed transitions (singlet excited states) for this molecule</caption>
-      <thead><tr><th>State</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr></thead>
+      <caption id="cmpcap">Computed transitions (singlet excited states) for this molecule</caption>
+      <thead id="cmphead"><tr><th>State</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
   <p class="caption"><b>Live figure.</b> Ultraviolet spectra computed with time-dependent density functional theory. Each vertical line is one computed electronic transition, its height the oscillator strength (how strongly it absorbs); the curve spreads each line into a band so the result looks like a measured spectrum. Compare with the textbook's measured spectra.</p>
   <details class="how"><summary>How this was computed</summary><div id="how"></div></details>
   <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
-  <p class="credit">An original companion figure for Figures 14.13, 14.14 and 15.13 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
+  <p class="credit">An original companion figure for Figures 14.13 and 15.13 of John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href="https://openstax.org/details/books/organic-chemistry">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax.</p>
 </main>
-<script id="uv-data" type="application/json">{"views": [{"id": "butadiene", "tab": "Figure 14.13", "sub": "1,3-butadiene", "title": "1,3-Butadiene", "range": [160, 300], "series": [{"name": "1,3-butadiene", "states": [{"nm": 220.3543034889012, "eV": 5.626583916762253, "f": 0.6530516473746284}, {"nm": 203.9085935549637, "eV": 6.080381206031906, "f": 2.699733006283916e-10}, {"nm": 195.55890834094106, "eV": 6.3399923353961265, "f": 0.02489190761948845}, {"nm": 195.11886715755645, "eV": 6.354290582257432, "f": 0.01622931517659981}, {"nm": 187.79350179292223, "eV": 6.602155922131745, "f": 6.699184132422483e-11}, {"nm": 174.02607477519766, "eV": 7.124460984376022, "f": 1.5336367437533234e-10}, {"nm": 172.02112753524364, "eV": 7.20749827515217, "f": 0.0002893732374123877}, {"nm": 167.2866829061749, "eV": 7.411480450571089, "f": 1.6916126022701694e-10}, {"nm": 162.90229079681654, "eV": 7.610954848673184, "f": 0.04093835890665029}, {"nm": 161.52479182517627, "eV": 7.675861804186212, "f": 2.731151387185626e-11}]}], "book": [{"nm": 217, "label": "book 217 nm"}], "calc": "220 nm", "calcsub": "oscillator strength 0.65", "bookval": "217 nm", "booksub": "Figure 14.13", "text": "One strong π → π* transition (HOMO → LUMO) dominates, computed at 220 nm against the measured 217 nm. The calculation is for one molecule in the gas phase; the textbook's spectrum is measured in solution."}, {"id": "chain", "tab": "Section 14.8", "sub": "longer conjugation", "title": "Longer conjugation, longer wavelength", "range": [160, 380], "series": [{"name": "1,3-butadiene", "states": [{"nm": 220.3543034889012, "eV": 5.626583916762253, "f": 0.6530516473746284}, {"nm": 203.9085935549637, "eV": 6.080381206031906, "f": 2.699733006283916e-10}, {"nm": 195.55890834094106, "eV": 6.3399923353961265, "f": 0.02489190761948845}, {"nm": 195.11886715755645, "eV": 6.354290582257432, "f": 0.01622931517659981}, {"nm": 187.79350179292223, "eV": 6.602155922131745, "f": 6.699184132422483e-11}, {"nm": 174.02607477519766, "eV": 7.124460984376022, "f": 1.5336367437533234e-10}, {"nm": 172.02112753524364, "eV": 7.20749827515217, "f": 0.0002893732374123877}, {"nm": 167.2866829061749, "eV": 7.411480450571089, "f": 1.6916126022701694e-10}, {"nm": 162.90229079681654, "eV": 7.610954848673184, "f": 0.04093835890665029}, {"nm": 161.52479182517627, "eV": 7.675861804186212, "f": 2.731151387185626e-11}], "color": "#1f77b4"}, {"name": "1,3,5-hexatriene", "states": [{"nm": 266.90376857067236, "eV": 4.645277159777934, "f": 1.0746442890326267}, {"nm": 222.10458263983895, "eV": 5.582244027852891, "f": 2.1632844785168542e-13}, {"nm": 220.65368068250118, "eV": 5.618949913570714, "f": 0.013267293444505545}, {"nm": 218.7741445387933, "eV": 5.667223531435862, "f": 9.555128352578303e-13}, {"nm": 214.34915322645875, "eV": 5.784216831918685, "f": 8.774588008383917e-14}, {"nm": 199.69859785662828, "eV": 6.208566275914129, "f": 0.003992444778226213}, {"nm": 195.394978611927, "eV": 6.345311372931666, "f": 0.010407726307706304}, {"nm": 192.98546369176768, "eV": 6.424535590826931, "f": 0.00794808095975539}, {"nm": 191.1310259530889, "eV": 6.4868692762854, "f": 4.956471969167358e-13}, {"nm": 181.08455517822063, "eV": 6.846757189091949, "f": 2.5399088105258696e-12}], "color": "#2ca02c"}, {"name": "1,3,5,7-octatetraene", "states": [{"nm": 310.70882893526345, "eV": 3.9903661065850256, "f": 1.4949915711598494}, {"nm": 256.4360287704488, "eV": 4.834897755766826, "f": 1.7771144054545067e-14}, {"nm": 243.20845658659445, "eV": 5.0978571937878066, "f": 4.821933418837615e-08}, {"nm": 231.67580779298163, "eV": 5.351624719952998, "f": 6.691074258409209e-11}, {"nm": 226.17373519253573, "eV": 5.481812372884743, "f": 0.015152039481358098}, {"nm": 215.9312944617979, "eV": 5.741835536577817, "f": 3.478365738754615e-12}, {"nm": 214.2188507190939, "eV": 5.787735186880496, "f": 7.24126966561483e-11}, {"nm": 211.6435536887221, "eV": 5.858160848232193, "f": 6.341329576642144e-12}, {"nm": 208.27190975663225, "eV": 5.952996644860881, "f": 0.0019379447047089594}, {"nm": 207.5445635267104, "eV": 5.973859102507572, "f": 7.227313858958979e-11}], "color": "#d62728"}], "book": [{"nm": 217, "label": "217"}, {"nm": 258, "label": "258"}, {"nm": 290, "label": "290 nm"}], "calc": "220 · 267 · 311 nm", "calcsub": "butadiene · hexatriene · octatetraene", "bookval": "217 · 258 · 290 nm", "booksub": "textbook", "text": "Each added C=C moves the strong band to longer wavelength, in the calculation as in the measured spectra. TD-B3LYP places the longer chains' bands a little too far to the red (311 against 290 nm for octatetraene), a known tendency of the method; the trend is the point."}, {"id": "benzene", "tab": "Figure 15.13", "sub": "benzene", "title": "Benzene", "range": [160, 300], "series": [{"name": "benzene", "states": [{"eV": 5.405303683047227, "nm": 229.3750828262515, "f": 1.7862674251539233e-10}, {"eV": 6.073801872392074, "nm": 204.12947377088335, "f": 1.7878812125521204e-08}, {"eV": 6.348716836500084, "nm": 195.29016838046587, "f": 2.2303284921731246e-23}, {"eV": 6.348782890954919, "nm": 195.28813652871906, "f": 4.68846573118933e-22}, {"eV": 6.845201198660396, "nm": 181.12571771340143, "f": 0.058998469560025565}, {"eV": 6.89024935208527, "nm": 179.9415255740742, "f": 2.2139506476732513e-07}, {"eV": 6.890253157346949, "nm": 179.94142619824925, "f": 1.6620957104849077e-07}, {"eV": 6.967373312318262, "nm": 177.9496984621118, "f": 6.411809902588893e-08}, {"eV": 6.970379934676611, "nm": 177.87294116235603, "f": 0.6116336529491662}, {"eV": 6.9703960355838905, "nm": 177.87253029391778, "f": 0.6116258603289515}, {"eV": 7.474750251979581, "nm": 165.87068974935255, "f": 1.0579099002993325e-18}, {"eV": 7.487257670999444, "nm": 165.5936037572617, "f": 1.7366632356529717e-22}]}], "book": [{"nm": 184, "label": "184"}, {"nm": 202, "label": "202"}, {"nm": 255, "label": "255 nm"}], "calc": "178 nm", "calcsub": "oscillator strength 0.61", "bookval": "184, 202, 255 nm", "booksub": "Section 15.7", "text": "The strong computed band, 178 nm, corresponds to the textbook's intense 184 nm band. The two weaker measured bands, near 202 and 255 nm, match computed transitions at 204 and 229 nm, but both have a computed oscillator strength of zero: in perfectly hexagonal benzene these transitions are symmetry-forbidden. Real benzene absorbs there, weakly, because its vibrations break the symmetry for an instant, which also gives the 255 nm band its fine structure; a calculation at one fixed geometry cannot show that, so the curve shows no band there."}], "how": "<p>Excited states from time-dependent density functional theory in PySCF. Polyenes: TD-B3LYP/6-31+G*, 10 singlet states, at B3LYP/6-31G* geometries (the same calculations as the Chapter 14 π-orbital figure). Benzene: TD-B3LYP/6-31+G*, 12 singlet states, at the B3LYP/6-31G* geometry of the Chapter 15 aromatic figure. β-Carotene: TD-B3LYP/6-31G*, 4 singlet states, at an MMFF geometry (RDKit). Each transition is drawn as a line of height equal to its oscillator strength, and the curve adds a Gaussian band of 0.20 eV standard deviation for each. These are vertical excitations of single molecules in the gas phase, without vibrational structure or solvent.</p>"}</script>
+<script id="uv-data" type="application/json">{"views": [{"id": "butadiene", "tab": "Figure 14.13", "sub": "1,3-butadiene", "title": "1,3-Butadiene", "range": [160, 300], "series": [{"name": "1,3-butadiene", "states": [{"nm": 220.3543034889012, "eV": 5.626583916762253, "f": 0.6530516473746284}, {"nm": 203.9085935549637, "eV": 6.080381206031906, "f": 2.699733006283916e-10}, {"nm": 195.55890834094106, "eV": 6.3399923353961265, "f": 0.02489190761948845}, {"nm": 195.11886715755645, "eV": 6.354290582257432, "f": 0.01622931517659981}, {"nm": 187.79350179292223, "eV": 6.602155922131745, "f": 6.699184132422483e-11}, {"nm": 174.02607477519766, "eV": 7.124460984376022, "f": 1.5336367437533234e-10}, {"nm": 172.02112753524364, "eV": 7.20749827515217, "f": 0.0002893732374123877}, {"nm": 167.2866829061749, "eV": 7.411480450571089, "f": 1.6916126022701694e-10}, {"nm": 162.90229079681654, "eV": 7.610954848673184, "f": 0.04093835890665029}, {"nm": 161.52479182517627, "eV": 7.675861804186212, "f": 2.731151387185626e-11}]}], "book": [{"nm": 217, "label": "book 217 nm"}], "calc": "220 nm", "calcsub": "oscillator strength 0.65", "bookval": "217 nm", "booksub": "Figure 14.13", "text": "One strong π → π* transition (HOMO → LUMO) dominates, computed at 220 nm against the measured 217 nm. The calculation is for one molecule in the gas phase; the textbook's spectrum is measured in solution."}, {"id": "chain", "tab": "Section 14.8", "sub": "longer conjugation", "title": "Longer conjugation, longer wavelength", "range": [160, 380], "series": [{"name": "1,3-butadiene", "states": [{"nm": 220.3543034889012, "eV": 5.626583916762253, "f": 0.6530516473746284}, {"nm": 203.9085935549637, "eV": 6.080381206031906, "f": 2.699733006283916e-10}, {"nm": 195.55890834094106, "eV": 6.3399923353961265, "f": 0.02489190761948845}, {"nm": 195.11886715755645, "eV": 6.354290582257432, "f": 0.01622931517659981}, {"nm": 187.79350179292223, "eV": 6.602155922131745, "f": 6.699184132422483e-11}, {"nm": 174.02607477519766, "eV": 7.124460984376022, "f": 1.5336367437533234e-10}, {"nm": 172.02112753524364, "eV": 7.20749827515217, "f": 0.0002893732374123877}, {"nm": 167.2866829061749, "eV": 7.411480450571089, "f": 1.6916126022701694e-10}, {"nm": 162.90229079681654, "eV": 7.610954848673184, "f": 0.04093835890665029}, {"nm": 161.52479182517627, "eV": 7.675861804186212, "f": 2.731151387185626e-11}], "color": "#1f77b4"}, {"name": "1,3,5-hexatriene", "states": [{"nm": 266.90376857067236, "eV": 4.645277159777934, "f": 1.0746442890326267}, {"nm": 222.10458263983895, "eV": 5.582244027852891, "f": 2.1632844785168542e-13}, {"nm": 220.65368068250118, "eV": 5.618949913570714, "f": 0.013267293444505545}, {"nm": 218.7741445387933, "eV": 5.667223531435862, "f": 9.555128352578303e-13}, {"nm": 214.34915322645875, "eV": 5.784216831918685, "f": 8.774588008383917e-14}, {"nm": 199.69859785662828, "eV": 6.208566275914129, "f": 0.003992444778226213}, {"nm": 195.394978611927, "eV": 6.345311372931666, "f": 0.010407726307706304}, {"nm": 192.98546369176768, "eV": 6.424535590826931, "f": 0.00794808095975539}, {"nm": 191.1310259530889, "eV": 6.4868692762854, "f": 4.956471969167358e-13}, {"nm": 181.08455517822063, "eV": 6.846757189091949, "f": 2.5399088105258696e-12}], "color": "#2ca02c"}, {"name": "1,3,5,7-octatetraene", "states": [{"nm": 310.70882893526345, "eV": 3.9903661065850256, "f": 1.4949915711598494}, {"nm": 256.4360287704488, "eV": 4.834897755766826, "f": 1.7771144054545067e-14}, {"nm": 243.20845658659445, "eV": 5.0978571937878066, "f": 4.821933418837615e-08}, {"nm": 231.67580779298163, "eV": 5.351624719952998, "f": 6.691074258409209e-11}, {"nm": 226.17373519253573, "eV": 5.481812372884743, "f": 0.015152039481358098}, {"nm": 215.9312944617979, "eV": 5.741835536577817, "f": 3.478365738754615e-12}, {"nm": 214.2188507190939, "eV": 5.787735186880496, "f": 7.24126966561483e-11}, {"nm": 211.6435536887221, "eV": 5.858160848232193, "f": 6.341329576642144e-12}, {"nm": 208.27190975663225, "eV": 5.952996644860881, "f": 0.0019379447047089594}, {"nm": 207.5445635267104, "eV": 5.973859102507572, "f": 7.227313858958979e-11}], "color": "#d62728"}], "book": [{"nm": 217, "label": "217"}, {"nm": 258, "label": "258"}, {"nm": 290, "label": "290 nm"}], "calc": "220 · 267 · 311 nm", "calcsub": "butadiene · hexatriene · octatetraene", "bookval": "217 · 258 · 290 nm", "booksub": "textbook", "text": "Each added C=C moves the strong band to longer wavelength, in the calculation as in the measured spectra. TD-B3LYP places the longer chains' bands a little too far to the red (311 against 290 nm for octatetraene), a known tendency of the method; the trend is the point."}, {"id": "benzene", "tab": "Figure 15.13", "sub": "benzene", "title": "Benzene", "range": [160, 300], "series": [{"name": "benzene", "states": [{"eV": 5.405303683047227, "nm": 229.3750828262515, "f": 1.7862674251539233e-10}, {"eV": 6.073801872392074, "nm": 204.12947377088335, "f": 1.7878812125521204e-08}, {"eV": 6.348716836500084, "nm": 195.29016838046587, "f": 2.2303284921731246e-23}, {"eV": 6.348782890954919, "nm": 195.28813652871906, "f": 4.68846573118933e-22}, {"eV": 6.845201198660396, "nm": 181.12571771340143, "f": 0.058998469560025565}, {"eV": 6.89024935208527, "nm": 179.9415255740742, "f": 2.2139506476732513e-07}, {"eV": 6.890253157346949, "nm": 179.94142619824925, "f": 1.6620957104849077e-07}, {"eV": 6.967373312318262, "nm": 177.9496984621118, "f": 6.411809902588893e-08}, {"eV": 6.970379934676611, "nm": 177.87294116235603, "f": 0.6116336529491662}, {"eV": 6.9703960355838905, "nm": 177.87253029391778, "f": 0.6116258603289515}, {"eV": 7.474750251979581, "nm": 165.87068974935255, "f": 1.0579099002993325e-18}, {"eV": 7.487257670999444, "nm": 165.5936037572617, "f": 1.7366632356529717e-22}]}], "book": [{"nm": 184, "label": "184"}, {"nm": 202, "label": "202"}, {"nm": 255, "label": "255 nm"}], "calc": "178 nm", "calcsub": "oscillator strength 0.61", "bookval": "184, 202, 255 nm", "booksub": "Section 15.7", "text": "The strong computed band, 178 nm, corresponds to the textbook's intense 184 nm band. The two weaker measured bands, near 202 and 255 nm, match computed transitions at 204 and 229 nm, but both have a computed oscillator strength of zero: in perfectly hexagonal benzene these transitions are symmetry-forbidden. Real benzene absorbs there, weakly, because its vibrations break the symmetry for an instant, which also gives the 255 nm band its fine structure; a calculation at one fixed geometry cannot show that, so the curve shows no band there."}], "how": "<p>Excited states from time-dependent density functional theory in PySCF. Polyenes: TD-B3LYP/6-31+G*, 10 singlet states, at B3LYP/6-31G* geometries (the same calculations as the Chapter 14 π-orbital figure). Benzene: TD-B3LYP/6-31+G*, 12 singlet states, at the B3LYP/6-31G* geometry of the Chapter 15 aromatic figure. Each transition is drawn as a line of height equal to its oscillator strength, and the curve adds a Gaussian band of 0.20 eV standard deviation for each. These are vertical excitations of single molecules in the gas phase, without vibrational structure or solvent.</p>"}</script>
 <script>
-/* When a figure is shown inside another page, tell that page how tall the figure is,
-   so the frame can fit it exactly, and tell it once the figure has loaded and can
-   take "live-figure-view" messages. Harmless when the figure is opened by itself. */
+/* Shared by every figure.
+   1. Table titles: each wide table's caption moves out of the table into a
+      paragraph above it, so on a phone the title wraps and only the table
+      scrolls sideways. The paragraph keeps the caption's id, so code that
+      writes the title by id still works, and the table is labelled by it.
+   2. When a figure is shown inside another page, mark it (html.embedded, for
+      the stacked layout in base.css), tell that page how tall the figure is so
+      the frame fits it exactly, and tell it once the figure has loaded and can
+      take "live-figure-view" messages. Harmless when opened by itself. */
 (function () {
   "use strict";
+  var n = 0;
+  Array.prototype.forEach.call(document.querySelectorAll(".wide > table"), function (t) {
+    var cap = t.querySelector(":scope > caption"), wrap = t.parentNode;
+    var sc = document.createElement("div"); sc.className = "tscroll";
+    wrap.insertBefore(sc, t); sc.appendChild(t); wrap.classList.add("split");
+    if (!cap) return;
+    var p = document.createElement("p"); p.className = "tcap";
+    p.id = cap.id || ("tcap" + (++n)); cap.removeAttribute("id");
+    p.innerHTML = cap.innerHTML; wrap.insertBefore(p, sc); t.removeChild(cap);
+    t.setAttribute("aria-labelledby", p.id);
+  });
   if (window.parent === window) return;
+  document.documentElement.classList.add("embedded");
   var last = 0;
   function post() {
     var h = Math.ceil(document.body.getBoundingClientRect().height);
@@ -264,11 +302,22 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
     $("vname").textContent = V.title; $("vtext").innerHTML = V.text;
     $("v1").textContent = V.calc; $("s1").textContent = V.calcsub; $("v2").textContent = V.bookval; $("s2").textContent = V.booksub;
     var tb = document.querySelector("#cmp tbody"); tb.innerHTML = "";
-    series[0].states.forEach(function (st, i) {
-      var tr = document.createElement("tr");
-      tr.innerHTML = "<td>S" + (i + 1) + "</td><td>" + Math.round(st.nm) + " nm</td><td>" + st.eV.toFixed(2) + " eV</td><td>" + (st.f < 0.0005 ? "0.000 (forbidden)" : st.f.toFixed(3)) + "</td>";
-      tb.appendChild(tr);
-    });
+    function cells(st) { return "<td>" + Math.round(st.nm) + " nm</td><td>" + st.eV.toFixed(2) + " eV</td><td>" + (st.f < 0.0005 ? "0.000 (forbidden)" : st.f.toFixed(3)) + "</td>"; }
+    if (series.length > 1) {
+      // several molecules: one row each, its strongest computed band
+      $("cmpcap").textContent = "Strongest computed band (π → π*) of each molecule";
+      $("cmphead").innerHTML = "<tr><th>Molecule</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr>";
+      series.forEach(function (sr) {
+        var best = sr.states.reduce(function (a, b) { return b.f > a.f ? b : a; });
+        var tr = document.createElement("tr"); tr.innerHTML = "<td>" + sr.name + "</td>" + cells(best); tb.appendChild(tr);
+      });
+    } else {
+      $("cmpcap").textContent = "Computed transitions (singlet excited states) of " + series[0].name;
+      $("cmphead").innerHTML = "<tr><th>State</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr>";
+      series[0].states.forEach(function (st, i) {
+        var tr = document.createElement("tr"); tr.innerHTML = "<td>S" + (i + 1) + "</td>" + cells(st); tb.appendChild(tr);
+      });
+    }
   }
   function update() {
     Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === state.v)); });
