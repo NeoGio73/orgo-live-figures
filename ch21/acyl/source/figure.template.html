@@ -142,7 +142,13 @@
     document.head.appendChild(s);
   }
   var sync3d = function () {};
-  function update() { syncPanel(); sync3d(); }
+  // the address bar names the view (an alias if one picked it, ":n" for a variant)
+  function urlView() {
+    var v = viewOf(state.view), al = v && v.aliases;
+    if (state.focus != null && al) for (var k in al) if (al[k] === state.focus) return k;
+    return state.view + (state.variant ? ":" + state.variant : "");
+  }
+  function update() { syncPanel(); sync3d(); if (window.LFurl) LFurl({ view: urlView() }); }
   syncPanel();
   var st = LiveFigure.stage({ stage: $("stage"), canvas: $("gl"), home: [0, -14, 20], target: [0, 0, 0], fov: 32, fovNarrow: 44 });
   if (!st) return;

@@ -456,6 +456,28 @@ var LiveFigure = (function () {
       the stacked layout in base.css), tell that page how tall the figure is so
       the frame fits it exactly, and tell it once the figure has loaded and can
       take "live-figure-view" messages. Harmless when opened by itself. */
+/* 3. LFurl({view: "...", mo: 2}): keep the address bar in step with what the
+      student picked, so a refresh keeps their place and a copied link opens
+      the same view. null or "" removes a key. Nothing is written until the
+      student (or the page around the figure) picks something, so opening a
+      figure never changes its address. */
+(function () {
+  function touch() { window.LFtouched = true; }
+  ["pointerdown", "keydown", "message"].forEach(function (t) { window.addEventListener(t, touch, true); });
+})();
+window.LFurl = function (params) {
+  try {
+    if (!window.LFtouched || !window.history || !history.replaceState) return;
+    var u = new URL(location.href);
+    Object.keys(params).forEach(function (k) {
+      var v = params[k];
+      if (v == null || v === "") u.searchParams.delete(k); else u.searchParams.set(k, String(v));
+    });
+    var search = u.search.replace(/%3A/gi, ":").replace(/%2C/gi, ",");   // keep "aldol:1" readable
+    var next = u.pathname + search + u.hash;
+    if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", next);
+  } catch (e) { /* a sandboxed frame may refuse; the figure works the same */ }
+};
 (function () {
   "use strict";
   var n = 0;

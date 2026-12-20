@@ -137,7 +137,7 @@ svg.eplot .mk { stroke: var(--muted); stroke-dasharray: 3 3; }
   });
   var draw3d = function () {}, fit3d = function () {};
   function draw() { $("slider").value = state.i; plot(); stageText(); draw3d(); }
-  function newPath() { syncPanel(); fit3d(); draw3d(); try { parent.postMessage({ liveFigure: D.id, path: state.p }, "*"); } catch (e) {} }
+  function newPath() { syncPanel(); fit3d(); draw3d(); if (window.LFurl) LFurl({ path: state.p }); try { parent.postMessage({ liveFigure: D.id, path: state.p }, "*"); } catch (e) {} }
   state.i = P().start || 0;
   syncPanel();
 

@@ -125,7 +125,7 @@
       "<tr><td>λmax, textbook</td><td class=\"num\">" + (m.book ? m.book + " nm" : "below 200 nm (not listed)") + "</td></tr>";
   }
   var sync3d = function () {};
-  function update() { syncPanel(); sync3d(); }
+  function update() { syncPanel(); sync3d(); if (window.LFurl) LFurl({ view: state.key, mo: state.mo }); }
   window.addEventListener("message", function (e) {
     var d = e.data; if (!d || d.type !== "live-figure-view") return;
     applyView(d.view, d.mo); update();

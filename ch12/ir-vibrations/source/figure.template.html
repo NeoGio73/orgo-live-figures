@@ -203,7 +203,7 @@
   }
 
   var sync3d = function () {};
-  function update() { syncPanel(); sync3d(); }
+  function update() { syncPanel(); sync3d(); if (window.LFurl) LFurl({ view: state.key, mode: state.mode }); }
   $("pause").addEventListener("click", function () { state.paused = !state.paused; $("pause").textContent = state.paused ? "Play" : "Pause"; });
   if (state.paused) $("pause").textContent = "Play";
   window.addEventListener("message", function (e) {

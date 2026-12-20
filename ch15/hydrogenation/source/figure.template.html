@@ -105,6 +105,7 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
     });
   }
   function update() {
+    if (window.LFurl) LFurl({ view: state.v });
     Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === state.v)); });
     draw(); try { parent.postMessage({ liveFigure: "hydrogenation", view: state.v }, "*"); } catch (e) {}
   }

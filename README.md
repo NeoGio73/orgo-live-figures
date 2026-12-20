@@ -106,7 +106,12 @@ Each figure's `index.html` is a single self-contained page. A page that embeds a
 figure can open it on a chosen view, for example
 `ch10/allyl-radical/?view=spin` (views: `res`, `p`, `mo`, `spin`; add `&mo=1` to
 pick an orbital), or switch views later with
-`postMessage({ type: "live-figure-view", view: "mo", mo: 2 })`. To place one in D2L, Canvas,
+`postMessage({ type: "live-figure-view", view: "mo", mo: 2 })`.
+
+The address bar follows along: as a student picks a view, the figure writes it
+into the address (`?view=…`, and `?tab=…` for the Slides, Listen, Mind map and
+Quiz tabs of a section page). A refresh keeps their place, and the simplest way
+to get a link to any view is to open it and copy the address. To place one in D2L, Canvas,
 LibreTexts, or any web page, embed its address in an iframe:
 
 ```html

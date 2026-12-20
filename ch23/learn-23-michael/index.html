@@ -863,6 +863,28 @@ footer.ly-credit a { color: var(--accent); }
       the stacked layout in base.css), tell that page how tall the figure is so
       the frame fits it exactly, and tell it once the figure has loaded and can
       take "live-figure-view" messages. Harmless when opened by itself. */
+/* 3. LFurl({view: "...", mo: 2}): keep the address bar in step with what the
+      student picked, so a refresh keeps their place and a copied link opens
+      the same view. null or "" removes a key. Nothing is written until the
+      student (or the page around the figure) picks something, so opening a
+      figure never changes its address. */
+(function () {
+  function touch() { window.LFtouched = true; }
+  ["pointerdown", "keydown", "message"].forEach(function (t) { window.addEventListener(t, touch, true); });
+})();
+window.LFurl = function (params) {
+  try {
+    if (!window.LFtouched || !window.history || !history.replaceState) return;
+    var u = new URL(location.href);
+    Object.keys(params).forEach(function (k) {
+      var v = params[k];
+      if (v == null || v === "") u.searchParams.delete(k); else u.searchParams.set(k, String(v));
+    });
+    var search = u.search.replace(/%3A/gi, ":").replace(/%2C/gi, ",");   // keep "aldol:1" readable
+    var next = u.pathname + search + u.hash;
+    if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", next);
+  } catch (e) { /* a sandboxed frame may refuse; the figure works the same */ }
+};
 (function () {
   "use strict";
   var n = 0;
@@ -931,8 +953,11 @@ footer.ly-credit a { color: var(--accent); }
     each(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
     ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { var el = $("view-" + v); el.classList.toggle("on", v === m); el.hidden = v !== m; });
     if (m === "map") fitMap();
+    // keep the address bar in step (?tab=slides), so a refresh or a copied link opens the same tab
+    try { var u = new URL(location.href); if (m === "read") u.searchParams.delete("tab"); else u.searchParams.set("tab", m); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
   }
   each(document.querySelectorAll(".ly-modes button"), function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  try { var tab0 = new URLSearchParams(location.search).get("tab"); if (tab0 && tab0 !== "read" && $("view-" + tab0)) setTimeout(function () { setMode(tab0); }, 0); } catch (e) {}
   function goPart(id) { setMode("read"); var t = $(id); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
   // ================= numbers =================
