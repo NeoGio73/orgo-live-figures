@@ -1,0 +1,525 @@
+{
+ "title": "Heterocyclic Amines and Spectroscopy of Amines",
+ "section": "24.9–24.10",
+ "chapter": "Chapter 24",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/24-9-heterocyclic-amines",
+ "figureUrl": "../amines/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Pyrrole",
+   "title": "Pyrrole and imidazole",
+   "text": {
+    "book": "<p>A cyclic organic compound that contains atoms of two or more elements in its ring is a <b>heterocycle</b>. Heterocyclic amines are common in nature and in drugs: pyridoxal phosphate (vitamin B<sub>6</sub>), the drug sildenafil, and the heme of hemoglobin are examples. Saturated heterocyclic amines such as pyrrolidine and piperidine have the same chemistry as open-chain amines; the unsaturated, aromatic ones are different.</p><p>Pyrrole, the simplest five-membered unsaturated heterocyclic amine, is made commercially by treating furan with ammonia over an alumina catalyst at 400 °C. Pyrrole is aromatic: it has six π electrons, four from the two double bonds and two from the nitrogen's lone pair, which occupies a p orbital and is part of the aromatic sextet (Section 15.5). Because that lone pair is part of the aromatic sextet, protonation on nitrogen would destroy the ring's aromaticity, so the nitrogen in pyrrole is less electron-rich, less basic and less nucleophilic than an aliphatic amine nitrogen: pyrrolinium ion has pK<sub>a</sub> 0.4. By the same token, pyrrole's ring <i>carbons</i> are more electron-rich than those of benzene, and pyrrole is much more reactive toward electrophiles: with bromine at 0 °C, without a catalyst, it gives 2-bromopyrrole (92%).</p><p>Electrophilic substitution normally occurs at C2, the position next to nitrogen, because the intermediate from attack at C2 is more stable: its positive charge is shared by three resonance forms, while attack at C3 gives an intermediate with only two (Figure 24.8, for nitration). Other common five-membered heterocycles include imidazole and thiazole. Imidazole has two nitrogens, only one of which is basic: the pyridine-like one, whose lone pair is not part of the sextet. Thiazole has a basic nitrogen too, and in thiamin (vitamin B<sub>1</sub>) that nitrogen is alkylated.</p>",
+    "plain": "<p><b>Pyrrole is aromatic:</b> 6 π electrons, two of them the N lone pair.</p><p><b>So the N isn't basic</b> (pyrrolinium pK<sub>a</sub> 0.4): protonating it would wreck the aromaticity.</p><p><b>But the carbons are electron-rich:</b> fast electrophilic substitution, at C2 (three resonance forms for the intermediate, against two for C3). Br₂ at 0 °C → 2-bromopyrrole, 92%.</p><p><b>Imidazole:</b> two N, only the pyridine-like one is basic.</p>"
+   },
+   "examples": {
+    "sports": "Pyrrole's nitrogen has given its lone pair to the team (the aromatic sextet), so it won't go after a proton on its own.",
+    "music": "Six π electrons in a ring: a sextet, and the nitrogen is singing one of the parts.",
+    "food": "Pyrrole rings are built into heme in meat and chlorophyll in green vegetables.",
+    "gaming": "Attack at C2 gets three resonance shields; attack at C3 gets only two. The game picks C2.",
+    "health": "Vitamin B₆ (pyridoxal phosphate) and vitamin B₁ (thiamin, a thiazole) are heterocyclic amines.",
+    "racing": "Pyrrole is a high-revving ring: it reacts with bromine at 0 °C, no catalyst needed."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "hetero",
+     "caption": "Computed potential maps of pyrrole, imidazole, pyridine and pyrimidine on one scale: which nitrogen is basic?"
+    },
+    {
+     "type": "steps",
+     "id": "pyrrole"
+    },
+    {
+     "type": "figure",
+     "view": "eas",
+     "caption": "Computed: where pyrrole and pyridine take an electrophile, using H⁺ as a stand-in."
+    }
+   ],
+   "check": {
+    "q": "Why is pyrrole's nitrogen not basic?",
+    "options": [
+     {
+      "t": "its lone pair is part of the aromatic sextet",
+      "ok": true,
+      "fb": "Right. Protonating it would destroy the aromaticity."
+     },
+     {
+      "t": "it has no lone pair",
+      "ok": false,
+      "fb": "Not quite. It has one, used in the π system."
+     },
+     {
+      "t": "it is sp³",
+      "ok": false,
+      "fb": "Not quite. It is sp², with the lone pair in a p orbital."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Pyridine",
+   "title": "Pyridine and pyrimidine",
+   "text": {
+    "book": "<p>Pyridine is the nitrogen-containing heterocyclic analog of benzene. Like benzene, it is a flat, aromatic molecule, with bond angles of 120° and C–C bond lengths intermediate between single and double. Each of its five carbons and its nitrogen are sp<sup>2</sup>-hybridized and contribute one π electron to the aromatic sextet. Unlike pyrrole's, pyridine's nitrogen lone pair is not involved in bonding: it occupies an sp<sup>2</sup> orbital in the plane of the ring.</p><p>That lone pair makes pyridine a base, with pK<sub>a</sub> 5.25 for the pyridinium ion: stronger than pyrrole but weaker than alkylamines. The diminished basicity of pyridine compared with an alkylamine is due to the fact that its lone pair is held in an sp<sup>2</sup> orbital, with 33% s character, rather than an sp<sup>3</sup> orbital, with 25%: the more s character in the orbital, the more tightly the electrons are held by the positively charged nucleus, and the less available they are for bonding to an acid. Pyridine has a substantial dipole moment, with the nitrogen at the negative end.</p><p>Pyridine undergoes electrophilic aromatic substitution with difficulty: bromination needs 300 °C and gives 3-bromopyridine in only 30% yield. Two factors are responsible. First, an acid–base complex forms between the basic nitrogen and the electrophile or catalyst, putting a positive charge on the ring. Second, the electron-withdrawing inductive effect of the nitrogen lowers the ring's electron density. Reactions normally give the 3-substituted product. Pyrimidine, with two nitrogens 1,3 to each other, is still less basic than pyridine (pK<sub>a</sub> 1.3) because of the inductive effect of the second nitrogen.</p>",
+    "plain": "<p><b>Pyridine</b> = benzene with N for C–H. Aromatic; the N lone pair sits in the ring's plane, <i>not</i> in the π system.</p><p><b>So it is basic</b> (pK<sub>a</sub> 5.25), but weaker than alkylamines: an sp² lone pair (33% s) is held more tightly than an sp³ one (25% s).</p><p><b>Electrophilic substitution is hard</b> (Br₂, 300 °C, 30%, at C3): the N is protonated or complexed, and it pulls electrons from the ring.</p><p><b>Pyrimidine:</b> a second N lowers basicity further (pK<sub>a</sub> 1.3).</p>"
+   },
+   "examples": {
+    "sports": "Pyridine's lone pair sits out of the play, in the ring's plane, so it is free to grab a proton, unlike pyrrole's.",
+    "music": "More s character keeps the electrons closer to the nucleus, like a guitarist playing near the bridge: a tighter, harder sound to move.",
+    "food": "Pyrazines, six-membered aromatic rings with two nitrogens, help give roasted coffee and nuts their aromas.",
+    "gaming": "Pyridine has a debuff for electrophilic substitution: 300 °C and still only 30% yield.",
+    "health": "Pyrimidine rings are in three of the bases of DNA and RNA: cytosine, thymine and uracil.",
+    "racing": "Electrophilic substitution on pyridine is driving with the parking brake on: the nitrogen drags electron density from the ring."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "eas:1",
+     "caption": "Computed: pyridine's three possible σ complexes with H⁺. Which carbon gives the most stable intermediate?"
+    }
+   ],
+   "check": {
+    "q": "Pyridine (pK<sub>a</sub> 5.25) is a weaker base than an alkylamine (about 10.6) because its lone pair is:",
+    "options": [
+     {
+      "t": "in an sp² orbital, held more tightly",
+      "ok": true,
+      "fb": "Right. 33% s character against 25%."
+     },
+     {
+      "t": "in the π system",
+      "ok": false,
+      "fb": "Not quite. That's pyrrole; pyridine's lone pair is in the plane."
+     },
+     {
+      "t": "absent",
+      "ok": false,
+      "fb": "Not quite. It has one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Fused rings",
+   "title": "Polycyclic heterocycles",
+   "text": {
+    "book": "<p>Quinoline, isoquinoline, indole and purine are common polycyclic heterocycles. The first three contain both a benzene ring and a heterocyclic aromatic ring, while purine contains two heterocyclic rings joined together. All four ring systems occur commonly in nature, and many compounds with these rings have pronounced physiological activity: the quinoline alkaloid quinine is an important antimalarial drug, tryptophan is a common amino acid, and the purine adenine is a constituent of nucleic acids.</p><p>The chemistry of these polycyclic heterocycles is just what you might expect from a knowledge of the simpler heterocycles pyridine and pyrrole. Quinoline and isoquinoline both have basic, pyridine-like nitrogen atoms, and both undergo electrophilic substitution, although less easily than benzene. Reaction occurs on the benzene ring rather than on the pyridine ring: quinoline with bromine in sulfuric acid gives 5-bromoquinoline and 8-bromoquinoline, and isoquinoline is nitrated (HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, 0 °C) at C5 and C8. Indole has a nonbasic, pyrrole-like nitrogen and undergoes electrophilic substitution more easily than benzene, at C3 of the electron-rich pyrrole ring rather than at C2: bromine in dioxane at 0 °C gives 3-bromoindole. Purine has three basic, pyridine-like nitrogens with lone-pair electrons in sp<sup>2</sup> orbitals in the plane of the ring; the remaining purine nitrogen is nonbasic and pyrrole-like, with its lone pair as part of the aromatic π electron system.</p>",
+    "plain": "<p><b>Quinoline, isoquinoline:</b> pyridine-like N (basic); substitution on the benzene ring (C5 and C8).</p><p><b>Indole:</b> pyrrole-like N (not basic); substitution at C3, faster than benzene.</p><p><b>Purine:</b> three basic, pyridine-like N and one nonbasic, pyrrole-like N. Adenine is a purine.</p>"
+   },
+   "examples": {
+    "sports": "Fused rings play like a two-person team: one ring (pyridine-like or pyrrole-like) sets the nitrogen's personality, the other takes the hits.",
+    "music": "Fused rings are a duet: each ring keeps its own voice, pyridine-like or pyrrole-like, in the combined sound.",
+    "food": "Quinine, the quinoline alkaloid, gives tonic water its bitter taste; tryptophan, an indole amino acid, is in most dietary protein.",
+    "gaming": "Purine is a four-nitrogen character: three basic slots and one locked into the aromatic sextet.",
+    "health": "Quinine is an important antimalarial; adenine and guanine, the purines of DNA, pair with pyrimidines.",
+    "racing": "Indole is tuned for speed at C3: faster than benzene in electrophilic substitution."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "het"
+    }
+   ],
+   "check": {
+    "q": "How many basic nitrogens does purine have?",
+    "options": [
+     {
+      "t": "three",
+      "ok": true,
+      "fb": "Right. Three pyridine-like N; the fourth is pyrrole-like."
+     },
+     {
+      "t": "four",
+      "ok": false,
+      "fb": "Not quite. The N–H nitrogen's lone pair is in the π system."
+     },
+     {
+      "t": "one",
+      "ok": false,
+      "fb": "Not quite. Three are pyridine-like."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Spectroscopy",
+   "title": "Spectroscopy of amines",
+   "text": {
+    "book": "<p><b>Infrared spectroscopy.</b> Primary and secondary amines can be identified by a characteristic N–H stretching absorption in the 3300 to 3500 cm<sup>−1</sup> range of the IR spectrum. Alcohols also absorb there, but amine bands are generally sharper and less intense. Primary amines show a pair of bands, at about 3350 and 3450 cm<sup>−1</sup>, and secondary amines show a single band at 3350 cm<sup>−1</sup>; tertiary amines have no absorption in this region, because they have no N–H bonds. The spectrum of cyclohexylamine is Figure 24.9.</p><p><b>NMR spectroscopy.</b> Amines are more difficult to identify by <sup>1</sup>H NMR than by IR. N–H hydrogens tend to appear as broad signals without clear-cut coupling, and they can be identified by adding a small amount of D<sub>2</sub>O: exchange of N–D for N–H occurs, and the N–H signal disappears. Hydrogens on the carbon next to nitrogen are deshielded by the electron-withdrawing nitrogen and absorb further downfield than alkane hydrogens. <i>N</i>-Methyl groups are particularly distinctive, a sharp three-proton singlet at 2.2 to 2.6 δ; in <i>N</i>-methylcyclohexylamine it is at 2.42 δ (Figure 24.10). Carbons next to nitrogen are deshielded in the <sup>13</sup>C NMR spectrum, absorbing about 20 ppm downfield from where they would in an alkane of similar structure; in <i>N</i>-methylcyclohexylamine, the ring carbon bonded to nitrogen absorbs 24 ppm downfield from any other ring carbon.</p><p><b>Mass spectrometry.</b> The <b>nitrogen rule</b> says that a compound with an odd number of nitrogens has an odd-numbered molecular weight; a molecular ion at an odd mass suggests one or three nitrogens, an even one zero or two. Morphine, C<sub>17</sub>H<sub>19</sub>NO<sub>3</sub>, has a molecular weight of 285. Alkylamines undergo a characteristic α cleavage in the mass spectrometer, like alcohols: the C–C bond nearest the nitrogen breaks, giving an alkyl radical and a resonance-stabilized, nitrogen-containing cation. <i>N</i>-Ethylpropylamine (M<sup>+</sup> = 87) shows peaks at <i>m/z</i> 58 and 72 from the two possible modes of α cleavage (Figure 24.11).</p>",
+    "plain": "<p><b>IR:</b> N–H at 3300–3500 cm⁻¹. Primary: <b>two</b> bands (3350, 3450). Secondary: <b>one</b> (3350). Tertiary: none.</p><p><b>¹H NMR:</b> N–H broad, vanishes with D₂O. N–CH₃: sharp 3H singlet, 2.2–2.6 δ (2.42 in N-methylcyclohexylamine).</p><p><b>¹³C NMR:</b> C next to N about 20 ppm downfield.</p><p><b>MS:</b> odd molecular weight → odd number of N (nitrogen rule). α cleavage: N-ethylpropylamine, M⁺ 87 → 58 and 72.</p>"
+   },
+   "examples": {
+    "sports": "Count the N–H bands like counting players: two for a primary amine, one for secondary, none for tertiary.",
+    "music": "A primary amine's two N–H stretches are a two-note chord: the hydrogens moving together and moving opposite.",
+    "food": "D₂O exchange is a taste test: the N–H signal disappears when the proton is swapped for deuterium.",
+    "gaming": "Nitrogen rule as a parity check: an odd molecular ion means an odd number of nitrogens.",
+    "health": "Morphine's molecular weight, 285, is odd: it has one nitrogen.",
+    "racing": "α cleavage is the car splitting at the weakest joint next to the nitrogen, leaving a stabilized cation."
+   },
+   "visual": [
+    {
+     "type": "ir",
+     "id": "nh"
+    },
+    {
+     "type": "figure",
+     "url": "../../ch12/ir-vibrations/index.html",
+     "param": "view",
+     "view": "ethylamine",
+     "caption": "Computed, from Chapter 12: ethylamine's two N–H stretching vibrations, symmetric and antisymmetric. Pick dimethylamine to see a secondary amine's single N–H stretch."
+    },
+    {
+     "type": "steps",
+     "id": "ms"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:het",
+      "het"
+     ],
+     "title": "Practice: heterocycles and spectroscopy"
+    }
+   ],
+   "check": {
+    "q": "An unknown shows one sharp band at 3350 cm⁻¹ and no C=O. It is most likely a:",
+    "options": [
+     {
+      "t": "secondary amine",
+      "ok": true,
+      "fb": "Right. One N–H stretch."
+     },
+     {
+      "t": "primary amine",
+      "ok": false,
+      "fb": "Not quite. That would show two bands."
+     },
+     {
+      "t": "tertiary amine",
+      "ok": false,
+      "fb": "Not quite. Tertiary amines have no N–H band."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Pyrrole has how many π electrons?",
+   "options": [
+    "six",
+    "four",
+    "five",
+    "eight"
+   ],
+   "a": 0,
+   "why": "Two from N.",
+   "part": "p1"
+  },
+  {
+   "q": "The pK<sub>a</sub> of the pyrrolinium ion is:",
+   "options": [
+    "0.4",
+    "5.25",
+    "10.6",
+    "6.95"
+   ],
+   "a": 0,
+   "why": "Table 24.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Pyrrole + Br₂ at 0 °C gives:",
+   "options": [
+    "2-bromopyrrole (92%)",
+    "3-bromopyrrole",
+    "no reaction",
+    "N-bromopyrrole"
+   ],
+   "a": 0,
+   "why": "Section 24.9.",
+   "part": "p1"
+  },
+  {
+   "q": "In imidazole, the basic nitrogen is:",
+   "options": [
+    "the pyridine-like one",
+    "the N–H one",
+    "both equally",
+    "neither"
+   ],
+   "a": 0,
+   "why": "Section 24.9.",
+   "part": "p1"
+  },
+  {
+   "q": "Pyridine's lone pair occupies:",
+   "options": [
+    "an sp² orbital in the plane of the ring",
+    "a p orbital in the π system",
+    "an sp³ orbital",
+    "an sp orbital"
+   ],
+   "a": 0,
+   "why": "Section 24.9.",
+   "part": "p2"
+  },
+  {
+   "q": "Bromination of pyridine needs:",
+   "options": [
+    "300 °C, and gives 3-bromopyridine in 30% yield",
+    "0 °C",
+    "a Lewis acid only",
+    "UV light"
+   ],
+   "a": 0,
+   "why": "Section 24.9.",
+   "part": "p2"
+  },
+  {
+   "q": "Indole reacts with electrophiles at:",
+   "options": [
+    "C3",
+    "C2",
+    "N1",
+    "the benzene ring"
+   ],
+   "a": 0,
+   "why": "Section 24.9.",
+   "part": "p3"
+  },
+  {
+   "q": "Quinoline is brominated at:",
+   "options": [
+    "C5 and C8",
+    "C3",
+    "C2",
+    "N1"
+   ],
+   "a": 0,
+   "why": "The benzene ring.",
+   "part": "p3"
+  },
+  {
+   "q": "A tertiary amine shows how many N–H stretches?",
+   "options": [
+    "none",
+    "one",
+    "two",
+    "three"
+   ],
+   "a": 0,
+   "why": "No N–H bond.",
+   "part": "p4"
+  },
+  {
+   "q": "N-Methylcyclohexylamine's N–CH₃ appears at:",
+   "options": [
+    "2.42 δ",
+    "0.9 δ",
+    "3.8 δ",
+    "7.2 δ"
+   ],
+   "a": 0,
+   "why": "Figure 24.10.",
+   "part": "p4"
+  },
+  {
+   "q": "α Cleavage of N-ethylpropylamine gives peaks at:",
+   "options": [
+    "m/z 58 and 72",
+    "m/z 87 only",
+    "m/z 29 and 43",
+    "m/z 44 and 59"
+   ],
+   "a": 0,
+   "why": "Figure 24.11.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Pyrrole",
+   "body": "Aromatic; the N lone pair is in the {{sextet}}.",
+   "say": "Not basic: pK<sub>a</sub> 0.4."
+  },
+  {
+   "title": "Pyrrole reacts",
+   "body": "Electrophiles attack {{C2}}.",
+   "say": "Three resonance forms."
+  },
+  {
+   "title": "Pyridine",
+   "body": "Lone pair in the ring's {{plane}}: basic, pK<sub>a</sub> 5.25.",
+   "say": "sp², 33% s."
+  },
+  {
+   "title": "Pyridine reacts",
+   "body": "Slowly, at {{C3}}.",
+   "say": "Br₂, 300 °C, 30%."
+  },
+  {
+   "title": "Fused rings",
+   "body": "Indole at C3; quinoline on the {{benzene}} ring.",
+   "say": "Purine: three basic N."
+  },
+  {
+   "title": "IR",
+   "body": "1°: {{two}} N–H bands; 2°: one; 3°: none.",
+   "say": "3300–3500 cm⁻¹."
+  },
+  {
+   "title": "MS",
+   "body": "Odd M⁺ → odd number of {{N}}.",
+   "say": "Nitrogen rule."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Pyrrole and pyridine both have an aromatic nitrogen. Why is one basic and the other not?"
+  },
+  {
+   "who": "T",
+   "text": "Where the lone pair lives. In pyrrole it's in a p orbital, part of the six π electrons. Protonate it and the aromaticity is gone. In pyridine the lone pair sits in an sp² orbital in the plane of the ring, outside the π system, so it's free to take a proton."
+  },
+  {
+   "who": "S",
+   "text": "Then why is pyridine still weaker than an ordinary amine?"
+  },
+  {
+   "who": "T",
+   "text": "sp² has 33% s character, sp³ 25%. More s character holds the electrons closer to the nucleus, so they're less available. Pyridinium is 5.25; alkylammonium ions are around 10.6."
+  },
+  {
+   "who": "S",
+   "text": "And pyrrole reacts with electrophiles faster than benzene?"
+  },
+  {
+   "who": "T",
+   "text": "Much faster. The nitrogen's lone pair makes the ring carbons electron-rich. Attack at C2 gives an intermediate with three resonance forms, one of them with the charge on nitrogen, so C2 wins."
+  },
+  {
+   "who": "S",
+   "text": "How do I spot an amine in a spectrum?"
+  },
+  {
+   "who": "T",
+   "text": "IR first: two N–H bands for a primary amine, one for a secondary. In the mass spectrum, an odd molecular ion means an odd number of nitrogens, and look for α cleavage next to the nitrogen."
+  }
+ ],
+ "mindmap": {
+  "label": "Heterocycles and spectra",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Pyrrole",
+    "part": "p1",
+    "children": [
+     {
+      "label": "aromatic sextet",
+      "part": "p1"
+     },
+     {
+      "label": "C2 attack",
+      "part": "p1"
+     },
+     {
+      "label": "imidazole",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Pyridine",
+    "part": "p2",
+    "children": [
+     {
+      "label": "sp² lone pair",
+      "part": "p2"
+     },
+     {
+      "label": "C3, slowly",
+      "part": "p2"
+     },
+     {
+      "label": "pyrimidine",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Fused rings",
+    "part": "p3",
+    "children": [
+     {
+      "label": "quinoline",
+      "part": "p3"
+     },
+     {
+      "label": "indole",
+      "part": "p3"
+     },
+     {
+      "label": "purine",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Spectroscopy",
+    "part": "p4",
+    "children": [
+     {
+      "label": "IR N–H",
+      "part": "p4"
+     },
+     {
+      "label": "NMR",
+      "part": "p4"
+     },
+     {
+      "label": "nitrogen rule",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

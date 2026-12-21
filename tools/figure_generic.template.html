@@ -127,7 +127,8 @@
       return;
     }
     vars.hidden = true; $("settext").innerHTML = v.text;
-    $("scale-neg").textContent = v.scale.neg; $("scale-pos").textContent = v.scale.pos; $("scalenote").textContent = v.scale.note || "";
+    $("mapbox").hidden = !v.scale;   // a structure-only view (no surfaces) has no charge map
+    if (v.scale) { $("scale-neg").textContent = v.scale.neg; $("scale-pos").textContent = v.scale.pos; $("scalenote").textContent = v.scale.note || ""; }
     fillTable(v.table);
   }
   var loading = {};
@@ -181,9 +182,12 @@
       var y0 = nrows > 1 ? ((nrows - 1) / 2 - row) * rowH + 0.2 * rowH : 0;   // nudged up: the tilted camera enlarges the near (lower) row
       var m = M[k], sub = new THREE.Group();
       sub.add(st.molecule(m.atoms, m.bonds));
-      var geo = LiveFigure.surface(m.surface, null); colors(geo, m.surface, v.colors[k][0], v.colors[k][1]);
-      var surf = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, transparent: true, opacity: 0.86, depthWrite: true }));
-      surf.renderOrder = 2; sub.add(surf);
+      var surf = null;   // a molecule may come without a surface (structure only)
+      if (m.surface) {
+        var geo = LiveFigure.surface(m.surface, null); colors(geo, m.surface, v.colors[k][0], v.colors[k][1]);
+        surf = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, transparent: true, opacity: 0.86, depthWrite: true }));
+        surf.renderOrder = 2; sub.add(surf);
+      }
       var cx = cur + ext[i] / 2; sub.position.set(cx, y0, 0); cur += ext[i] + 0.6;
       sub.userData = { surf: surf }; g.add(sub); subs[k] = sub;
       var ys = m.atoms.map(function (a) { return a.xyz[1]; }), ymin = Math.min.apply(null, ys) - 3.3;
@@ -202,7 +206,7 @@
       if (!groups[v.id]) build(v);
       Object.keys(groups).forEach(function (id) { groups[id].visible = id === state.view; });
       var g = groups[state.view]; if (!g) return;
-      Object.keys(g.userData.subs).forEach(function (k) { var sub = g.userData.subs[k]; sub.userData.surf.visible = state.map; sub.userData.label.classList.toggle("on", k === state.focus); });
+      Object.keys(g.userData.subs).forEach(function (k) { var sub = g.userData.subs[k]; if (sub.userData.surf) sub.userData.surf.visible = state.map; sub.userData.label.classList.toggle("on", k === state.focus); });
     });
   };
   var lastView = null;

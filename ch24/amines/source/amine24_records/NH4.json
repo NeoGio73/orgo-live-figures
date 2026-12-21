@@ -1,0 +1,81 @@
+{
+"key": "NH4",
+"smiles": "[NH4+]",
+"charge": 1,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -56.893531080733446,
+"energy_water_hartree": -57.02390142733915,
+"atoms": [
+{
+"el": "N",
+"xyz": [
+0.0,
+0.0,
+0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-0.5572,
+-0.5763,
+-0.6463
+]
+},
+{
+"el": "H",
+"xyz": [
+-0.4702,
+0.9043,
+0.1459
+]
+},
+{
+"el": "H",
+"xyz": [
+0.0929,
+-0.488,
+0.9019
+]
+},
+{
+"el": "H",
+"xyz": [
+0.9346,
+0.1599,
+-0.4016
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.0297
+],
+[
+0,
+2,
+1.0297
+],
+[
+0,
+3,
+1.0297
+],
+[
+0,
+4,
+1.0297
+]
+],
+"iao_charges": [
+-0.452,
+0.363,
+0.363,
+0.363,
+0.363
+],
+"name": "ammonium ion",
+"seconds": 8
+}

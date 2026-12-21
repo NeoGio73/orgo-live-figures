@@ -81,7 +81,7 @@ def draw(smiles, name, scale=30, hl=None):
     d.FinishDrawing()
     svg = re.sub(r"<\?xml[^>]*\?>\s*", "", d.GetDrawingText()).replace("#000000", "currentColor")
     assert "+" not in re.sub(r"<[^>]+>", "", svg), name   # no uncircled charge text
-    marks = ""
+    marks, pts = "", []
     for i, fc in fcs.items():
         a = m.GetAtomWithIdx(i)
         p = d.GetDrawCoords(i)
@@ -104,6 +104,7 @@ def draw(smiles, name, scale=30, hl=None):
             y = p.y + (12 if ay > 0.75 else -12)   # below only when the label hangs straight down
         else:
             x, y = p.x + 9, p.y - 9
+        pts.append((x, y))
         marks += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/>'
         marks += f'<line x1="{x - 3.3:.1f}" y1="{y:.1f}" x2="{x + 3.3:.1f}" y2="{y:.1f}" stroke="currentColor" stroke-width="1.5"/>'
         if fc > 0:
@@ -111,8 +112,11 @@ def draw(smiles, name, scale=30, hl=None):
     if marks:   # widen the view box so a mark at the edge is not cut off
         vb = re.search(r"viewBox='([\d.\s-]+)'", svg)
         x0, y0, w, h = map(float, vb.group(1).split())
-        svg = svg.replace(vb.group(0), f"viewBox='{x0 - 12:g} {y0 - 12:g} {w + 24:g} {h + 24:g}'", 1)
-        svg = re.sub(r"width='([\d.]+)px' height='([\d.]+)px'", lambda mm: f"width='{float(mm.group(1)) + 24:g}px' height='{float(mm.group(2)) + 24:g}px'", svg, 1)
+        # 12 px all round, and more where a mark (radius 6) would still reach the edge, as beside a one-atom ion
+        l = max(12.0, x0 - min(px for px, _ in pts) + 9); r = max(12.0, max(px for px, _ in pts) + 9 - (x0 + w))
+        t = max(12.0, y0 - min(py for _, py in pts) + 9); b = max(12.0, max(py for _, py in pts) + 9 - (y0 + h))
+        svg = svg.replace(vb.group(0), f"viewBox='{x0 - l:g} {y0 - t:g} {w + l + r:g} {h + t + b:g}'", 1)
+        svg = re.sub(r"width='([\d.]+)px' height='([\d.]+)px'", lambda mm: f"width='{float(mm.group(1)) + l + r:g}px' height='{float(mm.group(2)) + t + b:g}px'", svg, 1)
         svg = re.sub(r"<rect style='opacity:1.0;fill:#FFFFFF[^>]*>", "", svg)
         svg = svg.replace("</svg>", marks + "</svg>")
     return svg.replace("<svg ", f'<svg role="img" aria-label="{name}" ', 1)

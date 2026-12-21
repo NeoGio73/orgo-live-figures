@@ -1,0 +1,597 @@
+{
+ "title": "Naming, Structure and Basicity of Amines",
+ "section": "24.1–24.5",
+ "chapter": "Chapter 24",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/24-1-naming-amines",
+ "figureUrl": "../amines/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Naming",
+   "title": "Naming amines",
+   "text": {
+    "book": "<p>Amines are organic derivatives of ammonia, NH<sub>3</sub>, in which one or more hydrogens are replaced by organic groups. They are either <b>alkylamines</b> or <b>arylamines</b>, and they are classified as <b>primary</b> (RNH<sub>2</sub>), <b>secondary</b> (R<sub>2</sub>NH) or <b>tertiary</b> (R<sub>3</sub>N) by the number of organic groups on the nitrogen: methylamine is primary, dimethylamine secondary and trimethylamine tertiary. Note that this differs from the usage for alcohols and alkyl halides, where the classification refers to the carbon that carries the group. Nitrogen can also bear four groups, giving a <b>quaternary ammonium salt</b> with a formal positive charge.</p><p>Simple primary amines are named by adding <i>-amine</i> to the name of the alkyl group, as in <i>tert</i>-butylamine and cyclohexylamine; phenylamine, H<sub>2</sub>NC<sub>6</sub>H<sub>5</sub>, has the common name <b>aniline</b>. Alternatively, the final <i>-e</i> of the parent compound is replaced by <i>-amine</i>: 4,4-dimethylcyclohexanamine, 1,4-butanediamine. When other functional groups are present, –NH<sub>2</sub> is named as an <i>amino</i> substituent: 2-aminobutanoic acid, 2,4-diaminobenzoic acid, 4-amino-2-butanone.</p><p>Symmetrical secondary and tertiary amines take the prefixes <i>di-</i> and <i>tri-</i> (diphenylamine, triethylamine). Unsymmetrical ones are named as <i>N</i>-substituted primary amines: the largest alkyl group is the parent, and the others are <i>N</i>-substituents, as in <i>N</i>,<i>N</i>-dimethylpropylamine and <i>N</i>-ethyl-<i>N</i>-methylcyclohexylamine. Heterocyclic amines, in which nitrogen is part of a ring, each have their own parent name (pyridine, pyrrole, quinoline, imidazole, indole, pyrimidine, pyrrolidine, piperidine), and the nitrogen is always numbered position 1.</p>",
+    "plain": "<p><b>Primary, secondary, tertiary</b> = how many carbon groups are on the N (1, 2 or 3). Not about the carbon, unlike alcohols.</p><p><b>Simple names:</b> alkyl group + <i>-amine</i> (cyclohexylamine), or parent minus <i>-e</i> + <i>-amine</i> (1,4-butanediamine). Phenylamine is <b>aniline</b>.</p><p><b>With other groups:</b> –NH₂ becomes <i>amino-</i>. <b>Unsymmetrical:</b> biggest group is the parent; the rest get <i>N</i>-.</p><p><b>Rings:</b> own names (pyridine, pyrrole…); N is position 1.</p>"
+   },
+   "examples": {
+    "sports": "A coach counts the players on the field, not where they stand: primary, secondary and tertiary amines are named by how many carbon groups the nitrogen holds.",
+    "music": "Like naming a band by its frontman: the largest group is the parent, and the others are listed as <i>N</i>-members.",
+    "food": "The smell of rotting fish and meat comes partly from amines: trimethylamine in fish, and 1,4-butanediamine (putrescine) in decaying flesh.",
+    "gaming": "Primary, secondary, tertiary is a party count: one, two or three carbon groups bonded to the nitrogen.",
+    "health": "Many drug names hide amines: the <i>-amine</i> in amphetamine and dopamine, or the ring names in drugs built on pyridine and indole.",
+    "racing": "Like a car's class depending on how many seats are filled, not on the track, an amine's class depends on how many carbon groups the N carries."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "amines"
+    },
+    {
+     "type": "names",
+     "id": "rings"
+    }
+   ],
+   "check": {
+    "q": "(CH₃)₂CH–NH–CH₃ is classified as:",
+    "options": [
+     {
+      "t": "a secondary amine",
+      "ok": true,
+      "fb": "Right. Two carbon groups on the nitrogen."
+     },
+     {
+      "t": "a primary amine because the N is on a secondary carbon",
+      "ok": false,
+      "fb": "Not quite. Amines are classified by the groups on N, not on carbon."
+     },
+     {
+      "t": "a tertiary amine",
+      "ok": false,
+      "fb": "Not quite. Only two groups are on N."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Structure",
+   "title": "Structure and properties of amines",
+   "text": {
+    "book": "<p>The bonding in alkylamines is similar to that in ammonia. The nitrogen is sp<sup>3</sup>-hybridized: its three substituents occupy three corners of a tetrahedron and the lone pair the fourth. In trimethylamine the C–N–C bond angle is 108° and the C–N bond length is 147 pm.</p><p>Because of this tetrahedral geometry, an amine with three different substituents on nitrogen is chiral, as a carbon with four different groups is; the lone pair acts as the fourth substituent. Unlike chiral carbon compounds, though, chiral amines can't usually be resolved, because their two enantiomers interconvert rapidly by <b>pyramidal inversion</b>, much as an umbrella turns inside out in the wind (Figure 24.2). The nitrogen momentarily rehybridizes to a planar sp<sup>2</sup> geometry and then back to sp<sup>3</sup> on the other side. The barrier to inversion is only about 25 kJ/mol (6 kcal/mol), small enough that it happens rapidly at room temperature.</p><p>Primary and secondary amines can form hydrogen bonds, so they are highly associated and boil higher than alkanes of similar molecular weight: diethylamine (73 amu) boils at 56.3 °C, while pentane (72 amu) boils at 36.1 °C. Amines with fewer than five carbons are generally water-soluble. Amines also have characteristic odors; low-molecular-weight amines smell like fish, and diamines such as 1,4-butanediamine (putrescine) and 1,5-pentanediamine (cadaverine) are among the odors of decaying flesh.</p>",
+    "plain": "<p><b>Shape:</b> sp³ nitrogen, three groups + one lone pair, like a squat tetrahedron. Trimethylamine: C–N–C 108°, C–N 147 pm.</p><p><b>Inversion:</b> the N flips through a flat form like an umbrella in the wind, so an amine with three different groups can't be separated into enantiomers. Barrier: about 25 kJ/mol.</p><p><b>Properties:</b> 1° and 2° amines hydrogen-bond, so they boil higher than alkanes (diethylamine 56.3 °C vs pentane 36.1 °C). Small amines dissolve in water and smell fishy.</p>"
+   },
+   "examples": {
+    "sports": "Pyramidal inversion is a goalkeeper switching sides millions of times a second: you can never catch the amine on one side long enough to separate it.",
+    "music": "An umbrella flipping inside out and back: the nitrogen passes through a flat form, like a drumhead snapping from one curve to the other.",
+    "food": "Fish smell is mostly trimethylamine. A squeeze of lemon helps because the acid turns the amine into an odorless ammonium salt (Section 24.3).",
+    "gaming": "Two mirror-image skins that swap faster than any frame rate: the game can't render, or resolve, just one of them.",
+    "health": "Many drugs are amines. A drug whose only stereocenter is an amine nitrogen can't be sold as a single enantiomer, because inversion scrambles it.",
+    "racing": "Inversion is a quick lap over a low hill: at about 25 kJ/mol, it happens constantly at room temperature."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "inversion",
+     "caption": "Computed: pyramidal inversion. The pyramidal amine and the planar transition state it passes through, and the barrier, for ammonia, methylamine, trimethylamine and aniline."
+    },
+    {
+     "type": "bars",
+     "id": "bp"
+    }
+   ],
+   "check": {
+    "q": "Why can't (CH₃)(CH₃CH₂)NH-type amines with three different groups on N be resolved into enantiomers?",
+    "options": [
+     {
+      "t": "pyramidal inversion interconverts the enantiomers rapidly",
+      "ok": true,
+      "fb": "Right. The barrier is only about 25 kJ/mol."
+     },
+     {
+      "t": "they have no stereocenter",
+      "ok": false,
+      "fb": "Not quite. Three different groups plus the lone pair make N a stereocenter."
+     },
+     {
+      "t": "nitrogen is planar",
+      "ok": false,
+      "fb": "Not quite. It is sp³, but it passes quickly through a planar form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Basicity",
+   "title": "Basicity of amines",
+   "text": {
+    "book": "<p>The chemistry of amines is dominated by the lone pair of electrons on nitrogen, which makes amines both basic and nucleophilic. They react with acids to form acid–base salts, and with electrophiles in many polar reactions. Amines are much stronger bases than their oxygen analogs, alcohols and ethers; the electrostatic potential map of trimethylamine shows the electron-rich region at the lone pair.</p><p>As with carboxylic acids, it's convenient to discuss amine basicity through the acidity of the corresponding ammonium ion, R<sub>3</sub>NH<sup>+</sup>: <b>a larger pK<sub>a</sub> for the ammonium ion means a stronger base</b>. Table 24.1 shows that most simple alkylamines are similar in basicity, with ammonium-ion pK<sub>a</sub> values in the narrow range 10 to 11 (methylamine 10.64, triethylamine 10.76, pyrrolidine 11.27), whatever their substitution. Arylamines and heterocyclic amines are considerably less basic: aniline 4.63, pyridine 5.25, pyrimidine 1.3, pyrrole 0.4. Imidazole, at 6.95, is the most basic of the aromatic heterocycles in the table.</p><p>In contrast to amines, <b>amides</b> (RCONH<sub>2</sub>) are nonbasic. They don't undergo substantial protonation by aqueous acids, and they are poor nucleophiles, because the nitrogen lone pair is delocalized by orbital overlap with the carbonyl group; protonation would destroy that stabilization. The electrostatic potential maps of methylamine and acetamide show the difference: the nitrogen of methylamine is electron-rich, that of acetamide much less so.</p><p>Basicity is put to practical use in separating an amine from neutral compounds (Figure 24.4): the mixture is dissolved in an organic solvent and extracted with aqueous acid, which takes the amine into the water layer as its ammonium salt; adding base to the water layer then regenerates the free amine. Primary and secondary amines are also very weak acids, because their N–H proton can be removed by a sufficiently strong base: diisopropylamine and butyllithium give lithium diisopropylamide (LDA), the strong base used to make enolates (Chapter 22). Such strong bases are a laboratory tool, not part of biological chemistry.</p>",
+    "plain": "<p><b>Lone pair on N</b> → amines are bases and nucleophiles, much stronger bases than alcohols or ethers.</p><p><b>Rule:</b> higher pK<sub>a</sub> of the ammonium ion = stronger base. Alkylamines: 10–11. Aniline 4.63, pyridine 5.25, pyrimidine 1.3, pyrrole 0.4, imidazole 6.95.</p><p><b>Amides aren't basic:</b> the N lone pair is shared with the C=O.</p><p><b>Separate an amine:</b> extract with aqueous HCl (it goes into water as a salt), then add NaOH to get it back.</p><p><b>As acids:</b> only with a very strong base (BuLi → LDA).</p>"
+   },
+   "examples": {
+    "sports": "The lone pair is the open player: an amine catches a proton easily. In an amide, that player is already tied up in a play with the C=O.",
+    "music": "Table 24.1 is a volume chart: alkylamines all play at 10–11, aniline and pyridine near 5, pyrrole barely audible at 0.4.",
+    "food": "Lemon on fish works because citric acid protonates trimethylamine, turning a volatile, smelly amine into a nonvolatile ammonium salt.",
+    "gaming": "Extraction is a fast-travel trick: give the amine a charge (with HCl) and it teleports into the water layer; remove the charge (with NaOH) and it comes back.",
+    "health": "Drugs that are amines are often sold as hydrochloride salts: the charged ammonium form dissolves better in water.",
+    "racing": "Alkylamines are evenly matched cars, all at 10–11; aryl and heterocyclic amines start several pK<sub>a</sub> units behind."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "lonepair",
+     "caption": "Computed potential maps: trimethylamine's lone pair, and methylamine against acetamide, on one color scale."
+    },
+    {
+     "type": "bars",
+     "id": "t241"
+    },
+    {
+     "type": "figure",
+     "view": "basicity",
+     "caption": "Computed: the energy of protonating each base in water, plotted against Table 24.1's measured pK<sub>a</sub> values."
+    },
+    {
+     "type": "steps",
+     "id": "extract"
+    },
+    {
+     "type": "rx",
+     "id": "acidbase"
+    }
+   ],
+   "check": {
+    "q": "Which is the stronger base: an amine whose ammonium ion has pK<sub>a</sub> 10.6, or one at 5.2?",
+    "options": [
+     {
+      "t": "the one at 10.6",
+      "ok": true,
+      "fb": "Right. A larger ammonium-ion pK<sub>a</sub> means a stronger base."
+     },
+     {
+      "t": "the one at 5.2",
+      "ok": false,
+      "fb": "Not quite. That's backward: the lower the pK<sub>a</sub> of the ammonium ion, the weaker the base."
+     },
+     {
+      "t": "they're equal",
+      "ok": false,
+      "fb": "Not quite. They differ by more than five pK<sub>a</sub> units."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Arylamines",
+   "title": "Basicity of arylamines",
+   "text": {
+    "book": "<p>Arylamines are generally less basic than alkylamines: anilinium ion has pK<sub>a</sub> 4.63, whereas methylammonium ion has pK<sub>a</sub> 10.64. Arylamines are less basic because the nitrogen lone pair is delocalized by interaction with the aromatic ring's π electron system and is less available for bonding to H<sup>+</sup>. In resonance terms, arylamines are stabilized relative to alkylamines because of five resonance forms, three of which put the lone pair's electrons on the ring's ortho and para carbons.</p><p>Much of this resonance stabilization is lost on protonation, so the energy difference between protonated and nonprotonated forms is larger for arylamines than for alkylamines. As a result, arylamines have a larger positive ΔG° for protonation and are less basic (Figure 24.5). The electrostatic potential maps show the lone pair's density delocalized in the amine but the charge localized in the ammonium ion.</p><p>Substituted arylamines can be more or less basic than aniline, depending on the substituent (Table 24.2). Electron-donating substituents such as –CH<sub>3</sub>, –NH<sub>2</sub> and –OCH<sub>3</sub>, which increase the reactivity of an aromatic ring toward electrophilic substitution (Section 16.4), also increase the basicity of the corresponding arylamine. Electron-withdrawing substituents such as –Cl, –NO<sub>2</sub> and –CN, which decrease ring reactivity, also decrease arylamine basicity: <i>p</i>-nitroanilinium ion has pK<sub>a</sub> 1.00, against <i>p</i>-methoxyanilinium's 5.34.</p>",
+    "plain": "<p><b>Aniline (4.63) is a much weaker base than methylamine (10.64).</b></p><p><b>Why:</b> aniline's lone pair spreads into the ring (five resonance forms). That stabilizes the neutral amine, and protonation throws the stabilization away, so protonation costs more (Figure 24.5).</p><p><b>Substituents (Table 24.2):</b> electron donors (–NH₂, –OCH₃, –CH₃) raise basicity; electron withdrawers (–Cl, –CN, –NO₂) lower it. Same order as ring activation in Chapter 16.</p>"
+   },
+   "examples": {
+    "sports": "Aniline's lone pair is already busy passing the ball around the ring, so it is slow to grab a proton.",
+    "music": "Five resonance forms are five voices sharing one melody; protonation silences four of them, a costly change.",
+    "food": "Many synthetic food dyes are made from arylamines (azo dyes, Section 24.8).",
+    "gaming": "A ring buff on the amine: delocalization stabilizes the neutral form, so the protonation move costs more energy.",
+    "health": "Acetaminophen is an amide of an arylamine (p-aminophenol); its N is neither basic nor protonated in the body.",
+    "racing": "A nitro group on the ring is like towing a trailer: it pulls electron density away and drops basicity from 4.63 to 1.00."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "aryl",
+     "caption": "Computed, Figure 24.5: aniline and methylamine, and their ammonium ions, as potential maps, with the energy of each protonation."
+    },
+    {
+     "type": "bars",
+     "id": "t242"
+    },
+    {
+     "type": "figure",
+     "view": "anilines",
+     "caption": "Computed: the energy to protonate each p-substituted aniline in water, against Table 24.2's pK<sub>a</sub> values."
+    }
+   ],
+   "check": {
+    "q": "Which is the stronger base: p-methylaniline or p-nitroaniline?",
+    "options": [
+     {
+      "t": "p-methylaniline",
+      "ok": true,
+      "fb": "Right. –CH₃ donates electrons (pK<sub>a</sub> 5.08 against 1.00)."
+     },
+     {
+      "t": "p-nitroaniline",
+      "ok": false,
+      "fb": "Not quite. –NO₂ withdraws electrons and lowers basicity."
+     },
+     {
+      "t": "they're equal",
+      "ok": false,
+      "fb": "Not quite. Substituents change arylamine basicity a lot."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "In cells",
+   "title": "Biological amines and the Henderson–Hasselbalch equation",
+   "text": {
+    "book": "<p>The Henderson–Hasselbalch equation, met for carboxylic acids in Section 20.3, tells what fraction of an acid is dissociated at a given pH: pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA]), or log([A<sup>−</sup>]/[HA]) = pH − pK<sub>a</sub>. At the physiological pH of 7.3 inside cells, carboxylic acids are almost entirely dissociated into their carboxylate anions.</p><p>For an amine, the conjugate base A<sup>−</sup> is the neutral amine, RNH<sub>2</sub>, and the acid HA is the ammonium ion, RNH<sub>3</sub><sup>+</sup>. Take a 0.0010 M solution of methylamine at pH 7.3. With pK<sub>a</sub> 10.64 for methylammonium ion, log([RNH<sub>2</sub>]/[RNH<sub>3</sub><sup>+</sup>]) = 7.3 − 10.64 = −3.34, so [RNH<sub>2</sub>]/[RNH<sub>3</sub><sup>+</sup>] = 4.6 × 10<sup>−4</sup>. Combined with [RNH<sub>2</sub>] + [RNH<sub>3</sub><sup>+</sup>] = 0.0010 M, this gives [RNH<sub>3</sub><sup>+</sup>] = 0.0010 M and [RNH<sub>2</sub>] = 5 × 10<sup>−7</sup> M: at physiological pH, essentially 100% of the methylamine is protonated.</p><p>The same is true of other amine bases, including the amino groups of amino acids. That is why cellular amines are always written in their protonated, ammonium form, and amino acids, such as alanine, as ammonium carboxylates: the amino group protonated and the carboxylic acid dissociated.</p>",
+    "plain": "<p><b>Henderson–Hasselbalch:</b> log([amine]/[ammonium]) = pH − pK<sub>a</sub>.</p><p><b>Methylamine at pH 7.3:</b> 7.3 − 10.64 = −3.34 → ratio 4.6 × 10⁻⁴ → essentially all protonated.</p><p><b>So in cells:</b> amines are written as ammonium ions (RNH₃⁺), and amino acids as ammonium carboxylates (–NH₃⁺ and –CO₂⁻).</p>"
+   },
+   "examples": {
+    "sports": "pH 7.3 against pK<sub>a</sub> 10.64 is a blowout: more than three log units, so the protonated team wins about 2200 to 1.",
+    "music": "Each pH unit is a factor of ten in volume; 3.34 units is a ratio of about 2200.",
+    "food": "Amino acids in food proteins carry –NH₃⁺ and –CO₂⁻ groups at the pH of your cells.",
+    "gaming": "Henderson–Hasselbalch is the stat calculator: plug in pH and pK<sub>a</sub>, read off the ratio of the two forms.",
+    "health": "Whether a drug amine is charged or neutral at body pH affects how it crosses membranes; the same equation applies.",
+    "racing": "The neutral amine and its ammonium ion are two cars in the same race; pH − pK<sub>a</sub> sets the gap between them."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "hh"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:acidbase",
+      "bas"
+     ],
+     "title": "Practice: naming, structure and basicity"
+    }
+   ],
+   "check": {
+    "q": "At pH 7.3, an amine whose ammonium ion has pK<sub>a</sub> 10.3 is:",
+    "options": [
+     {
+      "t": "about 99.9% protonated",
+      "ok": true,
+      "fb": "Right. pH − pK<sub>a</sub> = −3: one neutral amine per thousand ammonium ions."
+     },
+     {
+      "t": "about 50% protonated",
+      "ok": false,
+      "fb": "Not quite. That happens only when pH = pK<sub>a</sub>."
+     },
+     {
+      "t": "mostly neutral",
+      "ok": false,
+      "fb": "Not quite. The pH is well below the pK<sub>a</sub>, so the protonated form dominates."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Trimethylamine is a:",
+   "options": [
+    "tertiary amine",
+    "primary amine",
+    "secondary amine",
+    "quaternary ammonium salt"
+   ],
+   "a": 0,
+   "why": "Three carbon groups on N.",
+   "part": "p1"
+  },
+  {
+   "q": "The name of CH₃CH₂CH₂N(CH₃)₂ is:",
+   "options": [
+    "N,N-dimethylpropylamine",
+    "trimethylpropylamine",
+    "dimethylaminopropane",
+    "N-propyldimethylamine"
+   ],
+   "a": 0,
+   "why": "Largest group is the parent.",
+   "part": "p1"
+  },
+  {
+   "q": "In heterocyclic amines, the nitrogen is numbered:",
+   "options": [
+    "position 1",
+    "the highest number",
+    "position 2",
+    "it isn't numbered"
+   ],
+   "a": 0,
+   "why": "Section 24.1.",
+   "part": "p1"
+  },
+  {
+   "q": "The barrier to pyramidal inversion of an amine is about:",
+   "options": [
+    "25 kJ/mol",
+    "250 kJ/mol",
+    "2.5 kJ/mol",
+    "100 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Figure 24.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Diethylamine boils higher than pentane because:",
+   "options": [
+    "it forms hydrogen bonds",
+    "it is heavier",
+    "it is ionic",
+    "it is aromatic"
+   ],
+   "a": 0,
+   "why": "56.3 °C against 36.1 °C.",
+   "part": "p2"
+  },
+  {
+   "q": "The ammonium-ion pK<sub>a</sub> of most simple alkylamines is:",
+   "options": [
+    "10 to 11",
+    "4 to 5",
+    "0 to 1",
+    "15 to 16"
+   ],
+   "a": 0,
+   "why": "Table 24.1.",
+   "part": "p3"
+  },
+  {
+   "q": "Acetamide is not basic because:",
+   "options": [
+    "its N lone pair is delocalized into the C=O",
+    "it has no lone pair",
+    "N is sp³",
+    "it is aromatic"
+   ],
+   "a": 0,
+   "why": "Section 24.3.",
+   "part": "p3"
+  },
+  {
+   "q": "LDA is made from diisopropylamine and:",
+   "options": [
+    "butyllithium",
+    "sodium hydroxide",
+    "HCl",
+    "water"
+   ],
+   "a": 0,
+   "why": "Section 24.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Aniline (4.63) is a weaker base than methylamine (10.64) mainly because:",
+   "options": [
+    "the neutral aniline is resonance-stabilized",
+    "anilinium ion is stabilized",
+    "aniline is acidic",
+    "aniline is aromatic only when protonated"
+   ],
+   "a": 0,
+   "why": "Figure 24.5.",
+   "part": "p4"
+  },
+  {
+   "q": "Which group raises the basicity of aniline?",
+   "options": [
+    "–OCH₃",
+    "–NO₂",
+    "–CN",
+    "–Cl"
+   ],
+   "a": 0,
+   "why": "Table 24.2.",
+   "part": "p4"
+  },
+  {
+   "q": "At pH 7.3, alanine exists mainly as:",
+   "options": [
+    "an ammonium carboxylate",
+    "the neutral amino acid",
+    "an amide",
+    "a carboxylic acid with a free –NH₂"
+   ],
+   "a": 0,
+   "why": "Section 24.5.",
+   "part": "p5"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Classify",
+   "body": "1°, 2°, 3° = number of {{carbon groups}} on N.",
+   "say": "Not on carbon."
+  },
+  {
+   "title": "Name",
+   "body": "Phenylamine is {{aniline}}; –NH₂ as a substituent is {{amino}}.",
+   "say": "Section 24.1."
+  },
+  {
+   "title": "Shape",
+   "body": "sp³ N, C–N–C {{108°}}; inverts like an {{umbrella}}.",
+   "say": "Barrier about 25 kJ/mol."
+  },
+  {
+   "title": "Basicity",
+   "body": "Higher ammonium {{pKa|pK<sub>a</sub>}} = stronger base. Alkylamines 10–11.",
+   "say": "Table 24.1."
+  },
+  {
+   "title": "Amides",
+   "body": "Not basic: the lone pair is shared with {{C=O}}.",
+   "say": "Resonance."
+  },
+  {
+   "title": "Arylamines",
+   "body": "Aniline {{4.63}}: the lone pair is delocalized into the ring.",
+   "say": "Figure 24.5."
+  },
+  {
+   "title": "In cells",
+   "body": "At pH 7.3, amines are {{protonated}}.",
+   "say": "Henderson–Hasselbalch."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why isn't 2-propylamine a secondary amine? The nitrogen is on a secondary carbon."
+  },
+  {
+   "who": "T",
+   "text": "Amines are classified differently from alcohols. Count the carbon groups on the nitrogen itself. 2-Propylamine has one, so it's primary."
+  },
+  {
+   "who": "S",
+   "text": "And an amine with three different groups is chiral, but we can't separate the enantiomers?"
+  },
+  {
+   "who": "T",
+   "text": "Right. The nitrogen flips through a flat transition state, like an umbrella in the wind. The barrier is only about 25 kilojoules per mole, so it happens constantly at room temperature."
+  },
+  {
+   "who": "S",
+   "text": "How do I compare basicities?"
+  },
+  {
+   "who": "T",
+   "text": "Look at the pK<sub>a</sub> of the ammonium ion. Bigger means the amine holds on to the proton more tightly, so it's the stronger base. Alkylamines sit at 10 to 11, aniline at 4.6, pyrrole at 0.4."
+  },
+  {
+   "who": "S",
+   "text": "Why is aniline so much weaker?"
+  },
+  {
+   "who": "T",
+   "text": "Its lone pair is shared with the ring. That stabilizes neutral aniline, and protonation throws that stabilization away. Same idea for amides, only stronger: the carbonyl takes the lone pair."
+  },
+  {
+   "who": "S",
+   "text": "And in the body?"
+  },
+  {
+   "who": "T",
+   "text": "At pH 7.3 an alkylamine with pK<sub>a</sub> near 10.6 is essentially all protonated. That's why we draw amino acids with –NH₃⁺."
+  }
+ ],
+ "mindmap": {
+  "label": "Amines",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Naming",
+    "part": "p1",
+    "children": [
+     {
+      "label": "1°, 2°, 3°",
+      "part": "p1"
+     },
+     {
+      "label": "N-substituents",
+      "part": "p1"
+     },
+     {
+      "label": "heterocycles",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Structure",
+    "part": "p2",
+    "children": [
+     {
+      "label": "sp³, 108°",
+      "part": "p2"
+     },
+     {
+      "label": "inversion",
+      "part": "p2"
+     },
+     {
+      "label": "H bonds",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Basicity",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Table 24.1",
+      "part": "p3"
+     },
+     {
+      "label": "amides",
+      "part": "p3"
+     },
+     {
+      "label": "extraction",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Arylamines",
+    "part": "p4",
+    "children": [
+     {
+      "label": "resonance",
+      "part": "p4"
+     },
+     {
+      "label": "Table 24.2",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "In cells",
+    "part": "p5",
+    "children": [
+     {
+      "label": "Henderson–Hasselbalch",
+      "part": "p5"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+"key": "MeNH2_pl",
+"smiles": "CN",
+"charge": 0,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -95.85239480328943,
+"energy_water_hartree": -95.85745180060104,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+-0.7181,
+0.0,
+0.0
+]
+},
+{
+"el": "N",
+"xyz": [
+0.7181,
+-0.0,
+-0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.1021,
+0.9917,
+-0.272
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.1016,
+-0.2204,
+1.0046
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.1804,
+-0.7289,
+-0.6921
+]
+},
+{
+"el": "H",
+"xyz": [
+1.2379,
+-0.5919,
+0.6212
+]
+},
+{
+"el": "H",
+"xyz": [
+1.2437,
+0.5892,
+-0.6186
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.4361
+],
+[
+0,
+2,
+1.0977
+],
+[
+0,
+3,
+1.0977
+],
+[
+0,
+4,
+1.1063
+],
+[
+1,
+5,
+1.0032
+],
+[
+1,
+6,
+1.0031
+]
+],
+"iao_charges": [
+-0.269,
+-0.621,
+0.133,
+0.133,
+0.108,
+0.258,
+0.259
+],
+"name": "methylamine, planar nitrogen (inversion transition state)",
+"planar_constraint": true,
+"seconds": 53
+}

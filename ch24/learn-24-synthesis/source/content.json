@@ -1,0 +1,502 @@
+{
+ "title": "Synthesis and Reactions of Amines",
+ "section": "24.6–24.8",
+ "chapter": "Chapter 24",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/24-6-synthesis-of-amines",
+ "figureUrl": "../amines/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Making amines",
+   "title": "Synthesis of amines: reduction and S<sub>N</sub>2 routes",
+   "text": {
+    "book": "<p>Amines can be made by reducing nitriles, amides and nitro compounds. An S<sub>N</sub>2 reaction of an alkyl halide with cyanide, followed by LiAlH<sub>4</sub> reduction of the nitrile, gives a primary amine with one more carbon than the halide; converting a carboxylic acid to its amide (SOCl<sub>2</sub>, then NH<sub>3</sub>) and reducing with LiAlH<sub>4</sub> gives one with the same number of carbons. Arylamines are usually made by nitrating an aromatic ring and reducing the nitro group: catalytic hydrogenation over platinum works well (<i>p</i>-<i>tert</i>-butylnitrobenzene gives <i>p</i>-<i>tert</i>-butylaniline, 100%), but other groups may be reduced too, so tin(II) chloride in aqueous acid is often used instead (<i>m</i>-nitrobenzaldehyde gives <i>m</i>-aminobenzaldehyde, 90%, the aldehyde untouched).</p><p>Ammonia and other amines are good nucleophiles in S<sub>N</sub>2 reactions, so the simplest method of alkylamine synthesis is alkylation with an alkyl halide. Ammonia gives a primary amine, a primary amine a secondary one, and so on, but the reactions don't stop cleanly, because the product amine is itself a nucleophile and reacts further. Even with twofold excess ammonia, 1-bromooctane gives only 45% octylamine, along with about 43% dioctylamine and smaller amounts of trioctylamine and tetraoctylammonium bromide.</p><p>Better methods make primary amines from a nitrogen nucleophile that can react only once. In the <b>azide synthesis</b>, azide ion, N<sub>3</sub><sup>−</sup>, displaces the halide, and the alkyl azide, which is not nucleophilic, is reduced with LiAlH<sub>4</sub>: 1-bromo-2-phenylethane gives 2-phenylethylamine (89%). Low-molecular-weight alkyl azides are explosive and must be handled carefully. In the <b>Gabriel amine synthesis</b>, the phthalimide anion, made with KOH, is alkylated, and basic hydrolysis of the N-alkylated imide releases the primary amine.</p>",
+    "plain": "<p><b>Reductions:</b> nitrile (one C longer than the halide), amide (same C count), nitroarene → arylamine (H₂/Pt, or SnCl₂ if other groups must survive).</p><p><b>S<sub>N</sub>2 with NH₃:</b> works, but the product reacts again → mixtures (1-bromooctane: 45% octylamine, 43% dioctylamine).</p><p><b>Clean primary amines:</b> azide (N₃⁻, then LiAlH₄; small azides explode) or Gabriel (phthalimide anion, then hydrolysis).</p>"
+   },
+   "examples": {
+    "sports": "S<sub>N</sub>2 alkylation of ammonia is a scrum that keeps going: every new amine jumps back in. Azide is a one-touch play.",
+    "music": "Over-alkylation is a song that won't end on the chorus; the azide route stops on the right note.",
+    "food": "SnCl₂ is choosy, like a chef who cooks the onions and leaves the herbs: it reduces the nitro group and spares the aldehyde.",
+    "gaming": "Azide is a one-hit item: it attacks once and then can't attack again until you transform it (LiAlH₄).",
+    "health": "Nitro reduction is how many drug syntheses introduce an arylamine; azides are handled with care because small ones explode.",
+    "racing": "Cyanide then LiAlH₄ adds a carbon, like bolting on an extension; the amide route keeps the chassis the same length."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "make"
+    }
+   ],
+   "check": {
+    "q": "Why is the azide synthesis better than alkylating ammonia for a primary amine?",
+    "options": [
+     {
+      "t": "the alkyl azide can't react a second time",
+      "ok": true,
+      "fb": "Right. It isn't nucleophilic, so no overalkylation."
+     },
+     {
+      "t": "azide is a stronger base",
+      "ok": false,
+      "fb": "Not quite. That's not the reason."
+     },
+     {
+      "t": "it adds a carbon",
+      "ok": false,
+      "fb": "Not quite. No carbon is added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Reductive amination",
+   "title": "Reductive amination and the Hofmann and Curtius rearrangements",
+   "text": {
+    "book": "<p>Amines can be made in a single step by treating an aldehyde or ketone with ammonia or an amine in the presence of a reducing agent, a process called <b>reductive amination</b>. The carbonyl compound and the amine first form an imine (Section 19.8), and the imine is reduced (Figure 24.6). Ammonia gives a primary amine, a primary amine a secondary one, and a secondary amine a tertiary one. Hydrogen over nickel is used commercially; in the laboratory, the reducing agent is usually NaBH<sub>4</sub> or NaBH(OAc)<sub>3</sub>. Reductive amination happens in biological pathways too: in proline biosynthesis, glutamate 5-semialdehyde forms an internal imine that NADH reduces.</p><p>To plan a reductive amination (Worked Example 24.1), look at the amine's nitrogen: one of its groups must have come from the carbonyl compound and the rest from the amine. N-Methyl-2-phenylethylamine could come from phenylacetaldehyde and methylamine or from formaldehyde and 2-phenylethylamine; the first combination is simpler, using excess methylamine and NaBH<sub>4</sub>.</p><p>Carboxylic acid derivatives can be converted into primary amines with loss of one carbon atom by the <b>Hofmann rearrangement</b> and the <b>Curtius rearrangement</b>. In the Hofmann rearrangement, a primary amide is treated with Br<sub>2</sub> and base; the N-bromoamide rearranges to an isocyanate, which adds water and loses CO<sub>2</sub> (Figure 24.7). In the Curtius rearrangement, an acid chloride reacts with azide ion to give an acyl azide, which on heating loses N<sub>2</sub> and rearranges to an isocyanate, and then to the amine; the antidepressant tranylcypromine is made this way. Worked Example 24.2 makes <i>o</i>-methylbenzylamine from <i>o</i>-methylphenylacetic acid by either route.</p>",
+    "plain": "<p><b>Reductive amination:</b> C=O + amine → imine → reduce (NaBH₄, NaBH(OAc)₃ or H₂/Ni). One pot. NH₃ → 1°, 1° → 2°, 2° → 3°.</p><p><b>Plan it:</b> one group on N came from the C=O; pick the simpler pair (phenylacetaldehyde + methylamine).</p><p><b>Hofmann (amide + Br₂, NaOH) and Curtius (acid chloride + NaN₃, heat):</b> isocyanate → amine with one carbon fewer (lost as CO₂).</p>"
+   },
+   "examples": {
+    "sports": "Reductive amination is a two-move combination in one play: form the imine, then reduce it before the defense reacts.",
+    "music": "The Hofmann rearrangement drops one note, the carbonyl carbon, and the melody ends a beat shorter.",
+    "food": "Your body uses the same reductive-amination idea, with NADH as the hydride donor, to make the amino acid proline.",
+    "gaming": "Curtius is a respec: you give up one carbon (as CO₂) to unlock a primary amine.",
+    "health": "Tranylcypromine, an antidepressant, is made by a Curtius rearrangement.",
+    "racing": "Losing CO₂ is shedding weight: the product amine is one carbon lighter than the starting acid."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "redam"
+    },
+    {
+     "type": "steps",
+     "id": "hofmann"
+    }
+   ],
+   "check": {
+    "q": "A Hofmann rearrangement of a six-carbon primary amide gives an amine with:",
+    "options": [
+     {
+      "t": "five carbons",
+      "ok": true,
+      "fb": "Right. The carbonyl carbon leaves as CO₂."
+     },
+     {
+      "t": "six carbons",
+      "ok": false,
+      "fb": "Not quite. One carbon is lost."
+     },
+     {
+      "t": "seven carbons",
+      "ok": false,
+      "fb": "Not quite. Rearrangements here never add carbon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Reactions",
+   "title": "Reactions of amines: alkylation, acylation, Hofmann elimination",
+   "text": {
+    "book": "<p>Alkylation and acylation have already been met. Primary, secondary and tertiary amines can be alkylated by reaction with a primary alkyl halide, though alkylations of primary and secondary amines are difficult to control and often give mixtures; tertiary amines alkylate cleanly to quaternary ammonium salts. Primary and secondary amines (but not tertiary) can be acylated by nucleophilic acyl substitution with an acid chloride or anhydride to give an amide (Sections 21.4 and 21.5). Overacylation doesn't occur, because the amide product is much less nucleophilic and less reactive than the starting amine.</p><p>Like alcohols, amines can be converted into alkenes by elimination, but because amide ion, NH<sub>2</sub><sup>−</sup>, is such a poor leaving group, the amine must first be made into a better one. In the <b>Hofmann elimination</b>, the amine is methylated with excess iodomethane to a quaternary ammonium salt, and the salt is heated with silver oxide, Ag<sub>2</sub>O, which exchanges iodide for hydroxide and so supplies the base. The elimination is an E2 reaction in which hydroxide removes a proton as the trialkylamine leaves: 1-methylpentylamine gives 1-hexene (60%) and trimethylamine. Biological Hofmann-type eliminations usually involve protonated ammonium ions rather than quaternary salts, as when adenylosuccinate gives fumarate and adenosine monophosphate.</p><p>An interesting feature of the Hofmann elimination is that it gives the <i>less</i> highly substituted alkene, not the more substituted one usually formed in E2 reactions (Zaitsev's rule, Section 11.7): (1-methylbutyl)trimethylammonium hydroxide gives mainly 1-pentene rather than 2-pentene. The reason is steric. Because of the large size of the trialkylamine leaving group, the base must abstract a hydrogen from the most sterically accessible, least hindered position. In Worked Example 24.3, 1-cyclohexyl-N-ethyl-1-propanamine has three kinds of β hydrogen; the primary ones, on the ethyl group, are the most accessible, so ethylene is lost.</p>",
+    "plain": "<p><b>Alkylation:</b> 3° amines → clean quaternary salts; 1° and 2° give mixtures.</p><p><b>Acylation:</b> 1° and 2° amines + acid chloride → amide; stops after one (amides are poor nucleophiles).</p><p><b>Hofmann elimination:</b> excess CH₃I, then Ag₂O, heat → alkene + R₃N (E2). Gives the <i>less</i> substituted alkene: the bulky leaving group makes the base take the most accessible H.</p>"
+   },
+   "examples": {
+    "sports": "The base in a Hofmann elimination is a defender who can only reach the open player at the edge, not the one surrounded in the middle.",
+    "music": "A crowded stage: the trimethylammonium group is so big that the base can only get to the hydrogens at the end of the chain.",
+    "food": "Acylation of amines makes amides, the bonds that hold food proteins together.",
+    "gaming": "Overacylation can't happen: once acylated, the amine's nucleophilicity is nerfed.",
+    "health": "Your cells run a Hofmann-type elimination when adenylosuccinate splits into fumarate and AMP in nucleotide biosynthesis.",
+    "racing": "Zaitsev is the inside line; Hofmann takes the outside because the inside is blocked by a bulky car."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "hofmann",
+     "caption": "Computed: the two possible alkenes of the Hofmann elimination. Is the major product the more stable alkene?"
+    },
+    {
+     "type": "rx",
+     "id": "react"
+    }
+   ],
+   "check": {
+    "q": "The major Hofmann elimination product of (1-methylbutyl)trimethylammonium hydroxide is:",
+    "options": [
+     {
+      "t": "1-pentene",
+      "ok": true,
+      "fb": "Right. The less substituted alkene, from the most accessible H."
+     },
+     {
+      "t": "2-pentene",
+      "ok": false,
+      "fb": "Not quite. That's the Zaitsev product, the minor one here."
+     },
+     {
+      "t": "pentane",
+      "ok": false,
+      "fb": "Not quite. Elimination gives an alkene."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Arylamines",
+   "title": "Reactions of arylamines: substitution and diazonium salts",
+   "text": {
+    "book": "<p>The amino group is a strongly activating, ortho- and para-directing substituent in electrophilic aromatic substitution (Section 16.4). It is so activating that monosubstitution is hard to achieve: aniline with bromine water gives 2,4,6-tribromoaniline in 100% yield. Friedel–Crafts reactions fail, because the amino group forms an acid–base complex with the AlCl<sub>3</sub> catalyst. Both problems are solved by acetylation to an amide with acetic anhydride: the amide is still ortho- and para-directing but less strongly activating, because its nitrogen lone pair is delocalized into the carbonyl group. <i>p</i>-Toluidine can be acetylated, brominated and hydrolyzed to give 2-bromo-4-methylaniline (79%) with no 2,6-dibromo product, and acetanilide undergoes Friedel–Crafts benzoylation, followed by hydrolysis, to give 4-aminobenzophenone (80%). The same protection leads to the sulfa drugs: chlorosulfonation of acetanilide, reaction with ammonia, and hydrolysis of the amide give sulfanilamide.</p><p>Primary arylamines react with nitrous acid, HNO<sub>2</sub>, to give stable <b>arenediazonium salts</b>, Ar–N≡N<sup>+</sup> X<sup>−</sup>; alkylamines also react, but their diazonium ions lose N<sub>2</sub> immediately. The diazonio group can be replaced by many nucleophiles, with loss of N<sub>2</sub>. In the <b>Sandmeyer reaction</b>, copper(I) chloride or bromide gives an aryl chloride or bromide (yields generally 60–80%); aryl iodides form with NaI and need no copper. Copper(I) cyanide gives a nitrile, which can be hydrolyzed to a carboxylic acid: <i>o</i>-methylbenzenediazonium ion leads to <i>o</i>-methylbenzoic acid, which can't be made from <i>o</i>-xylene by side-chain oxidation. Cu<sub>2</sub>O with Cu(NO<sub>3</sub>)<sub>2</sub> in water gives a phenol (<i>p</i>-cresol, 93%), and hypophosphorous acid, H<sub>3</sub>PO<sub>2</sub>, replaces the group with H, so an amino group can be used to direct substitution and then removed: 3,5-dibromotoluene, which can't be made by brominating toluene, comes from <i>p</i>-toluidine. These copper-catalyzed replacements are radical, not polar, reactions.</p><p>Arenediazonium ions also couple with activated rings, phenols and arylamines, usually at the para position, to give brightly colored <b>azo compounds</b>, Ar–N=N–Ar′, whose extended conjugation absorbs visible light. <i>p</i>-Hydroxyazobenzene forms orange crystals (mp 152 °C); <i>p</i>-(dimethylamino)azobenzene is yellow (mp 127 °C) and was once used to color margarine. Worked Example 24.4 combines these ideas: <i>m</i>-hydroxyacetophenone is made from benzene by Friedel–Crafts acetylation, then nitration (meta to the acetyl group), reduction, diazotization and replacement by –OH.</p>",
+    "plain": "<p><b>–NH₂ is too activating:</b> Br₂ gives 2,4,6-tribromoaniline; Friedel–Crafts fails. <b>Fix:</b> acetylate first (acetanilide), react, then hydrolyze.</p><p><b>Diazonium salts</b> (ArNH₂ + HNO₂ → ArN₂⁺): replace N₂ by Cl, Br (CuX, Sandmeyer), I (NaI), CN (CuCN), OH (Cu₂O, Cu(NO₃)₂), or H (H₃PO₂).</p><p><b>Azo coupling:</b> ArN₂⁺ + phenol or arylamine (para) → colored azo dyes.</p>"
+   },
+   "examples": {
+    "sports": "The amino group is a coach who can't stop calling plays: three bromines go in. Acetylation calms it down to one.",
+    "music": "A diazonium ion is a placeholder note that can be swapped for Cl, Br, I, CN, OH or H: one riff, many endings.",
+    "food": "Azo compounds were the first synthetic food colors; p-(dimethylamino)azobenzene once colored margarine.",
+    "gaming": "Use –NH₂ as a temporary buff to steer bromines where you want, then delete it with H₃PO₂.",
+    "health": "The sulfa drugs, the first widely used synthetic antibacterials, come from acetanilide by chlorosulfonation.",
+    "racing": "The amino group is a pace car: it sets the order of the field, then pulls off the track (H₃PO₂) before the finish."
+   },
+   "visual": [
+    {
+     "type": "plan",
+     "id": "arom"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:make",
+      "rx:react",
+      "plan:arom",
+      "syn"
+     ],
+     "title": "Practice: making and using amines"
+    }
+   ],
+   "check": {
+    "q": "How is 3,5-dibromotoluene made, when brominating toluene can't give it?",
+    "options": [
+     {
+      "t": "brominate p-toluidine, then remove –NH₂ via the diazonium ion",
+      "ok": true,
+      "fb": "Right. The amino group directs, then H₃PO₂ removes it."
+     },
+     {
+      "t": "brominate toluene with excess Br₂",
+      "ok": false,
+      "fb": "Not quite. –CH₃ directs ortho and para."
+     },
+     {
+      "t": "Sandmeyer reaction of toluene",
+      "ok": false,
+      "fb": "Not quite. Toluene has no amino group to diazotize."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "LiAlH₄ reduction of a nitrile gives:",
+   "options": [
+    "a primary amine",
+    "a secondary amine",
+    "an amide",
+    "an alcohol"
+   ],
+   "a": 0,
+   "why": "Section 24.6.",
+   "part": "p1"
+  },
+  {
+   "q": "1-Bromooctane with excess NH₃ gives octylamine in only about:",
+   "options": [
+    "45% yield",
+    "100% yield",
+    "5% yield",
+    "90% yield"
+   ],
+   "a": 0,
+   "why": "Overalkylation.",
+   "part": "p1"
+  },
+  {
+   "q": "The Gabriel synthesis uses:",
+   "options": [
+    "phthalimide",
+    "sodium azide",
+    "an isocyanate",
+    "nitrous acid"
+   ],
+   "a": 0,
+   "why": "Section 24.6.",
+   "part": "p1"
+  },
+  {
+   "q": "Reductive amination of a ketone with a secondary amine gives:",
+   "options": [
+    "a tertiary amine",
+    "a primary amine",
+    "an amide",
+    "an imine only"
+   ],
+   "a": 0,
+   "why": "Section 24.6.",
+   "part": "p2"
+  },
+  {
+   "q": "Both Hofmann and Curtius rearrangements go through:",
+   "options": [
+    "an isocyanate",
+    "a nitrile",
+    "a diazonium ion",
+    "an imine"
+   ],
+   "a": 0,
+   "why": "Figure 24.7.",
+   "part": "p2"
+  },
+  {
+   "q": "Tertiary amines react with acid chlorides to give:",
+   "options": [
+    "no amide",
+    "an amide",
+    "an imine",
+    "a nitrile"
+   ],
+   "a": 0,
+   "why": "Only 1° and 2° amines are acylated.",
+   "part": "p3"
+  },
+  {
+   "q": "In the Hofmann elimination, Ag₂O serves to:",
+   "options": [
+    "provide hydroxide as the base",
+    "oxidize the amine",
+    "remove CH₃I",
+    "catalyze methylation"
+   ],
+   "a": 0,
+   "why": "Section 24.7.",
+   "part": "p3"
+  },
+  {
+   "q": "Hofmann eliminations give the less substituted alkene because:",
+   "options": [
+    "the bulky leaving group makes the base take the most accessible H",
+    "the less substituted alkene is more stable",
+    "it is an E1 reaction",
+    "silver directs the base"
+   ],
+   "a": 0,
+   "why": "Section 24.7.",
+   "part": "p3"
+  },
+  {
+   "q": "Aniline with Br₂ in water gives:",
+   "options": [
+    "2,4,6-tribromoaniline",
+    "p-bromoaniline",
+    "m-bromoaniline",
+    "no reaction"
+   ],
+   "a": 0,
+   "why": "Section 24.8.",
+   "part": "p4"
+  },
+  {
+   "q": "Which reagent turns ArN₂⁺ into ArCN?",
+   "options": [
+    "CuCN",
+    "NaI",
+    "H₃PO₂",
+    "Cu₂O"
+   ],
+   "a": 0,
+   "why": "Sandmeyer-type reaction.",
+   "part": "p4"
+  },
+  {
+   "q": "Azo coupling usually happens at the:",
+   "options": [
+    "para position of a phenol or arylamine",
+    "meta position of benzene",
+    "nitrogen of an amide",
+    "ortho position of nitrobenzene"
+   ],
+   "a": 0,
+   "why": "Section 24.8.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Reduce",
+   "body": "Nitrile, amide or {{nitro}} → amine.",
+   "say": "H₂/Pt or SnCl₂ for nitroarenes."
+  },
+  {
+   "title": "S<sub>N</sub>2",
+   "body": "NH₃ + RX gives {{mixtures}}.",
+   "say": "45% octylamine."
+  },
+  {
+   "title": "Clean 1°",
+   "body": "{{Azide}} or Gabriel synthesis.",
+   "say": "Reacts once."
+  },
+  {
+   "title": "Reductive amination",
+   "body": "C=O + amine → {{imine}} → amine.",
+   "say": "NaBH₄, one pot."
+  },
+  {
+   "title": "Lose a carbon",
+   "body": "Hofmann and Curtius: via an {{isocyanate}}.",
+   "say": "CO₂ leaves."
+  },
+  {
+   "title": "Hofmann elimination",
+   "body": "Gives the {{less}} substituted alkene.",
+   "say": "Steric."
+  },
+  {
+   "title": "Diazonium",
+   "body": "ArN₂⁺ → ArCl, ArBr, ArI, ArCN, ArOH, {{ArH}}.",
+   "say": "Sandmeyer and friends."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why can't I just make a primary amine by adding ammonia to an alkyl halide?"
+  },
+  {
+   "who": "T",
+   "text": "You can, but the product amine is a nucleophile too, so it reacts with more alkyl halide. Even with excess ammonia, 1-bromooctane gives only 45% octylamine and about as much dioctylamine."
+  },
+  {
+   "who": "S",
+   "text": "So azide fixes that?"
+  },
+  {
+   "who": "T",
+   "text": "Yes. The alkyl azide isn't nucleophilic, so it reacts once. Then LiAlH₄ reduces it to the amine. Just remember small organic azides are explosive."
+  },
+  {
+   "who": "S",
+   "text": "Why does the Hofmann elimination break Zaitsev's rule?"
+  },
+  {
+   "who": "T",
+   "text": "The leaving group is a whole trialkylamine, huge. The base can't reach the hindered hydrogens, so it takes the most accessible ones, and you get the less substituted alkene."
+  },
+  {
+   "who": "S",
+   "text": "What makes diazonium salts so useful?"
+  },
+  {
+   "who": "T",
+   "text": "N₂ is a superb leaving group. Make the diazonium ion from an arylamine, then swap it for chlorine, bromine, iodine, cyanide, hydroxide or even hydrogen. You can use the amino group to steer other groups, then remove it."
+  }
+ ],
+ "mindmap": {
+  "label": "Making and using amines",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Synthesis",
+    "part": "p1",
+    "children": [
+     {
+      "label": "reductions",
+      "part": "p1"
+     },
+     {
+      "label": "S<sub>N</sub>2, azide, Gabriel",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "One-carbon tricks",
+    "part": "p2",
+    "children": [
+     {
+      "label": "reductive amination",
+      "part": "p2"
+     },
+     {
+      "label": "Hofmann, Curtius",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Reactions",
+    "part": "p3",
+    "children": [
+     {
+      "label": "acylation",
+      "part": "p3"
+     },
+     {
+      "label": "Hofmann elimination",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Arylamines",
+    "part": "p4",
+    "children": [
+     {
+      "label": "protect as amide",
+      "part": "p4"
+     },
+     {
+      "label": "diazonium salts",
+      "part": "p4"
+     },
+     {
+      "label": "azo dyes",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

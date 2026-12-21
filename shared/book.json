@@ -392,6 +392,34 @@
      "title": "Carbonyl condensations, computed"
     }
    ]
+  },
+  {
+   "n": 24,
+   "title": "Amines and Heterocycles",
+   "short": "Amines",
+   "pages": [
+    {
+     "path": "ch24/learn-24-basicity",
+     "sections": "24.1–24.5",
+     "title": "Naming, Structure and Basicity of Amines"
+    },
+    {
+     "path": "ch24/learn-24-synthesis",
+     "sections": "24.6–24.8",
+     "title": "Synthesis and Reactions of Amines"
+    },
+    {
+     "path": "ch24/learn-24-hetero",
+     "sections": "24.9–24.10",
+     "title": "Heterocyclic Amines and Spectroscopy of Amines"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch24/amines",
+     "title": "Amines and heterocycles, computed"
+    }
+   ]
   }
  ]
 }
