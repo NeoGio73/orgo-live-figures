@@ -1,12 +1,16 @@
 """UV figure data (uv_data.json) from the TD-DFT results.
   - polyenes: ch14/conjugated-pi/source/conj_data/<key>.json (TD-B3LYP/6-31+G*)
-  - benzene, beta-carotene: UV_IN/<key>.json from compute.py
+  - benzene: UV_IN/<key>.json from compute.py
+  - beta-carotene: orca/carotene.json (ORCA 6.1.1 on the author's computer; input and output in orca/)
 Textbook values: butadiene 217 nm (Figure 14.13), hexatriene 258 nm and
 octatetraene 290 nm (Table 14.2 discussion), benzene 184, 202 and 255 nm
 (Section 15.7), beta-carotene 455 nm (Figure 14.14).
 Run: UV_IN=/path/to/uv_data python3 export.py
+     python3 export.py --carotene-only   (replace only the carotene view in uv_data.json)
 """
-import json, os
+import json, os, sys
+CAROTENE_HOW = ("β-Carotene: TD-B3LYP/6-31G* in ORCA 6.1.1 (RIJCOSX; full TDDFT, not Tamm–Dancoff), 4 singlet states, at an MMFF geometry (RDKit), "
+                "run on the author's computer; input and output are in <code>ch14/uv-spectra/source/orca/</code>. ")
 HERE = os.path.dirname(os.path.abspath(__file__))
 IN = os.environ.get("UV_IN", os.path.join(HERE, "uv_data"))
 CONJ = os.path.join(HERE, "..", "..", "conjugated-pi", "source", "conj_data")
@@ -20,6 +24,32 @@ def conj(k):
 def strongest(st, lo=0):
     s = max([x for x in st if x["nm"] >= lo], key=lambda x: x["f"]); return s
 
+
+CA_PATH = os.path.join(HERE, "orca", "carotene.json")
+
+
+def carotene_view():
+    ca = json.load(open(CA_PATH))
+    st = ca["states"]; s = strongest(st)
+    gap = 1239.84198 / 455 - s["eV"]
+    return ({"id": "carotene", "tab": "Figure 14.14", "sub": "β-carotene", "title": "β-Carotene", "range": [250, 700], "visible": True,
+                  "series": [{"name": "β-carotene", "states": st}], "book": [{"nm": 455, "label": "book 455 nm"}],
+                  "calc": f"{s['nm']:.0f} nm", "calcsub": f"oscillator strength {s['f']:.1f}", "bookval": "455 nm", "booksub": "Figure 14.14",
+                  "text": f"Eleven conjugated C=C bonds bring the strong π → π* band into the visible region (shaded): computed at {s['nm']:.0f} nm, measured at 455 nm. Absorbing blue light, β-carotene looks orange. "
+                          f"The computed band is {s['nm'] - 455:.0f} nm too long, {gap:.2f} eV too low in energy: this method tends to place the bright band of long conjugated chains too low, and the calculation is for one molecule in the gas phase. "
+                          "For this large molecule the geometry is also from a force field (MMFF), not optimized with DFT, so expect the computed wavelength to be less reliable than for the smaller molecules."})
+
+
+if "--carotene-only" in sys.argv:  # benzene's TD-DFT file is not kept in the repo, so update uv_data.json in place
+    import re
+    D = json.load(open(os.path.join(HERE, "uv_data.json")))
+    D["views"] = [v for v in D["views"] if v["id"] != "carotene"] + [carotene_view()]
+    D["how"] = re.sub(r"β-Carotene:.*?\. (?=Each transition)", "", D["how"]).replace("Each transition", CAROTENE_HOW + "Each transition", 1)
+    D["how"] = D["how"].replace("theory in PySCF.", "theory in PySCF (β-carotene in ORCA).", 1)
+    T = os.path.join(HERE, "figure.template.html"); t = open(T).read()
+    t = re.sub(r"Figures 14\.13(, 14\.14)? and 15\.13", "Figures 14.13, 14.14 and 15.13", t); open(T, "w").write(t)
+    json.dump(D, open(os.path.join(HERE, "uv_data.json"), "w"), ensure_ascii=False)
+    print("carotene", D["views"][-1]["calc"]); sys.exit()
 
 views = []
 bd = conj("butadiene"); sb = strongest(bd)
@@ -45,16 +75,11 @@ if os.path.exists(os.path.join(IN, "benzene.json")):
                   "calc": f"{strong['nm']:.0f} nm", "calcsub": f"oscillator strength {strong['f']:.2f}", "bookval": "184, 202, 255 nm", "booksub": "Section 15.7",
                   "text": f"The strong computed band, {strong['nm']:.0f} nm, corresponds to the textbook's intense 184 nm band." +
                           (f" The two weaker measured bands, near 202 and 255 nm, match computed transitions at {mid['nm']:.0f} and {low['nm']:.0f} nm, but both have a computed oscillator strength of zero: in perfectly hexagonal benzene these transitions are symmetry-forbidden. Real benzene absorbs there, weakly, because its vibrations break the symmetry for an instant, which also gives the 255 nm band its fine structure; a calculation at one fixed geometry cannot show that, so the curve shows no band there." if low and mid else "")})
-if os.path.exists(os.path.join(IN, "carotene.json")):
-    ca = json.load(open(os.path.join(IN, "carotene.json")))
-    st = ca["states"]; s = strongest(st)
-    views.append({"id": "carotene", "tab": "Figure 14.14", "sub": "β-carotene", "title": "β-Carotene", "range": [250, 700], "visible": True,
-                  "series": [{"name": "β-carotene", "states": st}], "book": [{"nm": 455, "label": "book 455 nm"}],
-                  "calc": f"{s['nm']:.0f} nm", "calcsub": f"oscillator strength {s['f']:.1f}", "bookval": "455 nm", "booksub": "Figure 14.14",
-                  "text": f"Eleven conjugated C=C bonds bring the strong π → π* band into the visible region (shaded): computed at {s['nm']:.0f} nm, measured at 455 nm. Absorbing blue light, β-carotene looks orange. For this large molecule the geometry is from a force field (MMFF), not optimized with DFT, so expect the computed wavelength to be less reliable than for the smaller molecules."})
-HOW = ("<p>Excited states from time-dependent density functional theory in PySCF. Polyenes: TD-B3LYP/6-31+G*, 10 singlet states, at B3LYP/6-31G* geometries (the same calculations as the Chapter 14 π-orbital figure). "
+if os.path.exists(CA_PATH) and "--carotene-only" not in sys.argv:
+    views.append(carotene_view())
+HOW = ("<p>Excited states from time-dependent density functional theory in PySCF" + (" (β-carotene in ORCA)" if os.path.exists(CA_PATH) else "") + ". Polyenes: TD-B3LYP/6-31+G*, 10 singlet states, at B3LYP/6-31G* geometries (the same calculations as the Chapter 14 π-orbital figure). "
        "Benzene: TD-B3LYP/6-31+G*, 12 singlet states, at the B3LYP/6-31G* geometry of the Chapter 15 aromatic figure. "
-       + ("β-Carotene: TD-B3LYP/6-31G*, 4 singlet states, at an MMFF geometry (RDKit). " if any(v["id"] == "carotene" for v in views) else "")
+       + (CAROTENE_HOW if any(v["id"] == "carotene" for v in views) else "")
        + "Each transition is drawn as a line of height equal to its oscillator strength, and the curve adds a Gaussian band of 0.20 eV standard deviation for each. These are vertical excitations of single molecules in the gas phase, without vibrational structure or solvent.</p>")
 import re
 FIGS = "14.13, 14.14 and 15.13" if any(v["id"] == "carotene" for v in views) else "14.13 and 15.13"

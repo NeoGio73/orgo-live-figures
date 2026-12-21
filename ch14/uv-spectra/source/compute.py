@@ -10,6 +10,8 @@ and 15.13 (benzene).
     all-trans chain); TD-B3LYP/6-31G*, 4 singlet states (Tamm-Dancoff off).
     MMFF's chain has slightly more bond alternation than a DFT geometry would,
     which tends to push the computed absorption to shorter wavelength.
+    The published result was run in ORCA 6.1.1 on the author's computer from
+    the same geometry (orca/carotene_td.inp); this PySCF path is kept for reference.
 Each result goes to OUT/<key>.json.
 """
 import json, os, sys, time
