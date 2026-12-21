@@ -1,0 +1,38 @@
+# Chapter 28, 1-methylthymine: B3LYP-D3(BJ)/6-31G* optimization (gas), then B3LYP-D3(BJ)/6-31+G* in gas and water (CPCM)
+# start: GFN2-xTB geometry (half of the pair from 1BNA)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C     10.254622    24.153812    13.336540
+  N     11.694353    24.064194    13.245502
+  C     12.306175    22.848687    13.521954
+  O     11.670153    21.866763    13.836064
+  N     13.666680    22.847951    13.412525
+  C     14.471228    23.904119    13.067253
+  O     15.686915    23.771183    13.004306
+  C     13.769696    25.149302    12.793092
+  C     14.579571    26.346434    12.414204
+  C     12.426213    25.159289    12.897046
+  H      9.964718    24.891513    14.085970
+  H      9.827775    24.430689    12.371747
+  H      9.883705    23.173268    13.629661
+  H     14.141554    21.914535    13.627091
+  H     15.271590    26.593455    13.217976
+  H     15.177758    26.122464    11.532552
+  H     13.940987    27.201792    12.211792
+  H     11.851376    26.055178    12.705052
+*
+
+$new_job
+! B3LYP D3BJ 6-31+G* RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 T.xyz
+
+$new_job
+! B3LYP D3BJ 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 T.xyz

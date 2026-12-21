@@ -1,0 +1,508 @@
+{
+ "title": "DNA Sequencing, Synthesis and PCR",
+ "section": "28.6–28.8",
+ "chapter": "Chapter 28",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/28-6-dna-sequencing",
+ "figureUrl": "../nucleic/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Sequencing",
+   "title": "DNA sequencing",
+   "text": {
+    "book": "<p>A revolution is under way in molecular biology as scientists learn to manipulate the genetic machinery of organisms, and none of it would have been possible without the methods for sequencing immense DNA chains discovered in 1977. The first step is to cut the chain at known points into smaller pieces with <b>restriction endonucleases</b>, or restriction enzymes. More than 4000 are known and about 600 are sold; each cuts DNA where a specific base sequence occurs. <i>Alu</i>I, for example, cuts between G and C in AG-CT. That sequence is a <i>palindrome</i>: (5′)-AGCT-(3′) is the same as its complement (3′)-TCGA-(5′) when both are read 5′ → 3′, and the same is true for other restriction enzymes. Cutting the same DNA with a second enzyme gives pieces that overlap the first set; sequencing all of them and matching the overlaps gives the whole sequence.</p><p>Of the dozen or so methods available, the <b>Sanger dideoxy method</b> is among the most used, and it first sequenced the entire human genome of 3.0 billion base pairs. It starts from a mixture of the restriction fragment, a <i>primer</i> complementary to the fragment's 3′ end, the four 2′-deoxyribonucleoside triphosphates (dNTPs), and very small amounts of the four 2′,3′-dideoxyribonucleoside triphosphates (ddNTPs), each labeled with a fluorescent dye of a different color. (A dideoxy sugar is missing both the 2′ and the 3′ –OH.) DNA polymerase builds a strand complementary to the fragment from the end of the primer. Mostly it adds normal deoxynucleotides, which are far more concentrated, but now and then it adds a dideoxynucleotide, and synthesis stops, because the chain end has no 3′-OH for the next nucleotide.</p><p>The product is a mixture of fragments of every possible length, each ending in one of the four dye-labeled dideoxynucleotides. Gel electrophoresis separates them by size, and the color of each fragment's fluorescence gives the identity of its last nucleotide, and so the sequence (Figure 28.9). Automated instruments read up to 1100 nucleotides at up to 19,000 bases per hour with 98% accuracy. After a decade of work and about $500 million, a preliminary human genome was announced early in 2001 and the complete one released in 2003; individual genomes, including that of James Watson, have since been sequenced, and the price per genome is now less than $1000. Our genome appears to hold only about 21,000 genes, less than a quarter of the number once predicted and only about twice as many as a roundworm's, far fewer than the perhaps 500,000 kinds of proteins: most proteins are modified after translation (<i>posttranslational modifications</i>), so one gene can give many proteins.</p>",
+    "plain": "<p><b>Restriction enzymes</b> cut DNA at specific (palindromic) sequences: <i>Alu</i>I cuts AG|CT.</p><p><b>Sanger method:</b> primer + dNTPs + a little dye-labeled <b>ddNTP</b> (no 3′-OH). A ddN stops the chain → fragments of every length → electrophoresis → read the colors.</p><p>Human genome: 3.0 billion bp, about 21,000 genes; complete 2003; now under $1000.</p>"
+   },
+   "examples": {
+    "sports": "Sanger sequencing is a photo finish: fragments sorted by length cross the line one nucleotide apart, each in its own color.",
+    "music": "A dideoxynucleotide is a rest that ends the song: with no 3′-OH, nothing more can be added.",
+    "food": "Food inspectors use DNA tests to check that a fish sold as one species isn't actually a cheaper one.",
+    "gaming": "Restriction enzymes cut at palindromes, sequences that read the same 5′ → 3′ on both strands, like a level that plays the same from either end.",
+    "health": "The chain-terminating trick in Sanger sequencing is the same one used by some antiviral drugs: no 3′-OH, no next nucleotide.",
+    "racing": "Sequencing machines once read 19,000 bases per hour; the first human genome still took a decade."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "sanger"
+    }
+   ],
+   "check": {
+    "q": "Why does adding a ddNTP stop chain growth?",
+    "options": [
+     {
+      "t": "it has no 3′-OH for the next nucleotide to bond to",
+      "ok": true,
+      "fb": "Right. Section 28.6."
+     },
+     {
+      "t": "it can't pair with the template",
+      "ok": false,
+      "fb": "Not quite. It pairs normally; that's why it gets added."
+     },
+     {
+      "t": "its dye blocks the polymerase",
+      "ok": false,
+      "fb": "Not quite. The dye only labels it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Synthesis",
+   "title": "DNA synthesis",
+   "text": {
+    "book": "<p>Molecular biology now needs short DNA segments, <i>oligonucleotides</i> or <i>oligos</i>, made efficiently by chemical synthesis. The problems are like those of peptide synthesis but harder, because each nucleotide has several reactive sites that must be protected and deprotected at the right times and the four nucleotides must be coupled in the right order. Automated synthesizers make segments up to 200 nucleotides long quickly and reliably. They work like the Merrifield solid-phase peptide synthesizer: a protected nucleotide is bonded to a solid support, nucleotides are added one at a time with a coupling reagent, and at the end all protecting groups are removed and the DNA is cleaved from the support. Five steps are needed.</p><p><b>Step 1:</b> a protected deoxynucleoside is attached to a silica (SiO<sub>2</sub>) support by an ester linkage to its 3′-OH. Both the 5′-OH and the free –NH<sub>2</sub> groups of the bases must be protected: adenine and cytosine as benzoyl amides, guanine as an isobutyryl amide; thymine needs no protection. The 5′-OH is protected as its <i>p</i>-dimethoxytrityl (DMT) ether. <b>Step 2:</b> dichloroacetic acid in CH<sub>2</sub>Cl<sub>2</sub> removes the DMT group by an S<sub>N</sub>1 mechanism, fast because the tertiary, benzylic dimethoxytrityl cation is so stable. <b>Step 3:</b> the support-bound nucleoside is coupled with a protected deoxynucleoside carrying a <i>phosphoramidite</i> group, R<sub>2</sub>NP(OR)<sub>2</sub>, at its 3′ position, in the polar aprotic solvent acetonitrile with the heterocyclic amine tetrazole as catalyst, giving a <i>phosphite</i>, P(OR)<sub>3</sub>. One phosphorus oxygen is protected by a β-cyanoethyl group, –OCH<sub>2</sub>CH<sub>2</sub>C≡N. Coupling takes place in better than 99% yield. <b>Step 4:</b> iodine in aqueous tetrahydrofuran with 2,6-dimethylpyridine oxidizes the phosphite to a phosphate. Deprotection, coupling and oxidation are repeated until the chain is complete. <b>Step 5:</b> aqueous NH<sub>3</sub> removes all the protecting groups and cleaves the ester to the silica at the same time, and electrophoresis purifies the synthetic DNA.</p>",
+    "plain": "<p><b>Solid phase</b>, like Merrifield: first nucleoside on silica by a 3′ ester; 5′-OH as a <b>DMT</b> ether; A and C benzoyl, G isobutyryl, T unprotected.</p><p><b>Cycle:</b> (1) acid removes DMT (S<sub>N</sub>1, stable DMT⁺); (2) couple a 3′-<b>phosphoramidite</b> (tetrazole) → phosphite; (3) I₂ oxidizes → phosphate. Repeat.</p><p><b>Finish:</b> aqueous NH₃ removes everything and cuts the chain from the silica. Up to 200 nucleotides; >99% per coupling.</p>"
+   },
+   "examples": {
+    "sports": "Each coupling is better than 99% efficient, but over 100 couplings even 99% compounds: 0.99¹⁰⁰ leaves only about 37% full-length chains.",
+    "music": "A DNA synthesizer plays the same three-beat cycle, deprotect, couple, oxidize, once for every nucleotide.",
+    "food": "The DMT cation released in each cycle is as orange as a carrot; synthesizers measure that color to check how well each coupling went.",
+    "gaming": "Protecting groups are shields put up on every spot that mustn't react, then dropped all at once at the end.",
+    "health": "The primers used in PCR tests, such as those for COVID-19, are oligonucleotides made by exactly this chemistry.",
+    "racing": "The chain is built on a silica track, so excess reagents simply wash past while the growing DNA stays put."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "synthesis"
+    },
+    {
+     "type": "figure",
+     "view": "dmt",
+     "caption": "Computed: the trityl and dimethoxytrityl cations, with charge maps, and how much the two methoxy groups stabilize the cation, compared with measured values."
+    }
+   ],
+   "check": {
+    "q": "Why is the phosphite oxidized with I₂ in step 4?",
+    "options": [
+     {
+      "t": "the backbone must end up as a phosphate, P(=O)",
+      "ok": true,
+      "fb": "Right. Phosphite → phosphate."
+     },
+     {
+      "t": "to remove the DMT group",
+      "ok": false,
+      "fb": "Not quite. Acid does that, in step 2."
+     },
+     {
+      "t": "to cut the chain from the silica",
+      "ok": false,
+      "fb": "Not quite. Ammonia does that, in step 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "PCR",
+   "title": "The polymerase chain reaction",
+   "text": {
+    "book": "<p>Often only a tiny amount of DNA can be obtained, as at a crime scene, and more is needed for sequencing and characterization. The <b>polymerase chain reaction (PCR)</b>, invented by Kary Mullis in 1986, has been described as being to genes what Gutenberg's printing press was to the written word: it makes many copies of a given DNA sequence. From less than 1 picogram of DNA (1 pg = 10<sup>–12</sup> g, about 10<sup>5</sup> molecules) with a chain length of 10,000 nucleotides, PCR gives several micrograms (1 μg = 10<sup>–6</sup> g, about 10<sup>11</sup> molecules) in just a few hours.</p><p>The key is <i>Taq</i> DNA polymerase, a heat-stable enzyme from the thermophilic bacterium <i>Thermus aquaticus</i>, found in a hot spring in Yellowstone National Park. It takes a single strand of DNA with a short complementary primer at one end and builds the rest of the complementary strand. Improved heat-stable polymerases have since become available, including Vent and <i>Pfu</i> polymerases, both from bacteria near geothermal vents in the ocean floor, with substantially lower error rates than <i>Taq</i>.</p><p>PCR takes three steps (Figure 28.10). <b>Step 1:</b> the double-stranded DNA is heated with <i>Taq</i> polymerase, Mg<sup>2+</sup>, the four dNTPs, and a large excess of two primers of about 20 bases, each complementary to the end of one target strand; at 95 °C the DNA denatures into single strands. <b>Step 2:</b> at 37–50 °C the primers, because of their high concentration, anneal by hydrogen bonding to their complementary ends. <b>Step 3:</b> at 72 °C, <i>Taq</i> polymerase extends both primed strands, giving two copies of the original. A second cycle gives four, a third eight, and so on, exponentially. Thirty or so automated cycles take about an hour, for a theoretical amplification of 2<sup>30</sup> (about 10<sup>9</sup>); since no cycle is 100% efficient, about 10<sup>6</sup> to 10<sup>8</sup> is achieved in practice.</p>",
+    "plain": "<p><b>PCR</b> (Mullis, 1986) copies one DNA sequence over and over: pg → μg in hours.</p><p><b>Cycle:</b> denature 95 °C → anneal primers 37–50 °C → extend with <i>Taq</i> 72 °C. Each cycle doubles the DNA.</p><p><b>30 cycles:</b> 2³⁰ ≈ 10⁹ in theory; 10⁶–10⁸ in practice.</p>"
+   },
+   "examples": {
+    "sports": "PCR is compound interest at 100% per round: 30 rounds turn one copy into a billion, in theory.",
+    "music": "Each PCR cycle is a three-part verse, hot, cool, warm, and the number of copies doubles with every verse.",
+    "food": "PCR tests detect bacteria such as Salmonella in food from just a few cells' worth of DNA.",
+    "gaming": "Every cycle doubles your copies: 2, 4, 8, … after 30 levels, about a billion.",
+    "health": "The standard COVID-19 test was a PCR test, copying a stretch of the virus's genetic material until it could be detected.",
+    "racing": "A PCR machine cycles between 95, about 45 and 72 °C, about 30 laps in an hour."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "pcr"
+    },
+    {
+     "type": "bars",
+     "id": "pcr"
+    }
+   ],
+   "check": {
+    "q": "Why must the DNA polymerase in PCR be heat-stable?",
+    "options": [
+     {
+      "t": "every cycle heats the mixture to about 95 °C to separate the strands",
+      "ok": true,
+      "fb": "Right. Taq survives it."
+     },
+     {
+      "t": "it works only at 95 °C",
+      "ok": false,
+      "fb": "Not quite. It extends at 72 °C."
+     },
+     {
+      "t": "heat activates the primers",
+      "ok": false,
+      "fb": "Not quite. Heat separates the strands; the primers bind on cooling."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Fingerprinting",
+   "title": "DNA fingerprinting",
+   "text": {
+    "book": "<p>DNA sequencing has affected society in many ways, few more dramatic than <i>DNA fingerprinting</i>. It grew from the discovery in 1984 that human genes contain short, repeating sequences of noncoding DNA, called <i>short tandem repeat</i> (STR) loci, which differ slightly from person to person, except between identical twins. Sequencing these loci gives a pattern unique to each person.</p><p>Its best-known use is by crime laboratories, to link suspects to biological evidence such as blood, hair follicles or skin found at a crime scene; many thousands of court cases have been decided on DNA evidence. Forensic laboratories in the United States have agreed on 13 core STR loci, and a Combined DNA Index System (CODIS) serves as a registry of convicted offenders. A DNA sample is cut with restriction endonucleases to release the STR fragments, which are amplified by PCR and sequenced. If the profile from a known individual matches the profile from the crime scene, the probability that the DNA came from the same person is about 82 billion to 1.</p><p>In paternity cases, where parent and child are related but not identical, the father can be identified with a probability of about 100,000 to 1, and after several generations paternity can still be inferred from the Y chromosome of direct male-line descendants. The best-known case concerns Thomas Jefferson, who likely fathered children with Sally Hemings, a woman he enslaved: Jefferson has no male-line descendants, but male-line descendants of his paternal uncle carried the same Y chromosome as a male-line descendant of Eston Hemings, Sally Hemings's youngest son. The two lines are clearly related, although the analysis can't identify the father with 100% certainty. DNA fingerprinting is also widely used to diagnose genetic disorders before birth and in newborns, among them cystic fibrosis, hemophilia, Huntington's disease, Tay–Sachs disease, sickle cell anemia and thalassemia, and to look for DNA patterns tied to a disease in families with a history of it. The U.S. Department of Defense stores blood and saliva samples from all military personnel so that DNA can identify a casualty if needed.</p>",
+    "plain": "<p><b>STR loci:</b> short noncoding repeats, different in everyone except identical twins.</p><p><b>Forensics:</b> restriction enzymes → PCR → sequence 13 core loci; CODIS database; match ≈ 82 billion to 1.</p><p><b>Also:</b> paternity (~100,000 to 1; Y chromosome over generations), diagnosis of genetic disorders, identifying casualties.</p>"
+   },
+   "examples": {
+    "sports": "Doping-control laboratories can use DNA profiles to check that a urine sample really came from the athlete who gave it.",
+    "music": "Every person's STR pattern is a unique remix of the same tracks, repeated a different number of times.",
+    "food": "DNA tests can check the identity of prized foods, such as which olive varieties went into an olive oil.",
+    "gaming": "13 STR loci are a 13-part password: the odds of two unrelated people matching on all of them are about one in 82 billion.",
+    "health": "Newborn screening and prenatal tests detect genetic disorders such as cystic fibrosis and sickle cell anemia from DNA.",
+    "racing": "PCR makes even a single hair follicle enough to profile, like getting full telemetry from one sensor."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "fingerprint"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "sequencing"
+     ],
+     "title": "Practice: sequencing, synthesis and PCR"
+    }
+   ],
+   "check": {
+    "q": "DNA fingerprinting compares people's:",
+    "options": [
+     {
+      "t": "short tandem repeat (STR) loci in noncoding DNA",
+      "ok": true,
+      "fb": "Right. Section 28.8."
+     },
+     {
+      "t": "protein sequences",
+      "ok": false,
+      "fb": "Not quite. It compares DNA, not proteins."
+     },
+     {
+      "t": "total amount of DNA",
+      "ok": false,
+      "fb": "Not quite. Everyone has about the same amount."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Restriction endonucleases cut DNA at:",
+   "options": [
+    "specific base sequences",
+    "random points",
+    "every phosphate",
+    "the 5′ end only"
+   ],
+   "a": 0,
+   "why": "Section 28.6.",
+   "part": "p1"
+  },
+  {
+   "q": "A ddNTP lacks the –OH groups at:",
+   "options": [
+    "C2′ and C3′",
+    "C2′ only",
+    "C3′ and C5′",
+    "C1′"
+   ],
+   "a": 0,
+   "why": "Section 28.6.",
+   "part": "p1"
+  },
+  {
+   "q": "In Sanger sequencing, each fragment's last nucleotide is identified by its:",
+   "options": [
+    "dye color",
+    "length",
+    "charge",
+    "mass"
+   ],
+   "a": 0,
+   "why": "Figure 28.9.",
+   "part": "p1"
+  },
+  {
+   "q": "The 5′-OH protecting group in DNA synthesis is:",
+   "options": [
+    "DMT",
+    "Boc",
+    "Fmoc",
+    "benzoyl"
+   ],
+   "a": 0,
+   "why": "Section 28.7.",
+   "part": "p2"
+  },
+  {
+   "q": "The DMT group is removed by:",
+   "options": [
+    "dichloroacetic acid",
+    "aqueous NH₃",
+    "iodine",
+    "tetrazole"
+   ],
+   "a": 0,
+   "why": "S<sub>N</sub>1.",
+   "part": "p2"
+  },
+  {
+   "q": "Coupling a phosphoramidite with a 5′-OH gives a:",
+   "options": [
+    "phosphite",
+    "phosphate",
+    "phosphodiester",
+    "phosphonium salt"
+   ],
+   "a": 0,
+   "why": "Then I₂ oxidizes it.",
+   "part": "p2"
+  },
+  {
+   "q": "Which base needs no protection in DNA synthesis?",
+   "options": [
+    "thymine",
+    "adenine",
+    "cytosine",
+    "guanine"
+   ],
+   "a": 0,
+   "why": "No free –NH₂.",
+   "part": "p2"
+  },
+  {
+   "q": "PCR primer annealing happens at about:",
+   "options": [
+    "37–50 °C",
+    "95 °C",
+    "72 °C",
+    "0 °C"
+   ],
+   "a": 0,
+   "why": "Section 28.8.",
+   "part": "p3"
+  },
+  {
+   "q": "Each PCR cycle ideally:",
+   "options": [
+    "doubles the DNA",
+    "triples the DNA",
+    "adds one copy",
+    "halves the DNA"
+   ],
+   "a": 0,
+   "why": "2ⁿ.",
+   "part": "p3"
+  },
+  {
+   "q": "How many core STR loci do U.S. forensic laboratories use?",
+   "options": [
+    "13",
+    "3",
+    "46",
+    "21,000"
+   ],
+   "a": 0,
+   "why": "CODIS.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Restriction enzymes",
+   "body": "Cut at specific {{palindromic}} sequences.",
+   "say": "AluI: AG|CT."
+  },
+  {
+   "title": "Sanger method",
+   "body": "dNTPs + a little dye-labeled {{ddNTP}}.",
+   "say": "No 3′-OH, chain stops."
+  },
+  {
+   "title": "Reading",
+   "body": "Electrophoresis sorts by {{length}}; dye color gives the base.",
+   "say": "Figure 28.9."
+  },
+  {
+   "title": "Synthesis",
+   "body": "Solid phase; 5′-{{DMT}}, 3′-{{phosphoramidite}}.",
+   "say": "Like Merrifield."
+  },
+  {
+   "title": "The cycle",
+   "body": "Acid off DMT → couple → {{I₂}} oxidize.",
+   "say": "Over 99% per coupling."
+  },
+  {
+   "title": "Finish",
+   "body": "Aqueous {{NH₃}}: deprotect and cleave.",
+   "say": "Up to 200 nucleotides."
+  },
+  {
+   "title": "PCR",
+   "body": "95 °C, 37–50 °C, {{72 °C}}; each cycle doubles.",
+   "say": "Taq polymerase."
+  },
+  {
+   "title": "Fingerprinting",
+   "body": "{{STR}} loci; 13 core loci; CODIS.",
+   "say": "About 82 billion to 1."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "How can a chain-stopping nucleotide tell you the sequence?"
+  },
+  {
+   "who": "T",
+   "text": "Because it stops chains at random places, you get fragments of every length, each ending in a dyed letter. Line them up by length and read the colors in order: that's the sequence."
+  },
+  {
+   "who": "S",
+   "text": "Why does the DMT group come off so easily?"
+  },
+  {
+   "who": "T",
+   "text": "It leaves as a cation, by an SN1 reaction, and the dimethoxytrityl cation is extremely stable: tertiary, benzylic three times over, with two methoxy groups donating electrons. The live figure computes how much those methoxy groups help."
+  },
+  {
+   "who": "S",
+   "text": "Why do they protect the bases but not thymine?"
+  },
+  {
+   "who": "T",
+   "text": "Adenine, guanine and cytosine have free NH₂ groups that would react with the phosphoramidite. Thymine has none."
+  },
+  {
+   "who": "S",
+   "text": "How does PCR make a billion copies so fast?"
+  },
+  {
+   "who": "T",
+   "text": "Each cycle doubles the DNA. Thirty doublings is two to the thirtieth, about a billion, in about an hour. In practice it's less, because each cycle isn't perfect."
+  },
+  {
+   "who": "S",
+   "text": "And why does it need a special polymerase?"
+  },
+  {
+   "who": "T",
+   "text": "Every cycle heats the DNA to 95 °C to separate the strands. Most enzymes would be destroyed; Taq polymerase, from a hot-spring bacterium, survives."
+  }
+ ],
+ "mindmap": {
+  "label": "DNA technology",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Sequencing",
+    "part": "p1",
+    "children": [
+     {
+      "label": "restriction enzymes",
+      "part": "p1"
+     },
+     {
+      "label": "Sanger dideoxy",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Synthesis",
+    "part": "p2",
+    "children": [
+     {
+      "label": "DMT",
+      "part": "p2"
+     },
+     {
+      "label": "phosphoramidite",
+      "part": "p2"
+     },
+     {
+      "label": "I₂, NH₃",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "PCR",
+    "part": "p3",
+    "children": [
+     {
+      "label": "denature, anneal, extend",
+      "part": "p3"
+     },
+     {
+      "label": "Taq",
+      "part": "p3"
+     },
+     {
+      "label": "2ⁿ",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Fingerprinting",
+    "part": "p4",
+    "children": [
+     {
+      "label": "STR loci",
+      "part": "p4"
+     },
+     {
+      "label": "CODIS",
+      "part": "p4"
+     },
+     {
+      "label": "diagnosis",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

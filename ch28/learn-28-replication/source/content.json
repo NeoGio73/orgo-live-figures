@@ -1,0 +1,504 @@
+{
+ "title": "Replication, Transcription and Translation",
+ "section": "28.3–28.5",
+ "chapter": "Chapter 28",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/28-3-replication-of-dna",
+ "figureUrl": "../nucleic/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Replication",
+   "title": "Replication of DNA",
+   "text": {
+    "book": "<p>DNA <b>replication</b> is an enzyme-catalyzed process that begins when enzymes called <i>helicases</i> partly unwind the double helix at various points. The hydrogen bonds break, the strands separate into a “bubble,” and the bases are exposed. New nucleotides line up on each strand, A to T and G to C, and two new strands begin to grow from the ends of the bubble, the <b>replication forks</b>. Each new strand is complementary to its old template, so two identical double helices result (Figure 28.5). Because each contains one old strand and one new one, replication is called <i>semiconservative</i>.</p><p>DNA polymerase adds nucleotides to the growing chain in the 5′ → 3′ direction. The key step is the addition of a nucleoside 5′-triphosphate to the free 3′-hydroxyl group of the chain, with loss of a diphosphate leaving group. Because both new strands grow 5′ → 3′, they can't be made the same way: the complement of the original 5′ → 3′ strand is made continuously, the <b>leading strand</b>, while the complement of the original 3′ → 5′ strand is made in small pieces called <i>Okazaki fragments</i> (after Tsuneko Okazaki, who discovered them), later joined by DNA ligases into the <i>lagging strand</i>.</p><p>The scale is staggering. A human cell nucleus has 46 chromosomes, 2 copies of 22 plus 2 sex chromosomes, each one very large DNA molecule; each of the two sets totals about 3.0 billion base pairs, or 6.0 billion nucleotides. Yet copying takes only a few hours, and after proofreading and repair only about one error per 10 to 100 billion bases gets through. Only about 60 random mutations pass from parent to child per human generation.</p>",
+    "plain": "<p><b>Replication:</b> helicases open a bubble; new nucleotides pair A–T, G–C; two forks; <b>semiconservative</b> (one old + one new strand).</p><p><b>Chemistry:</b> the chain's 3′-OH attacks a dNTP; diphosphate leaves; growth 5′ → 3′.</p><p><b>Leading strand</b> continuous; <b>lagging strand</b> in Okazaki fragments joined by ligase.</p><p><b>Fidelity:</b> ~1 error per 10–100 billion bases; ~60 new mutations per generation.</p>"
+   },
+   "examples": {
+    "sports": "Replication is a relay that never drops the baton: about one mistake in tens of billions of handoffs.",
+    "music": "Each old strand is the sheet music for its new partner, read note by note, A to T and G to C.",
+    "food": "Every time a yeast cell buds, as it does in rising bread dough, it first copies all of its DNA.",
+    "gaming": "The lagging strand is built in short save points, Okazaki fragments, and stitched together by ligase at the end.",
+    "health": "Many cancer drugs and antivirals stop replication: a chain-terminating nucleoside such as AZT has no 3′-OH for the next nucleotide.",
+    "racing": "Both new strands can only be laid 5′ → 3′, so one runs straight down the track and the other has to be paved in short sections."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "replication"
+    }
+   ],
+   "check": {
+    "q": "Why is the lagging strand made in pieces?",
+    "options": [
+     {
+      "t": "both strands grow only 5′ → 3′, and this one runs away from the fork",
+      "ok": true,
+      "fb": "Right. Okazaki fragments."
+     },
+     {
+      "t": "its template has more errors",
+      "ok": false,
+      "fb": "Not quite. Both templates are copied equally well."
+     },
+     {
+      "t": "it is RNA",
+      "ok": false,
+      "fb": "Not quite. Both new strands are DNA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Transcription",
+   "title": "Transcription of DNA",
+   "text": {
+    "book": "<p>RNA is structurally similar to DNA but has ribose instead of deoxyribose and uracil instead of thymine. It comes in three major types, plus a number of small RNAs; all are much smaller than DNA and all stay single-stranded. <b>Messenger RNA (mRNA)</b> carries genetic messages from DNA to the ribosomes, small granular particles in the cytoplasm where proteins are made. <b>Ribosomal RNA (rRNA)</b>, complexed with protein, makes up the ribosomes. <b>Transfer RNA (tRNA)</b> carries amino acids to the ribosomes to be joined into proteins. <b>Small RNAs</b>, or <i>functional RNAs</i>, do many jobs, including silencing transcription and catalyzing chemical changes in other RNAs.</p><p>The genetic information in DNA lies in <b>genes</b>, segments whose nucleotide sequence encodes a specific protein. Its conversion into protein begins in the nucleus with the synthesis of mRNA by <b>transcription</b> of DNA. In bacteria, RNA polymerase first binds a <i>promoter sequence</i>, about 40 base pairs upstream (5′) of the transcription start site, which contains two hexameric <i>consensus sequences</i>, 10 and 35 base pairs upstream. Several turns of the helix then untwist into a bubble exposing about 14 base pairs; ribonucleotides line up by hydrogen bonding to their complementary bases, are joined 5′ → 3′ as the polymerase moves along the DNA, and the growing RNA peels away, about 12 base pairs of it paired with the template at any moment (Figure 28.6).</p><p>Unlike replication, transcription copies only one strand. The strand containing the gene is the <b>sense strand</b>, or coding strand; the one transcribed is the <b>antisense strand</b>, or noncoding strand. Because the RNA is complementary to the antisense strand, which is complementary to the sense strand, the RNA is a copy of the sense strand, with U everywhere the sense strand has T. In vertebrates and flowering plants, genes are often interrupted: a gene begins in an <i>exon</i>, is broken by a noncoding <i>intron</i>, and continues in another exon. The final mRNA forms only after spliceosome enzymes cut out the introns and join the remaining pieces. The maize gene for triose phosphate isomerase has eight introns, about 70% of its base pairs, and nine exons, about 30%.</p>",
+    "plain": "<p><b>RNA types:</b> mRNA (message), rRNA (ribosomes), tRNA (carries amino acids), small RNAs (regulate).</p><p><b>Transcription:</b> RNA polymerase binds a promoter (−10 and −35 sequences); ~14 bp bubble; RNA grows 5′ → 3′.</p><p>Only the <b>antisense</b> strand is copied, so mRNA = <b>sense</b> strand with U for T.</p><p><b>Introns</b> are spliced out; <b>exons</b> are joined.</p>"
+   },
+   "examples": {
+    "sports": "The DNA is the playbook locked in the office; mRNA is the photocopy of one play carried out to the field.",
+    "music": "Transcription is copying one part from the full score; the copy matches the sense strand, with U in place of T.",
+    "food": "Your stomach cells and liver cells hold the same DNA; they differ in which genes they transcribe.",
+    "gaming": "Introns are cut scenes edited out before release; only the exons make it into the final mRNA.",
+    "health": "The mRNA vaccines against COVID-19 deliver a messenger RNA that the cell's ribosomes translate into one viral protein.",
+    "racing": "RNA polymerase is a pace car: it opens about 14 base pairs at a time and lays the RNA down as it drives along."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "transcription"
+    }
+   ],
+   "check": {
+    "q": "A sense strand reads (5′) ATGCC (3′). The mRNA reads:",
+    "options": [
+     {
+      "t": "(5′) AUGCC (3′)",
+      "ok": true,
+      "fb": "Right. The sense strand's sequence, U for T."
+     },
+     {
+      "t": "(5′) UACGG (3′)",
+      "ok": false,
+      "fb": "Not quite. That pairs with the sense strand; it isn't the mRNA."
+     },
+     {
+      "t": "(5′) GGCAU (3′)",
+      "ok": false,
+      "fb": "Not quite. That's the complement read 5′ → 3′, which is not the mRNA either."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Translation",
+   "title": "Translation: protein biosynthesis",
+   "text": {
+    "book": "<p>The main job of mRNA is to direct the biosynthesis of the peptides and proteins an organism needs, as many as 150,000 in a human. Protein synthesis takes place on ribosomes, granular particles in the cytoplasm made of about 60% ribosomal RNA and 40% protein. The ribonucleotide sequence of mRNA is a message giving the order in which amino acids are joined. Each “word,” or <b>codon</b>, is three ribonucleotides that specify one amino acid; UUC, for instance, directs the incorporation of phenylalanine. Of the 4<sup>3</sup> = 64 possible triplets, 61 code for amino acids and 3 for chain termination (Table 28.1).</p><p>The message is read by transfer RNA in a process called <b>translation</b>. There are 61 different tRNAs, one for each codon that specifies an amino acid. A typical tRNA is single-stranded, roughly cloverleaf-shaped, 70 to 100 ribonucleotides long, and bonded to its amino acid by an ester linkage through the 3′-hydroxyl of the ribose at its 3′ end (Figure 28.7). On its middle leaf is an <b>anticodon</b>, three ribonucleotides complementary to the codon: the codon UUC is read by a phenylalanine-bearing tRNA with the anticodon GAA. (Sequences are written 5′ → 3′, so the anticodon is reversed: the complement of (5′)-UUC-(3′) is (3′)-AAG-(5′), written (5′)-GAA-(3′).) As each codon is read, the right tRNA brings its amino acid into position for enzyme-mediated transfer to the growing peptide; when the protein is complete, a stop codon signals the end and the protein is released (Figure 28.8).</p><p><b>Worked Example 28.2.</b> What amino acid sequence does the sense strand (5′) CTA-ACT-AGC-GGG-TCG-CCG (3′) code for? The mRNA copies the sense strand with U for T, (5′) CUA-ACU-AGC-GGG-UCG-CCG (3′), and Table 28.1 gives Leu-Thr-Ser-Gly-Ser-Pro.</p>",
+    "plain": "<p><b>Codon:</b> 3 bases = 1 amino acid. 64 codons: 61 amino acids, 3 stop.</p><p><b>tRNA:</b> cloverleaf, 70–100 nucleotides, amino acid as a 3′-ester; <b>anticodon</b> pairs with the codon (UUC ↔ GAA).</p><p><b>To translate:</b> sense strand → mRNA (T → U) → read codons in Table 28.1.</p>"
+   },
+   "examples": {
+    "sports": "The codon table is a playbook of 64 three-letter calls: 61 name a player (an amino acid) and 3 end the play.",
+    "music": "mRNA is read in three-note chords, codons, and each chord calls for one amino acid.",
+    "food": "Ribosomes read your mRNAs to make the digestive enzymes that break the proteins in food back down to amino acids.",
+    "gaming": "The anticodon is the key and the codon the lock: only the tRNA with the matching three letters gets to add its amino acid.",
+    "health": "Many antibiotics, such as tetracycline and streptomycin, work by jamming bacterial ribosomes.",
+    "racing": "A ribosome is an assembly line reading three letters at a time and bolting on one part per codon."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "translation"
+    }
+   ],
+   "check": {
+    "q": "The anticodon of the tRNA that reads the codon (5′)-AUG-(3′), written 5′ → 3′, is:",
+    "options": [
+     {
+      "t": "(5′)-CAU-(3′)",
+      "ok": true,
+      "fb": "Right. Complement (3′)-UAC-(5′), reversed."
+     },
+     {
+      "t": "(5′)-UAC-(3′)",
+      "ok": false,
+      "fb": "Not quite. That's the complement, but read 3′ → 5′."
+     },
+     {
+      "t": "(5′)-AUG-(3′)",
+      "ok": false,
+      "fb": "Not quite. That's the codon itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "The code",
+   "title": "Reading the genetic code",
+   "text": {
+    "book": "<p>The codon table (Table 28.1) is read by the first base (5′ end), then the second, then the third (3′ end). Most amino acids have more than one codon, so the code is redundant: leucine, serine and arginine have six each, while methionine (AUG) and tryptophan (UGG) have only one. UAA, UAG and UGA are the stop codons. To find the peptide a DNA segment codes for, first write the mRNA, which is the sense strand with U for T (or the complement of the antisense strand), and then read it three bases at a time from the 5′ end.</p>",
+    "plain": "<p><b>Read the table</b> by 1st, 2nd, 3rd base. <b>Redundant:</b> Leu, Ser, Arg × 6; Met, Trp × 1. <b>Stop:</b> UAA, UAG, UGA.</p><p><b>Method:</b> DNA → mRNA (5′ → 3′, U for T) → codons → amino acids.</p>"
+   },
+   "examples": {
+    "sports": "Leucine has six codons, like a player with six jersey numbers; methionine has one, AUG, which also starts most proteins.",
+    "music": "The genetic code has 64 three-note chords but only 21 meanings: 20 amino acids and stop.",
+    "food": "Tryptophan, the amino acid famous in turkey, has a single codon, UGG.",
+    "gaming": "Many codons are aliases for the same item, so a typo in the third letter often still gives the same amino acid.",
+    "health": "Sickle cell anemia comes from a single base change in the hemoglobin gene that puts valine where glutamic acid belongs.",
+    "racing": "Three stop codons are the checkered flags: when the ribosome reaches one, the protein is done."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "codons"
+    },
+    {
+     "type": "rx",
+     "id": "read"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:read",
+      "replication"
+     ],
+     "title": "Practice: replication, transcription and translation"
+    }
+   ],
+   "check": {
+    "q": "Which amino acid has the most codons?",
+    "options": [
+     {
+      "t": "leucine (six, as do serine and arginine)",
+      "ok": true,
+      "fb": "Right. Table 28.1."
+     },
+     {
+      "t": "methionine",
+      "ok": false,
+      "fb": "Not quite. Only one, AUG."
+     },
+     {
+      "t": "tryptophan",
+      "ok": false,
+      "fb": "Not quite. Only one, UGG."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Replication produces double helices that each contain:",
+   "options": [
+    "one old and one new strand",
+    "two new strands",
+    "two old strands",
+    "RNA and DNA"
+   ],
+   "a": 0,
+   "why": "Semiconservative.",
+   "part": "p1"
+  },
+  {
+   "q": "DNA polymerase adds nucleotides to the:",
+   "options": [
+    "3′-OH end",
+    "5′-phosphate end",
+    "2′-OH",
+    "middle of the chain"
+   ],
+   "a": 0,
+   "why": "Growth 5′ → 3′.",
+   "part": "p1"
+  },
+  {
+   "q": "The building blocks used in replication are:",
+   "options": [
+    "deoxynucleoside 5′-triphosphates",
+    "nucleosides",
+    "ribonucleotides",
+    "bases"
+   ],
+   "a": 0,
+   "why": "Diphosphate leaves.",
+   "part": "p1"
+  },
+  {
+   "q": "Okazaki fragments are joined by:",
+   "options": [
+    "DNA ligase",
+    "helicase",
+    "RNA polymerase",
+    "a nuclease"
+   ],
+   "a": 0,
+   "why": "Section 28.3.",
+   "part": "p1"
+  },
+  {
+   "q": "Which RNA carries amino acids?",
+   "options": [
+    "tRNA",
+    "mRNA",
+    "rRNA",
+    "small RNA"
+   ],
+   "a": 0,
+   "why": "Section 28.4.",
+   "part": "p2"
+  },
+  {
+   "q": "The DNA strand that is transcribed is the:",
+   "options": [
+    "antisense strand",
+    "sense strand",
+    "coding strand",
+    "leading strand"
+   ],
+   "a": 0,
+   "why": "Section 28.4.",
+   "part": "p2"
+  },
+  {
+   "q": "Introns are:",
+   "options": [
+    "noncoding sections removed from RNA",
+    "coding sections",
+    "stop codons",
+    "promoter sequences"
+   ],
+   "a": 0,
+   "why": "Section 28.4.",
+   "part": "p2"
+  },
+  {
+   "q": "A codon consists of:",
+   "options": [
+    "three ribonucleotides",
+    "two ribonucleotides",
+    "one amino acid",
+    "four bases"
+   ],
+   "a": 0,
+   "why": "Section 28.5.",
+   "part": "p3"
+  },
+  {
+   "q": "The mRNA (5′) AUG-UUC (3′) codes for:",
+   "options": [
+    "Met-Phe",
+    "Met-Leu",
+    "Tyr-Lys",
+    "Phe-Met"
+   ],
+   "a": 0,
+   "why": "Table 28.1.",
+   "part": "p4"
+  },
+  {
+   "q": "How many stop codons are there?",
+   "options": [
+    "3",
+    "1",
+    "61",
+    "64"
+   ],
+   "a": 0,
+   "why": "UAA, UAG, UGA.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Replication",
+   "body": "Helicases unwind; new strands pair {{A–T, G–C}}.",
+   "say": "Semiconservative."
+  },
+  {
+   "title": "Polymerase",
+   "body": "3′-OH attacks a {{dNTP}}; diphosphate leaves.",
+   "say": "Growth 5′ → 3′."
+  },
+  {
+   "title": "Two strands",
+   "body": "Leading {{continuous}}; lagging in {{Okazaki fragments}}.",
+   "say": "Joined by ligase."
+  },
+  {
+   "title": "RNAs",
+   "body": "{{mRNA}}, rRNA, {{tRNA}}, small RNAs.",
+   "say": "All single-stranded."
+  },
+  {
+   "title": "Transcription",
+   "body": "Copies the {{antisense}} strand; RNA = {{sense}} strand with U.",
+   "say": "Promoter, bubble, 5′ → 3′."
+  },
+  {
+   "title": "Splicing",
+   "body": "Cut out {{introns}}, join {{exons}}.",
+   "say": "Spliceosomes."
+  },
+  {
+   "title": "Codons",
+   "body": "3 bases = 1 amino acid; {{61}} + 3 stop.",
+   "say": "Table 28.1."
+  },
+  {
+   "title": "tRNA",
+   "body": "{{Anticodon}} pairs with the codon; amino acid on the 3′ end.",
+   "say": "UUC ↔ GAA."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is replication called semiconservative?"
+  },
+  {
+   "who": "T",
+   "text": "Each new double helix keeps one of the old strands and pairs it with a new one. Half the original is conserved in each copy."
+  },
+  {
+   "who": "S",
+   "text": "What's the actual reaction when a nucleotide is added?"
+  },
+  {
+   "who": "T",
+   "text": "The 3′-OH at the end of the growing chain attacks the first phosphorus of a nucleoside triphosphate, and diphosphate leaves. It's a nucleophilic substitution at phosphorus, and it's why chains only grow 5′ to 3′."
+  },
+  {
+   "who": "S",
+   "text": "If transcription copies the antisense strand, why does the mRNA match the sense strand?"
+  },
+  {
+   "who": "T",
+   "text": "Because the complement of a complement is the original. The only change is U wherever the sense strand has T."
+  },
+  {
+   "who": "S",
+   "text": "How do I translate a DNA sequence?"
+  },
+  {
+   "who": "T",
+   "text": "Write the mRNA, five prime to three prime, then cut it into threes from the start and look each one up in the codon table. Worked Example 28.2 gives Leu-Thr-Ser-Gly-Ser-Pro."
+  },
+  {
+   "who": "S",
+   "text": "Why does the anticodon look backward?"
+  },
+  {
+   "who": "T",
+   "text": "The two strands pair antiparallel, but we always write sequences five prime to three prime. So the anticodon for UUC is written GAA, not AAG."
+  }
+ ],
+ "mindmap": {
+  "label": "DNA to protein",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Replication",
+    "part": "p1",
+    "children": [
+     {
+      "label": "semiconservative",
+      "part": "p1"
+     },
+     {
+      "label": "5′ → 3′",
+      "part": "p1"
+     },
+     {
+      "label": "Okazaki fragments",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Transcription",
+    "part": "p2",
+    "children": [
+     {
+      "label": "mRNA, tRNA, rRNA",
+      "part": "p2"
+     },
+     {
+      "label": "sense / antisense",
+      "part": "p2"
+     },
+     {
+      "label": "introns, exons",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Translation",
+    "part": "p3",
+    "children": [
+     {
+      "label": "codons",
+      "part": "p3"
+     },
+     {
+      "label": "anticodons",
+      "part": "p3"
+     },
+     {
+      "label": "ribosomes",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "The code",
+    "part": "p4",
+    "children": [
+     {
+      "label": "61 + 3 stop",
+      "part": "p4"
+     },
+     {
+      "label": "redundant",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

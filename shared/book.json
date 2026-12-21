@@ -536,6 +536,34 @@
      "title": "Lipids, computed"
     }
    ]
+  },
+  {
+   "n": 28,
+   "title": "Biomolecules: Nucleic Acids",
+   "short": "Nucleic acids",
+   "pages": [
+    {
+     "path": "ch28/learn-28-nucleotides",
+     "sections": "28.1–28.2",
+     "title": "Nucleotides and Base Pairing"
+    },
+    {
+     "path": "ch28/learn-28-replication",
+     "sections": "28.3–28.5",
+     "title": "Replication, Transcription and Translation"
+    },
+    {
+     "path": "ch28/learn-28-sequencing",
+     "sections": "28.6–28.8",
+     "title": "DNA Sequencing, Synthesis and PCR"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch28/nucleic",
+     "title": "Nucleic acids, computed"
+    }
+   ]
   }
  ]
 }

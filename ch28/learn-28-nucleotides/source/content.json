@@ -1,0 +1,531 @@
+{
+ "title": "Nucleotides and Base Pairing",
+ "section": "28.1–28.2",
+ "chapter": "Chapter 28",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/28-1-nucleotides-and-nucleic-acids",
+ "figureUrl": "../nucleic/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Nucleic acids",
+   "title": "Nucleic acids, nucleotides and nucleosides",
+   "text": {
+    "book": "<p>Nucleic acids are the last of the four major classes of biomolecules. <b>Deoxyribonucleic acid (DNA)</b> and <b>ribonucleic acid (RNA)</b> carry a cell's genetic information: coded in its DNA is what determines the nature of the cell, controls its growth and division, and directs the biosynthesis of the enzymes and other proteins it needs. Nucleic acid derivatives matter beyond genetics, too: ATP is a phosphorylating agent in many biochemical pathways, and several coenzymes, including NAD<sup>+</sup>, FAD and coenzyme A, have nucleic acid parts.</p><p>Just as proteins are polymers of amino acids, nucleic acids are polymers of <b>nucleotides</b> joined in a long chain. Each nucleotide is a <b>nucleoside</b> bonded to a phosphate group, and each nucleoside is an aldopentose sugar linked through its anomeric carbon to a nitrogen of a heterocyclic purine or pyrimidine base. Enzymes take DNA apart in that order: nucleases hydrolyze it to nucleotides, a nucleotidase removes the phosphate to give a nucleoside, and a nucleosidase releases the free base and the sugar.</p>",
+    "plain": "<p><b>DNA and RNA</b> store and use genetic information. ATP, NAD⁺, FAD and coenzyme A are nucleic acid relatives.</p><p><b>Nucleotide</b> = nucleoside + phosphate. <b>Nucleoside</b> = sugar + base (purine or pyrimidine), joined at the sugar's anomeric carbon.</p><p>Hydrolysis: DNA → nucleotides → nucleosides + phosphate → bases + sugars.</p>"
+   },
+   "examples": {
+    "sports": "The ATP your muscles spend on every contraction is a nucleotide, adenosine with three phosphates.",
+    "music": "A nucleic acid is a song written in four notes, the bases, strung on a repeating sugar–phosphate staff.",
+    "food": "Yeast extract spreads and many savory flavor enhancers contain nucleotides such as GMP and IMP.",
+    "gaming": "Nucleotide, nucleoside, base: each is the one before it with a piece removed, like unequipping gear one item at a time.",
+    "health": "Many antiviral drugs, such as acyclovir and AZT, are look-alikes of nucleosides.",
+    "racing": "ATP is the cell's fuel: every nucleic acid chain is built from its cousins, the nucleoside triphosphates."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "hydrolysis"
+    },
+    {
+     "type": "names",
+     "id": "bases"
+    }
+   ],
+   "check": {
+    "q": "A nucleoside differs from a nucleotide in having no:",
+    "options": [
+     {
+      "t": "phosphate group",
+      "ok": true,
+      "fb": "Right. Nucleotide = nucleoside + phosphate."
+     },
+     {
+      "t": "sugar",
+      "ok": false,
+      "fb": "Not quite. Both have the sugar."
+     },
+     {
+      "t": "base",
+      "ok": false,
+      "fb": "Not quite. Both have the base."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Sugars and bases",
+   "title": "The sugars and the five bases",
+   "text": {
+    "book": "<p>RNA's sugar is ribose and DNA's is 2′-deoxyribose. In naming and numbering nucleotides, numbers with a prime refer to positions on the sugar and numbers without one to positions on the base, so <i>2′-deoxy</i> means the oxygen is missing from C2′ of ribose.</p><p>DNA contains four amine bases: two substituted purines, <b>A</b> (adenine) and <b>G</b> (guanine), and two substituted pyrimidines, <b>C</b> (cytosine) and <b>T</b> (thymine). Adenine, guanine and cytosine also occur in RNA, but there thymine is replaced by a closely related pyrimidine, <b>U</b> (uracil). Figure 28.2 shows the four deoxyribonucleotides and the four ribonucleotides.</p><p>Although they are chemically similar, DNA and RNA differ enormously in size. DNA molecules contain up to 245 million nucleotides and have molecular weights as high as 75 billion; RNA molecules can be as small as 21 nucleotides, with molecular weights as low as 7000.</p>",
+    "plain": "<p><b>Sugars:</b> ribose (RNA), 2′-deoxyribose (DNA: no O at C2′). Primes (′) = sugar positions.</p><p><b>Purines:</b> A, G. <b>Pyrimidines:</b> C, T (DNA), U (RNA, replaces T).</p><p><b>Size:</b> DNA up to 245 million nucleotides (MW 75 billion); RNA as few as 21 (MW 7000).</p>"
+   },
+   "examples": {
+    "sports": "Thymine and uracil differ by one methyl group, a difference as small as a jersey number, but DNA uses one and RNA the other.",
+    "music": "DNA and RNA share three of their four notes, A, G and C; only the fourth changes, T in DNA and U in RNA.",
+    "food": "Dried shiitake mushrooms are rich in guanosine 5′-phosphate (GMP), one of the nucleotides behind their savory, umami taste.",
+    "gaming": "Purines are the double-ring heavy units (A, G); pyrimidines are the single-ring light units (C, T, U).",
+    "health": "The anticancer drug 5-fluorouracil is a look-alike of uracil.",
+    "racing": "A DNA molecule can run to 245 million nucleotides; a small RNA can be as short as 21."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "sugars"
+    },
+    {
+     "type": "names",
+     "id": "nucleotides"
+    }
+   ],
+   "check": {
+    "q": "Which pair of bases is found in RNA but not both in DNA?",
+    "options": [
+     {
+      "t": "uracil is in RNA; thymine is in DNA",
+      "ok": true,
+      "fb": "Right. Uracil replaces thymine."
+     },
+     {
+      "t": "adenine and guanine",
+      "ok": false,
+      "fb": "Not quite. Both are in DNA and RNA."
+     },
+     {
+      "t": "cytosine and thymine",
+      "ok": false,
+      "fb": "Not quite. Cytosine is in both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "The chain",
+   "title": "The phosphodiester chain",
+   "text": {
+    "book": "<p>Nucleotides are linked in DNA and RNA by <i>phosphodiester</i> bonds, RO–(PO<sub>2</sub><sup>–</sup>)–OR′: a phosphate between the 5′-hydroxyl group of one nucleoside and the 3′-hydroxyl group of another. One end of the polymer has a free hydroxyl at C3′, the <b>3′ end</b>, and the other has a phosphate at C5′, the <b>5′ end</b>.</p><p>The sequence of nucleotides in a chain is described by starting at the 5′ end and naming the bases in order with their letters, G, C, A and T (or U in RNA). A typical DNA sequence might be written as TAGGCT.</p>",
+    "plain": "<p><b>Phosphodiester link:</b> 3′-O–PO₂⁻–O-5′ between neighboring nucleosides.</p><p><b>Ends:</b> 5′ end (phosphate on C5′), 3′ end (free OH on C3′).</p><p><b>Sequence:</b> written 5′ → 3′ with letters: TAGGCT.</p>"
+   },
+   "examples": {
+    "sports": "A sequence is read like a race course, always in one direction: start at the 5′ end, finish at the 3′ end.",
+    "music": "Writing TAGGCT is like writing a melody left to right; reversing it gives a different tune.",
+    "food": "You can pull DNA out of mashed strawberries with dish soap, salt and cold rubbing alcohol: the charged backbone keeps DNA dissolved in water, and the alcohol makes it clump out.",
+    "gaming": "The backbone is the same repeating tile, sugar–phosphate–sugar–phosphate; only the bases hanging off it carry the code.",
+    "health": "Because the backbone is negatively charged, DNA moves toward the positive electrode in gel electrophoresis, the basis of DNA tests.",
+    "racing": "Every link in the chain is the same 3′-to-5′ hitch, like identical couplings between train cars."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "chain"
+    },
+    {
+     "type": "figure",
+     "view": "backbone",
+     "caption": "Computed: the dimethyl phosphate anion, a model of the backbone's phosphodiester link, with its charge map."
+    }
+   ],
+   "check": {
+    "q": "The 3′ end of a DNA chain has:",
+    "options": [
+     {
+      "t": "a free –OH on C3′",
+      "ok": true,
+      "fb": "Right. The 5′ end has the phosphate."
+     },
+     {
+      "t": "a phosphate on C3′",
+      "ok": false,
+      "fb": "Not quite. The phosphate is at the 5′ end."
+     },
+     {
+      "t": "a free base",
+      "ok": false,
+      "fb": "Not quite. Every nucleotide has its base."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Base pairing",
+   "title": "Base pairing and the double helix",
+   "text": {
+    "book": "<p>DNA samples from different tissues of one species have the same proportions of bases, but samples from different species often differ greatly. Human DNA has about 30% each of adenine and thymine and about 20% each of guanine and cytosine; the bacterium <i>Clostridium perfringens</i> has about 37% each of adenine and thymine and only 13% each of guanine and cytosine. In both, the bases come in pairs: A and T in equal amounts, and C and G. Why?</p><p>In 1953, Rosalind Franklin, Maurice Wilkins, James Watson and Francis Crick published reports describing the secondary structure of DNA. Under physiological conditions, DNA is two polynucleotide strands running in opposite directions and coiled around each other in a <b>double helix</b>, like the handrails of a spiral staircase. The strands are complementary, not identical, and are held together by hydrogen bonds between specific pairs of bases, A with T and C with G (Figure 28.3): wherever one strand has A the other has T, and wherever one has C the other has G. That is why A and T are always found in equal amounts, as are G and C. Electrostatic potential maps show that the faces of the bases are fairly neutral and their edges have positive and negative regions; pairing G with C and A with T brings oppositely charged regions together.</p><p>The helix is 20 Å wide, with 10 base pairs and 34 Å per turn (Figure 28.4). The strands coil so as to leave two grooves, a <i>major groove</i> 12 Å wide and a <i>minor groove</i> 6 Å wide, both lined by the flat bases; the major groove is slightly deeper. Other flat polycyclic aromatic molecules can slip sideways, or <i>intercalate</i>, between the stacked bases, and many cancer-causing and cancer-preventing agents act this way.</p><p>Crick's “central dogma of molecular genetics” says that DNA stores information and passes it to RNA, which reads, decodes and uses it to make proteins. It is greatly oversimplified, but a good start. Three processes take place: <b>replication</b>, which makes identical copies of DNA; <b>transcription</b>, which reads the genetic messages and carries them out of the nucleus to the ribosomes; and <b>translation</b>, which decodes them to make proteins.</p><p><b>Worked Example 28.1.</b> What sequence is complementary to TATGCAT? Replace A by T, G by C, T by A and C by G, remembering that the original strand runs 5′ to 3′ from left to right: (5′) TATGCAT (3′) pairs with (3′) ATACGTA (5′), which is written (5′) ATGCATA (3′).</p>",
+    "plain": "<p><b>Chargaff's pattern:</b> A = T and G = C in every species (human 30/30/20/20).</p><p><b>Double helix</b> (Franklin, Wilkins, Watson, Crick, 1953): two antiparallel, complementary strands. <b>G·C:</b> 3 H-bonds; <b>A·T:</b> 2.</p><p><b>Dimensions:</b> 20 Å wide; 10 bp and 34 Å per turn; major groove 12 Å, minor 6 Å. Flat molecules can <b>intercalate</b>.</p><p><b>Central dogma:</b> DNA → (replication) DNA; DNA → (transcription) RNA → (translation) protein.</p><p><b>Complement:</b> swap A↔T, G↔C, then read it 5′ → 3′.</p>"
+   },
+   "examples": {
+    "sports": "A·T and G·C pair like a two-person and a three-person relay handoff: two hydrogen bonds for one, three for the other.",
+    "music": "The two strands are a call and response: every A on one is answered by a T on the other, every G by a C.",
+    "food": "Cooking denatures DNA as well as proteins: heat breaks the hydrogen bonds and separates the strands.",
+    "gaming": "Each base only accepts one partner, so if you know one strand you can rebuild the other, like a save file with a checksum.",
+    "health": "Doxorubicin, a cancer drug, is a flat molecule that intercalates between the base pairs of DNA.",
+    "racing": "The double helix is two guardrails running in opposite directions with the bases as the steps between them."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "chargaff"
+    },
+    {
+     "type": "steps",
+     "id": "pairing"
+    },
+    {
+     "type": "figure",
+     "view": "pairs",
+     "caption": "Computed: the G·C and A·T base pairs, with their hydrogen bonds and pairing energies."
+    },
+    {
+     "type": "figure",
+     "view": "edges",
+     "caption": "Computed: the charge maps of the four bases, pulled apart from their pairs, so the matching positive and negative edges show."
+    },
+    {
+     "type": "figure",
+     "view": "helix",
+     "caption": "Measured: a B-DNA double helix from its crystal structure, with its width, rise and turn."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "nucleotides"
+     ],
+     "title": "Practice: nucleotides and base pairing"
+    }
+   ],
+   "check": {
+    "q": "A DNA sample is 18% cytosine. What percent is adenine?",
+    "options": [
+     {
+      "t": "32%",
+      "ok": true,
+      "fb": "Right. C = G = 18%, so A + T = 64% and A = 32%."
+     },
+     {
+      "t": "18%",
+      "ok": false,
+      "fb": "Not quite. That's G, which matches C."
+     },
+     {
+      "t": "64%",
+      "ok": false,
+      "fb": "Not quite. That's A and T together."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Nucleic acids are polymers of:",
+   "options": [
+    "nucleotides",
+    "amino acids",
+    "fatty acids",
+    "monosaccharides"
+   ],
+   "a": 0,
+   "why": "Section 28.1.",
+   "part": "p1"
+  },
+  {
+   "q": "A nucleoside is:",
+   "options": [
+    "a sugar bonded to a base",
+    "a base bonded to a phosphate",
+    "a sugar bonded to a phosphate",
+    "a base pair"
+   ],
+   "a": 0,
+   "why": "Section 28.1.",
+   "part": "p1"
+  },
+  {
+   "q": "2′-Deoxyribose lacks an oxygen at:",
+   "options": [
+    "C2′",
+    "C3′",
+    "C5′",
+    "C1′"
+   ],
+   "a": 0,
+   "why": "Primes are sugar positions.",
+   "part": "p2"
+  },
+  {
+   "q": "Which base is a purine?",
+   "options": [
+    "guanine",
+    "cytosine",
+    "thymine",
+    "uracil"
+   ],
+   "a": 0,
+   "why": "Section 28.1.",
+   "part": "p2"
+  },
+  {
+   "q": "In RNA, uracil replaces:",
+   "options": [
+    "thymine",
+    "cytosine",
+    "adenine",
+    "guanine"
+   ],
+   "a": 0,
+   "why": "Section 28.1.",
+   "part": "p2"
+  },
+  {
+   "q": "Nucleotides are joined by:",
+   "options": [
+    "phosphodiester bonds",
+    "peptide bonds",
+    "glycosidic bonds between bases",
+    "hydrogen bonds"
+   ],
+   "a": 0,
+   "why": "Section 28.1.",
+   "part": "p3"
+  },
+  {
+   "q": "The 5′ end of a nucleic acid has:",
+   "options": [
+    "a phosphate on C5′",
+    "a free 3′-OH",
+    "a free base",
+    "a 2′-OH"
+   ],
+   "a": 0,
+   "why": "Section 28.1.",
+   "part": "p3"
+  },
+  {
+   "q": "In DNA, A pairs with:",
+   "options": [
+    "T",
+    "G",
+    "C",
+    "U"
+   ],
+   "a": 0,
+   "why": "Two hydrogen bonds.",
+   "part": "p4"
+  },
+  {
+   "q": "One turn of the double helix holds:",
+   "options": [
+    "10 base pairs",
+    "20 base pairs",
+    "3.4 base pairs",
+    "34 base pairs"
+   ],
+   "a": 0,
+   "why": "34 Å per turn.",
+   "part": "p4"
+  },
+  {
+   "q": "The sequence complementary to (5′) ATGC (3′), written 5′ → 3′, is:",
+   "options": [
+    "GCAT",
+    "TACG",
+    "CGTA",
+    "ATGC"
+   ],
+   "a": 0,
+   "why": "Complement TACG, read backward.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Nucleic acids",
+   "body": "DNA and RNA: polymers of {{nucleotides}}.",
+   "say": "Like proteins from amino acids."
+  },
+  {
+   "title": "Nucleotide",
+   "body": "{{Nucleoside}} + phosphate; nucleoside = sugar + {{base}}.",
+   "say": "Joined at the anomeric carbon."
+  },
+  {
+   "title": "Sugars",
+   "body": "Ribose (RNA), {{2′-deoxyribose}} (DNA).",
+   "say": "Primes number the sugar."
+  },
+  {
+   "title": "Bases",
+   "body": "Purines {{A, G}}; pyrimidines {{C, T}} (U in RNA).",
+   "say": "Uracil replaces thymine."
+  },
+  {
+   "title": "The chain",
+   "body": "{{Phosphodiester}} links, 3′-OH to 5′-OH.",
+   "say": "Written 5′ → 3′."
+  },
+  {
+   "title": "Base pairs",
+   "body": "G·C: {{three}} H-bonds; A·T: {{two}}.",
+   "say": "Figure 28.3."
+  },
+  {
+   "title": "Double helix",
+   "body": "Antiparallel, {{complementary}} strands; 10 bp per turn.",
+   "say": "20 Å wide, 34 Å per turn."
+  },
+  {
+   "title": "Central dogma",
+   "body": "DNA → {{RNA}} → protein.",
+   "say": "Replication, transcription, translation."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "What's the difference between a nucleoside and a nucleotide?"
+  },
+  {
+   "who": "T",
+   "text": "One phosphate. A nucleoside is a sugar and a base; add a phosphate on the sugar and it's a nucleotide, the monomer of DNA and RNA."
+  },
+  {
+   "who": "S",
+   "text": "And DNA versus RNA?"
+  },
+  {
+   "who": "T",
+   "text": "Two differences in the pieces: DNA's sugar has no oxygen at C2′, and DNA uses thymine where RNA uses uracil. Thymine is just uracil with a methyl group."
+  },
+  {
+   "who": "S",
+   "text": "Why do we always write sequences from the 5′ end?"
+  },
+  {
+   "who": "T",
+   "text": "It's the convention, and it matches the direction cells make the chains, 5′ to 3′. Every chain has a phosphate end and a 3′-OH end, so the direction matters."
+  },
+  {
+   "who": "S",
+   "text": "Why does G only pair with C?"
+  },
+  {
+   "who": "T",
+   "text": "Their edges match. G presents a C=O and two N–H groups that line up with C's N–H, N and C=O: three hydrogen bonds. A and T line up two. The live figure computes both pairs and their charge maps."
+  },
+  {
+   "who": "S",
+   "text": "So that's why A equals T in every species?"
+  },
+  {
+   "who": "T",
+   "text": "Exactly. Every A on one strand has a T across from it on the other, so the counts must match, even when the overall makeup differs a lot between species."
+  }
+ ],
+ "mindmap": {
+  "label": "Nucleic acids",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Pieces",
+    "part": "p1",
+    "children": [
+     {
+      "label": "nucleotide",
+      "part": "p1"
+     },
+     {
+      "label": "nucleoside",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Sugars and bases",
+    "part": "p2",
+    "children": [
+     {
+      "label": "ribose / deoxyribose",
+      "part": "p2"
+     },
+     {
+      "label": "purines",
+      "part": "p2"
+     },
+     {
+      "label": "pyrimidines",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Chain",
+    "part": "p3",
+    "children": [
+     {
+      "label": "phosphodiester",
+      "part": "p3"
+     },
+     {
+      "label": "5′ and 3′ ends",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Double helix",
+    "part": "p4",
+    "children": [
+     {
+      "label": "A·T, G·C",
+      "part": "p4"
+     },
+     {
+      "label": "antiparallel",
+      "part": "p4"
+     },
+     {
+      "label": "grooves",
+      "part": "p4"
+     },
+     {
+      "label": "central dogma",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}
