@@ -94,7 +94,8 @@ var LiveFigure = (function () {
 
     var mats = {
       C: new THREE.MeshStandardMaterial({ roughness: 0.55 }), H: new THREE.MeshStandardMaterial({ roughness: 0.6 }),
-      bond: new THREE.MeshStandardMaterial({ roughness: 0.6 }), ink: new THREE.MeshStandardMaterial({ roughness: 0.5 })
+      bond: new THREE.MeshStandardMaterial({ roughness: 0.6 }), ink: new THREE.MeshStandardMaterial({ roughness: 0.5 }),
+      hb: new THREE.MeshStandardMaterial({ roughness: 0.5, color: 0x2a9d8f })
     };
     var themeHooks = [];
     function applyTheme() {
@@ -121,7 +122,12 @@ var LiveFigure = (function () {
         var m = new THREE.Mesh(new THREE.SphereGeometry((ELEMENT[a.el] || { r: 0.3 }).r, 36, 26), matFor(a.el));
         m.position.copy(P[i]); g.add(m);
       });
-      bonds.forEach(function (b) { g.add(stick(P[b[0]], P[b[1]], 0.07, mats.bond)); });
+      bonds.forEach(function (b) {
+        if (b[2] === "hb") {   // hydrogen bond: a dashed line of short thin sticks
+          var d = new THREE.Vector3().subVectors(P[b[1]], P[b[0]]), n = Math.max(3, Math.round(d.length() / 0.32));
+          for (var s = 0; s < n; s += 2) g.add(stick(P[b[0]].clone().addScaledVector(d, s / n), P[b[0]].clone().addScaledVector(d, Math.min(1, (s + 1) / n)), 0.035, mats.hb));
+        } else g.add(stick(P[b[0]], P[b[1]], 0.07, mats.bond));
+      });
       g.userData.P = P; return g;
     }
 

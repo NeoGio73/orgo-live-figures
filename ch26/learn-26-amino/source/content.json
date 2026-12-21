@@ -1,0 +1,543 @@
+{
+ "title": "Amino Acids: Structures, Isoelectric Points and Synthesis",
+ "section": "26.1–26.3",
+ "chapter": "Chapter 26",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/26-1-structures-of-amino-acids",
+ "figureUrl": "../amino/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Zwitterions",
+   "title": "Amino acids are zwitterions",
+   "text": {
+    "book": "<p><b>Amino acids</b> are difunctional: they have a basic amino group and an acidic carboxyl group. Joined into long chains by amide bonds between the –NH<sub>2</sub> of one and the –CO<sub>2</sub>H of the next, they make <b>peptides</b> (usually fewer than 50 amino acids) and <b>proteins</b> (larger chains). Proteins do almost everything in living things: the keratin of skin and nails, the fibroin of silk and spider webs, and the roughly 50,000 enzymes that catalyze the reactions in our bodies are all proteins.</p><p>At the physiological pH of 7.3, a carboxyl group is deprotonated and an amino group protonated (Sections 20.3 and 24.3), so an amino acid in water exists mainly as a dipolar ion, or <b>zwitterion</b> (German <i>zwitter</i>, \"hybrid\"). Zwitterions are internal salts and behave like salts: large dipole moments, soluble in water but not in hydrocarbons, crystalline, with high melting points. Amino acids are also <i>amphiprotic</i>: in acid the zwitterion's –CO<sub>2</sub><sup>–</sup> takes a proton and the amino acid becomes a cation; in base the –NH<sub>3</sub><sup>+</sup> loses one and it becomes an anion.</p>",
+    "plain": "<p><b>Amino acid</b> = –NH₂ + –CO₂H. Chains of them joined by amide bonds: <b>peptides</b> (&lt;50) and <b>proteins</b>.</p><p><b>Zwitterion:</b> in water near pH 7, –CO₂⁻ and –NH₃⁺ at once. Salt-like: high melting, water-soluble.</p><p><b>Acid</b> → cation (–CO₂H, –NH₃⁺). <b>Base</b> → anion (–CO₂⁻, –NH₂).</p>"
+   },
+   "examples": {
+    "sports": "The protein in a post-workout shake is a chain of amino acids; digestion cuts it back into single amino acids, which travel in your blood as zwitterions.",
+    "music": "A zwitterion is a chord with a sharp and a flat at once: one positive and one negative charge, net charge zero.",
+    "food": "Amino acids are crystalline solids that dissolve in water but not in oil, like table salt, because each one is a salt inside a single molecule.",
+    "gaming": "Every amino acid has two stances: in acid it plays as a cation, in base as an anion, and at neutral pH as a zwitterion with both charges showing.",
+    "health": "Your hair and nails are keratin, and nearly every reaction in your body is run by an enzyme: all proteins, all built from the same 20 amino acids.",
+    "racing": "Silk and spider-web fibroin are proteins, and so are the keratin in a racing driver's hair and nails."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "zwitter"
+    },
+    {
+     "type": "figure",
+     "view": "zwitterion",
+     "caption": "Computed: glycine as a neutral molecule and as a zwitterion, in water and in the gas phase, with charge maps."
+    }
+   ],
+   "check": {
+    "q": "In strongly acidic water, alanine exists mainly as:",
+    "options": [
+     {
+      "t": "a cation, ⁺H₃NCH(CH₃)CO₂H",
+      "ok": true,
+      "fb": "Right. The –CO₂⁻ of the zwitterion is protonated."
+     },
+     {
+      "t": "an anion",
+      "ok": false,
+      "fb": "Not quite. That's in base."
+     },
+     {
+      "t": "a zwitterion",
+      "ok": false,
+      "fb": "Not quite. That's near neutral pH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "The 20",
+   "title": "The 20 common amino acids",
+   "text": {
+    "book": "<p>Table 26.1 lists the 20 amino acids commonly found in proteins, with their three- and one-letter abbreviations and their pK<sub>a</sub> values. All are <b>α-amino acids</b>: the amino group is on the α carbon, next to the carbonyl. Nineteen are primary amines and differ only in their <b>side chain</b>, the group on the α carbon; <b>proline</b> is a secondary amine whose nitrogen and α carbon are in a five-membered pyrrolidine ring. Two more, selenocysteine and pyrrolysine, occur in some organisms, and more than 700 nonprotein amino acids occur in nature, such as γ-aminobutyric acid (GABA, a neurotransmitter), homocysteine (in blood, linked to coronary heart disease) and thyroxine (a thyroid hormone).</p><p>Except for glycine, H<sub>2</sub>NCH<sub>2</sub>CO<sub>2</sub>H, the α carbons are chirality centers, and nature uses only one enantiomer. Drawn as a Fischer projection with the –CO<sub>2</sub><sup>–</sup> at the top and the side chain at the bottom, the natural amino acids have the –NH<sub>3</sub><sup>+</sup> on the left, like the –OH of an L sugar, so they are called <b>L amino acids</b>; their enantiomers are D amino acids. Most L amino acids are <i>S</i>, but L-cysteine is <i>R</i>.</p><p>Fifteen of the twenty have neutral side chains; aspartic acid and glutamic acid have an extra carboxylic acid; lysine, arginine and histidine have basic side chains. Cysteine (a thiol) and tyrosine (a phenol) are classed as neutral but have weakly acidic side chains. At pH 7.3 the side chains of Asp and Glu are deprotonated and those of Lys and Arg protonated, but histidine's imidazole is not quite basic enough to be protonated. Only its pyridine-like, doubly bonded nitrogen is basic; the pyrrole-like N–H nitrogen's lone pair is part of the aromatic six-π-electron ring (Section 24.9). Humans make only 11 of the 20; the other 9, the <b>essential amino acids</b>, must come from the diet, though the line is not sharp: tyrosine is made from phenylalanine, and much of our arginine comes from food.</p>",
+    "plain": "<p><b>α-Amino acids:</b> NH₂ on the carbon next to C=O. 20 in proteins; they differ in the <b>side chain</b>. Proline: N in a ring (secondary amine).</p><p><b>L amino acids:</b> Fischer projection, CO₂⁻ up, side chain down, NH₃⁺ on the <b>left</b>. Mostly <i>S</i>; cysteine is <i>R</i>. Glycine: not chiral.</p><p><b>Side chains:</b> 15 neutral; acidic Asp, Glu; basic Lys, Arg, His. Histidine: only the C=N nitrogen is basic, and it is mostly not protonated at pH 7.3.</p><p><b>Essential:</b> 9 we must eat.</p>"
+   },
+   "examples": {
+    "sports": "The branched-chain amino acids in sports supplements, leucine, isoleucine and valine, are three of the nine essential amino acids.",
+    "music": "Twenty amino acids are a twenty-note scale: every protein is a melody written in them, and the side chain is what gives each note its sound.",
+    "food": "Your body can't make the nine essential amino acids, so they have to come from food such as eggs, beans, fish or grains.",
+    "gaming": "All 20 share the same body and differ only in their weapon, the side chain; proline is the odd one whose weapon is welded to its own nitrogen.",
+    "health": "GABA, a nonprotein amino acid, is a neurotransmitter in the brain; homocysteine in blood is linked to coronary heart disease.",
+    "racing": "L and D amino acids are left- and right-hand-drive versions; life builds only the L models."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "aa20"
+    },
+    {
+     "type": "steps",
+     "id": "lconfig"
+    },
+    {
+     "type": "steps",
+     "id": "his"
+    },
+    {
+     "type": "figure",
+     "view": "histidine",
+     "caption": "Computed: histidine's side chain and its two possible cations, with charge maps."
+    }
+   ],
+   "check": {
+    "q": "Which nitrogen of histidine's imidazole ring is basic?",
+    "options": [
+     {
+      "t": "the doubly bonded, pyridine-like nitrogen",
+      "ok": true,
+      "fb": "Right. Its lone pair is not part of the aromatic π system."
+     },
+     {
+      "t": "the N–H nitrogen",
+      "ok": false,
+      "fb": "Not quite. Its lone pair is one of the six π electrons."
+     },
+     {
+      "t": "both equally",
+      "ok": false,
+      "fb": "Not quite. Only one keeps the ring aromatic when protonated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "pI",
+   "title": "The Henderson–Hasselbalch equation and isoelectric points",
+   "text": {
+    "book": "<p>The Henderson–Hasselbalch equation, pH = pK<sub>a</sub> + log([A<sup>–</sup>]/[HA]), gives the ratio of the two forms of an acid at a given pH; when pH = pK<sub>a</sub> they are equal. For 1.00 M alanine at pH 9.00, the relevant acid is the zwitterion (pK<sub>a2</sub> = 9.69, closer than pK<sub>a1</sub> = 2.34): log([A<sup>–</sup>]/[HA]) = 9.00 – 9.69 = –0.69, so [A<sup>–</sup>]/[HA] = 0.20, and with [A<sup>–</sup>] + [HA] = 1.00 M, [HA] = 0.83 M and [A<sup>–</sup>] = 0.17 M. Calculations like this at other pH values give the titration curve of Figure 26.2: below pH 1 alanine is all cation, at pH 2.34 it is half cation and half zwitterion, at 6.01 all zwitterion, at 9.69 half zwitterion and half anion, and above 11.5 all anion.</p><p>The pH at which the amino acid is exactly balanced between cationic and anionic forms, existing mainly as the zwitterion, is its <b>isoelectric point (pI)</b>: 6.01 for alanine. The pI is the average of the two pK<sub>a</sub> values that involve the zwitterion: pK<sub>a1</sub> and pK<sub>a2</sub> for the 13 amino acids with a neutral side chain, the two lowest for the four with an acidic side chain, and the two highest for the three with a basic side chain. Neutral amino acids have pI 5.0–6.5, acidic ones lower and basic ones higher.</p><p>Proteins also have a pI: lysozyme, rich in basic residues, has pI 11.0; pepsin, rich in acidic ones, about 1.0. A protein is usually least soluble at its pI. In <b>electrophoresis</b>, a mixture is put on a buffered strip of paper or gel between two electrodes; molecules above their pI are negative and move toward the positive electrode, those below their pI move toward the negative electrode, and each moves at its own rate (Figure 26.3).</p>",
+    "plain": "<p><b>H–H:</b> log([A⁻]/[HA]) = pH − pKa. Alanine at pH 9.00: [HA] = 0.83 M, [A⁻] = 0.17 M.</p><p><b>pI</b> = average of the two pKa values on either side of the zwitterion. Neutral side chain: (pKa₁ + pKa₂)/2. Acidic: the two lowest. Basic: the two highest.</p><p><b>Electrophoresis:</b> pH &gt; pI → negative → moves to +. pH &lt; pI → positive → moves to −. At pI: stays.</p>"
+   },
+   "examples": {
+    "sports": "Electrophoresis is a race on a gel: each protein's speed and direction depend on its charge at the buffer's pH.",
+    "music": "At its pI an amino acid is perfectly in tune: the positive and negative charges cancel and it doesn't move in an electric field.",
+    "food": "Milk proteins (casein) come out of solution when milk sours, because the acid brings them toward their pI, where proteins are least soluble.",
+    "gaming": "pI is the balance point: shift the pH below it and your amino acid turns positive, above it and it turns negative.",
+    "health": "Pepsin works in the stomach and has a pI of about 1.0; lysozyme, in tears, has a pI of 11.0.",
+    "racing": "In electrophoresis, the negatively charged proteins race toward the positive electrode and the positive ones the other way."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "hh"
+    },
+    {
+     "type": "bars",
+     "id": "ala9"
+    },
+    {
+     "type": "steps",
+     "id": "pI"
+    },
+    {
+     "type": "bars",
+     "id": "pI"
+    }
+   ],
+   "check": {
+    "q": "The pI of lysine (pKa 2.18, 8.95, 10.53) is:",
+    "options": [
+     {
+      "t": "9.74",
+      "ok": true,
+      "fb": "Right. Basic side chain: average the two highest."
+     },
+     {
+      "t": "5.57",
+      "ok": false,
+      "fb": "Not quite. That averages the two lowest."
+     },
+     {
+      "t": "7.22",
+      "ok": false,
+      "fb": "Not quite. That averages all three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Synthesis",
+   "title": "Synthesis of amino acids",
+   "text": {
+    "book": "<p>One of the oldest syntheses brominates a carboxylic acid at its α carbon with Br<sub>2</sub> and PBr<sub>3</sub> (the Hell–Volhard–Zelinskii reaction, Section 22.4), then substitutes the bromide by S<sub>N</sub>2 with ammonia: 4-methylpentanoic acid gives (<i>R,S</i>)-leucine (45%).</p><p>The <b>amidomalonate synthesis</b>, a more general method, extends the malonic ester synthesis (Section 22.7). Diethyl acetamidomalonate is converted to its enolate with base and alkylated by S<sub>N</sub>2 with a primary alkyl halide; warming in aqueous acid hydrolyzes the amide and both esters, and decarboxylation gives the amino acid. With ethyl bromoacetate, (<i>R,S</i>)-aspartic acid forms (55%). <b>Reductive amination</b> of an α-keto acid with ammonia and NaBH<sub>4</sub> works through an imine (Section 24.6): pyruvic acid gives alanine.</p><p>Each of these gives a racemic mixture. To build a natural protein, chemists need the pure <i>S</i> enantiomer, either by resolving the racemate (Section 5.8) or, more directly, by <b>enantioselective synthesis</b>. William Knowles at Monsanto found in 1968 that hydrogenating a <i>Z</i> enamido acid with a chiral rhodium catalyst gives (<i>S</i>)-phenylalanine of 98.7% purity, with only 1.3% of the <i>R</i> enantiomer; he shared the 2001 Nobel Prize. The best catalysts are rhodium(I) complexes of 1,5-cyclooctadiene (COD) and a chiral diphosphine such as (<i>R,R</i>)-DiPAMP, whose chirality is at its phosphorus atoms.</p>",
+    "plain": "<p><b>HVZ + NH₃:</b> Br₂, PBr₃ (α-bromo acid), then NH₃: racemic leucine.</p><p><b>Amidomalonate:</b> enolate + RX, then H₃O⁺, heat: racemic amino acid (Asp, 55%).</p><p><b>Reductive amination:</b> α-keto acid + NH₃, NaBH₄: racemic (pyruvic acid → alanine).</p><p><b>Enantioselective:</b> Z enamido acid + H₂, chiral Rh(DiPAMP) → (<i>S</i>)-Phe, 98.7%.</p>"
+   },
+   "examples": {
+    "sports": "The amidomalonate synthesis is a set play: make the enolate, put in the side chain you want, then hydrolyze and decarboxylate to finish.",
+    "music": "A racemic synthesis plays the melody and its mirror image together; the chiral rhodium catalyst plays only the left hand.",
+    "food": "Reductive amination turns pyruvic acid, a small keto acid, into alanine, much as the body makes amino acids from keto acids.",
+    "gaming": "The chiral catalyst is a one-way door: hydrogen comes in from one face, and you get the S enantiomer 98.7% of the time.",
+    "health": "Knowles's chiral hydrogenation was first used industrially to make L-DOPA, a Parkinson's drug.",
+    "racing": "A racemic mixture is half left- and half right-hand-drive cars; to build a real protein you need the whole fleet left-hand drive."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "synth"
+    },
+    {
+     "type": "plan",
+     "id": "make"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:synth",
+      "plan:make",
+      "amino"
+     ],
+     "title": "Practice: amino acids"
+    }
+   ],
+   "check": {
+    "q": "Which synthesis gives (S)-phenylalanine almost free of its enantiomer?",
+    "options": [
+     {
+      "t": "hydrogenation of a Z enamido acid with a chiral rhodium catalyst",
+      "ok": true,
+      "fb": "Right. Knowles's method: 98.7% S."
+     },
+     {
+      "t": "the amidomalonate synthesis",
+      "ok": false,
+      "fb": "Not quite. That gives the racemate."
+     },
+     {
+      "t": "reductive amination",
+      "ok": false,
+      "fb": "Not quite. That gives the racemate."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "At pH 7.3, an amino acid exists mainly as a:",
+   "options": [
+    "zwitterion",
+    "neutral molecule",
+    "cation",
+    "anion"
+   ],
+   "a": 0,
+   "why": "Section 26.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Amino acids are amphiprotic, meaning they:",
+   "options": [
+    "act as acids or bases",
+    "are always neutral",
+    "are not soluble in water",
+    "can't be protonated"
+   ],
+   "a": 0,
+   "why": "Section 26.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Which amino acid is not chiral?",
+   "options": [
+    "glycine",
+    "alanine",
+    "valine",
+    "serine"
+   ],
+   "a": 0,
+   "why": "Section 26.1.",
+   "part": "p2"
+  },
+  {
+   "q": "Most L amino acids have the configuration:",
+   "options": [
+    "S",
+    "R",
+    "E",
+    "Z"
+   ],
+   "a": 0,
+   "why": "Except cysteine.",
+   "part": "p2"
+  },
+  {
+   "q": "Which amino acid has an acidic side chain?",
+   "options": [
+    "aspartic acid",
+    "lysine",
+    "serine",
+    "proline"
+   ],
+   "a": 0,
+   "why": "Section 26.1.",
+   "part": "p2"
+  },
+  {
+   "q": "Humans can make how many of the 20 protein amino acids?",
+   "options": [
+    "11",
+    "9",
+    "20",
+    "0"
+   ],
+   "a": 0,
+   "why": "The other 9 are essential.",
+   "part": "p2"
+  },
+  {
+   "q": "The pI of alanine is:",
+   "options": [
+    "6.01",
+    "2.34",
+    "9.69",
+    "7.00"
+   ],
+   "a": 0,
+   "why": "Section 26.2.",
+   "part": "p3"
+  },
+  {
+   "q": "At pH = pKa, the acid and its conjugate base are:",
+   "options": [
+    "equal in concentration",
+    "all acid",
+    "all base",
+    "10 : 1"
+   ],
+   "a": 0,
+   "why": "log 1 = 0.",
+   "part": "p3"
+  },
+  {
+   "q": "Above its pI, a protein in electrophoresis moves toward the:",
+   "options": [
+    "positive electrode",
+    "negative electrode",
+    "center",
+    "nowhere"
+   ],
+   "a": 0,
+   "why": "It is negatively charged.",
+   "part": "p3"
+  },
+  {
+   "q": "Reductive amination of an α-keto acid uses:",
+   "options": [
+    "NH₃ and NaBH₄",
+    "Br₂ and PBr₃",
+    "PITC",
+    "H₂ and a chiral Rh catalyst"
+   ],
+   "a": 0,
+   "why": "Section 26.3.",
+   "part": "p4"
+  },
+  {
+   "q": "The amidomalonate synthesis gives:",
+   "options": [
+    "a racemic amino acid",
+    "the S enantiomer only",
+    "a peptide",
+    "an α-keto acid"
+   ],
+   "a": 0,
+   "why": "Section 26.3.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Zwitterion",
+   "body": "–CO₂⁻ and –NH₃⁺ in one molecule: an internal {{salt}}.",
+   "say": "Near pH 7."
+  },
+  {
+   "title": "Acid or base",
+   "body": "Acid → {{cation}}; base → {{anion}}.",
+   "say": "Amphiprotic."
+  },
+  {
+   "title": "The 20",
+   "body": "All α-amino acids; differ in the {{side chain}}. {{Proline}} is a secondary amine.",
+   "say": "Table 26.1."
+  },
+  {
+   "title": "L amino acids",
+   "body": "Fischer: –NH₃⁺ on the {{left}}. Mostly {{S}}; cysteine is R.",
+   "say": "Like L sugars."
+  },
+  {
+   "title": "Histidine",
+   "body": "Only the {{pyridine-like}} N is basic.",
+   "say": "Mostly unprotonated at pH 7.3."
+  },
+  {
+   "title": "pI",
+   "body": "Average the two pKa values around the {{zwitterion}}.",
+   "say": "Alanine 6.01."
+  },
+  {
+   "title": "Electrophoresis",
+   "body": "pH > pI → {{negative}} → toward +.",
+   "say": "Figure 26.3."
+  },
+  {
+   "title": "Synthesis",
+   "body": "HVZ + NH₃; {{amidomalonate}}; reductive amination: all {{racemic}}.",
+   "say": "Knowles: chiral Rh → S."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why do amino acids melt so high? Alanine is a tiny molecule."
+  },
+  {
+   "who": "T",
+   "text": "Because it's a salt. In the solid and in water it's a zwitterion, with a plus and a minus charge in the same molecule, so the crystal is held together like sodium chloride."
+  },
+  {
+   "who": "S",
+   "text": "Is that true in the gas phase too?"
+  },
+  {
+   "who": "T",
+   "text": "No, and the live figure shows it: without water to stabilize the charges, the zwitterion isn't even stable; the proton jumps back to the carboxylate."
+  },
+  {
+   "who": "S",
+   "text": "Why is histidine basic if only one nitrogen can take a proton?"
+  },
+  {
+   "who": "T",
+   "text": "One is enough. The other nitrogen's lone pair is part of the aromatic ring, so using it would wreck the aromaticity. And with a side-chain pKa of 6.00, histidine is mostly not protonated at pH 7.3."
+  },
+  {
+   "who": "S",
+   "text": "How do I get the pI?"
+  },
+  {
+   "who": "T",
+   "text": "Find the two pKa values on either side of the zwitterion and average them. For a neutral side chain that's pKa one and two; for an acidic side chain the two lowest; for a basic one the two highest."
+  },
+  {
+   "who": "S",
+   "text": "And the syntheses?"
+  },
+  {
+   "who": "T",
+   "text": "Bromination then ammonia, amidomalonate, reductive amination: all give a racemic mixture. To get just the S enantiomer, use a chiral rhodium catalyst, as Knowles did."
+  }
+ ],
+ "mindmap": {
+  "label": "Amino acids",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Zwitterions",
+    "part": "p1",
+    "children": [
+     {
+      "label": "internal salt",
+      "part": "p1"
+     },
+     {
+      "label": "amphiprotic",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "The 20",
+    "part": "p2",
+    "children": [
+     {
+      "label": "side chains",
+      "part": "p2"
+     },
+     {
+      "label": "L = mostly S",
+      "part": "p2"
+     },
+     {
+      "label": "histidine",
+      "part": "p2"
+     },
+     {
+      "label": "essential",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "pI",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Henderson–Hasselbalch",
+      "part": "p3"
+     },
+     {
+      "label": "electrophoresis",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Synthesis",
+    "part": "p4",
+    "children": [
+     {
+      "label": "racemic routes",
+      "part": "p4"
+     },
+     {
+      "label": "chiral catalyst",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,568 @@
+{
+ "title": "Peptides: Structure, Analysis, Sequencing and Synthesis",
+ "section": "26.4–26.8",
+ "chapter": "Chapter 26",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/26-4-peptides-and-proteins",
+ "figureUrl": "../amino/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Peptide bonds",
+   "title": "Peptides and proteins",
+   "text": {
+    "book": "<p>Proteins and peptides are amino acid polymers whose units, called <b>residues</b>, are joined by amide bonds, or <i>peptide bonds</i>. The amide between the alanine carboxyl and the serine amino group gives the dipeptide alanylserine; joining them the other way gives serylalanine. The repeating –N–CH–CO– chain is the <b>backbone</b>. By convention, a peptide is written with the <b>N-terminal amino acid</b> (free –NH<sub>3</sub><sup>+</sup>) on the left and the <b>C-terminal amino acid</b> (free –CO<sub>2</sub><sup>–</sup>) on the right, using the abbreviations of Table 26.1: Ala-Ser or A-S, and Ser-Ala or S-A.</p><p>The peptide bond is an ordinary amide (Section 24.3). The nitrogen is nonbasic because its lone pair is delocalized into the carbonyl group; the overlap of the nitrogen <i>p</i> orbital with the carbonyl <i>p</i> orbitals gives the C–N bond partial double-bond character and restricts rotation about it, so the amide is planar and its N–H points 180° away from the C=O.</p><p>A second kind of covalent bond in peptides is the <b>disulfide</b>, RS–SR, formed between two cysteine residues by mild oxidation and broken by mild reduction (Section 18.7). A disulfide between residues in different chains links the chains; one within a chain makes a loop. Insulin is two chains, 21 and 30 residues, linked by two disulfide bridges.</p>",
+    "plain": "<p><b>Peptide bond</b> = amide. Residues joined –CO–NH–. Write N terminus (free NH₂) on the left, C terminus (free CO₂H) on the right: Ala-Ser ≠ Ser-Ala.</p><p><b>Planar amide:</b> N lone pair shared with C=O → partial C=N double bond, no rotation, N–H anti to C=O.</p><p><b>Disulfide:</b> Cys–S–S–Cys, by mild oxidation; links chains (insulin) or makes loops.</p>"
+   },
+   "examples": {
+    "sports": "A peptide is a relay team running in one direction: the N-terminal runner always starts on the left, so Ala-Ser and Ser-Ala are different teams.",
+    "music": "Ala-Ser and Ser-Ala are the same two notes played in opposite order: different melodies.",
+    "food": "A perm at the hair salon breaks the disulfide bridges in hair keratin by reduction, reshapes the hair, and re-forms them by oxidation.",
+    "gaming": "The peptide bond is locked flat: the C–N bond has partial double-bond character, so it can't spin.",
+    "health": "Insulin is two peptide chains, 21 and 30 residues, held together by two disulfide bridges.",
+    "racing": "The flat amide is a stiff chassis: the backbone can only twist at the bonds on either side of each peptide unit."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "peptide"
+    },
+    {
+     "type": "figure",
+     "view": "amide",
+     "caption": "Computed: the peptide bond in N-methylacetamide, flat and twisted 90°, and how much the twist costs."
+    }
+   ],
+   "check": {
+    "q": "Why is the peptide C–N bond hard to rotate?",
+    "options": [
+     {
+      "t": "the nitrogen lone pair overlaps with the C=O π system",
+      "ok": true,
+      "fb": "Right. Partial double-bond character."
+     },
+     {
+      "t": "the side chains are too large",
+      "ok": false,
+      "fb": "Not quite. Even N-methylacetamide has the barrier."
+     },
+     {
+      "t": "the nitrogen is protonated",
+      "ok": false,
+      "fb": "Not quite. Amide nitrogens are nonbasic."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Analysis",
+   "title": "Amino acid analysis of peptides",
+   "text": {
+    "book": "<p>Working out a protein's structure means answering three questions: which amino acids are present, how much of each, and in what order. An automated <b>amino acid analyzer</b>, based on work by William Stein and Stanford Moore (1972 Nobel Prize), answers the first two. The peptide's disulfides are reduced, the cysteine –SH groups capped by S<sub>N</sub>2 reaction with iodoacetic acid, and all amide bonds hydrolyzed by heating with 6 M HCl at 110 °C for 24 hours.</p><p>The amino acids are then separated by chromatography, either HPLC or ion-exchange. The mixture, dissolved in a <i>mobile phase</i>, passes through a column of adsorbent <i>stationary phase</i>; compounds that adsorb to different extents travel at different rates and emerge, or <i>elute</i>, at different times. In the ion-exchange method each amino acid, as it elutes, reacts with <b>ninhydrin</b> to give an intense purple color, measured by a spectrometer. The elution time identifies each amino acid and the color intensity measures its amount (Figure 26.4). About 100 picomoles (2–3 μg) of a 200-residue protein is enough.</p>",
+    "plain": "<p><b>Steps:</b> reduce S–S, cap –SH (ICH₂CO₂H), hydrolyze (6 M HCl, 110 °C, 24 h).</p><p><b>Separate:</b> HPLC or ion-exchange chromatography; each amino acid elutes at its own time.</p><p><b>Detect:</b> ninhydrin → purple; color intensity = amount. ~100 pmol enough.</p>"
+   },
+   "examples": {
+    "sports": "Chromatography is a race through an obstacle course: each amino acid gets held back by the column to a different degree and crosses the finish line at its own time.",
+    "music": "The chromatogram is a recording where each amino acid plays at its own reproducible moment, and the loudness of the purple color says how much is there.",
+    "food": "Ninhydrin's purple color with amino acids is the same reaction forensic labs use to reveal fingerprints, from the amino acids in sweat.",
+    "gaming": "Amino acid analysis is the loot inventory: what's in the protein and how many of each, but not the order.",
+    "health": "Newborn screening measures the phenylalanine in a drop of blood to catch phenylketonuria (PKU), an inherited disorder of amino acid metabolism.",
+    "racing": "Elution times are lap times: on a standard column each amino acid always posts the same time, which identifies it."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "ninhydrin"
+    }
+   ],
+   "check": {
+    "q": "Amino acid analysis tells you:",
+    "options": [
+     {
+      "t": "which amino acids a peptide contains and how much of each",
+      "ok": true,
+      "fb": "Right. Not the sequence."
+     },
+     {
+      "t": "the sequence",
+      "ok": false,
+      "fb": "Not quite. That needs Edman degradation or mass spectrometry."
+     },
+     {
+      "t": "the 3D shape",
+      "ok": false,
+      "fb": "Not quite. That needs X-ray or NMR."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Sequencing",
+   "title": "Peptide sequencing: the Edman degradation",
+   "text": {
+    "book": "<p>Knowing the amino acids, we next need their order. Much sequencing is now done by mass spectrometry, with electrospray (ESI) or MALDI ionization and a time-of-flight analyzer (Section 12.4). The chemical method is the <b>Edman degradation</b>, which cuts one amino acid at a time from the N-terminal end; the freed amino acid is identified and the cycle repeated on the shortened chain. Automated sequencers run up to 50 cycles before by-products build up, on as little as 1–5 picomoles (less than 0.1 μg) of sample.</p><p>The peptide is treated with phenyl isothiocyanate (PITC), C<sub>6</sub>H<sub>5</sub>–N=C=S, which adds to the N-terminal –NH<sub>2</sub>; trifluoroacetic acid then splits off the N-terminal residue as an anilinothiazolinone (ATZ), leaving the chain one residue shorter. Aqueous acid rearranges the ATZ to a phenylthiohydantoin (PTH), identified by comparing its elution time with those of the 20 standard PTH derivatives (Figure 26.5).</p><p>Long proteins are first cut into smaller fragments, each fragment is sequenced, and the pieces are fitted together by their overlapping ends; chains of more than 400 residues have been sequenced this way. Acid hydrolysis cuts at random, but enzymes are selective: <b>trypsin</b> cuts only on the carboxyl side of the basic residues arginine and lysine, and <b>chymotrypsin</b> only on the carboxyl side of the aromatic residues phenylalanine, tyrosine and tryptophan.</p>",
+    "plain": "<p><b>Edman:</b> PITC + N-terminal NH₂ → thiourea; CF₃CO₂H → ATZ + shortened peptide; H₃O⁺ → PTH, identified by chromatography. Repeat (≤50 cycles).</p><p><b>Long proteins:</b> cut into fragments, sequence each, overlap the ends.</p><p><b>Trypsin:</b> after Lys, Arg. <b>Chymotrypsin:</b> after Phe, Tyr, Trp.</p>"
+   },
+   "examples": {
+    "sports": "The Edman degradation subs out the first player in line each round and identifies them on the bench, until the whole lineup is known.",
+    "music": "Sequencing by fragments is like reconstructing a song from overlapping clips: match the ends and you have the whole track.",
+    "food": "Trypsin and chymotrypsin are the digestive enzymes your pancreas sends into your small intestine to cut food proteins.",
+    "gaming": "Trypsin only attacks after Lys and Arg; chymotrypsin only after Phe, Tyr and Trp. Learn the triggers and you can predict every fragment.",
+    "health": "Insulin was the first protein ever sequenced, by Frederick Sanger, who cut it into fragments and fitted their overlapping sequences together.",
+    "racing": "Each Edman cycle is a pit stop that removes one tire, the N-terminal residue, and reads its label."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "edman"
+    },
+    {
+     "type": "rx",
+     "id": "cleave"
+    }
+   ],
+   "check": {
+    "q": "Trypsin cleaves Ala-Lys-Phe-Gly to give:",
+    "options": [
+     {
+      "t": "Ala-Lys + Phe-Gly",
+      "ok": true,
+      "fb": "Right. Trypsin cuts after Lys and Arg."
+     },
+     {
+      "t": "Ala-Lys-Phe + Gly",
+      "ok": false,
+      "fb": "Not quite. That's chymotrypsin, after Phe."
+     },
+     {
+      "t": "Ala + Lys-Phe-Gly",
+      "ok": false,
+      "fb": "Not quite. Trypsin cuts on the carboxyl side of Lys."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Synthesis",
+   "title": "Peptide synthesis",
+   "text": {
+    "book": "<p>A simple amide can be made from an amine and a carboxylic acid with a carbodiimide such as DCC or EDC (Section 21.7), but a peptide needs many amide bonds made in a specific order. The answer is protection (Section 17.8). To make Ala-Leu, protect the –NH<sub>2</sub> of alanine and the –CO<sub>2</sub>H of leucine, form the one possible amide with DCC or EDC, and then remove the protecting groups.</p><p>Carboxyl groups are usually protected as methyl or benzyl esters, removed by mild hydrolysis with aqueous NaOH; benzyl esters can also be cleaved by hydrogenolysis of the weak benzylic C–O bond (RCO<sub>2</sub>–CH<sub>2</sub>Ph + H<sub>2</sub> → RCO<sub>2</sub>H + PhCH<sub>3</sub>). Amino groups are protected as the <i>tert</i>-butyloxycarbonyl amide (<b>Boc</b>), introduced with di-<i>tert</i>-butyl dicarbonate and removed by brief treatment with trifluoroacetic acid, or more commonly as the fluorenylmethyloxycarbonyl amide (<b>Fmoc</b>), introduced with Fmoc chloride and removed with 20% piperidine in DMF.</p><p>So Ala-Leu takes five steps: protect alanine's amino group, protect leucine's carboxyl, couple with DCC, remove the Boc and hydrolyze the ester. Repeating the steps adds one residue at a time. Human insulin, 51 residues in two chains with two disulfides, has been synthesized; its 3D structure was found by Dorothy Crowfoot Hodgkin (1964 Nobel Prize).</p>",
+    "plain": "<p><b>Problem:</b> mixing two amino acids with DCC gives every possible peptide.</p><p><b>Fix:</b> protect. –CO₂H → methyl or benzyl ester (off with NaOH, or H₂/Pd for benzyl). –NH₂ → <b>Boc</b> (off with CF₃CO₂H) or <b>Fmoc</b> (off with piperidine).</p><p><b>Ala-Leu:</b> Boc-Ala + Leu-OMe → DCC → TFA → NaOH.</p>"
+   },
+   "examples": {
+    "sports": "Protecting groups are blockers: they keep every reactive end out of the play except the two you want to join.",
+    "music": "Peptide synthesis is writing a melody one note at a time: protect, couple, deprotect, and on to the next note.",
+    "food": "Aspartame, the sweetener, is a dipeptide methyl ester, Asp-Phe-OCH₃: aspartic acid joined by a peptide bond to the methyl ester of phenylalanine.",
+    "gaming": "Boc and Fmoc are two shields with different counters: acid breaks Boc, an amine base breaks Fmoc.",
+    "health": "Synthetic peptides are drugs too: insulin analogs and peptide hormones are made by the methods in this section.",
+    "racing": "Five pit-crew moves for one dipeptide: protect, protect, couple, deprotect, deprotect."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "protect"
+    },
+    {
+     "type": "steps",
+     "id": "alaleu"
+    },
+    {
+     "type": "plan",
+     "id": "make"
+    }
+   ],
+   "check": {
+    "q": "Which protecting group is removed with piperidine in DMF?",
+    "options": [
+     {
+      "t": "Fmoc",
+      "ok": true,
+      "fb": "Right. An amine base removes Fmoc."
+     },
+     {
+      "t": "Boc",
+      "ok": false,
+      "fb": "Not quite. Boc comes off with CF₃CO₂H."
+     },
+     {
+      "t": "a benzyl ester",
+      "ok": false,
+      "fb": "Not quite. That comes off with NaOH or H₂/Pd."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Merrifield",
+   "title": "Automated peptide synthesis: the Merrifield solid-phase method",
+   "text": {
+    "book": "<p>Adding one amino acid at a time in solution is slow. R. Bruce Merrifield (1984 Nobel Prize) simplified it by growing the chain on small beads of polymer resin. In the original method, polystyrene with a chloromethyl (–CH<sub>2</sub>Cl) group on about one ring in a hundred was used; a Boc-protected C-terminal amino acid was attached to it through an ester bond made by S<sub>N</sub>2 reaction. Then four steps repeat: remove the Boc with trifluoroacetic acid, wash, couple the next Boc amino acid with DCC, and wash; at the end, HF cleaves the finished peptide from the resin.</p><p>The steps have been improved, but the idea is unchanged. A common method today uses the Wang resin, developed by Su-Sun Wang, with Fmoc protection; the PAM (phenylacetamidomethyl) resin with Boc is less common. Robotic synthesizers repeat the coupling, washing and deprotection steps automatically, each in high yield, and because the chain never leaves the polymer until the last step, mechanical losses are minimal: 20-residue peptides are made routinely in a few hours.</p>",
+    "plain": "<p><b>Solid phase:</b> the chain is tied to a polymer bead.</p><p><b>Cycle:</b> deprotect → wash → couple (DCC) → wash. Repeat. <b>Finish:</b> HF frees the peptide.</p><p><b>Today:</b> Wang resin + Fmoc. Robots: 20 residues in a few hours.</p>"
+   },
+   "examples": {
+    "sports": "The resin bead is the team bus: the growing peptide stays on board the whole trip, so nobody gets lost between stops.",
+    "music": "The Merrifield method is a loop pedal: deprotect, wash, couple, wash, and the loop repeats with a new note each time.",
+    "food": "Washing the beads is like rinsing pasta in a colander: the product stays, and the excess reagents go down the drain.",
+    "gaming": "Solid-phase synthesis is an automated crafting queue: set the sequence and the robot builds it.",
+    "health": "Many peptide drugs and research peptides are made on automated solid-phase synthesizers.",
+    "racing": "Because the chain never leaves the bead, there's no time lost to pulling the car into the garage between laps."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "merrifield"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:protect",
+      "rx:cleave",
+      "plan:make",
+      "peptides"
+     ],
+     "title": "Practice: peptides"
+    }
+   ],
+   "check": {
+    "q": "In the original Merrifield method, the finished peptide is released from the resin by:",
+    "options": [
+     {
+      "t": "HF",
+      "ok": true,
+      "fb": "Right. Anhydrous HF cleaves the ester to the resin."
+     },
+     {
+      "t": "CF₃CO₂H",
+      "ok": false,
+      "fb": "Not quite. That only removes the Boc group each cycle."
+     },
+     {
+      "t": "piperidine",
+      "ok": false,
+      "fb": "Not quite. That removes Fmoc, not the resin link."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ala-Ser and Ser-Ala are:",
+   "options": [
+    "different dipeptides",
+    "the same dipeptide",
+    "enantiomers",
+    "both tripeptides"
+   ],
+   "a": 0,
+   "why": "Section 26.4.",
+   "part": "p1"
+  },
+  {
+   "q": "The amide bond is planar because of:",
+   "options": [
+    "N lone-pair delocalization into C=O",
+    "hydrogen bonding",
+    "a disulfide",
+    "steric strain"
+   ],
+   "a": 0,
+   "why": "Section 26.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Insulin's two chains are linked by:",
+   "options": [
+    "two disulfide bridges",
+    "one peptide bond",
+    "a salt bridge",
+    "nothing"
+   ],
+   "a": 0,
+   "why": "Section 26.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Amino acid analysis uses which reagent for detection?",
+   "options": [
+    "ninhydrin",
+    "PITC",
+    "DCC",
+    "Fmoc-Cl"
+   ],
+   "a": 0,
+   "why": "Section 26.5.",
+   "part": "p2"
+  },
+  {
+   "q": "Before analysis, cysteine –SH groups are capped with:",
+   "options": [
+    "iodoacetic acid",
+    "PITC",
+    "Boc anhydride",
+    "HF"
+   ],
+   "a": 0,
+   "why": "Section 26.5.",
+   "part": "p2"
+  },
+  {
+   "q": "Edman degradation releases the N-terminal residue as an:",
+   "options": [
+    "anilinothiazolinone (ATZ), then PTH",
+    "amino acid ester",
+    "aldehyde",
+    "imine"
+   ],
+   "a": 0,
+   "why": "Figure 26.5.",
+   "part": "p3"
+  },
+  {
+   "q": "Chymotrypsin cleaves after:",
+   "options": [
+    "Phe, Tyr and Trp",
+    "Lys and Arg",
+    "Gly",
+    "Ser"
+   ],
+   "a": 0,
+   "why": "Section 26.6.",
+   "part": "p3"
+  },
+  {
+   "q": "Boc groups are removed with:",
+   "options": [
+    "CF₃CO₂H",
+    "piperidine",
+    "NaOH",
+    "H₂, Pd"
+   ],
+   "a": 0,
+   "why": "Section 26.7.",
+   "part": "p4"
+  },
+  {
+   "q": "Benzyl esters can be removed by:",
+   "options": [
+    "H₂ over Pd (hydrogenolysis)",
+    "piperidine",
+    "PITC",
+    "ninhydrin"
+   ],
+   "a": 0,
+   "why": "Section 26.7.",
+   "part": "p4"
+  },
+  {
+   "q": "In the Merrifield method, the peptide is attached to:",
+   "options": [
+    "a polymer resin bead",
+    "an enzyme",
+    "a glass slide",
+    "ninhydrin"
+   ],
+   "a": 0,
+   "why": "Section 26.8.",
+   "part": "p5"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Peptide bond",
+   "body": "An {{amide}}; write {{N}} terminus left, C terminus right.",
+   "say": "Ala-Ser vs Ser-Ala."
+  },
+  {
+   "title": "Planar amide",
+   "body": "Partial {{C=N}} double bond: no rotation.",
+   "say": "N–H anti to C=O."
+  },
+  {
+   "title": "Disulfide",
+   "body": "Cys–{{S–S}}–Cys links chains or makes loops.",
+   "say": "Insulin: two bridges."
+  },
+  {
+   "title": "Analysis",
+   "body": "Hydrolyze, separate by {{chromatography}}, detect with {{ninhydrin}}.",
+   "say": "Composition, not order."
+  },
+  {
+   "title": "Edman",
+   "body": "{{PITC}} → ATZ → {{PTH}}, one N-terminal residue per cycle.",
+   "say": "Up to 50 cycles."
+  },
+  {
+   "title": "Enzymes",
+   "body": "Trypsin: after {{Lys, Arg}}. Chymotrypsin: after {{Phe, Tyr, Trp}}.",
+   "say": "Overlap the fragments."
+  },
+  {
+   "title": "Protect",
+   "body": "–NH₂: {{Boc}} (TFA) or {{Fmoc}} (piperidine). –CO₂H: esters.",
+   "say": "Then DCC."
+  },
+  {
+   "title": "Merrifield",
+   "body": "Chain on a {{resin}} bead: deprotect, couple, wash, repeat.",
+   "say": "HF at the end."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Isn't Ala-Ser the same as Ser-Ala? Same two amino acids."
+  },
+  {
+   "who": "T",
+   "text": "No. The amide joins a carboxyl to an amine, so the order matters. We always write the free amino end, the N terminus, on the left."
+  },
+  {
+   "who": "S",
+   "text": "Why is the peptide bond flat?"
+  },
+  {
+   "who": "T",
+   "text": "The nitrogen's lone pair is shared with the carbonyl, so the C–N bond is partly double. The live figure twists it 90 degrees and shows how much energy that costs and how the bond lengthens."
+  },
+  {
+   "who": "S",
+   "text": "How does Edman degradation know which end to cut?"
+  },
+  {
+   "who": "T",
+   "text": "PITC reacts with the free amino group, and only the N terminus has one. Then acid snips off that residue as a ring, which you identify, and you go around again."
+  },
+  {
+   "who": "S",
+   "text": "Why do we need all those protecting groups to make a dipeptide?"
+  },
+  {
+   "who": "T",
+   "text": "Mix alanine, leucine and DCC and you get Ala-Leu, Leu-Ala, Ala-Ala, Leu-Leu and longer chains. Block every end except the two you want to join and only one amide can form."
+  },
+  {
+   "who": "S",
+   "text": "And Merrifield?"
+  },
+  {
+   "who": "T",
+   "text": "Same chemistry, but the chain is tied to a plastic bead, so you just wash away the excess after every step. Robots do it now."
+  }
+ ],
+ "mindmap": {
+  "label": "Peptides",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Structure",
+    "part": "p1",
+    "children": [
+     {
+      "label": "peptide bond",
+      "part": "p1"
+     },
+     {
+      "label": "N/C terminus",
+      "part": "p1"
+     },
+     {
+      "label": "disulfides",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Analysis",
+    "part": "p2",
+    "children": [
+     {
+      "label": "hydrolysis",
+      "part": "p2"
+     },
+     {
+      "label": "ninhydrin",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Sequencing",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Edman",
+      "part": "p3"
+     },
+     {
+      "label": "trypsin/chymotrypsin",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Synthesis",
+    "part": "p4",
+    "children": [
+     {
+      "label": "Boc/Fmoc",
+      "part": "p4"
+     },
+     {
+      "label": "esters",
+      "part": "p4"
+     },
+     {
+      "label": "DCC",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "Solid phase",
+    "part": "p5",
+    "children": [
+     {
+      "label": "Merrifield",
+      "part": "p5"
+     }
+    ]
+   }
+  ]
+ }
+}

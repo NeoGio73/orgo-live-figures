@@ -1,0 +1,509 @@
+{
+ "title": "Proteins and Enzymes",
+ "section": "26.9–26.11",
+ "chapter": "Chapter 26",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure",
+ "figureUrl": "../amino/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Levels",
+   "title": "Protein structure: primary and secondary",
+   "text": {
+    "book": "<p>Proteins are either <b>fibrous</b>, such as the collagen of tendons and the myosin of muscle, with chains side by side in long, tough, water-insoluble filaments used for structure, or <b>globular</b>, coiled into compact, roughly spherical, water-soluble shapes that move about in cells. Most of the 3000 or so characterized enzymes are globular, including the 1300 different enzymes in the human body.</p><p>Chemists describe four levels of protein structure. The <b>primary structure</b> is the amino acid sequence; the <b>secondary structure</b> is how <i>segments</i> of the backbone orient into a regular pattern; the <b>tertiary structure</b> is how the <i>entire</i> molecule coils into a 3D shape; and the <b>quaternary structure</b> is how separate protein molecules come together into larger aggregates. The sequence is found by sequencing; the other three by NMR or X-ray crystallography.</p><p>The commonest secondary structures are the α helix and the β-pleated sheet. The <b>α helix</b> is a right-handed coil of the backbone, like a spiral staircase, with 3.6 residues per turn and 540 pm (5.4 Å) between coils, held by hydrogen bonds between each N–H and the C=O four residues away, with an N–H····O distance of 2.8 Å (Figure 26.6). Nearly all globular proteins have many helical segments; myoglobin, 153 residues, is an example. In a <b>β-pleated sheet</b> the chain is fully extended and the hydrogen bonds are between neighboring chains, which run either the same way (parallel) or opposite ways (antiparallel); the antiparallel arrangement is more common and somewhat more favorable (Figure 26.7). Concanavalin A, two chains of 237 residues, has large antiparallel β sheets.</p>",
+    "plain": "<p><b>Fibrous</b> (collagen, myosin): tough, insoluble, structural. <b>Globular</b> (most enzymes): compact, soluble.</p><p><b>Levels:</b> 1° sequence; 2° local patterns; 3° whole shape; 4° several chains.</p><p><b>α helix:</b> right-handed, 3.6 residues/turn, 5.4 Å per turn, N–H to the C=O four residues back (N···O 2.8 Å). <b>β sheet:</b> extended strands side by side, H-bonds between strands; antiparallel more common.</p>"
+   },
+   "examples": {
+    "sports": "An α helix is a coiled jump rope held in shape by hydrogen bonds; a β sheet is a row of players standing shoulder to shoulder, each holding the next one's hand.",
+    "music": "The α helix repeats every 3.6 residues: a rhythm that doesn't land on a whole number of beats, so the pattern drifts around the coil.",
+    "food": "Gelatin is boiled-down collagen, a fibrous protein from tendons and skin; silk is mostly β sheets.",
+    "gaming": "Four levels of structure are four zoom levels: the sequence, the local folds, the whole model, and the squad of several chains.",
+    "health": "Myoglobin, which stores oxygen in muscle, is 153 residues folded mostly into α helices.",
+    "racing": "An α helix is a coil spring: 3.6 residues to a turn and 5.4 Å from one coil to the next."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "levels"
+    },
+    {
+     "type": "figure",
+     "view": "helix",
+     "caption": "Computed: an α helix of ten alanines, optimized and measured: residues per turn, rise, and every hydrogen bond."
+    },
+    {
+     "type": "figure",
+     "view": "sheet",
+     "caption": "Computed: two alanine strands paired as an antiparallel β sheet, and their hydrogen bonds."
+    }
+   ],
+   "check": {
+    "q": "In an α helix, each N–H hydrogen bonds to:",
+    "options": [
+     {
+      "t": "the C=O four residues away in the same chain",
+      "ok": true,
+      "fb": "Right. That's what holds the coil."
+     },
+     {
+      "t": "a C=O in a neighboring chain",
+      "ok": false,
+      "fb": "Not quite. That's a β sheet."
+     },
+     {
+      "t": "the side chain of the next residue",
+      "ok": false,
+      "fb": "Not quite. The helix is held by backbone hydrogen bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Tertiary",
+   "title": "Tertiary structure and denaturation",
+   "text": {
+    "book": "<p>Why does a protein fold the way it does? The forces are the same ones that act on any molecule. The polar side chains of acidic and basic amino acids are hydrophilic (Section 2.12) and gather on the outside of the protein, where water solvates them; neutral, nonpolar side chains are hydrophobic and gather in the hydrocarbon-like interior, away from water. Disulfide bridges, hydrogen bonds between nearby residues and ionic attractions called <b>salt bridges</b> between positively and negatively charged side chains also hold the tertiary structure together.</p><p>Because these attractions are weak, a modest change in temperature or pH can disrupt the structure and <b>denature</b> the protein: the sequence stays intact, but the specific globular shape unfolds to a randomly looped chain (Figure 26.8). Solubility drops sharply, as when egg white is cooked and its albumins unfold and coagulate, and most enzymes lose all catalytic activity, since they need a precise shape to work. Most denaturation is irreversible, but some unfolded proteins spontaneously refold to their stable structure and recover full activity.</p>",
+    "plain": "<p><b>Folding forces:</b> charged/polar side chains outside (water), nonpolar inside (hydrophobic), plus disulfides, H-bonds, <b>salt bridges</b>.</p><p><b>Denaturation:</b> heat or pH unfolds the protein; the sequence stays. Less soluble, enzymes inactive. Usually irreversible.</p>"
+   },
+   "examples": {
+    "sports": "A protein folds like a team huddle: the nonpolar players crowd into the middle, out of the rain, and the charged ones stand on the outside facing the water.",
+    "music": "Denaturation scrambles the arrangement but not the notes: the sequence is intact; the performance falls apart.",
+    "food": "Cooking an egg denatures its albumins: the clear, runny white unfolds and coagulates into a white solid, and it doesn't turn back.",
+    "gaming": "Raise the temperature and the protein loses its buff: same sequence, but the shape that made it work is gone.",
+    "health": "Most enzymes lose all their activity when denatured, which is why they work only within a fairly narrow range of temperature and pH.",
+    "racing": "Salt bridges and disulfides are the welds and bolts of the protein's frame; hydrophobic packing is the body filler inside."
+   },
+   "visual": [],
+   "check": {
+    "q": "Cooking egg white changes which level of its proteins' structure?",
+    "options": [
+     {
+      "t": "the secondary and tertiary structure",
+      "ok": true,
+      "fb": "Right. Denaturation unfolds the chain; the sequence stays."
+     },
+     {
+      "t": "the primary structure",
+      "ok": false,
+      "fb": "Not quite. Peptide bonds aren't broken."
+     },
+     {
+      "t": "nothing",
+      "ok": false,
+      "fb": "Not quite. The albumins unfold and coagulate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Enzymes",
+   "title": "Enzymes and coenzymes",
+   "text": {
+    "book": "<p>An <b>enzyme</b> is a substance, usually a large protein, that catalyzes a biological reaction. Like every catalyst it can't change the equilibrium constant or make an unfavorable reaction happen; it only lowers the activation energy. The acceleration can be huge: millionfold rate increases are common, and glycosidases that hydrolyze polysaccharides speed reactions by more than 10<sup>17</sup>, from millions of years to milliseconds. Enzymes are usually specific, often for a single substrate: amylase hydrolyzes starch but not cellulose. Others are broader: papain, from papaya (212 residues), hydrolyzes many kinds of peptide bonds and is used to clean contact lenses.</p><p>An enzyme binds its substrate (E + S ⇌ E·S), converts it in several steps to bound product (E·P), and releases it. The rate constant for E·S → E·P is the <b>turnover number</b>, the number of substrate molecules one enzyme molecule converts per unit time: about 10<sup>3</sup> per second is typical, and carbonic anhydrase reaches 600,000. The enzyme holds substrate, reactants and acidic or basic groups in the exact geometry needed, makes special microenvironments away from water, and, most important, binds and stabilizes the <i>transition state</i>, often 10<sup>12</sup> times more tightly than substrate or product (Figure 26.9).</p><p>Enzymes are classed by reaction (Table 26.2): <b>oxidoreductases</b> (oxidation and reduction), <b>transferases</b> (moving a group, such as kinases and transaminases), <b>hydrolases</b> (lipases, nucleases, proteases), <b>lyases</b> (adding or removing a small molecule, such as decarboxylases and dehydrases), <b>isomerases</b> (epimerases), and <b>ligases</b> (joining two molecules, usually with ATP hydrolysis). The name ends in <i>-ase</i>: the first part gives the substrate, the second the class; hexose kinase transfers a phosphate from ATP to a hexose. Most enzymes also need a <b>cofactor</b>, an inorganic ion such as Zn<sup>2+</sup> or a small organic molecule called a <b>coenzyme</b>, which reacts and must then be regenerated. Many coenzymes come from vitamins: coenzyme A from pantothenate (B<sub>5</sub>), NAD<sup>+</sup> from niacin (B<sub>3</sub>), FAD from riboflavin (B<sub>2</sub>), tetrahydrofolate from folic acid, pyridoxal phosphate from pyridoxine (B<sub>6</sub>) and thiamin diphosphate from thiamin (B<sub>1</sub>).</p>",
+    "plain": "<p><b>Enzyme</b> = biological catalyst; lowers the activation energy, doesn't change K. Up to 10¹⁷ faster.</p><p><b>E + S ⇌ E·S ⇌ E·P ⇌ E + P.</b> Turnover number ~10³/s (carbonic anhydrase 600,000/s). Binds the <b>transition state</b> best.</p><p><b>Six classes:</b> oxidoreductases, transferases, hydrolases, lyases, isomerases, ligases. <b>Cofactors:</b> metal ions or <b>coenzymes</b> (often from vitamins).</p>"
+   },
+   "examples": {
+    "sports": "An enzyme is a great coach: it doesn't change the final score the game would reach (the equilibrium), it just gets the team there millions of times faster.",
+    "music": "Carbonic anhydrase plays 600,000 notes a second; a typical enzyme manages about a thousand.",
+    "food": "Papain from papaya cuts peptide bonds, which is why it's used as a meat tenderizer and to clean contact lenses.",
+    "gaming": "Enzymes win by binding the transition state, the boss, much more tightly than the substrate: that drops the boss's health bar, the activation energy.",
+    "health": "Many coenzymes come from vitamins: NAD⁺ from niacin (B₃), FAD from riboflavin (B₂), coenzyme A from pantothenate (B₅).",
+    "racing": "The six enzyme classes are six kinds of pit crew: redox, transfer, hydrolysis, add or remove a small molecule, isomerize, and join two molecules."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "turnover"
+    }
+   ],
+   "check": {
+    "q": "A kinase that moves a phosphate from ATP to a sugar is a:",
+    "options": [
+     {
+      "t": "transferase",
+      "ok": true,
+      "fb": "Right. It transfers a group."
+     },
+     {
+      "t": "hydrolase",
+      "ok": false,
+      "fb": "Not quite. Hydrolases add water across a bond."
+     },
+     {
+      "t": "ligase",
+      "ok": false,
+      "fb": "Not quite. Ligases join two molecules, usually using ATP hydrolysis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Citrate synthase",
+   "title": "How do enzymes work? Citrate synthase",
+   "text": {
+    "book": "<p>Enzymes bring substrates together, hold them in the right orientation, provide acidic and basic groups for specific steps, and stabilize the transition state. <b>Citrate synthase</b> catalyzes the aldol-like addition of acetyl CoA to oxaloacetate to give citrate, the first step of the citric acid cycle (Section 29.7), in which acetyl groups from food are metabolized to CO<sub>2</sub> and H<sub>2</sub>O.</p><p>Citrate synthase is a globular protein of 433 amino acids with a deep cleft lined with groups that bind oxaloacetate. When oxaloacetate binds, the cleft closes and another opens nearby to bind acetyl CoA; it is lined with a histidine at position 274 and an aspartic acid at position 375. The X-ray structure (Figure 26.10) shows the enzyme is a dimer of two identical chains.</p><p>In the mechanism (Figure 26.11), the side-chain carboxylate of Asp<sup>375</sup> removes an acidic α proton from acetyl CoA while the imidazole of His<sup>274</sup> donates H<sup>+</sup> to the carbonyl oxygen, giving the enol of acetyl CoA. The enol adds to the ketone carbonyl of oxaloacetate; His<sup>274</sup> removes the enol's –OH proton while a second histidine donates a proton to the oxaloacetate oxygen, giving citryl CoA. Water then hydrolyzes the thioester by nucleophilic acyl substitution, releasing citrate and coenzyme A. Structures like this one are freely available from the <b>Protein Data Bank</b> (www.rcsb.org); citrate synthase with oxaloacetate and an acetyl CoA mimic bound is entry 5CTS.</p>",
+    "plain": "<p><b>Reaction:</b> acetyl CoA + oxaloacetate → citrate + CoA (citric acid cycle, step 1).</p><p><b>Mechanism:</b> Asp³⁷⁵ removes an α-H while His²⁷⁴ protonates C=O → enol; enol adds to oxaloacetate's C=O (a second His donates H⁺) → citryl CoA; water hydrolyzes the thioester → citrate.</p><p><b>PDB:</b> rcsb.org; citrate synthase 5CTS.</p>"
+   },
+   "examples": {
+    "sports": "Citrate synthase is a two-player set piece: Asp³⁷⁵ takes the α proton while His²⁷⁴ feeds a proton to the oxygen, and the enol is open to score on oxaloacetate.",
+    "music": "Acid and base catalysis in the active site is a duet: one residue takes a proton as the other gives one, in the same beat.",
+    "food": "The acetyl groups from the fats, sugars and proteins you eat enter the citric acid cycle through this enzyme.",
+    "gaming": "The PDB is the free asset library of biology: anyone can download citrate synthase, entry 5CTS, and spin it in 3D.",
+    "health": "Citrate synthase works inside your mitochondria, at the entrance to the citric acid cycle.",
+    "racing": "The cleft closing around oxaloacetate is the car door shutting: only then does the second cleft open for acetyl CoA."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "citrate"
+    },
+    {
+     "type": "figure",
+     "view": "thioester",
+     "caption": "Beyond the book, computed: why the α hydrogens of a thioester such as acetyl CoA come off more easily than those of an ordinary ester."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "proteins"
+     ],
+     "title": "Practice: proteins and enzymes"
+    }
+   ],
+   "check": {
+    "q": "In citrate synthase, which residue acts as the base that removes the α proton of acetyl CoA?",
+    "options": [
+     {
+      "t": "Asp³⁷⁵",
+      "ok": true,
+      "fb": "Right. Its side-chain carboxylate takes the proton."
+     },
+     {
+      "t": "His²⁷⁴",
+      "ok": false,
+      "fb": "Not quite. His²⁷⁴ donates a proton to the carbonyl oxygen."
+     },
+     {
+      "t": "a lysine",
+      "ok": false,
+      "fb": "Not quite. No lysine is named in the mechanism."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Collagen is a:",
+   "options": [
+    "fibrous protein",
+    "globular protein",
+    "coenzyme",
+    "polysaccharide"
+   ],
+   "a": 0,
+   "why": "Section 26.9.",
+   "part": "p1"
+  },
+  {
+   "q": "Secondary structure describes:",
+   "options": [
+    "regular patterns of backbone segments",
+    "the sequence",
+    "subunit packing",
+    "side-chain charges"
+   ],
+   "a": 0,
+   "why": "Section 26.9.",
+   "part": "p1"
+  },
+  {
+   "q": "The α helix rises how far per turn?",
+   "options": [
+    "5.4 Å",
+    "2.8 Å",
+    "3.6 Å",
+    "1.5 Å"
+   ],
+   "a": 0,
+   "why": "540 pm.",
+   "part": "p1"
+  },
+  {
+   "q": "Salt bridges are attractions between:",
+   "options": [
+    "oppositely charged side chains",
+    "two cysteines",
+    "backbone N–H and C=O only",
+    "water and lipids"
+   ],
+   "a": 0,
+   "why": "Section 26.9.",
+   "part": "p2"
+  },
+  {
+   "q": "Denaturation usually:",
+   "options": [
+    "unfolds the protein but leaves the sequence intact",
+    "hydrolyzes the peptide bonds",
+    "forms disulfides",
+    "makes it more soluble"
+   ],
+   "a": 0,
+   "why": "Section 26.9.",
+   "part": "p2"
+  },
+  {
+   "q": "An enzyme changes a reaction's:",
+   "options": [
+    "rate",
+    "equilibrium constant",
+    "ΔG°",
+    "products"
+   ],
+   "a": 0,
+   "why": "Section 26.10.",
+   "part": "p3"
+  },
+  {
+   "q": "The turnover number of a typical enzyme is about:",
+   "options": [
+    "10³ per second",
+    "1 per hour",
+    "10¹⁷ per second",
+    "600,000 per second"
+   ],
+   "a": 0,
+   "why": "Section 26.10.",
+   "part": "p3"
+  },
+  {
+   "q": "NAD⁺ comes from which vitamin?",
+   "options": [
+    "niacin (B₃)",
+    "riboflavin (B₂)",
+    "thiamin (B₁)",
+    "pyridoxine (B₆)"
+   ],
+   "a": 0,
+   "why": "Section 26.10.",
+   "part": "p3"
+  },
+  {
+   "q": "Citrate synthase joins acetyl CoA to:",
+   "options": [
+    "oxaloacetate",
+    "pyruvate",
+    "citrate",
+    "glucose"
+   ],
+   "a": 0,
+   "why": "Section 26.11.",
+   "part": "p4"
+  },
+  {
+   "q": "The first chemical step in citrate synthase makes:",
+   "options": [
+    "the enol of acetyl CoA",
+    "citrate",
+    "CO₂",
+    "an imine"
+   ],
+   "a": 0,
+   "why": "Figure 26.11.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Fibrous vs globular",
+   "body": "Fibrous: {{structural}}, insoluble. Globular: compact, {{soluble}}.",
+   "say": "Most enzymes are globular."
+  },
+  {
+   "title": "Four levels",
+   "body": "1° sequence; 2° {{local patterns}}; 3° whole shape; 4° {{subunits}}.",
+   "say": "Section 26.9."
+  },
+  {
+   "title": "α helix",
+   "body": "{{3.6}} residues/turn; {{5.4 Å}} per turn; N–H to C=O four back.",
+   "say": "Right-handed."
+  },
+  {
+   "title": "β sheet",
+   "body": "Extended strands; H-bonds {{between}} strands; {{antiparallel}} more common.",
+   "say": "Figure 26.7."
+  },
+  {
+   "title": "Folding",
+   "body": "Nonpolar {{inside}}, charged outside; disulfides, salt bridges.",
+   "say": "Weak forces → easy to denature."
+  },
+  {
+   "title": "Enzymes",
+   "body": "Lower the {{activation energy}}; bind the {{transition state}}.",
+   "say": "Up to 10¹⁷ faster."
+  },
+  {
+   "title": "Six classes",
+   "body": "Oxidoreductases, transferases, {{hydrolases}}, lyases, isomerases, {{ligases}}.",
+   "say": "Table 26.2."
+  },
+  {
+   "title": "Citrate synthase",
+   "body": "Asp³⁷⁵ and His²⁷⁴ make the {{enol}} of acetyl CoA.",
+   "say": "Figure 26.11."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Where do the numbers for the α helix come from, 3.6 residues and 5.4 angstroms?"
+  },
+  {
+   "who": "T",
+   "text": "From X-ray structures of real proteins. In the live figure we built a helix of ten alanines, let it relax with a calculation, and measured it. It comes out very close."
+  },
+  {
+   "who": "S",
+   "text": "What actually holds the helix together?"
+  },
+  {
+   "who": "T",
+   "text": "Hydrogen bonds: each N–H points up the coil to the C=O four residues back. In a β sheet the hydrogen bonds go sideways, between strands."
+  },
+  {
+   "who": "S",
+   "text": "Why does cooking an egg turn it white?"
+  },
+  {
+   "who": "T",
+   "text": "Heat breaks the weak forces that hold the albumins folded. They unfold, tangle together and coagulate. The sequence is still there, but the shape is gone, and it doesn't come back."
+  },
+  {
+   "who": "S",
+   "text": "How can an enzyme be 10 to the 17th times faster?"
+  },
+  {
+   "who": "T",
+   "text": "It binds the transition state far more tightly than the substrate, which lowers the activation energy. And it puts acids and bases exactly where they're needed, like the aspartate and histidine in citrate synthase."
+  },
+  {
+   "who": "S",
+   "text": "Why is acetyl CoA a thioester and not an ordinary ester?"
+  },
+  {
+   "who": "T",
+   "text": "Good question; the book doesn't say. A thioester's α hydrogens come off more easily, so the enol forms more readily. The live figure compares the two."
+  }
+ ],
+ "mindmap": {
+  "label": "Proteins",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Structure",
+    "part": "p1",
+    "children": [
+     {
+      "label": "four levels",
+      "part": "p1"
+     },
+     {
+      "label": "α helix",
+      "part": "p1"
+     },
+     {
+      "label": "β sheet",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Folding",
+    "part": "p2",
+    "children": [
+     {
+      "label": "hydrophobic core",
+      "part": "p2"
+     },
+     {
+      "label": "salt bridges",
+      "part": "p2"
+     },
+     {
+      "label": "denaturation",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Enzymes",
+    "part": "p3",
+    "children": [
+     {
+      "label": "transition state",
+      "part": "p3"
+     },
+     {
+      "label": "six classes",
+      "part": "p3"
+     },
+     {
+      "label": "coenzymes",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Citrate synthase",
+    "part": "p4",
+    "children": [
+     {
+      "label": "Asp³⁷⁵/His²⁷⁴",
+      "part": "p4"
+     },
+     {
+      "label": "PDB",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

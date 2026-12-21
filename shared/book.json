@@ -480,6 +480,34 @@
      "title": "Carbohydrates, computed"
     }
    ]
+  },
+  {
+   "n": 26,
+   "title": "Biomolecules: Amino Acids, Peptides, and Proteins",
+   "short": "Amino acids and proteins",
+   "pages": [
+    {
+     "path": "ch26/learn-26-amino",
+     "sections": "26.1–26.3",
+     "title": "Amino Acids: Structures, Isoelectric Points and Synthesis"
+    },
+    {
+     "path": "ch26/learn-26-peptides",
+     "sections": "26.4–26.8",
+     "title": "Peptides: Structure, Analysis, Sequencing and Synthesis"
+    },
+    {
+     "path": "ch26/learn-26-proteins",
+     "sections": "26.9–26.11",
+     "title": "Proteins and Enzymes"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch26/amino",
+     "title": "Amino acids, peptides and proteins, computed"
+    }
+   ]
   }
  ]
 }
