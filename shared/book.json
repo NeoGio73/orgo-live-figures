@@ -28,6 +28,38 @@
    "short": "Organohalides"
   },
   {
+   "n": 11,
+   "title": "Reactions of Alkyl Halides: Nucleophilic Substitutions and Eliminations",
+   "short": "Substitution & elimination",
+   "pages": [
+    {
+     "path": "ch11/learn-11-sn2",
+     "sections": "11.1–11.3",
+     "title": "Nucleophilic Substitution and the SN2 Reaction"
+    },
+    {
+     "path": "ch11/learn-11-sn1",
+     "sections": "11.4–11.6",
+     "title": "The SN1 Reaction and Biological Substitutions"
+    },
+    {
+     "path": "ch11/learn-11-elim",
+     "sections": "11.7–11.12",
+     "title": "Elimination Reactions: Zaitsev's Rule, E2, E1 and E1cB"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch11/paths",
+     "title": "Substitution and elimination paths, computed"
+    },
+    {
+     "path": "ch11/substitution",
+     "title": "Substitution and elimination, computed"
+    }
+   ]
+  },
+  {
    "n": 12,
    "title": "Structure Determination: Mass Spectrometry and Infrared Spectroscopy",
    "pages": [

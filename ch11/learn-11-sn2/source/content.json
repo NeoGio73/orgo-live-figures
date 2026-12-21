@@ -1,0 +1,492 @@
+{
+ "title": "Nucleophilic Substitution and the S<sub>N</sub>2 Reaction",
+ "section": "11.1–11.3",
+ "chapter": "Chapter 11",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/11-1-the-discovery-of-nucleophilic-substitution-reactions",
+ "figureUrl": "../substitution/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Walden",
+   "title": "The discovery of nucleophilic substitution",
+   "text": {
+    "book": "<p>In 1896 Paul Walden found that the two enantiomers of malic acid could be turned into each other by simple substitution reactions: (–)-malic acid with PCl₅ gave (+)-chlorosuccinic acid, which wet Ag₂O turned into (+)-malic acid, and the same two steps took (+)-malic acid back to (–)-malic acid (Figure 11.2). Somewhere in the cycle a configuration had to be <b>inverted</b>, but the sign of rotation can't tell you where. Each step swaps one nucleophile (Cl⁻ or HO⁻) for another, so we call these <b>nucleophilic substitution reactions</b>: a nucleophile replaces a leaving group on an alkyl halide.</p><p>The question was settled with tosylates (alkyl <i>p</i>-toluenesulfonates), which act just like halides. In the cycle of Figure 11.3, (+)-1-phenyl-2-propanol is made into its tosylate, acetate displaces the tosylate, and hydroxide cleaves the acetate. Steps 1 and 3 break bonds to oxygen, not to the chirality center, so the inversion must happen in step 2: the substitution itself. From many such cycles came the rule: <b>nucleophilic substitution at a primary or secondary carbon goes with inversion of configuration.</b> So (<i>R</i>)-1-bromo-1-phenylethane with cyanide gives (<i>S</i>)-2-phenylpropanenitrile (Worked Example 11.1).</p>",
+    "plain": "<p><b>Nucleophilic substitution:</b> Nu:⁻ + R–X → R–Nu + X⁻.</p><p><b>Walden (1896):</b> a cycle of substitutions turned (–)-malic acid into (+)-malic acid, so some step inverts the carbon.</p><p><b>Rule:</b> substitution at a 1° or 2° carbon inverts it. (<i>R</i>)-bromide + CN⁻ → (<i>S</i>)-nitrile.</p><p><b>Tosylates</b> (–OTs) behave like halides.</p>"
+   },
+   "examples": {
+    "sports": "A substitution in a game: one player comes on as another goes off, and the team's shape flips.",
+    "music": "Swap one instrument for another in the same chair: the chair (the carbon) stays, the sound changes.",
+    "food": "Malic acid, the molecule Walden studied, is the sour taste of green apples.",
+    "gaming": "A mirror-world level: the same map, flipped left to right after one move.",
+    "health": "Many drugs are made by substitution reactions, and inversion decides which enantiomer you get.",
+    "racing": "A pit-stop tire swap: one comes off as the other goes on, on the same hub."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "sn2"
+    }
+   ],
+   "check": {
+    "q": "In the Walden cycle of Figure 11.3, inversion happens in:",
+    "options": [
+     {
+      "t": "step 2, where acetate replaces tosylate",
+      "ok": true,
+      "fb": "Right. It's the only step that breaks a bond to the chirality center."
+     },
+     {
+      "t": "step 1, tosylate formation",
+      "ok": false,
+      "fb": "Not quite. That breaks the O–H bond, not C–O."
+     },
+     {
+      "t": "step 3, cleavage of the acetate",
+      "ok": false,
+      "fb": "Not quite. That breaks a bond to the acyl carbon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "S<sub>N</sub>2",
+   "title": "The S<sub>N</sub>2 reaction",
+   "text": {
+    "book": "<p>The rate of CH₃Br + HO⁻ → CH₃OH + Br⁻ doubles if you double either reactant: rate = <i>k</i>[RX][⁻OH], a <b>second-order</b> reaction. Hughes and Ingold explained this and the inversion in 1937 with the <b>S<sub>N</sub>2 reaction</b> (substitution, nucleophilic, <b>bimolecular</b>): a single step, with no intermediate, in which the nucleophile comes in from the side opposite the leaving group, 180° away.</p><p>As the nucleophile's electron pair bonds to carbon, the leaving group departs with the C–X electron pair. In the transition state the new bond is partly formed and the old bond partly broken, the negative charge is shared by both, and the carbon and its three other groups lie in a plane (Figures 11.4 and 11.5). The three groups then swing through to the other side, like an umbrella turning inside out in the wind: (<i>S</i>)-2-bromobutane gives (<i>R</i>)-2-butanol.</p>",
+    "plain": "<p><b>Rate = <i>k</i>[RX][Nu]</b>: both molecules are in the slow step.</p><p><b>One step:</b> backside attack, 180° from the leaving group.</p><p><b>Transition state:</b> Nu···C···X, the carbon and its three groups flat, the charge shared.</p><p><b>Result:</b> inversion (the umbrella flips).</p>"
+   },
+   "examples": {
+    "sports": "A handoff where the new runner grabs the baton from behind as the old one lets go: one motion.",
+    "music": "A crossfade: one track rises as the other falls, no silence in between.",
+    "food": "Many flavor esters and ethers are made in the lab by S<sub>N</sub>2 reactions.",
+    "gaming": "A one-frame swap combo: in and out in the same move.",
+    "health": "Your body methylates molecules such as adrenaline by S<sub>N</sub>2 reactions (Section 11.6).",
+    "racing": "Overtaking on the far side: you can only pass where there's room, opposite the car you're replacing."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "sn2"
+    },
+    {
+     "type": "figure",
+     "url": "../paths/index.html",
+     "param": "path",
+     "view": "sn2",
+     "caption": "Computed, Figures 11.4 and 11.5: the S<sub>N</sub>2 path of hydroxide + bromomethane in water, from the author's Computed Mechanism Animations project. Drag the slider to watch the umbrella flip."
+    },
+    {
+     "type": "figure",
+     "view": "ts",
+     "caption": "Computed, Figure 11.5: charge maps at the start of the path, at the transition state, and at the end. The negative charge is spread over O, C and Br at the transition state."
+    }
+   ],
+   "check": {
+    "q": "Doubling [HO⁻] in the reaction with CH₃Br:",
+    "options": [
+     {
+      "t": "doubles the rate",
+      "ok": true,
+      "fb": "Right. Both are in the rate-limiting step: second order."
+     },
+     {
+      "t": "has no effect",
+      "ok": false,
+      "fb": "Not quite. That's S<sub>N</sub>1."
+     },
+     {
+      "t": "halves the rate",
+      "ok": false,
+      "fb": "Not quite. More nucleophile means more collisions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Sterics",
+   "title": "Steric effects in the S<sub>N</sub>2 reaction",
+   "text": {
+    "book": "<p>Some S<sub>N</sub>2 reactions are fast and some are slow. A reaction's rate is set by Δ<i>G</i>‡, the gap between the reactants and the transition state: raising the reactants or lowering the transition state speeds the reaction, and the reverse slows it (Figure 11.6).</p><p>Because the nucleophile must reach the backside of the carbon, bulky groups on that carbon block it and raise the transition state (Figure 11.7). Methyl halides react fastest, then primary halides such as ethyl and propyl; branching at the reacting carbon, as in isopropyl (2°) halides, slows the reaction greatly, and <i>tert</i>-butyl (3°) halides don't react by S<sub>N</sub>2 at all. Even branching one carbon away, in neopentyl (2,2-dimethylpropyl) halides, nearly stops it. The reactivity order is methyl > primary > secondary > neopentyl > tertiary. Vinylic and aryl halides don't react either: the nucleophile would have to approach in the plane of the double bond or ring and push through the molecule.</p>",
+    "plain": "<p><b>Rate depends on Δ<i>G</i>‡.</b></p><p><b>Bulk blocks the backside.</b> Methyl > 1° > 2° > neopentyl > 3° (no reaction).</p><p><b>Vinylic and aryl halides:</b> no S<sub>N</sub>2.</p>"
+   },
+   "examples": {
+    "sports": "A goalkeeper surrounded by defenders: the more bodies around the goal, the harder the shot.",
+    "music": "A crowded stage: the more players around the soloist, the harder to step in.",
+    "food": "A crowded kitchen counter: you can only reach the cutting board from the open side.",
+    "gaming": "A choke point blocked by three tanks: no way through from behind.",
+    "health": "Drug designers add bulky groups to slow unwanted reactions at a carbon.",
+    "racing": "Overtaking is easy on an open track (methyl) and impossible in a jam (tertiary)."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "steric",
+     "caption": "Computed: S<sub>N</sub>2 transition states of Cl⁻ + R–Cl for methyl, ethyl, isopropyl, neopentyl and tert-butyl chlorides, and their barriers in water."
+    }
+   ],
+   "check": {
+    "q": "Which reacts slowest by S<sub>N</sub>2?",
+    "options": [
+     {
+      "t": "(CH₃)₃CBr",
+      "ok": true,
+      "fb": "Right. Tertiary: the backside is blocked."
+     },
+     {
+      "t": "CH₃Br",
+      "ok": false,
+      "fb": "Not quite. Fastest."
+     },
+     {
+      "t": "CH₃CH₂Br",
+      "ok": false,
+      "fb": "Not quite. Primary: fast."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Nu, LG, solvent",
+   "title": "The nucleophile, the leaving group and the solvent",
+   "text": {
+    "book": "<p><b>The nucleophile.</b> Any Lewis base can be a nucleophile: a negatively charged one gives a neutral product, a neutral one gives a positively charged product. Table 11.1 lists relative rates with bromomethane. Three trends show up: nucleophilicity roughly parallels basicity for the same reacting atom (HO⁻ > acetate > H₂O); it usually increases going down a column (HS⁻ > HO⁻; I⁻ > Br⁻ > Cl⁻); and negatively charged nucleophiles usually beat neutral ones.</p><table class=\"cmp\"><caption>Table 11.1: Nu:⁻ + CH₃Br → CH₃Nu + Br⁻</caption><thead><tr><th>Nucleophile</th><th>Product</th><th>Relative rate</th></tr></thead><tbody><tr><td>H₂O</td><td>CH₃OH₂⁺</td><td>1</td></tr><tr><td>CH₃CO₂⁻ (acetate)</td><td>CH₃CO₂CH₃</td><td>500</td></tr><tr><td>NH₃</td><td>CH₃NH₃⁺</td><td>700</td></tr><tr><td>Cl⁻</td><td>CH₃Cl</td><td>1,000</td></tr><tr><td>HO⁻</td><td>CH₃OH</td><td>10,000</td></tr><tr><td>CH₃O⁻</td><td>CH₃OCH₃</td><td>25,000</td></tr><tr><td>I⁻</td><td>CH₃I</td><td>100,000</td></tr><tr><td>⁻CN</td><td>CH₃CN</td><td>125,000</td></tr><tr><td>HS⁻</td><td>CH₃SH</td><td>125,000</td></tr></tbody></table><p><b>The leaving group.</b> The leaving group takes the negative charge with it, so the best leaving groups are the weakest bases, which stabilize that charge in the transition state: TsO⁻ > I⁻ > Br⁻ > Cl⁻ ≫ F⁻, HO⁻, RO⁻, H₂N⁻. Alkyl fluorides, alcohols, ethers and amines don't undergo S<sub>N</sub>2. To substitute an alcohol, first turn –OH into a better leaving group: with SOCl₂ or PBr₃ (giving the chloride or bromide) or with <i>p</i>-toluenesulfonyl chloride (giving the tosylate, with no change at carbon). Epoxides are the exception among ethers: their strained ring opens by backside attack, as when propene oxide and HCl give 1-chloro-2-propanol.</p><p><b>The solvent.</b> Protic solvents (with –OH or –NH) cage an anionic nucleophile with hydrogen bonds, lowering its energy and slowing the reaction. Polar aprotic solvents such as acetonitrile, DMF, DMSO and HMPA (handle HMPA with great care) dissolve salts by surrounding the cation, leaving the anion bare and reactive: the reaction of azide ion with 1-bromobutane is 200,000 times faster in HMPA than in methanol. Figure 11.8 sums up: substrate and leaving group act on the transition state; nucleophile and solvent act on the reactant.</p>",
+    "plain": "<p><b>Nucleophile:</b> stronger base (same atom) → better; down a column → better; anion > neutral (Table 11.1).</p><p><b>Leaving group:</b> weak base → better: TsO⁻ > I⁻ > Br⁻ > Cl⁻. Not F⁻, HO⁻, RO⁻, H₂N⁻. Alcohol → tosylate, or PBr₃/SOCl₂.</p><p><b>Solvent:</b> polar aprotic (DMSO, DMF, CH₃CN) fastest; protic slows S<sub>N</sub>2.</p>"
+   },
+   "examples": {
+    "sports": "A good leaving group is a player who exits cleanly; a bad one argues with the ref and won't leave.",
+    "music": "A polar aprotic solvent is a quiet room: the singer's voice (the anion) carries.",
+    "food": "Salt dissolves in water because water surrounds both ions; in DMSO only the cation is wrapped.",
+    "gaming": "Table 11.1 is a tier list of nucleophiles: HS⁻ and cyanide top tier, water at the bottom.",
+    "health": "DMSO is used to carry drugs through skin: it dissolves salts without hydrogen-bonding to anions.",
+    "racing": "A protic solvent is a muddy track that slows the nucleophile; an aprotic one is dry pavement."
+   },
+   "visual": [
+    {
+     "type": "plan",
+     "id": "sn2pick"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:sn2",
+      "plan:sn2pick",
+      "sn2"
+     ],
+     "title": "Practice: S<sub>N</sub>2 reactions"
+    }
+   ],
+   "check": {
+    "q": "Why do alcohols need to be converted to tosylates before an S<sub>N</sub>2 reaction?",
+    "options": [
+     {
+      "t": "HO⁻ is a poor leaving group",
+      "ok": true,
+      "fb": "Right. Tosylate is a weak base, so it leaves easily."
+     },
+     {
+      "t": "alcohols are too hindered",
+      "ok": false,
+      "fb": "Not quite. Not the reason."
+     },
+     {
+      "t": "tosylates are better nucleophiles",
+      "ok": false,
+      "fb": "Not quite. The tosylate is the leaving group."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Walden's cycle showed that substitution reactions can:",
+   "options": [
+    "invert a chirality center",
+    "only retain configuration",
+    "only form racemates",
+    "never involve chiral molecules"
+   ],
+   "a": 0,
+   "why": "Section 11.1.",
+   "part": "p1"
+  },
+  {
+   "q": "(R)-1-Bromo-1-phenylethane + NaCN gives:",
+   "options": [
+    "(S)-2-phenylpropanenitrile",
+    "(R)-2-phenylpropanenitrile",
+    "a racemate",
+    "an alkene"
+   ],
+   "a": 0,
+   "why": "Worked Example 11.1.",
+   "part": "p1"
+  },
+  {
+   "q": "The S<sub>N</sub>2 rate law:",
+   "options": [
+    "rate = k[RX][Nu]",
+    "rate = k[RX]",
+    "rate = k[Nu]",
+    "rate = k[RX]²"
+   ],
+   "a": 0,
+   "why": "Section 11.2.",
+   "part": "p2"
+  },
+  {
+   "q": "In the S<sub>N</sub>2 transition state, the carbon and its three other groups are:",
+   "options": [
+    "planar",
+    "tetrahedral",
+    "linear",
+    "pyramidal"
+   ],
+   "a": 0,
+   "why": "Figure 11.5.",
+   "part": "p2"
+  },
+  {
+   "q": "Who proposed the S<sub>N</sub>2 mechanism in 1937?",
+   "options": [
+    "Hughes and Ingold",
+    "Walden and Fischer",
+    "Zaitsev",
+    "Winstein"
+   ],
+   "a": 0,
+   "why": "Section 11.2.",
+   "part": "p2"
+  },
+  {
+   "q": "S<sub>N</sub>2 reactivity order:",
+   "options": [
+    "methyl > 1° > 2° > neopentyl > 3°",
+    "3° > 2° > 1° > methyl",
+    "1° > methyl > 2°",
+    "neopentyl > 1°"
+   ],
+   "a": 0,
+   "why": "Section 11.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Vinylic halides don't react by S<sub>N</sub>2 because:",
+   "options": [
+    "the nucleophile can't reach the backside",
+    "they are too polar",
+    "they form carbocations",
+    "they are bases"
+   ],
+   "a": 0,
+   "why": "Section 11.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Relative rate of HO⁻ with CH₃Br in Table 11.1:",
+   "options": [
+    "10,000",
+    "1",
+    "500",
+    "125,000"
+   ],
+   "a": 0,
+   "why": "Table 11.1.",
+   "part": "p4"
+  },
+  {
+   "q": "Best leaving group:",
+   "options": [
+    "tosylate",
+    "hydroxide",
+    "fluoride",
+    "amide (H₂N⁻)"
+   ],
+   "a": 0,
+   "why": "Section 11.3.",
+   "part": "p4"
+  },
+  {
+   "q": "Polar aprotic solvents speed S<sub>N</sub>2 reactions by:",
+   "options": [
+    "leaving the anion unsolvated",
+    "protonating the nucleophile",
+    "stabilizing a carbocation",
+    "removing the leaving group"
+   ],
+   "a": 0,
+   "why": "Section 11.3.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Substitution",
+   "body": "Nu:⁻ + R–X → R–Nu + {{X⁻}}.",
+   "say": "A nucleophile replaces a leaving group."
+  },
+  {
+   "title": "Walden",
+   "body": "Some step must {{invert|inversion}} the carbon.",
+   "say": "Tosylate cycles showed which one."
+  },
+  {
+   "title": "S<sub>N</sub>2",
+   "body": "One step, {{backside}} attack.",
+   "say": "Rate = k[RX][Nu]."
+  },
+  {
+   "title": "Transition state",
+   "body": "Carbon and three groups {{planar|flat}}.",
+   "say": "The umbrella flips."
+  },
+  {
+   "title": "Sterics",
+   "body": "Methyl > 1° > 2° > neopentyl > {{3°|tertiary}}.",
+   "say": "Tertiary: no S<sub>N</sub>2."
+  },
+  {
+   "title": "Solvent",
+   "body": "Polar {{aprotic}} solvents are fastest.",
+   "say": "DMSO, DMF, acetonitrile."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "How did anyone figure out that substitution flips the carbon? You can't see it."
+  },
+  {
+   "who": "T",
+   "text": "Walden saw that a cycle of reactions turned one enantiomer of malic acid into the other. So some step had to invert the carbon. Later, chemists used tosylates, where only one step touches the bond to the chirality center. That step had to be the inversion."
+  },
+  {
+   "who": "S",
+   "text": "And why does it invert?"
+  },
+  {
+   "who": "T",
+   "text": "The nucleophile comes in on the opposite side from the leaving group. At the transition state, the three other groups are flat, like an open umbrella seen edge-on. As the leaving group goes, they keep going, and the umbrella has turned inside out."
+  },
+  {
+   "who": "S",
+   "text": "Then why doesn't tert-butyl bromide do it?"
+  },
+  {
+   "who": "T",
+   "text": "Three methyl groups crowd the backside. The nucleophile can't get close enough, so the transition state is too high. Methyl is wide open, primary is fine, secondary is slow, tertiary is shut."
+  },
+  {
+   "who": "S",
+   "text": "What about the solvent?"
+  },
+  {
+   "who": "T",
+   "text": "Water and alcohols hydrogen-bond to the anion and calm it down. DMSO or DMF wrap the cation instead, so the anion is bare and eager. Same reaction, much faster."
+  }
+ ],
+ "mindmap": {
+  "label": "S<sub>N</sub>2",
+  "part": "p2",
+  "children": [
+   {
+    "label": "Discovery",
+    "part": "p1",
+    "children": [
+     {
+      "label": "Walden cycle",
+      "part": "p1"
+     },
+     {
+      "label": "inversion",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Mechanism",
+    "part": "p2",
+    "children": [
+     {
+      "label": "second order",
+      "part": "p2"
+     },
+     {
+      "label": "backside attack",
+      "part": "p2"
+     },
+     {
+      "label": "planar TS",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Substrate",
+    "part": "p3",
+    "children": [
+     {
+      "label": "methyl > 1° > 2°",
+      "part": "p3"
+     },
+     {
+      "label": "3°: no reaction",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Other variables",
+    "part": "p4",
+    "children": [
+     {
+      "label": "nucleophile",
+      "part": "p4"
+     },
+     {
+      "label": "leaving group",
+      "part": "p4"
+     },
+     {
+      "label": "solvent",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

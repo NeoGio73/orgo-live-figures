@@ -1,0 +1,484 @@
+{
+ "title": "The S<sub>N</sub>1 Reaction and Biological Substitutions",
+ "section": "11.4–11.6",
+ "chapter": "Chapter 11",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/11-4-the-sn1-reaction",
+ "figureUrl": "../substitution/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "S<sub>N</sub>1",
+   "title": "The S<sub>N</sub>1 reaction",
+   "text": {
+    "book": "<p>By the S<sub>N</sub>2 rules, a hindered tertiary halide with a neutral nucleophile in a protic solvent should be among the slowest substitutions. Yet 2-bromo-2-methylpropane reacts with water more than a million times faster than CH₃Br does, and its rate depends only on the alkyl halide: rate = <i>k</i>[RX], a <b>first-order</b> reaction. This is the <b>S<sub>N</sub>1 reaction</b> (substitution, nucleophilic, <b>unimolecular</b>).</p><p>The slowest step of a multistep reaction, the <b>rate-limiting step</b>, sets the overall rate. In an S<sub>N</sub>1 reaction that step is the spontaneous dissociation of the alkyl halide into a carbocation and the halide ion; water then traps the carbocation in a fast second step and loses a proton in a third (Figures 11.9 and 11.10). Water is not in the step whose rate is measured.</p><p>Because a carbocation is planar and achiral, the nucleophile can add to either face, and an enantiomerically pure substrate should give a racemic product (Figure 11.11). Most S<sub>N</sub>1 reactions give a racemate with a small (0–20%) excess of inversion: (<i>R</i>)-6-chloro-2,6-dimethyloctane and water give about 80% racemized and 20% inverted alcohol (60% <i>S</i>, 40% <i>R</i>). Saul Winstein explained why: at first the ions stay together as an <b>ion pair</b>, and the departing anion shields one face of the carbocation (Figure 11.12).</p>",
+    "plain": "<p><b>Rate = <i>k</i>[RX]</b>: only the substrate is in the slow step.</p><p><b>Steps:</b> (1) R–X → R⁺ + X⁻ (slow); (2) Nu adds (fast); (3) lose H⁺ if needed.</p><p><b>Stereo:</b> planar carbocation → mostly racemic, with a little extra inversion from ion pairs.</p>"
+   },
+   "examples": {
+    "sports": "A two-step play: first the defender falls (slow), then anyone can score (fast). The rate depends only on how fast the defender falls.",
+    "music": "A rest, then the next note: nothing happens until the first sound fades out.",
+    "food": "Waiting for a pot to boil: once it boils (the slow step), adding pasta is quick.",
+    "gaming": "A respawn timer: the slow part is waiting, not the action after.",
+    "health": "Enzymes that make terpenes such as geraniol run S<sub>N</sub>1 reactions (Section 11.6).",
+    "racing": "A pit stop's bottleneck is the wheel nut that sticks; everything after it is fast."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "sn1"
+    }
+   ],
+   "check": {
+    "q": "Doubling [H₂O] in the S<sub>N</sub>1 reaction of (CH₃)₃CBr:",
+    "options": [
+     {
+      "t": "doesn't change the rate",
+      "ok": true,
+      "fb": "Right. Water isn't in the rate-limiting step."
+     },
+     {
+      "t": "doubles the rate",
+      "ok": false,
+      "fb": "Not quite. That would be second order."
+     },
+     {
+      "t": "stops the reaction",
+      "ok": false,
+      "fb": "Not quite. No."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Substrate",
+   "title": "The substrate: carbocation stability",
+   "text": {
+    "book": "<p>By the Hammond postulate, anything that stabilizes the carbocation intermediate also stabilizes the transition state that leads to it, so the more stable the carbocation, the faster the S<sub>N</sub>1 reaction. Alkyl carbocations follow 3° > 2° > 1° > methyl. Allylic and benzylic carbocations are stabilized too, by resonance: an allylic cation has two resonance forms and a benzylic cation five, which spread the positive charge over the π system (Figure 11.13).</p><p>So a primary allylic or benzylic carbocation is about as stable as a secondary alkyl one, and a secondary allylic or benzylic carbocation about as stable as a tertiary alkyl one. S<sub>N</sub>1 reactivity follows the same order. Primary allylic and benzylic halides are also reactive in S<sub>N</sub>2 reactions: their C–X bonds are about 50 kJ/mol weaker than saturated ones (C–Cl: ethyl 338, allyl 289, benzyl 293 kJ/mol).</p>",
+    "plain": "<p><b>More stable carbocation → faster S<sub>N</sub>1.</b></p><p><b>Order:</b> 3° > 2° ≈ 1° allylic ≈ 1° benzylic > 1° > methyl.</p><p><b>Allylic and benzylic:</b> resonance spreads the + charge (2 and 5 forms).</p>"
+   },
+   "examples": {
+    "sports": "A team that shares the load (resonance) holds up better than one star alone.",
+    "music": "A chord spread over several strings sounds fuller than one string forced hard.",
+    "food": "Cinnamaldehyde and many spice molecules contain benzylic carbons next to aromatic rings.",
+    "gaming": "Spreading damage across a party keeps everyone alive: a positive charge spread over a π system.",
+    "health": "Allylic diphosphates are the starting point of steroid and terpene biosynthesis.",
+    "racing": "Three methyl groups are three wingmen holding the cation steady (tertiary)."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "cations",
+     "caption": "Computed: the energy to split R–Cl into R⁺ and Cl⁻ in water, for methyl, primary, secondary, tertiary, allyl and benzyl, with charge maps of the cations (Figure 11.13)."
+    }
+   ],
+   "check": {
+    "q": "Which reacts fastest by S<sub>N</sub>1?",
+    "options": [
+     {
+      "t": "(CH₃)₃CCl",
+      "ok": true,
+      "fb": "Right. Tertiary carbocation."
+     },
+     {
+      "t": "CH₃Cl",
+      "ok": false,
+      "fb": "Not quite. A methyl cation is the least stable."
+     },
+     {
+      "t": "CH₃CH₂Cl",
+      "ok": false,
+      "fb": "Not quite. Primary: slow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "LG, Nu, solvent",
+   "title": "Leaving group, nucleophile and solvent in S<sub>N</sub>1",
+   "text": {
+    "book": "<p><b>The leaving group</b> takes part in the rate-limiting step, so the order is the same as in S<sub>N</sub>2: H₂O > TsO⁻ ≈ I⁻ > Br⁻ > Cl⁻ > HO⁻. Under acidic conditions neutral water can be the leaving group: a tertiary alcohol and HBr or HCl give the tertiary alkyl halide, by protonation of –OH, loss of water to the carbocation, and addition of halide (Figure 11.14). It works well only for tertiary alcohols, which give the most stable carbocations.</p><p><b>The nucleophile</b> has no effect on the rate: it isn't in the slow step. 2-Methyl-2-propanol reacts with HCl, HBr and HI at the same rate, and neutral nucleophiles work as well as anions, so S<sub>N</sub>1 reactions often run under neutral or acidic conditions.</p><p><b>The solvent</b> matters a lot, but for a different reason than in S<sub>N</sub>2: polar solvents orient their dipoles around the developing carbocation (Figure 11.15) and lower the transition state. 2-Chloro-2-methylpropane reacts 100,000 times faster in water than in ethanol. So protic solvents <i>slow</i> S<sub>N</sub>2 (by stabilizing the nucleophile) but <i>speed</i> S<sub>N</sub>1 (by stabilizing the transition state).</p>",
+    "plain": "<p><b>Leaving group:</b> same order as S<sub>N</sub>2; water can leave after protonation (3° alcohol + HX).</p><p><b>Nucleophile:</b> no effect on the rate.</p><p><b>Solvent:</b> polar protic → much faster (water vs ethanol: 100,000×).</p>"
+   },
+   "examples": {
+    "sports": "Who scores after the defender falls doesn't change how fast he falls: the nucleophile doesn't matter.",
+    "music": "A supportive audience (polar solvent) makes the soloist's hard first note easier.",
+    "food": "Water dissolves salt because its dipoles surround each ion; the same dipoles steady a carbocation.",
+    "gaming": "Party buffs that protect the squishy character while it's exposed: solvation.",
+    "health": "Your cells keep the positive charge of reactive intermediates in check with nearby negative groups in enzymes.",
+    "racing": "A good pit crew (polar solvent) makes the slow wheel change faster; the driver's choice of next tire doesn't."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "alcohol"
+    }
+   ],
+   "check": {
+    "q": "Why does 2-methyl-2-propanol react with HCl, HBr and HI at the same rate?",
+    "options": [
+     {
+      "t": "the halide isn't in the rate-limiting step",
+      "ok": true,
+      "fb": "Right. Loss of water to the carbocation is slow."
+     },
+     {
+      "t": "all three acids are equally strong",
+      "ok": false,
+      "fb": "Not quite. Not the reason."
+     },
+     {
+      "t": "the alcohol reacts by S<sub>N</sub>2",
+      "ok": false,
+      "fb": "Not quite. It's tertiary."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Predict; biology",
+   "title": "Predicting the mechanism; biological substitution reactions",
+   "text": {
+    "book": "<p>To predict S<sub>N</sub>1 or S<sub>N</sub>2, look at the substrate, the leaving group, the nucleophile and the solvent (Worked Example 11.3). S<sub>N</sub>1 is favored by tertiary, allylic or benzylic substrates, good leaving groups, nonbasic nucleophiles and protic solvents; S<sub>N</sub>2 by primary substrates, good leaving groups, good nucleophiles and polar aprotic solvents. 1-Chloro-1-phenylpropane with acetate in aqueous acetic acid (secondary, benzylic, protic) goes S<sub>N</sub>1; (3-bromopropyl)benzene with methoxide in DMF (primary, aprotic) goes S<sub>N</sub>2.</p><p>Both mechanisms are common in living things. The substrate is usually an organodiphosphate, not a halide, and diphosphate (PPᵢ), helped by a Mg²⁺ ion, is the biological equivalent of a halide leaving group. Geraniol, the fragrance of roses, is made by two S<sub>N</sub>1 reactions from dimethylallyl diphosphate (Figure 11.16). Almost all biological methylations are S<sub>N</sub>2 reactions of <i>S</i>-adenosylmethionine (SAM), a sulfonium ion that is in effect the cell's CH₃Cl: norepinephrine's nitrogen attacks SAM's methyl group to make epinephrine (adrenaline) (Figure 11.17).</p>",
+    "plain": "<p><b>S<sub>N</sub>1:</b> 3°, allylic, benzylic; weak nucleophile; protic solvent.</p><p><b>S<sub>N</sub>2:</b> methyl, 1°; good nucleophile; polar aprotic solvent.</p><p><b>In cells:</b> diphosphate leaves (S<sub>N</sub>1 in terpene biosynthesis); SAM methylates (S<sub>N</sub>2), e.g., norepinephrine → adrenaline.</p>"
+   },
+   "examples": {
+    "sports": "Read the field before the play: who's open, who's guarding, which surface you're on.",
+    "music": "Pick the arrangement for the room: a solo for a quiet hall, a full band outdoors.",
+    "food": "Geraniol gives roses their smell; it's made by two S<sub>N</sub>1 reactions in the plant.",
+    "gaming": "Check the enemy type before you choose your attack.",
+    "health": "Adrenaline is made from norepinephrine by an S<sub>N</sub>2 methylation with SAM.",
+    "racing": "Choose tires for the conditions: the same car needs different setups on different tracks."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "sn1"
+    },
+    {
+     "type": "plan",
+     "id": "mech"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:sn1",
+      "plan:mech",
+      "sn1"
+     ],
+     "title": "Practice: S<sub>N</sub>1 or S<sub>N</sub>2?"
+    }
+   ],
+   "check": {
+    "q": "(3-Bromopropyl)benzene + NaOCH₃ in DMF reacts by:",
+    "options": [
+     {
+      "t": "S<sub>N</sub>2",
+      "ok": true,
+      "fb": "Right. Primary, good nucleophile, polar aprotic."
+     },
+     {
+      "t": "S<sub>N</sub>1",
+      "ok": false,
+      "fb": "Not quite. A primary carbocation is too unstable."
+     },
+     {
+      "t": "no reaction",
+      "ok": false,
+      "fb": "Not quite. It reacts."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "(CH₃)₃CBr + H₂O vs CH₃Br + H₂O: the tertiary bromide reacts:",
+   "options": [
+    "more than a million times faster",
+    "a million times slower",
+    "at the same rate",
+    "not at all"
+   ],
+   "a": 0,
+   "why": "Section 11.4.",
+   "part": "p1"
+  },
+  {
+   "q": "The S<sub>N</sub>1 rate law:",
+   "options": [
+    "rate = k[RX]",
+    "rate = k[RX][Nu]",
+    "rate = k[Nu]",
+    "rate = k[RX]²"
+   ],
+   "a": 0,
+   "why": "Section 11.4.",
+   "part": "p1"
+  },
+  {
+   "q": "The S<sub>N</sub>1 intermediate is:",
+   "options": [
+    "a carbocation",
+    "a carbanion",
+    "a radical",
+    "a pentacoordinate carbon"
+   ],
+   "a": 0,
+   "why": "Figure 11.9.",
+   "part": "p1"
+  },
+  {
+   "q": "(R)-6-Chloro-2,6-dimethyloctane + H₂O gives:",
+   "options": [
+    "60% S and 40% R alcohol",
+    "100% S",
+    "100% R",
+    "50% S and 50% R"
+   ],
+   "a": 0,
+   "why": "Section 11.4.",
+   "part": "p1"
+  },
+  {
+   "q": "A primary benzylic carbocation is about as stable as:",
+   "options": [
+    "a secondary alkyl carbocation",
+    "a methyl cation",
+    "a tertiary alkyl carbocation",
+    "a primary alkyl carbocation"
+   ],
+   "a": 0,
+   "why": "Section 11.5.",
+   "part": "p2"
+  },
+  {
+   "q": "Allylic and benzylic C–Cl bonds are weaker than saturated ones by about:",
+   "options": [
+    "50 kJ/mol",
+    "5 kJ/mol",
+    "200 kJ/mol",
+    "0 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 11.5.",
+   "part": "p2"
+  },
+  {
+   "q": "In the reaction of a tertiary alcohol with HBr, the leaving group is:",
+   "options": [
+    "water",
+    "hydroxide",
+    "bromide",
+    "a proton"
+   ],
+   "a": 0,
+   "why": "Figure 11.14.",
+   "part": "p3"
+  },
+  {
+   "q": "Going from ethanol to water, the S<sub>N</sub>1 reaction of 2-chloro-2-methylpropane speeds up:",
+   "options": [
+    "100,000 times",
+    "10 times",
+    "not at all",
+    "it slows down"
+   ],
+   "a": 0,
+   "why": "Section 11.5.",
+   "part": "p3"
+  },
+  {
+   "q": "In biological substitutions, the halide's role is played by:",
+   "options": [
+    "diphosphate",
+    "hydroxide",
+    "water",
+    "chloride"
+   ],
+   "a": 0,
+   "why": "Section 11.6.",
+   "part": "p4"
+  },
+  {
+   "q": "Norepinephrine + SAM → epinephrine is:",
+   "options": [
+    "an S<sub>N</sub>2 methylation",
+    "an S<sub>N</sub>1 reaction",
+    "an E2 reaction",
+    "an addition"
+   ],
+   "a": 0,
+   "why": "Figure 11.17.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "S<sub>N</sub>1",
+   "body": "Rate = k[RX]: {{first}} order.",
+   "say": "The nucleophile isn't in the slow step."
+  },
+  {
+   "title": "Slow step",
+   "body": "R–X → {{carbocation|R⁺}} + X⁻.",
+   "say": "Then fast addition."
+  },
+  {
+   "title": "Stereo",
+   "body": "Mostly {{racemic|racemization}}, some inversion.",
+   "say": "Ion pairs."
+  },
+  {
+   "title": "Substrate",
+   "body": "3° > 2° ≈ {{allylic}}, benzylic > 1°.",
+   "say": "Resonance."
+  },
+  {
+   "title": "Solvent",
+   "body": "{{Polar}} protic solvents speed S<sub>N</sub>1.",
+   "say": "Water 100,000× ethanol."
+  },
+  {
+   "title": "Biology",
+   "body": "Leaving group: {{diphosphate}}.",
+   "say": "SAM methylates by S<sub>N</sub>2."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "How can the slowest-looking substrate be the fastest?"
+  },
+  {
+   "who": "T",
+   "text": "Because it's not doing S<sub>N</sub>2 at all. Tert-butyl bromide just falls apart by itself into a tertiary carbocation and bromide. Water only shows up afterward."
+  },
+  {
+   "who": "S",
+   "text": "So that's why the rate doesn't care about the water?"
+  },
+  {
+   "who": "T",
+   "text": "Right. The slow step is the bond breaking. Once the carbocation is there, it grabs the first nucleophile it meets."
+  },
+  {
+   "who": "S",
+   "text": "And the product should be racemic, since the carbocation is flat?"
+  },
+  {
+   "who": "T",
+   "text": "Mostly. But the bromide hasn't drifted away yet when the water arrives, so it blocks one side a little. That gives a bit of extra inversion, like 60:40 instead of 50:50."
+  },
+  {
+   "who": "S",
+   "text": "Does this happen in living things?"
+  },
+  {
+   "who": "T",
+   "text": "All the time. Plants make geraniol by S<sub>N</sub>1 reactions where diphosphate is the leaving group. And when your body makes adrenaline, it uses an S<sub>N</sub>2 methylation with SAM."
+  }
+ ],
+ "mindmap": {
+  "label": "S<sub>N</sub>1",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Mechanism",
+    "part": "p1",
+    "children": [
+     {
+      "label": "first order",
+      "part": "p1"
+     },
+     {
+      "label": "carbocation",
+      "part": "p1"
+     },
+     {
+      "label": "ion pairs",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Substrate",
+    "part": "p2",
+    "children": [
+     {
+      "label": "3° > 2° > 1°",
+      "part": "p2"
+     },
+     {
+      "label": "allylic, benzylic",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Conditions",
+    "part": "p3",
+    "children": [
+     {
+      "label": "leaving group",
+      "part": "p3"
+     },
+     {
+      "label": "nucleophile: no effect",
+      "part": "p3"
+     },
+     {
+      "label": "polar solvent",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Predict & biology",
+    "part": "p4",
+    "children": [
+     {
+      "label": "S<sub>N</sub>1 or S<sub>N</sub>2?",
+      "part": "p4"
+     },
+     {
+      "label": "geraniol, SAM",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

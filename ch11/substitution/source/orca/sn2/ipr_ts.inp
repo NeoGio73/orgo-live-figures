@@ -1,0 +1,29 @@
+# Chapter 11, ipr_ts: B3LYP/6-31+G* transition state in the gas phase, then a water single point
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF TightOpt OptTS Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom
+  Calc_Hess true
+  Recalc_Hess 10
+  MaxIter 200
+end
+* xyz -1 1
+  Cl     0.023900    -0.000200     2.539900
+  C      0.001000    -0.025000     0.018200
+  C     -0.342800    -1.481500    -0.121900
+  C     -1.090200     0.997200    -0.135800
+  H      1.008500     0.280000     0.225000
+  H      0.540600    -2.110500     0.009600
+  H     -0.760400    -1.664700    -1.117700
+  H     -1.086500    -1.756100     0.633700
+  H     -0.705700     2.009900     0.005000
+  H     -1.523800     0.921000    -1.138600
+  H     -1.873000     0.811600     0.607300
+  Cl     0.947600     0.243700    -2.303700
+*
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile -1 1 ipr_ts.xyz

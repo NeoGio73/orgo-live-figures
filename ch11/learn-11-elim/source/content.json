@@ -1,0 +1,558 @@
+{
+ "title": "Elimination Reactions: Zaitsev's Rule, E2, E1 and E1cB",
+ "section": "11.7–11.12",
+ "chapter": "Chapter 11",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/11-7-elimination-reactions-zaitsevs-rule",
+ "figureUrl": "../substitution/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Zaitsev",
+   "title": "Elimination reactions: Zaitsev's rule",
+   "text": {
+    "book": "<p>A nucleophile that is also a base can do one of two things with an alkyl halide: substitute at carbon, or remove a neighboring hydrogen so that HX is lost and an alkene forms, an <b>elimination</b>. Eliminations are harder to predict: an unsymmetrical halide usually gives a mixture of alkenes. <b>Zaitsev's rule</b> (1875) says that base-induced eliminations generally give the more stable, more highly substituted alkene: 2-bromobutane and sodium ethoxide give 81% 2-butene and 19% 1-butene; 2-bromo-2-methylbutane gives 70% 2-methyl-2-butene and 30% 2-methyl-1-butene.</p><p>Three mechanisms differ in the timing of the C–H and C–X bond breaking. In <b>E1</b> the C–X bond breaks first, giving a carbocation; in <b>E2</b> both break at once, in one step; in <b>E1cB</b> the C–H bond breaks first, giving a carbanion (the conjugate base). To predict the product, find every hydrogen on a carbon next to the leaving group, remove HX each possible way, and pick the most substituted alkene: 1-chloro-1-methylcyclohexane and KOH give mainly 1-methylcyclohexene (Worked Example 11.4).</p>",
+    "plain": "<p><b>Elimination:</b> lose HX → alkene.</p><p><b>Zaitsev:</b> the more substituted alkene wins (81:19; 70:30).</p><p><b>Timing:</b> E1 (C–X first, carbocation), E2 (both at once), E1cB (C–H first, carbanion).</p>"
+   },
+   "examples": {
+    "sports": "Given two passing lanes, the play goes to the one with more support (more substituents).",
+    "music": "A chord resolves to the most stable note: the more substituted alkene.",
+    "food": "Many fragrant terpenes are trisubstituted alkenes, the kind Zaitsev's rule favors.",
+    "gaming": "Two exits from the room: most players take the one that leads to the safer spot.",
+    "health": "Elimination steps in metabolism make the double bonds of fatty acids (Section 11.11).",
+    "racing": "The more stable line through a corner is the one most drivers take."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "zaitsev",
+     "caption": "Computed: the relative energies of the alkenes that Zaitsev's rule compares, beside the textbook's product percentages."
+    }
+   ],
+   "check": {
+    "q": "2-Bromobutane + NaOEt gives mostly:",
+    "options": [
+     {
+      "t": "2-butene",
+      "ok": true,
+      "fb": "Right. More substituted: 81%."
+     },
+     {
+      "t": "1-butene",
+      "ok": false,
+      "fb": "Not quite. Only 19%."
+     },
+     {
+      "t": "butane",
+      "ok": false,
+      "fb": "Not quite. That's not an elimination product."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "E2",
+   "title": "The E2 reaction and the deuterium isotope effect",
+   "text": {
+    "book": "<p>The <b>E2 reaction</b> (elimination, bimolecular) happens when an alkyl halide meets a strong base such as hydroxide or an alkoxide. Like S<sub>N</sub>2 it is one step with no intermediate: as the base pulls off a hydrogen from a carbon next to the leaving group, the C–H bond breaks, the C=C bond forms, and the leaving group departs with the C–X electron pair (Figure 11.18). The rate law is rate = <i>k</i>[RX][Base].</p><p>The <b>deuterium isotope effect</b> is a second piece of evidence. A C–H bond is weaker than a C–D bond by about 5 kJ/mol, so C–H bonds break faster. Base-induced elimination of HBr from 1-bromo-2-phenylethane is 7.11 times faster than elimination of DBr from 1-bromo-2,2-dideuterio-2-phenylethane: the C–H bond must be breaking in the rate-limiting step, as E2 says.</p><p>Third, E2 reactions need <b>periplanar</b> geometry, with H, both carbons and the leaving group in one plane, and almost always the <b>anti periplanar</b> (staggered) arrangement, with H and X on opposite sides, rather than syn periplanar (eclipsed). Then the C–H and C–X σ orbitals can overlap as they turn into the p orbitals of the new π bond (Figure 11.19). It's the elimination version of the S<sub>N</sub>2 backside attack: an electron pair from a neighboring C–H bond pushes out the leaving group on the opposite side.</p>",
+    "plain": "<p><b>E2:</b> one step; base removes H as X leaves; rate = <i>k</i>[RX][Base].</p><p><b>Isotope effect:</b> C–H breaks 7.11× faster than C–D: the C–H bond breaks in the slow step.</p><p><b>Geometry:</b> anti periplanar (H and X opposite, in one plane).</p>"
+   },
+   "examples": {
+    "sports": "A give-and-go in one motion: the pass, the cut and the shot happen together.",
+    "music": "Two notes resolving at the same instant into one chord.",
+    "food": "Heavy water (D₂O) tastes almost the same, but reactions that break O–D or C–D bonds run slower.",
+    "gaming": "A combo that only lands when both characters line up on opposite sides.",
+    "health": "Deuterated drugs (such as deutetrabenazine) use the isotope effect to slow their breakdown in the body.",
+    "racing": "A slipstream pass only works when the cars are lined up, nose to tail."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "e2"
+    },
+    {
+     "type": "figure",
+     "url": "../paths/index.html",
+     "param": "path",
+     "view": "e2",
+     "caption": "Computed, Figures 11.18 and 11.19: the E2 path of ethoxide + 2-bromopropane in ethanol, from the author's Computed Mechanism Animations project. H and Br are anti periplanar."
+    },
+    {
+     "type": "figure",
+     "view": "kie",
+     "caption": "Computed: the C–H and C–D stretching frequencies of 1-bromo-2-phenylethane, and the isotope effect they predict."
+    }
+   ],
+   "check": {
+    "q": "A deuterium isotope effect of 7.11 shows that in E2:",
+    "options": [
+     {
+      "t": "the C–H bond breaks in the rate-limiting step",
+      "ok": true,
+      "fb": "Right. Breaking C–D is slower."
+     },
+     {
+      "t": "a carbocation forms first",
+      "ok": false,
+      "fb": "Not quite. That's E1, which shows no isotope effect."
+     },
+     {
+      "t": "the base is not involved",
+      "ok": false,
+      "fb": "Not quite. Rate = k[RX][Base]."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Stereo",
+   "title": "E2 stereochemistry and cyclohexane rings",
+   "text": {
+    "book": "<p>The anti periplanar requirement controls the stereochemistry of the alkene. <i>meso</i>-1,2-Dibromo-1,2-diphenylethane gives only (<i>E</i>)-1-bromo-1,2-diphenylethylene; the <i>Z</i> alkene would need syn periplanar geometry. Worked Example 11.5: line up H and Br anti in (1<i>S</i>,2<i>S</i>)-1,2-dibromo-1,2-diphenylethane, remove them, and keep everything else in place: the product is the <i>Z</i> alkene.</p><p>In a cyclohexane ring, anti periplanar means <b>trans-diaxial</b>: the H and the leaving group must both be axial (Figure 11.20). If either is equatorial, E2 can't happen, and this overrides Zaitsev's rule. Neomenthyl chloride reacts with ethoxide 200 times faster than menthyl chloride. In neomenthyl chloride's stable chair, the methyl and isopropyl groups are equatorial and the chlorine is axial: perfect for E2, and it gives the Zaitsev product, 1-menthene. In menthyl chloride all three groups are equatorial; it must ring-flip to the high-energy chair with all three axial, and then only one hydrogen is trans-diaxial to the chlorine, so it gives the non-Zaitsev product, 2-menthene (Figure 11.21).</p>",
+    "plain": "<p><b>Anti periplanar → specific alkene:</b> <i>meso</i> dibromide → <i>E</i>; (1<i>S</i>,2<i>S</i>) → <i>Z</i>.</p><p><b>Cyclohexane:</b> H and X both axial (trans-diaxial).</p><p><b>Menthyl vs neomenthyl:</b> 200× slower for menthyl (it must flip to an all-axial chair) and the non-Zaitsev product.</p>"
+   },
+   "examples": {
+    "sports": "A play that only works from one formation: the team must shift into it first, and that costs time.",
+    "music": "A chord shape that only fits in one hand position: you have to move up the neck first.",
+    "food": "Menthol, the cooling molecule in mint, is the alcohol behind menthyl chloride.",
+    "gaming": "An attack that needs both characters lined up on the axis: from equatorial positions it misses.",
+    "health": "Menthol's cooling effect comes from a receptor that recognizes its exact 3D shape.",
+    "racing": "A car that must turn around before it can take the exit: slower, and it ends up on a different road."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "chairs",
+     "caption": "Computed, Figures 11.20 and 11.21: the chairs of menthyl and neomenthyl chlorides, with the chlorine axial or equatorial, and what the ring flip costs."
+    }
+   ],
+   "check": {
+    "q": "For E2 in a cyclohexane, the H and the leaving group must be:",
+    "options": [
+     {
+      "t": "trans-diaxial",
+      "ok": true,
+      "fb": "Right. Only then are they anti periplanar."
+     },
+     {
+      "t": "both equatorial",
+      "ok": false,
+      "fb": "Not quite. Equatorial bonds aren't anti to each other across the ring."
+     },
+     {
+      "t": "cis",
+      "ok": false,
+      "fb": "Not quite. Cis groups can't be anti."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "E1, E1cB",
+   "title": "The E1 and E1cB reactions; biological eliminations",
+   "text": {
+    "book": "<p>The <b>E1 reaction</b> is the elimination partner of S<sub>N</sub>1: the same slow dissociation to a carbocation, then loss of H⁺ from the neighboring carbon (Figure 11.22). E1 and S<sub>N</sub>1 usually happen together with a nonbasic nucleophile in a protic solvent: 2-chloro-2-methylpropane in 80% aqueous ethanol at 65 °C gives 64% 2-methyl-2-propanol (S<sub>N</sub>1) and 36% 2-methylpropene (E1). E1 reactions are first order, show no deuterium isotope effect (the C–H bond breaks after the slow step), and have no geometric requirement, so they give the Zaitsev product: menthyl chloride under E1 conditions gives 68% 3-menthene and 32% 2-menthene, but under E2 conditions only 2-menthene (Figure 11.23).</p><p>The <b>E1cB reaction</b> goes the other way round: base removes a proton first, in the slow step, giving a carbanion that then expels the leaving group. It's common when the leaving group is poor, such as –OH, and sits two carbons from a carbonyl group (HO–C–C–C=O), because the carbonyl makes the α hydrogen acidic and stabilizes the anion by resonance. Living things use all three eliminations, but especially E1cB: in fatty-acid biosynthesis a 3-hydroxybutyryl thioester loses water to give the crotonyl thioester, with a histidine in the enzyme as the base.</p>",
+    "plain": "<p><b>E1:</b> carbocation first; first order; no isotope effect; Zaitsev product; competes with S<sub>N</sub>1 (64:36).</p><p><b>E1cB:</b> carbanion first; poor leaving group (–OH) two carbons from C=O.</p><p><b>Biology:</b> mostly E1cB, e.g., 3-hydroxybutyryl thioester → crotonyl thioester.</p>"
+   },
+   "examples": {
+    "sports": "E1: the defender falls first, then the striker chooses the best shot (Zaitsev).",
+    "music": "E1cB: the bass note drops first, then the melody follows.",
+    "food": "Making fats and oils in cells uses E1cB dehydrations at every two-carbon cycle.",
+    "gaming": "E1 and S<sub>N</sub>1 share the same loading screen (the carbocation), then branch.",
+    "health": "Fatty-acid synthase uses an E1cB step with a histidine base.",
+    "racing": "E1cB is a pit stop where the crew loosens one side first, then the wheel comes off."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "e1"
+    }
+   ],
+   "check": {
+    "q": "E1 reactions show no deuterium isotope effect because:",
+    "options": [
+     {
+      "t": "the C–H bond breaks after the rate-limiting step",
+      "ok": true,
+      "fb": "Right. The slow step is the C–X dissociation."
+     },
+     {
+      "t": "there is no C–H bond",
+      "ok": false,
+      "fb": "Not quite. There is."
+     },
+     {
+      "t": "they are second order",
+      "ok": false,
+      "fb": "Not quite. They're first order."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Which one?",
+   "title": "A summary of reactivity: S<sub>N</sub>1, S<sub>N</sub>2, E1, E1cB and E2",
+   "text": {
+    "book": "<p>There are no rigid rules, but there are trends. <b>Primary alkyl halides</b>: S<sub>N</sub>2 with a good nucleophile; E2 with a strong, sterically hindered base; E1cB if the leaving group is two carbons from a carbonyl. <b>Secondary alkyl halides</b>: S<sub>N</sub>2 with a weakly basic nucleophile in a polar aprotic solvent; E2 with a strong base; E1cB two carbons from a carbonyl; secondary allylic and benzylic halides can also do S<sub>N</sub>1 and E1 with a weakly basic nucleophile in a protic solvent. <b>Tertiary alkyl halides</b>: E2 with a base; S<sub>N</sub>1 and E1 together under neutral conditions, such as pure ethanol or water; E1cB two carbons from a carbonyl.</p><p>Worked Example 11.6: chlorocyclopentane with sodium methoxide in methanol (secondary, strong base, protic) gives cyclopentene by E2; (1-bromoethyl)benzene in aqueous formic acid (secondary benzylic, protic, no strong base) gives the formate by S<sub>N</sub>1, with some styrene by E1.</p>",
+    "plain": "<p><b>1°:</b> S<sub>N</sub>2 (good Nu); E2 (strong hindered base).</p><p><b>2°:</b> E2 (strong base); S<sub>N</sub>2 (weak base, aprotic); S<sub>N</sub>1/E1 if allylic or benzylic, protic.</p><p><b>3°:</b> E2 (base); S<sub>N</sub>1 + E1 (neutral).</p><p><b>Any:</b> E1cB if X is two carbons from C=O.</p>"
+   },
+   "examples": {
+    "sports": "A playbook: read the defense (substrate), your player (nucleophile or base), and the field (solvent).",
+    "music": "Five arrangements of the same tune: the venue decides which one you play.",
+    "food": "The same ingredients make different dishes depending on heat and pan: conditions decide the product.",
+    "gaming": "A decision tree for every enemy type: check type, then choose the move.",
+    "health": "Drug chemists choose conditions to get substitution without elimination, or the reverse.",
+    "racing": "The same car takes different lines on different tracks: conditions decide."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "elim"
+    },
+    {
+     "type": "plan",
+     "id": "which"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:elim",
+      "plan:which",
+      "elim"
+     ],
+     "title": "Practice: which reaction?"
+    }
+   ],
+   "check": {
+    "q": "A tertiary alkyl halide in pure ethanol, with no base, gives:",
+    "options": [
+     {
+      "t": "S<sub>N</sub>1 and E1 products together",
+      "ok": true,
+      "fb": "Right. Neutral conditions, carbocation."
+     },
+     {
+      "t": "only E2",
+      "ok": false,
+      "fb": "Not quite. E2 needs a base."
+     },
+     {
+      "t": "S<sub>N</sub>2",
+      "ok": false,
+      "fb": "Not quite. Tertiary: no backside attack."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "2-Bromo-2-methylbutane + NaOEt gives 2-methyl-2-butene in:",
+   "options": [
+    "70%",
+    "30%",
+    "81%",
+    "100%"
+   ],
+   "a": 0,
+   "why": "Section 11.7.",
+   "part": "p1"
+  },
+  {
+   "q": "In the E1cB reaction, the first bond to break is:",
+   "options": [
+    "C–H",
+    "C–X",
+    "both at once",
+    "C=C"
+   ],
+   "a": 0,
+   "why": "Section 11.7.",
+   "part": "p1"
+  },
+  {
+   "q": "The E2 rate law:",
+   "options": [
+    "rate = k[RX][Base]",
+    "rate = k[RX]",
+    "rate = k[Base]",
+    "rate = k"
+   ],
+   "a": 0,
+   "why": "Section 11.8.",
+   "part": "p2"
+  },
+  {
+   "q": "A C–H bond is weaker than a C–D bond by about:",
+   "options": [
+    "5 kJ/mol",
+    "50 kJ/mol",
+    "0.5 kJ/mol",
+    "500 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 11.8.",
+   "part": "p2"
+  },
+  {
+   "q": "E2 eliminations prefer:",
+   "options": [
+    "anti periplanar geometry",
+    "syn periplanar geometry",
+    "90° geometry",
+    "no particular geometry"
+   ],
+   "a": 0,
+   "why": "Figure 11.19.",
+   "part": "p2"
+  },
+  {
+   "q": "meso-1,2-Dibromo-1,2-diphenylethane + KOH gives:",
+   "options": [
+    "the E alkene only",
+    "the Z alkene only",
+    "both",
+    "no alkene"
+   ],
+   "a": 0,
+   "why": "Section 11.8.",
+   "part": "p3"
+  },
+  {
+   "q": "Menthyl chloride + NaOEt gives:",
+   "options": [
+    "2-menthene",
+    "1-menthene",
+    "3-menthene",
+    "no alkene"
+   ],
+   "a": 0,
+   "why": "Figure 11.21.",
+   "part": "p3"
+  },
+  {
+   "q": "2-Chloro-2-methylpropane in 80% aqueous ethanol at 65 °C gives the alkene in:",
+   "options": [
+    "36%",
+    "64%",
+    "100%",
+    "0%"
+   ],
+   "a": 0,
+   "why": "Section 11.10.",
+   "part": "p4"
+  },
+  {
+   "q": "Menthyl chloride under E1 conditions gives mostly:",
+   "options": [
+    "3-menthene (68%)",
+    "2-menthene (100%)",
+    "1-menthene",
+    "menthol"
+   ],
+   "a": 0,
+   "why": "Figure 11.23.",
+   "part": "p4"
+  },
+  {
+   "q": "A primary alkyl halide with a strong, hindered base gives mainly:",
+   "options": [
+    "E2",
+    "S<sub>N</sub>1",
+    "E1",
+    "S<sub>N</sub>2"
+   ],
+   "a": 0,
+   "why": "Section 11.12.",
+   "part": "p5"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Zaitsev",
+   "body": "The more {{substituted}} alkene wins.",
+   "say": "81:19 and 70:30."
+  },
+  {
+   "title": "E2",
+   "body": "One step; rate = k[RX][{{Base}}].",
+   "say": "Like S<sub>N</sub>2."
+  },
+  {
+   "title": "Isotope effect",
+   "body": "C–H breaks {{7.11}} times faster than C–D.",
+   "say": "C–H breaks in the slow step."
+  },
+  {
+   "title": "Geometry",
+   "body": "H and X anti {{periplanar}}.",
+   "say": "Trans-diaxial in rings."
+  },
+  {
+   "title": "E1",
+   "body": "{{Carbocation}} first; no isotope effect.",
+   "say": "Zaitsev product."
+  },
+  {
+   "title": "E1cB",
+   "body": "{{Carbanion|anion}} first; –OH next to C=O.",
+   "say": "Common in cells."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "How do I know if I'll get substitution or elimination?"
+  },
+  {
+   "who": "T",
+   "text": "Look at the substrate and the reagent. A strong base with a secondary or tertiary halide will usually pull off a proton: E2. A good nucleophile that isn't very basic, on a primary carbon, substitutes: S<sub>N</sub>2."
+  },
+  {
+   "who": "S",
+   "text": "And Zaitsev's rule picks which alkene?"
+  },
+  {
+   "who": "T",
+   "text": "The more substituted one, usually. More alkyl groups on the double bond make it more stable. 2-Bromobutane gives 81% 2-butene."
+  },
+  {
+   "who": "S",
+   "text": "But menthyl chloride breaks that rule."
+  },
+  {
+   "who": "T",
+   "text": "Because E2 needs the H and the Cl anti periplanar, which in a chair means both axial. Menthyl chloride has to flip into a chair with everything axial, and then only one hydrogen lines up. So it's 200 times slower, and you get the less substituted alkene."
+  },
+  {
+   "who": "S",
+   "text": "How do we know the C–H bond breaks in the slow step?"
+  },
+  {
+   "who": "T",
+   "text": "Swap the H for D. The C–D compound reacts 7.11 times slower. If the C–H bond weren't breaking in the slow step, as in E1, you'd see no difference."
+  }
+ ],
+ "mindmap": {
+  "label": "Eliminations",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Zaitsev",
+    "part": "p1",
+    "children": [
+     {
+      "label": "more substituted",
+      "part": "p1"
+     },
+     {
+      "label": "E1, E2, E1cB timing",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "E2",
+    "part": "p2",
+    "children": [
+     {
+      "label": "one step",
+      "part": "p2"
+     },
+     {
+      "label": "isotope effect",
+      "part": "p2"
+     },
+     {
+      "label": "anti periplanar",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Stereo",
+    "part": "p3",
+    "children": [
+     {
+      "label": "E/Z from anti",
+      "part": "p3"
+     },
+     {
+      "label": "trans-diaxial",
+      "part": "p3"
+     },
+     {
+      "label": "menthyl chlorides",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "E1, E1cB",
+    "part": "p4",
+    "children": [
+     {
+      "label": "carbocation",
+      "part": "p4"
+     },
+     {
+      "label": "carbanion",
+      "part": "p4"
+     },
+     {
+      "label": "biology",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "Which one?",
+    "part": "p5",
+    "children": [
+     {
+      "label": "1°, 2°, 3°",
+      "part": "p5"
+     },
+     {
+      "label": "conditions",
+      "part": "p5"
+     }
+    ]
+   }
+  ]
+ }
+}

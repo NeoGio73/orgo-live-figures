@@ -1,0 +1,24 @@
+{
+"key": "Cl-",
+"smiles": "[Cl-]",
+"charge": -1,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -460.2720028451122,
+"energy_water_hartree": -460.3836331188784,
+"atoms": [
+{
+"el": "Cl",
+"xyz": [
+0.0,
+0.0,
+0.0
+]
+}
+],
+"bonds": [],
+"iao_charges": [
+-1.0
+],
+"name": "chloride ion",
+"seconds": 3
+}

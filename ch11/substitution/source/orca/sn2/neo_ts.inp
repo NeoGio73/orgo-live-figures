@@ -1,0 +1,35 @@
+# Chapter 11, neo_ts: B3LYP/6-31+G* transition state in the gas phase, then a water single point
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF TightOpt OptTS Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom
+  Calc_Hess true
+  Recalc_Hess 10
+  MaxIter 200
+end
+* xyz -1 1
+  Cl    -0.012900    -0.053000     2.623400
+  C     -0.046800     0.002100     0.121600
+  C      0.893500    -1.140800    -0.250100
+  C      0.340700    -2.471300     0.309900
+  C      1.037800    -1.302900    -1.786700
+  C      2.301900    -0.862400     0.323200
+  H     -1.096900    -0.170800     0.272000
+  H      0.326300     0.998000     0.277200
+  H      0.260700    -2.432600     1.399200
+  H      1.003100    -3.300600     0.025000
+  H     -0.655000    -2.679300    -0.103700
+  H      0.076200    -1.512900    -2.260800
+  H      1.434800    -0.397100    -2.250800
+  H      1.726100    -2.139100    -1.979400
+  H      2.271200    -0.784500     1.412900
+  H      2.988200    -1.671600     0.037300
+  H      2.703200     0.076700    -0.080200
+  Cl    -0.945000     1.102200    -1.939000
+*
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile -1 1 neo_ts.xyz
