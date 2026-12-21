@@ -452,6 +452,34 @@
      "title": "Amines and heterocycles, computed"
     }
    ]
+  },
+  {
+   "n": 25,
+   "title": "Biomolecules: Carbohydrates",
+   "short": "Carbohydrates",
+   "pages": [
+    {
+     "path": "ch25/learn-25-stereo",
+     "sections": "25.1–25.4",
+     "title": "Classification and Stereochemistry of Carbohydrates"
+    },
+    {
+     "path": "ch25/learn-25-rings",
+     "sections": "25.5–25.6",
+     "title": "Cyclic Structures and Reactions of Monosaccharides"
+    },
+    {
+     "path": "ch25/learn-25-di",
+     "sections": "25.7–25.10",
+     "title": "Essential Monosaccharides, Disaccharides and Polysaccharides"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch25/sugars",
+     "title": "Carbohydrates, computed"
+    }
+   ]
   }
  ]
 }

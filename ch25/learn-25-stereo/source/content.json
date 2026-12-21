@@ -1,0 +1,494 @@
+{
+ "title": "Classification and Stereochemistry of Carbohydrates",
+ "section": "25.1–25.4",
+ "chapter": "Chapter 25",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/25-1-classification-of-carbohydrates",
+ "figureUrl": "../sugars/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Classification",
+   "title": "Classifying carbohydrates",
+   "text": {
+    "book": "<p>Carbohydrates are either simple or complex. <b>Simple sugars</b>, or <b>monosaccharides</b>, such as glucose and fructose, can't be broken into smaller sugars by hydrolysis. <b>Complex carbohydrates</b> are two or more simple sugars joined by acetal links (Section 19.10): sucrose, table sugar, is one glucose joined to one fructose, and cellulose is several thousand glucose units joined together. Enzymes hydrolyze complex carbohydrates back into their monosaccharides; sucrose gives glucose and fructose, and cellulose gives about three thousand glucose units.</p><p>Monosaccharides are named with the ending <i>-ose</i>. The prefix <i>aldo-</i> or <i>keto-</i> says whether the sugar has an aldehyde or a ketone carbonyl group, so every monosaccharide is an <b>aldose</b> or a <b>ketose</b>, and a number prefix (<i>tri-</i>, <i>tetr-</i>, <i>pent-</i>, <i>hex-</i>) gives the number of carbons. Glucose is an aldohexose, fructose a ketohexose, ribose an aldopentose and sedoheptulose a ketoheptose. Most of the common simple sugars are pentoses or hexoses.</p>",
+    "plain": "<p><b>Simple sugars</b> (monosaccharides) can't be split by hydrolysis. <b>Complex carbohydrates</b> are simple sugars joined by acetal links: sucrose = glucose + fructose; cellulose = thousands of glucoses.</p><p><b>Naming:</b> <i>aldo-</i> or <i>keto-</i> (which carbonyl) + number of carbons + <i>-ose</i>. Glucose = aldohexose, fructose = ketohexose, ribose = aldopentose.</p>"
+   },
+   "examples": {
+    "sports": "A sports drink lists glucose and sucrose: the glucose is a monosaccharide your body can use as is, and the sucrose is a disaccharide your digestion splits into glucose and fructose.",
+    "music": "A monosaccharide is a single note; sucrose is a two-note chord, and cellulose is a song of thousands of identical notes.",
+    "food": "Table sugar is sucrose, a glucose and a fructose joined together. Cotton, leaves and grass are mostly cellulose, the same glucose joined thousands of times.",
+    "gaming": "Name the class like a character build: aldo or keto (the weapon), then the number of carbons (the level), then <i>-ose</i>.",
+    "health": "Blood sugar means glucose, an aldohexose; the body breaks starch and sucrose down to glucose before using them.",
+    "racing": "An aldohexose is a six-cylinder engine with the aldehyde up front; a ketohexose has the same six carbons but the carbonyl one position back."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "classify"
+    }
+   ],
+   "check": {
+    "q": "Fructose is classified as a:",
+    "options": [
+     {
+      "t": "ketohexose",
+      "ok": true,
+      "fb": "Right. A ketone carbonyl and six carbons."
+     },
+     {
+      "t": "aldohexose",
+      "ok": false,
+      "fb": "Not quite. Fructose's carbonyl is a ketone, at C2."
+     },
+     {
+      "t": "ketopentose",
+      "ok": false,
+      "fb": "Not quite. Fructose has six carbons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Fischer projections",
+   "title": "Representing carbohydrate stereochemistry: Fischer projections",
+   "text": {
+    "book": "<p>Most carbohydrates have several chirality centers, so chemists long ago needed a quick way to draw them. In 1891, Emil Fischer suggested projecting a tetrahedral carbon onto a flat page. In a <b>Fischer projection</b>, a chirality center is drawn as two crossed lines: the horizontal bonds come out of the page toward the viewer, and the vertical bonds go back into it (Figure 25.2, (<i>R</i>)-glyceraldehyde, the simplest monosaccharide).</p><p>Because a molecule can be drawn many ways, two projections must be compared carefully. Only two motions keep the meaning: rotating the projection 180° on the page, and holding one group still while rotating the other three. A 90° rotation is <i>not</i> allowed; it exchanges the bonds that point in with those that point out, so it turns (<i>R</i>)-glyceraldehyde into the <i>S</i> enantiomer.</p><p>To assign <i>R</i> or <i>S</i>, rank the four groups by the Cahn–Ingold–Prelog rules (Section 5.5), use an allowed motion to put the lowest-ranked group (usually H) at the top, where it points away, and then read the direction 1 → 2 → 3. In Worked Example 25.1, L-alanine comes out <i>S</i>. Sugars with several chirality centers are drawn as stacked crosses with the carbonyl carbon at or near the top; glucose has four. This flattened drawing doesn't show the molecule's true shape, which curls around like a bracelet.</p>",
+    "plain": "<p><b>The cross:</b> horizontal bonds come toward you, vertical bonds go away.</p><p><b>Allowed moves:</b> rotate 180°; hold one group and turn the other three. <b>Not allowed:</b> rotate 90° (that draws the enantiomer).</p><p><b>R or S:</b> rank, move H to the top with an allowed move, read 1 → 2 → 3. L-Alanine is <i>S</i>.</p><p><b>Sugars:</b> stack the crosses, carbonyl at the top.</p>"
+   },
+   "examples": {
+    "sports": "A Fischer projection is a team photo with a rule: the players on the sides lean toward the camera and those top and bottom lean back. Turn the photo 90° and you've switched who leans which way.",
+    "music": "Flip a score upside down (180°) and a careful reader can still play it; turn it sideways (90°) and you get a different piece.",
+    "food": "Glucose drawn as a Fischer projection looks like a kebab: four chirality centers stacked on one skewer, each with an H and an OH sticking out to the sides.",
+    "gaming": "Rotating three groups while holding one still is like spinning a character around its own axis: same character, new pose. A 90° turn of the projection is a mirror-world copy.",
+    "health": "Many drugs have chirality centers; Fischer projections were invented for sugars but work for any of them, such as alanine.",
+    "racing": "Read the steering wheel the right way up: with H at the top, clockwise 1 → 2 → 3 is <i>R</i>."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "rules"
+    }
+   ],
+   "check": {
+    "q": "Rotating a Fischer projection of (R)-glyceraldehyde by 90° on the page gives a drawing of:",
+    "options": [
+     {
+      "t": "(S)-glyceraldehyde",
+      "ok": true,
+      "fb": "Right. A 90° turn swaps the in and out bonds."
+     },
+     {
+      "t": "(R)-glyceraldehyde",
+      "ok": false,
+      "fb": "Not quite. That's true for 180°, not 90°."
+     },
+     {
+      "t": "a diastereomer",
+      "ok": false,
+      "fb": "Not quite. Glyceraldehyde has one chirality center; its stereoisomer is the enantiomer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "D and L",
+   "title": "D,L sugars",
+   "text": {
+    "book": "<p>Glyceraldehyde has one chirality center and two enantiomers, but only the dextrorotatory one, which has the <i>R</i> configuration, occurs naturally. For historical reasons (<i>R</i>)-(+)-glyceraldehyde is called D-glyceraldehyde, and its enantiomer, (<i>S</i>)-(–)-glyceraldehyde, is L-glyceraldehyde.</p><p>Glucose, fructose and most other natural monosaccharides have the same <i>R</i> configuration as D-glyceraldehyde at the chirality center farthest from the carbonyl group. In a Fischer projection that –OH points to the right, and these are the <b>D sugars</b> (Figure 25.3). The <b>L sugars</b> have the bottom –OH on the left; an L sugar is the mirror image of the corresponding D sugar and differs from it at <i>every</i> chirality center, as L-glucose, which doesn't occur in nature, differs from D-glucose.</p><p>Two cautions. The D,L label says nothing about the direction a sugar rotates light; a D sugar can be dextrorotatory or levorotatory. And it describes only the lowest chirality center, nothing about the others.</p>",
+    "plain": "<p><b>D-Glyceraldehyde</b> = (<i>R</i>)-(+). <b>L</b> = (<i>S</i>)-(–).</p><p><b>D sugar:</b> the –OH on the chirality center farthest from C=O points <b>right</b>. Most natural sugars are D.</p><p><b>L sugar:</b> that –OH points left; the L sugar is the mirror image, different at every center.</p><p><b>Careful:</b> D/L ≠ the sign of rotation, and it says nothing about the other centers.</p>"
+   },
+   "examples": {
+    "sports": "D or L is decided by one player only, the last one in the lineup: where the bottom –OH stands.",
+    "music": "D and L are like a piece and its mirror-image transcription: every note's direction is reversed, not just the last one.",
+    "food": "The glucose and fructose in fruit and honey are D sugars. L-Glucose tastes sweet too but isn't found in nature.",
+    "gaming": "An L sugar is the mirror-world version of a D sugar: every stereocenter is flipped, not just the boss at the bottom.",
+    "health": "Your enzymes are built for D sugars; the L forms mostly aren't recognized, which is why L-glucose isn't a normal food.",
+    "racing": "D and L are left- and right-hand-drive versions of the same car: every control is mirrored."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "dl"
+    }
+   ],
+   "check": {
+    "q": "L-Glucose and D-glucose differ in configuration at:",
+    "options": [
+     {
+      "t": "every chirality center",
+      "ok": true,
+      "fb": "Right. They are enantiomers."
+     },
+     {
+      "t": "only C5",
+      "ok": false,
+      "fb": "Not quite. D/L is named from C5, but the enantiomer differs everywhere."
+     },
+     {
+      "t": "only C2",
+      "ok": false,
+      "fb": "Not quite. They are mirror images, not epimers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "The aldoses",
+   "title": "Configurations of the aldoses",
+   "text": {
+    "book": "<p>Aldotetroses have two chirality centers, so there are 2<sup>2</sup> = 4 of them: one D,L pair called <b>erythrose</b> and one called <b>threose</b>. Aldopentoses have three centers and 2<sup>3</sup> = 8 stereoisomers, four D,L pairs: <b>ribose, arabinose, xylose</b> and <b>lyxose</b>. All but lyxose are widespread: D-ribose is part of RNA, L-arabinose is found in many plants, and D-xylose in wood. Aldohexoses have four centers and 2<sup>4</sup> = 16 stereoisomers, eight D,L pairs: <b>allose, altrose, glucose, mannose, gulose, idose, galactose</b> and <b>talose</b>. Only D-glucose, from starch and cellulose, and D-galactose, from gums and fruit pectins, are widely distributed; D-mannose and D-talose occur in smaller amounts.</p><p>Figure 25.4 builds the D series from D-glyceraldehyde by inserting a new chirality center just below the aldehyde carbon, so each D-aldotetrose gives two D-aldopentoses and each of those two D-aldohexoses. Louis Fieser's procedure draws the eight D-aldohexoses from memory: put the C5 –OH right in all eight; at C4 alternate four right, four left; at C3 two right, two left; at C2 right, left, right, left. Name them with \"All altruists gladly make gum in gallon tanks.\" The four D-aldopentoses follow the same pattern and the mnemonic \"RIBs ARe eXtra Lean.\" Worked Example 25.3 turns a ball-and-stick aldotetrose into a Fischer projection (D-erythrose) by keeping the carbonyl at the top and the –CH<sub>2</sub>OH at the bottom.</p>",
+    "plain": "<p><b>Count:</b> 2ⁿ stereoisomers for n centers. Tetroses 4 (erythrose, threose), pentoses 8 (ribose, arabinose, xylose, lyxose), hexoses 16.</p><p><b>Fieser's trick for the 8 D-aldohexoses:</b> C5 all right; C4 RRRR LLLL; C3 RR LL RR LL; C2 R L R L R L R L. Names: \"All altruists gladly make gum in gallon tanks.\" Pentoses: \"RIBs ARe eXtra Lean.\"</p><p><b>Common in nature:</b> D-glucose, D-galactose (hexoses); D-ribose, D-xylose, L-arabinose (pentoses).</p>"
+   },
+   "examples": {
+    "sports": "Fieser's procedure is a drill: same lineup eight times, then flip players left and right in a fixed rhythm.",
+    "music": "The aldohexose pattern is a rhythm exercise: C2 switches every beat, C3 every two beats, C4 every four.",
+    "food": "D-Galactose comes from the lactose in milk; D-xylose gives its name to xylitol, a sugar alcohol in sugar-free gum.",
+    "gaming": "Eight D-aldohexoses are eight skins built by toggling three switches (C2, C3, C4) with C5 locked to D.",
+    "health": "D-Ribose is in RNA, and its 2-deoxy relative is in DNA.",
+    "racing": "Glucose and mannose are the same car with one setting changed, at C2; glucose and galactose differ only at C4."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "fieser"
+    },
+    {
+     "type": "names",
+     "id": "aldoses"
+    },
+    {
+     "type": "bars",
+     "id": "count"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "stereo"
+     ],
+     "title": "Practice: classification and stereochemistry"
+    }
+   ],
+   "check": {
+    "q": "Using Fieser's procedure, the third D-aldohexose (C2 R, C3 L, C4 R, C5 R) is:",
+    "options": [
+     {
+      "t": "D-glucose",
+      "ok": true,
+      "fb": "Right. All altruists <b>gl</b>adly…"
+     },
+     {
+      "t": "D-mannose",
+      "ok": false,
+      "fb": "Not quite. Mannose is fourth: C2 is on the left."
+     },
+     {
+      "t": "D-galactose",
+      "ok": false,
+      "fb": "Not quite. Galactose has its C4 –OH on the left."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Glucose is an:",
+   "options": [
+    "aldohexose",
+    "ketohexose",
+    "aldopentose",
+    "ketoheptose"
+   ],
+   "a": 0,
+   "why": "Section 25.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Sucrose is hydrolyzed to:",
+   "options": [
+    "glucose and fructose",
+    "two glucoses",
+    "glucose and galactose",
+    "ribose and glucose"
+   ],
+   "a": 0,
+   "why": "Section 25.1.",
+   "part": "p1"
+  },
+  {
+   "q": "In a Fischer projection, the vertical bonds:",
+   "options": [
+    "point away from the viewer",
+    "point toward the viewer",
+    "lie in the page",
+    "are always C–H"
+   ],
+   "a": 0,
+   "why": "Section 25.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Which motion of a Fischer projection is allowed?",
+   "options": [
+    "a 180° rotation in the page",
+    "a 90° rotation",
+    "swapping two groups",
+    "flipping the page over"
+   ],
+   "a": 0,
+   "why": "Section 25.2.",
+   "part": "p2"
+  },
+  {
+   "q": "L-Alanine has the configuration:",
+   "options": [
+    "S",
+    "R",
+    "both",
+    "neither"
+   ],
+   "a": 0,
+   "why": "Worked Example 25.1.",
+   "part": "p2"
+  },
+  {
+   "q": "A D sugar has the –OH at the lowest chirality center:",
+   "options": [
+    "on the right",
+    "on the left",
+    "at the top",
+    "missing"
+   ],
+   "a": 0,
+   "why": "Section 25.3.",
+   "part": "p3"
+  },
+  {
+   "q": "The D/L label tells you:",
+   "options": [
+    "the configuration at the lowest chirality center",
+    "the sign of optical rotation",
+    "every configuration",
+    "whether it is an aldose"
+   ],
+   "a": 0,
+   "why": "Section 25.3.",
+   "part": "p3"
+  },
+  {
+   "q": "How many aldopentoses are there?",
+   "options": [
+    "8",
+    "4",
+    "16",
+    "2"
+   ],
+   "a": 0,
+   "why": "Three centers: 2³.",
+   "part": "p4"
+  },
+  {
+   "q": "D-Ribose is a component of:",
+   "options": [
+    "RNA",
+    "cellulose",
+    "starch",
+    "DNA"
+   ],
+   "a": 0,
+   "why": "Section 25.4.",
+   "part": "p4"
+  },
+  {
+   "q": "Which two D-aldohexoses are widely distributed in nature?",
+   "options": [
+    "glucose and galactose",
+    "allose and altrose",
+    "gulose and idose",
+    "mannose and talose"
+   ],
+   "a": 0,
+   "why": "Section 25.4.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Classify",
+   "body": "{{aldo|aldo-}} or {{keto|keto-}} + carbon count + {{-ose}}.",
+   "say": "Glucose: aldohexose."
+  },
+  {
+   "title": "Simple vs complex",
+   "body": "Monosaccharides can't be {{hydrolyzed}}; complex carbohydrates are joined by {{acetal}} links.",
+   "say": "Sucrose, cellulose."
+  },
+  {
+   "title": "Fischer",
+   "body": "Horizontal bonds {{toward you}}; vertical bonds {{away}}.",
+   "say": "Emil Fischer, 1891."
+  },
+  {
+   "title": "Moves",
+   "body": "{{180°}} rotation OK; {{90°}} rotation draws the enantiomer.",
+   "say": "Or hold one, turn three."
+  },
+  {
+   "title": "D and L",
+   "body": "D: bottom –OH on the {{right}}, like (R)-glyceraldehyde.",
+   "say": "Not the sign of rotation."
+  },
+  {
+   "title": "Count",
+   "body": "Aldohexoses: 2⁴ = {{16}}, eight D.",
+   "say": "Figure 25.4."
+  },
+  {
+   "title": "Mnemonic",
+   "body": "All altruists {{gladly}} make gum in gallon tanks.",
+   "say": "Allose to talose."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why do we still use Fischer projections? They look old-fashioned."
+  },
+  {
+   "who": "T",
+   "text": "They are old, from 1891, but sugars have so many chirality centers that a quick, standard drawing helps. Horizontal bonds come toward you, vertical bonds go away."
+  },
+  {
+   "who": "S",
+   "text": "And I can't rotate them?"
+  },
+  {
+   "who": "T",
+   "text": "You can turn them 180°, or hold one group and turn the other three. Turn one 90° and you've drawn the enantiomer."
+  },
+  {
+   "who": "S",
+   "text": "So D-glucose rotates light to the right?"
+  },
+  {
+   "who": "T",
+   "text": "It happens to, but that's not what D means. D means the –OH on the chirality center farthest from the carbonyl points right, like in D-glyceraldehyde. D-Fructose is D but levorotatory."
+  },
+  {
+   "who": "S",
+   "text": "How am I supposed to remember all eight aldohexoses?"
+  },
+  {
+   "who": "T",
+   "text": "Fieser's trick: C5 all right, C4 four right then four left, C3 two and two, C2 alternating. Then the names: all altruists gladly make gum in gallon tanks. Glucose is the third."
+  },
+  {
+   "who": "S",
+   "text": "And L-glucose is just glucose with C5 flipped?"
+  },
+  {
+   "who": "T",
+   "text": "No, every center is flipped. It's the mirror image. Flip only C5 and you get a different D or L sugar, L-idose."
+  }
+ ],
+ "mindmap": {
+  "label": "Carbohydrates",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Classification",
+    "part": "p1",
+    "children": [
+     {
+      "label": "aldose/ketose",
+      "part": "p1"
+     },
+     {
+      "label": "simple/complex",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Fischer",
+    "part": "p2",
+    "children": [
+     {
+      "label": "allowed moves",
+      "part": "p2"
+     },
+     {
+      "label": "R/S",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "D and L",
+    "part": "p3",
+    "children": [
+     {
+      "label": "glyceraldehyde",
+      "part": "p3"
+     },
+     {
+      "label": "lowest center",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Aldoses",
+    "part": "p4",
+    "children": [
+     {
+      "label": "2ⁿ",
+      "part": "p4"
+     },
+     {
+      "label": "Fieser",
+      "part": "p4"
+     },
+     {
+      "label": "mnemonics",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

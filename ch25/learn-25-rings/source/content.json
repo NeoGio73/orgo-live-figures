@@ -1,0 +1,610 @@
+{
+ "title": "Cyclic Structures and Reactions of Monosaccharides",
+ "section": "25.5–25.6",
+ "chapter": "Chapter 25",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/25-5-cyclic-structures-of-monosaccharides-anomers",
+ "figureUrl": "../sugars/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Anomers",
+   "title": "Cyclic structures: pyranoses and anomers",
+   "text": {
+    "book": "<p>Aldehydes and ketones react quickly and reversibly with alcohols to give hemiacetals (Section 19.10). When the carbonyl group and the –OH are in the same molecule, the addition is intramolecular and gives a cyclic hemiacetal, and five- and six-membered rings are nearly strain-free. Many sugars therefore exist in equilibrium between open-chain and cyclic forms. Glucose in water is mainly the six-membered <b>pyranose</b> form, from addition of the C5 –OH to the C1 aldehyde; the name comes from pyran, the unsaturated six-membered cyclic ether.</p><p>Like cyclohexane, a pyranose ring takes a chair shape with axial and equatorial groups. In ring drawings the hemiacetal oxygen goes at the right rear; an –OH on the right in the Fischer projection is on the bottom face of the ring, and one on the left is on the top face. In a D sugar the –CH<sub>2</sub>OH is on top.</p><p>Ring closure makes a new chirality center at the old carbonyl carbon, so two diastereomers called <b>anomers</b> form, and the hemiacetal carbon is the <b>anomeric center</b>. Glucose closes to a 37 : 63 mixture. In the <b>α anomer</b> the new C1 –OH is cis, in the Fischer projection, to the –OH at the lowest chirality center (α-D-glucopyranose); in the <b>β anomer</b> it is trans (β-D-glucopyranose), Figure 25.5. In the chair, the anomeric –OH of the α form is axial and that of the β form equatorial. Every substituent of β-D-glucopyranose is equatorial, which makes it the least crowded and most stable of the eight D-aldohexoses. Worked Example 25.4 draws D-mannose's chair (it differs from glucose only at C2), and Worked Example 25.5 draws β-L-glucopyranose as the mirror image of the β-D form, then flips it to its more stable chair.</p>",
+    "plain": "<p><b>Ring closing:</b> the C5 –OH adds to the C1 aldehyde → a cyclic hemiacetal, the six-membered <b>pyranose</b>.</p><p><b>Drawing:</b> ring O at the back right. Right in Fischer = down in the ring; D sugars have –CH₂OH up.</p><p><b>Anomers:</b> C1 is a new chirality center. <b>α</b>: C1 –OH down (axial). <b>β</b>: C1 –OH up (equatorial). Glucose: 37% α, 63% β.</p><p><b>β-D-Glucopyranose:</b> everything equatorial, so it's the most stable aldohexose.</p>"
+   },
+   "examples": {
+    "sports": "Glucose's open chain is a player stretching; the ring is the same player curled into a ready stance, and that's the shape it spends almost all its time in.",
+    "music": "The anomeric carbon is a note that can be played sharp (α) or natural (β); in water, glucose plays β a bit more than half the time, 63%.",
+    "food": "The glucose in a spoonful of corn syrup is almost all rings, about two parts β to one part α, switching back and forth in the water.",
+    "gaming": "Ring closure creates a new stat, the anomeric center, and every glucose rolls α or β. In β-glucose every group is in the comfortable equatorial slot.",
+    "health": "In blood, as in any water solution, glucose is almost entirely rings, and most of it is the β anomer.",
+    "racing": "β-Glucose has every group on the outside of the chair, like a car with nothing hanging into the cabin: the smoothest ride of the eight aldohexoses."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "ring"
+    },
+    {
+     "type": "figure",
+     "view": "anomers",
+     "caption": "Computed: α- and β-D-glucopyranose in their chairs, with charge maps, and their energy difference in the gas phase and in water."
+    },
+    {
+     "type": "figure",
+     "view": "flip",
+     "caption": "Computed: β-D-glucopyranose in its normal chair, all equatorial, and flipped, all axial."
+    },
+    {
+     "type": "figure",
+     "view": "anomeric",
+     "caption": "Beyond the book, computed: why an axial –OR at the anomeric carbon is not as bad as it looks (the anomeric effect)."
+    }
+   ],
+   "check": {
+    "q": "In α-D-glucopyranose, the C1 –OH is:",
+    "options": [
+     {
+      "t": "axial, on the bottom face",
+      "ok": true,
+      "fb": "Right. Trans to the –CH₂OH in the Haworth drawing."
+     },
+     {
+      "t": "equatorial",
+      "ok": false,
+      "fb": "Not quite. That's the β anomer."
+     },
+     {
+      "t": "on the top face, like the –CH₂OH",
+      "ok": false,
+      "fb": "Not quite. That's β."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Furanoses",
+   "title": "Furanoses and mutarotation",
+   "text": {
+    "book": "<p>Some sugars also close to five-membered <b>furanose</b> rings. D-Fructose in water is 68% β-pyranose, 2.7% α-pyranose, 0.5% open-chain, 22.4% β-furanose and 6.2% α-furanose. The pyranose forms come from addition of the C6 –OH to the C2 ketone, and the furanose forms from addition of the C5 –OH (Figure 25.6).</p><p>Pure α-D-glucopyranose melts at 146 °C and has [α]<sub>D</sub> = +112.2; pure β-D-glucopyranose melts at 148–155 °C with [α]<sub>D</sub> = +18.7. In water, either one slowly changes until the rotation reaches a constant +52.6. This <b>mutarotation</b> happens because both anomers reach the same 37 : 63 equilibrium, by opening to the free aldehyde and closing again. It is slow at neutral pH but catalyzed by both acid and base.</p>",
+    "plain": "<p><b>Furanose:</b> five-membered ring. Fructose closes C6–OH → pyranose or C5–OH → furanose onto C2. In water: 68% β-pyranose, 22.4% β-furanose, 6.2% α-furanose, 2.7% α-pyranose, 0.5% chain.</p><p><b>Mutarotation:</b> α (+112.2) and β (+18.7) both drift to +52.6 in water, through the open chain. Acid and base speed it up.</p>"
+   },
+   "examples": {
+    "sports": "Mutarotation is two teams trading players at halftime until the rosters settle at 37 to 63; whoever you start with, you end up with the same split.",
+    "music": "α starts at +112.2 and β at +18.7; given time, both tune to the same note, +52.6.",
+    "food": "Fructose, the sweetest common sugar, sits in honey and fruit juice as a mix of rings, mostly the six-membered β-pyranose.",
+    "gaming": "Fructose has five forms in play at once; the β-pyranose holds 68% of the server.",
+    "health": "Because sugars mutarotate, enzymes specific for one anomer can still use all of a sugar; the other anomer keeps converting.",
+    "racing": "Mutarotation runs through a pit stop, the open chain, where the car can come back out as either anomer."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "fruring"
+    },
+    {
+     "type": "bars",
+     "id": "fructose"
+    },
+    {
+     "type": "figure",
+     "view": "fructose",
+     "caption": "Computed: β-D-fructopyranose and β-D-fructofuranose, and their energy difference, against the measured 68 : 22.4."
+    },
+    {
+     "type": "bars",
+     "id": "mutarot"
+    }
+   ],
+   "check": {
+    "q": "A freshly made solution of pure β-D-glucopyranose has [α]D = +18.7. After standing, it reads:",
+    "options": [
+     {
+      "t": "+52.6",
+      "ok": true,
+      "fb": "Right. The 37 : 63 equilibrium mixture."
+     },
+     {
+      "t": "+18.7",
+      "ok": false,
+      "fb": "Not quite. Mutarotation changes it."
+     },
+     {
+      "t": "+112.2",
+      "ok": false,
+      "fb": "Not quite. That's pure α."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Esters, ethers, glycosides",
+   "title": "Reactions: esters, ethers and glycosides",
+   "text": {
+    "book": "<p>Monosaccharides have only hydroxyl and carbonyl groups, so their chemistry is that of alcohols and carbonyl compounds. Because sugars are water-soluble, ether-insoluble and hard to crystallize (they tend to form syrups), they are often converted to esters or ethers, which dissolve in organic solvents and crystallize easily. Every –OH, the anomeric one included, is esterified by an acid chloride or anhydride with a base (Sections 21.4 and 21.5): β-D-glucopyranose and acetic anhydride in pyridine at 0 °C give penta-O-acetyl-β-D-glucopyranose (91%). Ethers form by the Williamson synthesis (Section 18.2), but strong bases degrade sugars, so silver oxide is used: α-D-glucopyranose and iodomethane give the pentamethyl ether (85%).</p><p>A hemiacetal reacts with an alcohol and an acid catalyst to give an acetal (Section 19.10), and for a sugar this acetal is a <b>glycoside</b>, in which the anomeric –OH is replaced by –OR. β-D-Glucopyranose and methanol with acid give a mixture of methyl α- and β-D-glucopyranosides, 66% α and 33% β. Glycosides are named by citing the alkyl group and changing <i>-ose</i> to <i>-oside</i>; <i>glycoside</i> is the general term, <i>glucoside</i> means glucose only. Glycosides are stable in neutral water, don't open to the chain form and don't mutarotate, but aqueous acid hydrolyzes them back to sugar and alcohol. Digitoxin, a heart drug from digitalis, is a steroid glycoside of a trisaccharide.</p><p>The <b>Koenigs–Knorr reaction</b> makes β-glycosides: glucose pentaacetate and HBr give tetraacetyl-α-D-glucopyranosyl bromide, which with an alcohol and silver oxide gives the β-glycoside, as methylarbutin, found in pears, forms from p-methoxyphenol. Both the α and β bromides give β. Bromide leaves, and the C2 acetate's carbonyl oxygen bridges C1 from the bottom face; the alcohol attacks from the top, by backside S<sub>N</sub>2 with inversion, restoring the acetate (Figure 25.7). This is a <b>neighboring-group effect</b>: a nearby group changes the rate and stereochemistry of a reaction without itself being changed.</p>",
+    "plain": "<p><b>Esters:</b> (CH₃CO)₂O, pyridine → all five –OH acetylated (91%). <b>Ethers:</b> CH₃I, Ag₂O (mild base) → pentamethyl ether (85%).</p><p><b>Glycosides:</b> anomeric –OH → –OR with ROH + acid: an acetal. Methanol: 66% α, 33% β. Glycosides don't mutarotate and are nonreducing; acid hydrolyzes them.</p><p><b>Koenigs–Knorr:</b> glycosyl bromide + ROH, Ag₂O → β-glycoside, because the C2 acetate blocks the bottom face (neighboring-group effect).</p>"
+   },
+   "examples": {
+    "sports": "The C2 acetate in the Koenigs–Knorr reaction is a defender planted on one side of the goal: the alcohol can only score from the other side, so the product is always β.",
+    "music": "Turning –OH into –OR locks the anomer: a glycoside is a chord held with the sustain pedal, no more mutarotation.",
+    "food": "Methylarbutin, the β-glucoside the textbook makes by the Koenigs–Knorr reaction, occurs in pears.",
+    "gaming": "Esters and ethers are a stealth buff: the sugar becomes soluble in organic solvents and crystallizes instead of turning into a syrup.",
+    "health": "Digitoxin, a heart medicine from the foxglove plant (digitalis), is a glycoside: a steroid alcohol joined to three sugars.",
+    "racing": "Silver oxide is the mild-base setup: strong bases would wreck the sugar, so you use the gentler tune."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "react"
+    },
+    {
+     "type": "steps",
+     "id": "kk"
+    },
+    {
+     "type": "plan",
+     "id": "make"
+    }
+   ],
+   "check": {
+    "q": "Why does the Koenigs–Knorr reaction give the β-glycoside from either bromide?",
+    "options": [
+     {
+      "t": "the C2 acetate bridges C1 from the bottom, so the alcohol attacks from the top",
+      "ok": true,
+      "fb": "Right. A neighboring-group effect."
+     },
+     {
+      "t": "the β bromide is more stable",
+      "ok": false,
+      "fb": "Not quite. Both bromides give β because of the acetate."
+     },
+     {
+      "t": "β-glycosides are always favored at equilibrium",
+      "ok": false,
+      "fb": "Not quite. With methanol and acid the mixture is 66% α."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Reduction and oxidation",
+   "title": "Phosphorylation, reduction and oxidation",
+   "text": {
+    "book": "<p>In living things, sugars are joined at the anomeric carbon to lipids (glycolipids) or proteins (glycoproteins), together called <b>glycoconjugates</b>; they are part of cell walls and of how cells recognize one another. Figure 25.8: the sugar is first phosphorylated by ATP to a glycosyl monophosphate, which reacts with UTP to give a glycosyl uridine diphosphate; an –OH or –NH<sub>2</sub> of a lipid or protein then displaces the diphosphate. Phosphorylation activates the anomeric –OH by turning it into a better leaving group.</p><p>NaBH<sub>4</sub> reduces an aldose or ketose to a polyalcohol called an <b>alditol</b>. Only the small open-chain fraction is reduced, but more chain opens from the ring as it is used up. D-Glucose gives D-glucitol (D-sorbitol), found in many fruits and berries and used as a sugar substitute.</p><p>Bromine in buffered water (pH 6) oxidizes an aldose to a carboxylic acid called an <b>aldonic acid</b>: D-glucose gives D-gluconic acid. Tollens' reagent (Ag<sup>+</sup> in aqueous ammonia) and Benedict's reagent (Cu<sup>2+</sup> in aqueous sodium citrate) detect <b>reducing sugars</b>; Benedict's reagent is still used in some drugstore kits for glucose in urine. All aldoses are reducing sugars, and so are some ketoses: fructose reduces Tollens' reagent because, in base, two keto–enol tautomerizations turn it into a mixture of glucose and mannose (Figure 25.9). Glycosides are nonreducing, because their acetal isn't hydrolyzed in base. Warm dilute HNO<sub>3</sub> oxidizes both the aldehyde and the –CH<sub>2</sub>OH end to an <b>aldaric acid</b> (D-glucaric acid from D-glucose). Oxidizing only the –CH<sub>2</sub>OH end gives a <b>uronic acid</b> (D-glucuronic acid); only enzymes do this selectively.</p>",
+    "plain": "<p><b>In cells:</b> sugar + ATP → phosphate; + UTP → UDP-sugar; then a lipid or protein –OH or –NH₂ takes the sugar: a glycoconjugate.</p><p><b>NaBH₄:</b> → alditol (glucose → glucitol, sorbitol).</p><p><b>Oxidation:</b> Br₂/H₂O → aldonic acid; HNO₃ → aldaric acid (both ends); enzyme → uronic acid (–CH₂OH end only).</p><p><b>Reducing sugars:</b> give Tollens' or Benedict's tests. All aldoses; fructose too (it isomerizes in base). Glycosides: no.</p>"
+   },
+   "examples": {
+    "sports": "Sorbitol (D-glucitol) shows up in sugar-free sports gums and lozenges: glucose with its aldehyde reduced to an alcohol.",
+    "music": "Bromine water plays one note, oxidizing only the aldehyde; nitric acid plays both ends of the keyboard.",
+    "food": "D-Glucitol (sorbitol) occurs naturally in many fruits and berries and is used as a sweetener in sugar-free foods.",
+    "gaming": "Fructose passes the reducing-sugar test by a sneaky shapeshift: in base it tautomerizes into glucose and mannose.",
+    "health": "Benedict's reagent, Cu²⁺ in sodium citrate, was long the basis of home kits for glucose in urine.",
+    "racing": "ATP and UTP are the pit crew that tunes the sugar's anomeric –OH into a good leaving group before it goes on the protein."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "fruredu"
+    }
+   ],
+   "check": {
+    "q": "Which is not a reducing sugar?",
+    "options": [
+     {
+      "t": "methyl β-D-glucopyranoside",
+      "ok": true,
+      "fb": "Right. A glycoside can't open to an aldehyde in base."
+     },
+     {
+      "t": "fructose",
+      "ok": false,
+      "fb": "Not quite. Fructose isomerizes to aldoses in base (Figure 25.9)."
+     },
+     {
+      "t": "D-galactose",
+      "ok": false,
+      "fb": "Not quite. All aldoses are reducing sugars."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Longer and shorter",
+   "title": "Chain lengthening and shortening",
+   "text": {
+    "book": "<p>The <b>Kiliani–Fischer synthesis</b> lengthens an aldose by one carbon at the aldehyde end: the old C1 becomes C2 and a new C1 is added, so an aldopentose becomes two aldohexoses. Heinrich Kiliani found in 1886 that aldoses add HCN to give cyanohydrins (Section 19.6). Fischer turned the nitrile into an aldehyde by hydrolysis to an acid, lactone formation and reduction; today the nitrile is reduced over a palladium catalyst to an imine, which hydrolyzes to the aldehyde. The cyanohydrin forms both ways at the new chirality center, so the products are two C2 epimers: D-arabinose gives D-glucose and D-mannose.</p><p>The <b>Wohl degradation</b> shortens an aldose by one carbon, roughly the reverse. The aldehyde is turned into an oxime with hydroxylamine (Section 19.8), the oxime is dehydrated by acetic anhydride to a nitrile, and sodium methoxide removes HCN from the resulting cyanohydrin. Yields are generally low, but it works for all aldopentoses and aldohexoses; D-galactose gives D-lyxose (37%).</p>",
+    "plain": "<p><b>Kiliani–Fischer</b> (+1 C): HCN → cyanohydrin → H₂, Pd → imine → aldehyde. Two C2 epimers (D-arabinose → D-glucose + D-mannose).</p><p><b>Wohl</b> (–1 C): NH₂OH → oxime → (CH₃CO)₂O → nitrile → NaOCH₃ removes HCN (D-galactose → D-lyxose, 37%).</p>"
+   },
+   "examples": {
+    "sports": "Kiliani–Fischer adds a new player at the top of the lineup who can stand either left or right, so you get two lineups.",
+    "music": "Wohl degradation drops the first note of the phrase; the rest of the melody stays as it was.",
+    "food": "Kiliani–Fischer turns one five-carbon sugar into the two six-carbon sugars, glucose and mannose, that differ only at C2.",
+    "gaming": "Chain lengthening rolls a 50/50 on the new chirality center: two epimers drop.",
+    "health": "Fischer used reactions like these to work out the structure of glucose, which earned him the 1902 Nobel Prize.",
+    "racing": "Add a segment to the front of the track and the old start line (C1) becomes the second corner (C2)."
+   },
+   "visual": [
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:react",
+      "plan:make",
+      "rings"
+     ],
+     "title": "Practice: rings and reactions"
+    }
+   ],
+   "check": {
+    "q": "Kiliani–Fischer chain extension of D-arabinose gives:",
+    "options": [
+     {
+      "t": "D-glucose and D-mannose",
+      "ok": true,
+      "fb": "Right. Two C2 epimers."
+     },
+     {
+      "t": "D-glucose only",
+      "ok": false,
+      "fb": "Not quite. The new center forms both ways."
+     },
+     {
+      "t": "D-ribose",
+      "ok": false,
+      "fb": "Not quite. Ribose has five carbons; the products have six."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Glucose in water is mainly a:",
+   "options": [
+    "pyranose",
+    "furanose",
+    "open chain",
+    "glycoside"
+   ],
+   "a": 0,
+   "why": "Section 25.5.",
+   "part": "p1"
+  },
+  {
+   "q": "The anomeric carbon of glucose is:",
+   "options": [
+    "C1",
+    "C2",
+    "C5",
+    "C6"
+   ],
+   "a": 0,
+   "why": "The hemiacetal carbon.",
+   "part": "p1"
+  },
+  {
+   "q": "In β-D-glucopyranose, the C1 –OH is:",
+   "options": [
+    "equatorial",
+    "axial",
+    "on C2",
+    "absent"
+   ],
+   "a": 0,
+   "why": "All substituents equatorial.",
+   "part": "p1"
+  },
+  {
+   "q": "D-Fructose in water is mostly:",
+   "options": [
+    "β-pyranose (68%)",
+    "β-furanose (22.4%)",
+    "open chain",
+    "α-pyranose"
+   ],
+   "a": 0,
+   "why": "Figure 25.6.",
+   "part": "p2"
+  },
+  {
+   "q": "Mutarotation of glucose ends at [α]D:",
+   "options": [
+    "+52.6",
+    "+112.2",
+    "+18.7",
+    "0"
+   ],
+   "a": 0,
+   "why": "Section 25.5.",
+   "part": "p2"
+  },
+  {
+   "q": "Acetic anhydride in pyridine converts β-D-glucopyranose to:",
+   "options": [
+    "the pentaacetate (91%)",
+    "a glycoside",
+    "an alditol",
+    "an aldonic acid"
+   ],
+   "a": 0,
+   "why": "Section 25.6.",
+   "part": "p3"
+  },
+  {
+   "q": "A glycoside is a(n):",
+   "options": [
+    "acetal",
+    "hemiacetal",
+    "ester",
+    "aldehyde"
+   ],
+   "a": 0,
+   "why": "Section 25.6.",
+   "part": "p3"
+  },
+  {
+   "q": "Koenigs–Knorr glycosylation gives mainly:",
+   "options": [
+    "the β-glycoside",
+    "the α-glycoside",
+    "a 1 : 1 mixture",
+    "an orthoester only"
+   ],
+   "a": 0,
+   "why": "Figure 25.7.",
+   "part": "p3"
+  },
+  {
+   "q": "NaBH₄ reduction of D-glucose gives:",
+   "options": [
+    "D-glucitol",
+    "D-gluconic acid",
+    "D-glucaric acid",
+    "D-fructose"
+   ],
+   "a": 0,
+   "why": "Section 25.6.",
+   "part": "p4"
+  },
+  {
+   "q": "Fructose is a reducing sugar because in base it:",
+   "options": [
+    "isomerizes to aldoses",
+    "is oxidized directly at C2",
+    "hydrolyzes",
+    "forms a glycoside"
+   ],
+   "a": 0,
+   "why": "Figure 25.9.",
+   "part": "p4"
+  },
+  {
+   "q": "The Wohl degradation of D-galactose gives:",
+   "options": [
+    "D-lyxose",
+    "D-arabinose",
+    "D-glucose",
+    "D-xylose"
+   ],
+   "a": 0,
+   "why": "37%.",
+   "part": "p5"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Close the ring",
+   "body": "C5–OH + C1=O → cyclic {{hemiacetal}}: a {{pyranose}}.",
+   "say": "Like any alcohol and aldehyde."
+  },
+  {
+   "title": "Anomers",
+   "body": "α: C1–OH {{axial}}; β: {{equatorial}}. Glucose 37 : 63.",
+   "say": "Figure 25.5."
+  },
+  {
+   "title": "Fructose",
+   "body": "68% {{β-pyranose}}, 22.4% β-{{furanose}}.",
+   "say": "Figure 25.6."
+  },
+  {
+   "title": "Mutarotation",
+   "body": "+112.2 and +18.7 → {{+52.6}}.",
+   "say": "Through the open chain."
+  },
+  {
+   "title": "Glycosides",
+   "body": "Anomeric –OH → –OR: an {{acetal}}. No mutarotation; {{nonreducing}}.",
+   "say": "66% α with methanol and acid."
+  },
+  {
+   "title": "Koenigs–Knorr",
+   "body": "C2 acetate blocks the bottom: {{β}}-glycoside.",
+   "say": "Neighboring-group effect."
+  },
+  {
+   "title": "Redox",
+   "body": "NaBH₄ → {{alditol}}; Br₂ → aldonic; HNO₃ → {{aldaric}}.",
+   "say": "Enzymes → uronic."
+  },
+  {
+   "title": "Chain length",
+   "body": "Kiliani–Fischer {{+1}} C; Wohl {{−1}} C.",
+   "say": "Two C2 epimers from Kiliani–Fischer."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If glucose is an aldehyde, why doesn't it act like one most of the time?"
+  },
+  {
+   "who": "T",
+   "text": "Because it's almost all ring. The C5 hydroxyl adds to the C1 aldehyde, giving a cyclic hemiacetal, the pyranose. Only a tiny fraction is open at any moment."
+  },
+  {
+   "who": "S",
+   "text": "And α and β?"
+  },
+  {
+   "who": "T",
+   "text": "Closing the ring makes C1 a new chirality center. In β the C1 hydroxyl is equatorial, like every other group, so β is favored, 63 to 37."
+  },
+  {
+   "who": "S",
+   "text": "Then why is there so much α? Axial groups are bad."
+  },
+  {
+   "who": "T",
+   "text": "Good question, and the book doesn't go into it. An electronegative group on the carbon next to the ring oxygen is less unhappy axial than you'd expect. It's called the anomeric effect, and the live figure computes it."
+  },
+  {
+   "who": "S",
+   "text": "What's mutarotation?"
+  },
+  {
+   "who": "T",
+   "text": "Pure α starts at plus 112.2, pure β at plus 18.7, and in water both drift to plus 52.6 as they open and close to the same equilibrium."
+  },
+  {
+   "who": "S",
+   "text": "And a glycoside?"
+  },
+  {
+   "who": "T",
+   "text": "Swap the anomeric OH for OR and it's an acetal: locked, no mutarotation, no reducing-sugar test. If you want β for sure, use Koenigs–Knorr; the C2 acetate blocks the bottom face."
+  },
+  {
+   "who": "S",
+   "text": "Why is fructose a reducing sugar if it's a ketone?"
+  },
+  {
+   "who": "T",
+   "text": "In base it tautomerizes through an enediol into glucose and mannose, and those are aldehydes."
+  }
+ ],
+ "mindmap": {
+  "label": "Sugar rings",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Rings",
+    "part": "p1",
+    "children": [
+     {
+      "label": "pyranose",
+      "part": "p1"
+     },
+     {
+      "label": "α and β",
+      "part": "p1"
+     },
+     {
+      "label": "chairs",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Equilibria",
+    "part": "p2",
+    "children": [
+     {
+      "label": "furanose",
+      "part": "p2"
+     },
+     {
+      "label": "mutarotation",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Derivatives",
+    "part": "p3",
+    "children": [
+     {
+      "label": "esters/ethers",
+      "part": "p3"
+     },
+     {
+      "label": "glycosides",
+      "part": "p3"
+     },
+     {
+      "label": "Koenigs–Knorr",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Redox",
+    "part": "p4",
+    "children": [
+     {
+      "label": "alditols",
+      "part": "p4"
+     },
+     {
+      "label": "acids",
+      "part": "p4"
+     },
+     {
+      "label": "reducing sugars",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "Chain length",
+    "part": "p5",
+    "children": [
+     {
+      "label": "Kiliani–Fischer",
+      "part": "p5"
+     },
+     {
+      "label": "Wohl",
+      "part": "p5"
+     }
+    ]
+   }
+  ]
+ }
+}

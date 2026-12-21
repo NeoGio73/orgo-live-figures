@@ -1,0 +1,513 @@
+{
+ "title": "Essential Monosaccharides, Disaccharides and Polysaccharides",
+ "section": "25.7–25.10",
+ "chapter": "Chapter 25",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/25-7-the-eight-essential-monosaccharides",
+ "figureUrl": "../sugars/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Essential eight",
+   "title": "The eight essential monosaccharides",
+   "text": {
+    "book": "<p>Humans need eight monosaccharides to build the glycoconjugate parts of cell membranes, and glucose is also the body's main energy source. The body can make all eight from simpler precursors, but it is more efficient to get them from food: L-fucose (6-deoxy-L-galactose), D-galactose, D-glucose, D-mannose, N-acetyl-D-glucosamine, N-acetyl-D-galactosamine, D-xylose and N-acetyl-D-neuraminic acid (Figure 25.10).</p><p>Galactose, glucose and mannose are simple aldohexoses and xylose an aldopentose. Fucose is a <b>deoxy sugar</b>, with an –H in place of the C6 –OH. N-Acetylglucosamine and N-acetylgalactosamine are amides of <b>amino sugars</b>, in which an –NH<sub>2</sub> replaces the C2 –OH. N-Acetylneuraminic acid is the parent of the sialic acids, a group of more than 30 compounds that differ by oxidation, acetylation, sulfation and methylation. Neuraminic acid has nine carbons and forms by an aldol reaction of N-acetylmannosamine with pyruvate; it is important in the spread of influenza viruses. All eight are made from glucose (Figure 25.11).</p>",
+    "plain": "<p><b>The eight:</b> L-fucose, D-galactose, D-glucose, D-mannose, N-acetyl-D-glucosamine, N-acetyl-D-galactosamine, D-xylose, N-acetylneuraminic acid.</p><p><b>Deoxy</b> = –H for –OH (fucose at C6). <b>Amino sugar</b> = –NH₂ for –OH (at C2). <b>Neuraminic acid</b>: 9 carbons, from N-acetylmannosamine + pyruvate (aldol); parent of the sialic acids.</p>"
+   },
+   "examples": {
+    "sports": "These eight sugars are the team that dresses every cell surface; glucose also plays a second position as the main fuel.",
+    "music": "Glucose, galactose and mannose are three versions of one melody, differing by a single note each (C4 for galactose, C2 for mannose).",
+    "food": "Galactose comes from the lactose in milk; xylose is the parent of xylitol, used in sugar-free gum.",
+    "gaming": "N-Acetylneuraminic acid is the boss sugar: nine carbons, built by an aldol from N-acetylmannosamine and pyruvate.",
+    "health": "Influenza viruses latch on to and cut neuraminic acid (sialic acid) groups on cells; flu drugs such as oseltamivir work by blocking the viral enzyme that cuts them.",
+    "racing": "Fucose is galactose with the C6 –OH stripped off, like a car with one part removed to save weight."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "essential"
+    },
+    {
+     "type": "figure",
+     "view": "epimers",
+     "caption": "Computed: β-D-glucose and its two epimers, β-D-mannose (C2) and β-D-galactose (C4), each with one axial –OH, and their energies."
+    }
+   ],
+   "check": {
+    "q": "L-Fucose is:",
+    "options": [
+     {
+      "t": "6-deoxy-L-galactose",
+      "ok": true,
+      "fb": "Right. –H in place of the C6 –OH."
+     },
+     {
+      "t": "an amino sugar",
+      "ok": false,
+      "fb": "Not quite. That's N-acetylglucosamine."
+     },
+     {
+      "t": "a nine-carbon acid",
+      "ok": false,
+      "fb": "Not quite. That's neuraminic acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Disaccharides",
+   "title": "Disaccharides",
+   "text": {
+    "book": "<p>When the alcohol that forms a glycoside is itself a sugar, the product is a <b>disaccharide</b>: a glycosidic acetal bond joins the anomeric carbon of one sugar to an –OH at any position of the other, most often C4 (a 1→4 link). <b>Maltose</b>, from the enzymatic hydrolysis of starch, is two α-D-glucopyranoses joined by a 1→4-α link; <b>cellobiose</b>, from partial hydrolysis of cellulose, is two β-D-glucopyranoses joined 1→4-β. Both are reducing sugars, because the right-hand glucose's anomeric carbon is a hemiacetal in equilibrium with its aldehyde, and both mutarotate. Despite the similar structures, cellobiose can't be digested by humans or fermented by yeast, while maltose is digested and fermented easily.</p><p><b>Lactose</b>, in human and cow's milk and widely used in baking and infant formula, is also a reducing, mutarotating 1→4-β-glycoside, but of two different sugars: C1 of D-galactose is joined by a β link to C4 of D-glucose.</p><p><b>Sucrose</b>, table sugar, is probably the most abundant pure organic chemical in the world: sugar cane is about 20% sucrose by weight, sugar beets about 15%. Hydrolysis gives one equivalent each of glucose and fructose, a mixture called <b>invert sugar</b> because the rotation changes from [α]<sub>D</sub> +66.5 for sucrose to −22.0. Honeybees' invertase enzymes catalyze this hydrolysis, and honey is mostly glucose, fructose and sucrose. Sucrose is not a reducing sugar and doesn't mutarotate, so it has no hemiacetal: the glucose and the fructose are joined through both anomeric carbons, C1 of glucose and C2 of fructose, a 1,2-glycoside (α-glucopyranoside and β-fructofuranoside).</p>",
+    "plain": "<p><b>Maltose:</b> glucose–glucose, 1→4-<b>α</b>. Digested and fermented. <b>Cellobiose:</b> glucose–glucose, 1→4-<b>β</b>. Not digested. Both reducing (one free hemiacetal).</p><p><b>Lactose:</b> galactose 1→4-β glucose; milk. Reducing.</p><p><b>Sucrose:</b> glucose C1–C2 fructose; both anomeric carbons used → nonreducing, no mutarotation. Hydrolysis → invert sugar ([α]D +66.5 → −22.0).</p>"
+   },
+   "examples": {
+    "sports": "Maltose and cellobiose are the same two glucose players with a different handshake (α or β); our digestive enzymes only accept the α handshake.",
+    "music": "Sucrose is two notes tied at both their anomeric ends, so neither can be replayed: no free hemiacetal, no mutarotation.",
+    "food": "Honey is invert sugar made by bees: their invertase splits sucrose into glucose and fructose.",
+    "gaming": "Cellobiose is the locked loot: same glucose inside as maltose, but the β link needs an enzyme humans don't have.",
+    "health": "Lactose is the sugar of milk, joined galactose-to-glucose by a β link; people who make less of the enzyme that splits it are lactose intolerant.",
+    "racing": "Cane is about 20% sucrose and beets about 15%: two different tanks filling the same sugar pump."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "di"
+    },
+    {
+     "type": "bars",
+     "id": "invert"
+    },
+    {
+     "type": "figure",
+     "view": "disacch",
+     "caption": "Computed: maltose, cellobiose, lactose and sucrose in 3D, with charge maps."
+    }
+   ],
+   "check": {
+    "q": "Why is sucrose a nonreducing sugar?",
+    "options": [
+     {
+      "t": "both anomeric carbons are part of the glycoside link",
+      "ok": true,
+      "fb": "Right. No hemiacetal is left."
+     },
+     {
+      "t": "it contains fructose",
+      "ok": false,
+      "fb": "Not quite. Fructose itself is a reducing sugar."
+     },
+     {
+      "t": "it has a β link",
+      "ok": false,
+      "fb": "Not quite. Lactose has a β link and is reducing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Polysaccharides",
+   "title": "Polysaccharides and their synthesis",
+   "text": {
+    "book": "<p><b>Polysaccharides</b> are tens to thousands of simple sugars joined by glycoside bonds. With only one free anomeric –OH at the end of a long chain, they are not reducing sugars and show no noticeable mutarotation. <b>Cellulose</b> is several thousand D-glucose units joined by 1→4-β links, as in cellobiose; the chains hydrogen-bond into large aggregates, and plants use it for strength and rigidity. Leaves, grasses and cotton are mostly cellulose. Its derivatives include cellulose acetate (acetate rayon) and cellulose nitrate (guncotton), the main ingredient of smokeless powder.</p><p><b>Starch</b>, in potatoes, corn and cereal grains, is glucose joined by 1→4-α links, as in maltose. About 20% of it is <b>amylose</b>, a few hundred glucoses in a linear chain, and about 80% is <b>amylopectin</b>, which also has 1→6-α branches about every 25 units. α-Glycosidases in the mouth and stomach hydrolyze starch to glucose; they are highly selective for α links, so the β links of cellulose are untouched, which is why we can digest potatoes and grain but not grass and leaves. <b>Glycogen</b>, the animal's energy store, has 1→4 and 1→6 links like amylopectin but is larger, up to about 100,000 glucoses, and more branched (Figure 25.12).</p><p>Polysaccharide synthesis is hard because of the many –OH groups of similar reactivity. In the <b>glycal assembly method</b>, a <b>glycal</b>, a sugar with a C1=C2 double bond, has its primary –OH protected as a silyl ether and two neighboring secondary –OH groups protected together as a cyclic carbonate; the double bond is epoxidized, and a second glycal with a free –OH opens the epoxide with ZnCl<sub>2</sub> by backside S<sub>N</sub>2 (Section 18.6). The product is itself a glycal, so the cycle repeats; at the end, hydrolysis removes the protecting groups. Synthetic tumor-associated carbohydrate antigens made this way are being tested as possible vaccines for breast, prostate, lung, colon and ovarian cancers.</p>",
+    "plain": "<p><b>Cellulose:</b> thousands of glucoses, 1→4-<b>β</b>; structural (cotton, leaves). <b>Starch:</b> 1→4-<b>α</b>; amylose ≈ 20% (linear), amylopectin ≈ 80% (1→6 branches about every 25). <b>Glycogen:</b> like amylopectin, bigger (≈100,000) and more branched.</p><p><b>We digest</b> α links, not β. <b>Glycal assembly:</b> protect, epoxidize, couple, repeat, deprotect.</p>"
+   },
+   "examples": {
+    "sports": "Glycogen in your muscles is the energy store you burn in a long race; it's starch built bigger and more branched.",
+    "music": "Amylopectin is a melody with a branch every 25 notes; glycogen branches even more often.",
+    "food": "A potato's starch is 1→4-α glucose that we digest; the cellulose in its skin is 1→4-β glucose that we can't.",
+    "gaming": "Glycal assembly is a crafting loop: epoxidize, couple, and the product is a glycal again, ready for the next round.",
+    "health": "Synthetic tumor-associated carbohydrate antigens are being tested as cancer vaccines.",
+    "racing": "Cellulose nitrate (guncotton) is the main ingredient of smokeless powder."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "starch"
+    },
+    {
+     "type": "steps",
+     "id": "glycal"
+    }
+   ],
+   "check": {
+    "q": "Humans can digest starch but not cellulose because:",
+    "options": [
+     {
+      "t": "our α-glycosidases don't cleave the β links of cellulose",
+      "ok": true,
+      "fb": "Right. Both are glucose polymers; only the link differs."
+     },
+     {
+      "t": "cellulose isn't made of glucose",
+      "ok": false,
+      "fb": "Not quite. It is: 1→4-β-glucose."
+     },
+     {
+      "t": "starch is branched",
+      "ok": false,
+      "fb": "Not quite. Amylose isn't branched and is still digested."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Other sugars",
+   "title": "Some other important carbohydrates",
+   "text": {
+    "book": "<p><b>Deoxy sugars</b> have an –OH replaced by –H. The most common, <b>2-deoxyribose</b>, is the sugar of DNA; in water it is a complex equilibrium of pyranose and furanose forms. <b>Amino sugars</b> have an –OH replaced by –NH<sub>2</sub>: the N-acetyl amide of D-glucosamine is the repeating unit of <b>chitin</b>, the hard protective material of insects and shellfish, and other amino sugars are found in the antibiotics streptomycin and gentamicin.</p>",
+    "plain": "<p><b>Deoxy:</b> –H for –OH. 2-Deoxyribose (DNA) mixes pyranose and furanose forms in water.</p><p><b>Amino:</b> –NH₂ for –OH. N-Acetylglucosamine → chitin (insects, shellfish). Antibiotics streptomycin and gentamicin contain amino sugars.</p>"
+   },
+   "examples": {
+    "sports": "A crab's shell and a beetle's armor are chitin: N-acetylglucosamine joined in long chains.",
+    "music": "2-Deoxyribose is ribose with one note missing, at C2.",
+    "food": "Shrimp and crab shells are chitin, a polymer of N-acetylglucosamine.",
+    "gaming": "Amino sugars are sugars with an –NH₂ upgrade, and they turn up in antibiotics such as gentamicin.",
+    "health": "Streptomycin and gentamicin, two antibiotics, contain amino sugars.",
+    "racing": "Chitin is the carbon-fiber body of the insect world."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "deoxy"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:di",
+      "di"
+     ],
+     "title": "Practice: from monosaccharides to polysaccharides"
+    }
+   ],
+   "check": {
+    "q": "Chitin is a polymer of:",
+    "options": [
+     {
+      "t": "N-acetyl-D-glucosamine",
+      "ok": true,
+      "fb": "Right. An amino sugar amide."
+     },
+     {
+      "t": "D-glucose",
+      "ok": false,
+      "fb": "Not quite. That's cellulose."
+     },
+     {
+      "t": "2-deoxyribose",
+      "ok": false,
+      "fb": "Not quite. That's in DNA."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is one of the eight essential monosaccharides?",
+   "options": [
+    "D-xylose",
+    "D-allose",
+    "L-glucose",
+    "D-talose"
+   ],
+   "a": 0,
+   "why": "Section 25.7.",
+   "part": "p1"
+  },
+  {
+   "q": "In amino sugars, –NH₂ replaces the –OH at:",
+   "options": [
+    "C2",
+    "C1",
+    "C6",
+    "C4"
+   ],
+   "a": 0,
+   "why": "Section 25.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Neuraminic acid forms by an aldol reaction of N-acetylmannosamine with:",
+   "options": [
+    "pyruvate",
+    "glucose",
+    "acetyl CoA",
+    "glycine"
+   ],
+   "a": 0,
+   "why": "Section 25.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Cellobiose has a:",
+   "options": [
+    "1→4-β link",
+    "1→4-α link",
+    "1,2 link",
+    "1→6 link"
+   ],
+   "a": 0,
+   "why": "Section 25.8.",
+   "part": "p2"
+  },
+  {
+   "q": "Which disaccharide is nonreducing?",
+   "options": [
+    "sucrose",
+    "maltose",
+    "lactose",
+    "cellobiose"
+   ],
+   "a": 0,
+   "why": "Section 25.8.",
+   "part": "p2"
+  },
+  {
+   "q": "Invert sugar is:",
+   "options": [
+    "a 1 : 1 mixture of glucose and fructose",
+    "sucrose with inverted centers",
+    "L-sucrose",
+    "maltose"
+   ],
+   "a": 0,
+   "why": "Section 25.8.",
+   "part": "p2"
+  },
+  {
+   "q": "Amylopectin branches about every:",
+   "options": [
+    "25 glucose units",
+    "2 units",
+    "1000 units",
+    "it is unbranched"
+   ],
+   "a": 0,
+   "why": "Section 25.9.",
+   "part": "p3"
+  },
+  {
+   "q": "Glycogen can have up to about:",
+   "options": [
+    "100,000 glucose units",
+    "25 units",
+    "1000 units",
+    "3 units"
+   ],
+   "a": 0,
+   "why": "Section 25.9.",
+   "part": "p3"
+  },
+  {
+   "q": "In glycal assembly, coupling opens a(n):",
+   "options": [
+    "epoxide",
+    "lactone",
+    "acetal",
+    "carbonate"
+   ],
+   "a": 0,
+   "why": "Section 25.9.",
+   "part": "p3"
+  },
+  {
+   "q": "2-Deoxyribose is found in:",
+   "options": [
+    "DNA",
+    "RNA",
+    "starch",
+    "chitin"
+   ],
+   "a": 0,
+   "why": "Section 25.10.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Essential eight",
+   "body": "Glucose, galactose, mannose, xylose, {{fucose}}, two N-acetylhexosamines, {{neuraminic}} acid.",
+   "say": "Figure 25.10."
+  },
+  {
+   "title": "Modified sugars",
+   "body": "Deoxy: {{–H}} for –OH. Amino: {{–NH₂}} for –OH.",
+   "say": "Fucose; glucosamine."
+  },
+  {
+   "title": "Maltose vs cellobiose",
+   "body": "Same glucoses; {{α}} vs {{β}} 1→4 link.",
+   "say": "Only maltose is digested."
+  },
+  {
+   "title": "Sucrose",
+   "body": "C1 of glucose to C2 of fructose: {{nonreducing}}.",
+   "say": "+66.5 → −22.0."
+  },
+  {
+   "title": "Starch",
+   "body": "Amylose {{20%}}, amylopectin {{80%}} (1→6 branches).",
+   "say": "Glycogen: more branched."
+  },
+  {
+   "title": "Cellulose",
+   "body": "Glucose, 1→4-{{β}}: structural.",
+   "say": "Not digestible."
+  },
+  {
+   "title": "Glycal assembly",
+   "body": "Protect, {{epoxidize}}, couple, repeat.",
+   "say": "Cancer-vaccine antigens."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why are there exactly eight essential sugars?"
+  },
+  {
+   "who": "T",
+   "text": "They're the ones our cells use to build the sugar coat on membranes. The body can make them all from glucose, but getting them from food saves energy."
+  },
+  {
+   "who": "S",
+   "text": "Maltose and cellobiose are both two glucoses. Why can't I digest cellobiose?"
+  },
+  {
+   "who": "T",
+   "text": "The link. Maltose is 1→4-α, cellobiose 1→4-β, and our enzymes only cut α. Same reason we eat potatoes but not grass."
+  },
+  {
+   "who": "S",
+   "text": "Why isn't sucrose a reducing sugar?"
+  },
+  {
+   "who": "T",
+   "text": "Both anomeric carbons are used in the link, C1 of glucose and C2 of fructose. There's no hemiacetal left to open to an aldehyde."
+  },
+  {
+   "who": "S",
+   "text": "And invert sugar?"
+  },
+  {
+   "who": "T",
+   "text": "Hydrolyze sucrose and the rotation flips sign, from plus 66.5 to minus 22.0. Bees do it with invertase; that's honey."
+  },
+  {
+   "who": "S",
+   "text": "How do chemists make polysaccharides if all the OH groups look alike?"
+  },
+  {
+   "who": "T",
+   "text": "Protecting groups. In glycal assembly you protect, epoxidize the double bond, open it with the OH of the next glycal, and repeat, because the product is a glycal again."
+  }
+ ],
+ "mindmap": {
+  "label": "Sugars in biology",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Essential eight",
+    "part": "p1",
+    "children": [
+     {
+      "label": "deoxy",
+      "part": "p1"
+     },
+     {
+      "label": "amino",
+      "part": "p1"
+     },
+     {
+      "label": "sialic acids",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Disaccharides",
+    "part": "p2",
+    "children": [
+     {
+      "label": "maltose/cellobiose",
+      "part": "p2"
+     },
+     {
+      "label": "lactose",
+      "part": "p2"
+     },
+     {
+      "label": "sucrose",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Polysaccharides",
+    "part": "p3",
+    "children": [
+     {
+      "label": "cellulose",
+      "part": "p3"
+     },
+     {
+      "label": "starch/glycogen",
+      "part": "p3"
+     },
+     {
+      "label": "glycal assembly",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Others",
+    "part": "p4",
+    "children": [
+     {
+      "label": "2-deoxyribose",
+      "part": "p4"
+     },
+     {
+      "label": "chitin",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+# Chapter 25, methoxycyclohexane, OCH3 equatorial: B3LYP/6-31G* optimization + frequencies (gas), then B3LYP/6-31+G* in gas and water (CPCM)
+# start: lowest of 150 MMFF conformers in the wanted ring form (eq)
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      3.024220    -0.388490    -0.310790
+  O      2.042610     0.435300     0.302990
+  C      0.720910     0.226290    -0.203570
+  C     -0.115280     1.442600     0.207580
+  C     -1.578830     1.292100    -0.191300
+  C     -2.179460     0.006050     0.367260
+  C     -1.357300    -1.215320    -0.031570
+  C      0.109810    -1.062220     0.359430
+  H      2.862920    -1.440990    -0.064460
+  H      3.024250    -0.248220    -1.395910
+  H      4.004300    -0.094980     0.075320
+  H      0.752400     0.179710    -1.300150
+  H      0.304630     2.348280    -0.247020
+  H     -0.039000     1.594170     1.292480
+  H     -1.661190     1.289780    -1.285110
+  H     -2.150810     2.153820     0.170620
+  H     -2.228180     0.071240     1.461230
+  H     -3.208310    -0.107750     0.007750
+  H     -1.430630    -1.365820    -1.115730
+  H     -1.773730    -2.110670     0.443590
+  H      0.208880    -1.069070     1.452650
+  H      0.667770    -1.935800     0.004690
+*
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 cyOMe_eq.xyz
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 cyOMe_eq.xyz
