@@ -29,11 +29,13 @@ def load_dir(d):
 
 
 def surf(d):
-    if np.abs(d["_v"]).max() > 8: raise SystemExit(f"{d['key']}: surface reaches past 8 Å from the center")
-    p = np.clip(np.round(d["_v"] * 32767 / 8), -32767, 32767).astype("<i2")
+    R = max(8.0, float(np.ceil(np.abs(d["_v"]).max() + 0.01)))   # long molecules store their surface over a larger range
+    p = np.clip(np.round(d["_v"] * 32767 / R), -32767, 32767).astype("<i2")
     w = 2 if len(d["_v"]) < 65536 else 4
     e = np.clip(np.round(d["_e"] * 40000), -32767, 32767).astype("<i2")
-    return {"p": b64(p), "i": b64(d["_f"].astype("<u2" if w == 2 else "<u4")), "w": w, "esp": b64(e)}
+    out = {"p": b64(p), "i": b64(d["_f"].astype("<u2" if w == 2 else "<u4")), "w": w, "esp": b64(e)}
+    if R > 8: out["r"] = R
+    return out
 
 
 def r0(x): return int(np.sign(x) * np.floor(abs(x) + 0.5))

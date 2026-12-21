@@ -1,0 +1,508 @@
+{
+ "title": "Eicosanoids and Terpenoids",
+ "section": "27.4–27.5",
+ "chapter": "Chapter 27",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/27-4-prostaglandins-and-other-eicosanoids",
+ "figureUrl": "../lipids/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Eicosanoids",
+   "title": "Prostaglandins and other eicosanoids",
+   "text": {
+    "book": "<p><b>Prostaglandins</b> are C<sub>20</sub> lipids with a five-membered ring and two long side chains. Ulf von Euler first isolated them in the 1930s, and Sune Bergström and Bengt Samuelsson did much of the structural and chemical work; all three shared Nobel Prizes. The name comes from sheep prostate glands, where they were first found, but they occur in small amounts in all body tissues and fluids. The several dozen known prostaglandins lower blood pressure, affect platelet aggregation in clotting, lower gastric secretions, control inflammation, affect kidney function and the reproductive system, and stimulate uterine contractions in childbirth.</p><p>Prostaglandins, thromboxanes and leukotrienes together are the <b>eicosanoids</b>, all made in the body from 5,8,11,14-eicosatetraenoic acid, arachidonic acid (Figure 27.4). Prostaglandins (PG) have a cyclopentane ring with two side chains, thromboxanes (TX) a six-membered oxygen-containing ring, and leukotrienes (LT) no ring. They are named by ring system, substitution pattern (a letter) and number of double bonds (a subscript): PGE<sub>1</sub> has the E pattern and one double bond. Carbons are numbered as in arachidonic acid, from the –CO<sub>2</sub>H carbon (C1) to the –CH<sub>3</sub> carbon (C20) (Figure 27.5).</p><p>Biosynthesis begins with arachidonic acid → PGH<sub>2</sub>, catalyzed by PGH synthase (PGHS), also called cyclooxygenase (COX), which adds O<sub>2</sub> to give PGG<sub>2</sub> and then reduces its hydroperoxide (–OOH) to an alcohol. There are two enzymes: COX-1 does the normal physiological production of prostaglandins and COX-2 makes extra in arthritis and other inflammation. Vioxx, Bextra and several other drugs inhibit COX-2 selectively but can cause serious heart and gastrointestinal problems in weakened patients. Further processing of PGH<sub>2</sub> gives the other eicosanoids; PGE synthase isomerizes it to PGE<sub>2</sub> (Figure 27.6).</p>",
+    "plain": "<p><b>Eicosanoids</b> (C20, from arachidonic acid): prostaglandins (5-ring), thromboxanes (6-ring with O), leukotrienes (no ring). Name: PG/TX/LT + letter (pattern) + subscript (C=C count).</p><p><b>Biosynthesis:</b> arachidonic acid + O₂ → PGG₂ → PGH₂ (COX), then e.g. PGE₂. COX-1 normal; COX-2 inflammation.</p><p><b>Effects:</b> blood pressure, clotting, inflammation, labor.</p>"
+   },
+   "examples": {
+    "sports": "Anti-inflammatory pain relievers that athletes take for sore joints work by blocking COX enzymes, so less prostaglandin is made.",
+    "music": "Every eicosanoid is a variation on one theme, arachidonic acid: twenty carbons, rearranged.",
+    "food": "Arachidonic acid comes from linoleic acid in the diet, found in vegetable oils.",
+    "gaming": "PGE₂ decodes like an item code: PG = prostaglandin, E = ring pattern, 2 = number of C=C.",
+    "health": "COX-2 inhibitors such as Vioxx and Bextra were designed to fight inflammation but carried heart and gastrointestinal risks.",
+    "racing": "COX is the pit stop where arachidonic acid picks up two O₂ molecules on its way to becoming PGH₂."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "eico"
+    },
+    {
+     "type": "steps",
+     "id": "pghs"
+    }
+   ],
+   "check": {
+    "q": "PGE₁ and PGE₂ differ in:",
+    "options": [
+     {
+      "t": "the number of C=C double bonds",
+      "ok": true,
+      "fb": "Right. The subscript counts them."
+     },
+     {
+      "t": "their ring substitution pattern",
+      "ok": false,
+      "fb": "Not quite. Both are E."
+     },
+     {
+      "t": "their ring size",
+      "ok": false,
+      "fb": "Not quite. Both are cyclopentanes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Terpenoids",
+   "title": "Terpenoids",
+   "text": {
+    "book": "<p><b>Terpenoids</b> are a vast, diverse group of lipids found in all living things (Chapter 8 <i>Chemistry Matters</i>). All contain a multiple of five carbons and are made biologically from the five-carbon precursor <b>isopentenyl diphosphate</b> (IPP) (Figure 27.7). Strictly, a terpenoid contains oxygen and a hydrocarbon is a terpene, but here <i>terpenoid</i> means both. They are classified by the number of five-carbon units: monoterpenoids have 10 carbons (two IPP), sesquiterpenoids 15, diterpenoids 20, and so on up to triterpenoids (C<sub>30</sub>) and tetraterpenoids (C<sub>40</sub>). Lanosterol, the triterpenoid from which steroid hormones are made, and β-carotene, a tetraterpenoid and a dietary source of vitamin A, are examples.</p><p>IPP, formerly isopentenyl pyrophosphate, is made by two pathways. In animals and higher plants, sesquiterpenoids and triterpenoids come mainly from the <i>mevalonate</i> pathway, while monoterpenoids, diterpenoids and tetraterpenoids come from the <i>1-deoxyxylulose 5-phosphate (DXP)</i> pathway, also called the methylerythritol phosphate (MEP) pathway; bacteria use both. The book follows the mevalonate pathway, the more common and better understood one.</p>",
+    "plain": "<p><b>Terpenoids:</b> multiples of 5 carbons, all from <b>IPP</b> (C5).</p><p><b>Classes:</b> mono C10, sesqui C15, di C20, tri C30 (lanosterol), tetra C40 (β-carotene).</p><p><b>IPP sources:</b> mevalonate pathway (sesqui-, triterpenoids in animals and plants) or DXP/MEP pathway (mono-, di-, tetraterpenoids).</p>"
+   },
+   "examples": {
+    "sports": "The menthol in sports rubs and cooling gels is a monoterpenoid, two IPP units.",
+    "music": "Terpenoids are built in five-carbon bars: 10, 15, 20, 30 or 40 carbons, never in between.",
+    "food": "The orange smell of citrus peel is limonene, and the red of tomatoes and the orange of carrots come from tetraterpenoids, lycopene and β-carotene.",
+    "gaming": "Every terpenoid is crafted from the same five-carbon block, IPP: stack two for a monoterpenoid, eight for a carotene.",
+    "health": "β-Carotene, a C40 tetraterpenoid, is a dietary source of vitamin A.",
+    "racing": "Patchouli alcohol and camphor are terpenoids; so is natural rubber, a polymer of five-carbon isoprene units."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "terp"
+    },
+    {
+     "type": "bars",
+     "id": "classes"
+    }
+   ],
+   "check": {
+    "q": "β-Carotene has 40 carbons, so it is a:",
+    "options": [
+     {
+      "t": "tetraterpenoid",
+      "ok": true,
+      "fb": "Right. Eight five-carbon units."
+     },
+     {
+      "t": "triterpenoid",
+      "ok": false,
+      "fb": "Not quite. That's C30."
+     },
+     {
+      "t": "diterpenoid",
+      "ok": false,
+      "fb": "Not quite. That's C20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Mevalonate",
+   "title": "The mevalonate pathway to isopentenyl diphosphate",
+   "text": {
+    "book": "<p>The mevalonate pathway (Figure 27.8) begins by converting acetate to acetyl CoA. <b>Step 1:</b> a Claisen condensation gives acetoacetyl CoA, catalyzed by acetoacetyl-CoA acetyltransferase: an acetyl group is first bound to a cysteine –SH of the enzyme by nucleophilic acyl substitution, and the enolate of a second acetyl CoA condenses with it. <b>Step 2:</b> an aldol-like addition of the enolate of a third acetyl CoA to acetoacetyl CoA, catalyzed by HMG-CoA synthase, gives (3<i>S</i>)-3-hydroxy-3-methylglutaryl CoA (HMG-CoA). <b>Step 3:</b> HMG-CoA reductase reduces HMG-CoA to (<i>R</i>)-mevalonate with two equivalents of NADPH, through an aldehyde: hydride transfer to the thioester carbonyl expels HSCoA, and a second hydride reduces the aldehyde.</p><p><b>Step 4:</b> three reactions turn mevalonate into IPP. Two phosphorylations by ATP give mevalonate 5-phosphate and then mevalonate 5-diphosphate. The third phosphorylates the tertiary –OH, followed by decarboxylation and loss of phosphate. That decarboxylation looks odd, since acids usually decarboxylate only when a second carbonyl group two atoms away can accept the electrons, as in β-keto acids and malonic acids. Here mevalonate-5-diphosphate decarboxylase phosphorylates the tertiary –OH, the phosphate leaves (S<sub>N</sub>1-like) to give a tertiary carbocation, and the positive charge accepts the electrons the way a β carbonyl would, so CO<sub>2</sub> leaves and isopentenyl diphosphate forms. (The diphosphate group is abbreviated OPP.)</p>",
+    "plain": "<p><b>1. Claisen:</b> 2 acetyl CoA → acetoacetyl CoA. <b>2. Aldol:</b> + acetyl CoA → (3<i>S</i>)-HMG-CoA. <b>3. Reduce:</b> 2 NADPH → (<i>R</i>)-mevalonate. <b>4.</b> 3 ATP: phosphorylate twice, then the tertiary OH; it leaves → carbocation → loses CO₂ → <b>IPP</b>.</p><p>The carbocation acts like the β carbonyl of a β-keto acid.</p>"
+   },
+   "examples": {
+    "sports": "The mevalonate pathway is a four-leg relay that starts with three acetyl CoA and hands off a five-carbon IPP.",
+    "music": "Claisen, aldol, reduction, decarboxylation: four movements, all from earlier chapters, played in sequence.",
+    "food": "Your body makes cholesterol from acetyl CoA by this pathway, whatever food the acetyl groups came from.",
+    "gaming": "Step 3, HMG-CoA reductase, is the bottleneck: block it and the whole quest line slows down.",
+    "health": "Statin drugs, which lower cholesterol, work by inhibiting HMG-CoA reductase, step 3 of this pathway.",
+    "racing": "The final step works like a β-keto acid decarboxylation, with a carbocation standing in for the carbonyl as the electron sink."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "mevalonate"
+    }
+   ],
+   "check": {
+    "q": "Why can mevalonate 5-diphosphate lose CO₂ even though it isn't a β-keto acid?",
+    "options": [
+     {
+      "t": "a tertiary carbocation forms two atoms away and accepts the electrons, like a β carbonyl",
+      "ok": true,
+      "fb": "Right. Section 27.5."
+     },
+     {
+      "t": "ATP pushes the CO₂ out",
+      "ok": false,
+      "fb": "Not quite. ATP phosphorylates the –OH, making the cation possible."
+     },
+     {
+      "t": "NADPH reduces the carboxylate",
+      "ok": false,
+      "fb": "Not quite. NADPH acts in step 3, not 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "IPP to terpenoids",
+   "title": "From isopentenyl diphosphate to terpenoids",
+   "text": {
+    "book": "<p>IPP first isomerizes to <b>dimethylallyl diphosphate</b> (DMAPP). IPP isomerase works through a carbocation: a hydrogen-bonded cysteine protonates the IPP double bond, giving a tertiary carbocation, and a glutamate removes a proton to give DMAPP; X-ray structures show the enzyme holds the substrate in a deep, well-protected pocket that shields the reactive cation from solvent. DMAPP and IPP then combine to the C<sub>10</sub> unit <b>geranyl diphosphate</b> (GPP), whose alcohol, geraniol, is a fragrant terpenoid in rose oil. Adding another IPP gives the C<sub>15</sub> <b>farnesyl diphosphate</b> (FPP), and so on to C<sub>25</sub>. Triterpenoids (C<sub>30</sub>) and tetraterpenoids (C<sub>40</sub>) come from dimerization of C<sub>15</sub> and C<sub>20</sub> units; triterpenoids and steroids come from dimerization of FPP to squalene (Figure 27.9).</p><p>Farnesyl diphosphate synthase catalyzes both couplings. It needs Mg<sup>2+</sup>, and the key step is a nucleophilic substitution in which the IPP double bond displaces diphosphate ion (PP<sub>i</sub>) from DMAPP; DMAPP probably ionizes first, S<sub>N</sub>1-like, to an allylic carbocation (Figure 27.10).</p><p>Monoterpenoids form from GPP by carbocation pathways catalyzed by terpene cyclases. GPP first isomerizes, by S<sub>N</sub>1-like dissociation and recombination, to linalyl diphosphate (LPP), which turns the C2–C3 double bond into a single bond and allows the chain to cyclize. Dissociation again and electrophilic addition of the cation to the far double bond give a cyclic cation, which may rearrange, undergo a hydride shift, be captured by a nucleophile or lose a proton, giving any of several hundred monoterpenoids: limonene, from citrus oils, by loss of a proton (Figure 27.11), or α-terpineol, by capture of water (Worked Example 27.1).</p>",
+    "plain": "<p><b>IPP → DMAPP:</b> protonate (Cys) → tertiary cation → deprotonate (Glu).</p><p><b>Chain growth:</b> DMAPP ionizes (allylic cation) + IPP → GPP (C10) → + IPP → FPP (C15). 2 FPP → squalene (C30).</p><p><b>Cyclization:</b> GPP → LPP → cation adds to the far C=C → ring cation → limonene (–H⁺) or α-terpineol (+H₂O).</p>"
+   },
+   "examples": {
+    "sports": "Building GPP and FPP is a chain of handoffs: each new IPP grabs the cation and passes the chain on, five carbons longer.",
+    "music": "Limonene and α-terpineol are the same cation resolved two ways: by losing a proton or by adding water.",
+    "food": "Limonene gives oranges and lemons their smell; geraniol gives roses theirs.",
+    "gaming": "IPP isomerase is a safe room: it hides the carbocation in a deep pocket so nothing outside can attack it.",
+    "health": "Squalene, from two farnesyl diphosphates, is the precursor of cholesterol and every steroid hormone.",
+    "racing": "DMAPP's allylic cation has the charge shared over two carbons, like a car with two drivers; IPP attacks the less hindered end."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "ipp"
+    },
+    {
+     "type": "figure",
+     "view": "ipp",
+     "caption": "Computed: IPP and DMAPP compared, the tertiary cation of IPP isomerase and DMAPP's allylic cation, with charge maps."
+    },
+    {
+     "type": "steps",
+     "id": "limonene"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "terp"
+     ],
+     "title": "Practice: eicosanoids and terpenoids"
+    }
+   ],
+   "check": {
+    "q": "GPP coupling works because DMAPP ionizes to a cation that is:",
+    "options": [
+     {
+      "t": "allylic, with the positive charge shared by two carbons",
+      "ok": true,
+      "fb": "Right. Section 27.5."
+     },
+     {
+      "t": "primary and localized",
+      "ok": false,
+      "fb": "Not quite. A primary cation would be far too unstable."
+     },
+     {
+      "t": "aromatic",
+      "ok": false,
+      "fb": "Not quite. It is an allylic cation."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Eicosanoids are made from:",
+   "options": [
+    "arachidonic acid",
+    "oleic acid",
+    "cholesterol",
+    "squalene"
+   ],
+   "a": 0,
+   "why": "Section 27.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Prostaglandins contain a:",
+   "options": [
+    "five-membered ring",
+    "six-membered ring with O",
+    "benzene ring",
+    "no ring"
+   ],
+   "a": 0,
+   "why": "Section 27.4.",
+   "part": "p1"
+  },
+  {
+   "q": "COX enzymes convert arachidonic acid to:",
+   "options": [
+    "PGH₂",
+    "cholesterol",
+    "IPP",
+    "GPP"
+   ],
+   "a": 0,
+   "why": "Section 27.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Terpenoids are built from:",
+   "options": [
+    "isopentenyl diphosphate",
+    "glycerol",
+    "acetylene",
+    "glucose"
+   ],
+   "a": 0,
+   "why": "Section 27.5.",
+   "part": "p2"
+  },
+  {
+   "q": "A monoterpenoid has:",
+   "options": [
+    "10 carbons",
+    "5 carbons",
+    "15 carbons",
+    "20 carbons"
+   ],
+   "a": 0,
+   "why": "Section 27.5.",
+   "part": "p2"
+  },
+  {
+   "q": "Step 2 of the mevalonate pathway is a(n):",
+   "options": [
+    "aldol-like addition",
+    "Claisen condensation",
+    "reduction",
+    "decarboxylation"
+   ],
+   "a": 0,
+   "why": "Figure 27.8.",
+   "part": "p3"
+  },
+  {
+   "q": "HMG-CoA reductase uses:",
+   "options": [
+    "two NADPH",
+    "ATP",
+    "O₂",
+    "FAD"
+   ],
+   "a": 0,
+   "why": "Section 27.5.",
+   "part": "p3"
+  },
+  {
+   "q": "IPP isomerase makes:",
+   "options": [
+    "DMAPP",
+    "GPP",
+    "FPP",
+    "mevalonate"
+   ],
+   "a": 0,
+   "why": "Section 27.5.",
+   "part": "p4"
+  },
+  {
+   "q": "Geraniol is found in:",
+   "options": [
+    "rose oil",
+    "citrus peel",
+    "beeswax",
+    "olive oil"
+   ],
+   "a": 0,
+   "why": "Section 27.5.",
+   "part": "p4"
+  },
+  {
+   "q": "Limonene forms from a cyclic cation by:",
+   "options": [
+    "loss of H⁺",
+    "addition of water",
+    "hydride shift only",
+    "oxidation"
+   ],
+   "a": 0,
+   "why": "Figure 27.11.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Eicosanoids",
+   "body": "C20 from {{arachidonic acid}}: PG, TX, LT.",
+   "say": "Figure 27.4."
+  },
+  {
+   "title": "Names",
+   "body": "PGE₂: ring {{pattern}} E, {{two}} C=C.",
+   "say": "Figure 27.5."
+  },
+  {
+   "title": "COX",
+   "body": "Arachidonic acid + O₂ → {{PGH₂}}. COX-2: {{inflammation}}.",
+   "say": "Vioxx, Bextra."
+  },
+  {
+   "title": "Terpenoids",
+   "body": "Multiples of {{5}} carbons, from {{IPP}}.",
+   "say": "Mono, sesqui, di, tri, tetra."
+  },
+  {
+   "title": "Mevalonate",
+   "body": "Claisen, {{aldol}}, reduction, phosphorylation/decarboxylation.",
+   "say": "Three acetyl CoA."
+  },
+  {
+   "title": "IPP → DMAPP",
+   "body": "Through a {{tertiary}} carbocation.",
+   "say": "Cys protonates; Glu deprotonates."
+  },
+  {
+   "title": "Coupling",
+   "body": "DMAPP's {{allylic}} cation + IPP → GPP.",
+   "say": "Then FPP, then squalene."
+  },
+  {
+   "title": "Monoterpenoids",
+   "body": "GPP → LPP → {{cyclic cation}} → limonene.",
+   "say": "Or α-terpineol with water."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why do pain relievers have anything to do with fatty acids?"
+  },
+  {
+   "who": "T",
+   "text": "Inflammation uses prostaglandins, and prostaglandins are made from arachidonic acid, a C20 fatty acid, by the COX enzymes. Block COX and you make fewer prostaglandins."
+  },
+  {
+   "who": "S",
+   "text": "What makes something a terpenoid?"
+  },
+  {
+   "who": "T",
+   "text": "It's built from five-carbon IPP units, so it has 10, 15, 20, 30 or 40 carbons. Limonene, camphor, β-carotene and the steroids' parent lanosterol all qualify."
+  },
+  {
+   "who": "S",
+   "text": "The mevalonate pathway looks long."
+  },
+  {
+   "who": "T",
+   "text": "But every step is a reaction you've seen: a Claisen, an aldol, a reduction, and a decarboxylation helped by a carbocation instead of a carbonyl."
+  },
+  {
+   "who": "S",
+   "text": "Why does DMAPP react and IPP doesn't, if they're isomers?"
+  },
+  {
+   "who": "T",
+   "text": "DMAPP's diphosphate is allylic, so when it leaves the positive charge spreads over two carbons. The live figure shows that cation's charge map. IPP's double bond is then the nucleophile."
+  },
+  {
+   "who": "S",
+   "text": "How do you get a ring like limonene out of a chain?"
+  },
+  {
+   "who": "T",
+   "text": "GPP shuffles to linalyl diphosphate so the chain can bend, ionizes, and the cation adds to the double bond at the other end. Lose a proton and you have limonene; add water and you have α-terpineol."
+  }
+ ],
+ "mindmap": {
+  "label": "Eicosanoids and terpenoids",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Eicosanoids",
+    "part": "p1",
+    "children": [
+     {
+      "label": "PG/TX/LT",
+      "part": "p1"
+     },
+     {
+      "label": "COX",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Terpenoids",
+    "part": "p2",
+    "children": [
+     {
+      "label": "C5 units",
+      "part": "p2"
+     },
+     {
+      "label": "classes",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Mevalonate",
+    "part": "p3",
+    "children": [
+     {
+      "label": "HMG-CoA",
+      "part": "p3"
+     },
+     {
+      "label": "IPP",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Building up",
+    "part": "p4",
+    "children": [
+     {
+      "label": "DMAPP",
+      "part": "p4"
+     },
+     {
+      "label": "GPP/FPP",
+      "part": "p4"
+     },
+     {
+      "label": "limonene",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

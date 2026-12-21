@@ -1,0 +1,509 @@
+{
+ "title": "Steroids",
+ "section": "27.6–27.7",
+ "chapter": "Chapter 27",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/27-6-steroids",
+ "figureUrl": "../lipids/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Structure",
+   "title": "Steroid structure",
+   "text": {
+    "book": "<p>Plant and animal lipid extracts also contain <b>steroids</b>, molecules derived from the triterpenoid lanosterol whose structures are built on a tetracyclic ring system. The rings are lettered A, B, C and D from the lower left. The three six-membered rings (A, B and C) are chairs, but their rigid fused geometry stops them from ring-flipping.</p><p>Two cyclohexane rings can be joined cis, as in <i>cis</i>-decalin, with both groups at the ring junction (the <i>angular</i> groups) on the same side, or trans, as in <i>trans</i>-decalin, with them on opposite sides. In steroids the A–B fusion can be cis or trans, but the B–C and C–D fusions are usually trans (Figure 27.12). Substituents on the ring system are axial or equatorial, and, as for simple cyclohexanes, equatorial is generally more favorable for steric reasons; the hydroxyl group of cholesterol, for example, is equatorial.</p>",
+    "plain": "<p><b>Steroid:</b> four fused rings, A, B, C (six-membered chairs, no ring flip) and D (five).</p><p><b>Ring fusion:</b> cis (junction H's same side) or trans (opposite). A–B cis or trans; B–C, C–D trans.</p><p><b>Substituents:</b> equatorial preferred; cholesterol's OH is equatorial.</p>"
+   },
+   "examples": {
+    "sports": "The steroid skeleton is a locked frame: three chairs welded together so none of them can flip.",
+    "music": "Four rings, A to D, read left to right like four bars of one phrase.",
+    "food": "Cholesterol, found only in animal foods, has this four-ring frame with an equatorial –OH on ring A.",
+    "gaming": "Trans-decalin is the flat, sturdy build; cis-decalin is bent like a tent.",
+    "health": "Cholesterol is the parent of every steroid hormone in the body.",
+    "racing": "Trans-fused rings make a flat, rigid chassis; a cis fusion puts a bend in it."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "decalin"
+    },
+    {
+     "type": "figure",
+     "view": "decalin",
+     "caption": "Computed: cis- and trans-decalin, and how much more stable the trans isomer is."
+    },
+    {
+     "type": "figure",
+     "view": "cholesterol",
+     "caption": "Computed: cholesterol (equatorial –OH) and epicholesterol (axial –OH), and the cost of the axial –OH."
+    }
+   ],
+   "check": {
+    "q": "In trans-decalin, the hydrogens at the ring junction are:",
+    "options": [
+     {
+      "t": "on opposite sides",
+      "ok": true,
+      "fb": "Right. Trans fusion."
+     },
+     {
+      "t": "on the same side",
+      "ok": false,
+      "fb": "Not quite. That's cis-decalin."
+     },
+     {
+      "t": "in the plane of the rings",
+      "ok": false,
+      "fb": "Not quite. Each junction hydrogen points up or down, off the ring system."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Hormones",
+   "title": "Steroid hormones",
+   "text": {
+    "book": "<p>In humans most steroids are <b>hormones</b>, chemical messengers secreted by endocrine glands and carried in the blood to target tissues. The two main classes are the <i>sex hormones</i>, which control maturation, tissue growth and reproduction, and the <i>adrenocortical hormones</i>, which regulate a variety of metabolic processes.</p><p>Testosterone and androsterone are the two most important male sex hormones, or <b>androgens</b>, responsible for male secondary sex characteristics at puberty and for tissue and muscle growth; both are made in the testes from cholesterol. Androstenedione is a minor hormone that has drawn attention because of its use by prominent athletes. Estrone and estradiol are the two most important female sex hormones, or <b>estrogens</b>, made in the ovaries from testosterone; they control female secondary sex characteristics and the menstrual cycle, and both have a benzene-like aromatic A ring. A <b>progestin</b>, chiefly progesterone, prepares the uterus for implantation of a fertilized ovum.</p><p>Adrenocortical steroids come from the adrenal glands, near the upper end of each kidney. <b>Mineralocorticoids</b> such as aldosterone control tissue swelling by regulating the Na<sup>+</sup>/K<sup>+</sup> balance; <b>glucocorticoids</b> such as hydrocortisone regulate glucose metabolism and control inflammation, and glucocorticoid ointments bring down swelling from poison oak or poison ivy. Many synthetic steroids have been made in the search for drugs. Most birth-control pills combine a synthetic estrogen such as ethynylestradiol and a synthetic progestin such as norethindrone, and <b>anabolic steroids</b> such as methandrostenolone (Dianabol) are synthetic androgens that mimic testosterone's tissue-building effects.</p>",
+    "plain": "<p><b>Sex hormones:</b> androgens (testosterone, androsterone), estrogens (estrone, estradiol: aromatic A ring), progestins (progesterone).</p><p><b>Adrenocortical:</b> mineralocorticoids (aldosterone: Na⁺/K⁺), glucocorticoids (hydrocortisone: glucose, inflammation).</p><p><b>Synthetic:</b> ethynylestradiol + norethindrone (birth control); anabolic steroids (Dianabol).</p>"
+   },
+   "examples": {
+    "sports": "Anabolic steroids such as methandrostenolone (Dianabol) mimic testosterone's muscle-building effect; androstenedione drew attention for its use by prominent athletes.",
+    "music": "Testosterone and estradiol are nearly the same molecule; the aromatic A ring is the key change between them.",
+    "food": "Steroid hormones are made in the body from cholesterol, whether the cholesterol came from food or was made from acetyl CoA.",
+    "gaming": "Same four-ring frame, different loadouts: a ketone here, an aromatic ring there, and the hormone's job changes completely.",
+    "health": "Hydrocortisone cream, a glucocorticoid, reduces swelling from poison ivy or poison oak.",
+    "racing": "Aldosterone is the body's coolant controller, keeping the Na⁺/K⁺ balance and so fluid levels in check."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "hormones"
+    }
+   ],
+   "check": {
+    "q": "Which feature identifies estradiol as an estrogen?",
+    "options": [
+     {
+      "t": "an aromatic A ring",
+      "ok": true,
+      "fb": "Right. Estrone and estradiol both have one."
+     },
+     {
+      "t": "a ketone on ring A",
+      "ok": false,
+      "fb": "Not quite. That's testosterone and progesterone."
+     },
+     {
+      "t": "a five-membered A ring",
+      "ok": false,
+      "fb": "Not quite. Ring D is the five-membered one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Biosynthesis",
+   "title": "Biosynthesis of steroids",
+   "text": {
+    "book": "<p>Steroids are heavily modified triterpenoids made from farnesyl diphosphate (C<sub>15</sub>). Reductive dimerization gives the open-chain hydrocarbon squalene (C<sub>30</sub>), which becomes lanosterol; further rearrangements and degradations give the various steroids (Figure 27.13). The conversion of squalene to lanosterol is one of the most studied biosynthetic transformations: from an achiral open-chain polyene, just two enzymes form six C–C bonds, four rings and seven chirality centers.</p><p>Squalene epoxidase first converts squalene to (3<i>S</i>)-2,3-oxidosqualene. O<sub>2</sub> supplies the epoxide oxygen, with NADPH and a flavin coenzyme: FADH<sub>2</sub> and O<sub>2</sub> give a flavin hydroperoxide that transfers an oxygen to the squalene double bond, much as a peroxyacid does in the laboratory (Figure 27.14). Oxidosqualene-lanosterol cyclase then folds the chain so its double bonds line up for a cascade of intramolecular electrophilic additions, followed by hydride and methyl migrations (Figure 27.15). Except for the first step, the cascade is probably stepwise, through carbocations stabilized by the electron-rich aromatic amino acids of the enzyme.</p><p>An aspartic acid protonates the epoxide, and the 5,10 double bond opens it, giving a tertiary cation at C10 (steroid numbering); addition of C10 to the 8,9 double bond gives a bicyclic tertiary cation at C8. The third cyclization is unusual: it gives a secondary cation at C13, not the tertiary one at C14 (non-Markovnikov), though the tertiary cation may form first and rearrange, and the secondary one is probably stabilized by a nearby aromatic ring. The fourth cyclization, at the 17,20 double bond, gives the protosteryl cation. Then a hydride shifts from C17 to C20 (setting <i>R</i> at C20), another from C13 to C17 on the bottom face, a methyl from C14 to C13 on the top face and another from C8 to C14 on the bottom face, putting the charge at C8; a histidine removes the β proton from C9 to give lanosterol. Further steps lead to cholesterol, the branch point from which all other steroids are made.</p>",
+    "plain": "<p><b>2 FPP → squalene</b> (C30) <b>→ (3<i>S</i>)-2,3-oxidosqualene</b> (O₂, NADPH, flavin) <b>→ lanosterol → cholesterol</b>.</p><p><b>Cyclase cascade:</b> protonate epoxide → four cationic ring closures (C10, C8, C13, then protosteryl cation) → two H and two CH₃ shifts → lose H⁺ from C9. Six C–C bonds, four rings, seven chirality centers, two enzymes.</p>"
+   },
+   "examples": {
+    "sports": "The lanosterol cyclization is a perfectly choreographed play: four ring closures and four shifts, each step setting up the next.",
+    "music": "Squalene to lanosterol is one long crescendo of carbocations, resolving at the end when a histidine takes a proton.",
+    "food": "Squalene, the open-chain precursor of cholesterol, was first found in shark liver oil and is also in olive oil.",
+    "gaming": "One enzyme, one achiral chain, and out comes a four-ring molecule with seven chirality centers: a perfect combo.",
+    "health": "Cholesterol made this way is the branch point for every steroid hormone, from cortisol to testosterone.",
+    "racing": "The cyclase is a jig that holds the squalene chain in exactly the right folded shape before the cascade starts."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "lanosterol"
+    }
+   ],
+   "check": {
+    "q": "How many rings does oxidosqualene-lanosterol cyclase form?",
+    "options": [
+     {
+      "t": "four",
+      "ok": true,
+      "fb": "Right. Rings A, B, C and D."
+     },
+     {
+      "t": "two",
+      "ok": false,
+      "fb": "Not quite. Two enzymes, but four rings."
+     },
+     {
+      "t": "six",
+      "ok": false,
+      "fb": "Not quite. Six C–C bonds, four rings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Heart disease",
+   "title": "Chemistry Matters: saturated fats, cholesterol and heart disease",
+   "text": {
+    "book": "<p>A diet rich in saturated animal fat often raises blood serum cholesterol, especially in sedentary, overweight people; a diet lower in saturated fat and higher in polyunsaturated fat lowers it. A serum cholesterol above 240 mg/dL (desirable: below 200 mg/dL) is correlated with more coronary artery disease, in which cholesterol deposits build up on the inner walls of the coronary arteries and block blood flow to the heart muscle.</p><p>Blood <b>lipoprotein</b> levels are a better guide. Lipoproteins have lipid and protein parts and carry lipids through the body; by density they are very-low-density (VLDL), low-density (LDL) and high-density (HDL) (Table 27.3). VLDLs carry triglycerides from the intestines to the tissues; LDLs and HDLs carry cholesterol to and from the liver. LDLs deliver cholesterol, as its fatty-acid ester, to the tissues, and HDLs remove it, as its stearate ester, from dying cells; if LDLs deliver more than is needed and too little HDL is present to remove it, the excess is deposited in the arteries. So a low LDL level and a high HDL level are good, and HDL also contains an antioxidant enzyme. As a rule of thumb, risk drops about 25% for each 5 mg/dL increase in HDL.</p><p>A generally healthful lifestyle is the most important factor for high HDL: obesity, smoking and lack of exercise lower it, and regular exercise and a sensible diet raise it. Distance runners and other endurance athletes have HDL levels nearly 50% higher than the general population. Diets high in cold-water fish such as salmon and whitefish raise HDL and lower blood cholesterol, since these fish contain almost entirely polyunsaturated fat with a large share of omega-3 fatty acids; animal fat from red meat and cooking fats should be minimized, since saturated fats and monounsaturated trans fats raise blood cholesterol.</p>",
+    "plain": "<p><b>Cholesterol:</b> &gt;240 mg/dL linked to heart disease; &lt;200 mg/dL desirable.</p><p><b>Lipoproteins:</b> VLDL (triglycerides), LDL (cholesterol to tissues; want low, &lt;100 mg/dL), HDL (cholesterol away; want high, &gt;60 mg/dL).</p><p><b>Raise HDL:</b> exercise, sensible diet, fish with omega-3s. <b>Limit</b> saturated and trans fats.</p>"
+   },
+   "examples": {
+    "sports": "Endurance athletes have HDL levels nearly 50% higher than the general population.",
+    "music": "LDL and HDL are the delivery and pickup trucks for cholesterol: you want fewer deliveries and more pickups.",
+    "food": "Salmon and other cold-water fish carry mostly polyunsaturated fat, rich in omega-3s, which raise HDL.",
+    "gaming": "Two stats to watch: keep LDL low and HDL high. Every 5 mg/dL more HDL cuts risk by about 25%.",
+    "health": "Smoking, obesity and inactivity lower HDL; regular exercise and a sensible diet raise it.",
+    "racing": "More protein makes a lipoprotein denser: HDL is the heaviest, about one-third protein."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "lipo"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "steroids"
+     ],
+     "title": "Practice: steroids"
+    }
+   ],
+   "check": {
+    "q": "For heart health, the better pattern is:",
+    "options": [
+     {
+      "t": "low LDL and high HDL",
+      "ok": true,
+      "fb": "Right. Less cholesterol delivered, more removed."
+     },
+     {
+      "t": "high LDL and low HDL",
+      "ok": false,
+      "fb": "Not quite. That's the risky pattern."
+     },
+     {
+      "t": "high LDL and high HDL",
+      "ok": false,
+      "fb": "Not quite. High LDL means more cholesterol delivered to the arteries."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Steroids are derived from the triterpenoid:",
+   "options": [
+    "lanosterol",
+    "limonene",
+    "camphor",
+    "geraniol"
+   ],
+   "a": 0,
+   "why": "Section 27.6.",
+   "part": "p1"
+  },
+  {
+   "q": "The steroid rings A, B and C are:",
+   "options": [
+    "chairs that can't ring-flip",
+    "boats",
+    "planar",
+    "five-membered"
+   ],
+   "a": 0,
+   "why": "Section 27.6.",
+   "part": "p1"
+  },
+  {
+   "q": "Which steroid ring fusion can be cis or trans?",
+   "options": [
+    "A–B",
+    "B–C",
+    "C–D",
+    "none"
+   ],
+   "a": 0,
+   "why": "Figure 27.12.",
+   "part": "p1"
+  },
+  {
+   "q": "Testosterone is an:",
+   "options": [
+    "androgen",
+    "estrogen",
+    "progestin",
+    "glucocorticoid"
+   ],
+   "a": 0,
+   "why": "Section 27.6.",
+   "part": "p2"
+  },
+  {
+   "q": "Estrogens are made in the ovaries from:",
+   "options": [
+    "testosterone",
+    "aldosterone",
+    "squalene",
+    "progesterone only"
+   ],
+   "a": 0,
+   "why": "Section 27.6.",
+   "part": "p2"
+  },
+  {
+   "q": "Norethindrone is a synthetic:",
+   "options": [
+    "progestin",
+    "estrogen",
+    "androgen",
+    "glucocorticoid"
+   ],
+   "a": 0,
+   "why": "Section 27.6.",
+   "part": "p2"
+  },
+  {
+   "q": "Squalene comes from two molecules of:",
+   "options": [
+    "farnesyl diphosphate",
+    "geranyl diphosphate",
+    "acetyl CoA",
+    "lanosterol"
+   ],
+   "a": 0,
+   "why": "Section 27.7.",
+   "part": "p3"
+  },
+  {
+   "q": "The epoxide of 2,3-oxidosqualene comes from:",
+   "options": [
+    "O₂",
+    "water",
+    "a peroxyacid",
+    "H₂O₂"
+   ],
+   "a": 0,
+   "why": "Section 27.7.",
+   "part": "p3"
+  },
+  {
+   "q": "Lanosterol formation ends when a histidine removes a proton from:",
+   "options": [
+    "C9",
+    "C3",
+    "C17",
+    "C20"
+   ],
+   "a": 0,
+   "why": "Section 27.7.",
+   "part": "p3"
+  },
+  {
+   "q": "HDL carries cholesterol:",
+   "options": [
+    "away from tissues",
+    "to tissues",
+    "into fat cells only",
+    "to the intestines"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Steroids",
+   "body": "Four rings, {{A–D}}; chairs that can't {{flip}}.",
+   "say": "From lanosterol."
+  },
+  {
+   "title": "Ring fusion",
+   "body": "{{trans}}-Decalin: junction H's opposite; {{cis}}: same side.",
+   "say": "A–B either; B–C, C–D trans."
+  },
+  {
+   "title": "Equatorial",
+   "body": "Cholesterol's –OH is {{equatorial}}.",
+   "say": "Figure 27.12."
+  },
+  {
+   "title": "Sex hormones",
+   "body": "Androgens, {{estrogens}} (aromatic A ring), progestins.",
+   "say": "Testosterone, estradiol, progesterone."
+  },
+  {
+   "title": "Adrenocortical",
+   "body": "{{Mineralocorticoids}} (aldosterone), glucocorticoids ({{hydrocortisone}}).",
+   "say": "Na⁺/K⁺; glucose, inflammation."
+  },
+  {
+   "title": "Squalene",
+   "body": "2 {{FPP}} → squalene → oxidosqualene.",
+   "say": "Flavin hydroperoxide."
+  },
+  {
+   "title": "Cyclization",
+   "body": "Four ring closures, then H and CH₃ {{shifts}}: {{lanosterol}}.",
+   "say": "Seven chirality centers."
+  },
+  {
+   "title": "Lipoproteins",
+   "body": "Low {{LDL}}, high {{HDL}}.",
+   "say": "Table 27.3."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why can't the steroid rings flip like cyclohexane?"
+  },
+  {
+   "who": "T",
+   "text": "They're fused. Flipping one chair would have to flip the ring it shares bonds with, and with trans fusions that's impossible."
+  },
+  {
+   "who": "S",
+   "text": "Is trans-decalin really more stable than cis?"
+  },
+  {
+   "who": "T",
+   "text": "Yes. In trans-decalin each ring is attached to the other through equatorial bonds. The live figure computes the difference and compares it with the measured value."
+  },
+  {
+   "who": "S",
+   "text": "How different are testosterone and estradiol?"
+  },
+  {
+   "who": "T",
+   "text": "Barely. Estradiol has an aromatic A ring and no methyl at the A–B junction. That small change makes a completely different hormone."
+  },
+  {
+   "who": "S",
+   "text": "How does a cell make four rings at once?"
+  },
+  {
+   "who": "T",
+   "text": "The cyclase folds oxidosqualene into exactly the right shape, protonates the epoxide, and each double bond in turn attacks the cation before it. Then hydrogens and methyls shift, and a histidine takes a proton. Six C–C bonds, four rings, seven chirality centers."
+  },
+  {
+   "who": "S",
+   "text": "And LDL versus HDL?"
+  },
+  {
+   "who": "T",
+   "text": "LDL delivers cholesterol to tissues, HDL takes it away. You want low LDL and high HDL, and exercise is one of the best ways to raise HDL."
+  }
+ ],
+ "mindmap": {
+  "label": "Steroids",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Structure",
+    "part": "p1",
+    "children": [
+     {
+      "label": "rings A–D",
+      "part": "p1"
+     },
+     {
+      "label": "cis/trans fusion",
+      "part": "p1"
+     },
+     {
+      "label": "equatorial OH",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Hormones",
+    "part": "p2",
+    "children": [
+     {
+      "label": "sex",
+      "part": "p2"
+     },
+     {
+      "label": "adrenocortical",
+      "part": "p2"
+     },
+     {
+      "label": "synthetic",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Biosynthesis",
+    "part": "p3",
+    "children": [
+     {
+      "label": "squalene",
+      "part": "p3"
+     },
+     {
+      "label": "cyclase cascade",
+      "part": "p3"
+     },
+     {
+      "label": "lanosterol",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Heart disease",
+    "part": "p4",
+    "children": [
+     {
+      "label": "LDL",
+      "part": "p4"
+     },
+     {
+      "label": "HDL",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

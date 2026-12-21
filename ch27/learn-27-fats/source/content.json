@@ -1,0 +1,526 @@
+{
+ "title": "Fats, Oils, Soaps and Phospholipids",
+ "section": "27.1–27.3",
+ "chapter": "Chapter 27",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/27-1-waxes-fats-and-oils",
+ "figureUrl": "../lipids/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Lipids",
+   "title": "Lipids, waxes and triacylglycerols",
+   "text": {
+    "book": "<p><b>Lipids</b> are naturally occurring organic molecules with limited solubility in water that can be extracted from organisms with nonpolar organic solvents. Fats, oils, waxes, many vitamins and hormones, and most of the nonprotein parts of cell membranes are lipids. Unlike carbohydrates and proteins, lipids are defined by a physical property, solubility, not by structure. They come in two broad types: those with ester linkages that can be hydrolyzed, such as fats and waxes, and those without, such as cholesterol and the other steroids.</p><p><b>Waxes</b> are mixtures of esters of long-chain carboxylic acids (usually an even number of carbons from 16 to 36) with long-chain alcohols (even, 24 to 36). A major component of beeswax is triacontyl hexadecanoate, the ester of 1-triacontanol (C<sub>30</sub>) and hexadecanoic acid (C<sub>16</sub>); the protective coatings of fruits, berries, leaves and fur are similar.</p><p>Animal fats such as butter and lard are solids and vegetable oils such as corn and peanut oil are liquids, but both are <b>triacylglycerols</b> (triglycerides): triesters of glycerol with three long-chain carboxylic acids called <b>fatty acids</b>. Animals store energy as fat because fats are much less oxidized than carbohydrates and provide about six times as much energy as an equal weight of stored, hydrated glycogen. Hydrolysis with aqueous NaOH gives glycerol and three fatty acids, which are generally unbranched, have an even number of carbons between 12 and 20, and have mostly <i>Z</i> (cis) double bonds. The three acids of one molecule need not be the same, and a fat or oil is a complex mixture.</p>",
+    "plain": "<p><b>Lipid:</b> dissolves in nonpolar solvents, not water. Hydrolyzable (fats, waxes) or not (steroids).</p><p><b>Wax:</b> long-chain acid + long-chain alcohol ester (beeswax: C₁₆ acid + C₃₀ alcohol).</p><p><b>Fat or oil:</b> triacylglycerol = glycerol + 3 fatty acids. Fatty acids: unbranched, even C₁₂–C₂₀, cis C=C. About 6× the energy of hydrated glycogen per weight.</p>"
+   },
+   "examples": {
+    "sports": "On a long run your body burns stored fat; gram for gram it holds about six times the energy of hydrated glycogen.",
+    "music": "A triacylglycerol is a three-note chord on a glycerol stem: the three fatty acids can all be different.",
+    "food": "Butter and olive oil are both triacylglycerols; what makes one solid and the other liquid is in their fatty acids.",
+    "gaming": "Lipids are the one class defined by a stat (solubility) instead of by a build (structure).",
+    "health": "Cholesterol is a lipid too, but a steroid: it has no ester to hydrolyze.",
+    "racing": "Fat is the body's long-range fuel tank: much less oxidized than sugar, so more energy per kilogram."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "tag"
+    }
+   ],
+   "check": {
+    "q": "Lipids are grouped together because they:",
+    "options": [
+     {
+      "t": "dissolve in nonpolar organic solvents, not in water",
+      "ok": true,
+      "fb": "Right. A physical property."
+     },
+     {
+      "t": "all contain glycerol",
+      "ok": false,
+      "fb": "Not quite. Steroids don't."
+     },
+     {
+      "t": "all have ester bonds",
+      "ok": false,
+      "fb": "Not quite. Cholesterol has none."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Fatty acids",
+   "title": "Fatty acids: saturated, unsaturated and trans",
+   "text": {
+    "book": "<p>More than 100 fatty acids are known and about 40 are widespread (Table 27.1). Palmitic (C<sub>16</sub>) and stearic (C<sub>18</sub>) acids are the most abundant saturated ones; oleic and linoleic acids (both C<sub>18</sub>) the most abundant unsaturated ones. Oleic acid is monounsaturated, with one double bond; linoleic, linolenic and arachidonic acids are <b>polyunsaturated fatty acids</b>. Linoleic and linolenic acids occur in cream and are essential in the human diet. Linolenic acid is an <b>omega-3 fatty acid</b>, with a double bond three carbons in from the noncarboxyl end; omega-3 acids have been found to lower blood triglycerides and reduce the risk of heart attack.</p><p>Unsaturated fatty acids melt lower than saturated ones, and the same is true of their triacylglycerols. Vegetable oils have a higher proportion of unsaturated acids than animal fats (Table 27.2), so they melt lower. Saturated chains have a uniform shape that packs efficiently in a crystal; the cis C=C bonds of unsaturated chains put bends and kinks in them that make crystallization harder, and the more double bonds, the lower the melting point.</p><p>The C=C bonds of vegetable oils can be reduced by catalytic hydrogenation, usually at high temperature over nickel, to give solid or semisolid fats. Before 2015, margarine and shortening were made by hydrogenating soybean, peanut or cottonseed oil, but hydrogenation also isomerizes some of the remaining cis double bonds to trans, giving fats with about 10–15% trans fatty acids, such as elaidic acid from linoleic acid. Trans fatty acids raise blood cholesterol and the risk of heart problems; since 2015 the FDA no longer considers them safe, and they have been phased out of industrially produced foods.</p>",
+    "plain": "<p><b>Saturated:</b> no C=C (palmitic, stearic). <b>Mono-</b> and <b>polyunsaturated:</b> one or more cis C=C (oleic; linoleic, linolenic, arachidonic). <b>Omega-3:</b> C=C 3 carbons from the CH₃ end.</p><p><b>Melting point:</b> straight saturated chains pack → solids; cis kinks → oils.</p><p><b>Hydrogenation</b> (H₂, Ni) makes oils solid but creates some <b>trans</b> fats (10–15%), now phased out (FDA, 2015).</p>"
+   },
+   "examples": {
+    "sports": "Fish oil supplements, popular with athletes, are sold for their omega-3 fatty acids.",
+    "music": "A cis double bond is a hairpin turn in the melody line; trans keeps the line straight.",
+    "food": "Coconut oil is solid on a cool day because half of it is lauric acid, a saturated acid; olive oil is about 80% oleic acid and stays liquid.",
+    "gaming": "Saturated chains stack like perfect Tetris pieces; every cis kink is a piece that won't fit flat.",
+    "health": "Trans fats raise blood cholesterol; the FDA stopped considering them safe in 2015.",
+    "racing": "Straight saturated chains line up like cars on a grid; kinked unsaturated chains can't, so the oil stays liquid."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "fa"
+    },
+    {
+     "type": "bars",
+     "id": "mp"
+    },
+    {
+     "type": "figure",
+     "view": "fatty",
+     "caption": "Computed: stearic, oleic, elaidic and linolenic acids in 3D: the straight chains and the kinks."
+    },
+    {
+     "type": "bars",
+     "id": "sources"
+    },
+    {
+     "type": "rx",
+     "id": "fats"
+    }
+   ],
+   "check": {
+    "q": "Why does oleic acid melt about 55 °C lower than stearic acid?",
+    "options": [
+     {
+      "t": "its cis double bond kinks the chain, so it packs poorly in a crystal",
+      "ok": true,
+      "fb": "Right. Same length, one kink."
+     },
+     {
+      "t": "it is shorter",
+      "ok": false,
+      "fb": "Not quite. Both are C18."
+     },
+     {
+      "t": "it is more polar",
+      "ok": false,
+      "fb": "Not quite. The double bond barely changes the polarity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Soap",
+   "title": "Soap",
+   "text": {
+    "book": "<p>Soap has been used for nearly 5000 years: by 2800 BC the Babylonians boiled fats with ashes, and Egyptian medical papyri from 1550 BC describe bathing with soap made from fats, oils and alkaline salts. Chemically, soap is a mixture of the sodium or potassium salts of long-chain fatty acids, made by hydrolysis of animal fat with alkali, a reaction called <b>saponification</b>. Wood ash supplied the alkali until the early 1800s, when the LeBlanc process made Na<sub>2</sub>CO<sub>3</sub> from sodium sulfate and limestone. Crude soap curds are purified by boiling with water and adding NaCl or KCl to precipitate the carboxylate salts, which are dried, perfumed and pressed into bars; dyes, antiseptics, pumice or blown-in air make colored, medicated, scouring or floating soaps, but all soaps are basically the same.</p><p>Soap cleans because its two ends are so different: the ionic carboxylate head is hydrophilic, attracted to water, and the long hydrocarbon tail is hydrophobic and dissolves in oils. In water the tails cluster inside a tangled ball with the heads on its surface: a <b>micelle</b> (Figure 27.2). Grease and oil droplets dissolve in the hydrocarbon center and are rinsed away.</p><p>In hard water, which contains metal ions, the soluble sodium carboxylates become insoluble magnesium and calcium salts: the ring around the bathtub and the gray tinge on white clothes. Synthetic detergents, salts of long-chain alkylbenzenesulfonic acids, work the same way, with the alkylbenzene end in the grease and the anionic sulfonate end in the water, but they don't form insoluble metal salts and leave no scum.</p>",
+    "plain": "<p><b>Soap</b> = Na⁺ or K⁺ salts of fatty acids, made by <b>saponification</b> (fat + NaOH → soap + glycerol).</p><p><b>How it cleans:</b> ionic head in water, hydrocarbon tail in grease → <b>micelles</b> carry the grease away.</p><p><b>Hard water:</b> Ca²⁺/Mg²⁺ salts are insoluble → scum. <b>Detergents</b> (alkylbenzenesulfonates) don't do this.</p>"
+   },
+   "examples": {
+    "sports": "Washing grass-stained, greasy uniforms works because each grease droplet gets wrapped in a micelle and carried off in the rinse water.",
+    "music": "A soap molecule plays two parts: the head sings with water, the tail with oil.",
+    "food": "Dish soap lifts fat off a pan by packing it into micelles, tails in the fat, heads facing the water.",
+    "gaming": "A soap molecule is a dual-class character: hydrophilic head, hydrophobic tail.",
+    "health": "Washing hands with soap works partly because soap breaks up the fatty outer membranes of enveloped viruses.",
+    "racing": "Mechanics' hand cleaners pull engine grease into micelles; pumice, as in scouring soaps, adds the scrubbing."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "soap"
+    },
+    {
+     "type": "figure",
+     "view": "soap",
+     "caption": "Computed: a soap anion and a detergent anion, extended, with charge maps showing the charged head and the nonpolar tail."
+    }
+   ],
+   "check": {
+    "q": "Why do synthetic detergents leave no scum in hard water?",
+    "options": [
+     {
+      "t": "their sulfonate salts of Ca²⁺ and Mg²⁺ are soluble",
+      "ok": true,
+      "fb": "Right. Unlike carboxylate soaps."
+     },
+     {
+      "t": "they have no hydrophobic tail",
+      "ok": false,
+      "fb": "Not quite. They do: the alkylbenzene."
+     },
+     {
+      "t": "they remove Ca²⁺ from water",
+      "ok": false,
+      "fb": "Not quite. They simply don't precipitate with it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Phospholipids",
+   "title": "Phospholipids",
+   "text": {
+    "book": "<p>Just as waxes, fats and oils are esters of carboxylic acids, <b>phospholipids</b> are esters of phosphoric acid, H<sub>3</sub>PO<sub>4</sub>. They are of two kinds. <b>Glycerophospholipids</b> are based on phosphatidic acid, a glycerol linked by ester bonds to two fatty acids and to phosphoric acid. The acyl group at C1 is usually saturated and the one at C2 usually unsaturated, and the phosphate at C3 is also bonded to an amino alcohol such as choline, [HOCH<sub>2</sub>CH<sub>2</sub>N(CH<sub>3</sub>)<sub>3</sub>]<sup>+</sup>, ethanolamine (HOCH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub>) or serine. These compounds are chiral, with the L, or <i>R</i>, configuration at C2. <b>Sphingomyelins</b>, the second kind, have sphingosine or a related dihydroxyamine as the backbone and are especially abundant in brain and nerve tissue, where they are a major part of the coating around nerve fibers.</p><p>Phospholipids are found in both plant and animal tissues and make up about 50–60% of cell membranes. Like soaps, they have a long nonpolar tail and a polar ionic head, so in membranes they arrange into a <b>lipid bilayer</b> about 5.0 nm (50 Å) thick, with the tails gathered in the middle (Figure 27.3). The bilayer is an effective barrier to water, ions and other substances passing into and out of cells.</p>",
+    "plain": "<p><b>Phospholipid</b> = phosphate ester. <b>Glycerophospholipids:</b> glycerol + 2 fatty acids + phosphate + amino alcohol (choline, ethanolamine, serine); C2 is <i>R</i>. <b>Sphingomyelins:</b> sphingosine backbone; nerve coatings.</p><p><b>Lipid bilayer:</b> heads out, tails in, ~5.0 nm thick; 50–60% of cell membranes.</p>"
+   },
+   "examples": {
+    "sports": "Every muscle cell is wrapped in a lipid bilayer only about 5 nm thick.",
+    "music": "A lipid bilayer is two rows of singers back to back: heads facing the audience on both sides, tails together in the middle.",
+    "food": "Lecithin, the emulsifier on chocolate and salad-dressing labels, is rich in phosphatidylcholine.",
+    "gaming": "The bilayer is the cell's shield wall: water and ions can't pass the oily middle layer.",
+    "health": "Sphingomyelins are a major part of the insulating coating around nerve fibers.",
+    "racing": "A bilayer is a double-skinned body panel with an oily core that blocks water and ions."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "phospho"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:fats",
+      "fats"
+     ],
+     "title": "Practice: fats, soaps and phospholipids"
+    }
+   ],
+   "check": {
+    "q": "In a cell membrane's lipid bilayer, the fatty acid tails are:",
+    "options": [
+     {
+      "t": "in the middle, away from the water on both sides",
+      "ok": true,
+      "fb": "Right. Like the inside of a micelle."
+     },
+     {
+      "t": "on the outside, facing water",
+      "ok": false,
+      "fb": "Not quite. The polar heads face the water."
+     },
+     {
+      "t": "bonded to proteins",
+      "ok": false,
+      "fb": "Not quite. They simply gather together."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "A wax is an ester of:",
+   "options": [
+    "a long-chain acid and a long-chain alcohol",
+    "glycerol and three acids",
+    "phosphoric acid",
+    "cholesterol"
+   ],
+   "a": 0,
+   "why": "Section 27.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Triacylglycerols are esters of:",
+   "options": [
+    "glycerol",
+    "ethylene glycol",
+    "sphingosine",
+    "choline"
+   ],
+   "a": 0,
+   "why": "Section 27.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Stearic acid has how many carbons?",
+   "options": [
+    "18",
+    "16",
+    "12",
+    "20"
+   ],
+   "a": 0,
+   "why": "Table 27.1.",
+   "part": "p2"
+  },
+  {
+   "q": "Which oil is mostly saturated?",
+   "options": [
+    "coconut",
+    "olive",
+    "corn",
+    "peanut"
+   ],
+   "a": 0,
+   "why": "Table 27.2.",
+   "part": "p2"
+  },
+  {
+   "q": "An omega-3 acid has a C=C three carbons from the:",
+   "options": [
+    "CH₃ end",
+    "CO₂H end",
+    "middle",
+    "glycerol"
+   ],
+   "a": 0,
+   "why": "Section 27.1.",
+   "part": "p2"
+  },
+  {
+   "q": "Hydrogenation of vegetable oil can form:",
+   "options": [
+    "trans fatty acids",
+    "waxes",
+    "steroids",
+    "phospholipids"
+   ],
+   "a": 0,
+   "why": "Section 27.1.",
+   "part": "p2"
+  },
+  {
+   "q": "Saponification means:",
+   "options": [
+    "base hydrolysis of a fat to soap",
+    "hydrogenation",
+    "making a wax",
+    "forming a micelle"
+   ],
+   "a": 0,
+   "why": "Section 27.2.",
+   "part": "p3"
+  },
+  {
+   "q": "Hard-water scum is:",
+   "options": [
+    "calcium and magnesium carboxylates",
+    "sodium stearate",
+    "glycerol",
+    "detergent"
+   ],
+   "a": 0,
+   "why": "Section 27.2.",
+   "part": "p3"
+  },
+  {
+   "q": "Phosphatidylcholine contains:",
+   "options": [
+    "glycerol, two fatty acids, phosphate and choline",
+    "sphingosine",
+    "three fatty acids",
+    "cholesterol"
+   ],
+   "a": 0,
+   "why": "Section 27.3.",
+   "part": "p4"
+  },
+  {
+   "q": "Phospholipids make up about what share of cell membranes?",
+   "options": [
+    "50–60%",
+    "5%",
+    "95%",
+    "20%"
+   ],
+   "a": 0,
+   "why": "Section 27.3.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Lipids",
+   "body": "Defined by {{solubility}}: extracted with nonpolar solvents.",
+   "say": "Hydrolyzable or not."
+  },
+  {
+   "title": "Triacylglycerols",
+   "body": "{{Glycerol}} + three {{fatty acids}}.",
+   "say": "Fats and oils."
+  },
+  {
+   "title": "Fatty acids",
+   "body": "Even C₁₂–C₂₀, unbranched, {{cis}} C=C.",
+   "say": "Table 27.1."
+  },
+  {
+   "title": "Melting point",
+   "body": "Saturated chains {{pack}}; cis kinks don't.",
+   "say": "Stearic 68.8 °C, oleic 13.4 °C."
+  },
+  {
+   "title": "Trans fats",
+   "body": "Partial hydrogenation isomerizes {{cis}} → {{trans}}.",
+   "say": "FDA, 2015."
+  },
+  {
+   "title": "Soap",
+   "body": "{{Saponification}}; micelles: tails {{in}}, heads out.",
+   "say": "Figure 27.2."
+  },
+  {
+   "title": "Detergents",
+   "body": "Sulfonates: no {{scum}} in hard water.",
+   "say": "Soluble Ca²⁺ salts."
+  },
+  {
+   "title": "Bilayer",
+   "body": "Phospholipids: heads out, tails in, {{5.0 nm}}.",
+   "say": "Figure 27.3."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why are lipids defined by solubility instead of structure?"
+  },
+  {
+   "who": "T",
+   "text": "Because they're so different structurally: fats, waxes, steroids, vitamins. What they share is that they dissolve in nonpolar solvents, not water."
+  },
+  {
+   "who": "S",
+   "text": "Why is butter solid and olive oil liquid?"
+  },
+  {
+   "who": "T",
+   "text": "Butter's fatty acids are more saturated, so the chains are straight and pack into a crystal. Olive oil is about 80 percent oleic acid, whose cis double bond kinks the chain. The live figure shows the shapes."
+  },
+  {
+   "who": "S",
+   "text": "And trans fats?"
+  },
+  {
+   "who": "T",
+   "text": "Partial hydrogenation turns some cis double bonds trans. A trans chain is almost as straight as a saturated one, and trans fats raise blood cholesterol. The FDA stopped calling them safe in 2015."
+  },
+  {
+   "who": "S",
+   "text": "How does soap actually remove grease?"
+  },
+  {
+   "who": "T",
+   "text": "Each soap molecule has a charged head and an oily tail. The tails dissolve the grease and the heads face the water, so the grease ends up inside little balls called micelles that rinse away."
+  },
+  {
+   "who": "S",
+   "text": "And cell membranes are the same idea?"
+  },
+  {
+   "who": "T",
+   "text": "Yes, phospholipids have heads and tails too, but two tails each, so instead of balls they make a double layer, the lipid bilayer, about five nanometers thick."
+  }
+ ],
+ "mindmap": {
+  "label": "Lipids",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Fats and oils",
+    "part": "p1",
+    "children": [
+     {
+      "label": "triacylglycerols",
+      "part": "p1"
+     },
+     {
+      "label": "waxes",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Fatty acids",
+    "part": "p2",
+    "children": [
+     {
+      "label": "saturated",
+      "part": "p2"
+     },
+     {
+      "label": "cis kinks",
+      "part": "p2"
+     },
+     {
+      "label": "trans fats",
+      "part": "p2"
+     },
+     {
+      "label": "omega-3",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Soap",
+    "part": "p3",
+    "children": [
+     {
+      "label": "saponification",
+      "part": "p3"
+     },
+     {
+      "label": "micelles",
+      "part": "p3"
+     },
+     {
+      "label": "detergents",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Phospholipids",
+    "part": "p4",
+    "children": [
+     {
+      "label": "glycerophospholipids",
+      "part": "p4"
+     },
+     {
+      "label": "sphingomyelins",
+      "part": "p4"
+     },
+     {
+      "label": "bilayer",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

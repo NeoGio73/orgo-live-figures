@@ -508,6 +508,34 @@
      "title": "Amino acids, peptides and proteins, computed"
     }
    ]
+  },
+  {
+   "n": 27,
+   "title": "Biomolecules: Lipids",
+   "short": "Lipids",
+   "pages": [
+    {
+     "path": "ch27/learn-27-fats",
+     "sections": "27.1–27.3",
+     "title": "Fats, Oils, Soaps and Phospholipids"
+    },
+    {
+     "path": "ch27/learn-27-terpenoids",
+     "sections": "27.4–27.5",
+     "title": "Eicosanoids and Terpenoids"
+    },
+    {
+     "path": "ch27/learn-27-steroids",
+     "sections": "27.6–27.7",
+     "title": "Steroids"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch27/lipids",
+     "title": "Lipids, computed"
+    }
+   ]
   }
  ]
 }

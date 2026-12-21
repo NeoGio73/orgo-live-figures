@@ -21,7 +21,8 @@ from rdkit.Chem.Draw import rdMolDraw2D
 
 LABELS = {"[Nh]": ("NO<sub>2</sub>", "[N+]([O-])(=O)"), "[Sh]": ("SO<sub>3</sub>H", "S(=O)(=O)(O)"),
           "[Om]": ("O", "[O-]"), "[Ox]": ("OH<sub>2</sub>", "[OH2+]"), "[Sm]": ("S", "[S-]"), "[Mb]": ("MgBr", "[Mg]Br"),
-          "[Ts]": ("OTos", "OS(=O)(=O)c1ccc(C)cc1"), "[Tm]": ("OSi(CH<sub>3</sub>)<sub>3</sub>", "O[Si](C)(C)C")}
+          "[Ts]": ("OTos", "OS(=O)(=O)c1ccc(C)cc1"), "[Tm]": ("OSi(CH<sub>3</sub>)<sub>3</sub>", "O[Si](C)(C)C"),
+          "[Qp]": ("OPP", "OP(=O)(O)OP(=O)(O)O"), "[Qs]": ("SCoA", "S")}   # OPP = diphosphate, as in the textbook; SCoA formula counted as SH
 
 
 CHARGE = {"[Om]": -1, "[Sm]": -1, "[Ox]": 1}

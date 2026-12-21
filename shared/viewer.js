@@ -28,7 +28,8 @@ var LiveFigure = (function () {
   }
   function surface(s, rangeAu) {
     var q = bytes(s.p, Int16Array), pos = new Float32Array(q.length);
-    for (var i = 0; i < q.length; i++) pos[i] = q[i] * 8 / 32767;
+    var R = s.r || 8;   // coordinates were stored as int16 over ±R Å (8 Å unless the surface is larger)
+    for (var i = 0; i < q.length; i++) pos[i] = q[i] * R / 32767;
     var g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     g.setIndex(new THREE.BufferAttribute(outward(pos, bytes(s.i, s.w === 4 ? Uint32Array : Uint16Array)), 1));
