@@ -1,0 +1,471 @@
+{
+ "title": "Atoms, Orbitals and the Covalent Bond",
+ "section": "1.1–1.5",
+ "chapter": "Chapter 1",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/1-1-atomic-structure-the-nucleus",
+ "figureUrl": "../bonding/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Organic chemistry",
+   "title": "What organic chemistry is, and the nucleus",
+   "text": {
+    "book": "<p>Every living organism is made of organic chemicals: the proteins of hair, skin and muscle, DNA, food and medicines. The term <i>organic chemistry</i> dates to the mid-1700s, when it meant the chemistry of substances from living organisms, which seemed different from the minerals of \"inorganic\" chemistry. By the mid-1800s it was clear there was no fundamental difference; the only distinguishing feature of organic compounds is that all contain carbon. <b>Organic chemistry</b> is the study of carbon compounds. Carbon is special because, as a group 4A element, it shares four valence electrons to form four strong covalent bonds, and carbon atoms bond to one another in long chains and rings, from methane, with one carbon, to DNA, with more than 100 million. Of the more than 197 million known compounds, almost all contain carbon.</p><p>An atom has a dense, positively charged nucleus of protons and neutrons, about 10<sup>−14</sup> to 10<sup>−15</sup> m across but holding essentially all the mass, surrounded by electrons about 10<sup>−10</sup> m away. A typical atom is about 200 pm (2 × 10<sup>−10</sup> m) across; a thin pencil line is about 3 million carbon atoms wide. The <b>atomic number (<i>Z</i>)</b> counts the protons (and, in a neutral atom, the electrons); the <b>mass number (<i>A</i>)</b> counts protons plus neutrons. Atoms with the same <i>Z</i> but different <i>A</i> are <b>isotopes</b>: carbon-12 (98.89%), carbon-13 (1.11%) and a trace of carbon-14. The <b>atomic weight</b>, the weighted average of the isotopes, is 12.011 u for carbon.</p>",
+    "plain": "<p><b>Organic chemistry</b> = chemistry of carbon compounds. Carbon forms four strong bonds and chains and rings.</p><p><b>Atom:</b> tiny nucleus (protons + neutrons, nearly all the mass) and electrons around it; about 200 pm across.</p><p><b>Z</b> = protons; <b>A</b> = protons + neutrons; <b>isotopes</b>: same Z, different A (¹²C 98.89%, ¹³C 1.11%).</p>"
+   },
+   "examples": {
+    "sports": "The muscles you train are built from proteins, organic molecules of chained carbon.",
+    "music": "Guitar strings, drumheads and vinyl records are all made of organic polymers.",
+    "food": "Everything you eat is organic in the chemist's sense: complex mixtures of carbon compounds.",
+    "gaming": "Carbon is the ultimate builder block: four connection points and it can link to itself endlessly.",
+    "health": "Carbon-13, 1.11% of all carbon, is what NMR scanners and breath tests for stomach bacteria detect.",
+    "racing": "Gasoline, tires and carbon-fiber bodywork are all organic chemistry."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "config"
+    }
+   ],
+   "check": {
+    "q": "Carbon-12 and carbon-13 differ in their number of:",
+    "options": [
+     {
+      "t": "neutrons",
+      "ok": true,
+      "fb": "Right. Isotopes: same Z, different A."
+     },
+     {
+      "t": "protons",
+      "ok": false,
+      "fb": "Not quite. Both have six."
+     },
+     {
+      "t": "electrons",
+      "ok": false,
+      "fb": "Not quite. Neutral atoms of both have six."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Orbitals",
+   "title": "Orbitals and electron configurations",
+   "text": {
+    "book": "<p>In the quantum mechanical model, an electron is described by a wave equation whose solution, a <b>wave function</b> or <b>orbital</b> (ψ), plotted as ψ<sup>2</sup>, gives the volume of space where the electron is most likely to be, about 90–95% of the time, like a slow-shutter photograph of a moving electron. Of the four kinds, <i>s</i>, <i>p</i>, <i>d</i> and <i>f</i>, organic chemistry mainly uses <i>s</i> (spherical) and <i>p</i> (dumbbell-shaped, two lobes). Orbitals are grouped into <b>electron shells</b> of increasing size and energy: the first holds one 1<i>s</i> orbital (2 electrons), the second one 2<i>s</i> and three 2<i>p</i> (8), the third 3<i>s</i>, three 3<i>p</i> and five 3<i>d</i> (18). The three <i>p</i> orbitals point along perpendicular axes, <i>p</i><sub>x</sub>, <i>p</i><sub>y</sub> and <i>p</i><sub>z</sub>, and the two lobes of each are separated by a <b>node</b>, a region of zero electron density, and have opposite algebraic signs in the wave function, which matters for bonding (Section 1.11).</p><p>The <b>ground-state electron configuration</b> follows three rules. The <b>Aufbau principle</b>: the lowest-energy orbitals fill first, 1<i>s</i> → 2<i>s</i> → 2<i>p</i> → 3<i>s</i> → 3<i>p</i> → 4<i>s</i> → 3<i>d</i>. The <b>Pauli exclusion principle</b>: at most two electrons per orbital, with opposite spins. <b>Hund's rule</b>: among equal-energy orbitals, one electron goes in each, with parallel spins, before any pair up. Hydrogen is 1<i>s</i><sup>1</sup>, carbon 1<i>s</i><sup>2</sup> 2<i>s</i><sup>2</sup> 2<i>p</i><sub>x</sub><sup>1</sup> 2<i>p</i><sub>y</sub><sup>1</sup>, phosphorus 1<i>s</i><sup>2</sup> 2<i>s</i><sup>2</sup> 2<i>p</i><sup>6</sup> 3<i>s</i><sup>2</sup> 3<i>p</i><sup>3</sup>.</p>",
+    "plain": "<p><b>Orbital:</b> where an electron is likely to be. <b>s</b> = sphere; <b>p</b> = two lobes with a <b>node</b>, lobes of opposite sign.</p><p><b>Shells:</b> 2, 8, 18 electrons.</p><p><b>Filling:</b> lowest energy first (Aufbau); two per orbital, opposite spins (Pauli); spread out before pairing (Hund). Carbon: 1s² 2s² 2p².</p>"
+   },
+   "examples": {
+    "sports": "Hund's rule is like players spreading out to cover every zone before doubling up.",
+    "music": "The opposite signs of a p orbital's lobes are like the two halves of a vibrating string moving in opposite directions.",
+    "food": "Orbitals fill like seats at a dinner table: the closest seats (lowest energy) first, two to a seat.",
+    "gaming": "Shells are levels with capacity caps: 2, then 8, then 18.",
+    "health": "MRI images rely on the spin of hydrogen nuclei, a close cousin of electron spin.",
+    "racing": "An orbital is a long-exposure photo of a fast-moving electron, like a race car blurred around its track."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "mo",
+     "caption": "Computed: orbitals have signs. The red and blue lobes are the + and − parts of the wave function (more in Section 1.11)."
+    }
+   ],
+   "check": {
+    "q": "Which rule says one electron goes into each equal-energy orbital before any pair up?",
+    "options": [
+     {
+      "t": "Hund's rule",
+      "ok": true,
+      "fb": "Right. Section 1.3."
+     },
+     {
+      "t": "the Pauli exclusion principle",
+      "ok": false,
+      "fb": "Not quite. That limits each orbital to two opposite spins."
+     },
+     {
+      "t": "the Aufbau principle",
+      "ok": false,
+      "fb": "Not quite. That's the filling order."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Bonds",
+   "title": "Chemical bonding theory: ionic and covalent bonds",
+   "text": {
+    "book": "<p>In 1858 August Kekulé and Archibald Couper proposed that carbon is <i>tetravalent</i>, always forming four bonds, and Kekulé that carbons form chains; in 1865 he suggested rings. In 1874 Jacobus van't Hoff and Joseph Le Bel proposed that carbon's four bonds have specific directions, and van't Hoff that they point to the corners of a regular tetrahedron. In drawings, solid lines are bonds in the plane of the page, a heavy wedge a bond toward the viewer, and a dashed line a bond away from the viewer.</p><p>Atoms bond because the compound is more stable, lower in energy, than the separate atoms: making a bond always releases energy and breaking one always absorbs it. Eight electrons in the outermost, <b>valence shell</b> give the noble gases special stability, and main-group elements tend to take on the configuration of the nearest noble gas. Sodium loses an electron and chlorine gains one; the ions are held by an <b>ionic bond</b>. Carbon, in the middle of the table, would need to gain or lose four electrons, which costs too much energy, so it <i>shares</i> them in <b>covalent bonds</b> (G. N. Lewis, 1916); a neutral collection of covalently bonded atoms is a <b>molecule</b>.</p><p><b>Lewis (electron-dot) structures</b> show valence electrons as dots; <b>Kekulé (line-bond) structures</b> show each two-electron bond as a line. An atom forms as many bonds as it needs electrons to reach a noble-gas configuration: hydrogen one, carbon four, nitrogen three, oxygen two, the halogens one. Valence electrons not used in bonding are <b>lone-pair</b> (nonbonding) electrons, like the one pair on the nitrogen of ammonia; they are often left out of line-bond drawings but are often crucial in reactions.</p>",
+    "plain": "<p><b>History:</b> carbon is tetravalent (Kekulé, Couper), its bonds point to a tetrahedron's corners (van't Hoff, Le Bel).</p><p><b>Ionic bond:</b> transferred electrons (Na⁺Cl⁻). <b>Covalent bond:</b> a shared pair (Lewis).</p><p><b>Bonds per atom:</b> H 1, C 4, N 3, O 2, halogens 1. Leftover pairs are <b>lone pairs</b>.</p>"
+   },
+   "examples": {
+    "sports": "A covalent bond is a two-person carry: both atoms hold the shared pair.",
+    "music": "Lone pairs are like instruments that aren't in the melody but still shape the sound of the band.",
+    "food": "Table salt is held together by ionic bonds; sugar by covalent bonds, which is why sugar melts at a much lower temperature.",
+    "gaming": "Each atom has a fixed number of bond slots: H 1, O 2, N 3, C 4.",
+    "health": "The lone pair on nitrogen is what lets many drugs bind to their targets.",
+    "racing": "Making bonds releases energy, which is why burning fuel, which makes strong C=O and O–H bonds, powers an engine."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "lewis"
+    },
+    {
+     "type": "bars",
+     "id": "bonds"
+    },
+    {
+     "type": "names",
+     "id": "bonds"
+    }
+   ],
+   "check": {
+    "q": "How many covalent bonds does oxygen usually form?",
+    "options": [
+     {
+      "t": "2",
+      "ok": true,
+      "fb": "Right. Six valence electrons, two more needed."
+     },
+     {
+      "t": "4",
+      "ok": false,
+      "fb": "Not quite. That's carbon."
+     },
+     {
+      "t": "3",
+      "ok": false,
+      "fb": "Not quite. That's nitrogen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Valence bond",
+   "title": "Valence bond theory and the σ bond",
+   "text": {
+    "book": "<p>Two models describe covalent bonding: <i>valence bond theory</i> and <i>molecular orbital theory</i>. Chemists use them interchangeably; valence bond theory is easier to visualize and is used most in this book. In <b>valence bond (VB) theory</b>, a covalent bond forms when a singly occupied orbital on one atom overlaps a singly occupied orbital on another. The electrons pair in the overlapping orbitals and are attracted to both nuclei. In H<sub>2</sub>, two hydrogen 1<i>s</i> orbitals overlap to give an egg-shaped region. A plane through the middle of the bond cuts it in a circle: the bond is cylindrically symmetrical. Bonds formed by this head-on overlap along the line between the nuclei are <b>sigma (σ) bonds</b>.</p><p>When two H atoms bond, 436 kJ/mol (104 kcal/mol) is released: H<sub>2</sub> has 436 kJ/mol less energy, so its <b>bond strength</b> is 436 kJ/mol, and that much must be put in to break it (1 kJ = 0.2390 kcal; 1 kcal = 4.184 kJ). If the nuclei are too close they repel; too far apart, they can't share the electrons. The distance at the energy minimum is the <b>bond length</b>, 74 pm in H<sub>2</sub>. Every covalent bond has a characteristic strength and length.</p>",
+    "plain": "<p><b>VB theory:</b> a bond = two half-filled orbitals overlapping; the shared pair is attracted to both nuclei.</p><p><b>σ bond:</b> head-on overlap, circular cross-section (H₂).</p><p><b>H–H:</b> 436 kJ/mol strength, 74 pm length (the energy minimum).</p>"
+   },
+   "examples": {
+    "sports": "Bond length is like the ideal spacing between partners in a pairs routine: too close and they collide, too far and they lose hold.",
+    "music": "A σ bond is like two notes in unison: the overlap is head-on along one line.",
+    "food": "1 kcal = 4.184 kJ, the same calorie (as kilocalorie) printed on food labels.",
+    "gaming": "Bond strength is the hit points of the bond: 436 kJ/mol to break H₂.",
+    "health": "Hydrogen gas, H₂, is held by one of the strongest single bonds, 436 kJ/mol.",
+    "racing": "A bond's energy curve is like a suspension spring: it settles at the length where energy is lowest."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "mo",
+     "caption": "Computed: H₂'s bonding σ orbital, egg-shaped and cylindrically symmetrical around the H–H axis."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "atoms"
+     ],
+     "title": "Practice: atoms, orbitals and bonds"
+    }
+   ],
+   "check": {
+    "q": "A σ bond is formed by:",
+    "options": [
+     {
+      "t": "head-on overlap along the line between the nuclei",
+      "ok": true,
+      "fb": "Right. Section 1.5."
+     },
+     {
+      "t": "sideways overlap of p orbitals",
+      "ok": false,
+      "fb": "Not quite. That makes a π bond (Section 1.8)."
+     },
+     {
+      "t": "transfer of an electron",
+      "ok": false,
+      "fb": "Not quite. That's an ionic bond."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Organic chemistry is the study of:",
+   "options": [
+    "carbon compounds",
+    "compounds from living things only",
+    "all compounds",
+    "ionic compounds"
+   ],
+   "a": 0,
+   "why": "Section 1.1 opener.",
+   "part": "p1"
+  },
+  {
+   "q": "Almost all the mass of an atom is in its:",
+   "options": [
+    "nucleus",
+    "electrons",
+    "valence shell",
+    "orbitals"
+   ],
+   "a": 0,
+   "why": "Section 1.1.",
+   "part": "p1"
+  },
+  {
+   "q": "The mass number A counts:",
+   "options": [
+    "protons + neutrons",
+    "protons only",
+    "electrons",
+    "neutrons only"
+   ],
+   "a": 0,
+   "why": "Section 1.1.",
+   "part": "p1"
+  },
+  {
+   "q": "A p orbital has how many lobes?",
+   "options": [
+    "2",
+    "1",
+    "4",
+    "3"
+   ],
+   "a": 0,
+   "why": "Section 1.2.",
+   "part": "p2"
+  },
+  {
+   "q": "The 4s orbital fills:",
+   "options": [
+    "after 3p and before 3d",
+    "before 3s",
+    "after 3d",
+    "last of all"
+   ],
+   "a": 0,
+   "why": "Aufbau.",
+   "part": "p2"
+  },
+  {
+   "q": "Phosphorus has how many valence electrons?",
+   "options": [
+    "5",
+    "3",
+    "15",
+    "2"
+   ],
+   "a": 0,
+   "why": "3s² 3p³.",
+   "part": "p2"
+  },
+  {
+   "q": "Who proposed the covalent bond in 1916?",
+   "options": [
+    "G. N. Lewis",
+    "Kekulé",
+    "van't Hoff",
+    "Pauling"
+   ],
+   "a": 0,
+   "why": "Section 1.4.",
+   "part": "p3"
+  },
+  {
+   "q": "A wedged bond points:",
+   "options": [
+    "toward the viewer",
+    "away from the viewer",
+    "in the plane",
+    "nowhere in particular"
+   ],
+   "a": 0,
+   "why": "Section 1.4.",
+   "part": "p3"
+  },
+  {
+   "q": "Breaking a bond always:",
+   "options": [
+    "absorbs energy",
+    "releases energy",
+    "makes ions",
+    "makes radicals only"
+   ],
+   "a": 0,
+   "why": "Section 1.4.",
+   "part": "p3"
+  },
+  {
+   "q": "In VB theory, a bond forms by:",
+   "options": [
+    "overlap of two singly occupied orbitals",
+    "combination of all orbitals into MOs",
+    "electron transfer",
+    "nuclear fusion"
+   ],
+   "a": 0,
+   "why": "Section 1.5.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Organic chemistry",
+   "body": "The chemistry of {{carbon}}.",
+   "say": "Four bonds, chains and rings."
+  },
+  {
+   "title": "The atom",
+   "body": "Z = protons; A = protons + {{neutrons}}.",
+   "say": "Isotopes differ in A."
+  },
+  {
+   "title": "Orbitals",
+   "body": "s spheres, p {{dumbbells}}.",
+   "say": "Lobes have signs."
+  },
+  {
+   "title": "Filling",
+   "body": "Aufbau, Pauli, {{Hund}}.",
+   "say": "Carbon: 1s² 2s² 2p²."
+  },
+  {
+   "title": "Bonds",
+   "body": "Ionic: transferred. Covalent: {{shared}}.",
+   "say": "H 1, C 4, N 3, O 2."
+  },
+  {
+   "title": "σ bond",
+   "body": "Head-on overlap: H–H {{436}} kJ/mol, 74 pm.",
+   "say": "Valence bond theory."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why does carbon share electrons instead of forming ions?"
+  },
+  {
+   "who": "T",
+   "text": "To reach an octet it would have to gain or lose four electrons, which costs far too much energy. Sharing gets it there: four covalent bonds give it eight electrons around it."
+  },
+  {
+   "who": "S",
+   "text": "What does it mean that orbital lobes have signs?"
+  },
+  {
+   "who": "T",
+   "text": "The wave function is positive in one lobe and negative in the other, like the two halves of a wave. When orbitals combine, same signs add and opposite signs cancel. That's the key to bonding and antibonding orbitals in Section 1.11; the live figure colors the signs red and blue."
+  },
+  {
+   "who": "S",
+   "text": "And the bond length is just where the atoms sit?"
+  },
+  {
+   "who": "T",
+   "text": "It's where the energy is lowest. Closer, the nuclei repel; farther, the shared electrons can't hold both. For H₂ that's 74 pm, and getting there releases 436 kJ/mol."
+  }
+ ],
+ "mindmap": {
+  "label": "Atoms and bonds",
+  "part": "p1",
+  "children": [
+   {
+    "label": "The atom",
+    "part": "p1",
+    "children": [
+     {
+      "label": "Z, A, isotopes",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Orbitals",
+    "part": "p2",
+    "children": [
+     {
+      "label": "s, p, nodes",
+      "part": "p2"
+     },
+     {
+      "label": "Aufbau, Pauli, Hund",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Bonds",
+    "part": "p3",
+    "children": [
+     {
+      "label": "ionic",
+      "part": "p3"
+     },
+     {
+      "label": "covalent, Lewis",
+      "part": "p3"
+     },
+     {
+      "label": "lone pairs",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "VB theory",
+    "part": "p4",
+    "children": [
+     {
+      "label": "σ bond",
+      "part": "p4"
+     },
+     {
+      "label": "strength, length",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

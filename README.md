@@ -15,6 +15,7 @@ Maintained by John Picione, Daytona State College.
 
 | Chapter | Figure | Replaces | Open |
 |---|---|---|---|
+| 1 Structure and Bonding | Structure and bonding, computed: Table 1.2's bond lengths and bond strengths recalculated (CCSD(T)), the hybrid bond orbitals of methane, ethane, ethylene and acetylene, H₂ and ethylene bonding and antibonding MOs, and bond angles and charge maps of N, O, S and P compounds | Table 1.2 and Sections 1.6–1.11 | [ch01/bonding](ch01/bonding/) |
 | 10 Organohalides | The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br, and CH₃I with charge maps, bond lengths to scale, and dipoles | The C–X polarity figure and Table 10.1 (Section 10.1) | [ch10/halomethanes](ch10/halomethanes/) |
 | 10 Organohalides | The allyl radical: resonance forms, p orbitals, π orbitals, spin density | Figures 10.4 and 10.5 (Section 10.4) | [ch10/allyl-radical](ch10/allyl-radical/) |
 | 10 Organohalides | From electrophile to nucleophile: CH₃I beside CH₃MgI on one charge-map scale | The methylmagnesium iodide charge map (Section 10.6) | [ch10/grignard-polarity](ch10/grignard-polarity/) |
@@ -60,6 +61,9 @@ and the student uses Luminous Expressive Female by Cheryl Gardner Coppe.
 
 | Section | What it is | Open |
 |---|---|---|
+| 1.1–1.5 Atoms, Orbitals and the Covalent Bond | Electron configurations and Lewis structures step by step, a bonds-per-atom chart, a naming drill, computed orbitals, and new-every-time practice | [ch01/learn-1-1](ch01/learn-1-1/) |
+| 1.6–1.9 Hybrid Orbitals: Methane, Ethane, Ethylene and Acetylene | The four hydrocarbons step by step, Table 1.2 as charts, computed bond orbitals and bond strengths, and new-every-time practice | [ch01/learn-1-6](ch01/learn-1-6/) |
+| 1.10–1.12 Hybridization Beyond Carbon, Molecular Orbitals and Drawing Structures | N, O, P and S compounds and skeletal structures step by step, a skeletal naming drill, LD₅₀ values as a chart, computed bond angles, charge maps and molecular orbitals, and new-every-time practice | [ch01/learn-1-10](ch01/learn-1-10/) |
 | 10.1–10.3 Alkyl Halides: Names, Radical Halogenation and Allylic Bromination | A naming drill, Table 10.1 and C–H bond strengths as charts, radical chlorination and NBS bromination step by step, a halogenation explorer, the computed halomethanes and allyl radical, and new-every-time practice | [ch10/learn-10-1](ch10/learn-10-1/) |
 | 10.4 Stability of the Allyl Radical | The section as one page students can tailor: two reading styles (textbook or plain language), examples matched to an interest (sports, music, food, gaming, health and medicine, cars and racing), the allyl radical live figure in place, check-yourself questions, a step-through worked example, fill-in slides, a narrated professor–student conversation, a mind map, and a quiz | [ch10/learn-10-4](ch10/learn-10-4/) |
 | 10.5–10.8 From Alcohols to Organometallics, Oxidation and Reduction | Alcohol conversions, Grignard and Gilman reagents, Suzuki–Miyaura coupling and oxidation levels step by step, a reaction explorer, natural organohalides, the computed methylmagnesium iodide, and new-every-time practice | [ch10/learn-10-5](ch10/learn-10-5/) |
@@ -224,6 +228,7 @@ python3 tools/build.py
 
 | Figure | Level of theory | Software |
 |---|---|---|
+| Structure and bonding | Bond strengths: CCSD(T)/cc-pVTZ (frozen core; ROHF orbitals for open shells) and (U)B3LYP/def2-TZVP single points at (U)B3LYP/6-31G* geometries, 298 K enthalpies from B3LYP/6-31G* harmonic frequencies scaled by 0.9806; intrinsic bond orbitals and canonical MOs of the B3LYP/6-31G* wave function; Section 1.10 molecules B3LYP/6-31G* geometries (methyl phosphate in IEF-PCM water) with B3LYP/6-31+G* charge maps | PySCF, geomeTRIC, RDKit |
 | Halomethanes | B3LYP/def2-TZVP, def2 effective core potential on iodine | PySCF |
 | Allyl radical | Unrestricted B3LYP/def2-TZVP | PySCF |
 | Grignard polarity | B3LYP/def2-TZVP, def2 effective core potential on iodine, isolated molecules | PySCF |

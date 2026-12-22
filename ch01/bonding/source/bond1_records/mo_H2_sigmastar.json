@@ -1,0 +1,35 @@
+{
+"key": "mo_H2_sigmastar",
+"name": "H\u2082: \u03c3* antibonding MO",
+"charge": 0,
+"atoms": [
+{
+"el": "H",
+"xyz": [
+0.3714,
+0.0,
+-0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-0.3714,
+-0.0,
+0.0
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+0.7427
+]
+],
+"esp_min_au": -1.0,
+"esp_max_au": 1.0,
+"molecule": "H2",
+"eV": 2.724368151319891,
+"occ": 0.0
+}

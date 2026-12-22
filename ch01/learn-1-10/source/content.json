@@ -1,0 +1,467 @@
+{
+ "title": "Hybridization Beyond Carbon, Molecular Orbitals and Drawing Structures",
+ "section": "1.10–1.12",
+ "chapter": "Chapter 1",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/1-10-hybridization-of-nitrogen-oxygen-phosphorus-and-sulfur",
+ "figureUrl": "../bonding/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "N, O, P, S",
+   "title": "Hybridization of nitrogen, oxygen, phosphorus and sulfur",
+   "text": {
+    "book": "<p>Hybridization isn't limited to carbon. In methylamine, CH<sub>3</sub>NH<sub>2</sub>, an organic derivative of ammonia responsible for the odor of rotting fish, the measured H–N–H angle is 107.1° and C–N–H 110.3°, close to tetrahedral, so nitrogen is taken to be <i>sp</i><sup>3</sup>: one hybrid holds a lone pair and three bond to C or H. That lone pair occupies as much space as an N–H bond and is very important to the chemistry of nitrogen compounds. The oxygen of methanol is also <i>sp</i><sup>3</sup>, with a C–O–H angle of 108.5°: two hybrids hold lone pairs, two form bonds.</p><p>Phosphorus and sulfur, the third-row analogs of nitrogen and oxygen, can also be described with hybrid orbitals, but they can expand their octets: phosphorus often forms five covalent bonds and sulfur four. In biological molecules phosphorus appears mostly in <i>organophosphates</i>, with phosphorus bonded to four oxygens, one of them also bonded to carbon; methyl phosphate, CH<sub>3</sub>OPO<sub>3</sub><sup>2−</sup>, is the simplest. Its O–P–O angles, typically 110–112°, imply <i>sp</i><sup>3</sup> phosphorus. Sulfur appears in <i>thiols</i> (C–S–H), such as methanethiol, made by some bacteria, and <i>sulfides</i> (C–S–C), such as dimethyl sulfide. Both are roughly <i>sp</i><sup>3</sup> at sulfur, but with angles (96.5° and 99.1°) well below tetrahedral.</p>",
+    "plain": "<p><b>N, O:</b> sp³ too; lone pairs take hybrid orbitals. Methylamine H–N–H 107.1°; methanol C–O–H 108.5°.</p><p><b>P, S:</b> can expand the octet. Organophosphates O–P–O 110–112° (sp³). Thiols and sulfides: angles at S near 96–99°.</p>"
+   },
+   "examples": {
+    "sports": "A lone pair takes up as much room as a teammate who isn't holding the ball: it still occupies a position.",
+    "music": "Lone pairs are the rests in the music: no bond, but they shape the rhythm (the geometry).",
+    "food": "Methylamine gives spoiling fish its odor; dimethyl sulfide gives cooked corn and the sea breeze theirs.",
+    "gaming": "N and O have the same four slots as carbon, but some are filled with lone pairs instead of bonds.",
+    "health": "Every link in your DNA is an organophosphate, with sp³ phosphorus bonded to four oxygens.",
+    "racing": "Sulfur compounds in crude oil are removed from gasoline because they poison catalytic converters."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "hetero"
+    },
+    {
+     "type": "figure",
+     "view": "hetero",
+     "caption": "Computed: ammonia, water, methylamine, methanol, methanethiol, dimethyl sulfide and methyl phosphate, with bond angles and charge maps (lone pairs show red)."
+    }
+   ],
+   "check": {
+    "q": "Why is the H–N–H angle in methylamine close to 109.5°?",
+    "options": [
+     {
+      "t": "nitrogen is sp³, with a lone pair in the fourth hybrid",
+      "ok": true,
+      "fb": "Right. Section 1.10."
+     },
+     {
+      "t": "nitrogen is sp²",
+      "ok": false,
+      "fb": "Not quite. That would give about 120°."
+     },
+     {
+      "t": "nitrogen has no lone pair",
+      "ok": false,
+      "fb": "Not quite. It has one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "MO theory",
+   "title": "Describing chemical bonds: molecular orbital theory",
+   "text": {
+    "book": "<p><b>Molecular orbital (MO) theory</b> describes bond formation as the mathematical combination of atomic orbitals (wave functions) on different atoms into <i>molecular orbitals</i>, which belong to the whole molecule. Like an atomic orbital, an MO has a specific size, shape and energy. In H<sub>2</sub>, two singly occupied 1<i>s</i> orbitals combine in two ways. The additive combination gives a lower-energy, roughly egg-shaped MO, the <b>bonding MO</b>, whose electrons spend most of their time between the nuclei, bonding them together. (It is a single molecular orbital, not the two overlapping 1<i>s</i> orbitals of the valence bond picture.) The subtractive combination gives a higher-energy MO with a node between the nuclei, the <b>antibonding MO</b>: electrons in it can't be in the central region and so can't contribute to bonding, and the nuclei repel. In H<sub>2</sub>, the bonding MO is filled and the antibonding MO is empty.</p><p>Bonding and antibonding π MOs likewise result from the sideways combination of two <i>p</i> orbitals in ethylene. The lower-energy π bonding MO has no node between the nuclei and comes from combining lobes of the same sign; the higher-energy π antibonding MO has a node between the nuclei and comes from lobes of opposite sign. Only the bonding MO is occupied. MO theory is especially useful for π bonds in compounds with more than one double bond (Chapters 14, 15 and 30).</p>",
+    "plain": "<p><b>MO theory:</b> atomic orbitals combine into orbitals of the whole molecule.</p><p><b>Bonding MO:</b> same signs add; electrons between the nuclei; lower energy; filled.</p><p><b>Antibonding MO:</b> opposite signs; a node between the nuclei; higher energy; empty.</p><p>Same for ethylene's π and π*.</p>"
+   },
+   "examples": {
+    "sports": "A bonding MO is teammates pulling the same way; an antibonding MO is them pulling against each other.",
+    "music": "Two waves in phase reinforce (bonding); out of phase they cancel in the middle (antibonding, a node).",
+    "food": "The color of a tomato comes from electrons jumping between π and π* orbitals in lycopene (Chapter 14).",
+    "gaming": "Every pair of atomic orbitals gives two MOs: one buff (bonding), one debuff (antibonding).",
+    "health": "UV light in sunlight excites π electrons into π* orbitals, which is how it damages DNA bases.",
+    "racing": "Both models get you to the finish line: VB for geometry, MO for π systems."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "mo",
+     "caption": "Computed: H₂'s σ and σ* MOs and ethylene's π and π* MOs. Red and blue are the two signs; the antibonding MOs have a node between the nuclei."
+    }
+   ],
+   "check": {
+    "q": "An antibonding MO comes from combining lobes of:",
+    "options": [
+     {
+      "t": "opposite sign, giving a node between the nuclei",
+      "ok": true,
+      "fb": "Right. Section 1.11."
+     },
+     {
+      "t": "the same sign",
+      "ok": false,
+      "fb": "Not quite. That gives the bonding MO."
+     },
+     {
+      "t": "only s orbitals",
+      "ok": false,
+      "fb": "Not quite. π* comes from p orbitals."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Drawing",
+   "title": "Drawing chemical structures",
+   "text": {
+    "book": "<p>Drawing every bond and atom is tedious, so chemists use shorthand. In <b>condensed structures</b>, C–H and C–C single bonds aren't shown but understood: a carbon with three hydrogens is written CH<sub>3</sub>, with two CH<sub>2</sub>, and so on. 2-Methylbutane is CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>, or (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>CH<sub>3</sub>. Horizontal C–C bonds are left out, though a vertical one may be shown for clarity.</p><p>Simpler still are <b>skeletal structures</b>, with three rules. <b>1.</b> Carbon atoms aren't usually shown; one is assumed at each intersection of two lines and at the end of each line. <b>2.</b> Hydrogens bonded to carbon aren't shown; supply them mentally, since carbon always has four bonds. <b>3.</b> Atoms other than carbon and hydrogen <i>are</i> shown. Groups such as –CH<sub>3</sub>, –OH and –NH<sub>2</sub> may be written H<sub>3</sub>C–, HO– or H<sub>2</sub>N– to make connections clearer. To read carvone, the odor of spearmint: a line end is CH<sub>3</sub>, a two-way intersection CH<sub>2</sub>, a three-way intersection CH, and a four-way intersection C with no hydrogens, giving C<sub>10</sub>H<sub>14</sub>O.</p>",
+    "plain": "<p><b>Condensed:</b> CH₃CH(CH₃)CH₂CH₃ — bonds understood.</p><p><b>Skeletal:</b> C at every end and junction; H on C not shown; everything else shown.</p><p><b>Count H:</b> end = CH₃, 2-way = CH₂, 3-way = CH, 4-way = C.</p>"
+   },
+   "examples": {
+    "sports": "Skeletal structures are like a play diagram: the lines show the moves, and you know where the players stand.",
+    "music": "Like shorthand in a lead sheet: the chords imply notes you don't write out.",
+    "food": "Carvone, the spearmint (and caraway) flavor, is a quick skeletal-structure exercise: C₁₀H₁₄O.",
+    "gaming": "Skeletal structures are the minimap: only the essential lines and labels.",
+    "health": "Drug labels and pharmacology texts draw medicines as skeletal structures.",
+    "racing": "Isoprene, C₅H₈, is the building block of natural rubber in tires."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "skeletal"
+    },
+    {
+     "type": "names",
+     "id": "skeletal"
+    }
+   ],
+   "check": {
+    "q": "In a skeletal structure, a carbon at a four-way intersection has how many hydrogens?",
+    "options": [
+     {
+      "t": "0",
+      "ok": true,
+      "fb": "Right. Four bonds already."
+     },
+     {
+      "t": "1",
+      "ok": false,
+      "fb": "Not quite. That's a three-way intersection."
+     },
+     {
+      "t": "2",
+      "ok": false,
+      "fb": "Not quite. That's a two-way intersection."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Risk",
+   "title": "Chemistry Matters: organic foods, risk versus benefit",
+   "text": {
+    "book": "<p>All foods are organic, complex mixtures of organic molecules, but applied to food the word has come to mean an absence of synthetic chemicals such as pesticides, antibiotics and preservatives. How concerned should we be? Life isn't risk-free: per mile, cycling carries about ten times the risk of dying of driving; 32,000 people die from falls each year in the United States; smoking raises the chance of cancer by 50%.</p><p>Without pesticides (herbicides, insecticides and fungicides), crop production would drop, prices would rise and famines would occur. About 100 million pounds of the herbicide atrazine are used each year in the United States on corn, sorghum and sugarcane, but traces persist in the environment and heavy exposure can pose health risks. Risks are evaluated by giving test animals, usually mice or rats, doses hundreds or thousands of times greater than a person would meet, and summarizing the result as an <b>LD<sub>50</sub></b>, the dose per kilogram of body weight lethal to 50% of the animals: the lower the value, the more toxic. Atrazine's LD<sub>50</sub> is 1–4 g/kg depending on the species, against 1.1 g/kg for aspirin and 10.6 g/kg for ethanol (Table 1.4). LD<sub>50</sub> values describe only heavy, short-term exposure, not long-term risks such as cancer or effects on development. As of June 2022 the EPA still approved atrazine, judging the benefits to outweigh the risks; it is banned in the European Union. An honest evaluation of the facts is the best place to start.</p>",
+    "plain": "<p>All food is \"organic\" chemically; the label means no synthetic pesticides, antibiotics or preservatives.</p><p><b>LD₅₀:</b> dose (per kg) lethal to half the test animals; lower = more toxic. Atrazine 1–4 g/kg, aspirin 1.1, ethanol 10.6.</p><p>LD₅₀ says nothing about long-term risks. Decisions weigh benefits and risks.</p>"
+   },
+   "examples": {
+    "sports": "Riding a bike carries about ten times the risk per mile of driving, but most riders judge the benefits worth it.",
+    "music": "Risk and benefit are like volume and clarity: turn one up and the other changes; the art is the balance.",
+    "food": "Caffeine, aspirin and table salt all have LD₅₀ values; dose makes the poison.",
+    "gaming": "LD₅₀ is a single stat that hides a lot: short-term damage only, nothing about long-term effects.",
+    "health": "Drug approval weighs benefit against side effects, the same tradeoff as pesticides.",
+    "racing": "Every safety rule in racing is a risk–benefit decision, like a pesticide regulation."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "ld50"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "struct"
+     ],
+     "title": "Practice: hybridization, MOs and structures"
+    }
+   ],
+   "check": {
+    "q": "A lower LD₅₀ value means a substance is:",
+    "options": [
+     {
+      "t": "more acutely toxic",
+      "ok": true,
+      "fb": "Right. Chemistry Matters."
+     },
+     {
+      "t": "less toxic",
+      "ok": false,
+      "fb": "Not quite. Less is needed to kill, so it's more toxic."
+     },
+     {
+      "t": "more likely to cause cancer",
+      "ok": false,
+      "fb": "Not quite. LD₅₀ says nothing about long-term effects."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Methylamine's nitrogen has how many lone pairs?",
+   "options": [
+    "1",
+    "0",
+    "2",
+    "3"
+   ],
+   "a": 0,
+   "why": "Section 1.10.",
+   "part": "p1"
+  },
+  {
+   "q": "Methanol's C–O–H angle is:",
+   "options": [
+    "108.5°",
+    "120°",
+    "180°",
+    "96.5°"
+   ],
+   "a": 0,
+   "why": "Section 1.10.",
+   "part": "p1"
+  },
+  {
+   "q": "Organophosphates have phosphorus bonded to:",
+   "options": [
+    "four oxygens",
+    "four carbons",
+    "two oxygens",
+    "three hydrogens"
+   ],
+   "a": 0,
+   "why": "Section 1.10.",
+   "part": "p1"
+  },
+  {
+   "q": "A thiol has the group:",
+   "options": [
+    "C–S–H",
+    "C–S–C",
+    "C–O–H",
+    "C–N–H"
+   ],
+   "a": 0,
+   "why": "Section 1.10.",
+   "part": "p1"
+  },
+  {
+   "q": "In MO theory, the bonding MO is:",
+   "options": [
+    "lower in energy than the atomic orbitals",
+    "higher in energy",
+    "empty in H₂",
+    "the same as VB overlap"
+   ],
+   "a": 0,
+   "why": "Section 1.11.",
+   "part": "p2"
+  },
+  {
+   "q": "H₂'s antibonding MO has:",
+   "options": [
+    "a node between the nuclei",
+    "no node",
+    "two electrons",
+    "lower energy"
+   ],
+   "a": 0,
+   "why": "Section 1.11.",
+   "part": "p2"
+  },
+  {
+   "q": "Ethylene's π bonding MO forms from p lobes of:",
+   "options": [
+    "the same sign",
+    "opposite sign",
+    "s orbitals",
+    "sp³ hybrids"
+   ],
+   "a": 0,
+   "why": "Section 1.11.",
+   "part": "p2"
+  },
+  {
+   "q": "In a condensed structure, which bonds are usually not shown?",
+   "options": [
+    "C–H and C–C single bonds",
+    "C=O double bonds",
+    "all bonds",
+    "bonds to heteroatoms"
+   ],
+   "a": 0,
+   "why": "Section 1.12.",
+   "part": "p3"
+  },
+  {
+   "q": "Isoprene's formula is:",
+   "options": [
+    "C₅H₈",
+    "C₅H₁₀",
+    "C₅H₁₂",
+    "C₆H₈"
+   ],
+   "a": 0,
+   "why": "Table 1.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Atrazine is a:",
+   "options": [
+    "herbicide",
+    "antibiotic",
+    "preservative",
+    "fungicide"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "N and O",
+   "body": "sp³, with {{lone pairs}} in hybrids.",
+   "say": "107°, 108.5°."
+  },
+  {
+   "title": "P and S",
+   "body": "Can {{expand}} the octet.",
+   "say": "Organophosphates, thiols, sulfides."
+  },
+  {
+   "title": "MO theory",
+   "body": "Same signs add: {{bonding}}.",
+   "say": "Opposite signs: antibonding, a node."
+  },
+  {
+   "title": "π and π*",
+   "body": "Only the {{bonding}} π is filled.",
+   "say": "Ethylene."
+  },
+  {
+   "title": "Skeletal",
+   "body": "C at ends and {{junctions}}.",
+   "say": "H on C left out."
+  },
+  {
+   "title": "LD₅₀",
+   "body": "Lower = more {{toxic}}.",
+   "say": "Short-term only."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If nitrogen and oxygen are sp³, why aren't their angles exactly 109.5°?"
+  },
+  {
+   "who": "T",
+   "text": "Lone pairs aren't bonds: they're held closer to the atom and spread out more, squeezing the bond angles a little. Ammonia and water show it; the live figure computes all their angles."
+  },
+  {
+   "who": "S",
+   "text": "Which is right, valence bond theory or MO theory?"
+  },
+  {
+   "who": "T",
+   "text": "Both are models of the same electrons. VB gives you localized bonds and shapes; MO gives you orbitals spread over the molecule, which you need for things like color and conjugation. Chemists switch between them."
+  },
+  {
+   "who": "S",
+   "text": "How do I read a skeletal structure quickly?"
+  },
+  {
+   "who": "T",
+   "text": "Every corner and end is a carbon. Count the lines at each one and give it hydrogens to make four bonds. Anything that isn't C or H is written out."
+  }
+ ],
+ "mindmap": {
+  "label": "Beyond carbon",
+  "part": "p1",
+  "children": [
+   {
+    "label": "N, O, P, S",
+    "part": "p1",
+    "children": [
+     {
+      "label": "sp³ with lone pairs",
+      "part": "p1"
+     },
+     {
+      "label": "expanded octets",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "MO theory",
+    "part": "p2",
+    "children": [
+     {
+      "label": "bonding",
+      "part": "p2"
+     },
+     {
+      "label": "antibonding",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Drawing",
+    "part": "p3",
+    "children": [
+     {
+      "label": "condensed",
+      "part": "p3"
+     },
+     {
+      "label": "skeletal",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Risk",
+    "part": "p4",
+    "children": [
+     {
+      "label": "LD₅₀",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

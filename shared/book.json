@@ -2,6 +2,34 @@
  "title": "Organic Chemistry Live Figures",
  "chapters": [
   {
+   "n": 1,
+   "title": "Structure and Bonding",
+   "pages": [
+    {
+     "path": "ch01/learn-1-1",
+     "sections": "1.1–1.5",
+     "title": "Atoms, Orbitals and the Covalent Bond"
+    },
+    {
+     "path": "ch01/learn-1-6",
+     "sections": "1.6–1.9",
+     "title": "Hybrid Orbitals: Methane, Ethane, Ethylene and Acetylene"
+    },
+    {
+     "path": "ch01/learn-1-10",
+     "sections": "1.10–1.12",
+     "title": "Hybridization Beyond Carbon, Molecular Orbitals and Drawing Structures"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch01/bonding",
+     "title": "Structure and bonding: Table 1.2 recomputed, hybrid and molecular orbitals"
+    }
+   ],
+   "short": "Structure and Bonding"
+  },
+  {
    "n": 10,
    "title": "Organohalides",
    "pages": [

@@ -1,0 +1,428 @@
+{
+ "title": "Hybrid Orbitals: Methane, Ethane, Ethylene and Acetylene",
+ "section": "1.6–1.9",
+ "chapter": "Chapter 1",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/1-6-sp3-hybrid-orbitals-and-the-structure-of-methane",
+ "figureUrl": "../bonding/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "sp³",
+   "title": "sp³ hybrid orbitals: methane and ethane",
+   "text": {
+    "book": "<p>Carbon has four valence electrons (2<i>s</i><sup>2</sup> 2<i>p</i><sup>2</sup>) and forms four bonds. Because it uses two kinds of orbitals, we might expect methane to have two kinds of C–H bonds, but all four are identical and point to the corners of a regular tetrahedron. In 1931 Linus Pauling showed mathematically how an <i>s</i> orbital and three <i>p</i> orbitals can combine, or <i>hybridize</i>, into four equivalent, tetrahedrally oriented <b><i>sp</i><sup>3</sup> hybrid orbitals</b>. (The superscript 3 says how many <i>p</i> orbitals combine, not how many electrons occupy the hybrid.)</p><p>Hybridization explains why too. Because the two lobes of a <i>p</i> orbital have opposite signs, the positive lobe adds to the <i>s</i> orbital and the negative lobe subtracts from it, so an <i>sp</i><sup>3</sup> hybrid is unsymmetrical: one lobe is much larger and overlaps more effectively with another atom's orbital. <i>sp</i><sup>3</sup> hybrids therefore form stronger bonds than unhybridized <i>s</i> or <i>p</i> orbitals. Each of methane's four C–H bonds, an <i>sp</i><sup>3</sup>–1<i>s</i> overlap, is 109 pm long with a strength of 439 kJ/mol (105 kcal/mol), and every H–C–H <b>bond angle</b> is the tetrahedral 109.5°.</p><p>The same hybridization lets carbons bond to each other. In ethane, C<sub>2</sub>H<sub>6</sub>, the simplest molecule with a C–C bond, the carbons join by head-on σ overlap of an <i>sp</i><sup>3</sup> hybrid from each; the other hybrids bond to hydrogens. Ethane's C–H bonds are a bit weaker than methane's (421 kJ/mol), its C–C bond is 153 pm long with a strength of 377 kJ/mol (90 kcal/mol), and all its angles are near 109.5°.</p>",
+    "plain": "<p><b>sp³:</b> one s + three p → four equal hybrids, tetrahedral, 109.5° (Pauling).</p><p>One lobe is big, so <b>overlap is better and bonds are stronger</b>.</p><p><b>Methane:</b> C–H 109 pm, 439 kJ/mol. <b>Ethane:</b> C–C σ (sp³–sp³) 153 pm, 377 kJ/mol; C–H 421 kJ/mol.</p>"
+   },
+   "examples": {
+    "sports": "A tetrahedron is the shape of a jack in the playground game of jacks: four arms as far apart as they can get.",
+    "music": "Hybridization is a chord: s and p notes blended into four equal new tones.",
+    "food": "Methane, CH₄, is natural gas, the fuel in many kitchen stoves.",
+    "gaming": "sp³ is the balanced build: four equal slots pointing in every direction.",
+    "health": "Most carbons in fats, sugars and drug molecules are sp³, so their shapes are built on 109.5° angles.",
+    "racing": "Natural gas vehicles burn methane, the simplest sp³ carbon compound."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "hybrids",
+     "caption": "Computed: the localized orbitals a chemist calls bonds, starting with one C–H σ bond of methane and the C–C σ bond of ethane."
+    }
+   ],
+   "check": {
+    "q": "The superscript 3 in sp³ tells you:",
+    "options": [
+     {
+      "t": "how many p orbitals combine with the s",
+      "ok": true,
+      "fb": "Right. Section 1.6."
+     },
+     {
+      "t": "how many electrons are in the hybrid",
+      "ok": false,
+      "fb": "Not quite. It counts orbitals, not electrons."
+     },
+     {
+      "t": "the number of bonds",
+      "ok": false,
+      "fb": "Not quite. Carbon forms four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "sp²",
+   "title": "sp² hybrid orbitals: ethylene",
+   "text": {
+    "book": "<p>Carbon can also form <i>double bonds</i>, sharing two electron pairs, and <i>triple bonds</i>, sharing three. Ethylene, H<sub>2</sub>C=CH<sub>2</sub>, has a double bond. Imagine the 2<i>s</i> orbital combining with only <i>two</i> of the three 2<i>p</i> orbitals: three <b><i>sp</i><sup>2</sup> hybrid orbitals</b> result, in a plane at 120° to one another, and one 2<i>p</i> orbital remains, perpendicular to that plane.</p><p>When two <i>sp</i><sup>2</sup> carbons approach, they form a strong σ bond by <i>sp</i><sup>2</sup>–<i>sp</i><sup>2</sup> head-on overlap, and at the same time their unhybridized <i>p</i> orbitals overlap sideways to form a <b>pi (π) bond</b>. Together, a σ bond and a π bond share four electrons: a double bond. The σ electrons sit between the nuclei; the π electrons above and below the line between them. Four hydrogens bond to the remaining <i>sp</i><sup>2</sup> orbitals, so ethylene is planar, with H–C–H 117.4° and H–C–C 121.3°; each C–H bond is 108.7 pm and 464 kJ/mol.</p><p>The double bond is shorter and stronger than ethane's single bond, 134 pm and 728 kJ/mol (174 kcal/mol) against 153 pm and 377 kJ/mol, but less than twice as strong, because the sideways π overlap isn't as great as the head-on σ overlap. Formaldehyde, CH<sub>2</sub>O, has a C=O double bond, and its carbon is likewise <i>sp</i><sup>2</sup>.</p>",
+    "plain": "<p><b>sp²:</b> s + two p → three hybrids at 120° in a plane; one p left over, perpendicular.</p><p><b>C=C</b> = σ (sp²–sp², head-on) + <b>π</b> (p–p, sideways; above and below the axis).</p><p>Ethylene is planar; C=C 134 pm, 728 kJ/mol (less than 2 × 377).</p>"
+   },
+   "examples": {
+    "sports": "A π bond is like two hands clasped above and below a bar, gripping from the sides.",
+    "music": "The flat sp² plane is like a turntable platter, with the leftover p orbital as the spindle.",
+    "food": "Ethylene gas ripens fruit; bananas release it, which is why they speed up other fruit in a bag.",
+    "gaming": "sp² is the flat build: three slots in a plane, one spare p orbital for a π bond.",
+    "health": "The flatness of C=C double bonds is why trans fats pack differently from cis fats in cell membranes.",
+    "racing": "Ethylene is the building block of polyethylene, used in fuel tanks and tubing."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "hybrids",
+     "caption": "Computed: ethylene's C=C is one σ bond on the axis and one π bond above and below it."
+    }
+   ],
+   "check": {
+    "q": "Why is the C=C bond less than twice as strong as C–C?",
+    "options": [
+     {
+      "t": "sideways π overlap is weaker than head-on σ overlap",
+      "ok": true,
+      "fb": "Right. Section 1.8."
+     },
+     {
+      "t": "the carbons are farther apart",
+      "ok": false,
+      "fb": "Not quite. C=C is shorter."
+     },
+     {
+      "t": "ethylene has fewer electrons",
+      "ok": false,
+      "fb": "Not quite. It shares four between the carbons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "sp",
+   "title": "sp hybrid orbitals: acetylene, and comparing the bonds",
+   "text": {
+    "book": "<p>For a triple bond, as in acetylene, H–C≡C–H, a third kind of hybrid is needed: the 2<i>s</i> orbital combines with only one <i>p</i> orbital, giving two <b><i>sp</i> hybrid orbitals</b> 180° apart and leaving two <i>p</i> orbitals, perpendicular to each other and to the <i>sp</i> axis. Two <i>sp</i> carbons form an <i>sp</i>–<i>sp</i> σ bond head-on, while their <i>p</i><sub>z</sub> orbitals and their <i>p</i><sub>y</sub> orbitals form two π bonds sideways: six shared electrons, a triple bond. The remaining <i>sp</i> hybrids bond to hydrogens.</p><p>Acetylene is linear, with H–C–C angles of 180°. Its C–H bonds are 106 pm and 558 kJ/mol (133 kcal/mol). Its C≡C bond, 120 pm and about 965 kJ/mol (231 kcal/mol), is the shortest and strongest of any carbon–carbon bond. Table 1.2 compares <i>sp</i>, <i>sp</i><sup>2</sup> and <i>sp</i><sup>3</sup> carbon: C–C 153, 134 and 120 pm, and 377, 728 and 965 kJ/mol; C–H 109, 109 and 106 pm, and 421–439, 464 and 558 kJ/mol.</p>",
+    "plain": "<p><b>sp:</b> s + one p → two hybrids at 180°; two p orbitals left.</p><p><b>C≡C</b> = one σ + two π: 120 pm, 965 kJ/mol, the shortest and strongest. Acetylene is linear.</p><p><b>Table 1.2:</b> sp³ → sp² → sp: C–C shorter and stronger; C–H stronger.</p>"
+   },
+   "examples": {
+    "sports": "A triple bond is a three-strand rope: one core strand (σ) and two side strands (π).",
+    "music": "sp is the straight line of a tuning fork's prongs: 180° apart.",
+    "food": "Acetylene is too reactive to eat, but its triple bond shows up in some natural products in fungi and plants.",
+    "gaming": "sp is the glass-cannon build: two slots, straight line, but the strongest C–C link in the game.",
+    "health": "Several drugs, such as some birth control pills, contain a C≡C triple bond.",
+    "racing": "Oxyacetylene torches cut steel because burning acetylene releases so much energy."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "hybrids",
+     "caption": "Computed: acetylene's σ bond and one of its two π bonds."
+    },
+    {
+     "type": "figure",
+     "view": "bonds",
+     "caption": "Computed: Table 1.2 recalculated, bond lengths and bond energies of methane, ethane, ethylene and acetylene."
+    },
+    {
+     "type": "steps",
+     "id": "hybrids"
+    },
+    {
+     "type": "bars",
+     "id": "ccbde"
+    },
+    {
+     "type": "bars",
+     "id": "cclen"
+    },
+    {
+     "type": "bars",
+     "id": "chbde"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "hybrid"
+     ],
+     "title": "Practice: hybridization"
+    }
+   ],
+   "check": {
+    "q": "What is the hybridization of each carbon in acetylene?",
+    "options": [
+     {
+      "t": "sp",
+      "ok": true,
+      "fb": "Right. Two hybrids, 180° apart."
+     },
+     {
+      "t": "sp²",
+      "ok": false,
+      "fb": "Not quite. That's ethylene."
+     },
+     {
+      "t": "sp³",
+      "ok": false,
+      "fb": "Not quite. That's ethane."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "All four C–H bonds of methane are:",
+   "options": [
+    "identical",
+    "two kinds",
+    "four kinds",
+    "ionic"
+   ],
+   "a": 0,
+   "why": "Section 1.6.",
+   "part": "p1"
+  },
+  {
+   "q": "Who introduced hybrid orbitals in 1931?",
+   "options": [
+    "Linus Pauling",
+    "G. N. Lewis",
+    "Kekulé",
+    "van't Hoff"
+   ],
+   "a": 0,
+   "why": "Section 1.6.",
+   "part": "p1"
+  },
+  {
+   "q": "Methane's C–H bond length is:",
+   "options": [
+    "109 pm",
+    "74 pm",
+    "153 pm",
+    "120 pm"
+   ],
+   "a": 0,
+   "why": "Section 1.6.",
+   "part": "p1"
+  },
+  {
+   "q": "Ethane's C–C bond strength is:",
+   "options": [
+    "377 kJ/mol",
+    "728 kJ/mol",
+    "965 kJ/mol",
+    "436 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 1.7.",
+   "part": "p1"
+  },
+  {
+   "q": "In sp² hybridization, how many p orbitals remain unhybridized?",
+   "options": [
+    "1",
+    "2",
+    "0",
+    "3"
+   ],
+   "a": 0,
+   "why": "Section 1.8.",
+   "part": "p2"
+  },
+  {
+   "q": "Ethylene's shape is:",
+   "options": [
+    "planar",
+    "tetrahedral",
+    "linear",
+    "pyramidal"
+   ],
+   "a": 0,
+   "why": "Section 1.8.",
+   "part": "p2"
+  },
+  {
+   "q": "The C=C bond length is:",
+   "options": [
+    "134 pm",
+    "153 pm",
+    "120 pm",
+    "109 pm"
+   ],
+   "a": 0,
+   "why": "Section 1.8.",
+   "part": "p2"
+  },
+  {
+   "q": "In sp hybridization, the two hybrids are:",
+   "options": [
+    "180° apart",
+    "120° apart",
+    "109.5° apart",
+    "90° apart"
+   ],
+   "a": 0,
+   "why": "Section 1.9.",
+   "part": "p3"
+  },
+  {
+   "q": "Acetylene's C–H bond strength is:",
+   "options": [
+    "558 kJ/mol",
+    "439 kJ/mol",
+    "464 kJ/mol",
+    "421 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 1.9.",
+   "part": "p3"
+  },
+  {
+   "q": "How many π bonds are in a triple bond?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "a": 0,
+   "why": "Section 1.9.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "sp³",
+   "body": "Four hybrids, {{109.5°}}.",
+   "say": "Methane, ethane."
+  },
+  {
+   "title": "Why hybrids",
+   "body": "One lobe is {{bigger}}: better overlap.",
+   "say": "Stronger bonds."
+  },
+  {
+   "title": "sp²",
+   "body": "Three hybrids at {{120°}}, one p left.",
+   "say": "Ethylene, planar."
+  },
+  {
+   "title": "Double bond",
+   "body": "One σ + one {{π}}.",
+   "say": "Less than twice a single."
+  },
+  {
+   "title": "sp",
+   "body": "Two hybrids at {{180°}}, two p left.",
+   "say": "Acetylene, linear."
+  },
+  {
+   "title": "Table 1.2",
+   "body": "C–C: 377, 728, {{965}} kJ/mol.",
+   "say": "153, 134, 120 pm."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Is hybridization real, or just a way of describing things?"
+  },
+  {
+   "who": "T",
+   "text": "It's a model, but a good one. Carbon's geometry is real: tetrahedral, trigonal or linear. Hybrid orbitals are a way of building bonds that point in those directions. The live figure computes localized bond orbitals from the actual electron density, and they look just like the textbook's hybrids."
+  },
+  {
+   "who": "S",
+   "text": "Why is the triple bond so short?"
+  },
+  {
+   "who": "T",
+   "text": "Six electrons hold the two nuclei together instead of two, and the sp hybrids have 50% s character, so they hold electrons closer to carbon. Both pull the atoms together: 153, then 134, then 120 pm."
+  },
+  {
+   "who": "S",
+   "text": "And why are acetylene's C–H bonds the strongest?"
+  },
+  {
+   "who": "T",
+   "text": "Same reason: more s character in the carbon hybrid, so a shorter, stronger bond to hydrogen. The computed bond energies in the live figure follow the same order as Table 1.2."
+  }
+ ],
+ "mindmap": {
+  "label": "Hybrid orbitals",
+  "part": "p1",
+  "children": [
+   {
+    "label": "sp³",
+    "part": "p1",
+    "children": [
+     {
+      "label": "methane",
+      "part": "p1"
+     },
+     {
+      "label": "ethane",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "sp²",
+    "part": "p2",
+    "children": [
+     {
+      "label": "σ + π",
+      "part": "p2"
+     },
+     {
+      "label": "ethylene",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "sp",
+    "part": "p3",
+    "children": [
+     {
+      "label": "acetylene",
+      "part": "p3"
+     },
+     {
+      "label": "Table 1.2",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

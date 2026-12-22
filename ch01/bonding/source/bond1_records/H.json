@@ -1,0 +1,23 @@
+{
+"key": "H",
+"smiles": "[H]",
+"spin": 1,
+"e_opt_hartree": -0.5003238372455623,
+"energy_hartree": -0.5021763508978285,
+"zpe_hartree": 0.0,
+"freqs_cm": [],
+"s2": 0.75,
+"atoms": [
+{
+"el": "H",
+"xyz": [
+0.0,
+0.0,
+0.0
+]
+}
+],
+"seconds": 0,
+"ccsdt_hartree": -0.4998098113018428,
+"ccsdt_seconds": 0
+}
