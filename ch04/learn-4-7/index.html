@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4: Substituted Cyclohexanes and Polycyclic Molecules — Study It Your Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Shared styles for every live figure. Layout idea: one textbook figure. A 3D stage
+   on the left, a narrow column of controls and a plain-language readout on the right,
+   caption underneath. Stacks to a single column on a phone. */
+:root {
+  --bg: #f3f6f7;
+  --panel: #ffffff;
+  --stage: #e8eef0;
+  --ink: #17232a;
+  --muted: #55676f;
+  --line: #d3dce0;
+  --accent: #0d6e77;
+  --accent-ink: #ffffff;
+  --phase-a: #1c8a94;   /* orbital phase + */
+  --phase-b: #dd962a;   /* orbital phase - */
+  --spin-a: #b23a92;    /* unpaired-electron spin */
+  --spin-b: #5c9f4b;    /* opposite spin */
+  --atom-c: #38444a;
+  --atom-h: #fbfcfc;
+  --bond: #8d9aa0;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-read: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+    --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+    --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+    --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+  --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+  --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+  --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 15px; line-height: 1.5;
+  padding: 20px 16px 28px;
+}
+.figure { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.head h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+.head .where { color: var(--muted); font-size: 13px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.stagewrap {
+  position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; min-height: 320px; aspect-ratio: 4 / 3; align-self: start; width: 100%;
+}
+.stagewrap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stagewrap canvas:active { cursor: grabbing; }
+.atomlabel {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--line);
+  padding: 1px 6px; border-radius: 999px; transform: translate(-50%, -50%);
+}
+.atomlabel.spin-pos { border-color: var(--spin-a); }
+.atomlabel.spin-neg { border-color: var(--spin-b); }
+.stagetools { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+.stagetools button, .hint {
+  font: 500 12px var(--font-ui); color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 7px;
+}
+.stagetools button { min-width: 32px; height: 30px; padding: 0 9px; cursor: pointer; }
+.stagetools button:hover { border-color: var(--accent); }
+.hint { position: absolute; left: 8px; bottom: 8px; padding: 5px 9px; color: var(--muted); font-weight: 400; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tabs button {
+  font: 500 13.5px var(--font-ui); color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 8px; cursor: pointer; text-align: left;
+}
+.tabs button .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-size: 12px; }
+.tabs button:hover { border-color: var(--accent); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tabs button[aria-pressed="true"] .n { color: var(--accent-ink); opacity: .8; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pane { display: none; flex-direction: column; gap: 12px; }
+.pane.on { display: flex; }
+.pane p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 65ch; }
+.pane h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: .93em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+table.pop { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+table.pop th, table.pop td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+table.pop th { font-weight: 500; color: var(--muted); font-size: 12px; }
+table.pop td.num { text-align: right; }
+table.pop th:last-child { text-align: right; }
+.caption { font-family: var(--font-read); font-size: 14.5px; color: var(--ink); max-width: 78ch; margin: 0; }
+.caption b { font-family: var(--font-ui); font-weight: 600; }
+details { font-size: 13px; color: var(--muted); max-width: 78ch; }
+details summary { cursor: pointer; color: var(--ink); font-weight: 500; width: fit-content; }
+details p { margin: 6px 0 0; }
+.credit { font-size: 12.5px; color: var(--muted); max-width: 78ch; margin: 0; }
+.credit a { color: var(--accent); }
+.nogl { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); }
+@media (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .stagewrap { aspect-ratio: 1 / 1; min-height: 280px; }
+}
+
+/* ---- additions shared by the charge-map figures ---- */
+.tabs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tabs.four button, .tabs.center button { text-align: center; }
+.tabs button small { display: block; font-weight: 400; font-size: 11.5px; opacity: .8; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.readout > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.readout .k { font-size: 12px; color: var(--muted); }
+.readout .v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 19px; }
+.readout .s { font-size: 12px; color: var(--muted); }
+.scale { display: flex; flex-direction: column; gap: 4px; }
+.scale .bar { height: 12px; border-radius: 6px; border: 1px solid var(--line);
+  background: linear-gradient(90deg, rgb(199,41,33), rgb(242,240,230), rgb(33,84,204)); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+.scale .ends span:last-child { text-align: right; }
+.wide { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px 10px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+table.cmp caption { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; }
+table.cmp th, table.cmp td { text-align: right; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); }
+table.cmp th { font-weight: 500; color: var(--muted); font-size: 12px; vertical-align: bottom; }
+table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+table.cmp td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+table.cmp td:first-child { font-family: var(--font-ui); }
+table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+table.cmp tr:last-child td { border-bottom: 0; }
+.moltag { font-family: var(--font-ui); }
+
+/* ---- a figure embedded in a section page (embed.js adds html.embedded) ----
+   The section page's column is under about 920 px wide. Two columns there leave
+   the 3D stage short beside a long explanation, so the figure stacks: a wide,
+   shorter stage on top, the controls and the explanation under it. */
+@media (max-width: 920px) {
+  html.embedded .body { grid-template-columns: minmax(0, 1fr); }
+  html.embedded .stagewrap { aspect-ratio: 16 / 9; min-height: 280px; }
+  html.embedded .tabs:not(.views) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  html.embedded .tabs.views { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+@media (max-width: 560px) {
+  html.embedded .stagewrap { aspect-ratio: 1 / 1; }
+}
+
+/* ---- table titles stay put while a wide table scrolls (embed.js moves each
+   caption out of its table into p.tcap, and the table into div.tscroll) ---- */
+.wide.split { overflow-x: visible; }
+.tscroll { overflow-x: auto; }
+p.tcap { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; margin: 0; }
+
+/* ---- Section page ("study it your way") ---- */
+.ly { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.ly-top h1 { font-size: 22px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
+.ly-top .kicker { font-size: 13px; color: var(--muted); }
+.ly-top .kicker a { color: var(--accent); }
+.ly-prefs { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 10px; }
+.ly-prefs .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ly-prefs .lab { font-size: 13px; color: var(--muted); min-width: 172px; }
+#interests { flex: 1 1 320px; }
+.chip { font: 500 13px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ly-modes { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.ly-modes button { font: 500 14px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.ly-modes button:hover { border-color: var(--line); }
+.ly-modes button[aria-selected="true"] { background: var(--panel); border-color: var(--accent); color: var(--accent); }
+.ly-view { display: none; flex-direction: column; gap: 16px; }
+.ly-view.on { display: flex; }
+.ly-toc { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.ly-toc a { color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--panel); }
+.ly-toc a:hover { border-color: var(--accent); }
+.part { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 12px; }
+.part h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.part h2 .pn { font-family: var(--font-num); color: var(--muted); font-size: 13px; font-weight: 500; margin-right: 8px; }
+.prose p, .prose li { font-family: var(--font-read); font-size: 16px; line-height: 1.6; max-width: 68ch; }
+.prose p { margin: 0 0 10px; }
+.prose ul { margin: 0 0 10px; padding-left: 22px; }
+.prose li { margin-bottom: 4px; }
+.example { border-left: 4px solid var(--spin-a); background: color-mix(in srgb, var(--spin-a) 7%, var(--panel)); border-radius: 0 8px 8px 0; padding: 10px 14px; }
+.example .tag { font: 600 12px var(--font-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--spin-a); margin-bottom: 3px; }
+.example p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; }
+.mol { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.mol svg { width: auto; height: auto; max-width: 100%; transform-origin: center; }
+.mol .nm { font-size: 12.5px; color: var(--muted); text-align: center; max-width: 220px; }
+.mol .nm b { color: var(--ink); font-weight: 500; }
+.arrow { font: 500 13px var(--font-ui); color: var(--muted); white-space: nowrap; }
+.check { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.check .q { font-weight: 600; font-size: 14.5px; }
+.check .q::before { content: "Check yourself  "; color: var(--accent); font-weight: 600; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-right: 6px; }
+.opt { text-align: left; font: 400 14.5px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt.right { border-color: #2f8f46; background: color-mix(in srgb, #2f8f46 12%, transparent); }
+.opt.wrong { border-color: #c0453a; background: color-mix(in srgb, #c0453a 10%, transparent); }
+.fb { font-size: 14px; font-family: var(--font-read); }
+.fb.ok b { color: #2f8f46; } .fb.no b { color: #c0453a; }
+/* slides */
+.slide { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; aspect-ratio: 16 / 9; padding: 6% 7%; display: flex; flex-direction: column; justify-content: center; gap: 18px; position: relative; }
+.slide h3 { margin: 0; font-size: clamp(20px, 3.4vw, 32px); font-weight: 600; }
+.slide .sb { font-family: var(--font-read); font-size: clamp(16px, 2.4vw, 23px); line-height: 1.55; }
+.slide .count { position: absolute; right: 16px; bottom: 12px; font: 400 12px var(--font-num); color: var(--muted); }
+.blank { font: inherit; font-family: var(--font-ui); font-size: .9em; width: 8.5em; border: 0; border-bottom: 2px solid var(--accent); background: transparent; color: var(--ink); text-align: center; padding: 0 2px; }
+.blank.good { border-color: #2f8f46; color: #2f8f46; } .blank.bad { border-color: #c0453a; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar .note { font-size: 13px; color: var(--muted); }
+/* listen */
+.transcript { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; max-height: 520px; overflow: auto; }
+.line { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 7px 9px; border-radius: 8px; cursor: pointer; }
+.line:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.line .who { font: 600 12.5px var(--font-ui); color: var(--accent); padding-top: 2px; }
+.line.S .who { color: var(--spin-a); }
+.line .say { font-family: var(--font-read); font-size: 15.5px; line-height: 1.5; }
+.line.now { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+/* mind map */
+.mapwrap { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; height: 600px; overflow: hidden; position: relative; touch-action: none; cursor: grab; }
+.mapwrap:active { cursor: grabbing; }
+.mapwrap svg { width: 100%; height: 100%; display: block; }
+.mapwrap .tools { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; }
+.mapwrap .tools button { min-width: 32px; height: 30px; font: 500 13px var(--font-ui); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
+.node rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.2; }
+.node.cat rect { stroke: var(--accent); stroke-width: 1.6; }
+.node.root rect { fill: var(--accent); stroke: var(--accent); }
+.node.root text { fill: var(--accent-ink); font-weight: 600; }
+.node text { font: 500 14px var(--font-ui); fill: var(--ink); pointer-events: none; }
+.node { cursor: pointer; }
+.node:hover rect { stroke: var(--accent); }
+.link { fill: none; stroke: var(--line); stroke-width: 1.6; }
+/* quiz */
+.qcard { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.qcard .qq { font-weight: 600; font-size: 15px; }
+.qcard .qq .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-weight: 500; }
+.score { font-size: 15px; font-weight: 500; }
+.review { font: 500 13px var(--font-ui); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.sr { position: absolute; left: -9999px; }
+@media (max-width: 640px) {
+  .ly-prefs .lab { min-width: 0; width: 100%; }
+  .part { padding: 14px; }
+  .line { grid-template-columns: 1fr; gap: 2px; }
+  .slide { aspect-ratio: auto; min-height: 300px; }
+}
+.goto { align-self: flex-start; font: 500 13.5px var(--font-ui); color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.goto:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.gotos { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { font: 500 13.5px var(--font-ui); color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 13px; cursor: pointer; }
+.btn.ghost { color: var(--accent); background: transparent; }
+.btn:disabled { opacity: .45; cursor: default; }
+.stepper { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.stepper h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.stepper .mols { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: flex-end; min-height: 20px; }
+.stepper .stxt { font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 68ch; margin: 0; }
+.stepper .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.cut { font-size: 12.5px; color: var(--muted); }
+.cut i { display: inline-block; width: 22px; height: 7px; border-radius: 4px; background: #d959a6; vertical-align: middle; margin-right: 5px; font-style: normal; }
+/* IR page: figure frame, calculators, spectra */
+.figframe { width: 100%; border: 0; border-radius: 10px; display: block; min-height: 760px; background: var(--bg); }
+.figcap { font-size: 13px; color: var(--muted); margin: -4px 0 0; }
+.tool { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; background: color-mix(in srgb, var(--accent) 3%, var(--panel)); }
+.tool h3, .spec h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.tool .ins { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 13.5px; }
+.tool input[type=text], .tool select { font: 500 14px var(--font-ui); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+.tool input[type=text] { width: 9em; font-family: var(--font-num); }
+.tool input[type=range] { flex: 1 1 200px; accent-color: var(--accent); }
+.tool .pre { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool .out { font-family: var(--font-read); font-size: 15.5px; line-height: 1.5; margin: 0; }
+.tool .big { font: 500 20px var(--font-num); }
+.tool .err { color: #c0453a; font-size: 13.5px; }
+.tool svg { width: 100%; height: auto; display: block; }
+.simpl { font-size: 12.5px; color: var(--muted); margin: 0; }
+.spec { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.spec svg { width: 100%; height: auto; display: block; }
+.ir .ax { stroke: var(--muted); stroke-width: 1.2; }
+.ir .grid { stroke: var(--line); stroke-width: 1; }
+.ir .trace { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.ir text { font: 11.5px var(--font-num); fill: var(--muted); }
+.ir .ttl { font: 12px var(--font-ui); fill: var(--muted); }
+.ir .nm { font: 600 13px var(--font-ui); fill: var(--ink); }
+.ir .tag { font: 500 12px var(--font-ui); fill: var(--spin-a); }
+.ir .tagline { stroke: var(--spin-a); stroke-width: 1; stroke-dasharray: 2 3; }
+.ir .reg { font: 500 11.5px var(--font-ui); fill: var(--muted); }
+.ir .regline { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.ir .band { opacity: .9; }
+.ir .bandlab { font: 12px var(--font-ui); fill: var(--ink); }
+.ir .cur { stroke: var(--spin-a); stroke-width: 2.5; }
+.ir .zone { cursor: pointer; }
+.ir .zone rect { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: var(--line); }
+.ir .zone.on rect { fill: color-mix(in srgb, var(--accent) 30%, transparent); stroke: var(--accent); }
+.ir .zone text { font: 600 12.5px var(--font-ui); fill: var(--ink); }
+.ir .zone .sub { font: 11.5px var(--font-num); fill: var(--muted); }
+.ir .spring { fill: none; stroke: var(--muted); stroke-width: 2; }
+.ir .ball { stroke: var(--ink); stroke-width: 1.2; }
+.irtable { border-collapse: collapse; font-size: 14px; width: 100%; }
+.irtable th, .irtable td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.irtable td.n { font-family: var(--font-num); white-space: nowrap; }
+.irtable tr.dim td { color: var(--muted); opacity: .45; }
+.dimwrap { overflow-x: auto; padding: 6px 2px; margin: 2px 0 6px; }
+.dim { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 10px; font-family: var(--font-num); font-size: 14.5px; color: var(--ink); }
+.dim > span { white-space: nowrap; }
+.dim .frac { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; }
+.dim .frac .top { padding: 0 8px 4px; border-bottom: 2px solid var(--ink); }
+.dim .frac .bot { padding: 4px 8px 0; }
+.dim .dop { color: var(--muted); }
+.dim .dres { font-weight: 600; }
+.dim .x { position: relative; }
+.dim .x::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; border-top: 2px solid #c0453a; transform: rotate(-14deg); }
+.mols { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: flex-end; }
+/* practice */
+.drill { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: color-mix(in srgb, var(--accent) 4%, var(--panel)); }
+.drill h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--accent); }
+.drill .dq { margin: 0; font-family: var(--font-read); font-size: 16px; line-height: 1.5; }
+.drill .opts { display: flex; flex-direction: column; gap: 6px; }
+.drill .drow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.drill .tally { font-size: 13px; color: var(--muted); }
+.drill .mini { max-width: 260px; }
+footer.ly-credit { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+footer.ly-credit p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 90ch; overflow-wrap: anywhere; }
+footer.ly-credit a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .dev .dot { display: none; } }
+.tool .ins .lab { font-size: 13px; color: var(--muted); }
+.fc { display: inline-block; min-width: 1.05em; height: 1.05em; line-height: 1em; border: 1.3px solid currentColor; border-radius: 50%; text-align: center; font-size: 0.72em; font-weight: 700; vertical-align: super; margin-left: 1px; }
+.arrowtxt { align-self: center; font: 500 14px var(--font-ui); color: var(--muted); padding: 0 4px; }
+.mol .formula { display: block; font: 500 16px var(--font-num); padding: 18px 8px; }
+.tool select { font: 14px var(--font-ui); }
+.tool p.lab { margin: 6px 0 2px; }
+.routes { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.route { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.route.ok { border-left: 4px solid var(--accent); }
+.route.bad { border-left: 4px solid #c0611a; }
+.route p.out { margin: 4px 0 0; font-size: 15px; }
+</style>
+</head>
+<body>
+<main class="ly">
+  <header class="ly-top">
+    <div class="kicker">Organic Chemistry, Sections 4.7–4.9 · <a id="booklink" href="#">Read the original in OpenStax</a></div>
+    <h1 id="title"></h1>
+  </header>
+
+  <section class="ly-prefs" aria-label="Make it yours">
+    <div class="row" role="group" aria-labelledby="lab-int">
+      <span class="lab" id="lab-int">Explain it with examples from</span>
+      <span id="interests" class="row"></span>
+    </div>
+    <div class="row" role="group" aria-labelledby="lab-lvl">
+      <span class="lab" id="lab-lvl">Reading style</span>
+      <button class="chip" data-level="book" aria-pressed="true">Textbook</button>
+      <button class="chip" data-level="plain" aria-pressed="false">Plain language</button>
+    </div>
+  </section>
+
+  <nav class="ly-modes" role="tablist" aria-label="Ways to study this chapter">
+    <button role="tab" data-mode="read" aria-selected="true">Read</button>
+    <button role="tab" data-mode="slides" aria-selected="false">Slides</button>
+    <button role="tab" data-mode="listen" aria-selected="false">Listen</button>
+    <button role="tab" data-mode="map" aria-selected="false">Mind map</button>
+    <button role="tab" data-mode="quiz" aria-selected="false">Quiz</button>
+  </nav>
+
+  <section class="ly-view on" id="view-read" role="tabpanel" aria-label="Read">
+    <div class="ly-toc" id="toc"></div>
+    <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
+  </section>
+
+  <section class="ly-view" id="view-slides" hidden role="tabpanel" aria-label="Slides">
+    <div class="slide" id="slide" aria-live="polite"></div>
+    <div class="bar">
+      <button class="btn ghost" id="sprev">&larr; Back</button>
+      <button class="btn ghost" id="snext">Next &rarr;</button>
+      <button class="btn" id="scheck">Check my blanks</button>
+      <button class="btn ghost" id="sshow">Show answers</button>
+      <button class="btn ghost" id="ssay">&#9654; Narrate</button>
+    </div>
+    <p class="bar note" id="sstat" role="status" aria-live="polite" style="margin:0;min-height:1.4em"></p>
+    <p class="bar note" style="margin:0" id="snote">Fill in the blanks, then check. Narration uses your browser's built-in voice.</p>
+  </section>
+
+  <section class="ly-view" id="view-listen" hidden role="tabpanel" aria-label="Listen">
+    <div class="bar">
+      <button class="btn" id="lplay">&#9654; Play the conversation</button>
+      <button class="btn ghost" id="lstop">Stop</button>
+      <span class="note" id="lnote">A professor and a student talk through the chapter, starting with the most common mistake. Click any line to start there.</span>
+    </div>
+    <div class="transcript" id="transcript"></div>
+  </section>
+
+  <section class="ly-view" id="view-map" hidden role="tabpanel" aria-label="Mind map">
+    <p class="bar note" style="margin:0">Click a topic to fold or unfold it. Click a detail to jump to that part of the reading. Drag to move; use + and &minus; to zoom.</p>
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" aria-label="Mind map of substituted rings"><g id="mapg"></g></svg>
+      <div class="tools"><button id="mzin" aria-label="Zoom in">+</button><button id="mzout" aria-label="Zoom out">&minus;</button><button id="mfit">Fit</button></div>
+    </div>
+  </section>
+
+  <section class="ly-view" id="view-quiz" hidden role="tabpanel" aria-label="Quiz">
+    <div class="score" id="score" aria-live="polite"></div>
+    <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
+  </section>
+
+  <footer class="ly-credit">
+    <p><b>Text adapted from</b> <i>Organic Chemistry: A Tenth Edition</i> by John McMurry, Sections 4.7–4.9 (<a id="booklink2" href="#">“Conformations of Monosubstituted Cyclohexanes”</a>, “Conformations of Disubstituted Cyclohexanes”, “Conformations of Polycyclic Molecules” and the chapter's Chemistry Matters), © OpenStax (Rice University), licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Access for free at <a href="https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter">https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter</a>.</p>
+    <p><b>Changes made:</b> the sections' text was rewritten at two reading levels, with added examples matched to student interests, chair conformations step by step, Table 4.1 as a chart, a naming drill, and computed axial–equatorial energies and polycyclic molecules, practice problems, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted page is shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> for noncommercial educational use.</p>
+    <p><b>Figures and numbers:</b> structure drawings made and formula-checked with RDKit, with formal charges circled; chair drawings made by our own script from a real chair geometry; cis/trans assignments checked on 3D models; strain energies, Table 4.1 values and conformational energies from the textbook; ring strain, conformations and charge maps computed with PySCF (B3LYP and MP2). Figures are CC BY-NC-SA 4.0 and code is MIT-licensed. Source: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>. Not affiliated with or endorsed by OpenStax.</p>
+  </footer>
+</main>
+
+<script id="lesson" type="application/json">{
+ "title": "Substituted Cyclohexanes and Polycyclic Molecules",
+ "section": "4.7–4.9",
+ "chapter": "Chapter 4",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/4-7-conformations-of-monosubstituted-cyclohexanes",
+ "figureUrl": "../rings/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Monosubstituted",
+   "title": "Conformations of monosubstituted cyclohexanes",
+   "text": {
+    "book": "<p>The two chairs of a monosubstituted cyclohexane aren't equally stable. In methylcyclohexane the equatorial conformation is more stable by 7.6 kJ/mol (1.8 kcal/mol), and the same holds for almost every substituent. The percentages follow from Δ<i>E</i> = −<i>RT</i> ln <i>K</i> (<i>R</i> = 8.315 J/(K·mol)): 7.6 kJ/mol means about 95% equatorial and 5% axial at any instant.</p><p>The difference comes from steric strain caused by <b>1,3-diaxial interactions</b>: an axial methyl on C1 is too close to the axial hydrogens three carbons away, on C3 and C5. It's the same interaction as gauche butane (3.8 kJ/mol): a four-carbon fragment of axial methylcyclohexane is a gauche butane, and there are two of them, 2 × 3.8 = 7.6 kJ/mol. Equatorial methylcyclohexane has none. The size of the strain depends on the substituent (Table 4.1), rising through CH<sub>3</sub> < CH<sub>2</sub>CH<sub>3</sub> < CH(CH<sub>3</sub>)<sub>2</sub> ≪ C(CH<sub>3</sub>)<sub>3</sub>. Table 4.1 gives each substituent's interaction with a single hydrogen, so the values must be doubled for a monosubstituted cyclohexane.</p>",
+    "plain": "<p><b>Equatorial is favored:</b> methylcyclohexane by 7.6 kJ/mol (95 : 5).</p><p><b>Why:</b> 1,3-diaxial interactions with the axial H's on C3 and C5, like two gauche butanes.</p><p><b>Table 4.1:</b> per H–Y interaction; double it. tert-Butyl is huge (11.4).</p>"
+   },
+   "examples": {
+    "sports": "An axial substituent is like a player boxed in by two defenders; equatorial is out in open space.",
+    "music": "Axial methyl crowds the axial hydrogens like an instrument placed too close to two others.",
+    "food": "Menthol's three substituents all sit equatorial in its favored chair, part of its distinctive shape.",
+    "gaming": "Table 4.1 is a penalty table: double the per-interaction cost for each axial substituent.",
+    "health": "Drug chemists use bulky tert-butyl groups to lock a ring in one chair.",
+    "racing": "95 : 5 is like a race where one strategy wins 19 times out of 20."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "mono"
+    },
+    {
+     "type": "bars",
+     "id": "diaxial"
+    }
+   ],
+   "check": {
+    "q": "Axial tert-butylcyclohexane has how much more strain than equatorial?",
+    "options": [
+     {
+      "t": "about 22.8 kJ/mol (2 × 11.4)",
+      "ok": true,
+      "fb": "Right. Table 4.1, doubled."
+     },
+     {
+      "t": "11.4 kJ/mol",
+      "ok": false,
+      "fb": "Not quite. That's one H–Y interaction; there are two."
+     },
+     {
+      "t": "7.6 kJ/mol",
+      "ok": false,
+      "fb": "Not quite. That's methyl."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Disubstituted",
+   "title": "Conformations of disubstituted cyclohexanes",
+   "text": {
+    "book": "<p>With two substituents, both chairs must be analyzed. In <i>cis</i>-1,2-dimethylcyclohexane, both chairs have one axial and one equatorial methyl: each has two CH<sub>3</sub>–H diaxial interactions plus a gauche interaction between the methyls, 3 × 3.8 = 11.4 kJ/mol (2.7 kcal/mol), so they're equal in energy. In <i>trans</i>-1,2-dimethylcyclohexane, one chair has both methyls equatorial, with only a gauche interaction (3.8 kJ/mol); the other has both axial, with four CH<sub>3</sub>–H diaxial interactions (15.2 kJ/mol). The diequatorial chair is favored by 15.2 − 3.8 = 11.4 kJ/mol, so the trans isomer exists almost entirely diequatorial.</p><p>This <b>conformational analysis</b> works for any substituted cyclohexane. Glucose has all its ring substituents equatorial, whereas mannose, a carbohydrate in seaweed, has one axial –OH and is more strained. Table 4.2 summarizes: 1,2-cis a,e; 1,2-trans a,a or e,e; 1,3-cis a,a or e,e; 1,3-trans a,e; 1,4-cis a,e; 1,4-trans a,a or e,e. In <i>cis</i>-1-<i>tert</i>-butyl-4-chlorocyclohexane, the chair with tert-butyl equatorial and Cl axial is favored: an axial tert-butyl costs 2 × 11.4 kJ/mol and an axial Cl 2 × 1.0, a difference of 20.8 kJ/mol (4.9 kcal/mol).</p>",
+    "plain": "<p><b>cis-1,2-dimethyl:</b> a,e either way, 11.4 kJ/mol each.</p><p><b>trans-1,2-dimethyl:</b> e,e (3.8) beats a,a (15.2) by 11.4.</p><p><b>Table 4.2</b> gives a/e patterns. <b>Big groups go equatorial:</b> cis-1-tert-butyl-4-chloro by 20.8 kJ/mol.</p>"
+   },
+   "examples": {
+    "sports": "Conformational analysis is like setting a lineup: put your biggest players where they have the most room.",
+    "music": "Two substituents are like two big instruments on a small stage: arrange them so they don't collide.",
+    "food": "Glucose, all equatorial, is the most common sugar on Earth; mannose, with one axial –OH, is rarer.",
+    "gaming": "Sum the penalties for each chair and pick the cheaper one.",
+    "health": "Glucose's all-equatorial chair is part of why your enzymes handle it so well.",
+    "racing": "Like choosing tire strategy: compute the cost of each option and take the lower."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "di"
+    }
+   ],
+   "check": {
+    "q": "trans-1,2-Dimethylcyclohexane exists mainly as:",
+    "options": [
+     {
+      "t": "the diequatorial chair",
+      "ok": true,
+      "fb": "Right. Section 4.8."
+     },
+     {
+      "t": "the diaxial chair",
+      "ok": false,
+      "fb": "Not quite. That has four CH₃–H diaxial interactions."
+     },
+     {
+      "t": "a 50:50 mix",
+      "ok": false,
+      "fb": "Not quite. The chairs differ by 11.4 kJ/mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Polycyclic",
+   "title": "Conformations of polycyclic molecules",
+   "text": {
+    "book": "<p>Two or more rings fused along a common bond make a <b>polycyclic molecule</b>, such as decalin: two cyclohexane rings sharing two <i>bridgehead</i> carbons (C1 and C6) and a common bond. In <i>cis</i>-decalin the bridgehead hydrogens are on the same side of the rings; in <i>trans</i>-decalin on opposite sides. The two can't interconvert by ring flips or rotations; they are cis–trans stereoisomers, like <i>cis</i>- and <i>trans</i>-1,2-dimethylcyclohexane.</p><p>Polycyclic compounds are common in nature. Steroids such as testosterone have three six-membered rings and one five-membered ring fused together, and the principles of cyclohexane conformational analysis apply to them equally well, often better. Norbornane, or bicyclo[2.2.1]heptane, is a <i>bicycloalkane</i>: two rings would have to be broken to make an acyclic structure. Its name says it has seven carbons, two rings and three bridges of 2, 2 and 1 carbons between the bridgehead carbons. It contains a conformationally locked boat cyclohexane, C1 and C4 joined by an extra CH<sub>2</sub>. Substituted norbornanes such as camphor are widespread in nature and were historically important in developing structural theories.</p>",
+    "plain": "<p><b>Decalin:</b> two fused rings; cis (bridgehead H's same side) and trans (opposite) can't interconvert.</p><p><b>Steroids:</b> four fused rings. <b>Norbornane</b> = bicyclo[2.2.1]heptane: a locked boat. Camphor is one.</p>"
+   },
+   "examples": {
+    "sports": "Fused rings are like a relay handoff: two runners sharing one baton (the common bond).",
+    "music": "Fused rings share an edge like two chords sharing notes.",
+    "food": "Cholesterol in eggs and butter is a steroid: four fused rings.",
+    "gaming": "Polycyclic is a locked combo: fusion removes the ring-flip move.",
+    "health": "Testosterone, estradiol and cortisone are all four-ring steroids.",
+    "racing": "Camphor, a norbornane, was once used to make celluloid, an early plastic."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "poly"
+    },
+    {
+     "type": "figure",
+     "view": "poly",
+     "caption": "Computed: cis- and trans-decalin with their energy difference, norbornane and camphor."
+    },
+    {
+     "type": "names",
+     "id": "rings"
+    }
+   ],
+   "check": {
+    "q": "Can cis-decalin become trans-decalin by ring flips?",
+    "options": [
+     {
+      "t": "no, they are stereoisomers",
+      "ok": true,
+      "fb": "Right. Section 4.9."
+     },
+     {
+      "t": "yes, easily",
+      "ok": false,
+      "fb": "Not quite. Flips never change cis to trans."
+     },
+     {
+      "t": "only when heated mildly",
+      "ok": false,
+      "fb": "Not quite. It would take breaking bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Molecular mechanics",
+   "title": "Chemistry Matters: molecular mechanics",
+   "text": {
+    "book": "<p>The structural models in the textbook are computer-drawn by a <i>molecular mechanics</i> program, based on work by Norman Allinger at the University of Georgia, that calculates each molecule's most stable geometry. The program starts from a rough geometry and calculates a total strain energy from equations for specific interactions: bond angles too large or too small (angle strain), bond lengths too long or too short (stretching or compressing strain), unfavorable eclipsing (torsional strain), and nonbonded atoms too close (van der Waals, or steric, strain):</p><p style=\"text-align:center\"><i>E</i><sub>total</sub> = <i>E</i><sub>bond stretching</sub> + <i>E</i><sub>angle strain</sub> + <i>E</i><sub>torsional strain</sub> + <i>E</i><sub>van der Waals</sub></p><p>It then changes the geometry slightly to lower the strain, recalculates, and repeats over dozens or hundreds of iterations until it converges on the minimum-energy, least strained conformation. Such calculations are particularly useful in pharmaceutical research, where a complementary fit between a drug and its receptor is often key, as for Tamiflu (oseltamivir), an antiviral against type A influenza.</p>",
+    "plain": "<p><b>Molecular mechanics:</b> E = stretching + angle + torsional + van der Waals strain.</p><p>Adjust the geometry, recompute, repeat until the strain is lowest. Fast; used in drug design (Tamiflu).</p>"
+   },
+   "examples": {
+    "sports": "Molecular mechanics is like a coach adjusting a stance a little at a time until it's most balanced.",
+    "music": "It's tuning by ear: nudge each string until the whole chord settles.",
+    "food": "Flavor chemists model how molecules fit taste receptors the same way.",
+    "gaming": "It's an optimizer loop: compute the cost, tweak, repeat until you hit the minimum.",
+    "health": "Tamiflu was designed to fit the influenza neuraminidase enzyme's active site.",
+    "racing": "Like iterating a car setup in a simulator until the lap time stops improving."
+   },
+   "visual": [
+    {
+     "type": "drill",
+     "kinds": [
+      "conformations"
+     ],
+     "title": "Practice: substituted cyclohexanes and polycyclic molecules"
+    }
+   ],
+   "check": {
+    "q": "Which is NOT a term in the molecular mechanics strain energy?",
+    "options": [
+     {
+      "t": "heat of combustion",
+      "ok": true,
+      "fb": "Right. Chemistry Matters."
+     },
+     {
+      "t": "torsional strain",
+      "ok": false,
+      "fb": "Not quite. It's one of the four terms."
+     },
+     {
+      "t": "van der Waals strain",
+      "ok": false,
+      "fb": "Not quite. It's one of the four terms."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "ΔE = −RT ln K relates the energy difference to the:",
+   "options": [
+    "equilibrium constant",
+    "rate constant",
+    "boiling point",
+    "dipole moment"
+   ],
+   "a": 0,
+   "why": "Section 4.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Axial methyl interacts with axial H's on carbons:",
+   "options": [
+    "3 and 5",
+    "2 and 6",
+    "4 only",
+    "2 and 4"
+   ],
+   "a": 0,
+   "why": "Section 4.7.",
+   "part": "p1"
+  },
+  {
+   "q": "The CH₃–H 1,3-diaxial cost equals:",
+   "options": [
+    "one gauche butane interaction, 3.8 kJ/mol",
+    "7.6 kJ/mol",
+    "11.4 kJ/mol",
+    "zero"
+   ],
+   "a": 0,
+   "why": "Section 4.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Table 4.1's value for CN is small because CN is:",
+   "options": [
+    "thin and linear",
+    "very large",
+    "charged",
+    "aromatic"
+   ],
+   "a": 0,
+   "why": "Table 4.1.",
+   "part": "p1"
+  },
+  {
+   "q": "1,3-cis-Disubstituted cyclohexanes are:",
+   "options": [
+    "a,a or e,e",
+    "a,e or e,a",
+    "always a,a",
+    "always e,e"
+   ],
+   "a": 0,
+   "why": "Table 4.2.",
+   "part": "p2"
+  },
+  {
+   "q": "cis-1,2-Dimethylcyclohexane's two chairs are:",
+   "options": [
+    "equal in energy",
+    "11.4 kJ/mol apart",
+    "15.2 kJ/mol apart",
+    "one is impossible"
+   ],
+   "a": 0,
+   "why": "Section 4.8.",
+   "part": "p2"
+  },
+  {
+   "q": "In the worked example, the favored chair is favored by:",
+   "options": [
+    "20.8 kJ/mol",
+    "22.8 kJ/mol",
+    "2.0 kJ/mol",
+    "11.4 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 4.8.",
+   "part": "p2"
+  },
+  {
+   "q": "Decalin's bridgehead carbons are numbered:",
+   "options": [
+    "C1 and C6",
+    "C1 and C2",
+    "C4 and C5",
+    "C1 and C10"
+   ],
+   "a": 0,
+   "why": "Section 4.9.",
+   "part": "p3"
+  },
+  {
+   "q": "Bicyclo[2.2.1]heptane has bridges of:",
+   "options": [
+    "2, 2 and 1 carbons",
+    "2, 1 and 1",
+    "2, 2 and 2",
+    "1, 1 and 1"
+   ],
+   "a": 0,
+   "why": "Section 4.9.",
+   "part": "p3"
+  },
+  {
+   "q": "Molecular mechanics was developed largely from the work of:",
+   "options": [
+    "Norman Allinger",
+    "Linus Pauling",
+    "Adolf von Baeyer",
+    "G. N. Lewis"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Equatorial wins",
+   "body": "Methyl: {{7.6}} kJ/mol, 95 : 5.",
+   "say": "ΔE = −RT ln K."
+  },
+  {
+   "title": "1,3-diaxial",
+   "body": "Like two {{gauche}} butanes.",
+   "say": "Axial H's on C3 and C5."
+  },
+  {
+   "title": "Table 4.1",
+   "body": "Per H–Y; {{double}} it.",
+   "say": "tert-Butyl is huge."
+  },
+  {
+   "title": "Disubstituted",
+   "body": "Analyze {{both}} chairs.",
+   "say": "Sum the strain."
+  },
+  {
+   "title": "Polycyclic",
+   "body": "cis/trans-decalin can't {{interconvert}}.",
+   "say": "Steroids, norbornane."
+  },
+  {
+   "title": "Molecular mechanics",
+   "body": "Stretch + angle + torsion + {{van der Waals}}.",
+   "say": "Iterate to a minimum."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is axial tert-butyl so much worse than axial methyl?"
+  },
+  {
+   "who": "T",
+   "text": "A methyl can turn so one hydrogen points away from the axial hydrogens. A tert-butyl always has a methyl pointing straight at them, wherever it turns. That's why its value, 11.4 kJ/mol per interaction, is three times methyl's."
+  },
+  {
+   "who": "S",
+   "text": "Are the Table 4.1 numbers exact?"
+  },
+  {
+   "who": "T",
+   "text": "They're good averages from experiment. The live figure recomputes the axial–equatorial difference for eleven substituents and compares them, and also shows how a molecular mechanics force field does."
+  },
+  {
+   "who": "S",
+   "text": "Is molecular mechanics the same as what the live figures use?"
+  },
+  {
+   "who": "T",
+   "text": "No. Molecular mechanics treats atoms as balls on springs, which is very fast. Most of the live figures solve for the electrons with quantum chemistry, slower but more fundamental. Comparing them shows where the simple model works."
+  }
+ ],
+ "mindmap": {
+  "label": "Substituted rings",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Monosubstituted",
+    "part": "p1",
+    "children": [
+     {
+      "label": "1,3-diaxial",
+      "part": "p1"
+     },
+     {
+      "label": "Table 4.1",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Disubstituted",
+    "part": "p2",
+    "children": [
+     {
+      "label": "both chairs",
+      "part": "p2"
+     },
+     {
+      "label": "Table 4.2",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Polycyclic",
+    "part": "p3",
+    "children": [
+     {
+      "label": "decalin, steroids, norbornane",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Molecular mechanics",
+    "part": "p4",
+    "children": [
+     {
+      "label": "strain terms",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}</script>
+<script id="structs" type="application/json">{"steps": {"mono": {"title": "Monosubstituted cyclohexanes (Section 4.7)", "note": "ΔE = −RT ln K: 7.6 kJ/mol means 95% : 5% at 25 °C.", "steps": [{"d": [{"name": "axial methyl", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-112.0 -37.5 179.5 112.5\" width=\"180\" height=\"113\"><line x1=\"-61.6\" y1=\"21.3\" x2=\"-40.2\" y2=\"-31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-40.2\" y1=\"-31.5\" x2=\"21.4\" y2=\"2.1\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"2.1\" x2=\"61.6\" y2=\"-21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"61.6\" y1=\"-21.3\" x2=\"40.2\" y2=\"31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"40.2\" y1=\"31.5\" x2=\"-21.4\" y2=\"-2.1\" stroke=\"#222\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><line x1=\"-21.4\" y1=\"-2.1\" x2=\"-61.6\" y2=\"21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-61.6\" y1=\"21.3\" x2=\"-61.6\" y2=\"51.1\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-61.6\" y=\"64.1\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text><line x1=\"-61.6\" y1=\"21.3\" x2=\"-90.3\" y2=\"12.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-99.0\" y=\"14.1\" text-anchor=\"end\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text></svg>"}, "⇌", {"name": "equatorial methyl, 7.6 kJ/mol lower", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-94.8 -85.3 162.3 122.7\" width=\"162\" height=\"123\"><line x1=\"-40.2\" y1=\"-31.5\" x2=\"21.4\" y2=\"2.1\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"2.1\" x2=\"61.6\" y2=\"-21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"61.6\" y1=\"-21.3\" x2=\"40.2\" y2=\"31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"40.2\" y1=\"31.5\" x2=\"-21.4\" y2=\"-2.1\" stroke=\"#222\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><line x1=\"-21.4\" y1=\"-2.1\" x2=\"-61.6\" y2=\"21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-61.6\" y1=\"21.3\" x2=\"-40.2\" y2=\"-31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-40.2\" y2=\"-61.3\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-40.2\" y=\"-66.3\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-59.0\" y2=\"-27.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-67.8\" y=\"-21.9\" text-anchor=\"end\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text></svg>"}], "t": "<b>Methylcyclohexane.</b> Equatorial is 7.6 kJ/mol more stable: about 95% equatorial at any instant."}, {"d": [{"name": "1,3-diaxial interactions", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-78.1 -37.5 145.6 122.7\" width=\"146\" height=\"123\"><line x1=\"-61.6\" y1=\"21.3\" x2=\"-40.2\" y2=\"-31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-40.2\" y1=\"-31.5\" x2=\"21.4\" y2=\"2.1\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"2.1\" x2=\"61.6\" y2=\"-21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"61.6\" y1=\"-21.3\" x2=\"40.2\" y2=\"31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"40.2\" y1=\"31.5\" x2=\"-21.4\" y2=\"-2.1\" stroke=\"#222\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><line x1=\"-21.4\" y1=\"-2.1\" x2=\"-61.6\" y2=\"21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-61.6\" y1=\"21.3\" x2=\"-61.6\" y2=\"51.1\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-61.6\" y=\"64.1\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text><line x1=\"21.4\" y1=\"2.1\" x2=\"21.4\" y2=\"31.9\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"21.4\" y=\"44.9\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"40.2\" y1=\"31.5\" x2=\"40.2\" y2=\"61.3\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"40.2\" y=\"74.3\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text></svg>"}], "t": "<b>Why: 1,3-diaxial interactions.</b> An axial methyl on C1 is too close to the axial hydrogens on C3 and C5, the same steric strain as gauche butane: 2 × 3.8 = 7.6 kJ/mol."}, {"d": [{"name": "axial tert-butyl: 2 × 11.4 kJ/mol", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-92.1 -37.5 159.6 122.7\" width=\"160\" height=\"123\"><line x1=\"-61.6\" y1=\"21.3\" x2=\"-40.2\" y2=\"-31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-40.2\" y1=\"-31.5\" x2=\"21.4\" y2=\"2.1\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"2.1\" x2=\"61.6\" y2=\"-21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"61.6\" y1=\"-21.3\" x2=\"40.2\" y2=\"31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"40.2\" y1=\"31.5\" x2=\"-21.4\" y2=\"-2.1\" stroke=\"#222\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><line x1=\"-21.4\" y1=\"-2.1\" x2=\"-61.6\" y2=\"21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-61.6\" y1=\"21.3\" x2=\"-61.6\" y2=\"51.1\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-61.6\" y=\"64.1\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">C(CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan>)<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text><line x1=\"21.4\" y1=\"2.1\" x2=\"21.4\" y2=\"31.9\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"21.4\" y=\"44.9\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"40.2\" y1=\"31.5\" x2=\"40.2\" y2=\"61.3\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"40.2\" y=\"74.3\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text></svg>"}], "t": "<b>Size matters (Table 4.1).</b> CH₃ 3.8 < CH₂CH₃ 4.0 < CH(CH₃)₂ 4.6 ≪ C(CH₃)₃ 11.4 kJ/mol per H–Y interaction; double it for a monosubstituted cyclohexane."}]}, "di": {"title": "Disubstituted cyclohexanes (Section 4.8)", "note": "1,2-cis: a,e. 1,2-trans: a,a or e,e. 1,3-cis: a,a or e,e. 1,3-trans: a,e. 1,4-cis: a,e. 1,4-trans: a,a or e,e.", "steps": [{"d": [{"name": "cis-1,2: one axial, one equatorial", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-112.0 -85.3 179.5 160.3\" width=\"180\" height=\"160\"><line x1=\"-61.6\" y1=\"21.3\" x2=\"-40.2\" y2=\"-31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-40.2\" y1=\"-31.5\" x2=\"21.4\" y2=\"2.1\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"2.1\" x2=\"61.6\" y2=\"-21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"61.6\" y1=\"-21.3\" x2=\"40.2\" y2=\"31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"40.2\" y1=\"31.5\" x2=\"-21.4\" y2=\"-2.1\" stroke=\"#222\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><line x1=\"-21.4\" y1=\"-2.1\" x2=\"-61.6\" y2=\"21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-61.6\" y1=\"21.3\" x2=\"-61.6\" y2=\"51.1\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-61.6\" y=\"64.1\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text><line x1=\"-61.6\" y1=\"21.3\" x2=\"-90.3\" y2=\"12.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-99.0\" y=\"14.1\" text-anchor=\"end\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-40.2\" y2=\"-61.3\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-40.2\" y=\"-66.3\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-59.0\" y2=\"-27.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-67.8\" y=\"-21.9\" text-anchor=\"end\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text></svg>"}, "⇌", {"name": "the same strain after the flip", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-94.8 -85.3 162.3 141.1\" width=\"162\" height=\"141\"><line x1=\"-40.2\" y1=\"-31.5\" x2=\"21.4\" y2=\"2.1\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"2.1\" x2=\"61.6\" y2=\"-21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"61.6\" y1=\"-21.3\" x2=\"40.2\" y2=\"31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"40.2\" y1=\"31.5\" x2=\"-21.4\" y2=\"-2.1\" stroke=\"#222\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><line x1=\"-21.4\" y1=\"-2.1\" x2=\"-61.6\" y2=\"21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-61.6\" y1=\"21.3\" x2=\"-40.2\" y2=\"-31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-40.2\" y2=\"-61.3\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-40.2\" y=\"-66.3\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-59.0\" y2=\"-27.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-67.8\" y=\"-21.9\" text-anchor=\"end\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text><line x1=\"21.4\" y1=\"2.1\" x2=\"21.4\" y2=\"31.9\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"21.4\" y=\"44.9\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text><line x1=\"21.4\" y1=\"2.1\" x2=\"31.4\" y2=\"-15.4\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"35.8\" y=\"-19.3\" text-anchor=\"start\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text></svg>"}], "t": "<b>cis-1,2-Dimethylcyclohexane.</b> Each chair has one axial and one equatorial methyl: two CH₃–H diaxial interactions plus a gauche interaction, 3 × 3.8 = 11.4 kJ/mol either way."}, {"d": [{"name": "trans, diequatorial: 3.8 kJ/mol", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-126.0 -85.3 193.5 160.3\" width=\"194\" height=\"160\"><line x1=\"-61.6\" y1=\"21.3\" x2=\"-40.2\" y2=\"-31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-40.2\" y1=\"-31.5\" x2=\"21.4\" y2=\"2.1\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"2.1\" x2=\"61.6\" y2=\"-21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"61.6\" y1=\"-21.3\" x2=\"40.2\" y2=\"31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"40.2\" y1=\"31.5\" x2=\"-21.4\" y2=\"-2.1\" stroke=\"#222\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><line x1=\"-21.4\" y1=\"-2.1\" x2=\"-61.6\" y2=\"21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-61.6\" y1=\"21.3\" x2=\"-61.6\" y2=\"51.1\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-61.6\" y=\"64.1\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"-61.6\" y1=\"21.3\" x2=\"-90.3\" y2=\"12.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-99.0\" y=\"14.1\" text-anchor=\"end\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-40.2\" y2=\"-61.3\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-40.2\" y=\"-66.3\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-59.0\" y2=\"-27.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-67.8\" y=\"-21.9\" text-anchor=\"end\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text></svg>"}, "⇌", {"name": "trans, diaxial: 15.2 kJ/mol", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-80.8 -85.3 148.3 141.1\" width=\"148\" height=\"141\"><line x1=\"-40.2\" y1=\"-31.5\" x2=\"21.4\" y2=\"2.1\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"2.1\" x2=\"61.6\" y2=\"-21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"61.6\" y1=\"-21.3\" x2=\"40.2\" y2=\"31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"40.2\" y1=\"31.5\" x2=\"-21.4\" y2=\"-2.1\" stroke=\"#222\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><line x1=\"-21.4\" y1=\"-2.1\" x2=\"-61.6\" y2=\"21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-61.6\" y1=\"21.3\" x2=\"-40.2\" y2=\"-31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-40.2\" y2=\"-61.3\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-40.2\" y=\"-66.3\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-59.0\" y2=\"-27.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-67.8\" y=\"-21.9\" text-anchor=\"end\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"21.4\" y1=\"2.1\" x2=\"21.4\" y2=\"31.9\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"21.4\" y=\"44.9\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text><line x1=\"21.4\" y1=\"2.1\" x2=\"31.4\" y2=\"-15.4\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"35.8\" y=\"-19.3\" text-anchor=\"start\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text></svg>"}], "t": "<b>trans-1,2-Dimethylcyclohexane.</b> Diequatorial has only a gauche interaction (3.8); diaxial has four CH₃–H diaxial interactions (15.2). Diequatorial is favored by 11.4 kJ/mol."}, {"d": [{"name": "tert-butyl equatorial, Cl axial: 2.0 kJ/mol", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-154.0 -75.1 265.9 150.1\" width=\"266\" height=\"150\"><line x1=\"-61.6\" y1=\"21.3\" x2=\"-40.2\" y2=\"-31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-40.2\" y1=\"-31.5\" x2=\"21.4\" y2=\"2.1\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"2.1\" x2=\"61.6\" y2=\"-21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"61.6\" y1=\"-21.3\" x2=\"40.2\" y2=\"31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"40.2\" y1=\"31.5\" x2=\"-21.4\" y2=\"-2.1\" stroke=\"#222\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><line x1=\"-21.4\" y1=\"-2.1\" x2=\"-61.6\" y2=\"21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-61.6\" y1=\"21.3\" x2=\"-61.6\" y2=\"51.1\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-61.6\" y=\"64.1\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"-61.6\" y1=\"21.3\" x2=\"-90.3\" y2=\"12.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-99.0\" y=\"14.1\" text-anchor=\"end\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">C(CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan>)<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text><line x1=\"61.6\" y1=\"-21.3\" x2=\"61.6\" y2=\"-51.1\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"61.6\" y=\"-56.1\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">Cl</text><line x1=\"61.6\" y1=\"-21.3\" x2=\"90.3\" y2=\"-12.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"99.0\" y=\"-6.1\" text-anchor=\"start\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text></svg>"}, "⇌", {"name": "tert-butyl axial: 22.8 kJ/mol", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-80.8 -85.3 168.6 170.5\" width=\"169\" height=\"171\"><line x1=\"-40.2\" y1=\"-31.5\" x2=\"21.4\" y2=\"2.1\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"21.4\" y1=\"2.1\" x2=\"61.6\" y2=\"-21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"61.6\" y1=\"-21.3\" x2=\"40.2\" y2=\"31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"40.2\" y1=\"31.5\" x2=\"-21.4\" y2=\"-2.1\" stroke=\"#222\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><line x1=\"-21.4\" y1=\"-2.1\" x2=\"-61.6\" y2=\"21.3\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-61.6\" y1=\"21.3\" x2=\"-40.2\" y2=\"-31.5\" stroke=\"#222\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-40.2\" y2=\"-61.3\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-40.2\" y=\"-66.3\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">C(CH<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan>)<tspan baseline-shift=\"sub\" font-size=\"9\">3</tspan></text><line x1=\"-40.2\" y1=\"-31.5\" x2=\"-59.0\" y2=\"-27.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"-67.8\" y=\"-21.9\" text-anchor=\"end\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"40.2\" y1=\"31.5\" x2=\"40.2\" y2=\"61.3\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"40.2\" y=\"74.3\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#222\">H</text><line x1=\"40.2\" y1=\"31.5\" x2=\"59.0\" y2=\"27.7\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><text x=\"67.8\" y=\"29.9\" text-anchor=\"start\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#c0611a\">Cl</text></svg>"}], "t": "<b>Worked example: cis-1-tert-butyl-4-chlorocyclohexane.</b> Axial tert-butyl costs 2 × 11.4 = 22.8 kJ/mol, axial Cl only 2 × 1.0 = 2.0: the chair with tert-butyl equatorial is favored by 20.8 kJ/mol."}]}, "poly": {"title": "Polycyclic molecules (Section 4.9)", "note": "Bridgehead carbons are shared by two rings.", "steps": [{"d": [{"name": "trans-decalin", "smiles": "C1CC[C@H]2CCCC[C@@H]2C1", "formula": "C10H18", "svg": "<svg role=\"img\" aria-label=\"trans-decalin\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='145px' height='137px' viewBox='0 0 145 137'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 115.8,80.9 L 115.8,55.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 115.8,55.9 L 94.1,43.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 94.1,43.4 L 72.5,55.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 72.5,55.9 L 50.9,43.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 50.9,43.4 L 29.2,55.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 29.2,55.9 L 29.2,80.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 29.2,80.9 L 50.9,93.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 50.9,93.4 L 72.5,80.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 72.5,80.9 L 94.1,93.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-0' d='M 94.1,93.4 L 115.8,80.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-8 atom-3' d='M 72.5,80.9 L 72.5,55.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-3 atom-10' d='M 72.5,55.9 L 70.6,37.5 L 74.4,37.5 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-12 atom-8 atom-11' d='M 72.9,84.6 L 72.1,84.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-8 atom-11' d='M 73.2,88.2 L 71.8,88.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-8 atom-11' d='M 73.6,91.9 L 71.4,91.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-8 atom-11' d='M 74.0,95.6 L 71.0,95.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-8 atom-11' d='M 74.4,99.3 L 70.6,99.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 115.8,79.6 L 115.8,80.9 L 114.7,81.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 115.8,57.2 L 115.8,55.9 L 114.7,55.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 95.2,44.0 L 94.1,43.4 L 93.0,44.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 52.0,44.0 L 50.9,43.4 L 49.8,44.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 30.3,55.3 L 29.2,55.9 L 29.2,57.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 29.2,79.6 L 29.2,80.9 L 30.3,81.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.8,92.8 L 50.9,93.4 L 52.0,92.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 93.0,92.8 L 94.1,93.4 L 95.2,92.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-10' d='M 68.6 26.0\nL 70.0 26.0\nL 70.0 30.2\nL 75.0 30.2\nL 75.0 26.0\nL 76.4 26.0\nL 76.4 35.9\nL 75.0 35.9\nL 75.0 31.3\nL 70.0 31.3\nL 70.0 35.9\nL 68.6 35.9\nL 68.6 26.0\n' fill='currentColor'/>\n<path class='atom-11' d='M 68.6 100.9\nL 70.0 100.9\nL 70.0 105.1\nL 75.0 105.1\nL 75.0 100.9\nL 76.4 100.9\nL 76.4 110.8\nL 75.0 110.8\nL 75.0 106.2\nL 70.0 106.2\nL 70.0 110.8\nL 68.6 110.8\nL 68.6 100.9\n' fill='currentColor'/>\n</svg>\n"}, {"name": "cis-decalin", "smiles": "C1CC[C@H]2CCCC[C@H]2C1", "formula": "C10H18", "svg": "<svg role=\"img\" aria-label=\"cis-decalin\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='145px' height='137px' viewBox='0 0 145 137'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 115.8,80.9 L 115.8,55.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 115.8,55.9 L 94.1,43.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 94.1,43.4 L 72.5,55.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 72.5,55.9 L 50.9,43.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 50.9,43.4 L 29.2,55.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 29.2,55.9 L 29.2,80.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 29.2,80.9 L 50.9,93.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 50.9,93.4 L 72.5,80.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 72.5,80.9 L 94.1,93.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-0' d='M 94.1,93.4 L 115.8,80.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-8 atom-3' d='M 72.5,80.9 L 72.5,55.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-3 atom-10' d='M 72.5,55.9 L 70.6,37.5 L 74.4,37.5 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-12 atom-8 atom-11' d='M 72.5,80.9 L 74.4,99.3 L 70.6,99.3 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 115.8,79.6 L 115.8,80.9 L 114.7,81.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 115.8,57.2 L 115.8,55.9 L 114.7,55.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 95.2,44.0 L 94.1,43.4 L 93.0,44.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 52.0,44.0 L 50.9,43.4 L 49.8,44.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 30.3,55.3 L 29.2,55.9 L 29.2,57.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 29.2,79.6 L 29.2,80.9 L 30.3,81.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.8,92.8 L 50.9,93.4 L 52.0,92.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 93.0,92.8 L 94.1,93.4 L 95.2,92.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-10' d='M 68.6 26.0\nL 70.0 26.0\nL 70.0 30.2\nL 75.0 30.2\nL 75.0 26.0\nL 76.4 26.0\nL 76.4 35.9\nL 75.0 35.9\nL 75.0 31.3\nL 70.0 31.3\nL 70.0 35.9\nL 68.6 35.9\nL 68.6 26.0\n' fill='currentColor'/>\n<path class='atom-11' d='M 68.6 100.9\nL 70.0 100.9\nL 70.0 105.1\nL 75.0 105.1\nL 75.0 100.9\nL 76.4 100.9\nL 76.4 110.8\nL 75.0 110.8\nL 75.0 106.2\nL 70.0 106.2\nL 70.0 110.8\nL 68.6 110.8\nL 68.6 100.9\n' fill='currentColor'/>\n</svg>\n"}], "t": "<b>Decalin:</b> two cyclohexane rings sharing a bond. Trans: bridgehead hydrogens on opposite faces; cis: same face. They can't interconvert by ring flips."}, {"d": [{"name": "testosterone", "smiles": "C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C", "formula": "C19H28O2", "svg": "<svg role=\"img\" aria-label=\"testosterone\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='345px' height='116px' viewBox='0 0 345 116'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-1 atom-0' d='M 121.7,42.2 L 122.1,41.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-1 atom-0' d='M 119.6,39.4 L 120.4,38.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-1 atom-0' d='M 117.4,36.5 L 118.7,35.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-1 atom-0' d='M 115.3,33.7 L 117.0,32.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-1 atom-0' d='M 113.1,30.8 L 115.2,29.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-1 atom-0' d='M 111.0,28.0 L 113.5,26.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-1 atom-0' d='M 108.9,25.1 L 111.8,23.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 123.9,45.1 L 137.5,24.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 137.5,24.2 L 162.3,25.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 162.3,25.5 L 173.6,47.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 173.6,47.8 L 160.0,68.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 160.0,68.6 L 135.1,67.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 135.1,67.3 L 117.5,84.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 117.5,84.9 L 95.3,73.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 95.3,73.5 L 99.2,48.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 96.7,46.9 L 97.2,46.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 94.2,44.8 L 95.1,43.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 91.6,42.7 L 93.1,41.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 89.1,40.7 L 91.0,38.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 86.5,38.6 L 89.0,36.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-5 atom-11' d='M 160.0,68.6 L 171.3,90.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-11 atom-12' d='M 171.3,90.9 L 196.2,92.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-12 atom-13' d='M 196.2,92.2 L 209.8,71.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-13 atom-13 atom-14' d='M 209.8,71.3 L 234.6,72.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-13 atom-13 atom-14' d='M 212.0,67.9 L 232.8,69.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-14 atom-14 atom-15' d='M 234.6,72.7 L 248.3,51.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-15 atom-15 atom-16' d='M 247.1,53.5 L 267.7,54.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-15 atom-15 atom-16' d='M 247.3,50.0 L 267.9,51.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-16 atom-15 atom-17' d='M 248.3,51.8 L 237.0,29.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 237.0,29.6 L 212.1,28.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-18 atom-18 atom-19' d='M 212.1,28.2 L 198.5,49.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-19 atom-19 atom-20' d='M 196.8,45.8 L 197.7,45.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-19 atom-19 atom-20' d='M 195.2,42.5 L 196.8,41.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-19 atom-19 atom-20' d='M 193.5,39.2 L 196.0,38.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-19 atom-19 atom-20' d='M 191.8,35.9 L 195.1,34.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-20 atom-6 atom-1' d='M 135.1,67.3 L 123.9,45.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-21 atom-9 atom-1' d='M 99.2,48.9 L 123.9,45.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-22 atom-19 atom-4' d='M 198.5,49.1 L 173.6,47.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-23 atom-19 atom-13' d='M 198.5,49.1 L 209.8,71.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-24 atom-4 atom-21' d='M 173.6,47.8 L 175.3,40.3 L 178.5,41.8 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-25 atom-5 atom-22' d='M 159.7,70.7 L 158.6,70.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-25 atom-5 atom-22' d='M 159.3,72.7 L 157.2,71.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-25 atom-5 atom-22' d='M 158.9,74.8 L 155.8,73.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-26 atom-6 atom-23' d='M 135.1,67.3 L 138.4,73.2 L 135.0,74.1 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 136.8,25.2 L 137.5,24.2 L 138.7,24.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 161.1,25.5 L 162.3,25.5 L 162.9,26.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 118.4,84.0 L 117.5,84.9 L 116.4,84.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 96.4,74.1 L 95.3,73.5 L 95.5,72.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 99.0,50.2 L 99.2,48.9 L 100.5,48.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 170.7,89.7 L 171.3,90.9 L 172.5,90.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 194.9,92.1 L 196.2,92.2 L 196.8,91.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 233.4,72.6 L 234.6,72.7 L 235.3,71.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 247.6,52.8 L 248.3,51.8 L 247.7,50.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 237.5,30.7 L 237.0,29.6 L 235.7,29.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 213.3,28.3 L 212.1,28.2 L 211.4,29.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-10' d='M 67.3 26.4\nL 68.7 26.4\nL 68.7 30.6\nL 73.7 30.6\nL 73.7 26.4\nL 75.1 26.4\nL 75.1 36.3\nL 73.7 36.3\nL 73.7 31.7\nL 68.7 31.7\nL 68.7 36.3\nL 67.3 36.3\nL 67.3 26.4\n' fill='currentColor'/>\n<path class='atom-10' d='M 77.1 31.3\nQ 77.1 28.9, 78.3 27.6\nQ 79.5 26.3, 81.7 26.3\nQ 83.9 26.3, 85.0 27.6\nQ 86.2 28.9, 86.2 31.3\nQ 86.2 33.7, 85.0 35.1\nQ 83.8 36.4, 81.7 36.4\nQ 79.5 36.4, 78.3 35.1\nQ 77.1 33.7, 77.1 31.3\nM 81.7 35.3\nQ 83.2 35.3, 84.0 34.3\nQ 84.8 33.3, 84.8 31.3\nQ 84.8 29.4, 84.0 28.4\nQ 83.2 27.4, 81.7 27.4\nQ 80.1 27.4, 79.3 28.4\nQ 78.5 29.3, 78.5 31.3\nQ 78.5 33.3, 79.3 34.3\nQ 80.1 35.3, 81.7 35.3\n' fill='currentColor'/>\n<path class='atom-16' d='M 268.6 53.2\nQ 268.6 50.8, 269.8 49.5\nQ 270.9 48.1, 273.1 48.1\nQ 275.3 48.1, 276.5 49.5\nQ 277.7 50.8, 277.7 53.2\nQ 277.7 55.6, 276.5 57.0\nQ 275.3 58.3, 273.1 58.3\nQ 270.9 58.3, 269.8 57.0\nQ 268.6 55.6, 268.6 53.2\nM 273.1 57.2\nQ 274.6 57.2, 275.5 56.2\nQ 276.3 55.2, 276.3 53.2\nQ 276.3 51.2, 275.5 50.3\nQ 274.6 49.3, 273.1 49.3\nQ 271.6 49.3, 270.8 50.2\nQ 270.0 51.2, 270.0 53.2\nQ 270.0 55.2, 270.8 56.2\nQ 271.6 57.2, 273.1 57.2\n' fill='currentColor'/>\n<path class='atom-21' d='M 176.2 29.6\nL 177.6 29.6\nL 177.6 33.8\nL 182.6 33.8\nL 182.6 29.6\nL 184.0 29.6\nL 184.0 39.5\nL 182.6 39.5\nL 182.6 34.9\nL 177.6 34.9\nL 177.6 39.5\nL 176.2 39.5\nL 176.2 29.6\n' fill='currentColor'/>\n<path class='atom-22' d='M 150.3 75.6\nL 151.7 75.6\nL 151.7 79.8\nL 156.7 79.8\nL 156.7 75.6\nL 158.1 75.6\nL 158.1 85.5\nL 156.7 85.5\nL 156.7 80.9\nL 151.7 80.9\nL 151.7 85.5\nL 150.3 85.5\nL 150.3 75.6\n' fill='currentColor'/>\n<path class='atom-23' d='M 134.4 75.2\nL 135.8 75.2\nL 135.8 79.4\nL 140.8 79.4\nL 140.8 75.2\nL 142.2 75.2\nL 142.2 85.1\nL 140.8 85.1\nL 140.8 80.5\nL 135.8 80.5\nL 135.8 85.1\nL 134.4 85.1\nL 134.4 75.2\n' fill='currentColor'/>\n</svg>\n"}], "t": "<b>Steroids</b> such as testosterone: three six-membered rings and one five-membered ring, fused; conformational analysis works the same way."}, {"d": [{"name": "norbornane, bicyclo[2.2.1]heptane", "smiles": "C1CC2CCC1C2", "formula": "C7H12", "svg": "<svg role=\"img\" aria-label=\"norbornane, bicyclo[2.2.1]heptane\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='79px' height='67px' viewBox='0 0 79 67'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 62.8,45.8 L 62.8,21.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 62.8,21.0 L 39.3,13.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 39.3,13.4 L 15.8,21.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 15.8,21.0 L 15.8,45.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 15.8,45.8 L 39.3,53.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 39.3,53.4 L 24.8,33.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-5 atom-0' d='M 39.3,53.4 L 62.8,45.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-6 atom-2' d='M 24.8,33.4 L 39.3,13.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 62.8,44.5 L 62.8,45.8 L 61.6,46.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 62.8,22.3 L 62.8,21.0 L 61.6,20.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 17.0,20.7 L 15.8,21.0 L 15.8,22.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 15.8,44.5 L 15.8,45.8 L 17.0,46.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 25.5,34.4 L 24.8,33.4 L 25.5,32.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, {"name": "camphor", "smiles": "CC1(C)[C@@H]2CC[C@@]1(C)C(=O)C2", "formula": "C10H16O", "svg": "<svg role=\"img\" aria-label=\"camphor\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='144px' height='108px' viewBox='0 0 144 108'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 74.2,85.6 L 70.0,61.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 70.0,61.1 L 49.4,74.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 70.0,61.1 L 94.6,57.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 94.6,57.8 L 99.1,33.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 99.1,33.4 L 77.2,21.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 77.2,21.6 L 59.3,38.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 59.3,38.8 L 34.5,36.2 L 35.2,32.5 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-7 atom-6 atom-8' d='M 59.3,38.8 L 54.8,63.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 55.2,60.9 L 37.0,69.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 56.9,64.3 L 38.6,73.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-8 atom-10' d='M 54.8,63.2 L 76.7,75.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-6 atom-1' d='M 59.3,38.8 L 70.0,61.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-10 atom-3' d='M 76.7,75.0 L 94.6,57.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-3 atom-11' d='M 94.6,57.8 L 107.6,68.7 L 104.9,71.3 Z' style='fill:currentColor;fill-rule:evenodd;fill-opacity:1;stroke:currentColor;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 98.8,34.6 L 99.1,33.4 L 98.0,32.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 78.3,22.2 L 77.2,21.6 L 76.3,22.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 55.1,62.0 L 54.8,63.2 L 55.9,63.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 75.6,74.4 L 76.7,75.0 L 77.6,74.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-9' d='M 27.9 74.0\nQ 27.9 71.6, 29.1 70.3\nQ 30.3 69.0, 32.5 69.0\nQ 34.7 69.0, 35.8 70.3\nQ 37.0 71.6, 37.0 74.0\nQ 37.0 76.4, 35.8 77.8\nQ 34.6 79.1, 32.5 79.1\nQ 30.3 79.1, 29.1 77.8\nQ 27.9 76.4, 27.9 74.0\nM 32.5 78.0\nQ 34.0 78.0, 34.8 77.0\nQ 35.6 76.0, 35.6 74.0\nQ 35.6 72.1, 34.8 71.1\nQ 34.0 70.1, 32.5 70.1\nQ 31.0 70.1, 30.1 71.1\nQ 29.3 72.0, 29.3 74.0\nQ 29.3 76.0, 30.1 77.0\nQ 31.0 78.0, 32.5 78.0\n' fill='currentColor'/>\n<path class='atom-11' d='M 107.9 70.8\nL 109.3 70.8\nL 109.3 75.0\nL 114.3 75.0\nL 114.3 70.8\nL 115.7 70.8\nL 115.7 80.7\nL 114.3 80.7\nL 114.3 76.1\nL 109.3 76.1\nL 109.3 80.7\nL 107.9 80.7\nL 107.9 70.8\n' fill='currentColor'/>\n</svg>\n"}], "t": "<b>Norbornane:</b> a cyclohexane locked as a boat by a one-carbon bridge between C1 and C4. Bridges of 2, 2 and 1 carbons: bicyclo[2.2.1]heptane. Camphor is a substituted norbornane."}]}}, "bars": {"diaxial": {"title": "Steric strain of 1,3-diaxial interactions (Table 4.1)", "unit": "kJ/mol", "keyA": "strain per H–Y interaction", "keyB": "", "rows": [["F", 0.5, "", 0, "0.5 kJ/mol"], ["Cl, Br", 1.0, "", 0, "1.0 kJ/mol"], ["OH", 2.1, "", 0, "2.1 kJ/mol"], ["CH₃", 3.8, "", 0, "3.8 kJ/mol"], ["CH₂CH₃", 4.0, "", 0, "4.0 kJ/mol"], ["CH(CH₃)₂", 4.6, "", 0, "4.6 kJ/mol"], ["C(CH₃)₃", 11.4, "", 0, "11.4 kJ/mol"], ["C₆H₅", 6.3, "", 0, "6.3 kJ/mol"], ["CO₂H", 2.9, "", 0, "2.9 kJ/mol"], ["CN", 0.4, "", 0, "0.4 kJ/mol"]], "text": "Each value is one H–Y interaction; an axial substituent has two, so double it.", "note": "Table 4.1."}}, "names": {"rings": {"title": "Name the cyclic compound", "note": "Ring or chain parent? Lowest numbers, alphabetical ties.", "items": [{"mol": {"name": "", "smiles": "C1CCCCC1", "formula": "C6H12", "svg": "<svg role=\"img\" aria-label=\"\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='84px' height='72px' viewBox='0 0 84 72'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 66.6,35.9 L 54.2,14.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 54.2,14.4 L 29.4,14.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 29.4,14.4 L 17.0,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 17.0,35.9 L 29.4,57.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 29.4,57.4 L 54.2,57.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-0' d='M 54.2,57.4 L 66.6,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 66.0,34.8 L 66.6,35.9 L 66.0,37.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 54.8,15.5 L 54.2,14.4 L 53.0,14.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 30.6,14.4 L 29.4,14.4 L 28.8,15.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 17.6,34.8 L 17.0,35.9 L 17.6,37.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 28.8,56.3 L 29.4,57.4 L 30.6,57.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 53.0,57.4 L 54.2,57.4 L 54.8,56.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "name": "cyclohexane", "why": "Sections 4.1 and 4.9."}, {"mol": {"name": "", "smiles": "CC1CCCCC1", "formula": "C7H14", "svg": "<svg role=\"img\" aria-label=\"\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='125px' height='72px' viewBox='0 0 125 72'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 99.7,35.9 L 74.9,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 74.9,35.9 L 62.5,14.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 62.5,14.4 L 37.7,14.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 37.7,14.4 L 25.3,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 25.3,35.9 L 37.7,57.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 37.7,57.4 L 62.5,57.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-1' d='M 62.5,57.4 L 74.9,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 63.1,15.5 L 62.5,14.4 L 61.3,14.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 38.9,14.4 L 37.7,14.4 L 37.1,15.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 25.9,34.8 L 25.3,35.9 L 25.9,37.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 37.1,56.3 L 37.7,57.4 L 38.9,57.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 61.3,57.4 L 62.5,57.4 L 63.1,56.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "name": "methylcyclohexane", "why": "Sections 4.1 and 4.9."}, {"mol": {"name": "", "smiles": "CC(C)(C)C1CCCCC1", "formula": "C10H20", "svg": "<svg role=\"img\" aria-label=\"\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='168px' height='84px' viewBox='0 0 168 84'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 108.6,66.8 L 108.6,41.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 108.6,41.8 L 108.6,16.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-1 atom-3' d='M 108.6,41.8 L 133.6,41.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-1 atom-4' d='M 108.6,41.8 L 83.6,41.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 83.6,41.8 L 71.1,20.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 71.1,20.1 L 46.1,20.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 46.1,20.1 L 33.6,41.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 33.6,41.8 L 46.1,63.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 46.1,63.5 L 71.1,63.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-4' d='M 71.1,63.5 L 83.6,41.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 71.7,21.2 L 71.1,20.1 L 69.9,20.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 47.4,20.1 L 46.1,20.1 L 45.5,21.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 34.2,40.7 L 33.6,41.8 L 34.2,42.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 45.5,62.4 L 46.1,63.5 L 47.3,63.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 69.8,63.5 L 71.1,63.5 L 71.7,62.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "name": "tert-butylcyclohexane", "why": "Sections 4.1 and 4.9."}, {"mol": {"name": "", "smiles": "C1CC2CCC1C2", "formula": "C7H12", "svg": "<svg role=\"img\" aria-label=\"\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='79px' height='67px' viewBox='0 0 79 67'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 62.8,45.8 L 62.8,21.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 62.8,21.0 L 39.3,13.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 39.3,13.4 L 15.8,21.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 15.8,21.0 L 15.8,45.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 15.8,45.8 L 39.3,53.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 39.3,53.4 L 24.8,33.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-5 atom-0' d='M 39.3,53.4 L 62.8,45.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-6 atom-2' d='M 24.8,33.4 L 39.3,13.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 62.8,44.5 L 62.8,45.8 L 61.6,46.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 62.8,22.3 L 62.8,21.0 L 61.6,20.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 17.0,20.7 L 15.8,21.0 L 15.8,22.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 15.8,44.5 L 15.8,45.8 L 17.0,46.1' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 25.5,34.4 L 24.8,33.4 L 25.5,32.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "name": "norbornane", "why": "Sections 4.1 and 4.9."}, {"mol": {"name": "", "smiles": "C1CCC2CCCCC2C1", "formula": "C10H18", "svg": "<svg role=\"img\" aria-label=\"\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='145px' height='84px' viewBox='0 0 145 84'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 115.8,54.3 L 115.8,29.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 115.8,29.3 L 94.2,16.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 94.2,16.8 L 72.5,29.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 72.5,29.3 L 50.8,16.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 50.8,16.8 L 29.2,29.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 29.2,29.3 L 29.2,54.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 29.2,54.3 L 50.8,66.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 50.8,66.8 L 72.5,54.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 72.5,54.3 L 94.2,66.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-0' d='M 94.2,66.8 L 115.8,54.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-8 atom-3' d='M 72.5,54.3 L 72.5,29.3' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 115.8,53.0 L 115.8,54.3 L 114.7,54.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 115.8,30.6 L 115.8,29.3 L 114.7,28.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 95.2,17.4 L 94.2,16.8 L 93.1,17.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 51.9,17.4 L 50.8,16.8 L 49.8,17.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 30.3,28.7 L 29.2,29.3 L 29.2,30.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 29.2,53.0 L 29.2,54.3 L 30.3,54.9' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.8,66.2 L 50.8,66.8 L 51.9,66.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 93.1,66.2 L 94.2,66.8 L 95.2,66.2' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "name": "decalin", "why": "Sections 4.1 and 4.9."}, {"mol": {"name": "", "smiles": "CC1CCC(C)CC1", "formula": "C8H16", "svg": "<svg role=\"img\" aria-label=\"\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='168px' height='72px' viewBox='0 0 168 72'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 133.3,35.9 L 108.4,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 108.4,35.9 L 96.0,14.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 96.0,14.4 L 71.2,14.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 71.2,14.4 L 58.8,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 58.8,35.9 L 33.9,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-4 atom-6' d='M 58.8,35.9 L 71.2,57.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 71.2,57.4 L 96.0,57.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-1' d='M 96.0,57.4 L 108.4,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 96.6,15.5 L 96.0,14.4 L 94.8,14.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 72.4,14.4 L 71.2,14.4 L 70.6,15.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 70.6,56.3 L 71.2,57.4 L 72.4,57.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 94.8,57.4 L 96.0,57.4 L 96.6,56.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "name": "1,4-dimethylcyclohexane", "why": "Sections 4.1 and 4.9."}, {"mol": {"name": "", "smiles": "CCC1CCCC1C", "formula": "C8H16", "svg": "<svg role=\"img\" aria-label=\"\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='139px' height='108px' viewBox='0 0 139 108'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 110.6,44.8 L 90.4,59.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 90.4,59.2 L 67.8,48.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 67.8,48.8 L 63.0,24.5' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 63.0,24.5 L 38.3,21.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 38.3,21.6 L 28.0,44.1' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 28.0,44.1 L 46.2,61.0' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 46.2,61.0 L 43.3,85.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-6 atom-2' d='M 46.2,61.0 L 67.8,48.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 91.4,58.5 L 90.4,59.2 L 89.3,58.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 63.2,25.7 L 63.0,24.5 L 61.7,24.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 39.6,21.7 L 38.3,21.6 L 37.8,22.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 28.5,43.0 L 28.0,44.1 L 28.9,45.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "name": "1-ethyl-2-methylcyclopentane", "why": "Sections 4.1 and 4.9."}, {"mol": {"name": "", "smiles": "CC1CCC1Br", "formula": "C5H9Br", "svg": "<svg role=\"img\" aria-label=\"\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='113px' height='77px' viewBox='0 0 113 77'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 91.1,57.1 L 73.5,39.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 73.5,39.6 L 73.5,14.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 73.5,14.7 L 48.7,14.7' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 48.7,14.7 L 48.7,39.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 48.7,39.6 L 34.0,54.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-4 atom-1' d='M 48.7,39.6 L 73.5,39.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 73.5,16.0 L 73.5,14.7 L 72.3,14.7' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 49.9,14.7 L 48.7,14.7 L 48.7,16.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-5' d='M 26.0 56.9\nQ 26.9 57.1, 27.4 57.7\nQ 27.9 58.3, 27.9 59.1\nQ 27.9 60.5, 27.0 61.3\nQ 26.1 62.1, 24.5 62.1\nL 21.1 62.1\nL 21.1 52.2\nL 24.1 52.2\nQ 25.8 52.2, 26.6 52.8\nQ 27.5 53.5, 27.5 54.8\nQ 27.5 56.3, 26.0 56.9\nM 22.5 53.3\nL 22.5 56.4\nL 24.1 56.4\nQ 25.1 56.4, 25.6 56.0\nQ 26.1 55.6, 26.1 54.8\nQ 26.1 53.3, 24.1 53.3\nL 22.5 53.3\nM 24.5 60.9\nQ 25.4 60.9, 26.0 60.5\nQ 26.5 60.0, 26.5 59.1\nQ 26.5 58.3, 25.9 57.9\nQ 25.3 57.5, 24.3 57.5\nL 22.5 57.5\nL 22.5 60.9\nL 24.5 60.9\n' fill='currentColor'/>\n<path class='atom-5' d='M 30.1 54.9\nL 30.3 55.9\nQ 31.0 54.7, 32.3 54.7\nQ 32.7 54.7, 33.2 54.9\nL 33.0 56.1\nQ 32.4 55.9, 32.1 55.9\nQ 31.5 55.9, 31.1 56.2\nQ 30.7 56.4, 30.4 56.9\nL 30.4 62.1\nL 29.1 62.1\nL 29.1 54.9\nL 30.1 54.9\n' fill='currentColor'/>\n</svg>\n"}, "name": "1-bromo-2-methylcyclobutane", "why": "Sections 4.1 and 4.9."}, {"mol": {"name": "", "smiles": "CCCCC1CC1", "formula": "C7H14", "svg": "<svg role=\"img\" aria-label=\"\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='185px' height='49px' viewBox='0 0 185 49'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 38.0,18.2 L 57.5,33.2' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 57.5,33.2 L 80.3,23.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 80.3,23.8 L 99.8,38.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 99.8,38.8 L 122.6,29.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 122.6,29.4 L 147.0,32.6' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 147.0,32.6 L 137.6,9.8' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-4' d='M 137.6,9.8 L 122.6,29.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 56.5,32.5 L 57.5,33.2 L 58.7,32.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 79.1,24.3 L 80.3,23.8 L 81.3,24.6' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 98.9,38.1 L 99.8,38.8 L 101.0,38.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 145.8,32.4 L 147.0,32.6 L 146.6,31.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 138.1,10.9 L 137.6,9.8 L 136.9,10.8' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n</svg>\n"}, "name": "1-cyclopropylbutane", "why": "Sections 4.1 and 4.9."}, {"mol": {"name": "", "smiles": "OC1CCCCC1", "formula": "C6H12O", "svg": "<svg role=\"img\" aria-label=\"\" version='1.1' baseProfile='full'\n              xmlns='http://www.w3.org/2000/svg'\n                      xmlns:rdkit='http://www.rdkit.org/xml'\n                      xmlns:xlink='http://www.w3.org/1999/xlink'\n                  xml:space='preserve'\nwidth='142px' height='72px' viewBox='0 0 142 72'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 95.8,35.9 L 76.4,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 76.4,35.9 L 64.0,14.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 64.0,14.4 L 39.1,14.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 39.1,14.4 L 26.7,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 26.7,35.9 L 39.1,57.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 39.1,57.4 L 64.0,57.4' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-1' d='M 64.0,57.4 L 76.4,35.9' style='fill:none;fill-rule:evenodd;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 64.6,15.5 L 64.0,14.4 L 62.7,14.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 40.4,14.4 L 39.1,14.4 L 38.5,15.5' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 27.4,34.8 L 26.7,35.9 L 27.4,37.0' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 38.5,56.3 L 39.1,57.4 L 40.4,57.4' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 62.7,57.4 L 64.0,57.4 L 64.6,56.3' style='fill:none;stroke:currentColor;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-0' d='M 96.7 35.9\nQ 96.7 33.5, 97.8 32.2\nQ 99.0 30.9, 101.2 30.9\nQ 103.4 30.9, 104.6 32.2\nQ 105.8 33.5, 105.8 35.9\nQ 105.8 38.3, 104.6 39.7\nQ 103.4 41.1, 101.2 41.1\nQ 99.0 41.1, 97.8 39.7\nQ 96.7 38.3, 96.7 35.9\nM 101.2 39.9\nQ 102.7 39.9, 103.5 38.9\nQ 104.4 37.9, 104.4 35.9\nQ 104.4 34.0, 103.5 33.0\nQ 102.7 32.0, 101.2 32.0\nQ 99.7 32.0, 98.9 33.0\nQ 98.1 34.0, 98.1 35.9\nQ 98.1 37.9, 98.9 38.9\nQ 99.7 39.9, 101.2 39.9\n' fill='currentColor'/>\n<path class='atom-0' d='M 107.3 31.0\nL 108.7 31.0\nL 108.7 35.2\nL 113.7 35.2\nL 113.7 31.0\nL 115.1 31.0\nL 115.1 40.9\nL 113.7 40.9\nL 113.7 36.3\nL 108.7 36.3\nL 108.7 40.9\nL 107.3 40.9\nL 107.3 31.0\n' fill='currentColor'/>\n</svg>\n"}, "name": "cyclohexanol", "why": "Sections 4.1 and 4.9."}]}}, "bank": {"conformations": [["Equatorial methylcyclohexane is more stable by:", ["7.6 kJ/mol", "3.8 kJ/mol", "23 kJ/mol", "0"], 0, "Section 4.7."], ["About what percent of methylcyclohexane is equatorial at 25 °C?", ["95%", "50%", "75%", "99.9%"], 0, "Section 4.7."], ["1,3-Diaxial strain of axial methyl equals:", ["two gauche butane interactions", "one eclipsing interaction", "angle strain", "zero"], 0, "Section 4.7."], ["Which group has the largest 1,3-diaxial strain?", ["C(CH₃)₃", "CH₃", "OH", "CN"], 0, "Table 4.1."], ["Table 4.1 values must be ___ for a monosubstituted cyclohexane:", ["doubled", "halved", "tripled", "used as is"], 0, "Section 4.7."], ["cis-1,2-Disubstituted cyclohexanes are:", ["a,e or e,a", "a,a or e,e", "always diaxial", "always diequatorial"], 0, "Table 4.2."], ["trans-1,4-Disubstituted cyclohexanes are:", ["a,a or e,e", "a,e or e,a", "always axial", "planar"], 0, "Table 4.2."], ["trans-1,2-Dimethylcyclohexane prefers:", ["diequatorial", "diaxial", "one of each", "a twist-boat"], 0, "Section 4.8."], ["In cis-1-tert-butyl-4-chlorocyclohexane, which group is axial in the favored chair?", ["Cl", "tert-butyl", "both", "neither"], 0, "Worked example."], ["In mannose, compared with glucose:", ["one –OH is axial, so it's more strained", "all –OH are equatorial", "it's planar", "it has no ring"], 0, "Section 4.8."], ["Bridgehead carbons are:", ["shared by two rings", "in the bridge only", "always quaternary", "sp²"], 0, "Section 4.9."], ["Norbornane's six-membered ring is locked as a:", ["boat", "chair", "twist-boat", "flat ring"], 0, "Section 4.9."], ["Molecular mechanics finds the lowest strain by:", ["adjusting the geometry over many iterations", "solving quantum equations exactly", "measuring heats of combustion", "X-ray crystallography"], 0, "Chemistry Matters."], ["Molecular mechanics sums which terms?", ["stretching, angle, torsional and van der Waals strain", "only bond energies", "only charges", "heats of combustion"], 0, "Chemistry Matters."]]}}</script>
+<script id="audio-ok" type="application/json">{}</script>
+<script>
+/* Shared by every figure.
+   1. Table titles: each wide table's caption moves out of the table into a
+      paragraph above it, so on a phone the title wraps and only the table
+      scrolls sideways. The paragraph keeps the caption's id, so code that
+      writes the title by id still works, and the table is labelled by it.
+   2. When a figure is shown inside another page, mark it (html.embedded, for
+      the stacked layout in base.css), tell that page how tall the figure is so
+      the frame fits it exactly, and tell it once the figure has loaded and can
+      take "live-figure-view" messages. Harmless when opened by itself. */
+/* 3. LFurl({view: "...", mo: 2}): keep the address bar in step with what the
+      student picked, so a refresh keeps their place and a copied link opens
+      the same view. null or "" removes a key. Nothing is written until the
+      student (or the page around the figure) picks something, so opening a
+      figure never changes its address. */
+(function () {
+  function touch() { window.LFtouched = true; }
+  ["pointerdown", "keydown", "message"].forEach(function (t) { window.addEventListener(t, touch, true); });
+})();
+window.LFurl = function (params) {
+  try {
+    if (!window.LFtouched || !window.history || !history.replaceState) return;
+    var u = new URL(location.href);
+    Object.keys(params).forEach(function (k) {
+      var v = params[k];
+      if (v == null || v === "") u.searchParams.delete(k); else u.searchParams.set(k, String(v));
+    });
+    var search = u.search.replace(/%3A/gi, ":").replace(/%2C/gi, ",");   // keep "aldol:1" readable
+    var next = u.pathname + search + u.hash;
+    if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", next);
+  } catch (e) { /* a sandboxed frame may refuse; the figure works the same */ }
+};
+(function () {
+  "use strict";
+  var n = 0;
+  Array.prototype.forEach.call(document.querySelectorAll(".wide > table"), function (t) {
+    var cap = t.querySelector(":scope > caption"), wrap = t.parentNode;
+    var sc = document.createElement("div"); sc.className = "tscroll";
+    wrap.insertBefore(sc, t); sc.appendChild(t); wrap.classList.add("split");
+    if (!cap) return;
+    var p = document.createElement("p"); p.className = "tcap";
+    p.id = cap.id || ("tcap" + (++n)); cap.removeAttribute("id");
+    p.innerHTML = cap.innerHTML; wrap.insertBefore(p, sc); t.removeChild(cap);
+    t.setAttribute("aria-labelledby", p.id);
+  });
+  if (window.parent === window) return;
+  document.documentElement.classList.add("embedded");
+  var last = 0;
+  function post() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (h && h !== last) { last = h; window.parent.postMessage({ type: "live-figure-height", height: h }, "*"); }
+  }
+  if (window.ResizeObserver) new ResizeObserver(post).observe(document.body);
+  window.addEventListener("load", function () { post(); window.parent.postMessage({ type: "live-figure-ready" }, "*"); });
+  post();
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var L = JSON.parse(document.getElementById("lesson").textContent);
+  var S = JSON.parse(document.getElementById("structs").textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function each(list, f) { Array.prototype.forEach.call(list, f); }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function pick(a) { return a[rnd(a.length)]; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ================= preferences (kept in this browser only) =================
+  var prefs = { interest: "book", level: "book" };
+  try { var saved = JSON.parse((localStorage.getItem("ly-prefs") || localStorage.getItem("ly-4-7")) || "{}"); if (saved.interest) prefs.interest = saved.interest; if (saved.level) prefs.level = saved.level; } catch (e) {}
+  function savePrefs() { try { localStorage.setItem("ly-prefs", JSON.stringify(prefs)); } catch (e) {} }
+
+  $("title").textContent = L.chapter + " " + L.title;
+  document.title = L.chapter + ": " + L.title + " — Study It Your Way";
+  $("booklink").href = L.bookUrl; $("booklink2").href = L.bookUrl;
+
+  L.interests.forEach(function (it) {
+    var b = el("button", "chip", it.label); b.setAttribute("data-interest", it.id);
+    b.addEventListener("click", function () { prefs.interest = it.id; savePrefs(); fillText(); syncPrefs(); });
+    $("interests").appendChild(b);
+  });
+  each(document.querySelectorAll("[data-level]"), function (b) {
+    b.addEventListener("click", function () { prefs.level = b.getAttribute("data-level"); savePrefs(); fillText(); syncPrefs(); });
+  });
+  function syncPrefs() {
+    each(document.querySelectorAll("[data-interest]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-interest") === prefs.interest)); });
+    each(document.querySelectorAll("[data-level]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-level") === prefs.level)); });
+  }
+
+  // ================= modes =================
+  var stopAudio = function () {};
+  function setMode(m) {
+    stopAudio();
+    each(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
+    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { var el = $("view-" + v); el.classList.toggle("on", v === m); el.hidden = v !== m; });
+    if (m === "map") fitMap();
+    // keep the address bar in step (?tab=slides), so a refresh or a copied link opens the same tab
+    try { var u = new URL(location.href); if (m === "read") u.searchParams.delete("tab"); else u.searchParams.set("tab", m); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+  }
+  each(document.querySelectorAll(".ly-modes button"), function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  try { var tab0 = new URLSearchParams(location.search).get("tab"); if (tab0 && tab0 !== "read" && $("view-" + tab0)) setTimeout(function () { setMode(tab0); }, 0); } catch (e) {}
+  function goPart(id) { setMode("read"); var t = $(id); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+  // ================= numbers =================
+  var SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  function sup(n) { return String(n).replace(/-/g, "⁻").replace(/\d/g, function (d) { return SUPD[d]; }); }
+  function sig(x, n) { return Number(x.toPrecision(n || 3)); }
+  function sci(x, n) {
+    n = n || 3;
+    if (x === 0) return "0";
+    var e = Math.floor(Math.log10(Math.abs(x))), m = Number((x / Math.pow(10, e)).toFixed(n - 1));
+    if (Math.abs(m) >= 10) { m /= 10; e += 1; }
+    if (e >= -2 && e <= 3) return fixed(sig(x, n), n);
+    return m.toFixed(n - 1) + " × 10" + sup(e);
+  }
+  function fixed(x, n) {
+    // n significant figures, written without powers of ten
+    var e = Math.floor(Math.log10(Math.abs(x))), d = Math.max(0, n - 1 - e);
+    return x.toFixed(d);
+  }
+  function parseNum(s) {
+    s = String(s).trim().replace(/−/g, "-").replace(/\s+/g, "");
+    var m = s.match(/^([+-]?\d*\.?\d+)(?:[x×*]10\^?([+-]?\d+))?$/i);
+    if (m) return Number(m[1]) * Math.pow(10, m[2] ? Number(m[2]) : 0);
+    var v = Number(s); return isFinite(v) && s !== "" ? v : NaN;
+  }
+  var H_ = 6.62e-34, C_ = 3.00e8, NA_ = 6.02e23;   // textbook values (Section 12.5)
+
+  // ================= dimensional analysis, shown in full =================
+  // terms: [{ top: [value, [units]], bot: [value, [units]] }]; a term without bot is a plain quantity
+  function dimHTML(terms, result) {
+    var tops = [], bots = [];
+    terms.forEach(function (t, i) {
+      t.top[1].forEach(function (u, j) { tops.push({ u: u, k: "t" + i + "_" + j }); });
+      if (t.bot) t.bot[1].forEach(function (u, j) { bots.push({ u: u, k: "b" + i + "_" + j }); });
+    });
+    var gone = {};
+    bots.forEach(function (b) {
+      for (var j = 0; j < tops.length; j++) if (!gone[tops[j].k] && tops[j].u === b.u) { gone[tops[j].k] = gone[b.k] = true; break; }
+    });
+    function units(list, pre) { return list.map(function (u, j) { var k = pre + "_" + j; return gone[k] ? '<span class="x">' + u + "</span>" : "<span>" + u + "</span>"; }).join("·"); }
+    var h = '<span class="dim" role="math">';
+    terms.forEach(function (t, i) {
+      if (i) h += '<span class="dop">×</span>';
+      var top = t.top[0] + (t.top[1].length ? " " + units(t.top[1], "t" + i) : "");
+      if (!t.bot) { h += "<span>" + top + "</span>"; return; }
+      h += '<span class="frac"><span class="top">' + top + '</span><span class="bot">' + t.bot[0] + (t.bot[1].length ? " " + units(t.bot[1], "b" + i) : "") + "</span></span>";
+    });
+    return h + '<span class="dop">=</span><span class="dres">' + result + "</span></span>";
+  }
+  function wrapDim(h) { return '<div class="dimwrap">' + h + "</div>"; }
+  // ================= Shared data-driven tools (Chapters 18 onward) =================
+  // Data comes from structures.json (S): S.rx, S.plan, S.steps, S.nmr, S.ir, S.bars, S.names, S.bank.
+  // A page's own code may add tools to TOOLS and kinds to EXTRA_PROBLEMS.
+  function subF(f) { return String(f).replace(/(\d+)/g, "<sub>$1</sub>"); }
+  function svgMol(svg, scale, name) {
+    var w = el("span", "mol"); w.innerHTML = svg;
+    var s = w.querySelector("svg");
+    if (s && scale) { var vb = s.getAttribute("viewBox").split(/\s+/).map(Number); s.style.width = Math.round(vb[2] * scale) + "px"; s.style.height = Math.round(vb[3] * scale) + "px"; }
+    if (name) w.appendChild(el("span", "nm", name));
+    return w;
+  }
+  function molRow(row, items, scale) {
+    items.forEach(function (x, i) {
+      if (typeof x === "string") row.appendChild(el("span", "arrowtxt", x));
+      else row.appendChild(svgMol(x.svg, scale || 0.85, x.label || x.name));
+    });
+  }
+  function chips(box, labels, onPick) {
+    var ins = el("div", "ins");
+    labels.forEach(function (l, i) { var b = el("button", "chip", l); b.setAttribute("data-i", i); b.addEventListener("click", function () { onPick(i); }); ins.appendChild(b); });
+    box.appendChild(ins);
+    return function (i) { each(ins.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-i")) === i)); }); };
+  }
+  function noteP(box, txt) { if (txt) box.appendChild(el("p", "simpl", txt)); }
+
+  // ---------- a step-through ----------
+  function stepper(title, STEPS, note) {
+    var box = el("div", "tool");
+    box.appendChild(el("h3", null, title));
+    var row = el("div", "mols"), say = el("p", "out"), nav = el("div", "ins");
+    var back = el("button", "btn ghost", "&larr; Back"), next = el("button", "btn", "Next step &rarr;"), lab = el("span", "lab");
+    nav.appendChild(back); nav.appendChild(next); nav.appendChild(lab);
+    box.appendChild(row); box.appendChild(say); box.appendChild(nav); noteP(box, note);
+    var i = 0;
+    function draw() {
+      row.innerHTML = ""; molRow(row, STEPS[i].d);
+      say.innerHTML = STEPS[i].t; back.disabled = i === 0; next.disabled = i === STEPS.length - 1; lab.textContent = "Step " + (i + 1) + " of " + STEPS.length;
+    }
+    back.addEventListener("click", function () { if (i > 0) { i--; draw(); } });
+    next.addEventListener("click", function () { if (i < STEPS.length - 1) { i++; draw(); } });
+    draw();
+    return box;
+  }
+  function stepsTool(v) { var d = S.steps[v.id]; return stepper(d.title, d.steps, d.note); }
+
+  // ---------- a reaction chooser: pick a case, see reactants, conditions, products and why ----------
+  function rxTool(v) {
+    var d = S.rx[v.id], box = el("div", "tool");
+    box.appendChild(el("h3", null, d.title));
+    if (d.intro) box.appendChild(el("p", "lab", d.intro));
+    var row = el("div", "mols"), say = el("p", "out"), reveal = el("button", "btn", d.ask || "Show the product");
+    var mark = chips(box, d.cases.map(function (c) { return c.label; }), go);
+    box.appendChild(row); box.appendChild(reveal); box.appendChild(say); noteP(box, d.note);
+    var cur = 0, shown = false;
+    function draw() {
+      var c = d.cases[cur]; row.innerHTML = "";
+      molRow(row, c.react.concat([c.cond + " →"]));
+      if (shown) molRow(row, c.prods); else row.appendChild(el("span", "arrowtxt", "?"));
+      reveal.style.display = shown ? "none" : "";
+      say.innerHTML = shown ? c.why : "";
+    }
+    function go(i) { cur = i; shown = !!d.open; mark(i); draw(); }
+    reveal.addEventListener("click", function () { shown = true; draw(); });
+    go(0);
+    return box;
+  }
+
+  // ---------- a planner: pick a target, see each possible route judged ----------
+  function planTool(v) {
+    var d = S.plan[v.id], box = el("div", "tool");
+    box.appendChild(el("h3", null, d.title));
+    if (d.intro) box.appendChild(el("p", "lab", d.intro));
+    var tgt = el("div", "mols"), out = el("div", "routes");
+    var mark = chips(box, d.targets.map(function (t) { return t.label; }), go);
+    box.appendChild(tgt); box.appendChild(out); noteP(box, d.note);
+    function go(i) {
+      mark(i); var t = d.targets[i]; tgt.innerHTML = ""; tgt.appendChild(svgMol(t.mol.svg, 0.95, "target: " + t.mol.name));
+      out.innerHTML = "";
+      t.routes.forEach(function (r, k) {
+        var card = el("div", "route " + (r.ok ? "ok" : "bad"));
+        var h = el("p", "lab", "<b>" + (r.ok ? "✓ Works" : "✗ Poor choice") + ":</b> " + r.label); card.appendChild(h);
+        var rr = el("div", "mols"); molRow(rr, r.react.concat([r.cond + " →"]).concat(r.prods), 0.7); card.appendChild(rr);
+        card.appendChild(el("p", "out", r.why)); out.appendChild(card);
+      });
+    }
+    go(0);
+    return box;
+  }
+
+  // ---------- name it: structure, four names ----------
+  function namesTool(v) {
+    var d = S.names[v.id], box = el("div", "tool");
+    box.appendChild(el("h3", null, d.title));
+    var row = el("div", "mols"), opts = el("div", "ins"), say = el("p", "out"), nxt = el("button", "btn ghost", "Another one");
+    box.appendChild(row); box.appendChild(opts); box.appendChild(say); box.appendChild(nxt); noteP(box, d.note);
+    var order = shuffle(d.items.map(function (_x, i) { return i; })), pos = 0;
+    function go() {
+      var it = d.items[order[pos % order.length]]; pos++;
+      row.innerHTML = ""; row.appendChild(svgMol(it.mol.svg, 1, null)); say.innerHTML = ""; opts.innerHTML = "";
+      var wrong = shuffle(d.items.filter(function (x) { return x !== it; })).slice(0, 3).map(function (x) { return x.name; });
+      shuffle([it.name].concat(wrong)).forEach(function (n) {
+        var b = el("button", "chip", n);
+        b.addEventListener("click", function () {
+          var ok = n === it.name; b.setAttribute("aria-pressed", "true");
+          say.innerHTML = (ok ? "<b>Right.</b> " : "<b>Not quite:</b> this is <b>" + it.name + "</b>. ") + (it.why || "");
+        });
+        opts.appendChild(b);
+      });
+    }
+    nxt.addEventListener("click", go); go();
+    return box;
+  }
+
+  // ---------- paired bars (for example boiling points) ----------
+  function barsTool(v) {
+    var d = S.bars[v.id], box = el("div", "tool");
+    box.appendChild(el("h3", null, d.title));
+    var vals = []; d.rows.forEach(function (r) { vals.push(r[1], r[3]); });
+    var single = d.rows.every(function (r) { return !r[2]; }), lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals), W = 640, rowH = single ? 30 : 54, L = 250;
+    var longest = 0; d.rows.forEach(function (r) { [[r[1], r[4]], [r[3], r[5]]].forEach(function (b) { var t = b[1] != null ? String(b[1]) : String(b[0]) + " " + d.unit; longest = Math.max(longest, t.length); }); });
+    var R = Math.max(440, Math.min(560, W - 12 - longest * 7.4));   // leave room for the value label after the longest bar
+    var X = function (x) { return L + (x - lo) / (hi - lo) * (R - L); }, s = "";
+    d.rows.forEach(function (r, i) {
+      var y = 14 + i * rowH;
+      [[r[0], r[1], "var(--accent)", 0, r[4]], [r[2], r[3], "#c0611a", 22, r[5]]].forEach(function (b) {   // r[4], r[5]: optional text shown instead of "value unit" (e.g. for a log scale)
+        if (!b[0]) return;   // a row with only one bar
+        var x0 = X(0), x1 = X(b[1]);
+        s += '<text x="' + (L - 8) + '" y="' + (y + b[3] + 13) + '" text-anchor="end" style="font:12.5px var(--font-ui)">' + b[0] + '</text>' +
+          '<rect x="' + Math.min(x0, x1) + '" y="' + (y + b[3]) + '" width="' + Math.max(1, Math.abs(x1 - x0)) + '" height="18" rx="3" fill="' + b[2] + '" opacity=".85"/>' +
+          '<text x="' + (Math.max(x0, x1) + 6) + '" y="' + (y + b[3] + 13) + '" style="font:12px var(--font-num)">' + (b[4] != null ? b[4] : String(b[1]).replace("-", "−") + " " + d.unit) + "</text>";
+      });
+    });
+    s += '<line x1="' + X(0) + '" x2="' + X(0) + '" y1="6" y2="' + (d.rows.length * rowH + 6) + '" stroke="currentColor" opacity=".4"/>';
+    var w = el("div", "mols"); w.innerHTML = '<svg viewBox="0 0 ' + W + " " + (d.rows.length * rowH + 14) + '" style="width:' + W + 'px;max-width:100%;color:var(--ink)" role="img" aria-label="' + d.title + '">' + s + "</svg>";
+    box.appendChild(w);
+    var key = el("p", "lab", '<span style="color:var(--accent)">■</span> ' + d.keyA + (d.keyB ? ' &nbsp; <span style="color:#c0611a">■</span> ' + d.keyB : "")); box.appendChild(key);
+    if (d.text) box.appendChild(el("p", "out", d.text)); noteP(box, d.note);
+    return box;
+  }
+
+  // ---------- schematic ¹H NMR with optional exchange (D₂O) ----------
+  function pascal(n) { var r = [1]; for (var i = 1; i < n; i++) { var x = [1]; for (var j = 1; j < i; j++) x.push(r[j - 1] + r[j]); x.push(1); r = x; } return r; }
+  function nmrTool(v) {
+    var d = S.nmr[v.id], box = el("div", "tool");
+    box.appendChild(el("h3", null, d.title));
+    var mark = d.spectra.length > 1 ? chips(box, d.spectra.map(function (x) { return x.label; }), function (i) { cur = i; mark(i); draw(); }) : null;
+    var mrow = el("div", "mols"), plot = el("div", "mols"), say = el("p", "out");
+    box.appendChild(mrow); box.appendChild(plot); box.appendChild(say); noteP(box, d.note);
+    var cur = 0;
+    function draw() {
+      var sp = d.spectra[cur], W = 640, H = 232, L0 = 30, R0 = 620, max = sp.max || 4.5, X = function (q) { return R0 - q / max * (R0 - L0); }, s = "";
+      mrow.innerHTML = ""; if (sp.mol) mrow.appendChild(svgMol(sp.mol.svg, 0.9, sp.mol.name));
+      var hmax = Math.max.apply(null, sp.signals.map(function (g) { return g[2]; }));
+      sp.signals.forEach(function (g, gi) {
+        var p = pascal(g[1]), tot = p.reduce(function (a, b) { return a + b; }, 0), x0 = X(g[0]), peak = 0;
+        p.forEach(function (val, k) {
+          var x = x0 + (k - (p.length - 1) / 2) * 4.2, h = val / tot * g[2] / hmax * 120; peak = Math.max(peak, h);
+          s += '<line x1="' + x.toFixed(1) + '" y1="' + (H - 30) + '" x2="' + x.toFixed(1) + '" y2="' + (H - 30 - h).toFixed(1) + '" stroke="var(--accent)" stroke-width="1.6"/>';
+        });
+        var dy = (g[4] || 0);
+        s += '<text x="' + x0 + '" y="' + (H - 36 - peak - dy) + '" text-anchor="' + (g[5] || "middle") + '" style="font:11px var(--font-ui)">' + g[3] + "</text>";
+      });
+      for (var t = 0; t <= max + 0.01; t += 0.5) s += '<line x1="' + X(t) + '" y1="' + (H - 30) + '" x2="' + X(t) + '" y2="' + (H - 25) + '" stroke="currentColor"/><text x="' + X(t) + '" y="' + (H - 12) + '" text-anchor="middle" style="font:11px var(--font-num);fill:var(--muted)">' + t.toFixed(1) + "</text>";
+      s += '<line x1="' + L0 + '" y1="' + (H - 30) + '" x2="' + R0 + '" y2="' + (H - 30) + '" stroke="currentColor" opacity=".5"/><text x="' + ((L0 + R0) / 2) + '" y="' + (H - 1) + '" text-anchor="middle" style="font:11px var(--font-ui);fill:var(--muted)">chemical shift, δ (ppm)</text>';
+      plot.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" style="width:' + W + 'px;max-width:100%;color:var(--ink)" role="img" aria-label="Schematic 1H NMR spectrum of ' + sp.label + '">' + s + "</svg>";
+      say.innerHTML = sp.text;
+    }
+    if (mark) mark(0); draw();
+    return box;
+  }
+
+  // ---------- schematic IR ----------
+  function irTool(v) {
+    var d = S.ir[v.id], box = el("div", "tool");
+    box.appendChild(el("h3", null, d.title));
+    var cur = 0, mark = d.spectra.length > 1 ? chips(box, d.spectra.map(function (x) { return x.label; }), function (i) { cur = i; mark(i); draw(); }) : null;
+    var plot = el("div", "mols"), say = el("p", "out");
+    box.appendChild(plot); box.appendChild(say); noteP(box, d.note);
+    function draw() {
+      var sp = d.spectra[cur], W = 640, H = 200, L0 = 40, R0 = 620, X = function (n) { return L0 + (4000 - n) / 3500 * (R0 - L0); }, pts = [], s = "";
+      for (var n = 4000; n >= 500; n -= 5) {
+        var a = 0; sp.bands.forEach(function (b) { a += b[2] * Math.exp(-Math.pow((n - b[0]) / (b[1] / 2), 2)); });
+        pts.push(X(n).toFixed(1) + "," + (20 + Math.min(a, 1) * (H - 50)).toFixed(1));
+      }
+      s += '<polyline fill="none" stroke="var(--accent)" stroke-width="1.8" points="' + pts.join(" ") + '"/>';
+      sp.bands.forEach(function (b) { if (b[3]) s += '<text x="' + X(b[0]) + '" y="' + (32 + b[2] * (H - 50)) + '" text-anchor="middle" style="font:11px var(--font-ui);fill:var(--ink)">' + b[3] + "</text>"; });
+      for (var t = 4000; t >= 500; t -= 500) s += '<line x1="' + X(t) + '" y1="' + (H - 25) + '" x2="' + X(t) + '" y2="' + (H - 20) + '" stroke="currentColor"/><text x="' + X(t) + '" y="' + (H - 8) + '" text-anchor="middle" style="font:11px var(--font-num);fill:var(--muted)">' + t + "</text>";
+      s += '<line x1="' + L0 + '" y1="' + (H - 25) + '" x2="' + R0 + '" y2="' + (H - 25) + '" stroke="currentColor" opacity=".5"/><text x="' + R0 + '" y="14" text-anchor="end" style="font:11px var(--font-ui);fill:var(--muted)">absorption ↓ (schematic) · wavenumber, cm⁻¹</text>';
+      plot.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" style="width:' + W + 'px;max-width:100%;color:var(--ink)" role="img" aria-label="Schematic IR spectrum of ' + sp.label + '">' + s + "</svg>";
+      say.innerHTML = sp.text;
+    }
+    if (mark) mark(0); draw();
+    return box;
+  }
+
+  var TOOLS = { steps: stepsTool, rx: rxTool, plan: planTool, names: namesTool, bars: barsTool, nmr: nmrTool, ir: irTool };
+
+  // ---------------- practice problems ----------------
+  // kind "rx:<id>": predict the product of a random case of that reaction chooser;
+  // kind "plan:<id>": which route works for a random target;
+  // any other kind: a question from S.bank[kind] ([q, options, index of answer, why]).
+  var EXTRA_PROBLEMS = {};
+  function makeProblem(kind) {
+    var P = { kind: kind }, x, idx;
+    if (EXTRA_PROBLEMS[kind]) return EXTRA_PROBLEMS[kind](P);
+    if (kind.indexOf("rx:") === 0) {
+      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { var m = cc.prods.filter(function (p) { return typeof p !== "string"; }); return m.length ? m.map(function (p) { return p.name; }).join(" + ") : cc.prods.join(" "); };   // a case whose product is only words ("no reaction") uses the words
+      var right = nm(c), others = shuffle(d.cases.map(nm).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
+      if (c.alt) others = shuffle(c.alt.concat(others).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
+      P.q = (d.q || "What forms?") + " <b>" + (c.drill || c.label) + "</b>, " + c.cond + ".";   // drill: the reactant alone, where the label also names the conditions
+      P.options = shuffle([right].concat(others)); P.a = P.options.indexOf(right);
+      P.why = P.options.map(function (o) { return o === right ? "" : c.why.replace(/<[^>]+>/g, ""); }); P.steps = c.why.replace(/<[^>]+>/g, "");
+      return P;
+    }
+    if (kind.indexOf("plan:") === 0) {
+      var dp = S.plan[kind.slice(5)], both = dp.targets.filter(function (tt) { return tt.routes.some(function (r) { return r.ok; }) && tt.routes.some(function (r) { return !r.ok; }); });
+      var t = pick(both.length ? both : dp.targets);   // targets with a ✓ and a ✗ route make the question; an empty filter falls back
+      var good = pick(t.routes.filter(function (r) { return r.ok; })), bad = t.routes.filter(function (r) { return !r.ok; });
+      var opts = shuffle([good].concat(shuffle(bad).slice(0, 3)));
+      P.q = (dp.q || "Which route works best for") + " <b>" + t.mol.name + "</b>?"; P.options = opts.map(function (r) { return r.label; }); P.a = opts.indexOf(good);
+      P.why = opts.map(function (r) { return r === good ? "" : r.why.replace(/<[^>]+>/g, ""); }); P.steps = good.why.replace(/<[^>]+>/g, "");
+      return P;
+    }
+    x = pick(S.bank[kind]); idx = shuffle(x[1].map(function (_o, i) { return i; }));
+    P.q = x[0]; P.options = idx.map(function (i) { return x[1][i]; }); P.a = idx.indexOf(x[2]);
+    P.why = idx.map(function (i) { return i === x[2] ? "" : x[3]; }); P.steps = x[3];
+    return P;
+  }
+  window.__page = { makeProblem: makeProblem };
+
+  // ================= the live 3D figure =================
+  var figs = [];
+  function figureBlock(v, partId) {
+    var wrap = el("div"), f = el("iframe", "figframe");
+    f.src = (v.url || L.figureUrl) + "?" + (v.param || "view") + "=" + encodeURIComponent(v.view || "");
+    f.title = v.title ? "Live figure: " + v.title : "Live figure: cycloalkanes, computed";
+    f.loading = "lazy"; f.setAttribute("allow", "fullscreen");
+    figs.push({ part: partId, f: f, main: !v.url });
+    wrap.appendChild(f);
+    if (v.caption) wrap.appendChild(el("p", "figcap", v.caption));
+    return wrap;
+  }
+  window.addEventListener("message", function (e) {
+    figs.forEach(function (g) {
+      if (e.source === g.f.contentWindow && e.data && e.data.type === "live-figure-height") { g.f.style.height = (e.data.height + 4) + "px"; g.f.style.minHeight = "0"; }
+      if (e.source === g.f.contentWindow && e.data && e.data.type === "live-figure-ready") { g.ready = true; if (g.pending) { try { g.f.contentWindow.postMessage(g.pending, "*"); } catch (x) {} g.pending = null; } }
+    });
+  });
+  function showInFigure(view, partId) {
+    if (!figs.length) return;
+    var mains = figs.filter(function (x) { return x.main; }); var g = mains.filter(function (x) { return x.part === partId; }).pop() || mains[mains.length - 1];
+    if (!g) return;
+    var msg = { type: "live-figure-view", view: view };
+    if (g.ready) { try { g.f.contentWindow.postMessage(msg, "*"); } catch (e) {} }
+    else { g.pending = msg; g.f.loading = "eager"; }
+    g.f.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ================= structure drawings =================
+  function mol(key, label, scale) {
+    scale = scale || 1.0;
+    var m = S[key], w = el("span", "mol");
+    w.innerHTML = m.svg;
+    var svg = w.querySelector("svg");
+    if (svg) { var vb = svg.getAttribute("viewBox").split(/\s+/).map(Number); svg.setAttribute("width", Math.round(vb[2] * scale)); svg.setAttribute("height", Math.round(vb[3] * scale)); }
+    w.appendChild(el("span", "nm", (label ? "<b>" + label + "</b><br>" : "") + m.name));
+    return w;
+  }
+
+  // ================= worked examples =================
+  function worked(v, partId) {
+    var W = L.worked[v.id], box = el("div", "stepper"), mols = el("div", "mols"), txt = el("p", "stxt"), extra = el("div"), nav = el("div", "nav");
+    box.appendChild(el("h3", null, W.title));
+    var back = el("button", "btn ghost", "&larr; Back"), next = el("button", "btn", "Next step &rarr;"), lab = el("span"), go = el("button", "goto", "Open them in the 3D figure");
+    nav.appendChild(back); nav.appendChild(next); nav.appendChild(lab);
+    box.appendChild(mols); box.appendChild(txt); box.appendChild(extra); box.appendChild(nav);
+    var i = 0;
+    function draw() {
+      var st = W.steps[i]; mols.innerHTML = ""; extra.innerHTML = "";
+      (st.mols || []).forEach(function (k) { mols.appendChild(mol(k, null, 1.0)); });
+      txt.innerHTML = st.text;
+      if (st.html) extra.innerHTML = st.html;
+      back.disabled = i === 0; next.disabled = i === W.steps.length - 1;
+      lab.textContent = "Step " + (i + 1) + " of " + W.steps.length;
+      if (st.goto) { nav.appendChild(go); go.onclick = function () { showInFigure(st.goto, partId); }; } else if (go.parentNode) go.parentNode.removeChild(go);
+    }
+    back.addEventListener("click", function () { if (i > 0) { i--; draw(); } });
+    next.addEventListener("click", function () { if (i < W.steps.length - 1) { i++; draw(); } });
+    draw();
+    return box;
+  }
+
+  function aOrAn(w) { return (/^[aeiou]/.test(w) ? "an " : "a ") + w; }
+  function drill(v) {
+    var box = el("section", "drill"); box.appendChild(el("h3", null, v.title || "Practice"));
+    var qd = el("p", "dq"), opts = el("div", "opts"), fb = el("div", "fb"), row = el("div", "drow");
+    var nxt = el("button", "btn ghost", "New problem"), tally = el("span", "tally");
+    row.appendChild(nxt); row.appendChild(tally);
+    var qfig = el("div", "mols"); box.appendChild(qd); box.appendChild(qfig); box.appendChild(opts); box.appendChild(fb); box.appendChild(row);
+    var cur, right = 0, tries = 0, done = false;
+    function next() {
+      cur = makeProblem(pick(v.kinds)); done = false;
+      qd.innerHTML = cur.q; fb.innerHTML = ""; opts.innerHTML = ""; qfig.innerHTML = cur.figure ? '<span class="mol">' + cur.figure + "</span>" : "";
+      cur.options.forEach(function (o, j) {
+        var b = el("button", "opt", o);
+        b.addEventListener("click", function () {
+          each(opts.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
+          var ok = j === cur.a;
+          if (!done) { tries++; if (ok) right++; done = true; tally.textContent = right + " right on the first try, of " + tries; }
+          b.classList.add(ok ? "right" : "wrong");
+          fb.className = "fb " + (ok ? "ok" : "no");
+          fb.innerHTML = ok ? "<b>Correct.</b> " + cur.steps : "<b>Not yet.</b> " + cur.why[j] + " Try another choice.";
+        });
+        opts.appendChild(b);
+      });
+    }
+    nxt.addEventListener("click", next);
+    next();
+    return box;
+  }
+
+  // ================= checks =================
+  function checkBlock(c) {
+    var box = el("div", "check"); box.appendChild(el("div", "q", c.q));
+    var fb = el("div", "fb");
+    c.options.forEach(function (o) {
+      var b = el("button", "opt", o.t);
+      b.addEventListener("click", function () {
+        each(box.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
+        b.classList.add(o.ok ? "right" : "wrong");
+        fb.className = "fb " + (o.ok ? "ok" : "no");
+        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + o.fb;
+      });
+      box.appendChild(b);
+    });
+    box.appendChild(fb);
+    return box;
+  }
+
+  // ================= reading view =================
+  L.parts.forEach(function (p, i) {
+    var a = el("a", null, (i + 1) + ". " + p.short); a.href = "#" + p.id;
+    a.addEventListener("click", function (e) { e.preventDefault(); goPart(p.id); });
+    $("toc").appendChild(a);
+  });
+  var slots = [];
+  function renderParts() {
+    var host = $("parts"); host.innerHTML = ""; slots = [];
+    L.parts.forEach(function (p, i) {
+      var sec = el("section", "part"); sec.id = p.id;
+      sec.appendChild(el("h2", null, '<span class="pn">Part ' + (i + 1) + "</span>" + p.title));
+      var prose = el("div", "prose"), exslot = el("div");
+      sec.appendChild(prose); sec.appendChild(exslot);
+      slots.push({ p: p, prose: prose, ex: exslot });
+      var gotos = null;
+      p.visual.forEach(function (v) {
+        if (v.type === "figure") sec.appendChild(figureBlock(v, p.id));
+        else if (TOOLS[v.type]) sec.appendChild(TOOLS[v.type](v, p.id));
+        else if (v.type === "worked") sec.appendChild(worked(v, p.id));
+        else if (v.type === "drill") sec.appendChild(drill(v));
+        else if (v.type === "goto") {
+          if (!gotos) { gotos = el("div", "gotos"); sec.appendChild(gotos); }
+          var b = el("button", "goto", "&#8593; " + v.label);
+          b.addEventListener("click", function () { showInFigure(v.view, p.id); });
+          gotos.appendChild(b);
+        }
+      });
+      if (p.check) sec.appendChild(checkBlock(p.check));
+      host.appendChild(sec);
+    });
+    fillText();
+  }
+  function fillText() {
+    var interest = L.interests.filter(function (x) { return x.id === prefs.interest; })[0];
+    slots.forEach(function (s) {
+      s.prose.innerHTML = s.p.text[prefs.level] || s.p.text.book;
+      s.ex.innerHTML = "";
+      if (prefs.interest !== "book" && s.p.examples && s.p.examples[prefs.interest]) {
+        var ex = el("div", "example");
+        ex.appendChild(el("div", "tag", "Your example · " + interest.label));
+        ex.appendChild(el("p", null, s.p.examples[prefs.interest]));
+        s.ex.appendChild(ex);
+      }
+    });
+  }
+
+  // ================= speech: recorded clips when present, else browser voices =================
+  var synth = window.speechSynthesis || null, voices = [];
+  function loadVoices() { if (synth) voices = synth.getVoices().filter(function (v) { return /^en(-|_|$)/i.test(v.lang); }); }
+  if (synth) { loadVoices(); if (typeof synth.onvoiceschanged !== "undefined") synth.onvoiceschanged = loadVoices; }
+  function speak(text, who, done) {
+    if (!synth) { if (done) done(); return; }
+    var u = new SpeechSynthesisUtterance(text.replace(/m\/z/g, "m over z"));
+    var v = voices.length ? voices[Math.min(who === "S" ? 1 : 0, voices.length - 1)] : null; if (v) u.voice = v;
+    u.rate = who === "S" ? 1.04 : 0.97; u.pitch = who === "S" ? 1.15 : 0.92;
+    u.onend = function () { if (done) done(); };
+    synth.speak(u);
+  }
+  var AUDIO = JSON.parse(document.getElementById("audio-ok").textContent), clip = null, haveAudio = Object.keys(AUDIO).length > 0;
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function playClip(id, text, who, done) {
+    if (AUDIO[id]) {
+      var a = new Audio("audio/" + id + ".mp3"), fell = false;
+      var fallback = function () { if (fell) return; fell = true; speak(text, who, done); };
+      a.addEventListener("ended", function () { if (clip === a) clip = null; if (done) done(); });
+      a.addEventListener("error", fallback);
+      clip = a;
+      var pr = a.play(); if (pr && pr.catch) pr.catch(fallback);
+      return;
+    }
+    speak(text, who, done);
+  }
+  if (haveAudio) $("snote").textContent = "Fill in the blanks, then check. Narration is recorded; if a recording can't load, your device's voice reads instead.";
+  if (!synth && !haveAudio) { $("ssay").disabled = true; $("lplay").disabled = true; $("lnote").textContent = "This browser has no built-in voice, so read the conversation below."; }
+
+  // ================= slides =================
+  var si = 0;
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–]/g, "").replace(/^the/, ""); }
+  function renderSlide() {
+    var sl = L.slides[si];
+    var body = sl.body.replace(/\{\{([^}]+)\}\}/g, function (m, a) { return '<input class="blank" aria-label="blank" data-ans="' + a.replace(/"/g, "&quot;") + '">'; });
+    $("slide").innerHTML = "<h3>" + sl.title + '</h3><div class="sb">' + body + '</div><div class="count">' + (si + 1) + " / " + L.slides.length + "</div>";
+    $("sprev").disabled = si === 0; $("snext").disabled = si === L.slides.length - 1;
+    $("scheck").disabled = $("sshow").disabled = !$("slide").querySelector(".blank");
+    $("sstat").textContent = "";
+  }
+  $("sprev").addEventListener("click", function () { stopAudio(); if (si > 0) { si--; renderSlide(); } });
+  $("snext").addEventListener("click", function () { stopAudio(); if (si < L.slides.length - 1) { si++; renderSlide(); } });
+  $("scheck").addEventListener("click", function () {
+    each($("slide").querySelectorAll(".blank"), function (b) {
+      var ok = b.getAttribute("data-ans").split("|").some(function (a) { return norm(a) === norm(b.value); });
+      b.classList.toggle("good", ok); b.classList.toggle("bad", !ok);
+    });
+    var bl = $("slide").querySelectorAll(".blank"), right = 0, empty = 0;
+    Array.prototype.forEach.call(bl, function (b) { if (b.classList.contains("good")) right++; if (!b.value.trim()) empty++; });
+    $("sstat").textContent = empty === bl.length ? "Type an answer in each blank first, then check." :
+      right + " of " + bl.length + (bl.length === 1 ? " blank" : " blanks") + " correct" + (right === bl.length ? ". Well done!" : (empty ? " (" + empty + " still empty)." : ". Try the red ones again."));
+  });
+  $("sshow").addEventListener("click", function () { each($("slide").querySelectorAll(".blank"), function (b) { b.value = b.getAttribute("data-ans").split("|")[0]; b.classList.add("good"); b.classList.remove("bad"); }); });
+  $("ssay").addEventListener("click", function () { stopAudio(); playClip("s" + pad(si + 1), L.slides[si].say, "T"); });
+
+  // ================= listen =================
+  var tr = $("transcript"), playing = false;
+  L.dialogue.forEach(function (d, i) {
+    var r = el("div", "line " + d.who); r.setAttribute("data-i", i);
+    r.appendChild(el("div", "who", d.who === "T" ? "Professor" : "Student"));
+    r.appendChild(el("div", "say", d.text));
+    r.addEventListener("click", function () { playFrom(i); });
+    tr.appendChild(r);
+  });
+  function mark(i) {
+    each(tr.querySelectorAll(".line"), function (x) { x.classList.toggle("now", Number(x.getAttribute("data-i")) === i); });
+    var cur = tr.querySelector(".line.now"); if (cur) cur.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function playFrom(i) {
+    if (!synth && !haveAudio) return;
+    stopAudio(); playing = true;
+    (function go(k) {
+      if (!playing || k >= L.dialogue.length) { playing = false; mark(-1); return; }
+      mark(k); playClip("d" + pad(k + 1), L.dialogue[k].text, L.dialogue[k].who, function () { go(k + 1); });
+    })(i);
+  }
+  stopAudio = function () { playing = false; if (clip) { clip.pause(); clip = null; } if (synth) synth.cancel(); mark(-1); };
+  $("lplay").addEventListener("click", function () { playFrom(0); });
+  $("lstop").addEventListener("click", function () { stopAudio(); });
+
+  // ================= mind map =================
+  var NS = "http://www.w3.org/2000/svg", gmap = $("mapg"), view = { x: 20, y: 20, k: 1 }, tree = L.mindmap;
+  tree.children.forEach(function (c) { c.open = true; });
+  function textW(s) { return Math.max(76, s.length * 7.9 + 28); }
+  function layout() {
+    var rows = 0, ROW = 42;
+    tree.children.forEach(function (c) {
+      if (c.open) { c.children.forEach(function (l) { l.y = rows * ROW; rows++; }); c.y = (c.children[0].y + c.children[c.children.length - 1].y) / 2; }
+      else { c.y = rows * ROW; rows++; }
+      rows += 0.35;
+    });
+    tree.y = (tree.children[0].y + tree.children[tree.children.length - 1].y) / 2;
+    tree.x = 0; tree.children.forEach(function (c) { c.x = 200; (c.children || []).forEach(function (l) { l.x = 400; }); });
+  }
+  function svgEl(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function node(n, cls, onclick) {
+    var w = textW(n.label), g = svgEl("g", { "class": "node " + cls, transform: "translate(" + n.x + "," + (n.y - 15) + ")", tabindex: "0", role: "button" });
+    g.appendChild(svgEl("rect", { width: w, height: 30, rx: 15 }));
+    var t = svgEl("text", { x: w / 2, y: 19.5, "text-anchor": "middle" }); t.textContent = n.label + (cls === "cat" ? (n.open ? "  −" : "  +") : ""); g.appendChild(t);
+    g.addEventListener("click", function (e) { e.stopPropagation(); onclick(); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onclick(); } });
+    n.w = w; gmap.appendChild(g);
+  }
+  function curve(a, b) { var x1 = a.x + a.w, x2 = b.x, mx = (x1 + x2) / 2; return "M" + x1 + "," + a.y + " C" + mx + "," + a.y + " " + mx + "," + b.y + " " + x2 + "," + b.y; }
+  function drawMap() {
+    layout(); gmap.innerHTML = "";
+    var links = svgEl("g", {}); gmap.appendChild(links);
+    node(tree, "root", function () { goPart(tree.part); });
+    tree.children.forEach(function (c) {
+      node(c, "cat", function () { c.open = !c.open; drawMap(); fitMap(); });
+      links.appendChild(svgEl("path", { "class": "link", d: curve(tree, c) }));
+      if (c.open) c.children.forEach(function (l) { node(l, "leaf", function () { goPart(l.part); }); links.appendChild(svgEl("path", { "class": "link", d: curve(c, l) })); });
+    });
+    applyView();
+  }
+  function applyView() { gmap.setAttribute("transform", "translate(" + view.x + "," + view.y + ") scale(" + view.k + ")"); }
+  function fitMap() {
+    var wrap = $("mapwrap"); if (!wrap.clientWidth) return;
+    var bb = gmap.getBBox(); if (!bb.width) return;
+    var k = Math.min((wrap.clientWidth - 40) / bb.width, 1.05);
+    wrap.style.height = Math.max(320, Math.ceil(bb.height * k + 70)) + "px";
+    view.k = k; view.x = (wrap.clientWidth - bb.width * k) / 2 - bb.x * k; view.y = (wrap.clientHeight - bb.height * k) / 2 - bb.y * k + 10;
+    applyView();
+  }
+  $("mzin").addEventListener("click", function () { view.k *= 1.2; applyView(); });
+  $("mzout").addEventListener("click", function () { view.k /= 1.2; applyView(); });
+  $("mfit").addEventListener("click", fitMap);
+  (function () {
+    var wrap = $("mapwrap"), drag = null;
+    wrap.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest(".node, button")) return; drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; wrap.setPointerCapture(e.pointerId); });
+    wrap.addEventListener("pointermove", function (e) { if (!drag) return; view.x = drag.vx + e.clientX - drag.x; view.y = drag.vy + e.clientY - drag.y; applyView(); });
+    wrap.addEventListener("pointerup", function () { drag = null; });
+  })();
+
+  // ================= quiz =================
+  var answered = {};
+  function renderQuiz() {
+    var host = $("quiz"); host.innerHTML = ""; answered = {};
+    L.quiz.forEach(function (q, i) {
+      var c = el("div", "qcard"); c.appendChild(el("div", "qq", '<span class="n">' + (i + 1) + ".</span>" + q.q));
+      var fb = el("div", "fb");
+      q.options.forEach(function (o, j) {
+        var b = el("button", "opt", o);
+        b.addEventListener("click", function () {
+          if (answered[i] != null) return;
+          answered[i] = j === q.a;
+          b.classList.add(j === q.a ? "right" : "wrong");
+          if (j !== q.a) c.querySelectorAll(".opt")[q.a].classList.add("right");
+          var part = L.parts.filter(function (p) { return p.id === q.part; })[0], pi = L.parts.indexOf(part) + 1;
+          fb.className = "fb " + (j === q.a ? "ok" : "no");
+          fb.innerHTML = "<b>" + (j === q.a ? "Correct. " : "Not this time. ") + "</b>" + q.why + " ";
+          var rv = el("button", "review", "Review Part " + pi + ": " + part.short);
+          rv.addEventListener("click", function () { goPart(part.id); });
+          fb.appendChild(rv);
+          score();
+        });
+        c.appendChild(b);
+      });
+      c.appendChild(fb); host.appendChild(c);
+    });
+    score();
+  }
+  function score() {
+    var n = Object.keys(answered).length, r = 0; for (var k in answered) if (answered[k]) r++;
+    $("score").textContent = n === 0 ? L.quiz.length + " questions. Your first answer counts, and each one points you back to the part to review."
+      : "Score: " + r + " of " + n + " answered correctly" + (n === L.quiz.length ? " (finished)." : ".");
+  }
+  $("qreset").addEventListener("click", renderQuiz);
+
+  // hooks for the page's automated checks
+
+  syncPrefs(); renderParts(); renderSlide(); drawMap(); renderQuiz();
+})();
+</script>
+<script>
+var BOOK = {"title": "Organic Chemistry Live Figures", "chapters": [{"n": 1, "title": "Structure and Bonding", "pages": [{"path": "ch01/learn-1-1", "sections": "1.1–1.5", "title": "Atoms, Orbitals and the Covalent Bond"}, {"path": "ch01/learn-1-6", "sections": "1.6–1.9", "title": "Hybrid Orbitals: Methane, Ethane, Ethylene and Acetylene"}, {"path": "ch01/learn-1-10", "sections": "1.10–1.12", "title": "Hybridization Beyond Carbon, Molecular Orbitals and Drawing Structures"}], "figures": [{"path": "ch01/bonding", "title": "Structure and bonding: Table 1.2 recomputed, hybrid and molecular orbitals"}], "short": "Structure and Bonding"}, {"n": 2, "title": "Polar Covalent Bonds; Acids and Bases", "pages": [{"path": "ch02/learn-2-1", "sections": "2.1–2.3", "title": "Polar Covalent Bonds, Dipole Moments and Formal Charges"}, {"path": "ch02/learn-2-4", "sections": "2.4–2.6", "title": "Resonance"}, {"path": "ch02/learn-2-7", "sections": "2.7–2.12", "title": "Acids and Bases, and Noncovalent Interactions"}], "figures": [{"path": "ch02/polarity", "title": "Polarity, resonance, acids and bases: dipole moments, charge maps and hydrogen bonds"}], "short": "Polar Bonds; Acids and Bases"}, {"n": 3, "title": "Organic Compounds: Alkanes and Their Stereochemistry", "pages": [{"path": "ch03/learn-3-1", "sections": "3.1", "title": "Functional Groups"}, {"path": "ch03/learn-3-2", "sections": "3.2–3.5", "title": "Alkanes: Isomers, Alkyl Groups, Names and Properties"}, {"path": "ch03/learn-3-6", "sections": "3.6–3.7", "title": "Conformations of Alkanes"}], "figures": [{"path": "ch03/alkanes", "title": "Alkanes and functional groups: charge maps, branching and rotation barriers"}], "short": "Alkanes"}, {"n": 4, "title": "Organic Compounds: Cycloalkanes and Their Stereochemistry", "pages": [{"path": "ch04/learn-4-1", "sections": "4.1–4.3", "title": "Cycloalkanes: Names, Cis–Trans Isomers and Ring Strain"}, {"path": "ch04/learn-4-4", "sections": "4.4–4.6", "title": "Conformations of Cycloalkanes and the Cyclohexane Chair"}, {"path": "ch04/learn-4-7", "sections": "4.7–4.9", "title": "Substituted Cyclohexanes and Polycyclic Molecules"}], "figures": [{"path": "ch04/rings", "title": "Cycloalkanes: ring strain, bent bonds, ring shapes and axial versus equatorial"}], "short": "Cycloalkanes"}, {"n": 10, "title": "Organohalides", "pages": [{"path": "ch10/learn-10-1", "sections": "10.1–10.3", "title": "Alkyl Halides: Names, Radical Halogenation and Allylic Bromination"}, {"path": "ch10/learn-10-4", "sections": "10.4", "title": "Stability of the Allyl Radical"}, {"path": "ch10/learn-10-5", "sections": "10.5–10.8", "title": "From Alcohols to Organometallics, Oxidation and Reduction"}], "figures": [{"path": "ch10/halomethanes", "title": "The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br and CH₃I"}, {"path": "ch10/allyl-radical", "title": "The allyl radical: resonance, p orbitals, π orbitals, spin density"}, {"path": "ch10/grignard-polarity", "title": "From electrophile to nucleophile: CH₃I and CH₃MgI"}], "short": "Organohalides"}, {"n": 11, "title": "Reactions of Alkyl Halides: Nucleophilic Substitutions and Eliminations", "short": "Substitution & elimination", "pages": [{"path": "ch11/learn-11-sn2", "sections": "11.1–11.3", "title": "Nucleophilic Substitution and the SN2 Reaction"}, {"path": "ch11/learn-11-sn1", "sections": "11.4–11.6", "title": "The SN1 Reaction and Biological Substitutions"}, {"path": "ch11/learn-11-elim", "sections": "11.7–11.12", "title": "Elimination Reactions: Zaitsev's Rule, E2, E1 and E1cB"}], "figures": [{"path": "ch11/paths", "title": "Substitution and elimination paths, computed"}, {"path": "ch11/substitution", "title": "Substitution and elimination, computed"}]}, {"n": 12, "title": "Structure Determination: Mass Spectrometry and Infrared Spectroscopy", "pages": [{"path": "ch12/learn-12-ms", "sections": "12.1–12.4", "title": "Mass Spectrometry"}, {"path": "ch12/learn-12-ir", "sections": "12.5–12.8", "title": "Infrared Spectroscopy"}], "figures": [{"path": "ch12/ir-vibrations", "title": "Molecular vibrations and IR spectra, computed"}], "short": "Mass spec and IR"}, {"n": 13, "title": "Structure Determination: Nuclear Magnetic Resonance Spectroscopy", "pages": [{"path": "ch13/learn-13-basics", "sections": "13.1–13.3", "title": "NMR Basics"}, {"path": "ch13/learn-13-1h", "sections": "13.4–13.9", "title": "¹H NMR Spectroscopy"}, {"path": "ch13/learn-13-13c", "sections": "13.10–13.13", "title": "¹³C NMR Spectroscopy"}], "figures": [{"path": "ch13/ring-flip", "title": "The cyclohexane ring flip, computed"}], "short": "NMR"}, {"n": 14, "title": "Conjugated Compounds and Ultraviolet Spectroscopy", "pages": [{"path": "ch14/learn-14-dienes", "sections": "14.1–14.3", "title": "Conjugated Dienes"}, {"path": "ch14/learn-14-diels-alder", "sections": "14.4–14.6", "title": "The Diels–Alder Reaction"}, {"path": "ch14/learn-14-uv", "sections": "14.7–14.9", "title": "UV Spectroscopy and Color"}], "figures": [{"path": "ch14/conjugated-pi", "title": "Conjugated π systems, computed"}, {"path": "ch14/charge-maps", "title": "Charge maps of conjugated compounds, computed"}, {"path": "ch14/diels-alder-ts", "title": "Reaction paths: the Diels–Alder transition state, computed"}, {"path": "ch14/uv-spectra", "title": "UV spectra, computed"}], "short": "Conjugated compounds"}, {"n": 15, "title": "Benzene and Aromaticity", "pages": [{"path": "ch15/learn-15-benzene", "sections": "15.1–15.2", "title": "Naming Aromatic Compounds and the Stability of Benzene"}, {"path": "ch15/learn-15-aromaticity", "sections": "15.3–15.5", "title": "Aromaticity, Aromatic Ions and Heterocycles"}, {"path": "ch15/learn-15-polycyclic", "sections": "15.6–15.7", "title": "Polycyclic Aromatics and Spectroscopy"}], "figures": [{"path": "ch15/aromatic-pi", "title": "Aromatic π orbitals, computed"}, {"path": "ch15/charge-maps", "title": "Charge maps of aromatic compounds, computed"}, {"path": "ch15/hydrogenation", "title": "Heats of hydrogenation, computed"}], "short": "Benzene and aromaticity"}, {"n": 16, "title": "Chemistry of Benzene: Electrophilic Aromatic Substitution", "pages": [{"path": "ch16/learn-16-eas", "sections": "16.1–16.3", "title": "Electrophilic Aromatic Substitution"}, {"path": "ch16/learn-16-effects", "sections": "16.4–16.5", "title": "Substituent Effects"}, {"path": "ch16/learn-16-more", "sections": "16.6–16.10", "title": "Nucleophilic Substitution, Benzyne, Oxidation, Reduction and Synthesis"}], "figures": [{"path": "ch16/directing-effects", "title": "Directing effects, computed: arenium ions of substituted benzenes"}], "short": "Aromatic substitution"}, {"n": 17, "title": "Alcohols and Phenols", "short": "Alcohols and phenols", "pages": [{"path": "ch17/learn-17-properties", "sections": "17.1–17.3", "title": "Naming, Properties and Preparation"}, {"path": "ch17/learn-17-synthesis", "sections": "17.4–17.5", "title": "Alcohols from Carbonyl Compounds: Reduction and Grignard Reaction"}, {"path": "ch17/learn-17-reactions", "sections": "17.6–17.8", "title": "Reactions of Alcohols: Substitution, Dehydration, Oxidation and Protection"}, {"path": "ch17/learn-17-phenols", "sections": "17.9–17.11", "title": "Phenols: Uses, Reactions and the Spectroscopy of Alcohols and Phenols"}], "figures": [{"path": "ch17/alcohols", "title": "Alcohols and phenols, computed"}]}, {"n": 18, "title": "Ethers and Epoxides; Thiols and Sulfides", "short": "Ethers and sulfides", "pages": [{"path": "ch18/learn-18-ethers", "sections": "18.1–18.3", "title": "Ethers: Names, Properties, Preparation and Acidic Cleavage"}, {"path": "ch18/learn-18-epoxides", "sections": "18.4–18.6", "title": "Epoxides, Ring-Opening Reactions and Crown Ethers"}, {"path": "ch18/learn-18-sulfur", "sections": "18.7–18.8", "title": "Thiols and Sulfides, and the Spectroscopy of Ethers"}], "figures": [{"path": "ch18/ethers", "title": "Ethers, epoxides and sulfides, computed"}]}, {"n": 19, "title": "Aldehydes and Ketones: Nucleophilic Addition Reactions", "short": "Aldehydes and ketones", "pages": [{"path": "ch19/learn-19-basics", "sections": "19.1–19.3", "title": "Aldehydes and Ketones: Naming, Preparation and Oxidation"}, {"path": "ch19/learn-19-addition", "sections": "19.4–19.7", "title": "Nucleophilic Addition: Water, HCN, Hydride and Grignard Reagents"}, {"path": "ch19/learn-19-nitrogen", "sections": "19.8–19.10", "title": "Imines, Enamines, the Wolff–Kishner Reaction and Acetals"}, {"path": "ch19/learn-19-more", "sections": "19.11–19.14", "title": "The Wittig Reaction, Biological Reductions, Conjugate Addition and Spectroscopy"}], "figures": [{"path": "ch19/carbonyls", "title": "Aldehydes and ketones, computed"}]}, {"n": 20, "title": "Carboxylic Acids and Nitriles", "short": "Carboxylic acids", "pages": [{"path": "ch20/learn-20-acids", "sections": "20.1–20.3", "title": "Carboxylic Acids: Naming, Structure, Acidity and the Henderson–Hasselbalch Equation"}, {"path": "ch20/learn-20-effects", "sections": "20.4–20.5", "title": "Substituent Effects on Acidity and Preparing Carboxylic Acids"}, {"path": "ch20/learn-20-nitriles", "sections": "20.6–20.8", "title": "Reactions of Carboxylic Acids, Chemistry of Nitriles and Spectroscopy"}], "figures": [{"path": "ch20/acids", "title": "Carboxylic acids, computed"}]}, {"n": 21, "title": "Carboxylic Acid Derivatives: Nucleophilic Acyl Substitution Reactions", "short": "Acid derivatives", "pages": [{"path": "ch21/learn-21-basics", "sections": "21.1–21.2", "title": "Naming Acid Derivatives and Nucleophilic Acyl Substitution"}, {"path": "ch21/learn-21-acids", "sections": "21.3–21.5", "title": "Reactions of Carboxylic Acids, Acid Halides and Anhydrides"}, {"path": "ch21/learn-21-esters", "sections": "21.6–21.7", "title": "Chemistry of Esters and Amides"}, {"path": "ch21/learn-21-more", "sections": "21.8–21.10", "title": "Thioesters, Polymers, Spectroscopy and β-Lactams"}], "figures": [{"path": "ch21/acyl", "title": "Carboxylic acid derivatives, computed"}]}, {"n": 22, "title": "Carbonyl Alpha-Substitution Reactions", "short": "α Substitution", "pages": [{"path": "ch22/learn-22-enols", "sections": "22.1–22.4", "title": "Keto–Enol Tautomerism, Enols and α Halogenation"}, {"path": "ch22/learn-22-enolates", "sections": "22.5–22.6", "title": "Acidity of α Hydrogens and Reactivity of Enolate Ions"}, {"path": "ch22/learn-22-alkylation", "sections": "22.7", "title": "Alkylation of Enolate Ions"}], "figures": [{"path": "ch22/alpha", "title": "α Hydrogens, enols and enolates, computed"}]}, {"n": 23, "title": "Carbonyl Condensation Reactions", "short": "Condensations", "pages": [{"path": "ch23/learn-23-aldol", "sections": "23.1–23.4", "title": "The Aldol Reaction and Aldol Condensation"}, {"path": "ch23/learn-23-claisen", "sections": "23.5–23.9", "title": "Mixed and Intramolecular Aldols, Claisen and Dieckmann Reactions"}, {"path": "ch23/learn-23-michael", "sections": "23.10–23.13", "title": "Michael, Stork Enamine and Robinson Reactions; Biological Condensations"}], "figures": [{"path": "ch23/condense", "title": "Carbonyl condensations, computed"}]}, {"n": 24, "title": "Amines and Heterocycles", "short": "Amines", "pages": [{"path": "ch24/learn-24-basicity", "sections": "24.1–24.5", "title": "Naming, Structure and Basicity of Amines"}, {"path": "ch24/learn-24-synthesis", "sections": "24.6–24.8", "title": "Synthesis and Reactions of Amines"}, {"path": "ch24/learn-24-hetero", "sections": "24.9–24.10", "title": "Heterocyclic Amines and Spectroscopy of Amines"}], "figures": [{"path": "ch24/amines", "title": "Amines and heterocycles, computed"}]}, {"n": 25, "title": "Biomolecules: Carbohydrates", "short": "Carbohydrates", "pages": [{"path": "ch25/learn-25-stereo", "sections": "25.1–25.4", "title": "Classification and Stereochemistry of Carbohydrates"}, {"path": "ch25/learn-25-rings", "sections": "25.5–25.6", "title": "Cyclic Structures and Reactions of Monosaccharides"}, {"path": "ch25/learn-25-di", "sections": "25.7–25.10", "title": "Essential Monosaccharides, Disaccharides and Polysaccharides"}], "figures": [{"path": "ch25/sugars", "title": "Carbohydrates, computed"}]}, {"n": 26, "title": "Biomolecules: Amino Acids, Peptides, and Proteins", "short": "Amino acids and proteins", "pages": [{"path": "ch26/learn-26-amino", "sections": "26.1–26.3", "title": "Amino Acids: Structures, Isoelectric Points and Synthesis"}, {"path": "ch26/learn-26-peptides", "sections": "26.4–26.8", "title": "Peptides: Structure, Analysis, Sequencing and Synthesis"}, {"path": "ch26/learn-26-proteins", "sections": "26.9–26.11", "title": "Proteins and Enzymes"}], "figures": [{"path": "ch26/amino", "title": "Amino acids, peptides and proteins, computed"}]}, {"n": 27, "title": "Biomolecules: Lipids", "short": "Lipids", "pages": [{"path": "ch27/learn-27-fats", "sections": "27.1–27.3", "title": "Fats, Oils, Soaps and Phospholipids"}, {"path": "ch27/learn-27-terpenoids", "sections": "27.4–27.5", "title": "Eicosanoids and Terpenoids"}, {"path": "ch27/learn-27-steroids", "sections": "27.6–27.7", "title": "Steroids"}], "figures": [{"path": "ch27/lipids", "title": "Lipids, computed"}]}, {"n": 28, "title": "Biomolecules: Nucleic Acids", "short": "Nucleic acids", "pages": [{"path": "ch28/learn-28-nucleotides", "sections": "28.1–28.2", "title": "Nucleotides and Base Pairing"}, {"path": "ch28/learn-28-replication", "sections": "28.3–28.5", "title": "Replication, Transcription and Translation"}, {"path": "ch28/learn-28-sequencing", "sections": "28.6–28.8", "title": "DNA Sequencing, Synthesis and PCR"}], "figures": [{"path": "ch28/nucleic", "title": "Nucleic acids, computed"}]}, {"n": 29, "title": "The Organic Chemistry of Metabolic Pathways", "short": "Metabolic pathways", "pages": [{"path": "ch29/learn-29-fats", "sections": "29.1–29.4", "title": "Metabolism, ATP and Fatty Acids"}, {"path": "ch29/learn-29-glycolysis", "sections": "29.5–29.6", "title": "Glycolysis and Pyruvate"}, {"path": "ch29/learn-29-cycle", "sections": "29.7–29.10", "title": "The Citric Acid Cycle, Gluconeogenesis and Deamination"}], "figures": [{"path": "ch29/metabolism", "title": "Metabolism, computed"}]}, {"n": 30, "title": "Orbitals and Organic Chemistry: Pericyclic Reactions", "short": "Pericyclic reactions", "pages": [{"path": "ch30/learn-30-orbitals", "sections": "30.1–30.4", "title": "Molecular Orbitals and Electrocyclic Reactions"}, {"path": "ch30/learn-30-cycloadditions", "sections": "30.5–30.6", "title": "Cycloaddition Reactions"}, {"path": "ch30/learn-30-sigmatropic", "sections": "30.7–30.9", "title": "Sigmatropic Rearrangements and the Rules"}], "figures": [{"path": "ch30/pericyclic", "title": "Pericyclic reactions, computed"}]}, {"n": 31, "title": "Synthetic Polymers", "short": "Synthetic polymers", "pages": [{"path": "ch31/learn-31-chain", "sections": "31.1–31.3", "title": "Chain-Growth Polymers, Tacticity and Copolymers"}, {"path": "ch31/learn-31-step", "sections": "31.4–31.6", "title": "Step-Growth Polymers and Olefin Metathesis"}, {"path": "ch31/learn-31-properties", "sections": "31.7", "title": "Polymer Structure, Properties and Degradable Polymers"}], "figures": [{"path": "ch31/polymers", "title": "Polymers, computed"}]}]};
+var HERE = "ch04/learn-4-7";
+/* Book shell, added to every page by tools/build.py (BOOK and HERE are set there).
+   Adapted section pages get a navigation bar at the top and bottom: Contents,
+   Previous and Next. A figure opened by itself gets a link back to the Contents;
+   a figure shown inside another page gets nothing visible, and its own title is
+   announced as a second-level heading so the embedding page keeps one h1. */
+(function () {
+  "use strict";
+  var ROOT = "../../";
+  var pages = [], figs = [];
+  BOOK.chapters.forEach(function (c) {
+    c.pages.forEach(function (p) { pages.push({ path: p.path, label: p.sections + " " + p.title, ch: c.n }); });
+    c.figures.forEach(function (f) { figs.push({ path: f.path, label: f.title, ch: c.n }); });
+  });
+  var embedded = window.parent !== window;
+  try {
+    var seen = JSON.parse(localStorage.getItem("ly-visited") || "[]");
+    if (seen.indexOf(HERE) < 0) { seen.push(HERE); localStorage.setItem("ly-visited", JSON.stringify(seen)); }
+    localStorage.setItem("ly-last", HERE);
+  } catch (e) {}
+
+  var css = ".bk-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:13.5px;padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line,#ddd)}" +
+    ".bk-nav.bottom{border-bottom:0;border-top:1px solid var(--line,#ddd);margin:18px 0 6px;padding-top:12px}" +
+    ".bk-nav a{color:var(--accent,#0f766e);text-decoration:none}.bk-nav a:hover,.bk-nav a:focus-visible{text-decoration:underline}" +
+    ".bk-nav .bk-home{font-weight:600}.bk-nav .bk-step{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 16px}" +
+    ".bk-nav .bk-off{color:var(--muted,#777)}" +
+    "@media (max-width:640px){.bk-nav .bk-step{margin-left:0;width:100%;justify-content:space-between}}";
+  function addStyle() { var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); }
+  function link(href, text, cls) { var a = document.createElement("a"); a.href = href; a.textContent = text; if (cls) a.className = cls; return a; }
+
+  var i = -1;
+  pages.forEach(function (p, k) { if (p.path === HERE) i = k; });
+
+  if (i >= 0) {
+    addStyle();
+    var prev = pages[i - 1], next = pages[i + 1];
+    var make = function (bottom) {
+      var nav = document.createElement("nav");
+      nav.className = "bk-nav" + (bottom ? " bottom" : "");
+      nav.setAttribute("aria-label", bottom ? "Book, end of page" : "Book");
+      nav.appendChild(link(ROOT, "☰ Contents", "bk-home"));
+      var step = document.createElement("span"); step.className = "bk-step";
+      if (prev) { var a = link(ROOT + prev.path + "/", "← " + prev.label); a.rel = "prev"; step.appendChild(a); }
+      else { var s1 = document.createElement("span"); s1.className = "bk-off"; s1.textContent = "First section"; step.appendChild(s1); }
+      if (next) { var b = link(ROOT + next.path + "/", next.label + " →"); b.rel = "next"; step.appendChild(b); }
+      else { var s2 = document.createElement("span"); s2.className = "bk-off"; s2.textContent = "Last section so far"; step.appendChild(s2); }
+      nav.appendChild(step);
+      return nav;
+    };
+    var main = document.querySelector("main") || document.body;
+    main.insertBefore(make(false), main.firstChild);
+    var foot = main.querySelector("footer.ly-credit");
+    if (foot) main.insertBefore(make(true), foot); else main.appendChild(make(true));
+  } else if (!embedded) {
+    addStyle();
+    var bar = document.createElement("nav");
+    bar.className = "bk-nav"; bar.setAttribute("aria-label", "Book");
+    bar.appendChild(link(ROOT, "☰ Contents: all figures and section pages", "bk-home"));
+    document.body.insertBefore(bar, document.body.firstChild);
+  } else {
+    var h = document.querySelector("h1");
+    if (h) { h.setAttribute("role", "heading"); h.setAttribute("aria-level", "2"); }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Chapter 4, cyclohexane, twist-boat: B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      1.528570     0.000700     0.000280
+  C      0.666230    -1.227810     0.382030
+  C     -0.665120    -1.228190    -0.382330
+  C     -1.528580    -0.000760     0.000330
+  C     -0.666250     1.227850     0.381950
+  C      0.665140     1.228210    -0.382260
+  H      2.187090     0.256000     0.840380
+  H      2.188060    -0.253690    -0.839290
+  H      1.223020    -2.153630     0.192980
+  H      0.454610    -1.214380     1.460260
+  H     -1.221030    -2.154630    -0.193700
+  H     -0.453710    -1.213950    -1.460550
+  H     -2.188220     0.253620    -0.839160
+  H     -2.186960    -0.256090     0.840570
+  H     -1.223110     2.153580     0.192720
+  H     -0.454700     1.214590     1.460190
+  H      0.453910     1.214260    -1.460520
+  H      1.221100     2.154600    -0.193420
+*
+
+$new_job
+! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 twistboat.xyz
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 twistboat.xyz

@@ -1,0 +1,417 @@
+{
+ "title": "Conformations of Cycloalkanes and the Cyclohexane Chair",
+ "section": "4.4–4.6",
+ "chapter": "Chapter 4",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/4-4-conformations-of-cycloalkanes",
+ "figureUrl": "../rings/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Small rings",
+   "title": "Cyclopropane, cyclobutane and cyclopentane",
+   "text": {
+    "book": "<p><b>Cyclopropane</b> is the most strained ring, mainly from the angle strain of its 60° C–C–C angles, plus torsional strain from its eclipsed neighboring C–H bonds. The hybrid-orbital model explains the distortion with <i>bent bonds</i>: in an unstrained alkane, the overlapping orbitals point directly at each other; in cyclopropane they can't, and overlap at a slight angle. So cyclopropane's bonds are weaker and more reactive: 255 kJ/mol (61 kcal/mol) for a C–C bond in cyclopropane versus 370 kJ/mol (88 kcal/mol) in propane.</p><p><b>Cyclobutane</b> has less angle strain but more torsional strain, from its larger number of ring hydrogens; total strain is nearly the same, 110 kJ/mol (26.4 kcal/mol) versus 115 kJ/mol (27.5 kcal/mol) for cyclopropane. It isn't quite flat: one carbon lies about 25° above the plane of the other three, which increases angle strain slightly but decreases torsional strain. <b>Cyclopentane</b>, predicted by Baeyer to be nearly strain-free, actually has 26 kJ/mol (6.2 kcal/mol) of strain. A planar ring would have practically no angle strain but large torsional strain, so it puckers: four carbons lie in about the same plane and the fifth bends out of it, leaving most hydrogens nearly staggered.</p>",
+    "plain": "<p><b>Cyclopropane:</b> 60° angles, eclipsed H's, <b>bent bonds</b> (255 vs 370 kJ/mol). Strain 115 kJ/mol.</p><p><b>Cyclobutane:</b> bent about 25°; 110 kJ/mol.</p><p><b>Cyclopentane:</b> envelope (one carbon out of plane); 26 kJ/mol.</p>"
+   },
+   "examples": {
+    "sports": "A bent bond is like two players passing at an angle instead of straight on: the ball still gets there, but with less control.",
+    "music": "Cyclobutane's pucker is a compromise, like a chord voiced to avoid clashes at the cost of a slightly awkward stretch.",
+    "food": "Cyclopropane rings are in the chrysanthemum's natural insecticides, pyrethrins.",
+    "gaming": "Cyclopentane balances two debuffs: flatten it and torsion goes up; pucker it and angle strain rises.",
+    "health": "Cyclopropane was once used as a general anesthetic.",
+    "racing": "Strained rings release extra energy on burning: cyclopropane releases about 115 kJ/mol more than an unstrained ring would."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "small"
+    },
+    {
+     "type": "bars",
+     "id": "bde"
+    },
+    {
+     "type": "figure",
+     "view": "bent",
+     "caption": "Computed: a C–C bond orbital of cyclopropane bows outward from the line between the carbons: a bent bond. Propane's is centered on the line."
+    }
+   ],
+   "check": {
+    "q": "Why are cyclopropane's C–C bonds weaker than propane's?",
+    "options": [
+     {
+      "t": "its orbitals overlap at an angle (bent bonds)",
+      "ok": true,
+      "fb": "Right. Section 4.4."
+     },
+     {
+      "t": "they are longer double bonds",
+      "ok": false,
+      "fb": "Not quite. They're single bonds."
+     },
+     {
+      "t": "cyclopropane has fewer electrons",
+      "ok": false,
+      "fb": "Not quite. Each C–C bond still has two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Chair",
+   "title": "Conformations of cyclohexane",
+   "text": {
+    "book": "<p>Substituted cyclohexanes are the most common cycloalkanes, in steroids, many drugs and flavorings such as menthol. Cyclohexane adopts a strain-free <b>chair conformation</b>, like a lounge chair with back, seat and footrest. It has neither angle strain nor torsional strain: all C–C–C angles are 111.5°, close to the tetrahedral value, and all neighboring C–H bonds are staggered.</p><p>Draw a chair in three steps: two parallel lines slanted downward and slightly offset (four carbons in a plane); the top carbon above and to the right, connected; the bottom carbon below and to the left, connected, its bonds parallel to those of the top carbon. The lower bond is in front, drawn heavy. Cyclohexane can also take a <b>twist-boat conformation</b>, nearly free of angle strain but with steric and torsional strain, about 23 kJ/mol (5.5 kcal/mol) above the chair, so molecules adopt it only rarely.</p>",
+    "plain": "<p><b>Chair:</b> angles 111.5°, everything staggered: strain-free.</p><p><b>Drawing:</b> two parallel lines, top carbon up-right, bottom carbon down-left.</p><p><b>Twist-boat:</b> 23 kJ/mol higher; rare.</p>"
+   },
+   "examples": {
+    "sports": "The chair is like a well-balanced stance: every joint (bond) relaxed, no strain anywhere.",
+    "music": "The chair's alternating up-down carbons are like a zigzag melody, up a step, down a step.",
+    "food": "Glucose and the other sugars you eat are built on chair-shaped rings.",
+    "gaming": "The chair is the optimal build: zero angle and torsional strain.",
+    "health": "Steroid hormones like testosterone are rigid stacks of chair-shaped rings.",
+    "racing": "The twist-boat is like a car pulled out of its optimal racing line: still moving, but at a cost of 23 kJ/mol."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "rings",
+     "caption": "Computed: cyclopropane, puckered cyclobutane, the cyclopentane envelope, the cyclohexane chair and the twist-boat, with their angles and puckering."
+    }
+   ],
+   "check": {
+    "q": "Why is chair cyclohexane free of torsional strain?",
+    "options": [
+     {
+      "t": "all neighboring C–H bonds are staggered",
+      "ok": true,
+      "fb": "Right. Section 4.5."
+     },
+     {
+      "t": "its angles are 120°",
+      "ok": false,
+      "fb": "Not quite. They're 111.5°."
+     },
+     {
+      "t": "it is flat",
+      "ok": false,
+      "fb": "Not quite. It's puckered."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Axial, equatorial",
+   "title": "Axial and equatorial bonds in cyclohexane",
+   "text": {
+    "book": "<p>The chair has two kinds of positions for substituents: six <b>axial</b> positions, parallel to the ring axis, and six <b>equatorial</b> positions, in the rough plane of the ring around its equator. Each carbon has one of each, and each face has three axial and three equatorial positions alternating: if the top face has axial hydrogens on C1, C3 and C5, it has equatorial hydrogens on C2, C4 and C6, and the reverse on the bottom. Cis and trans don't depend on axial or equatorial: two hydrogens on the same face are always cis, on opposite faces always trans. The chair's conformation also governs simple carbohydrates such as glucose (Section 25.5) and the reactions of many substituted cyclohexanes (Section 11.9).</p><p>Yet there's only one methylcyclohexane, one bromocyclohexane, one cyclohexanol, because chair conformations interconvert in a <b>ring-flip</b>: keep the middle four carbons in place and fold the two end carbons in opposite directions, and every axial position becomes equatorial and every equatorial axial. Axial bromocyclohexane becomes equatorial bromocyclohexane. The barrier is only about 45 kJ/mol (10.8 kcal/mol), so the flip is rapid at room temperature.</p>",
+    "plain": "<p><b>Axial:</b> up/down, parallel to the axis (6). <b>Equatorial:</b> around the equator (6). One of each per carbon, alternating.</p><p><b>Ring flip:</b> axial ⇄ equatorial; barrier about 45 kJ/mol, fast at room temperature.</p>"
+   },
+   "examples": {
+    "sports": "A ring flip is like a team switching ends at halftime: everyone's position changes, but the team is the same.",
+    "music": "Axial and equatorial alternate like strong and weak beats in a bar.",
+    "food": "In glucose every –OH can sit equatorial; that's part of why it's so common in nature.",
+    "gaming": "The ring flip is a stance swap: axial gear becomes equatorial and vice versa.",
+    "health": "Drug molecules often need a substituent equatorial to fit their target.",
+    "racing": "The ring flips about 10⁵ times a second at room temperature, faster than any pit stop."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "chair"
+    },
+    {
+     "type": "figure",
+     "view": "flip",
+     "url": "../../ch13/ring-flip/index.html",
+     "title": "The cyclohexane ring flip, computed (Chapter 13 figure)",
+     "caption": "Computed: the ring flip from chair over the half-chair barrier to the twist-boat."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "chairs"
+     ],
+     "title": "Practice: ring conformations"
+    }
+   ],
+   "check": {
+    "q": "After a ring flip, an axial substituent becomes:",
+    "options": [
+     {
+      "t": "equatorial, on the same face",
+      "ok": true,
+      "fb": "Right. Section 4.6."
+     },
+     {
+      "t": "axial on the other face",
+      "ok": false,
+      "fb": "Not quite. Faces don't change in a flip."
+     },
+     {
+      "t": "detached",
+      "ok": false,
+      "fb": "Not quite. No bonds break."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Cyclopropane's total strain is:",
+   "options": [
+    "115 kJ/mol",
+    "110 kJ/mol",
+    "26 kJ/mol",
+    "0"
+   ],
+   "a": 0,
+   "why": "Section 4.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Cyclobutane has more ___ strain than cyclopropane:",
+   "options": [
+    "torsional",
+    "angle",
+    "no",
+    "steric only"
+   ],
+   "a": 0,
+   "why": "Section 4.4.",
+   "part": "p1"
+  },
+  {
+   "q": "In cyclopentane's conformation:",
+   "options": [
+    "four carbons are nearly coplanar, one is out",
+    "all five are coplanar",
+    "it's a chair",
+    "it's linear"
+   ],
+   "a": 0,
+   "why": "Section 4.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Menthol has how many substituents on its ring?",
+   "options": [
+    "3",
+    "1",
+    "2",
+    "6"
+   ],
+   "a": 0,
+   "why": "Section 4.5.",
+   "part": "p2"
+  },
+  {
+   "q": "In a chair drawing, the front bond is the:",
+   "options": [
+    "lower one",
+    "upper one",
+    "vertical one",
+    "none"
+   ],
+   "a": 0,
+   "why": "Section 4.5.",
+   "part": "p2"
+  },
+  {
+   "q": "The twist-boat has:",
+   "options": [
+    "steric and torsional strain",
+    "no strain",
+    "angle strain only",
+    "π bonds"
+   ],
+   "a": 0,
+   "why": "Section 4.5.",
+   "part": "p2"
+  },
+  {
+   "q": "Each carbon in a chair has:",
+   "options": [
+    "one axial and one equatorial position",
+    "two axial",
+    "two equatorial",
+    "no hydrogens"
+   ],
+   "a": 0,
+   "why": "Section 4.6.",
+   "part": "p3"
+  },
+  {
+   "q": "If the top face has axial H's on C1, C3, C5, then C2, C4, C6 on top are:",
+   "options": [
+    "equatorial",
+    "axial",
+    "missing",
+    "cis only"
+   ],
+   "a": 0,
+   "why": "Section 4.6.",
+   "part": "p3"
+  },
+  {
+   "q": "Why is there only one bromocyclohexane?",
+   "options": [
+    "rapid ring flips interconvert axial and equatorial",
+    "Br is always equatorial",
+    "Br is always axial",
+    "the ring is flat"
+   ],
+   "a": 0,
+   "why": "Section 4.6.",
+   "part": "p3"
+  },
+  {
+   "q": "The ring-flip barrier in kcal/mol is about:",
+   "options": [
+    "10.8",
+    "45",
+    "1.8",
+    "5.5"
+   ],
+   "a": 0,
+   "why": "Section 4.6.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Cyclopropane",
+   "body": "60° angles, {{bent}} bonds.",
+   "say": "255 vs 370 kJ/mol."
+  },
+  {
+   "title": "Cyclobutane",
+   "body": "Bent about {{25}}°.",
+   "say": "110 kJ/mol strain."
+  },
+  {
+   "title": "Cyclopentane",
+   "body": "Envelope: one carbon {{out}} of plane.",
+   "say": "26 kJ/mol."
+  },
+  {
+   "title": "Chair",
+   "body": "111.5° angles, all {{staggered}}.",
+   "say": "Strain-free."
+  },
+  {
+   "title": "Axial/equatorial",
+   "body": "6 axial, 6 {{equatorial}}.",
+   "say": "Alternating."
+  },
+  {
+   "title": "Ring flip",
+   "body": "Axial ⇄ {{equatorial}}.",
+   "say": "About 45 kJ/mol."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "What exactly is a bent bond?"
+  },
+  {
+   "who": "T",
+   "text": "In cyclopropane the carbons are 60° apart around the ring, but their sp³-like orbitals can't bend that far. So they overlap off the straight line between the nuclei, bowing outward. The live figure computes the bond orbital and you can see the bow."
+  },
+  {
+   "who": "S",
+   "text": "How do I tell axial from equatorial in a drawing?"
+  },
+  {
+   "who": "T",
+   "text": "Axial bonds are straight up or down, parallel to each other. Equatorial bonds point outward, each parallel to the ring bonds one carbon away. Draw all six axials first, then the equatorials."
+  },
+  {
+   "who": "S",
+   "text": "Does a ring flip change cis to trans?"
+  },
+  {
+   "who": "T",
+   "text": "Never. A flip swaps axial and equatorial but keeps every substituent on its own face. Cis stays cis."
+  }
+ ],
+ "mindmap": {
+  "label": "Ring conformations",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Small rings",
+    "part": "p1",
+    "children": [
+     {
+      "label": "bent bonds",
+      "part": "p1"
+     },
+     {
+      "label": "puckering",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Chair",
+    "part": "p2",
+    "children": [
+     {
+      "label": "strain-free",
+      "part": "p2"
+     },
+     {
+      "label": "twist-boat",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Axial, equatorial",
+    "part": "p3",
+    "children": [
+     {
+      "label": "ring flip",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

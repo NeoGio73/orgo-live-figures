@@ -1,0 +1,43 @@
+# Chapter 4, cis-1,2-dimethylcyclohexane, ax,eq: B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      0.886826    -1.695009    -0.468484
+  C      0.420708    -0.776922     0.660837
+  C     -1.074358    -0.959134     0.950207
+  C     -1.951734    -0.406421    -0.168852
+  C     -1.649900     1.070293    -0.398535
+  C     -0.170727     1.271222    -0.711732
+  C      0.708546     0.714330     0.409481
+  C      2.184430     0.984798     0.125364
+  H      0.585060    -2.719263    -0.256949
+  H      0.460238    -1.407400    -1.424731
+  H      1.970009    -1.676607    -0.556769
+  H      0.971196    -1.071768     1.563571
+  H     -1.291124    -2.019121     1.101790
+  H     -1.319454    -0.436138     1.878630
+  H     -3.003943    -0.533819     0.096040
+  H     -1.774627    -0.964186    -1.089790
+  H     -2.260124     1.454369    -1.219284
+  H     -1.907970     1.634854     0.501292
+  H      0.074722     0.779131    -1.654579
+  H      0.037662     2.336716    -0.835524
+  H      0.443439     1.245817     1.332434
+  H      2.475156     0.585523    -0.843144
+  H      2.811742     0.532287     0.890800
+  H      2.374225     2.056449     0.117925
+*
+
+$new_job
+! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 cis12_axeq.xyz
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 cis12_axeq.xyz

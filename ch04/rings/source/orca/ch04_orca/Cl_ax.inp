@@ -1,0 +1,37 @@
+# Chapter 4, chlorocyclohexane, ax: B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      0.982598    -0.958943     0.567475
+  C     -0.460475    -1.364065     0.284022
+  C     -1.393484    -0.166421     0.440817
+  C     -0.968184     0.991845    -0.451438
+  C      0.490352     1.367941    -0.228267
+  C      1.408573     0.158254    -0.379810
+  Cl    -1.218869     0.548654    -2.173591
+  H      1.069990    -0.615379     1.601398
+  H      1.640665    -1.820868     0.443701
+  H     -0.535573    -1.746218    -0.735470
+  H     -0.770553    -2.158092     0.965750
+  H     -2.419564    -0.455646     0.206114
+  H     -1.369489     0.184207     1.476147
+  H     -1.615477     1.858175    -0.287228
+  H      0.781137     2.151288    -0.930682
+  H      0.579326     1.771494     0.783984
+  H      2.438432     0.455589    -0.173989
+  H      1.360592    -0.201814    -1.408933
+*
+
+$new_job
+! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 Cl_ax.xyz
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 Cl_ax.xyz

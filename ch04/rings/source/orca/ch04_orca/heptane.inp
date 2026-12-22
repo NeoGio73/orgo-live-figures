@@ -1,0 +1,42 @@
+# Chapter 4, heptane (all anti): B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C     -3.578397     0.618543     0.012442
+  C     -2.164344     0.725870     0.570246
+  C     -1.187563    -0.180103    -0.175920
+  C      0.230689    -0.075947     0.379514
+  C      1.208948    -0.981051    -0.365195
+  C      2.626761    -0.875383     0.191848
+  C      3.599477    -1.780398    -0.554464
+  H     -3.943984    -0.402657     0.094878
+  H     -4.256081     1.271068     0.557794
+  H     -3.596652     0.904084    -1.037050
+  H     -2.170403     0.454640     1.628438
+  H     -1.823163     1.761039     0.496808
+  H     -1.529043    -1.215401    -0.102693
+  H     -1.181794     0.091027    -1.234347
+  H      0.571137     0.959866     0.306900
+  H      0.223973    -0.346241     1.438278
+  H      0.869710    -2.017097    -0.292143
+  H      1.216958    -0.710671    -1.423798
+  H      2.966126     0.160393     0.118555
+  H      2.618887    -1.146009     1.250183
+  H      4.601384    -1.689216    -0.141764
+  H      3.288989    -2.820013    -0.476383
+  H      3.636321    -1.513268    -1.608307
+*
+
+$new_job
+! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 heptane.xyz
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 heptane.xyz

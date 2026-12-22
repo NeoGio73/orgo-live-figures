@@ -1,0 +1,34 @@
+# Chapter 4, cyclopentane: B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      1.276610     0.156686    -0.091442
+  C      0.489960    -1.153341    -0.276006
+  C     -0.910897    -0.856519     0.258872
+  C     -1.117277     0.607587    -0.113593
+  C      0.231810     1.241929     0.224303
+  H      1.996400     0.069544     0.721984
+  H      1.832718     0.400427    -0.996255
+  H      0.428906    -1.406883    -1.335235
+  H      0.958386    -1.989338     0.241660
+  H     -0.930667    -0.966938     1.344417
+  H     -1.667525    -1.513171    -0.168706
+  H     -1.315273     0.691278    -1.183538
+  H     -1.941905     1.070161     0.427254
+  H      0.260910     1.491557     1.285819
+  H      0.407844     2.157021    -0.339533
+*
+
+$new_job
+! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 ring5.xyz
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 ring5.xyz

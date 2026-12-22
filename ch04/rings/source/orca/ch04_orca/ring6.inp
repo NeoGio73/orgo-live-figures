@@ -1,0 +1,37 @@
+# Chapter 4, cyclohexane: B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      0.057319    -1.288321     0.700184
+  C     -1.208282    -0.832447    -0.020042
+  C     -1.294088     0.690935    -0.035487
+  C     -0.057319     1.288321    -0.700184
+  C      1.208282     0.832447     0.020042
+  C      1.294088    -0.690935     0.035487
+  H      0.015879    -0.964733     1.743008
+  H      0.119197    -2.378830     0.690762
+  H     -2.088782    -1.250331     0.473131
+  H     -1.192740    -1.203755    -1.047562
+  H     -1.365937     1.059058     0.990784
+  H     -2.193396     1.008169    -0.568154
+  H     -0.015879     0.964733    -1.743008
+  H     -0.119197     2.378830    -0.690762
+  H      2.088782     1.250331    -0.473131
+  H      1.192740     1.203755     1.047562
+  H      2.193396    -1.008169     0.568154
+  H      1.365937    -1.059058    -0.990784
+*
+
+$new_job
+! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 ring6.xyz
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 ring6.xyz

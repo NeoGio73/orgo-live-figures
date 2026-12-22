@@ -1,0 +1,408 @@
+{
+ "title": "Cycloalkanes: Names, Cis–Trans Isomers and Ring Strain",
+ "section": "4.1–4.3",
+ "chapter": "Chapter 4",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/4-1-naming-cycloalkanes",
+ "figureUrl": "../rings/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Naming",
+   "title": "Naming cycloalkanes",
+   "text": {
+    "book": "<p>Most organic compounds contain rings of carbon atoms: chrysanthemic acid (insecticidal esters in chrysanthemum flowers) has a cyclopropane ring, prostaglandins a cyclopentane ring, and steroids such as cortisone three cyclohexane rings and one cyclopentane ring fused together. Saturated cyclic hydrocarbons are <b>cycloalkanes</b>, or <b>alicyclic</b> compounds (<b>ali</b>phatic <b>cyclic</b>), with the general formula (CH<sub>2</sub>)<sub>n</sub>, or C<sub>n</sub>H<sub>2n</sub>, drawn as polygons.</p><p>Naming takes two steps. <b>Step 1. Find the parent.</b> If the ring has at least as many carbons as the largest substituent, the compound is an alkyl-substituted cycloalkane (methylcyclopentane); if the substituent has more, a cycloalkyl-substituted alkane (1-cyclopropylbutane). <b>Step 2. Number the substituents and write the name.</b> Choose a point of attachment as C1 and number so the <i>second</i> substituent has as low a number as possible (1,3-dimethylcyclohexane, not 1,5), then the third or fourth if still tied. (a) When different alkyl groups could take the same numbers, number them in alphabetical order, ignoring di- and tri-: 1-ethyl-2-methylcyclopentane. (b) Halogens are treated just like alkyl groups: 1-bromo-2-methylcyclobutane.</p>",
+    "plain": "<p><b>Cycloalkanes:</b> CₙH₂ₙ rings, drawn as polygons.</p><p><b>Parent:</b> ring vs biggest substituent; more carbons wins.</p><p><b>Numbers:</b> lowest for the second substituent; ties go alphabetical; halogens count like alkyls.</p>"
+   },
+   "examples": {
+    "sports": "Naming a ring is like numbering seats at a round table: start anywhere, but pick the start that keeps the important guests closest.",
+    "music": "A ring is a round of music: it loops back to where it started, so you pick a start note to number from.",
+    "food": "Menthol in mint and the flavor compounds of many spices are built on cyclohexane rings.",
+    "gaming": "Ring nomenclature is a loop with an optimization rule: lowest numbers win.",
+    "health": "Steroid drugs, prostaglandins and most pharmaceuticals contain rings.",
+    "racing": "Cyclohexane and methylcyclohexane are part of the 10% cyclic alkanes in gasoline."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "naming"
+    }
+   ],
+   "check": {
+    "q": "A cyclopropane ring with a butyl group is named:",
+    "options": [
+     {
+      "t": "1-cyclopropylbutane",
+      "ok": true,
+      "fb": "Right. The four-carbon chain has more carbons than the ring."
+     },
+     {
+      "t": "butylcyclopropane",
+      "ok": false,
+      "fb": "Not quite. The ring has fewer carbons than the substituent."
+     },
+     {
+      "t": "1-butylcyclopropane",
+      "ok": false,
+      "fb": "Not quite. Same problem: the chain is the parent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Cis–trans",
+   "title": "Cis–trans isomerism in cycloalkanes",
+   "text": {
+    "book": "<p>Cycloalkanes are nonpolar and fairly inert like open-chain alkanes, but they are less flexible. Cyclopropane must be a rigid, planar molecule, because three points define a plane; no bond can rotate without breaking the ring. Larger rings have more freedom, and very large rings (C<sub>25</sub> and up) are so floppy they're nearly indistinguishable from open chains, but the common sizes (C<sub>3</sub>–C<sub>7</sub>) are severely restricted.</p><p>Because a ring has a \"top\" and a \"bottom\" face, substituted cycloalkanes can be isomers: there are two 1,2-dimethylcyclopropanes, with the methyls on the same face or on opposite faces. Both are stable, and neither can become the other without breaking and re-forming bonds. Compounds with atoms connected in the same order but differing in three-dimensional orientation are <b>stereoisomers</b>; these are <b>cis–trans isomers</b>, from the Latin <i>cis</i>, \"on the same side,\" and <i>trans</i>, \"across.\" In drawings with the ring in the plane of the page, two wedges or two dashes mean cis, a wedge and a dash trans: <i>trans</i>-1,3-dimethylcyclopentane, <i>cis</i>-1,2-dichlorocyclohexane.</p>",
+    "plain": "<p>Rings can't rotate freely, and they have two faces.</p><p><b>Cis:</b> same face. <b>Trans:</b> opposite faces. Same connections, different 3D shape: <b>stereoisomers</b>.</p><p>Both wedges (or both dashes) = cis; one of each = trans.</p>"
+   },
+   "examples": {
+    "sports": "Cis and trans are like two players on the same side of the net or on opposite sides: same game, different positions.",
+    "music": "Two notes on the same staff line versus opposite ends: same notes, different arrangement.",
+    "food": "Cis and trans isomers in fats (Chapter 27) differ in shape, and that changes how they pack.",
+    "gaming": "Stereoisomers are skins of the same character: same parts, different 3D layout, different stats.",
+    "health": "Many drugs come in cis and trans forms with different effects.",
+    "racing": "A cis–trans pair is like two identical cars in mirrored pit boxes: neither can become the other without being rebuilt."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "cistrans"
+    }
+   ],
+   "check": {
+    "q": "cis-1,2-Dimethylcyclopropane has its methyl groups:",
+    "options": [
+     {
+      "t": "on the same face of the ring",
+      "ok": true,
+      "fb": "Right. Section 4.2."
+     },
+     {
+      "t": "on opposite faces",
+      "ok": false,
+      "fb": "Not quite. That's trans."
+     },
+     {
+      "t": "on the same carbon",
+      "ok": false,
+      "fb": "Not quite. That would be 1,1-dimethyl."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Ring strain",
+   "title": "Stability of cycloalkanes: ring strain",
+   "text": {
+    "book": "<p>In 1885 Adolf von Baeyer suggested that small and large rings are unstable because of <b>angle strain</b>, the strain when bond angles deviate from the ideal 109°. A flat cyclopropane would have 60° angles, cyclobutane 90°, a regular pentagon 108°, and larger rings angles greater than 109°.</p><p>To measure strain, chemists compare a cycloalkane's <i>heat of combustion</i> per CH<sub>2</sub> unit with that of a strain-free acyclic alkane and multiply the difference by the number of CH<sub>2</sub> units: (CH<sub>2</sub>)<sub>n</sub> + 3n/2 O<sub>2</sub> → n CO<sub>2</sub> + n H<sub>2</sub>O + heat. The results (Figure 4.4) show Baeyer only partly right: cyclopropane and cyclobutane are strained, but cyclopentane is more strained than predicted and cyclohexane is strain-free. Medium rings have modest strain, and rings of 14 or more carbons are strain-free. Baeyer assumed all rings are flat; in fact most pucker, so bond angles stay nearly tetrahedral. Angle strain matters only for three- and four-membered rings; for most sizes, especially C<sub>7</sub>–C<sub>11</sub>, <b>torsional strain</b> from eclipsing and <b>steric strain</b> from nonbonded atoms too close together are more important.</p>",
+    "plain": "<p><b>Measured</b> from heats of combustion per CH₂.</p><p><b>Results:</b> C₃ 115, C₄ 110, C₅ 26 kJ/mol, C₆ 0; big rings 0.</p><p><b>Three strains:</b> angle (C₃, C₄), torsional (eclipsing), steric (crowding). Baeyer was wrong because rings aren't flat.</p>"
+   },
+   "examples": {
+    "sports": "Ring strain is like a bent hockey stick: the more you force it from its natural shape, the more energy it stores.",
+    "music": "A tightened guitar string stores energy; a strained ring stores energy in its bent bonds.",
+    "food": "Burning food in a calorimeter measures its energy, the same way heats of combustion measure ring strain.",
+    "gaming": "Strain is stored energy: small rings carry it like a charged-up attack, released when they open.",
+    "health": "Strained three-membered rings (epoxides, Chapter 18) react readily in the body.",
+    "racing": "Like a car's suspension compressed in a corner: stored energy that makes the system less stable."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "strain"
+    },
+    {
+     "type": "steps",
+     "id": "strain"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rings"
+     ],
+     "title": "Practice: naming, cis–trans and ring strain"
+    }
+   ],
+   "check": {
+    "q": "Why is cyclohexane strain-free when Baeyer predicted otherwise?",
+    "options": [
+     {
+      "t": "it puckers into a chair, keeping its angles near tetrahedral",
+      "ok": true,
+      "fb": "Right. Section 4.3."
+     },
+     {
+      "t": "its flat hexagon has 109° angles",
+      "ok": false,
+      "fb": "Not quite. A flat hexagon has 120° angles."
+     },
+     {
+      "t": "it has no hydrogens",
+      "ok": false,
+      "fb": "Not quite. It has twelve."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Alicyclic means:",
+   "options": [
+    "aliphatic cyclic",
+    "aromatic",
+    "branched",
+    "unsaturated"
+   ],
+   "a": 0,
+   "why": "Section 4.1.",
+   "part": "p1"
+  },
+  {
+   "q": "The correct name has the ___ substituent numbered as low as possible:",
+   "options": [
+    "second",
+    "largest",
+    "last",
+    "first alphabetically only"
+   ],
+   "a": 0,
+   "why": "Step 2.",
+   "part": "p1"
+  },
+  {
+   "q": "Halogens in cycloalkane names are treated:",
+   "options": [
+    "like alkyl groups",
+    "as the parent",
+    "last",
+    "first always"
+   ],
+   "a": 0,
+   "why": "Section 4.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Rings of 25+ carbons are:",
+   "options": [
+    "nearly as floppy as chains",
+    "rigid",
+    "flat",
+    "highly strained"
+   ],
+   "a": 0,
+   "why": "Section 4.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Trans means:",
+   "options": [
+    "across, on opposite faces",
+    "same face",
+    "adjacent",
+    "axial"
+   ],
+   "a": 0,
+   "why": "Section 4.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Stereoisomers have:",
+   "options": [
+    "the same connections but different 3D arrangement",
+    "different connections",
+    "different formulas",
+    "different functional groups"
+   ],
+   "a": 0,
+   "why": "Section 4.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Strain is measured experimentally from:",
+   "options": [
+    "heats of combustion",
+    "boiling points",
+    "dipole moments",
+    "colors"
+   ],
+   "a": 0,
+   "why": "Section 4.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Which ring is more strained than Baeyer predicted?",
+   "options": [
+    "cyclopentane",
+    "cyclopropane",
+    "cyclohexane",
+    "cyclotetradecane"
+   ],
+   "a": 0,
+   "why": "Section 4.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Angle strain is important only for rings of:",
+   "options": [
+    "3 and 4 carbons",
+    "5 and 6",
+    "7 to 11",
+    "14 and up"
+   ],
+   "a": 0,
+   "why": "Section 4.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Steric strain comes from:",
+   "options": [
+    "nonbonded atoms too close",
+    "eclipsed bonds",
+    "squeezed angles",
+    "π bonds"
+   ],
+   "a": 0,
+   "why": "Section 4.3.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Cycloalkanes",
+   "body": "(CH₂)ₙ = {{CₙH₂ₙ}}.",
+   "say": "Drawn as polygons."
+  },
+  {
+   "title": "Naming",
+   "body": "Lowest number for the {{second}} substituent.",
+   "say": "Alphabetical ties."
+  },
+  {
+   "title": "Two faces",
+   "body": "Cis: same face. Trans: {{opposite}}.",
+   "say": "Stereoisomers."
+  },
+  {
+   "title": "Baeyer",
+   "body": "Flat rings → {{angle}} strain.",
+   "say": "Only partly right."
+  },
+  {
+   "title": "Measured",
+   "body": "C₃ 115, C₄ 110, C₅ 26, C₆ {{0}} kJ/mol.",
+   "say": "Heats of combustion."
+  },
+  {
+   "title": "Three strains",
+   "body": "Angle, torsional, {{steric}}.",
+   "say": "Rings pucker."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If cis and trans have the same atoms and connections, why aren't they the same compound?"
+  },
+  {
+   "who": "T",
+   "text": "Because the ring locks the substituents on their faces. Getting from cis to trans would mean breaking a bond and putting it back on the other face. They're different compounds with different properties."
+  },
+  {
+   "who": "S",
+   "text": "Why is cyclopentane strained if its angles are almost 109°?"
+  },
+  {
+   "who": "T",
+   "text": "Angle strain isn't the only kind. A flat cyclopentane would have every C–H eclipsed with its neighbor: torsional strain. It puckers to relieve that, at the cost of a little angle strain, and ends up with 26 kJ/mol."
+  },
+  {
+   "who": "S",
+   "text": "How does the live figure get strain without burning anything?"
+  },
+  {
+   "who": "T",
+   "text": "It compares the computed energy of each ring with the same number of CH₂ units in a strain-free chain, the same comparison the heats of combustion make."
+  }
+ ],
+ "mindmap": {
+  "label": "Cycloalkanes",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Naming",
+    "part": "p1",
+    "children": [
+     {
+      "label": "parent: ring or chain",
+      "part": "p1"
+     },
+     {
+      "label": "lowest numbers",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Cis–trans",
+    "part": "p2",
+    "children": [
+     {
+      "label": "two faces",
+      "part": "p2"
+     },
+     {
+      "label": "stereoisomers",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Ring strain",
+    "part": "p3",
+    "children": [
+     {
+      "label": "angle, torsional, steric",
+      "part": "p3"
+     },
+     {
+      "label": "Baeyer",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

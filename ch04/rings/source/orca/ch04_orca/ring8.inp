@@ -1,0 +1,43 @@
+# Chapter 4, cyclooctane: B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      0.588685     1.569380    -0.341186
+  C      1.547601     0.730229     0.513586
+  C      1.799660    -0.685762    -0.011470
+  C      0.629303    -1.671719     0.037513
+  C     -0.525133    -1.343979    -0.918622
+  C     -1.746023    -0.693832    -0.258980
+  C     -1.468390     0.411144     0.758023
+  C     -0.834820     1.689556     0.213414
+  H      0.983773     2.585562    -0.422720
+  H      0.564184     1.168303    -1.353356
+  H      1.190631     0.686974     1.543334
+  H      2.518505     1.232057     0.539001
+  H      2.616178    -1.114602     0.577190
+  H      2.151595    -0.615573    -1.044447
+  H      1.033850    -2.651281    -0.230688
+  H      0.256614    -1.756088     1.059112
+  H     -0.155494    -0.714122    -1.726457
+  H     -0.872498    -2.269795    -1.385066
+  H     -2.395580    -0.300705    -1.045147
+  H     -2.306209    -1.475486     0.262669
+  H     -2.427618     0.689242     1.205183
+  H     -0.852167     0.015669     1.564697
+  H     -0.819380     2.413542     1.033484
+  H     -1.477264     2.101288    -0.569067
+*
+
+$new_job
+! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 ring8.xyz
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 ring8.xyz

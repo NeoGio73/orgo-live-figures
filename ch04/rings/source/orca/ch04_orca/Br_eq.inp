@@ -1,0 +1,37 @@
+# Chapter 4, bromocyclohexane, eq: B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      0.491808    -1.379815    -0.377067
+  C     -0.892826    -1.174682     0.231165
+  C     -1.423899     0.218398    -0.104905
+  C     -0.448627     1.265834     0.401079
+  C      0.927582     1.086305    -0.213832
+  C      1.456311    -0.307641     0.122346
+  Br    -1.134387     3.069506    -0.031640
+  H      0.421416    -1.325748    -1.465886
+  H      0.869378    -2.369953    -0.115423
+  H     -0.834060    -1.289102     1.316389
+  H     -1.585442    -1.928476    -0.147259
+  H     -1.533413     0.317294    -1.187844
+  H     -2.407171     0.366481     0.347204
+  H     -0.390358     1.244897     1.492144
+  H      0.858210     1.200017    -1.298631
+  H      1.612584     1.850130     0.160998
+  H      1.574347    -0.400184     1.204825
+  H      2.438549    -0.443263    -0.333661
+*
+
+$new_job
+! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 Br_eq.xyz
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 Br_eq.xyz

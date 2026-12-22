@@ -1,0 +1,462 @@
+{
+ "title": "Substituted Cyclohexanes and Polycyclic Molecules",
+ "section": "4.7–4.9",
+ "chapter": "Chapter 4",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/4-7-conformations-of-monosubstituted-cyclohexanes",
+ "figureUrl": "../rings/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Monosubstituted",
+   "title": "Conformations of monosubstituted cyclohexanes",
+   "text": {
+    "book": "<p>The two chairs of a monosubstituted cyclohexane aren't equally stable. In methylcyclohexane the equatorial conformation is more stable by 7.6 kJ/mol (1.8 kcal/mol), and the same holds for almost every substituent. The percentages follow from Δ<i>E</i> = −<i>RT</i> ln <i>K</i> (<i>R</i> = 8.315 J/(K·mol)): 7.6 kJ/mol means about 95% equatorial and 5% axial at any instant.</p><p>The difference comes from steric strain caused by <b>1,3-diaxial interactions</b>: an axial methyl on C1 is too close to the axial hydrogens three carbons away, on C3 and C5. It's the same interaction as gauche butane (3.8 kJ/mol): a four-carbon fragment of axial methylcyclohexane is a gauche butane, and there are two of them, 2 × 3.8 = 7.6 kJ/mol. Equatorial methylcyclohexane has none. The size of the strain depends on the substituent (Table 4.1), rising through CH<sub>3</sub> < CH<sub>2</sub>CH<sub>3</sub> < CH(CH<sub>3</sub>)<sub>2</sub> ≪ C(CH<sub>3</sub>)<sub>3</sub>. Table 4.1 gives each substituent's interaction with a single hydrogen, so the values must be doubled for a monosubstituted cyclohexane.</p>",
+    "plain": "<p><b>Equatorial is favored:</b> methylcyclohexane by 7.6 kJ/mol (95 : 5).</p><p><b>Why:</b> 1,3-diaxial interactions with the axial H's on C3 and C5, like two gauche butanes.</p><p><b>Table 4.1:</b> per H–Y interaction; double it. tert-Butyl is huge (11.4).</p>"
+   },
+   "examples": {
+    "sports": "An axial substituent is like a player boxed in by two defenders; equatorial is out in open space.",
+    "music": "Axial methyl crowds the axial hydrogens like an instrument placed too close to two others.",
+    "food": "Menthol's three substituents all sit equatorial in its favored chair, part of its distinctive shape.",
+    "gaming": "Table 4.1 is a penalty table: double the per-interaction cost for each axial substituent.",
+    "health": "Drug chemists use bulky tert-butyl groups to lock a ring in one chair.",
+    "racing": "95 : 5 is like a race where one strategy wins 19 times out of 20."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "mono"
+    },
+    {
+     "type": "bars",
+     "id": "diaxial"
+    }
+   ],
+   "check": {
+    "q": "Axial tert-butylcyclohexane has how much more strain than equatorial?",
+    "options": [
+     {
+      "t": "about 22.8 kJ/mol (2 × 11.4)",
+      "ok": true,
+      "fb": "Right. Table 4.1, doubled."
+     },
+     {
+      "t": "11.4 kJ/mol",
+      "ok": false,
+      "fb": "Not quite. That's one H–Y interaction; there are two."
+     },
+     {
+      "t": "7.6 kJ/mol",
+      "ok": false,
+      "fb": "Not quite. That's methyl."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Disubstituted",
+   "title": "Conformations of disubstituted cyclohexanes",
+   "text": {
+    "book": "<p>With two substituents, both chairs must be analyzed. In <i>cis</i>-1,2-dimethylcyclohexane, both chairs have one axial and one equatorial methyl: each has two CH<sub>3</sub>–H diaxial interactions plus a gauche interaction between the methyls, 3 × 3.8 = 11.4 kJ/mol (2.7 kcal/mol), so they're equal in energy. In <i>trans</i>-1,2-dimethylcyclohexane, one chair has both methyls equatorial, with only a gauche interaction (3.8 kJ/mol); the other has both axial, with four CH<sub>3</sub>–H diaxial interactions (15.2 kJ/mol). The diequatorial chair is favored by 15.2 − 3.8 = 11.4 kJ/mol, so the trans isomer exists almost entirely diequatorial.</p><p>This <b>conformational analysis</b> works for any substituted cyclohexane. Glucose has all its ring substituents equatorial, whereas mannose, a carbohydrate in seaweed, has one axial –OH and is more strained. Table 4.2 summarizes: 1,2-cis a,e; 1,2-trans a,a or e,e; 1,3-cis a,a or e,e; 1,3-trans a,e; 1,4-cis a,e; 1,4-trans a,a or e,e. In <i>cis</i>-1-<i>tert</i>-butyl-4-chlorocyclohexane, the chair with tert-butyl equatorial and Cl axial is favored: an axial tert-butyl costs 2 × 11.4 kJ/mol and an axial Cl 2 × 1.0, a difference of 20.8 kJ/mol (4.9 kcal/mol).</p>",
+    "plain": "<p><b>cis-1,2-dimethyl:</b> a,e either way, 11.4 kJ/mol each.</p><p><b>trans-1,2-dimethyl:</b> e,e (3.8) beats a,a (15.2) by 11.4.</p><p><b>Table 4.2</b> gives a/e patterns. <b>Big groups go equatorial:</b> cis-1-tert-butyl-4-chloro by 20.8 kJ/mol.</p>"
+   },
+   "examples": {
+    "sports": "Conformational analysis is like setting a lineup: put your biggest players where they have the most room.",
+    "music": "Two substituents are like two big instruments on a small stage: arrange them so they don't collide.",
+    "food": "Glucose, all equatorial, is the most common sugar on Earth; mannose, with one axial –OH, is rarer.",
+    "gaming": "Sum the penalties for each chair and pick the cheaper one.",
+    "health": "Glucose's all-equatorial chair is part of why your enzymes handle it so well.",
+    "racing": "Like choosing tire strategy: compute the cost of each option and take the lower."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "di"
+    }
+   ],
+   "check": {
+    "q": "trans-1,2-Dimethylcyclohexane exists mainly as:",
+    "options": [
+     {
+      "t": "the diequatorial chair",
+      "ok": true,
+      "fb": "Right. Section 4.8."
+     },
+     {
+      "t": "the diaxial chair",
+      "ok": false,
+      "fb": "Not quite. That has four CH₃–H diaxial interactions."
+     },
+     {
+      "t": "a 50:50 mix",
+      "ok": false,
+      "fb": "Not quite. The chairs differ by 11.4 kJ/mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Polycyclic",
+   "title": "Conformations of polycyclic molecules",
+   "text": {
+    "book": "<p>Two or more rings fused along a common bond make a <b>polycyclic molecule</b>, such as decalin: two cyclohexane rings sharing two <i>bridgehead</i> carbons (C1 and C6) and a common bond. In <i>cis</i>-decalin the bridgehead hydrogens are on the same side of the rings; in <i>trans</i>-decalin on opposite sides. The two can't interconvert by ring flips or rotations; they are cis–trans stereoisomers, like <i>cis</i>- and <i>trans</i>-1,2-dimethylcyclohexane.</p><p>Polycyclic compounds are common in nature. Steroids such as testosterone have three six-membered rings and one five-membered ring fused together, and the principles of cyclohexane conformational analysis apply to them equally well, often better. Norbornane, or bicyclo[2.2.1]heptane, is a <i>bicycloalkane</i>: two rings would have to be broken to make an acyclic structure. Its name says it has seven carbons, two rings and three bridges of 2, 2 and 1 carbons between the bridgehead carbons. It contains a conformationally locked boat cyclohexane, C1 and C4 joined by an extra CH<sub>2</sub>. Substituted norbornanes such as camphor are widespread in nature and were historically important in developing structural theories.</p>",
+    "plain": "<p><b>Decalin:</b> two fused rings; cis (bridgehead H's same side) and trans (opposite) can't interconvert.</p><p><b>Steroids:</b> four fused rings. <b>Norbornane</b> = bicyclo[2.2.1]heptane: a locked boat. Camphor is one.</p>"
+   },
+   "examples": {
+    "sports": "Fused rings are like a relay handoff: two runners sharing one baton (the common bond).",
+    "music": "Fused rings share an edge like two chords sharing notes.",
+    "food": "Cholesterol in eggs and butter is a steroid: four fused rings.",
+    "gaming": "Polycyclic is a locked combo: fusion removes the ring-flip move.",
+    "health": "Testosterone, estradiol and cortisone are all four-ring steroids.",
+    "racing": "Camphor, a norbornane, was once used to make celluloid, an early plastic."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "poly"
+    },
+    {
+     "type": "figure",
+     "view": "poly",
+     "caption": "Computed: cis- and trans-decalin with their energy difference, norbornane and camphor."
+    },
+    {
+     "type": "names",
+     "id": "rings"
+    }
+   ],
+   "check": {
+    "q": "Can cis-decalin become trans-decalin by ring flips?",
+    "options": [
+     {
+      "t": "no, they are stereoisomers",
+      "ok": true,
+      "fb": "Right. Section 4.9."
+     },
+     {
+      "t": "yes, easily",
+      "ok": false,
+      "fb": "Not quite. Flips never change cis to trans."
+     },
+     {
+      "t": "only when heated mildly",
+      "ok": false,
+      "fb": "Not quite. It would take breaking bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Molecular mechanics",
+   "title": "Chemistry Matters: molecular mechanics",
+   "text": {
+    "book": "<p>The structural models in the textbook are computer-drawn by a <i>molecular mechanics</i> program, based on work by Norman Allinger at the University of Georgia, that calculates each molecule's most stable geometry. The program starts from a rough geometry and calculates a total strain energy from equations for specific interactions: bond angles too large or too small (angle strain), bond lengths too long or too short (stretching or compressing strain), unfavorable eclipsing (torsional strain), and nonbonded atoms too close (van der Waals, or steric, strain):</p><p style=\"text-align:center\"><i>E</i><sub>total</sub> = <i>E</i><sub>bond stretching</sub> + <i>E</i><sub>angle strain</sub> + <i>E</i><sub>torsional strain</sub> + <i>E</i><sub>van der Waals</sub></p><p>It then changes the geometry slightly to lower the strain, recalculates, and repeats over dozens or hundreds of iterations until it converges on the minimum-energy, least strained conformation. Such calculations are particularly useful in pharmaceutical research, where a complementary fit between a drug and its receptor is often key, as for Tamiflu (oseltamivir), an antiviral against type A influenza.</p>",
+    "plain": "<p><b>Molecular mechanics:</b> E = stretching + angle + torsional + van der Waals strain.</p><p>Adjust the geometry, recompute, repeat until the strain is lowest. Fast; used in drug design (Tamiflu).</p>"
+   },
+   "examples": {
+    "sports": "Molecular mechanics is like a coach adjusting a stance a little at a time until it's most balanced.",
+    "music": "It's tuning by ear: nudge each string until the whole chord settles.",
+    "food": "Flavor chemists model how molecules fit taste receptors the same way.",
+    "gaming": "It's an optimizer loop: compute the cost, tweak, repeat until you hit the minimum.",
+    "health": "Tamiflu was designed to fit the influenza neuraminidase enzyme's active site.",
+    "racing": "Like iterating a car setup in a simulator until the lap time stops improving."
+   },
+   "visual": [
+    {
+     "type": "drill",
+     "kinds": [
+      "conformations"
+     ],
+     "title": "Practice: substituted cyclohexanes and polycyclic molecules"
+    }
+   ],
+   "check": {
+    "q": "Which is NOT a term in the molecular mechanics strain energy?",
+    "options": [
+     {
+      "t": "heat of combustion",
+      "ok": true,
+      "fb": "Right. Chemistry Matters."
+     },
+     {
+      "t": "torsional strain",
+      "ok": false,
+      "fb": "Not quite. It's one of the four terms."
+     },
+     {
+      "t": "van der Waals strain",
+      "ok": false,
+      "fb": "Not quite. It's one of the four terms."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "ΔE = −RT ln K relates the energy difference to the:",
+   "options": [
+    "equilibrium constant",
+    "rate constant",
+    "boiling point",
+    "dipole moment"
+   ],
+   "a": 0,
+   "why": "Section 4.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Axial methyl interacts with axial H's on carbons:",
+   "options": [
+    "3 and 5",
+    "2 and 6",
+    "4 only",
+    "2 and 4"
+   ],
+   "a": 0,
+   "why": "Section 4.7.",
+   "part": "p1"
+  },
+  {
+   "q": "The CH₃–H 1,3-diaxial cost equals:",
+   "options": [
+    "one gauche butane interaction, 3.8 kJ/mol",
+    "7.6 kJ/mol",
+    "11.4 kJ/mol",
+    "zero"
+   ],
+   "a": 0,
+   "why": "Section 4.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Table 4.1's value for CN is small because CN is:",
+   "options": [
+    "thin and linear",
+    "very large",
+    "charged",
+    "aromatic"
+   ],
+   "a": 0,
+   "why": "Table 4.1.",
+   "part": "p1"
+  },
+  {
+   "q": "1,3-cis-Disubstituted cyclohexanes are:",
+   "options": [
+    "a,a or e,e",
+    "a,e or e,a",
+    "always a,a",
+    "always e,e"
+   ],
+   "a": 0,
+   "why": "Table 4.2.",
+   "part": "p2"
+  },
+  {
+   "q": "cis-1,2-Dimethylcyclohexane's two chairs are:",
+   "options": [
+    "equal in energy",
+    "11.4 kJ/mol apart",
+    "15.2 kJ/mol apart",
+    "one is impossible"
+   ],
+   "a": 0,
+   "why": "Section 4.8.",
+   "part": "p2"
+  },
+  {
+   "q": "In the worked example, the favored chair is favored by:",
+   "options": [
+    "20.8 kJ/mol",
+    "22.8 kJ/mol",
+    "2.0 kJ/mol",
+    "11.4 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 4.8.",
+   "part": "p2"
+  },
+  {
+   "q": "Decalin's bridgehead carbons are numbered:",
+   "options": [
+    "C1 and C6",
+    "C1 and C2",
+    "C4 and C5",
+    "C1 and C10"
+   ],
+   "a": 0,
+   "why": "Section 4.9.",
+   "part": "p3"
+  },
+  {
+   "q": "Bicyclo[2.2.1]heptane has bridges of:",
+   "options": [
+    "2, 2 and 1 carbons",
+    "2, 1 and 1",
+    "2, 2 and 2",
+    "1, 1 and 1"
+   ],
+   "a": 0,
+   "why": "Section 4.9.",
+   "part": "p3"
+  },
+  {
+   "q": "Molecular mechanics was developed largely from the work of:",
+   "options": [
+    "Norman Allinger",
+    "Linus Pauling",
+    "Adolf von Baeyer",
+    "G. N. Lewis"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Equatorial wins",
+   "body": "Methyl: {{7.6}} kJ/mol, 95 : 5.",
+   "say": "ΔE = −RT ln K."
+  },
+  {
+   "title": "1,3-diaxial",
+   "body": "Like two {{gauche}} butanes.",
+   "say": "Axial H's on C3 and C5."
+  },
+  {
+   "title": "Table 4.1",
+   "body": "Per H–Y; {{double}} it.",
+   "say": "tert-Butyl is huge."
+  },
+  {
+   "title": "Disubstituted",
+   "body": "Analyze {{both}} chairs.",
+   "say": "Sum the strain."
+  },
+  {
+   "title": "Polycyclic",
+   "body": "cis/trans-decalin can't {{interconvert}}.",
+   "say": "Steroids, norbornane."
+  },
+  {
+   "title": "Molecular mechanics",
+   "body": "Stretch + angle + torsion + {{van der Waals}}.",
+   "say": "Iterate to a minimum."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is axial tert-butyl so much worse than axial methyl?"
+  },
+  {
+   "who": "T",
+   "text": "A methyl can turn so one hydrogen points away from the axial hydrogens. A tert-butyl always has a methyl pointing straight at them, wherever it turns. That's why its value, 11.4 kJ/mol per interaction, is three times methyl's."
+  },
+  {
+   "who": "S",
+   "text": "Are the Table 4.1 numbers exact?"
+  },
+  {
+   "who": "T",
+   "text": "They're good averages from experiment. The live figure recomputes the axial–equatorial difference for eleven substituents and compares them, and also shows how a molecular mechanics force field does."
+  },
+  {
+   "who": "S",
+   "text": "Is molecular mechanics the same as what the live figures use?"
+  },
+  {
+   "who": "T",
+   "text": "No. Molecular mechanics treats atoms as balls on springs, which is very fast. Most of the live figures solve for the electrons with quantum chemistry, slower but more fundamental. Comparing them shows where the simple model works."
+  }
+ ],
+ "mindmap": {
+  "label": "Substituted rings",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Monosubstituted",
+    "part": "p1",
+    "children": [
+     {
+      "label": "1,3-diaxial",
+      "part": "p1"
+     },
+     {
+      "label": "Table 4.1",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Disubstituted",
+    "part": "p2",
+    "children": [
+     {
+      "label": "both chairs",
+      "part": "p2"
+     },
+     {
+      "label": "Table 4.2",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Polycyclic",
+    "part": "p3",
+    "children": [
+     {
+      "label": "decalin, steroids, norbornane",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Molecular mechanics",
+    "part": "p4",
+    "children": [
+     {
+      "label": "strain terms",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

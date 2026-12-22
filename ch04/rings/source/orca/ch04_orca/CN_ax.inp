@@ -1,0 +1,38 @@
+# Chapter 4, cyclohexanecarbonitrile, ax: B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      1.473351     0.478631    -0.373272
+  C      0.410269     1.432332     0.164152
+  C     -0.971056     1.040563    -0.352594
+  C     -1.305229    -0.408027     0.033740
+  C     -0.221789    -1.366893    -0.482073
+  C      1.153681    -0.956318     0.035686
+  C     -1.426340    -0.522879     1.468303
+  N     -1.523784    -0.614483     2.604049
+  H      2.454511     0.763352     0.010561
+  H      1.507075     0.547777    -1.463759
+  H      0.637418     2.456172    -0.139769
+  H      0.410236     1.397719     1.256197
+  H     -0.992634     1.121778    -1.442162
+  H     -1.728767     1.714990     0.052906
+  H     -2.276570    -0.687263    -0.395224
+  H     -0.451966    -2.387490    -0.167742
+  H     -0.226761    -1.339013    -1.574507
+  H      1.167303    -1.034817     1.125371
+  H      1.911051    -1.636132    -0.359860
+*
+
+$new_job
+! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 CN_ax.xyz
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 CN_ax.xyz

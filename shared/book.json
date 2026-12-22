@@ -86,6 +86,34 @@
    "short": "Alkanes"
   },
   {
+   "n": 4,
+   "title": "Organic Compounds: Cycloalkanes and Their Stereochemistry",
+   "pages": [
+    {
+     "path": "ch04/learn-4-1",
+     "sections": "4.1–4.3",
+     "title": "Cycloalkanes: Names, Cis–Trans Isomers and Ring Strain"
+    },
+    {
+     "path": "ch04/learn-4-4",
+     "sections": "4.4–4.6",
+     "title": "Conformations of Cycloalkanes and the Cyclohexane Chair"
+    },
+    {
+     "path": "ch04/learn-4-7",
+     "sections": "4.7–4.9",
+     "title": "Substituted Cyclohexanes and Polycyclic Molecules"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch04/rings",
+     "title": "Cycloalkanes: ring strain, bent bonds, ring shapes and axial versus equatorial"
+    }
+   ],
+   "short": "Cycloalkanes"
+  },
+  {
    "n": 10,
    "title": "Organohalides",
    "pages": [
