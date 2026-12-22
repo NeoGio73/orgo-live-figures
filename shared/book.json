@@ -6,9 +6,19 @@
    "title": "Organohalides",
    "pages": [
     {
+     "path": "ch10/learn-10-1",
+     "sections": "10.1–10.3",
+     "title": "Alkyl Halides: Names, Radical Halogenation and Allylic Bromination"
+    },
+    {
      "path": "ch10/learn-10-4",
      "sections": "10.4",
      "title": "Stability of the Allyl Radical"
+    },
+    {
+     "path": "ch10/learn-10-5",
+     "sections": "10.5–10.8",
+     "title": "From Alcohols to Organometallics, Oxidation and Reduction"
     }
    ],
    "figures": [

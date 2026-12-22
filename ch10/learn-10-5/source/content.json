@@ -1,0 +1,531 @@
+{
+ "title": "From Alcohols to Organometallics, Oxidation and Reduction",
+ "section": "10.5–10.8",
+ "chapter": "Chapter 10",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/10-5-preparing-alkyl-halides-from-alcohols",
+ "figureUrl": "../grignard-polarity/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "From alcohols",
+   "title": "Preparing alkyl halides from alcohols",
+   "text": {
+    "book": "<p>The most generally useful way to prepare alkyl halides is from alcohols, which themselves can be made from carbonyl compounds (Sections 17.4 and 17.5). The simplest method treats the alcohol with HCl, HBr or HI. It works best with tertiary alcohols, R<sub>3</sub>COH, for reasons discussed in Section 11.5; primary and secondary alcohols react much more slowly and at higher temperatures. With a tertiary alcohol the reaction is so fast that it is often done by bubbling HCl or HBr gas into a cold ether solution: 1-methylcyclohexanol gives 1-chloro-1-methylcyclohexane in 90% yield.</p><p>Primary and secondary alcohols are best converted with thionyl chloride (SOCl<sub>2</sub>) or phosphorus tribromide (PBr<sub>3</sub>). These reactions normally go readily under mild conditions, are less acidic, and are less likely to cause acid-catalyzed rearrangements than the HX method. Yields are generally high, and ethers, carbonyls and aromatic rings don't usually interfere: benzoin gives its chloride with SOCl<sub>2</sub> and pyridine (86%), and 2-butanol gives 2-bromobutane with PBr<sub>3</sub> (86%). The mechanisms come in Section 11.3. Alkyl fluorides can also be made from alcohols, with reagents such as diethylaminosulfur trifluoride or HF in pyridine: cyclohexanol gives fluorocyclohexane in 99% yield.</p>",
+    "plain": "<p><b>Alcohol → alkyl halide</b>, the most useful route.</p><p><b>HX:</b> best for 3° alcohols (fast, even in cold ether). <b>SOCl₂</b> (chlorides) and <b>PBr₃</b> (bromides): for 1° and 2°, mild, no rearrangements. <b>HF–pyridine</b>: fluorides.</p>"
+   },
+   "examples": {
+    "sports": "Choosing the reagent is like choosing the right club: HX for tertiary, SOCl₂ or PBr₃ for primary and secondary.",
+    "music": "SOCl₂ is a clean transposition: the OH comes out, the Cl goes in, and the rest of the piece is untouched.",
+    "food": "Alcohols in food don't turn into alkyl halides in your stomach acid because primary and secondary alcohols react so slowly with HCl.",
+    "gaming": "Tertiary alcohols are on easy mode: HX alone does it in minutes.",
+    "health": "Many fluorinated drugs are made by turning an alcohol into a fluoride with reagents like these.",
+    "racing": "PBr₃ is the reliable pit crew: high yield, mild conditions, no rearrangements."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "alcohols"
+    }
+   ],
+   "check": {
+    "q": "For converting 2-butanol to 2-bromobutane, the best reagent is:",
+    "options": [
+     {
+      "t": "PBr₃",
+      "ok": true,
+      "fb": "Right. Mild, high yield (86%)."
+     },
+     {
+      "t": "HBr gas in cold ether",
+      "ok": false,
+      "fb": "Not quite. That's fast only for tertiary alcohols."
+     },
+     {
+      "t": "NBS and light",
+      "ok": false,
+      "fb": "Not quite. NBS brominates allylic positions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Grignard",
+   "title": "Reactions of alkyl halides: Grignard reagents",
+   "text": {
+    "book": "<p>Alkyl halides react with magnesium metal in ether or tetrahydrofuran (THF) to give alkylmagnesium halides, RMgX, called <b>Grignard reagents</b> after their discoverer, François Auguste Victor Grignard (Nobel Prize, 1912). They are <b>organometallic</b> compounds, containing a carbon–metal bond. Alkenyl (vinylic) and aryl halides form them too; the halogen can be Cl, Br or I, though chlorides are less reactive than bromides and iodides, and organofluorides rarely react with magnesium.</p><p>The carbon–magnesium bond is polarized, making the carbon of a Grignard reagent both nucleophilic and basic; an electrostatic potential map of methylmagnesium iodide shows the electron-rich (red) carbon bonded to magnesium. Formally, a Grignard reagent is the magnesium salt of a carbon acid, a <b>carbanion</b>. Because hydrocarbons are such weak acids, with pK<sub>a</sub> values from 44 to 60, carbanions are very strong bases, and Grignard reagents must be protected from moisture: R–Mg–X + H<sub>2</sub>O → R–H + HO–Mg–X. 1-Bromohexane, for instance, goes through 1-hexylmagnesium bromide to hexane. Grignard reagents don't occur in living organisms, but they are useful carbon nucleophiles in the laboratory (Section 17.5) and a simple model for the carbon nucleophiles of biochemistry (Chapter 29).</p>",
+    "plain": "<p><b>R–X + Mg</b> (ether or THF) → <b>RMgX</b>, a Grignard reagent (not from fluorides).</p><p><b>Polarity flips:</b> C goes from δ+ (in R–X) to δ− (in R–Mg): nucleophilic and strongly basic, a <b>carbanion</b>.</p><p><b>Keep dry:</b> water protonates it to R–H.</p>"
+   },
+   "examples": {
+    "sports": "A Grignard reagent switches sides: the carbon that was a target (electrophile) becomes the attacker (nucleophile).",
+    "music": "Bonding carbon to magnesium flips the polarity, like turning a song from minor to major.",
+    "food": "Many flavor and fragrance molecules are built in the lab with Grignard reactions that join carbon pieces.",
+    "gaming": "The Grignard is a glass cannon: hugely reactive, but a drop of water destroys it.",
+    "health": "Many drug syntheses use Grignard reagents to build carbon skeletons.",
+    "racing": "Grignard reagents need a dry track: moisture ends the race before it starts."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "grignard"
+    },
+    {
+     "type": "figure",
+     "url": "../grignard-polarity/index.html",
+     "view": "",
+     "title": "electrophile to nucleophile, computed",
+     "caption": "Computed: CH₃I beside CH₃MgI on one charge-map scale. The carbon changes from electron-poor to electron-rich."
+    }
+   ],
+   "check": {
+    "q": "What happens when a Grignard reagent meets water?",
+    "options": [
+     {
+      "t": "it is protonated to an alkane",
+      "ok": true,
+      "fb": "Right. R–MgX + H₂O → R–H."
+     },
+     {
+      "t": "it forms an alcohol",
+      "ok": false,
+      "fb": "Not quite. That needs a carbonyl compound and workup (Chapter 17)."
+     },
+     {
+      "t": "nothing",
+      "ok": false,
+      "fb": "Not quite. It is a very strong base."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Coupling",
+   "title": "Organometallic coupling reactions",
+   "text": {
+    "book": "<p>Other organometallics form in similar ways. Alkyl halides react with lithium metal to give alkyllithiums, RLi, which are nucleophiles and strong bases much like Grignard reagents. With copper(I) iodide in ether, alkyllithiums give lithium diorganocopper compounds, R<sub>2</sub>CuLi, called <b>Gilman reagents</b>. These undergo a <i>coupling</i> reaction with organochlorides, bromides and iodides (not fluorides): one alkyl group of the reagent replaces the halogen, forming a new carbon–carbon bond. Lithium dimethylcopper and 1-iododecane give undecane in 90% yield. The reaction builds larger molecules from smaller ones and works on vinylic and aryl halides too: <i>trans</i>-1-iodo-1-nonene gives <i>trans</i>-5-tridecene (71%) and iodobenzene gives toluene (91%). Muscalure, (9<i>Z</i>)-tricosene, the housefly sex attractant used in species-specific fly bait, is made commercially this way. The mechanism goes through a triorganocopper intermediate that couples and loses RCu; it isn't a typical polar substitution.</p><p>Related couplings use organopalladium compounds. In the <b>Suzuki–Miyaura reaction</b>, an aromatic or vinylic boronic acid, R–B(OH)<sub>2</sub>, couples with an aromatic or vinylic halide in the presence of a base and a palladium catalyst. It doesn't work with alkyl substrates, but it is preferred when possible because it needs only a catalytic amount of metal and palladium compounds are less toxic than copper compounds. It is especially useful for <i>biaryls</i>, with two linked aromatic rings, found in many drugs: the synthesis of valsartan (Diovan), used for high blood pressure, heart failure and diabetic kidney disease, begins with a Suzuki–Miyaura coupling of <i>o</i>-chlorobenzonitrile with <i>p</i>-methylbenzeneboronic acid. The mechanism (Figure 10.6) has three steps: the aryl halide reacts with the catalyst to give an organopalladium intermediate, the boronic acid transfers its aryl group, and the diarylpalladium decomposes to the biaryl and the regenerated catalyst.</p>",
+    "plain": "<p><b>RLi</b> from R–X + Li. <b>Gilman reagent</b> R₂CuLi from 2 RLi + CuI.</p><p><b>Coupling:</b> R₂CuLi + R′–X → R–R′ (new C–C bond; alkyl, vinyl, aryl halides; geometry kept).</p><p><b>Suzuki–Miyaura:</b> ArB(OH)₂ + Ar′X, Pd catalyst, base → Ar–Ar′ (biaryls, drugs such as valsartan).</p>"
+   },
+   "examples": {
+    "sports": "Coupling joins two players into one team: two carbon pieces into one skeleton.",
+    "music": "A Suzuki coupling is a duet: two aromatic rings joined into one biaryl.",
+    "food": "Muscalure, made by organocopper coupling, baits fly traps around food-processing areas.",
+    "gaming": "The palladium catalyst respawns after every cycle, so a little goes a long way.",
+    "health": "Valsartan's synthesis starts with a Suzuki–Miyaura coupling; many other drugs contain biaryls too.",
+    "racing": "Coupling keeps the double bond's geometry, like holding the racing line through a turn."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "coupling"
+    },
+    {
+     "type": "steps",
+     "id": "suzuki"
+    },
+    {
+     "type": "rx",
+     "id": "organomet"
+    }
+   ],
+   "check": {
+    "q": "Lithium dimethylcopper + iodobenzene gives:",
+    "options": [
+     {
+      "t": "toluene",
+      "ok": true,
+      "fb": "Right. Coupling, 91%."
+     },
+     {
+      "t": "benzene",
+      "ok": false,
+      "fb": "Not quite. The methyl group replaces the iodine."
+     },
+     {
+      "t": "phenyllithium",
+      "ok": false,
+      "fb": "Not quite. No lithium–halogen exchange here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Redox",
+   "title": "Oxidation and reduction in organic chemistry",
+   "text": {
+    "book": "<p>An organic <b>oxidation</b> is a loss of electron density by carbon, caused either by forming a bond between carbon and a more electronegative atom (usually O, N or a halogen) or by breaking a bond between carbon and a less electronegative atom (usually H). An organic <b>reduction</b> is a gain of electron density by carbon: forming a C–H bond, or breaking a C–O, C–N or C–X bond.</p><p>By these definitions, chlorination of methane to chloromethane is an oxidation (C–H broken, C–Cl formed), and converting an alkyl chloride to an alkane through a Grignard reagent and protonation is a reduction. Adding Br<sub>2</sub> to an alkene is an oxidation (two C–Br bonds formed), but adding HBr is neither (one C–H and one C–Br bond formed). Compounds can be ranked by oxidation level (Figure 10.7), from alkanes, with the most C–H bonds per carbon, up to CO<sub>2</sub>, with the most C–O bonds. To compare compounds with the same number of carbons, add the C–O, C–N and C–X bonds and subtract the C–H bonds: propane (−8) < propene (−6) = 2-propanol (−6) < acetone (−4).</p>",
+    "plain": "<p><b>Oxidation:</b> more C–O, C–N, C–X or fewer C–H. <b>Reduction:</b> the reverse.</p><p>CH₄ → CH₃Cl: oxidation. RCl → RMgCl → RH: reduction. Alkene + Br₂: oxidation; + HBr: neither.</p><p><b>Level</b> = (C–O, C–N, C–X) − (C–H) for compounds with the same carbons.</p>"
+   },
+   "examples": {
+    "sports": "Oxidation level is a scoreboard: add points for bonds to O, N or X, subtract for bonds to H.",
+    "music": "Moving up the oxidation ladder is like climbing a scale from alkane to CO₂.",
+    "food": "Your body oxidizes food all the way to CO₂, the top of the ladder, to get energy.",
+    "gaming": "Count your C–H bonds: fewer means you've leveled up in oxidation.",
+    "health": "Ethanol is oxidized in the liver to acetaldehyde and then acetic acid, one step up the ladder each time.",
+    "racing": "Burning fuel takes hydrocarbons, the lowest oxidation level, all the way to CO₂."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "redox"
+    }
+   ],
+   "check": {
+    "q": "The reaction of an alkene with HBr is:",
+    "options": [
+     {
+      "t": "neither oxidation nor reduction",
+      "ok": true,
+      "fb": "Right. One C–H and one C–Br bond form."
+     },
+     {
+      "t": "an oxidation",
+      "ok": false,
+      "fb": "Not quite. A C–H bond also forms, which cancels it."
+     },
+     {
+      "t": "a reduction",
+      "ok": false,
+      "fb": "Not quite. A C–Br bond also forms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "In nature",
+   "title": "Chemistry Matters: naturally occurring organohalides",
+   "text": {
+    "book": "<p>In 1980 only about 30 naturally occurring organohalides were known, and chloroform, halogenated phenols, PCBs and similar compounds in the environment were assumed to be industrial pollutants. Today more than 5000 are known to occur naturally, and tens of thousands more surely exist, from chloromethane to the antibiotic vancomycin. Many have valuable physiological activity: halomon, a pentahalogenated alkene from the red alga <i>Portieria hornemannii</i>, is active against several human tumor cell lines.</p><p>Some are made in huge amounts. Forest fires, volcanoes and marine kelp release up to 5 million tons of CH<sub>3</sub>Cl a year, against about 26,000 tons from industry; termites may release as much as 10<sup>8</sup> kg of chloroform a year; and the 64 million Okinawan acorn worms in a 1 km<sup>2</sup> study area excreted nearly 8000 pounds a year of bromophenols and bromoindoles. Many organisms use organohalides for self-defense, as feeding deterrents, irritants or natural pesticides: sponges, corals and sea hares release foul-tasting organohalides that deter predators. Even the human immune system uses a peroxidase that halogenates fungi and bacteria, and free Cl<sub>2</sub> has been found in humans. Only a few hundred of the more than 500,000 known marine species have been examined.</p>",
+    "plain": "<p><b>Natural organohalides:</b> about 30 known in 1980; more than 5000 now.</p><p>Huge natural sources (CH₃Cl from fires, volcanoes, kelp; CHCl₃ from termites). Often defensive. Halomon: anticancer activity.</p>"
+   },
+   "examples": {
+    "sports": "Divers on coral reefs swim past animals defended by organohalide chemistry.",
+    "music": "Nature's chemistry set plays far more organohalide notes than anyone expected in 1980.",
+    "food": "Red seaweeds used in some cuisines are rich in halogenated natural products.",
+    "gaming": "Sea hares and sponges use chemical weapons: foul-tasting organohalides that make predators back off.",
+    "health": "Your immune system makes halogenating agents to kill bacteria and fungi.",
+    "racing": "Natural chloromethane emissions outpace industry's by roughly two hundred to one."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "natural"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:organomet",
+      "organomet"
+     ],
+     "title": "Practice: alcohols, organometallics and redox"
+    }
+   ],
+   "check": {
+    "q": "Roughly how many naturally occurring organohalides are known today?",
+    "options": [
+     {
+      "t": "more than 5000",
+      "ok": true,
+      "fb": "Right. Chemistry Matters."
+     },
+     {
+      "t": "about 30",
+      "ok": false,
+      "fb": "Not quite. That was the count in 1980."
+     },
+     {
+      "t": "none; they are all pollutants",
+      "ok": false,
+      "fb": "Not quite. That was the old assumption."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which alcohol reacts fastest with HCl?",
+   "options": [
+    "1-methylcyclohexanol",
+    "cyclohexanol",
+    "1-butanol",
+    "methanol"
+   ],
+   "a": 0,
+   "why": "Tertiary.",
+   "part": "p1"
+  },
+  {
+   "q": "SOCl₂ and PBr₃ are preferred for primary and secondary alcohols because they:",
+   "options": [
+    "avoid acid-catalyzed rearrangements",
+    "work only on tertiary alcohols",
+    "add to C=C",
+    "need light"
+   ],
+   "a": 0,
+   "why": "Section 10.5.",
+   "part": "p1"
+  },
+  {
+   "q": "Grignard reagents are made from R–X and:",
+   "options": [
+    "Mg in ether or THF",
+    "Li in pentane",
+    "CuI",
+    "Pd"
+   ],
+   "a": 0,
+   "why": "Section 10.6.",
+   "part": "p2"
+  },
+  {
+   "q": "Organofluorides with magnesium:",
+   "options": [
+    "rarely react",
+    "react fastest",
+    "explode",
+    "give Gilman reagents"
+   ],
+   "a": 0,
+   "why": "Section 10.6.",
+   "part": "p2"
+  },
+  {
+   "q": "The pKa range of hydrocarbons is about:",
+   "options": [
+    "44–60",
+    "15–20",
+    "4–5",
+    "−7"
+   ],
+   "a": 0,
+   "why": "Section 10.6.",
+   "part": "p2"
+  },
+  {
+   "q": "A Gilman reagent is made from an alkyllithium and:",
+   "options": [
+    "CuI",
+    "MgBr₂",
+    "PBr₃",
+    "NBS"
+   ],
+   "a": 0,
+   "why": "Section 10.7.",
+   "part": "p3"
+  },
+  {
+   "q": "Coupling of trans-1-iodo-1-nonene with Bu₂CuLi gives:",
+   "options": [
+    "trans-5-tridecene",
+    "cis-5-tridecene",
+    "tridecane",
+    "1-nonene"
+   ],
+   "a": 0,
+   "why": "Geometry kept.",
+   "part": "p3"
+  },
+  {
+   "q": "The Suzuki–Miyaura reaction does NOT work with:",
+   "options": [
+    "alkyl halides",
+    "aryl halides",
+    "vinyl halides",
+    "aryl boronic acids"
+   ],
+   "a": 0,
+   "why": "Section 10.7.",
+   "part": "p3"
+  },
+  {
+   "q": "Converting CH₃Cl to CH₄ through a Grignard reagent is:",
+   "options": [
+    "a reduction",
+    "an oxidation",
+    "neither",
+    "a coupling"
+   ],
+   "a": 0,
+   "why": "Section 10.8.",
+   "part": "p4"
+  },
+  {
+   "q": "Halomon comes from:",
+   "options": [
+    "a red alga",
+    "termites",
+    "kelp fires",
+    "human cells"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p5"
+  }
+ ],
+ "slides": [
+  {
+   "title": "From alcohols",
+   "body": "3°: HX. 1° and 2°: SOCl₂, {{PBr₃}}.",
+   "say": "Mild, high yield."
+  },
+  {
+   "title": "Grignard",
+   "body": "R–X + Mg → {{RMgX}}.",
+   "say": "Not from fluorides."
+  },
+  {
+   "title": "Polarity flip",
+   "body": "Carbon becomes {{nucleophilic}}.",
+   "say": "A carbanion; keep it dry."
+  },
+  {
+   "title": "Gilman",
+   "body": "R₂CuLi + R′X → {{R–R′}}.",
+   "say": "A new C–C bond."
+  },
+  {
+   "title": "Suzuki–Miyaura",
+   "body": "ArB(OH)₂ + Ar′X → {{biaryl}}.",
+   "say": "Catalytic palladium."
+  },
+  {
+   "title": "Redox",
+   "body": "More C–O, C–N, C–X: {{oxidation}}.",
+   "say": "More C–H: reduction."
+  },
+  {
+   "title": "In nature",
+   "body": "More than {{5000}} organohalides.",
+   "say": "Many defensive."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why does putting magnesium on the carbon change everything?"
+  },
+  {
+   "who": "T",
+   "text": "In R–X the halogen pulls electrons away, so carbon is δ+ and gets attacked. Magnesium is less electronegative than carbon, so in R–Mg–X the carbon pulls electrons toward itself and becomes δ−: a nucleophile and a strong base. The live figure puts CH₃I and CH₃MgI on one color scale so you can see the flip."
+  },
+  {
+   "who": "S",
+   "text": "Then why can't I make a Grignard reagent in water?"
+  },
+  {
+   "who": "T",
+   "text": "Because it's a carbanion, the conjugate base of an alkane with a pKa of 44 or more. Water is a far stronger acid and protonates it instantly to the alkane."
+  },
+  {
+   "who": "S",
+   "text": "How do I tell oxidation from reduction in organic reactions?"
+  },
+  {
+   "who": "T",
+   "text": "Count bonds to carbon. Gaining bonds to O, N or halogen, or losing bonds to H, is oxidation; the reverse is reduction. If both happen, as in HBr addition, it's neither."
+  }
+ ],
+ "mindmap": {
+  "label": "Alcohols, organometallics, redox",
+  "part": "p1",
+  "children": [
+   {
+    "label": "From alcohols",
+    "part": "p1",
+    "children": [
+     {
+      "label": "HX (3°)",
+      "part": "p1"
+     },
+     {
+      "label": "SOCl₂, PBr₃",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Grignard",
+    "part": "p2",
+    "children": [
+     {
+      "label": "RMgX",
+      "part": "p2"
+     },
+     {
+      "label": "carbanion",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Coupling",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Gilman R₂CuLi",
+      "part": "p3"
+     },
+     {
+      "label": "Suzuki–Miyaura",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Redox",
+    "part": "p4",
+    "children": [
+     {
+      "label": "count C–X vs C–H",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "In nature",
+    "part": "p5",
+    "children": [
+     {
+      "label": "halomon",
+      "part": "p5"
+     }
+    ]
+   }
+  ]
+ }
+}

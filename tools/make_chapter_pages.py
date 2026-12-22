@@ -10,6 +10,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 shared = open(os.path.join(R, "tools", "learn_tools.js")).read()
 for d in sorted(glob.glob(os.path.join(R, sys.argv[1], "learn-*"))):
     src = os.path.join(d, "source")
+    if not os.path.exists(os.path.join(src, "page.json")): continue   # a page with its own sources (the 10.4 pilot)
     extra = os.path.join(src, "page.extra.js")
     js = shared + ("\n" + open(extra).read() if os.path.exists(extra) else "")
     open(os.path.join(src, "tools.js"), "w").write(js)

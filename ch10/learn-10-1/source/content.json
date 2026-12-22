@@ -1,0 +1,443 @@
+{
+ "title": "Alkyl Halides: Names, Radical Halogenation and Allylic Bromination",
+ "section": "10.1–10.3",
+ "chapter": "Chapter 10",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/10-1-names-and-structures-of-alkyl-halides",
+ "figureUrl": "../halomethanes/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Names",
+   "title": "Organohalides: names and the C–X bond",
+   "text": {
+    "book": "<p>Having covered the hydrocarbons, we turn to compounds that contain other elements, beginning with <b>organohalides</b>, compounds with one or more halogen atoms. They are widespread in nature (more than 5000 have been found in algae and other marine organisms) and in industry, as solvents such as trichloroethylene, inhaled anesthetics such as halothane, refrigerants and fumigants such as bromomethane. The sweetener sucralose (Splenda) carries three chlorines and is about 600 times as sweet as sucrose. The halogen can be on an alkynyl, vinylic, aromatic or alkyl carbon; this chapter is mostly about <b>alkyl halides</b>, with the halogen on a saturated, <i>sp</i><sup>3</sup>-hybridized carbon. Their substitution and elimination reactions, studied in the next chapter, are a simple model for many more complex reactions in biomolecules.</p><p>Alkyl halides are named systematically as <i>haloalkanes</i>, the halogen treated as a substituent on the parent chain, in three steps. <b>1.</b> Find the longest chain and name it as the parent; if a double or triple bond is present, the parent must contain it. <b>2.</b> Number the chain from the end nearer the first substituent, whether alkyl or halo, and give each substituent a number; if different halogens are present, number each and list them alphabetically. <b>3.</b> If the chain can be numbered equally from either end, start at the end nearer the substituent with alphabetical precedence. Common names, naming the alkyl group and then the halide (methyl iodide, isopropyl chloride), remain in wide use.</p><p>Halogens grow larger down the periodic table, so C–X bonds get longer (139 pm for C–F to 214 pm for C–I) and weaker (460 to 239 kJ/mol; Table 10.1). Because halogens are more electronegative than carbon, the C–X bond is polar, with carbon δ+ and the halogen δ−. Every halomethane has a dipole moment (1.62 to 1.87 D), and the C–X carbon should behave as an <i>electrophile</i> in polar reactions.</p>",
+    "plain": "<p><b>Organohalides:</b> contain F, Cl, Br or I. <b>Alkyl halides:</b> X on an sp³ carbon.</p><p><b>Naming:</b> halogen = substituent (fluoro, chloro, bromo, iodo). Longest chain; number from the end nearer the first substituent; ties go alphabetically.</p><p><b>C–X bond:</b> F → I: longer, weaker. Polar: C is δ+, an electrophile.</p>"
+   },
+   "examples": {
+    "sports": "Some sports fields were once fumigated with bromomethane, now phased out for damaging the ozone layer.",
+    "music": "Naming rules are like reading sheet music: find the main line (the parent chain), then mark where each note (substituent) sits.",
+    "food": "Sucralose, with three chlorines, sweetens diet sodas at about 600 times the sweetness of sugar.",
+    "gaming": "Halogens level up down the group: bigger, longer bonds, but weaker ones.",
+    "health": "Halothane and its relatives are halogenated inhaled anesthetics.",
+    "racing": "Fluorinated refrigerants such as tetrafluoropropene cool car air-conditioning systems."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "haloalkanes"
+    },
+    {
+     "type": "bars",
+     "id": "cxlen"
+    },
+    {
+     "type": "bars",
+     "id": "cxbde"
+    },
+    {
+     "type": "figure",
+     "url": "../halomethanes/index.html",
+     "view": "",
+     "title": "the carbon–halogen bond, computed",
+     "caption": "Computed: CH₃F, CH₃Cl, CH₃Br and CH₃I with charge maps and bond lengths to scale (Table 10.1)."
+    }
+   ],
+   "check": {
+    "q": "Going down from CH₃F to CH₃I, the C–X bond becomes:",
+    "options": [
+     {
+      "t": "longer and weaker",
+      "ok": true,
+      "fb": "Right. Table 10.1."
+     },
+     {
+      "t": "shorter and stronger",
+      "ok": false,
+      "fb": "Not quite. That's the reverse."
+     },
+     {
+      "t": "longer and stronger",
+      "ok": false,
+      "fb": "Not quite. Longer bonds are weaker here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Radical halogenation",
+   "title": "Preparing alkyl halides from alkanes: radical halogenation",
+   "text": {
+    "book": "<p>Simple alkyl halides can sometimes be made by the radical reaction of an alkane with Cl<sub>2</sub> or Br<sub>2</sub> under ultraviolet light (Figure 10.2). Radical substitution needs three kinds of steps. <b>Initiation</b> produces radicals: light splits Cl<sub>2</sub> into two Cl· atoms. Two <b>propagation</b> steps then repeat as a self-sustaining cycle: Cl· abstracts a hydrogen from the alkane, giving HCl and an alkyl radical, which takes a chlorine atom from Cl<sub>2</sub>, giving the alkyl chloride and a new Cl·. Occasionally two radicals combine, a <b>termination</b> step.</p><p>Unfortunately, alkane halogenation is a poor synthetic method because mixtures always result. Chlorination of methane doesn't stop at CH<sub>3</sub>Cl but goes on to CH<sub>2</sub>Cl<sub>2</sub>, CHCl<sub>3</sub> and CCl<sub>4</sub>. Alkanes with more than one kind of hydrogen are worse: butane gives 1-chlorobutane and 2-chlorobutane in a 30 : 70 ratio, and 2-methylpropane gives 2-chloro-2-methylpropane and 1-chloro-2-methylpropane in a 35 : 65 ratio, plus polychlorinated products.</p><p>These ratios give a reactivity order. Butane has six primary and four secondary hydrogens; 30% ÷ 6 = 5% of product per primary H and 70% ÷ 4 = 17.5% per secondary H, so a secondary hydrogen reacts 3.5 times as often. For 2-methylpropane, 65% ÷ 9 = 7.2% per primary H against 35% for the single tertiary H: a tertiary hydrogen is 5 times as reactive. The order follows bond strengths: tertiary C–H (400 kJ/mol) is weaker than secondary (410), which is weaker than primary (421), so the tertiary radical forms most easily and is the most stable: R<sub>3</sub>C· > R<sub>2</sub>CH· > RCH<sub>2</sub>·.</p>",
+    "plain": "<p><b>Radical chain:</b> initiation (Cl₂ + light → 2 Cl·), propagation (Cl· takes H; R· takes Cl, regenerating Cl·), termination (two radicals combine).</p><p><b>Problem:</b> mixtures (CH₃Cl → CCl₄; 1- and 2-chlorobutane 30 : 70).</p><p><b>Per H:</b> 1° = 1, 2° = 3.5, 3° = 5, because weaker C–H bonds give more stable radicals.</p>"
+   },
+   "examples": {
+    "sports": "A propagation cycle is a relay that hands the baton (the radical) back to the start each lap.",
+    "music": "Like a looping riff, the two propagation steps repeat until two radicals meet and the song ends.",
+    "food": "Fats go rancid by a radical chain reaction with oxygen, which is why antioxidants are added to many foods.",
+    "gaming": "Tertiary hydrogens are the weak spots: five times as likely to get hit per hydrogen as primary ones.",
+    "health": "Radical chain reactions also damage cell membranes; vitamin E breaks such chains.",
+    "racing": "The radical chain runs on its own once started, like an engine after the starter motor (initiation)."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "radical"
+    },
+    {
+     "type": "bars",
+     "id": "react"
+    },
+    {
+     "type": "bars",
+     "id": "bde"
+    }
+   ],
+   "check": {
+    "q": "Why does a tertiary hydrogen react faster toward chlorination than a primary one?",
+    "options": [
+     {
+      "t": "the tertiary C–H bond is weaker, so the tertiary radical is more stable",
+      "ok": true,
+      "fb": "Right. 400 vs 421 kJ/mol."
+     },
+     {
+      "t": "there are more tertiary hydrogens",
+      "ok": false,
+      "fb": "Not quite. There is usually only one; the comparison is per hydrogen."
+     },
+     {
+      "t": "tertiary radicals are less stable",
+      "ok": false,
+      "fb": "Not quite. They are more stable."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Allylic bromination",
+   "title": "Preparing alkyl halides from alkenes: allylic bromination",
+   "text": {
+    "book": "<p>We've seen alkyl halides made from alkenes by electrophilic addition: HX gives the Markovnikov product, and Br<sub>2</sub> or Cl<sub>2</sub> add anti through a halonium ion to give 1,2-dihalides. Another method uses <i>N</i>-bromosuccinimide (<b>NBS</b>) under ultraviolet light, which substitutes bromine for hydrogen at the position next to the double bond, the <b>allylic</b> position. Cyclohexene gives 3-bromocyclohexene in 85% yield.</p><p>Allylic bromination is a radical chain reaction like alkane halogenation (Figure 10.3). A Br· radical abstracts an allylic hydrogen, forming an allylic radical plus HBr; the HBr reacts with NBS to form Br<sub>2</sub>, which reacts with the allylic radical to give the bromoalkene and a Br· that carries on the chain.</p><p>Why only the allylic position? Again, bond dissociation energies: a typical secondary alkyl C–H bond is about 410 kJ/mol (98 kcal/mol) and a vinylic C–H 465 kJ/mol (111 kcal/mol), but an allylic C–H only about 370 kJ/mol (88 kcal/mol). An allylic radical is therefore about 40 kJ/mol (9 kcal/mol) more stable than an alkyl radical with the same substitution, and the stability order becomes vinylic < methyl < primary < secondary < tertiary < allylic. Section 10.4 explains why, with resonance; its practical consequence is that an unsymmetrical allylic radical reacts at either end. 1-Octene gives 3-bromo-1-octene (17%) and 1-bromo-2-octene (83%), and 4,4-dimethylcyclohexene gives three products.</p>",
+    "plain": "<p><b>NBS + light:</b> Br replaces an <b>allylic</b> H (next to C=C). Cyclohexene → 3-bromocyclohexene.</p><p><b>Mechanism:</b> Br· takes allylic H → allylic radical; HBr + NBS → Br₂; radical + Br₂ → product + Br·.</p><p><b>Why allylic:</b> weakest C–H (370 kJ/mol); allylic radical most stable. It can react at either end → mixtures.</p>"
+   },
+   "examples": {
+    "sports": "The allylic hydrogen is the open goal: the weakest C–H bond in the molecule.",
+    "music": "NBS keeps the Br₂ volume turned low, just enough for the radical step and not enough to add across the double bond.",
+    "food": "The allylic hydrogens of unsaturated fats are where rancidity starts, for the same reason: weak C–H bonds.",
+    "gaming": "Two ends, one radical: an unsymmetrical allylic radical can drop its bromine at either spawn point.",
+    "health": "Fish oils, with many allylic hydrogens, oxidize easily; that's why they're sold with antioxidants.",
+    "racing": "Bromine finds the allylic position like a driver finds the fastest line."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "nbs"
+    },
+    {
+     "type": "figure",
+     "url": "../allyl-radical/index.html",
+     "view": "spin",
+     "title": "the allyl radical, computed",
+     "caption": "Computed: the allyl radical's spin density, the unpaired electron shared by both ends (Section 10.4)."
+    },
+    {
+     "type": "steps",
+     "id": "worked"
+    },
+    {
+     "type": "rx",
+     "id": "halo"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:halo",
+      "halo"
+     ],
+     "title": "Practice: alkyl halides from alkanes and alkenes"
+    }
+   ],
+   "check": {
+    "q": "NBS and light convert cyclohexene mainly into:",
+    "options": [
+     {
+      "t": "3-bromocyclohexene",
+      "ok": true,
+      "fb": "Right. Allylic substitution."
+     },
+     {
+      "t": "trans-1,2-dibromocyclohexane",
+      "ok": false,
+      "fb": "Not quite. That's Br₂ addition."
+     },
+     {
+      "t": "bromocyclohexane",
+      "ok": false,
+      "fb": "Not quite. That would need HBr addition."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Alkyl halides have the halogen on:",
+   "options": [
+    "an sp³ carbon",
+    "an sp² carbon",
+    "an aromatic ring",
+    "an alkyne carbon"
+   ],
+   "a": 0,
+   "why": "Chapter 10 introduction.",
+   "part": "p1"
+  },
+  {
+   "q": "In naming, halogens are treated as:",
+   "options": [
+    "substituents",
+    "the parent",
+    "suffixes",
+    "functional-group endings"
+   ],
+   "a": 0,
+   "why": "Section 10.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Which halomethane has the strongest C–X bond?",
+   "options": [
+    "CH₃F",
+    "CH₃Cl",
+    "CH₃Br",
+    "CH₃I"
+   ],
+   "a": 0,
+   "why": "460 kJ/mol.",
+   "part": "p1"
+  },
+  {
+   "q": "The carbon of a C–Cl bond is:",
+   "options": [
+    "δ+ (electrophilic)",
+    "δ− (nucleophilic)",
+    "neutral",
+    "a radical"
+   ],
+   "a": 0,
+   "why": "Section 10.1.",
+   "part": "p1"
+  },
+  {
+   "q": "The propagation steps of radical chlorination:",
+   "options": [
+    "regenerate Cl·",
+    "only start the chain",
+    "only end the chain",
+    "need a catalyst"
+   ],
+   "a": 0,
+   "why": "Figure 10.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Chlorination of butane gives 1- and 2-chlorobutane in the ratio:",
+   "options": [
+    "30 : 70",
+    "50 : 50",
+    "70 : 30",
+    "100 : 0"
+   ],
+   "a": 0,
+   "why": "Section 10.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Per hydrogen, a secondary C–H reacts with Cl· about:",
+   "options": [
+    "3.5 times as fast as primary",
+    "the same as primary",
+    "5 times as fast as tertiary",
+    "100 times as fast"
+   ],
+   "a": 0,
+   "why": "Section 10.2.",
+   "part": "p2"
+  },
+  {
+   "q": "An allylic C–H bond is about:",
+   "options": [
+    "370 kJ/mol",
+    "410 kJ/mol",
+    "421 kJ/mol",
+    "465 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 10.3.",
+   "part": "p3"
+  },
+  {
+   "q": "In NBS bromination, the bromine that adds comes from:",
+   "options": [
+    "Br₂ formed from HBr and NBS",
+    "NBS directly",
+    "CCl₄",
+    "succinimide"
+   ],
+   "a": 0,
+   "why": "Figure 10.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Most stable radical:",
+   "options": [
+    "allylic",
+    "tertiary",
+    "primary",
+    "vinylic"
+   ],
+   "a": 0,
+   "why": "Section 10.3.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Alkyl halides",
+   "body": "X on an {{sp³}} carbon.",
+   "say": "Organohalides are common in nature."
+  },
+  {
+   "title": "Names",
+   "body": "Halogen = {{substituent}}.",
+   "say": "Number from the nearer end."
+  },
+  {
+   "title": "C–X bond",
+   "body": "F → I: longer, {{weaker}}.",
+   "say": "Polar, carbon δ+."
+  },
+  {
+   "title": "Radical chain",
+   "body": "Initiation, {{propagation}}, termination.",
+   "say": "Self-sustaining."
+  },
+  {
+   "title": "Mixtures",
+   "body": "Per H: 1° : 2° : 3° = 1 : 3.5 : {{5}}.",
+   "say": "Weaker C–H reacts faster."
+  },
+  {
+   "title": "NBS",
+   "body": "Br at the {{allylic}} position.",
+   "say": "Weakest C–H, 370 kJ/mol."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If radical chlorination gives mixtures, why learn it?"
+  },
+  {
+   "who": "T",
+   "text": "Because the selectivity tells you about radical stability. Divide each product percentage by the number of hydrogens that could give it, and you see tertiary beats secondary beats primary, the same order as the C–H bond strengths."
+  },
+  {
+   "who": "S",
+   "text": "And NBS doesn't just add bromine across the double bond?"
+  },
+  {
+   "who": "T",
+   "text": "NBS keeps Br₂ at a very low level, enough to trap the allylic radical in step 3 but not enough for addition to compete. The allylic C–H is the weakest bond around, at 370 kJ/mol, so that's where the hydrogen comes off."
+  },
+  {
+   "who": "S",
+   "text": "Why do I sometimes get two products?"
+  },
+  {
+   "who": "T",
+   "text": "The allylic radical's unpaired electron is spread over both ends. The live figure's spin density shows it: bromine can end up at either end."
+  }
+ ],
+ "mindmap": {
+  "label": "Alkyl halides",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Names",
+    "part": "p1",
+    "children": [
+     {
+      "label": "halo- substituent",
+      "part": "p1"
+     },
+     {
+      "label": "C–X polar",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Radical halogenation",
+    "part": "p2",
+    "children": [
+     {
+      "label": "chain steps",
+      "part": "p2"
+     },
+     {
+      "label": "1° < 2° < 3°",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Allylic bromination",
+    "part": "p3",
+    "children": [
+     {
+      "label": "NBS, light",
+      "part": "p3"
+     },
+     {
+      "label": "allylic radical",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}
