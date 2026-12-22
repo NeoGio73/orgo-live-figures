@@ -1,0 +1,415 @@
+{
+ "title": "Resonance",
+ "section": "2.4–2.6",
+ "chapter": "Chapter 2",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/2-4-resonance",
+ "figureUrl": "../polarity/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Resonance",
+   "title": "Resonance and the resonance hybrid",
+   "text": {
+    "book": "<p>Some substances can't be represented by a single line-bond structure. Drawing the acetate ion requires a double bond to one oxygen and a single bond to the other, but which? Experiments show the two oxygens are equivalent: both C–O bonds are 127 pm long, midway between a typical C–O single bond (135 pm) and a C=O double bond (120 pm), and a charge map shows both oxygens sharing the negative charge equally. Neither line-bond structure is correct by itself.</p><p>The two structures are <b>resonance forms</b>, related by a double-headed arrow. They differ only in where the π and nonbonding electrons are placed; the atoms occupy exactly the same positions. Acetate doesn't jump back and forth between them. It has a single, unchanging structure, a <b>resonance hybrid</b> of the two forms with characteristics of both. The difficulty is with drawing acetate on paper, not with acetate itself. Benzene is another example: its six C–C bonds are equivalent, and it is best represented as a hybrid of two resonance forms with alternating single and double bonds, its charge map perfectly symmetrical.</p>",
+    "plain": "<p><b>Resonance forms:</b> two or more drawings of one molecule that differ only in where π and lone-pair electrons are.</p><p><b>Resonance hybrid:</b> the real molecule, a blend. Acetate's C–O bonds are both 127 pm (between 120 and 135).</p><p>The molecule doesn't flip between forms; our drawings just can't show it in one picture.</p>"
+   },
+   "examples": {
+    "sports": "A resonance hybrid is like a player who is both a forward and a defender: not switching roles, but always a bit of both.",
+    "music": "A resonance hybrid is a chord: two notes heard together as one sound, not alternating.",
+    "food": "A mule (or a 'pluot', plum crossed with apricot) is a hybrid with traits of both parents all the time, not one then the other.",
+    "gaming": "Like a dual-class character: one build with both kits active, not a swap.",
+    "health": "The peptide bonds in your proteins are resonance hybrids, which keeps them flat and rigid.",
+    "racing": "Resonance spreads the charge out like a wide tire spreads load: more contact, more stability."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "resonance",
+     "caption": "Computed: acetate's two C–O bonds come out identical, with the negative charge shared by both oxygens."
+    },
+    {
+     "type": "steps",
+     "id": "resonance"
+    }
+   ],
+   "check": {
+    "q": "How long are acetate's two C–O bonds?",
+    "options": [
+     {
+      "t": "both 127 pm, between single and double",
+      "ok": true,
+      "fb": "Right. Section 2.4."
+     },
+     {
+      "t": "120 and 135 pm",
+      "ok": false,
+      "fb": "Not quite. That would be one double and one single bond; experiments show them equal."
+     },
+     {
+      "t": "both 120 pm",
+      "ok": false,
+      "fb": "Not quite. That's a typical C=O."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Rules",
+   "title": "Rules for resonance forms",
+   "text": {
+    "book": "<p><b>Rule 1. Individual resonance forms are imaginary, not real.</b> The real structure is the hybrid, which doesn't switch back and forth.</p><p><b>Rule 2. Resonance forms differ only in the placement of their π or nonbonding electrons.</b> Neither the position nor the hybridization of any atom changes; acetate's carbon is sp<sup>2</sup> in both forms. Curved arrows show the movement of electrons, never atoms: from the atom or bond at the tail to the atom or bond at the head. In benzene the π electrons move while the carbons and hydrogens stay put.</p><p><b>Rule 3. Different resonance forms don't have to be equivalent.</b> The anion of acetone has one form with the negative charge on carbon and a C=O bond, and another with the charge on oxygen and a C=C bond. Both contribute, but when forms are nonequivalent the hybrid resembles the more stable one, here the form with the charge on electronegative oxygen.</p><p><b>Rule 4. Resonance forms obey normal rules of valency.</b> The octet rule still applies to second-row atoms; a structure giving carbon five bonds is not a valid resonance form.</p><p><b>Rule 5. The resonance hybrid is more stable than any individual resonance form.</b> The more resonance forms, the more stable the substance generally is, because its electrons are spread over more of the molecule and closer to more nuclei.</p>",
+    "plain": "<p><b>1.</b> Forms are imaginary; the hybrid is real. <b>2.</b> Only π and lone-pair electrons move; curved arrows show electrons. <b>3.</b> Forms can be unequal; the hybrid looks more like the better one. <b>4.</b> No five-bond carbons. <b>5.</b> Resonance means stability.</p>"
+   },
+   "examples": {
+    "sports": "Rule 2 is like a play diagram: the arrows show where the ball (electrons) goes; the players (atoms) hold their positions.",
+    "music": "Rule 3: in a chord, some notes are louder than others; the more stable form 'sounds' louder in the hybrid.",
+    "food": "Rule 5: a sauce with more ingredients blended evenly tastes more balanced, like electrons spread over more atoms.",
+    "gaming": "Rule 4 is the game's hard cap: carbon has four bond slots, no exploits.",
+    "health": "Resonance in aspirin's ester and acid groups shapes how it reacts in your stomach.",
+    "racing": "Rule 5: spreading charge is like spreading heat across more of a brake disc: less stress anywhere."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "resonance",
+     "caption": "Computed: the acetone anion (enolate) keeps more of its negative charge on oxygen, the more electronegative atom (Rule 3)."
+    }
+   ],
+   "check": {
+    "q": "A curved arrow in a resonance drawing shows the movement of:",
+    "options": [
+     {
+      "t": "electrons",
+      "ok": true,
+      "fb": "Right. Rule 2."
+     },
+     {
+      "t": "atoms",
+      "ok": false,
+      "fb": "Not quite. Atoms never move between resonance forms."
+     },
+     {
+      "t": "protons",
+      "ok": false,
+      "fb": "Not quite. No H⁺ moves in resonance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Drawing",
+   "title": "Drawing resonance forms",
+   "text": {
+    "book": "<p>A common pattern makes resonance forms easy to generate: any three-atom grouping with a p orbital on each atom has two resonance forms. In X=Y–Z*, the atoms can be C, N, O, P, S or others, and the p orbital on Z can be empty, hold one electron or hold a lone pair. The two forms simply exchange the position of the multiple bond and the asterisk from one end of the grouping to the other.</p><p>Removing H<sup>+</sup> from 2,4-pentanedione gives an anion with a lone pair and a negative charge on the central carbon, which has a C=O bond on each side. Each O=C–C:<sup>−</sup> grouping gives a resonance form with the charge on an oxygen, so the anion has three resonance structures. The carbonate ion, CO<sub>3</sub><sup>2−</sup>, also has three: each singly bonded O<sup>−</sup> next to the C=O can trade places with it. And the pentadienyl radical, with an unpaired electron next to a C=C that is in turn next to another C=C, has three forms placing the electron on carbons 1, 3 and 5.</p>",
+    "plain": "<p><b>Pattern:</b> X=Y–Z with a p orbital on Z (empty, one electron or a lone pair) → move the double bond over: Z=Y–X.</p><p><b>2,4-Pentanedione anion:</b> 3 forms. <b>Carbonate:</b> 3 forms. <b>Pentadienyl radical:</b> 3 forms (electron on C1, C3, C5).</p>"
+   },
+   "examples": {
+    "sports": "Finding three-atom groups is like spotting a give-and-go: the same two-pass pattern shows up all over the field.",
+    "music": "Like a repeating motif: once you hear the X=Y–Z pattern, you find it throughout the piece.",
+    "food": "Carbonate, with three equal resonance forms, is in baking soda's partner, the CO₂ that makes bread rise.",
+    "gaming": "Learn one move (shift the double bond and the charge) and chain it for every combo.",
+    "health": "Bicarbonate and carbonate buffer your blood; their charge is spread over several oxygens.",
+    "racing": "Like a three-car rotation in a pit lane: the same swap repeated gives each car its turn up front."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "drawing"
+    },
+    {
+     "type": "figure",
+     "view": "resonance",
+     "caption": "Computed: carbonate's charge is shared by all three oxygens, and the 2,4-pentanedione anion's by both oxygens and the central carbon."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "resonance"
+     ],
+     "title": "Practice: resonance"
+    }
+   ],
+   "check": {
+    "q": "How many resonance forms does the 2,4-pentanedione anion have?",
+    "options": [
+     {
+      "t": "3",
+      "ok": true,
+      "fb": "Right. One for each C=O next to the carbanion, plus the original."
+     },
+     {
+      "t": "2",
+      "ok": false,
+      "fb": "Not quite. There's a C=O on both sides of the carbanion."
+     },
+     {
+      "t": "4",
+      "ok": false,
+      "fb": "Not quite. Only three placements: C, one O, the other O."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Acetate's C–O bonds are midway between:",
+   "options": [
+    "135 pm and 120 pm",
+    "153 pm and 134 pm",
+    "109 pm and 74 pm",
+    "200 pm and 100 pm"
+   ],
+   "a": 0,
+   "why": "Section 2.4.",
+   "part": "p1"
+  },
+  {
+   "q": "A resonance hybrid:",
+   "options": [
+    "has one unchanging structure",
+    "alternates between forms",
+    "is one of the drawn forms",
+    "exists only in water"
+   ],
+   "a": 0,
+   "why": "Section 2.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Benzene's six C–C bonds are:",
+   "options": [
+    "all equivalent",
+    "alternately long and short",
+    "three single and three double",
+    "ionic"
+   ],
+   "a": 0,
+   "why": "Section 2.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Between resonance forms, what may move?",
+   "options": [
+    "π and nonbonding electrons",
+    "atoms",
+    "σ bonds",
+    "hydrogens"
+   ],
+   "a": 0,
+   "why": "Rule 2.",
+   "part": "p2"
+  },
+  {
+   "q": "In the acetone anion, the hybrid looks more like the form with the charge on:",
+   "options": [
+    "oxygen",
+    "carbon",
+    "hydrogen",
+    "neither"
+   ],
+   "a": 0,
+   "why": "Rule 3.",
+   "part": "p2"
+  },
+  {
+   "q": "A structure with five bonds to carbon is:",
+   "options": [
+    "not a valid resonance form",
+    "a minor resonance form",
+    "the hybrid",
+    "a radical"
+   ],
+   "a": 0,
+   "why": "Rule 4.",
+   "part": "p2"
+  },
+  {
+   "q": "More resonance forms generally means:",
+   "options": [
+    "more stability",
+    "less stability",
+    "no change",
+    "more reactivity always"
+   ],
+   "a": 0,
+   "why": "Rule 5.",
+   "part": "p2"
+  },
+  {
+   "q": "In X=Y–Z*, the asterisk can be:",
+   "options": [
+    "an empty p orbital, one electron or a lone pair",
+    "only a lone pair",
+    "only a positive charge",
+    "a σ bond"
+   ],
+   "a": 0,
+   "why": "Section 2.6.",
+   "part": "p3"
+  },
+  {
+   "q": "Carbonate has how many resonance forms?",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "a": 0,
+   "why": "Worked example.",
+   "part": "p3"
+  },
+  {
+   "q": "In the pentadienyl radical, the unpaired electron is on carbons:",
+   "options": [
+    "1, 3 and 5",
+    "2 and 4",
+    "1 and 5 only",
+    "3 only"
+   ],
+   "a": 0,
+   "why": "Worked example.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Acetate",
+   "body": "Both C–O bonds {{127}} pm.",
+   "say": "Neither drawing is right alone."
+  },
+  {
+   "title": "Hybrid",
+   "body": "One real structure: the resonance {{hybrid}}.",
+   "say": "No flipping."
+  },
+  {
+   "title": "What moves",
+   "body": "Only π and {{nonbonding}} electrons.",
+   "say": "Atoms stay put."
+  },
+  {
+   "title": "Unequal forms",
+   "body": "The hybrid resembles the more {{stable}} form.",
+   "say": "Charge on oxygen."
+  },
+  {
+   "title": "Pattern",
+   "body": "X=Y–Z* ↔ {{*X–Y=Z}}.",
+   "say": "Three-atom groups."
+  },
+  {
+   "title": "Count them",
+   "body": "Carbonate: {{3}} forms.",
+   "say": "Pentanedione anion: 3."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If acetate doesn't flip between its two forms, why draw two?"
+  },
+  {
+   "who": "T",
+   "text": "Because a single line drawing can't show a bond and a half or half a negative charge on each oxygen. The two forms together describe the one real structure. The live figure shows it computed: two identical C–O bonds and both oxygens equally red."
+  },
+  {
+   "who": "S",
+   "text": "How do I know which resonance form matters more?"
+  },
+  {
+   "who": "T",
+   "text": "Put negative charge on the more electronegative atom when you can. In the acetone anion, the form with the charge on oxygen counts for more, and the computed charges show oxygen carrying more of it."
+  },
+  {
+   "who": "S",
+   "text": "And the fastest way to find all the forms?"
+  },
+  {
+   "who": "T",
+   "text": "Look for a multiple bond next to an atom with a p orbital: a lone pair, a single electron, or an empty orbital. Slide the double bond over and move the charge or electron to the other end. Repeat until you're back where you started."
+  }
+ ],
+ "mindmap": {
+  "label": "Resonance",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Hybrid",
+    "part": "p1",
+    "children": [
+     {
+      "label": "acetate",
+      "part": "p1"
+     },
+     {
+      "label": "benzene",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Five rules",
+    "part": "p2",
+    "children": [
+     {
+      "label": "electrons move, atoms don't",
+      "part": "p2"
+     },
+     {
+      "label": "unequal forms",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Drawing",
+    "part": "p3",
+    "children": [
+     {
+      "label": "X=Y–Z*",
+      "part": "p3"
+     },
+     {
+      "label": "carbonate, pentadienyl",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

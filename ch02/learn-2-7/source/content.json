@@ -1,0 +1,521 @@
+{
+ "title": "Acids and Bases, and Noncovalent Interactions",
+ "section": "2.7–2.12",
+ "chapter": "Chapter 2",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/2-7-acids-and-bases-the-bronsted-lowry-definition",
+ "figureUrl": "../polarity/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Brønsted–Lowry",
+   "title": "Brønsted–Lowry acids and bases, and pKa",
+   "text": {
+    "book": "<p>A <b>Brønsted–Lowry acid</b> donates a hydrogen ion, H<sup>+</sup> (a proton), and a <b>Brønsted–Lowry base</b> accepts one. When HCl dissolves in water, HCl is the acid and water the base, giving chloride, the <b>conjugate base</b> of HCl, and hydronium, H<sub>3</sub>O<sup>+</sup>, the <b>conjugate acid</b> of water. Acid–base reactions are reversible. Water can act either way: a base toward HCl, an acid toward ammonia.</p><p>An acid's strength in water is given by its <b>acidity constant</b>, <i>K</i><sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA], usually expressed as p<i>K</i><sub>a</sub> = −log <i>K</i><sub>a</sub>: a stronger acid has a larger <i>K</i><sub>a</sub> and a smaller p<i>K</i><sub>a</sub>. <i>K</i><sub>a</sub> values run from about 10<sup>15</sup> for the strongest acids to 10<sup>−60</sup> for the weakest; inorganic acids such as H<sub>2</sub>SO<sub>4</sub>, HNO<sub>3</sub> and HCl are 10<sup>2</sup> to 10<sup>9</sup>, organic acids generally 10<sup>−5</sup> to 10<sup>−15</sup>. Water's p<i>K</i><sub>a</sub> of 15.74 comes from [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>]/[H<sub>2</sub>O] = (1.0 × 10<sup>−7</sup>)<sup>2</sup>/55.4 = 1.8 × 10<sup>−16</sup>. A strong acid has a weak conjugate base, and a weak acid a strong conjugate base.</p><p>Because H<sup>+</sup> always goes <i>from</i> the stronger acid <i>to</i> the stronger base, p<i>K</i><sub>a</sub> values predict reactions. Acetic acid (4.76) is stronger than water (15.74), so hydroxide removes H<sup>+</sup> from acetic acid to give acetate and water; the products are always the weaker acid and the weaker base. Water (15.74) is stronger than acetylene (25), so hydroxide does not deprotonate acetylene significantly. Acetic acid's <i>K</i><sub>a</sub> is 10<sup>−4.76</sup> = 1.74 × 10<sup>−5</sup>.</p>",
+    "plain": "<p><b>Acid</b> gives H⁺; <b>base</b> takes H⁺. HA + B ⇌ A⁻ (conjugate base) + HB⁺ (conjugate acid).</p><p><b>pKa = −log Ka.</b> Lower pKa = stronger acid = weaker conjugate base.</p><p><b>Prediction:</b> H⁺ moves from the stronger acid to the stronger base. Hydroxide + acetic acid → yes; hydroxide + acetylene → no.</p>"
+   },
+   "examples": {
+    "sports": "H⁺ always goes from the stronger acid to the stronger base, like the ball going to whoever has the strongest grip.",
+    "music": "pKa is a log scale like decibels: each step of 1 is a factor of 10.",
+    "food": "Vinegar is acetic acid, pKa 4.76; baking soda's bicarbonate is a base strong enough to take its proton, which is why they fizz.",
+    "gaming": "A trade only goes through if both players come out with something weaker to lose: stronger acid plus stronger base gives weaker products.",
+    "health": "Stomach acid is HCl (pKa −7.0), which fully donates its proton to water.",
+    "racing": "Battery acid is sulfuric acid, one of the inorganic acids with Ka above 10²."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "pka"
+    },
+    {
+     "type": "steps",
+     "id": "bronsted"
+    }
+   ],
+   "check": {
+    "q": "Will hydroxide (from water, pKa 15.74) remove H⁺ from acetylene (pKa 25)?",
+    "options": [
+     {
+      "t": "no, acetylene is the weaker acid",
+      "ok": true,
+      "fb": "Right. Worked example."
+     },
+     {
+      "t": "yes, completely",
+      "ok": false,
+      "fb": "Not quite. H⁺ goes from the stronger acid to the stronger base, and water is the stronger acid."
+     },
+     {
+      "t": "yes, because acetylene has more hydrogens",
+      "ok": false,
+      "fb": "Not quite. Strength depends on pKa, not hydrogen count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Organic acids",
+   "title": "Organic acids and organic bases",
+   "text": {
+    "book": "<p>Organic acids have a positively polarized hydrogen (blue on a charge map) and come in two main kinds: those with a hydrogen on an electronegative oxygen, such as methanol (p<i>K</i><sub>a</sub> 15.54) and acetic acid (4.76), and those with a hydrogen on a carbon next to a C=O bond, such as acetone (19.3). Methanol and acetic acid are acidic because their conjugate bases keep the negative charge on electronegative oxygen; acetate is further stabilized by resonance. Acetone is acidic because its conjugate base is stabilized by resonance, one of whose forms puts the negative charge on oxygen. Charge maps of methoxide, acetate and the acetone anion all show substantial negative charge on oxygen. <i>Carboxylic acids</i> (–CO<sub>2</sub>H), such as acetic, pyruvic and citric acids, are found in nearly all metabolic pathways; at the pH of about 7.3 inside cells, they exist mostly as their carboxylate anions, –CO<sub>2</sub><sup>−</sup>.</p><p>Organic bases have an atom with a lone pair that can bond to H<sup>+</sup> (reddish on a charge map). Nitrogen compounds such as methylamine are the most common, but oxygen compounds can act as bases toward strong enough acids; methanol and acetone are acids when they donate a proton and bases when their oxygen accepts one. Amino acids, both amines and carboxylic acids, undergo an internal acid–base reaction: alanine exists mainly as a doubly charged <i>zwitterion</i>.</p>",
+    "plain": "<p><b>Organic acids:</b> O–H (methanol 15.54, acetic acid 4.76) or C–H next to C=O (acetone 19.3). Their conjugate bases keep the charge on oxygen, and acetate and the enolate are resonance-stabilized.</p><p><b>Organic bases:</b> a lone pair, usually on N (amines). <b>Amino acids</b> are zwitterions.</p>"
+   },
+   "examples": {
+    "sports": "Acetate spreads its charge over two oxygens like a team spreading the load: that's why acetic acid gives up its proton so readily.",
+    "music": "The acetate ion's two equal oxygens are like a duet singing one note together.",
+    "food": "Citric acid gives lemons their sour taste; at the pH inside your cells it's a citrate anion.",
+    "gaming": "Resonance is a damage-sharing buff: the negative charge is split across more atoms, so each takes less.",
+    "health": "Amino acids in your blood exist as zwitterions, with a –NH₃⁺ and a –CO₂⁻ on the same molecule.",
+    "racing": "Methanol fuel, pKa 15.54, is about as acidic as water: it barely ionizes."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "organic"
+    },
+    {
+     "type": "figure",
+     "view": "acids",
+     "caption": "Computed: methanol, acetic acid and acetone beside their conjugate bases, with how the negative charge is spread over the oxygens and carbon."
+    }
+   ],
+   "check": {
+    "q": "Why is acetic acid (4.76) much more acidic than methanol (15.54)?",
+    "options": [
+     {
+      "t": "acetate's charge is spread over two oxygens by resonance",
+      "ok": true,
+      "fb": "Right. Section 2.10."
+     },
+     {
+      "t": "acetic acid has more hydrogens",
+      "ok": false,
+      "fb": "Not quite. Only the O–H hydrogen is acidic."
+     },
+     {
+      "t": "methoxide puts its charge on carbon",
+      "ok": false,
+      "fb": "Not quite. Methoxide's charge is on oxygen too, but only one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Lewis",
+   "title": "Acids and bases: the Lewis definition",
+   "text": {
+    "book": "<p>A <b>Lewis acid</b> accepts an electron pair and a <b>Lewis base</b> donates one; the pair is shared in a new covalent bond. This definition is broader than Brønsted–Lowry: a Lewis acid needs a vacant, low-energy orbital or a polar bond to hydrogen (H<sup>+</sup> has an empty 1s orbital). Metal cations such as Mg<sup>2+</sup> are Lewis acids, and some metabolic reactions begin with Mg<sup>2+</sup> bonding to an organic diphosphate. Compounds of group 3A elements such as BF<sub>3</sub> and AlCl<sub>3</sub> have unfilled valence orbitals and are Lewis acids, as are many transition-metal compounds such as TiCl<sub>4</sub>, FeCl<sub>3</sub>, ZnCl<sub>2</sub> and SnCl<sub>4</sub>.</p><p>When dimethyl ether, a Lewis base, donates an electron pair to the empty orbital of BF<sub>3</sub>, a curved arrow shows the electron flow from base to acid. On the charge maps, boron becomes more negative after the reaction because it gains electrons, and oxygen more positive because it donates them. Most oxygen- and nitrogen-containing organic compounds are Lewis bases: a divalent oxygen has two lone pairs and a trivalent nitrogen one. Some, like carboxylic acids, esters and amides, can react at more than one site; acetic acid is protonated by sulfuric acid on its C=O oxygen, because that product is stabilized by two resonance forms. Acetaldehyde acts as a Lewis base by donating a lone pair on oxygen to H<sup>+</sup>.</p>",
+    "plain": "<p><b>Lewis acid</b> accepts an electron pair (empty orbital: BF₃, AlCl₃, Mg²⁺, H⁺). <b>Lewis base</b> donates one (lone pair: H₂O, NH₃, ethers, amines).</p><p>Curved arrow: from the base's lone pair to the acid. BF₃ + dimethyl ether → a complex: B gets more negative, O more positive.</p>"
+   },
+   "examples": {
+    "sports": "A Lewis acid is an open receiver; the Lewis base throws the pass (an electron pair) to it.",
+    "music": "Like a duet where one singer brings both notes: the base supplies the whole pair.",
+    "food": "Iron and zinc ions in food act as Lewis acids when they bind to proteins.",
+    "gaming": "A Lewis acid has an empty slot; a Lewis base has a spare item (a lone pair) to fill it.",
+    "health": "Mg²⁺ bound to ATP, a Lewis acid–base pair, is the form of ATP enzymes actually use.",
+    "racing": "AlCl₃, a classic Lewis acid, catalyzes the reactions that make high-octane fuel components."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "lewis",
+     "caption": "Computed: BF₃ and dimethyl ether before and after they bond, with the charges on boron and oxygen."
+    }
+   ],
+   "check": {
+    "q": "In the BF₃–dimethyl ether complex, which atom donates the electron pair?",
+    "options": [
+     {
+      "t": "the ether oxygen",
+      "ok": true,
+      "fb": "Right. Section 2.11."
+     },
+     {
+      "t": "boron",
+      "ok": false,
+      "fb": "Not quite. Boron has the empty orbital; it accepts."
+     },
+     {
+      "t": "fluorine",
+      "ok": false,
+      "fb": "Not quite. Fluorine's lone pairs aren't used here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Noncovalent",
+   "title": "Noncovalent interactions between molecules",
+   "text": {
+    "book": "<p>Interactions <i>between</i> molecules, called <b>intermolecular forces</b>, <b>van der Waals forces</b> or <b>noncovalent interactions</b>, strongly affect properties, especially of large biomolecules. <i>Dipole–dipole forces</i> occur between polar molecules: attractive when unlike charges are together, repulsive when like charges are, with the attractive geometry lower in energy and so predominating. <b>Dispersion forces</b> occur between all neighboring molecules: at any instant one side of even a nonpolar molecule may have a slight excess of electrons, a temporary dipole that induces an opposite one in a neighbor, as in pentane. Individually fleeting, their combined effect can make a substance a liquid or solid.</p><p>The most important noncovalent interaction in biology is the <b>hydrogen bond</b>, an attraction between a hydrogen bonded to an electronegative O or N and an unshared electron pair on another O or N, in essence a very strong dipole–dipole interaction. Hydrogen bonds keep water liquid at ordinary temperatures, hold enzymes in the shapes they need, and pair the strands of DNA. <b>Hydrophilic</b> (\"water-loving\") substances such as table sugar have many –OH groups that hydrogen-bond and dissolve in water; <b>hydrophobic</b> (\"water-fearing\") ones such as vegetable oil don't.</p>",
+    "plain": "<p><b>Dipole–dipole:</b> polar molecules line up + to −. <b>Dispersion:</b> temporary dipoles, in all molecules. <b>Hydrogen bond:</b> O–H or N–H to a lone pair on O or N, the strongest.</p><p><b>Hydrophilic:</b> many OH groups, dissolves in water (sugar). <b>Hydrophobic:</b> no H-bonding groups (oil).</p>"
+   },
+   "examples": {
+    "sports": "Hydrogen bonds are like a team huddle: each player (water molecule) holds onto several others.",
+    "music": "Dispersion forces are like a crowd swaying: one person leans, the neighbor leans the same way.",
+    "food": "Sugar dissolves in tea because of hydrogen bonds; butter won't, because it can't form them.",
+    "gaming": "Hydrogen bonds are a strong but breakable link, much weaker than a covalent bond.",
+    "health": "Hydrogen bonds between bases hold the two strands of your DNA together.",
+    "racing": "Gasoline's molecules are held together only by dispersion forces, which is why it evaporates so easily."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "hbond",
+     "caption": "Computed: the water dimer, the ammonia dimer and the methane dimer, with how strongly each pair holds together."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "acidbase"
+     ],
+     "title": "Practice: acids, bases and noncovalent interactions"
+    }
+   ],
+   "check": {
+    "q": "A hydrogen bond forms between an O–H or N–H hydrogen and:",
+    "options": [
+     {
+      "t": "a lone pair on another O or N",
+      "ok": true,
+      "fb": "Right. Section 2.12."
+     },
+     {
+      "t": "a C–H bond",
+      "ok": false,
+      "fb": "Not quite. C–H hydrogens are barely polarized."
+     },
+     {
+      "t": "a carbon atom",
+      "ok": false,
+      "fb": "Not quite. Carbon in organic molecules usually has no lone pair."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Alkaloids",
+   "title": "Chemistry Matters: alkaloids, from cocaine to dental anesthetics",
+   "text": {
+    "book": "<p>Just as ammonia is a weak base, many nitrogen-containing organic compounds, the amines, are weak bases. Basic amines from natural sources were once called vegetable alkali and are now called <b>alkaloids</b>; more than 20,000 are known. About 50% of pharmaceuticals in use today derive from naturally occurring amines. Morphine, an analgesic, comes from the opium poppy; ephedrine, a bronchodilator, decongestant and appetite suppressant, from <i>Ephedra sinica</i>; cocaine, an anesthetic and stimulant, from the coca bush. (There really was a small amount of cocaine in the original Coca-Cola recipe, removed in 1906.)</p><p>Cocaine is too addictive for most medical use, but its anesthetic properties prompted a search for related nonaddictive compounds, the \"caine\" anesthetics. Procaine (Novocain), the first, was synthesized in 1898 and is still used as a topical anesthetic. Lidocaine (Xylocaine) followed in 1943 and mepivacaine (Carbocaine) in the early 1960s; more recently bupivacaine (Marcaine) and prilocaine (Citanest) have become popular. Both act quickly, but bupivacaine lasts 3 to 6 hours and prilocaine about 45 minutes. All resemble cocaine in part. Since less than 1% of living species have been characterized, many more alkaloids remain to be discovered.</p>",
+    "plain": "<p><b>Alkaloids:</b> basic amines from plants: morphine, ephedrine, cocaine. More than 20,000 known.</p><p><b>Caine anesthetics:</b> procaine (1898), lidocaine (1943), mepivacaine, bupivacaine (lasts 3–6 h), prilocaine (about 45 min), designed from cocaine's anesthetic action without the addiction.</p>"
+   },
+   "examples": {
+    "sports": "Lidocaine is used in sports medicine to numb injuries for treatment.",
+    "music": "Caffeine, an alkaloid too, is many musicians' late-night fuel.",
+    "food": "Caffeine in coffee and theobromine in chocolate are alkaloids.",
+    "gaming": "The caines are like a balanced patch of an overpowered item: keep the numbing, remove the addiction.",
+    "health": "The anesthetic at the dentist is usually lidocaine or a relative.",
+    "racing": "Ephedrine is on banned-substance lists for athletes and drivers because it's a stimulant."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "alkaloids"
+    }
+   ],
+   "check": {
+    "q": "Why are alkaloids basic?",
+    "options": [
+     {
+      "t": "they contain amine nitrogens with lone pairs",
+      "ok": true,
+      "fb": "Right. Chemistry Matters."
+     },
+     {
+      "t": "they contain carboxylic acids",
+      "ok": false,
+      "fb": "Not quite. Those are acidic."
+     },
+     {
+      "t": "they are salts",
+      "ok": false,
+      "fb": "Not quite. They're neutral amines that can accept H⁺."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Water acts as a base when it reacts with:",
+   "options": [
+    "HCl",
+    "NH₃",
+    "NaOH",
+    "acetylide"
+   ],
+   "a": 0,
+   "why": "Section 2.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Ka for a strong acid is:",
+   "options": [
+    "large",
+    "small",
+    "zero",
+    "negative"
+   ],
+   "a": 0,
+   "why": "Section 2.8.",
+   "part": "p1"
+  },
+  {
+   "q": "Which is stronger: HNO₃ (pKa −1.3) or HCN (9.31)?",
+   "options": [
+    "HNO₃",
+    "HCN",
+    "equal",
+    "can't tell"
+   ],
+   "a": 0,
+   "why": "Table 2.3.",
+   "part": "p1"
+  },
+  {
+   "q": "Products of an acid–base reaction are always the:",
+   "options": [
+    "weaker acid and weaker base",
+    "stronger acid and stronger base",
+    "same strength",
+    "ions only"
+   ],
+   "a": 0,
+   "why": "Section 2.9.",
+   "part": "p1"
+  },
+  {
+   "q": "Acetone's acidic hydrogen is on:",
+   "options": [
+    "a carbon next to the C=O",
+    "the oxygen",
+    "the carbonyl carbon",
+    "nowhere"
+   ],
+   "a": 0,
+   "why": "Section 2.10.",
+   "part": "p2"
+  },
+  {
+   "q": "Alanine exists mainly as a:",
+   "options": [
+    "zwitterion",
+    "neutral molecule",
+    "cation",
+    "radical"
+   ],
+   "a": 0,
+   "why": "Section 2.10.",
+   "part": "p2"
+  },
+  {
+   "q": "Which is a Lewis acid?",
+   "options": [
+    "AlCl₃",
+    "NH₃",
+    "CH₃OCH₃",
+    "H₂O as a base"
+   ],
+   "a": 0,
+   "why": "Section 2.11.",
+   "part": "p3"
+  },
+  {
+   "q": "After BF₃ bonds to dimethyl ether, oxygen becomes:",
+   "options": [
+    "more positive",
+    "more negative",
+    "unchanged",
+    "a radical"
+   ],
+   "a": 0,
+   "why": "Section 2.11.",
+   "part": "p3"
+  },
+  {
+   "q": "The forces present between all molecules are:",
+   "options": [
+    "dispersion forces",
+    "hydrogen bonds",
+    "ionic bonds",
+    "dipole–dipole only"
+   ],
+   "a": 0,
+   "why": "Section 2.12.",
+   "part": "p4"
+  },
+  {
+   "q": "Which caine lasts 3 to 6 hours?",
+   "options": [
+    "bupivacaine",
+    "prilocaine",
+    "procaine",
+    "lidocaine"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p5"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Brønsted–Lowry",
+   "body": "Acid gives H⁺; base {{takes}} H⁺.",
+   "say": "Conjugate pairs."
+  },
+  {
+   "title": "pKa",
+   "body": "Lower pKa = {{stronger}} acid.",
+   "say": "pKa = −log Ka."
+  },
+  {
+   "title": "Prediction",
+   "body": "H⁺ goes to the {{stronger}} base.",
+   "say": "Products are weaker."
+  },
+  {
+   "title": "Organic acids",
+   "body": "Charge on {{oxygen}}, spread by resonance.",
+   "say": "Acetate, enolate."
+  },
+  {
+   "title": "Lewis",
+   "body": "Acid accepts an electron {{pair}}.",
+   "say": "BF₃ + ether."
+  },
+  {
+   "title": "Hydrogen bond",
+   "body": "O–H or N–H to a {{lone pair}}.",
+   "say": "Water, DNA."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is a strong acid's conjugate base weak?"
+  },
+  {
+   "who": "T",
+   "text": "A strong acid lets go of H⁺ easily, which means its conjugate base doesn't hold H⁺ tightly. That's exactly what a weak base is. Chloride barely holds a proton; hydroxide holds one tightly, so water is a weak acid."
+  },
+  {
+   "who": "S",
+   "text": "What makes acetate a weaker base than methoxide?"
+  },
+  {
+   "who": "T",
+   "text": "Acetate spreads its negative charge over two oxygens by resonance, so each oxygen carries less. The live figure computes the charges: you can see the difference between one oxygen holding it and two sharing it."
+  },
+  {
+   "who": "S",
+   "text": "How strong is a hydrogen bond compared with a covalent bond?"
+  },
+  {
+   "who": "T",
+   "text": "Much weaker. The computed water dimer holds together by about a twentieth of an O–H bond's strength, but there are so many of them in water and in proteins that together they matter enormously."
+  }
+ ],
+ "mindmap": {
+  "label": "Acids and bases",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Brønsted–Lowry",
+    "part": "p1",
+    "children": [
+     {
+      "label": "pKa",
+      "part": "p1"
+     },
+     {
+      "label": "predicting",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Organic",
+    "part": "p2",
+    "children": [
+     {
+      "label": "O–H and C–H acids",
+      "part": "p2"
+     },
+     {
+      "label": "amines",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Lewis",
+    "part": "p3",
+    "children": [
+     {
+      "label": "BF₃, Mg²⁺",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Noncovalent",
+    "part": "p4",
+    "children": [
+     {
+      "label": "hydrogen bonds",
+      "part": "p4"
+     },
+     {
+      "label": "dispersion",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "Alkaloids",
+    "part": "p5",
+    "children": [
+     {
+      "label": "caine anesthetics",
+      "part": "p5"
+     }
+    ]
+   }
+  ]
+ }
+}

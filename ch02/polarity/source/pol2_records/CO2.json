@@ -1,0 +1,60 @@
+{
+"key": "CO2",
+"smiles": "O=C=O",
+"charge": 0,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -188.58743692752563,
+"energy_water_hartree": -188.590891109592,
+"atoms": [
+{
+"el": "O",
+"xyz": [
+-1.1696,
+0.0,
+0.0
+]
+},
+{
+"el": "C",
+"xyz": [
+0.0,
+-0.0,
+-0.0
+]
+},
+{
+"el": "O",
+"xyz": [
+1.1696,
+0.0,
+0.0
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.1696
+],
+[
+1,
+2,
+1.1696
+]
+],
+"iao_charges": [
+-0.349,
+0.698,
+-0.349
+],
+"esp_min_au": -0.02070448357167809,
+"esp_max_au": 0.06287556700971653,
+"seconds": 17,
+"dipole_D": 6.424524414521136e-11,
+"dipole_vec_D": [
+-6.424524302917339e-11,
+8.543989533269538e-15,
+8.390500887930042e-15
+]
+}

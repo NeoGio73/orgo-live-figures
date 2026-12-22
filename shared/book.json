@@ -30,6 +30,34 @@
    "short": "Structure and Bonding"
   },
   {
+   "n": 2,
+   "title": "Polar Covalent Bonds; Acids and Bases",
+   "pages": [
+    {
+     "path": "ch02/learn-2-1",
+     "sections": "2.1–2.3",
+     "title": "Polar Covalent Bonds, Dipole Moments and Formal Charges"
+    },
+    {
+     "path": "ch02/learn-2-4",
+     "sections": "2.4–2.6",
+     "title": "Resonance"
+    },
+    {
+     "path": "ch02/learn-2-7",
+     "sections": "2.7–2.12",
+     "title": "Acids and Bases, and Noncovalent Interactions"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch02/polarity",
+     "title": "Polarity, resonance, acids and bases: dipole moments, charge maps and hydrogen bonds"
+    }
+   ],
+   "short": "Polar Bonds; Acids and Bases"
+  },
+  {
    "n": 10,
    "title": "Organohalides",
    "pages": [

@@ -181,6 +181,8 @@ if all(k in M for k, _ in HET):
                   "title": "Hybridization of nitrogen, oxygen, phosphorus and sulfur", "text": txt,
                   "table": {"caption": "B3LYP/6-31G* geometries (methyl phosphate in implicit water), gas phase otherwise; angles averaged over equivalent pairs; methyl phosphate's as ranges. Charge maps: B3LYP/6-31+G* electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface. Measured: Section 1.10.",
                             "head": ["Molecule", "Angle", "Computed", "Measured (textbook)"], "rows": rows}})
+    for k in keys:   # bonds by covalent radii (the stored list missed S-H)
+        d = M[k]; d["bonds"] = [[i, j, 0] for i in range(len(d["atoms"])) for j in near(d, i) if j > i]
     mols["hetero"] = {k: mol_entry(M[k], n) for k, n in HET}
 
 ORDER = ["bonds", "hybrids", "mo", "hetero"]

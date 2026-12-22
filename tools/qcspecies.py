@@ -92,7 +92,11 @@ def iao_charges(mol, mf):
 def b64(a): return base64.b64encode(a.tobytes()).decode()
 
 
+RCOV = {"H": 0.31, "Li": 1.28, "B": 0.84, "C": 0.76, "N": 0.71, "O": 0.66, "F": 0.57, "Na": 1.66, "Mg": 1.41, "Al": 1.21, "Si": 1.11,
+        "P": 1.07, "S": 1.05, "Cl": 1.02, "Br": 1.20, "I": 1.39}
 def bond_cut(a, b):
+    """bonded if closer than 1.25 x the sum of covalent radii (Cordero 2008); the old fixed cutoffs missed S-H, C-Li and Na-Cl"""
+    if a in RCOV and b in RCOV: return 1.25 * (RCOV[a] + RCOV[b])
     if "H" in (a, b): return 1.25
     if "S" in (a, b) or "Cl" in (a, b) or "Br" in (a, b): return 1.95
     return 1.80

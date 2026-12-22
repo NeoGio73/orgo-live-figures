@@ -1,0 +1,68 @@
+{
+"key": "carbonate",
+"smiles": "[O-]C(=O)[O-]",
+"charge": -2,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -263.6948532945027,
+"energy_water_hartree": -264.08481045825886,
+"atoms": [
+{
+"el": "O",
+"xyz": [
+-0.1975,
+-1.2982,
+-0.0
+]
+},
+{
+"el": "C",
+"xyz": [
+-0.0,
+0.0,
+0.0001
+]
+},
+{
+"el": "O",
+"xyz": [
+-1.0256,
+0.8201,
+-0.0
+]
+},
+{
+"el": "O",
+"xyz": [
+1.2231,
+0.4781,
+-0.0
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.3131
+],
+[
+1,
+2,
+1.3131
+],
+[
+1,
+3,
+1.3132
+]
+],
+"iao_charges": [
+-0.877,
+0.631,
+-0.877,
+-0.877
+],
+"esp_min_au": -0.4369784999178963,
+"esp_max_au": -0.383848620477516,
+"seconds": 33
+}

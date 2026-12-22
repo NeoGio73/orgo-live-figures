@@ -1,0 +1,418 @@
+{
+ "title": "Polar Covalent Bonds, Dipole Moments and Formal Charges",
+ "section": "2.1–2.3",
+ "chapter": "Chapter 2",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/2-1-polar-covalent-bonds-and-electronegativity",
+ "figureUrl": "../polarity/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Polar bonds",
+   "title": "Polar covalent bonds and electronegativity",
+   "text": {
+    "book": "<p>Most bonds are neither fully ionic, like Na<sup>+</sup>Cl<sup>−</sup>, nor fully covalent, like the C–C bond of ethane, but somewhere in between. In a <b>polar covalent bond</b> the bonding electrons are attracted more strongly by one atom than the other, so the electron distribution isn't symmetrical. The symbol δ means a <i>partial</i> charge: δ+ for the electron-poor atom, δ− for the electron-rich one.</p><p>Bond polarity comes from differences in <b>electronegativity (EN)</b>, an atom's ability to attract the shared electrons in a covalent bond. On this arbitrary scale fluorine is highest (4.0) and cesium lowest (0.7); electronegativity increases from left to right across the periodic table and decreases down a group. Carbon is intermediate at 2.5. As a rough guide, bonds between atoms whose electronegativities differ by less than 0.5 are nonpolar covalent, by 0.5 to 2 polar covalent, and by more than 2 largely ionic. C–H bonds (C 2.5, H 2.1) are relatively nonpolar. Bonds from carbon to oxygen (3.5) or nitrogen (3.0) are polarized toward the heteroatom, leaving carbon δ+, as in the C–O bond of methanol; bonds to less electronegative elements make carbon δ−, as in the C–Li bond of methyllithium. A crossed arrow shows the direction: its tail is δ+ and its head δ−.</p><p><b>Electrostatic potential maps</b> use color to show calculated charge distributions, red for electron-rich (δ−) and blue for electron-poor (δ+). The shifting of σ electrons in response to the electronegativity of nearby atoms is the <b>inductive effect</b>: metals such as lithium and magnesium donate electrons inductively, while reactive nonmetals such as oxygen and nitrogen withdraw them.</p>",
+    "plain": "<p><b>Polar covalent bond:</b> shared electrons pulled toward one atom: δ− there, δ+ on the other.</p><p><b>Electronegativity:</b> F 4.0 (highest), O 3.5, N 3.0, C 2.5, H 2.1, Cs 0.7. Difference &lt; 0.5 nonpolar, 0.5–2 polar, &gt; 2 ionic.</p><p><b>Charge maps:</b> red δ−, blue δ+. <b>Inductive effect:</b> electrons in σ bonds shift toward electronegative atoms.</p>"
+   },
+   "examples": {
+    "sports": "A polar bond is a tug-of-war between unequal teams: the rope (the electrons) ends up closer to the stronger side.",
+    "music": "Like a stereo with the balance turned toward one speaker: the sound (electron density) is still shared, just not evenly.",
+    "food": "Sugar dissolves in water and oil doesn't: sugar is full of polar O–H bonds, oil mostly nonpolar C–H bonds.",
+    "gaming": "Electronegativity is a pull stat: fluorine has max pull (4.0), carbon mid-tier (2.5).",
+    "health": "Many drugs need polar groups to dissolve in blood and nonpolar parts to slip through cell membranes.",
+    "racing": "Gasoline is almost all C–H and C–C bonds, nonpolar, which is why water and fuel separate in a contaminated tank."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "en"
+    },
+    {
+     "type": "figure",
+     "view": "polar",
+     "caption": "Computed: methanol's C–O bond leaves carbon δ+; methyllithium's C–Li bond makes carbon δ−; dimethyl sulfoxide's formal charges show on its map."
+    }
+   ],
+   "check": {
+    "q": "In methyllithium, CH₃Li, the carbon is:",
+    "options": [
+     {
+      "t": "δ−, because lithium is less electronegative",
+      "ok": true,
+      "fb": "Right. Section 2.1."
+     },
+     {
+      "t": "δ+, as in methanol",
+      "ok": false,
+      "fb": "Not quite. Methanol's carbon is bonded to O, which is more electronegative."
+     },
+     {
+      "t": "neutral",
+      "ok": false,
+      "fb": "Not quite. The C–Li bond is polar."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Dipoles",
+   "title": "Polar covalent bonds and dipole moments",
+   "text": {
+    "book": "<p>Molecules as a whole are often polar too. Molecular polarity results from the vector sum of all the individual bond polarities and lone-pair contributions. Strongly polar substances are often soluble in polar solvents like water; less polar ones are not. Net polarity is measured by the <b>dipole moment</b>, μ, the magnitude of the charge <i>Q</i> at either end of the molecular dipole times the distance <i>r</i> between them, μ = <i>Q</i> × <i>r</i>, in debyes (1 D = 3.336 × 10<sup>−30</sup> C·m). A positive and a negative charge (1.60 × 10<sup>−19</sup> C each) 100 pm apart give 4.80 D.</p><p>In Table 2.1 sodium chloride has the largest dipole moment, 9.00 D, because it is ionic. Even small molecules such as water (1.85 D), methanol (1.70 D) and ammonia (1.47 D) have substantial dipole moments, both because they contain strongly electronegative atoms and because they have lone pairs, which stick out into space away from the positive nuclei. Molecules such as carbon dioxide, methane, ethane and benzene have zero dipole moments: their symmetry makes the individual bond polarities and lone-pair contributions cancel exactly. In methylamine (1.31 D), the dipole points from the CH<sub>3</sub> group toward nitrogen's lone pair.</p>",
+    "plain": "<p><b>Dipole moment</b> μ = Q × r, in debyes (D). It's the whole molecule's polarity: the sum of bond polarities and lone pairs.</p><p><b>Big:</b> NaCl 9.00 D (ionic); water 1.85, methanol 1.70, ammonia 1.47 (O, N and lone pairs).</p><p><b>Zero:</b> CO₂, CH₄, ethane, benzene: symmetry cancels.</p>"
+   },
+   "examples": {
+    "sports": "A dipole is like a tug in two directions on a rope: equal pulls in opposite directions (CO₂) cancel out.",
+    "music": "Two speakers playing out of phase cancel, like the two C=O dipoles of CO₂.",
+    "food": "A microwave oven heats food by twisting the dipoles of water molecules back and forth.",
+    "gaming": "The dipole moment is a vector: add up every arrow, and symmetric builds sum to zero.",
+    "health": "Water's large dipole moment is why it dissolves salts and so many biological molecules.",
+    "racing": "Methanol racing fuel (μ = 1.70 D) mixes with water; gasoline, nearly μ = 0, doesn't."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "dipoles",
+     "caption": "Computed: the dipole moments of Table 2.1 recalculated and compared with the measured values."
+    },
+    {
+     "type": "bars",
+     "id": "dipoles"
+    },
+    {
+     "type": "steps",
+     "id": "polar"
+    }
+   ],
+   "check": {
+    "q": "Why does CO₂ have no dipole moment even though its C=O bonds are polar?",
+    "options": [
+     {
+      "t": "its two bond dipoles point in opposite directions and cancel",
+      "ok": true,
+      "fb": "Right. Section 2.2."
+     },
+     {
+      "t": "carbon and oxygen have equal electronegativity",
+      "ok": false,
+      "fb": "Not quite. Oxygen is much more electronegative."
+     },
+     {
+      "t": "it has no lone pairs",
+      "ok": false,
+      "fb": "Not quite. Each oxygen has two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Formal charge",
+   "title": "Formal charges",
+   "text": {
+    "book": "<p>Atoms with an apparently abnormal number of bonds carry <b>formal charges</b>. In dimethyl sulfoxide (CH<sub>3</sub>SOCH<sub>3</sub>), a solvent used to preserve biological cell lines at low temperature, sulfur has three bonds instead of the usual two and a formal positive charge, and oxygen has one bond instead of two and a formal negative charge; its charge map shows oxygen red and sulfur relatively blue. Formal charges are a bookkeeping device, not real ionic charges. Each atom is counted as owning one electron of each bond it shares, plus its own lone pairs.</p><p>In methane, carbon owns 8/2 = 4 electrons, the same as a neutral carbon atom: no formal charge. In ammonia, nitrogen owns 6/2 + 2 = 5, the same as a nitrogen atom: no formal charge. In dimethyl sulfoxide, sulfur owns only 5 (one in each S–C bond, one in the S–O bond and a lone pair) against 6 for a free sulfur atom: +1. Oxygen owns 7 (one in the O–S bond, six in three lone pairs) against 6: −1. In general,</p><p style=\"text-align:center\">formal charge = (valence electrons of the free atom) − (½ bonding electrons + nonbonding electrons).</p><p>Table 2.2 summarizes common cases: carbon with three bonds is +1 with no lone electrons, 0 with one (a radical) and −1 with a lone pair; nitrogen with four bonds is +1 and with two bonds −1; oxygen and sulfur with three bonds are +1 and with one bond −1; phosphorus with four bonds is +1.</p>",
+    "plain": "<p><b>Formal charge</b> = valence electrons − (½ bonding electrons + lone-pair electrons).</p><p>Bookkeeping only, but it hints at reactivity. <b>DMSO:</b> S +1, O −1.</p><p><b>Shortcuts:</b> N with 4 bonds +1; O with 3 bonds +1, with 1 bond −1; C with 3 bonds and an empty orbital +1, with a lone pair −1.</p>"
+   },
+   "examples": {
+    "sports": "Formal charge is like a scorecard: it counts who 'owns' which electrons, not where the ball physically is.",
+    "music": "Formal charges are like the key signature: notation that helps you read the piece, not sound itself.",
+    "food": "The ammonium ion, NH₄⁺, in baking ammonia carries a formal +1 on nitrogen.",
+    "gaming": "Formal charge is inventory accounting: count half of every shared item plus everything you hold alone.",
+    "health": "DMSO, with its S⁺–O⁻ bond, protects stored cells from ice damage when they're frozen.",
+    "racing": "Nitromethane drag fuel, CH₃NO₂, has a nitrogen with a formal +1 and an oxygen with −1."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "formal"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "polar"
+     ],
+     "title": "Practice: polarity and formal charge"
+    }
+   ],
+   "check": {
+    "q": "What is the formal charge on oxygen in the hydronium ion, H₃O⁺?",
+    "options": [
+     {
+      "t": "+1",
+      "ok": true,
+      "fb": "Right. 6 − (3 + 2)."
+     },
+     {
+      "t": "0",
+      "ok": false,
+      "fb": "Not quite. Oxygen owns only 5 electrons here."
+     },
+     {
+      "t": "−1",
+      "ok": false,
+      "fb": "Not quite. That would be oxygen with one bond and three lone pairs."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bonds between atoms whose electronegativities differ by more than 2 are:",
+   "options": [
+    "largely ionic",
+    "nonpolar covalent",
+    "polar covalent",
+    "metallic"
+   ],
+   "a": 0,
+   "why": "Section 2.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Oxygen's electronegativity is:",
+   "options": [
+    "3.5",
+    "3.0",
+    "4.0",
+    "2.5"
+   ],
+   "a": 0,
+   "why": "Section 2.1.",
+   "part": "p1"
+  },
+  {
+   "q": "In a crossed arrow, the head points to the:",
+   "options": [
+    "δ− end",
+    "δ+ end",
+    "nucleus",
+    "lone pair only"
+   ],
+   "a": 0,
+   "why": "Section 2.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Lithium and magnesium inductively:",
+   "options": [
+    "donate electrons",
+    "withdraw electrons",
+    "do neither",
+    "form π bonds"
+   ],
+   "a": 0,
+   "why": "Section 2.1.",
+   "part": "p1"
+  },
+  {
+   "q": "μ = Q × r gives 4.80 D for one electron charge separated by:",
+   "options": [
+    "100 pm",
+    "1 pm",
+    "1 nm",
+    "1 m"
+   ],
+   "a": 0,
+   "why": "Section 2.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Water's dipole moment is:",
+   "options": [
+    "1.85 D",
+    "0 D",
+    "9.00 D",
+    "1.47 D"
+   ],
+   "a": 0,
+   "why": "Table 2.1.",
+   "part": "p2"
+  },
+  {
+   "q": "Benzene's dipole moment is zero because:",
+   "options": [
+    "its symmetry cancels the bond polarities",
+    "C–H bonds are ionic",
+    "it has lone pairs",
+    "it is charged"
+   ],
+   "a": 0,
+   "why": "Section 2.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Methylamine's dipole points toward:",
+   "options": [
+    "the nitrogen lone pair",
+    "the CH₃ group",
+    "a hydrogen",
+    "nowhere"
+   ],
+   "a": 0,
+   "why": "Worked example.",
+   "part": "p2"
+  },
+  {
+   "q": "Formal charges are:",
+   "options": [
+    "a bookkeeping device",
+    "measured ionic charges",
+    "always equal to partial charges",
+    "only for ions"
+   ],
+   "a": 0,
+   "why": "Section 2.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Nitrogen with two bonds and two lone pairs has formal charge:",
+   "options": [
+    "−1",
+    "+1",
+    "0",
+    "−2"
+   ],
+   "a": 0,
+   "why": "5 − (2 + 4).",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Polar bonds",
+   "body": "Electrons pulled toward the more {{electronegative}} atom.",
+   "say": "δ− there, δ+ on the other."
+  },
+  {
+   "title": "Electronegativity",
+   "body": "F 4.0 … C {{2.5}} … Cs 0.7.",
+   "say": "Up and to the right."
+  },
+  {
+   "title": "Charge maps",
+   "body": "Red = electron-{{rich}}, blue = electron-poor.",
+   "say": "Methanol vs methyllithium."
+  },
+  {
+   "title": "Dipole moment",
+   "body": "μ = Q × {{r}}, in debyes.",
+   "say": "Bonds and lone pairs add."
+  },
+  {
+   "title": "Symmetry",
+   "body": "CO₂, CH₄, benzene: μ = {{0}}.",
+   "say": "Polarities cancel."
+  },
+  {
+   "title": "Formal charge",
+   "body": "Valence − (½ bonding + {{nonbonding}}).",
+   "say": "DMSO: S⁺, O⁻."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If C–H bonds are slightly polar, why is methane's dipole moment zero?"
+  },
+  {
+   "who": "T",
+   "text": "Because a dipole moment is a vector sum. Methane's four C–H bonds point to the corners of a tetrahedron, and their small polarities cancel exactly. The same happens for CO₂, where two strongly polar C=O bonds point in opposite directions."
+  },
+  {
+   "who": "S",
+   "text": "Is a formal charge where the charge really is?"
+  },
+  {
+   "who": "T",
+   "text": "Not exactly. It's bookkeeping. In DMSO the oxygen really is electron-rich and the sulfur electron-poor, so the formal charges point the right way, but the actual partial charges are smaller than ±1. The live figure computes them."
+  },
+  {
+   "who": "S",
+   "text": "So what do the colors on a charge map actually show?"
+  },
+  {
+   "who": "T",
+   "text": "The electrostatic potential at the molecule's surface: how a positive test charge would feel there. Red is attractive, electron-rich; blue is repulsive, electron-poor."
+  }
+ ],
+ "mindmap": {
+  "label": "Polarity",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Polar bonds",
+    "part": "p1",
+    "children": [
+     {
+      "label": "electronegativity",
+      "part": "p1"
+     },
+     {
+      "label": "inductive effect",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Dipole moment",
+    "part": "p2",
+    "children": [
+     {
+      "label": "μ = Q × r",
+      "part": "p2"
+     },
+     {
+      "label": "symmetry cancels",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Formal charge",
+    "part": "p3",
+    "children": [
+     {
+      "label": "bookkeeping",
+      "part": "p3"
+     },
+     {
+      "label": "DMSO",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}
