@@ -59,14 +59,17 @@ def formula(smiles):
     return rdMolDescriptors.CalcMolFormula(real(smiles))
 
 
-def draw(smiles, name, scale=30, hl=None, wedge_terminal=False, zigzag=False, coordgen=False):
+def draw(smiles, name, scale=30, hl=None, wedge_terminal=False, zigzag=False, coordgen=False, chiral_h=False):
     """SVG of the structure; every formal charge is drawn circled. hl: atom indices to highlight.
     wedge_terminal: put each chirality center's wedge or hash on its bond to a one-atom branch (a methyl), as
     textbooks draw tactic polymers, instead of wherever RDKit puts it.
     zigzag: lay a chain whose every branch is one atom (a polypropylene segment) out as a regular zigzag, each
     branch pointing straight out from its vertex, so the wedges and hashes read as in Figure 31.2.
-    coordgen: lay out the 2D structure with CoordGen, which draws bridged ring systems (morphine) far more cleanly."""
+    coordgen: lay out the 2D structure with CoordGen, which draws bridged ring systems (morphine) far more cleanly.
+    chiral_h: draw the hydrogen on each chirality center, so the wedge or hash shows all four groups (R/S practice)."""
     m = _labelled(smiles)
+    if chiral_h:
+        m = Chem.AddHs(m, onlyOnAtoms=tuple(a.GetIdx() for a in m.GetAtoms() if a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED))
     Chem.Kekulize(m, clearAromaticFlags=True)   # keep the drawn double bonds as written
     fcs = {}
     for a in m.GetAtoms():
@@ -173,7 +176,7 @@ def draw(smiles, name, scale=30, hl=None, wedge_terminal=False, zigzag=False, co
     return svg.replace("<svg ", f'<svg role="img" aria-label="{name}" ', 1)
 
 
-def entry(smiles, name, hl=None, wedge_terminal=False, zigzag=False, coordgen=False, **kw):
-    e = {"name": name, "smiles": smiles, "formula": formula(smiles), "svg": draw(smiles, name, hl=hl, wedge_terminal=wedge_terminal, zigzag=zigzag, coordgen=coordgen)}
+def entry(smiles, name, hl=None, wedge_terminal=False, zigzag=False, coordgen=False, chiral_h=False, **kw):
+    e = {"name": name, "smiles": smiles, "formula": formula(smiles), "svg": draw(smiles, name, hl=hl, wedge_terminal=wedge_terminal, zigzag=zigzag, coordgen=coordgen, chiral_h=chiral_h)}
     e.update(kw)
     return e

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chirality Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*SHARED_CSS*/
+.tabs.sets { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.tabs.sets button { text-align: left; }
+.atomlabel.nm { font-size: 12px; text-align: center; line-height: 1.25; }
+.atomlabel.nm.on { font-weight: 600; border-color: var(--accent); }
+.tabs.vars { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+.plot { position: absolute; inset: 0; display: none; background: var(--panel); padding: 4px; }
+.plot svg { width: 100%; height: 100%; display: block; }
+.plot text { font: 12px var(--font-ui, sans-serif); fill: var(--ink, #222); }
+.plot .muted { fill: var(--muted, #777); }
+.stagewrap.plotmode .plot { display: block; }
+.stagewrap.plotmode canvas, .stagewrap.plotmode .stagetools, .stagewrap.plotmode .hint { visibility: hidden; }
+.loading { font-size: 13px; color: var(--muted); }
+.cmp td.num, .cmp th.num { text-align: right; font-family: var(--font-num); }
+.cmp tr.on td { font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1 id="ttl"></h1>
+    <span class="where" id="where"></span>
+  </header>
+  <div class="body">
+    <div class="stagewrap" id="stage">
+      <canvas id="gl" aria-label="Rotatable three-dimensional models of the molecules in the chosen view, each with its computed charge map. The panel and table give the same information in words and numbers." role="img"></canvas>
+      <div class="plot" id="plot"></div>
+      <div class="nogl" id="nogl">This figure needs WebGL, which this browser has turned off. The panel and table still give every value.</div>
+      <div class="hint" id="hint">Drag to rotate</div>
+      <div class="stagetools">
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="tabs sets" id="tabs" role="group" aria-label="Choose a view"></div>
+      <section class="pane on">
+        <h2 id="setname"></h2>
+        <div class="tabs center vars" id="vars" role="group" aria-label="Choose a version of the plot" hidden></div>
+        <p id="settext"></p>
+        <div id="mapbox">
+          <label class="check" for="showmap"><input type="checkbox" id="showmap" checked> <span id="showmaplabel">Show the charge map</span></label>
+          <div class="scale" aria-hidden="true"><div class="bar"></div><div class="ends"><span id="scale-neg"></span><span id="scale-pos"></span></div></div>
+          <p class="s" id="scalenote" style="font-size:12.5px;color:var(--muted)"></p>
+        </div>
+        <p class="loading" id="loading" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+  <div class="wide">
+    <table class="cmp" id="cmp"><caption id="cmpcap"></caption><thead id="cmphead"></thead><tbody></tbody></table>
+  </div>
+  <p class="caption" id="caption"></p>
+  <details class="how"><summary>How this was computed</summary><div id="how"></div></details>
+  <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+  <p class="credit" id="credit"></p>
+</main>
+<script src="data/index.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/*SHARED_JS*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = window.FIG_DATA;
+  function $(id) { return document.getElementById(id); }
+  if (!D) { $("settext").textContent = "The figure's data (data/index.js) did not load."; return; }
+  $("ttl").textContent = D.title; $("where").textContent = D.where; $("caption").innerHTML = D.caption; $("credit").innerHTML = D.credit; $("how").innerHTML = D.how;
+  function viewOf(id) { return D.views.filter(function (v) { return v.id === id; })[0]; }
+  var state = { view: D.views[0].id, variant: 0, focus: null, map: true };
+  function applyView(s) {
+    if (!s) return;
+    var parts = String(s).split(":");
+    if (viewOf(parts[0])) { state.view = parts[0]; state.focus = null; state.variant = parts[1] ? Number(parts[1]) || 0 : 0; return; }
+    for (var i = 0; i < D.views.length; i++) {
+      var al = D.views[i].aliases;
+      if (al && al[s] != null) { state.view = D.views[i].id; state.focus = al[s]; state.variant = 0; return; }
+    }
+  }
+  applyView(new URLSearchParams(location.search).get("view"));
+  D.views.forEach(function (v) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-v", v.id);
+    b.innerHTML = v.tab + (v.sub ? "<small>" + v.sub + "</small>" : "");
+    b.addEventListener("click", function () { state.view = v.id; state.focus = null; state.variant = 0; update(); });
+    $("tabs").appendChild(b);
+  });
+  $("showmap").addEventListener("change", function (e) { state.map = e.target.checked; update(); });
+  window.addEventListener("message", function (e) { var d = e.data; if (!d || d.type !== "live-figure-view") return; applyView(d.view); update(); });
+
+  function fillTable(t) {
+    var head = $("cmphead"), tb = document.querySelector("#cmp tbody"); tb.innerHTML = ""; head.innerHTML = "";
+    $("cmp").style.display = t ? "" : "none"; if (!t) return;
+    head.innerHTML = "<tr>" + t.head.map(function (h, i) { return "<th" + (i ? ' class="num"' : "") + ">" + h + "</th>"; }).join("") + "</tr>";
+    t.rows.forEach(function (r) {
+      var tr = document.createElement("tr"); if (r.on || (state.focus && r.key === state.focus)) tr.className = "on";
+      tr.innerHTML = (r.cells || r).map(function (c, i) { return "<td" + (i ? ' class="num"' : "") + ">" + c + "</td>"; }).join(""); tb.appendChild(tr);
+    });
+    $("cmpcap").innerHTML = t.caption || "";
+  }
+  function syncPanel() {
+    var v = viewOf(state.view), plot = v.kind === "plot";
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === v.id)); });
+    $("stage").classList.toggle("plotmode", plot); $("mapbox").hidden = plot;
+    $("setname").innerHTML = v.title;
+    var vars = $("vars"); vars.innerHTML = "";
+    if (plot) {
+      var V = v.variants, cur = V[Math.min(state.variant, V.length - 1)];
+      vars.hidden = V.length < 2;
+      V.forEach(function (x, i) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = x.label; b.setAttribute("aria-pressed", String(i === state.variant));
+        b.addEventListener("click", function () { state.variant = i; update(); }); vars.appendChild(b);
+      });
+      $("plot").innerHTML = cur.svg; $("settext").innerHTML = cur.text || v.text; fillTable(cur.table || v.table);
+      return;
+    }
+    vars.hidden = true; $("settext").innerHTML = v.text;
+    $("mapbox").hidden = !v.scale;   // a structure-only view (no surfaces) has no charge map
+    $("showmaplabel").textContent = v.mapLabel || "Show the charge map";   // e.g. orbital views show orbital lobes
+    if (v.mapOff) { state.map = false; state.autoOff = true; $("showmap").checked = false; }   // a view about shape opens with the map hidden
+    else if (state.autoOff) { state.map = true; state.autoOff = false; $("showmap").checked = true; }
+    if (v.scale) { $("scale-neg").textContent = v.scale.neg; $("scale-pos").textContent = v.scale.pos; $("scalenote").textContent = v.scale.note || ""; }
+    fillTable(v.table);
+  }
+  var loading = {};
+  function need(id, done) {
+    var M = window.FIG_MOLS || {};
+    if (M[id]) { done(); return; }
+    if (loading[id]) { loading[id].push(done); return; }
+    loading[id] = [done]; $("loading").textContent = "Loading the 3D models…";
+    var s = document.createElement("script"); s.src = "data/" + id + ".js";
+    s.onload = function () { $("loading").textContent = ""; var q = loading[id]; delete loading[id]; q.forEach(function (f) { f(); }); };
+    s.onerror = function () { $("loading").textContent = "The 3D models for this view did not load."; delete loading[id]; };
+    document.head.appendChild(s);
+  }
+  var sync3d = function () {};
+  // the address bar names the view (an alias if one picked it, ":n" for a variant)
+  function urlView() {
+    var v = viewOf(state.view), al = v && v.aliases;
+    if (state.focus != null && al) for (var k in al) if (al[k] === state.focus) return k;
+    return state.view + (state.variant ? ":" + state.variant : "");
+  }
+  function update() { syncPanel(); sync3d(); if (window.LFurl) LFurl({ view: urlView() }); }
+  syncPanel();
+  var st = LiveFigure.stage({ stage: $("stage"), canvas: $("gl"), home: [0, -14, 20], target: [0, 0, 0], fov: 32, fovNarrow: 44 });
+  if (!st) return;
+  var NEG = [199 / 255, 41 / 255, 33 / 255], MID = [242 / 255, 240 / 255, 230 / 255], POS = [33 / 255, 84 / 255, 204 / 255];
+  function colors(geo, s, offset, range) {
+    var ev = LiveFigure.bytes(s.esp, Int16Array), col = new Float32Array(ev.length * 3);
+    for (var k = 0; k < ev.length; k++) {
+      var t = Math.max(-1, Math.min(1, (ev[k] / 40000 - offset) / range)), a = t < 0 ? NEG : POS, w = Math.abs(t);
+      col[3 * k] = MID[0] + (a[0] - MID[0]) * w; col[3 * k + 1] = MID[1] + (a[1] - MID[1]) * w; col[3 * k + 2] = MID[2] + (a[2] - MID[2]) * w;
+    }
+    geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  }
+  var groups = {};
+  function build(v) {
+    var M = window.FIG_MOLS[v.id], g = new THREE.Group(), ext = [], hts = [], subs = {};
+    v.mols.forEach(function (k) {
+      var xs = M[k].atoms.map(function (a) { return a.xyz[0]; }), ys = M[k].atoms.map(function (a) { return a.xyz[1]; });
+      ext.push(Math.max.apply(null, xs) - Math.min.apply(null, xs) + 4.4); hts.push(Math.max.apply(null, ys) - Math.min.apply(null, ys) + 4.4);
+    });
+    // one row for up to four molecules; more than four wrap into two rows (e.g. 3 + 2)
+    var per = v.mols.length > 4 ? Math.ceil(v.mols.length / 2) : v.mols.length, nrows = Math.ceil(v.mols.length / per);
+    var maxh = Math.max.apply(null, hts), rowH = maxh + 3.2, widest = 0, rowTotal = [];
+    for (var r = 0; r < nrows; r++) {
+      var t = 0; for (var j = r * per; j < Math.min(v.mols.length, (r + 1) * per); j++) t += ext[j] + (j > r * per ? 0.6 : 0);
+      rowTotal.push(t); widest = Math.max(widest, t);
+    }
+    var cur = 0, row = -1;
+    v.mols.forEach(function (k, i) {
+      if (i % per === 0) { row++; cur = -rowTotal[row] / 2; }
+      var y0 = nrows > 1 ? ((nrows - 1) / 2 - row) * rowH + 0.2 * rowH : 0;   // nudged up: the tilted camera enlarges the near (lower) row
+      var m = M[k], sub = new THREE.Group();
+      sub.add(st.molecule(m.atoms, m.bonds));
+      var surf = null;   // a molecule may come without a surface (structure only)
+      if (m.surface) {
+        var geo = LiveFigure.surface(m.surface, null); colors(geo, m.surface, v.colors[k][0], v.colors[k][1]);
+        surf = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, transparent: true, opacity: 0.86, depthWrite: true }));
+        surf.renderOrder = 2; sub.add(surf);
+      }
+      var cx = cur + ext[i] / 2; sub.position.set(cx, y0, 0); cur += ext[i] + 0.6;
+      sub.userData = { surf: surf }; g.add(sub); subs[k] = sub;
+      var ys = m.atoms.map(function (a) { return a.xyz[1]; }), ymin = Math.min.apply(null, ys) - 3.3;
+      var lab = st.addLabel(function () { return state.view === v.id ? new THREE.Vector3(cx, y0 + ymin, 0) : null; }, 0);
+      lab.classList.add("nm"); lab.innerHTML = m.name; sub.userData.label = lab;
+    });
+    var total = widest;
+    g.userData = { span: Math.max(total, nrows > 1 ? nrows * rowH * 1.5 : maxh * 1.3), subs: subs };
+    st.scene.add(g); groups[v.id] = g;
+  }
+  sync3d = function () {
+    var v = viewOf(state.view);
+    Object.keys(groups).forEach(function (id) { groups[id].visible = id === state.view; });
+    if (v.kind === "plot") return;
+    need(v.id, function () {
+      if (!groups[v.id]) build(v);
+      Object.keys(groups).forEach(function (id) { groups[id].visible = id === state.view; });
+      var g = groups[state.view]; if (!g) return;
+      Object.keys(g.userData.subs).forEach(function (k) { var sub = g.userData.subs[k]; if (sub.userData.surf) sub.userData.surf.visible = state.map; sub.userData.label.classList.toggle("on", k === state.focus); });
+    });
+  };
+  var lastView = null;
+  function frame() { var g = groups[state.view]; if (!g) return; var d = g.userData.span * 1.25 + 4; st.camera.position.set(0, -0.55 * d, 0.85 * d); st.controls.target.set(0, 0, 0); }
+  var inner = sync3d;
+  sync3d = function () { inner(); if (lastView !== state.view) { lastView = state.view; if (viewOf(state.view).kind !== "plot") need(state.view, frame); } };
+  $("reset").addEventListener("click", frame);
+  sync3d();
+  window.__fig = { state: state, update: update };
+})();
+</script>
+<script>
+/*SHARED_EMBED*/
+</script>
+</body>
+</html>

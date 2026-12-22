@@ -1,0 +1,414 @@
+{
+ "title": "Enantiomers, Chirality and Optical Activity",
+ "section": "5.1–5.4",
+ "chapter": "Chapter 5",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/5-1-enantiomers-and-the-tetrahedral-carbon",
+ "figureUrl": "../chirality/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Enantiomers",
+   "title": "Enantiomers and the tetrahedral carbon",
+   "text": {
+    "book": "<p>Hold your left hand up to a mirror and the image looks like a right hand: hands are mirror images, not identical. Molecules can be handed too, mainly because of the tetrahedral geometry of sp<sup>3</sup> carbon, and handedness runs through organic and biological chemistry: drugs, amino acids, carbohydrates and nucleic acids are handed, and it lets enzymes interact precisely with their substrates.</p><p>Molecules of the type CH<sub>3</sub>X and CH<sub>2</sub>XY are identical to their mirror images: a model of one superimposes on a model of the other. A CHXYZ molecule does not, for the same reason a left hand won't superimpose on a right hand. A molecule that is not identical to its mirror image is a kind of stereoisomer called an <b>enantiomer</b> (Greek <i>enantio</i>, \"opposite\"). Enantiomers result whenever a tetrahedral carbon is bonded to four different substituents (one need not be H). Lactic acid (2-hydroxypropanoic acid) has −H, −OH, −CH<sub>3</sub> and −CO<sub>2</sub>H on its central carbon, so it exists as (+)- and (−)-lactic acid. Both are in sour milk, but only (+) occurs in muscle. However you turn them, if two groups match up, the other two don't.</p>",
+    "plain": "<p><b>Enantiomers:</b> mirror images that don't superimpose, like your hands.</p><p><b>Cause:</b> a tetrahedral carbon with four different groups (CHXYZ). CH₃X and CH₂XY superimpose on their mirror images.</p><p><b>Example:</b> lactic acid, (+) and (−).</p>"
+   },
+   "examples": {
+    "sports": "A left-handed baseball glove won't fit your right hand: glove and hand are a chiral pair, like enantiomers.",
+    "music": "Guitars come in right- and left-handed versions: mirror images you can't swap.",
+    "food": "Lactic acid gives yogurt and sour milk their tang; both enantiomers are there.",
+    "gaming": "A mirrored character model can't be rotated into the original: try it in a 3D editor.",
+    "health": "Your muscles make only (+)-lactic acid during hard exercise.",
+    "racing": "A track run clockwise and the same track run counterclockwise are mirror images: same corners, opposite hands."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "handed"
+    },
+    {
+     "type": "figure",
+     "view": "mirror",
+     "caption": "Computed: (R)- and (S)-lactic acid, and how far apart their atoms stay even after the best possible rotation."
+    }
+   ],
+   "check": {
+    "q": "Which kind of molecule has an enantiomer?",
+    "options": [
+     {
+      "t": "CHXYZ",
+      "ok": true,
+      "fb": "Right. Four different groups on one carbon."
+     },
+     {
+      "t": "CH₃X",
+      "ok": false,
+      "fb": "Not quite. It superimposes on its mirror image."
+     },
+     {
+      "t": "CH₂XY",
+      "ok": false,
+      "fb": "Not quite. It superimposes on its mirror image."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Chirality",
+   "title": "The reason for handedness: chirality",
+   "text": {
+    "book": "<p>A molecule that is not identical to its mirror image is <b>chiral</b> (Greek <i>cheir</i>, \"hand\"). A molecule is not chiral if it has a <b>plane of symmetry</b>, a plane that cuts it so that one half is the mirror image of the other. A coffee mug has one; a hand doesn't. A molecule with a symmetry plane in any conformation is <b>achiral</b>: propanoic acid has one, lactic acid has none in any conformation.</p><p>The most common cause of chirality is a tetrahedral carbon bonded to four different groups, a <b>chirality center</b> (also called a stereocenter, asymmetric center or stereogenic center). Chirality is a property of the whole molecule; a chirality center is its cause. The differences can be far away: 5-bromodecane is chiral because C5 carries butyl and pentyl, different only four carbons out. Methylcyclohexane is achiral (C2 and C6, C3 and C5 are equivalent, and a symmetry plane passes through C1 and C4), but 2-methylcyclohexanone is chiral: its C2 carries −CH<sub>3</sub>, −H, the −COCH<sub>2</sub>− ring bond and the −CH<sub>2</sub>CH<sub>2</sub>− ring bond. Carbons in −CH<sub>2</sub>−, −CH<sub>3</sub>, C=O, C=C and C≡C groups can't be chirality centers.</p>",
+    "plain": "<p><b>Chiral:</b> not identical to its mirror image. <b>Achiral:</b> has a symmetry plane.</p><p><b>Chirality center:</b> carbon with four different groups; look far out along each branch.</p><p>−CH₂−, −CH₃, C=O, C=C, C≡C carbons never qualify.</p>"
+   },
+   "examples": {
+    "sports": "A soccer ball is achiral; a single cleat is chiral.",
+    "music": "A drum has symmetry planes; a violin bow hand position does not.",
+    "food": "Carvone smells of spearmint in one form and caraway in the other: your nose is chiral.",
+    "gaming": "Check for a symmetry plane the way a level designer checks if a map is mirrored.",
+    "health": "Most drug molecules have at least one chirality center.",
+    "racing": "A racing helmet visor is achiral; a sidecar rig is chiral."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "mirror",
+     "caption": "Computed: propanoic acid fits onto its mirror image; lactic acid can't."
+    }
+   ],
+   "check": {
+    "q": "Why is methylcyclohexane achiral?",
+    "options": [
+     {
+      "t": "it has a plane of symmetry through C1 and C4",
+      "ok": true,
+      "fb": "Right. Section 5.2."
+     },
+     {
+      "t": "it has no carbon atoms with hydrogens",
+      "ok": false,
+      "fb": "Not quite. It has many."
+     },
+     {
+      "t": "its ring flips",
+      "ok": false,
+      "fb": "Not quite. Ring flips don't decide chirality."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Optical activity",
+   "title": "Optical activity and Pasteur's discovery",
+   "text": {
+    "book": "<p>Jean-Baptiste Biot found in the early 19th century that some organic substances, such as sugar or camphor, rotate the plane of <i>plane-polarized</i> light by an angle α; they are <b>optically active</b>. A polarimeter passes polarized light through a sample tube and then through an analyzer. Seen by the observer, rotation to the left (counterclockwise) is <b>levorotatory</b> (−); to the right (clockwise), <b>dextrorotatory</b> (+): (−)-morphine, (+)-sucrose.</p><p>The observed rotation depends on concentration, pathlength and wavelength, so chemists use the <b>specific rotation</b>, [α]<sub>D</sub> = α/(l × c), with light of 589.6 nm (the sodium D line), l in decimeters and c in g/cm<sup>3</sup>. Enantiomers rotate by exactly the same amount in opposite directions: (+)-lactic acid +3.82, (−)-lactic acid −3.82. In 1848 Louis Pasteur crystallized sodium ammonium tartrate below 28 °C and found two kinds of mirror-image crystals. He sorted them with tweezers: each pile was optically active, with equal and opposite rotations. He had discovered <b>enantiomers</b> (also called optical isomers), which have identical physical properties except the direction in which they rotate polarized light.</p>",
+    "plain": "<p><b>Optically active:</b> rotates polarized light. (+) clockwise, (−) counterclockwise.</p><p><b>[α]<sub>D</sub> = α/(l × c)</b>, l in dm, c in g/cm³, 589.6 nm.</p><p><b>Pasteur (1848)</b> separated mirror-image crystals: enantiomers.</p>"
+   },
+   "examples": {
+    "sports": "Polarized sunglasses use the same polarizers that make a polarimeter work.",
+    "music": "Turning a tuning peg clockwise or counterclockwise: same angle, opposite sign, like enantiomers.",
+    "food": "Sugar refiners check syrup concentration with a polarimeter: sucrose is +66.47.",
+    "gaming": "An LCD screen is a stack of polarizers: rotate a polarizing filter in front of one and watch it go dark.",
+    "health": "Morphine, [α]D −132, is levorotatory; its synthetic mirror image is not a painkiller.",
+    "racing": "Sodium street lamps glow at the D line, 589.6 nm."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "optical"
+    },
+    {
+     "type": "bars",
+     "id": "rotation"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "chiral"
+     ],
+     "title": "Practice: enantiomers, chirality and optical activity"
+    }
+   ],
+   "check": {
+    "q": "A sample's observed rotation is −1.3°. If the tube is twice as long, the rotation is:",
+    "options": [
+     {
+      "t": "−2.6°",
+      "ok": true,
+      "fb": "Right. α doubles with pathlength."
+     },
+     {
+      "t": "−1.3°",
+      "ok": false,
+      "fb": "Not quite. [α]D stays the same; α doesn't."
+     },
+     {
+      "t": "+2.6°",
+      "ok": false,
+      "fb": "Not quite. The sign doesn't change."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Enantiomers are:",
+   "options": [
+    "nonsuperimposable mirror images",
+    "constitutional isomers",
+    "conformers",
+    "identical"
+   ],
+   "a": 0,
+   "why": "Section 5.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Lactic acid's central carbon carries:",
+   "options": [
+    "−H, −OH, −CH₃, −CO₂H",
+    "two −CH₃",
+    "two −H",
+    "a double bond"
+   ],
+   "a": 0,
+   "why": "Section 5.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Which occurs in muscle tissue?",
+   "options": [
+    "(+)-lactic acid",
+    "(−)-lactic acid",
+    "both",
+    "neither"
+   ],
+   "a": 0,
+   "why": "Section 5.1.",
+   "part": "p1"
+  },
+  {
+   "q": "A molecule with a symmetry plane is:",
+   "options": [
+    "achiral",
+    "chiral",
+    "optically active",
+    "a racemate"
+   ],
+   "a": 0,
+   "why": "Section 5.2.",
+   "part": "p2"
+  },
+  {
+   "q": "5-Bromodecane is chiral because C5 carries:",
+   "options": [
+    "butyl and pentyl",
+    "two butyls",
+    "two hydrogens",
+    "a double bond"
+   ],
+   "a": 0,
+   "why": "Section 5.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Which carbon can be a chirality center?",
+   "options": [
+    "an sp³ carbon with four different groups",
+    "a C=O carbon",
+    "a −CH₂− carbon",
+    "a C≡C carbon"
+   ],
+   "a": 0,
+   "why": "Section 5.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Dextrorotatory means rotating light:",
+   "options": [
+    "clockwise, (+)",
+    "counterclockwise, (−)",
+    "not at all",
+    "randomly"
+   ],
+   "a": 0,
+   "why": "Section 5.3.",
+   "part": "p3"
+  },
+  {
+   "q": "[α]D is measured with light of:",
+   "options": [
+    "589.6 nm",
+    "254 nm",
+    "1 dm",
+    "any wavelength"
+   ],
+   "a": 0,
+   "why": "Section 5.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Cocaine, [α]D −16, in a 0.500 dm tube at 0.160 g/cm³ gives:",
+   "options": [
+    "−1.3°",
+    "−16°",
+    "−32°",
+    "+1.3°"
+   ],
+   "a": 0,
+   "why": "Worked example.",
+   "part": "p3"
+  },
+  {
+   "q": "Pasteur's crystals were of a salt of:",
+   "options": [
+    "tartaric acid",
+    "lactic acid",
+    "citric acid",
+    "camphor"
+   ],
+   "a": 0,
+   "why": "Section 5.4.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Handedness",
+   "body": "Hands are {{mirror images}}.",
+   "say": "Not identical."
+  },
+  {
+   "title": "Enantiomers",
+   "body": "CHXYZ: four {{different}} groups.",
+   "say": "Lactic acid."
+  },
+  {
+   "title": "Chirality",
+   "body": "No plane of {{symmetry}}: chiral.",
+   "say": "Coffee mug versus hand."
+  },
+  {
+   "title": "Chirality centers",
+   "body": "Look far out: butyl versus {{pentyl}}.",
+   "say": "5-Bromodecane."
+  },
+  {
+   "title": "Optical activity",
+   "body": "[α]D = α / ({{l × c}}).",
+   "say": "Sodium D line."
+  },
+  {
+   "title": "Pasteur",
+   "body": "Sorted crystals by {{hand}}, 1848.",
+   "say": "Enantiomers discovered."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If enantiomers have the same melting point and boiling point, are they really different compounds?"
+  },
+  {
+   "who": "T",
+   "text": "Yes. They're as different as your left and right hands: same size, same parts, but no rotation turns one into the other. They differ whenever something else is handed, polarized light, or an enzyme, or your nose."
+  },
+  {
+   "who": "S",
+   "text": "How do I check for a symmetry plane quickly?"
+  },
+  {
+   "who": "T",
+   "text": "Look first for a carbon with four different groups. If there's exactly one, the molecule is chiral. Symmetry planes matter most when there are two or more centers, which is the meso case in Section 5.7."
+  },
+  {
+   "who": "S",
+   "text": "Can the live figure prove two enantiomers don't superimpose?"
+  },
+  {
+   "who": "T",
+   "text": "It tries: it takes the computed (R)-lactic acid and its mirror image and finds the rotation that lines them up best. Some atoms stay apart. For propanoic acid the same test lines them up exactly."
+  }
+ ],
+ "mindmap": {
+  "label": "Chirality",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Enantiomers",
+    "part": "p1",
+    "children": [
+     {
+      "label": "CHXYZ",
+      "part": "p1"
+     },
+     {
+      "label": "lactic acid",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Chirality",
+    "part": "p2",
+    "children": [
+     {
+      "label": "symmetry plane",
+      "part": "p2"
+     },
+     {
+      "label": "chirality center",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Optical activity",
+    "part": "p3",
+    "children": [
+     {
+      "label": "specific rotation",
+      "part": "p3"
+     },
+     {
+      "label": "Pasteur",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

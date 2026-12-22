@@ -114,6 +114,34 @@
    "short": "Cycloalkanes"
   },
   {
+   "n": 5,
+   "title": "Stereochemistry at Tetrahedral Centers",
+   "pages": [
+    {
+     "path": "ch05/learn-5-1",
+     "sections": "5.1–5.4",
+     "title": "Enantiomers, Chirality and Optical Activity"
+    },
+    {
+     "path": "ch05/learn-5-5",
+     "sections": "5.5–5.7",
+     "title": "R and S, Diastereomers and Meso Compounds"
+    },
+    {
+     "path": "ch05/learn-5-8",
+     "sections": "5.8–5.12",
+     "title": "Racemates, Chirality at N, P and S, Prochirality and Chiral Drugs"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch05/chirality",
+     "title": "Chirality: mirror images, diastereomers and inversion at N, P and S"
+    }
+   ],
+   "short": "Stereochemistry"
+  },
+  {
    "n": 10,
    "title": "Organohalides",
    "pages": [

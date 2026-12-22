@@ -1,0 +1,421 @@
+{
+ "title": "R and S, Diastereomers and Meso Compounds",
+ "section": "5.5–5.7",
+ "chapter": "Chapter 5",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/5-5-sequence-rules-for-specifying-configuration",
+ "figureUrl": "../chirality/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "R and S",
+   "title": "Sequence rules for specifying configuration",
+   "text": {
+    "book": "<p>The three-dimensional arrangement at a chirality center, its <b>configuration</b>, is named with the <b>Cahn–Ingold–Prelog rules</b>. <b>Rule 1:</b> rank the four atoms directly attached by atomic number (Br &gt; Cl &gt; S &gt; P &gt; O &gt; N &gt; C &gt; <sup>2</sup>H &gt; <sup>1</sup>H). <b>Rule 2:</b> if two are tied, look at the second, third or fourth atoms out until the first difference: −CH<sub>2</sub>CH<sub>3</sub> beats −CH<sub>3</sub>. <b>Rule 3:</b> multiple-bonded atoms count as the same number of single-bonded atoms: −CH=O counts as a carbon bonded to two oxygens.</p><p>Then orient the molecule so the lowest-ranked group (4) points away. If 1 → 2 → 3 runs clockwise (a right turn of the steering wheel), the center is <b><i>R</i></b> (Latin <i>rectus</i>); counterclockwise, <b><i>S</i></b> (<i>sinister</i>). (−)-Lactic acid is <i>R</i>: −OH &gt; −CO<sub>2</sub>H &gt; −CH<sub>3</sub> &gt; −H. (−)-Glyceraldehyde and (+)-alanine are both <i>S</i>: the sign of rotation is not related to the <i>R,S</i> label. X-ray diffraction settled the <b>absolute configuration</b> in 1951. To draw (<i>R</i>)-2-chlorobutane, rank −Cl, −CH<sub>2</sub>CH<sub>3</sub>, −CH<sub>3</sub>, −H, put H at the back and place 1 → 2 → 3 clockwise.</p>",
+    "plain": "<p><b>Rank:</b> atomic number; tie → go outward; double bond counts twice.</p><p><b>Look</b> with group 4 at the back: clockwise <i>R</i>, counterclockwise <i>S</i>.</p><p><b>R/S ≠ (+)/(−).</b></p>"
+   },
+   "examples": {
+    "sports": "R and S are like a right or left turn at the end of a lane in a pool: what matters is the direction you take.",
+    "music": "Ranking the four groups is like ordering instruments by pitch: highest first.",
+    "food": "(S)-Carvone smells of caraway, (R)-carvone of spearmint: the labels name two different flavors.",
+    "gaming": "Sequence rules are a tie-breaker system: compare the first stat, then the next, until one wins.",
+    "health": "Drug names often carry the label: esomeprazole is the S form of omeprazole.",
+    "racing": "R is a right turn of the steering wheel; the book uses exactly that picture."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "cip"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rs"
+     ],
+     "title": "Practice: assign R or S"
+    }
+   ],
+   "check": {
+    "q": "Rank −OH, −CO₂H, −CH₃ in lactic acid:",
+    "options": [
+     {
+      "t": "−OH > −CO₂H > −CH₃",
+      "ok": true,
+      "fb": "Right. O beats C; then O beats H in the second atoms."
+     },
+     {
+      "t": "−CO₂H > −OH > −CH₃",
+      "ok": false,
+      "fb": "Not quite. Rule 1 first: O beats C."
+     },
+     {
+      "t": "−CH₃ > −CO₂H > −OH",
+      "ok": false,
+      "fb": "Not quite. Backward."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Diastereomers",
+   "title": "Diastereomers",
+   "text": {
+    "book": "<p>A molecule with <i>n</i> chirality centers has up to 2<sup><i>n</i></sup> stereoisomers. Threonine (2-amino-3-hydroxybutanoic acid) has two, so four stereoisomers in two pairs of enantiomers: 2<i>R</i>,3<i>R</i> with 2<i>S</i>,3<i>S</i>, and 2<i>R</i>,3<i>S</i> with 2<i>S</i>,3<i>R</i>. What is 2<i>R</i>,3<i>R</i> to 2<i>R</i>,3<i>S</i>? They are <b>diastereomers</b>: stereoisomers that are not mirror images, like hands of two different people. Enantiomers have opposite configurations at <i>all</i> chirality centers; diastereomers at some but not all.</p><p>Only the 2<i>S</i>,3<i>R</i> isomer, [α]<sub>D</sub> = −28.3, occurs in nature and is an essential human nutrient, which is typical: most biological molecules are chiral, and usually only one stereoisomer is found in nature. Diastereomers that differ at only one of several centers are <b>epimers</b>: cholestanol and coprostanol, both in human feces, have nine chirality centers and differ only at C5.</p>",
+    "plain": "<p><b>2ⁿ</b> stereoisomers at most.</p><p><b>Enantiomers:</b> opposite at every center. <b>Diastereomers:</b> opposite at some.</p><p><b>Epimers:</b> differ at just one. Nature uses one stereoisomer: 2S,3R-threonine.</p>"
+   },
+   "examples": {
+    "sports": "Diastereomers are like two different players' hands: similar, not identical, not mirror images.",
+    "music": "Flip one of two chords and you get a different progression, not a mirror of the first.",
+    "food": "Threonine, an essential amino acid in eggs and meat, is only the 2S,3R isomer.",
+    "gaming": "Two switches, four combinations: flip both for the mirror, flip one for a diastereomer.",
+    "health": "Diastereomeric drugs can differ completely: ephedrine and pseudoephedrine are diastereomers.",
+    "racing": "Swap one tire compound and you have a different setup, not the mirror image."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "diast"
+    },
+    {
+     "type": "figure",
+     "view": "diast",
+     "caption": "Computed: threonine and its diastereomer allothreonine differ in energy and dipole moment; enantiomers can't."
+    }
+   ],
+   "check": {
+    "q": "2R,3S and 2S,3S threonine are:",
+    "options": [
+     {
+      "t": "diastereomers",
+      "ok": true,
+      "fb": "Right. They differ at C2 only."
+     },
+     {
+      "t": "enantiomers",
+      "ok": false,
+      "fb": "Not quite. Enantiomers differ at both centers."
+     },
+     {
+      "t": "identical",
+      "ok": false,
+      "fb": "Not quite. C2 differs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Meso",
+   "title": "Meso compounds",
+   "text": {
+    "book": "<p>Tartaric acid, Pasteur's acid, has two chirality centers but only three stereoisomers. 2<i>R</i>,3<i>R</i> and 2<i>S</i>,3<i>S</i> are enantiomers. 2<i>R</i>,3<i>S</i> and 2<i>S</i>,3<i>R</i>, however, are superimposable: rotate one 180° and it fits on the other. The molecule has a plane of symmetry through the C2–C3 bond, so it is achiral despite its two chirality centers. Such compounds are <b>meso compounds</b>.</p><p>(+)- and (−)-tartaric acid have identical melting points (168–170 °C), densities (1.7598 g/cm<sup>3</sup>) and solubilities (139.0 g/100 mL water) but opposite rotations (+12, −12). The meso isomer is a diastereomer of both: a different compound, with different properties (146–148 °C, 1.6660 g/cm<sup>3</sup>, 125.0 g/100 mL, [α]<sub>D</sub> 0). <i>cis</i>-1,2-Dimethylcyclobutane is another meso compound: two chirality centers and a symmetry plane between C1 and C2.</p>",
+    "plain": "<p><b>Meso:</b> chirality centers plus a symmetry plane, so achiral.</p><p><b>Tartaric acid:</b> RR, SS (enantiomers) and meso (a diastereomer of both): three stereoisomers.</p><p>Enantiomers share properties; diastereomers don't.</p>"
+   },
+   "examples": {
+    "sports": "A meso compound is like a pair of identical twins standing back to back: two handed parts, but the whole is symmetric.",
+    "music": "A palindromic melody reads the same forward and backward, like meso-tartaric acid.",
+    "food": "Tartaric acid's potassium salt forms the 'wine diamonds' in wine bottles and is sold as cream of tartar.",
+    "gaming": "Two mirrored halves of a level make the whole map symmetric: meso.",
+    "health": "Tartaric acid is added to effervescent tablets to make them fizz.",
+    "racing": "A car with mirrored left and right halves is achiral, even though each door is handed."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "meso"
+    },
+    {
+     "type": "bars",
+     "id": "tartaric"
+    },
+    {
+     "type": "figure",
+     "view": "diast",
+     "caption": "Computed: (2R,3R)-, (2S,3S)- and meso-tartaric acid. The enantiomers come out with the same energy and dipole; the meso form doesn't."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "stereo"
+     ],
+     "title": "Practice: sequence rules, diastereomers and meso compounds"
+    }
+   ],
+   "check": {
+    "q": "Why does tartaric acid have only three stereoisomers?",
+    "options": [
+     {
+      "t": "2R,3S and 2S,3R are the same meso compound",
+      "ok": true,
+      "fb": "Right. Section 5.7."
+     },
+     {
+      "t": "one isomer is too strained",
+      "ok": false,
+      "fb": "Not quite. Strain isn't the reason."
+     },
+     {
+      "t": "it has only one chirality center",
+      "ok": false,
+      "fb": "Not quite. It has two."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which has the highest rank?",
+   "options": [
+    "Cl",
+    "O",
+    "N",
+    "C"
+   ],
+   "a": 0,
+   "why": "Rule 1.",
+   "part": "p1"
+  },
+  {
+   "q": "Deuterium versus protium:",
+   "options": [
+    "²H ranks higher",
+    "¹H ranks higher",
+    "they tie",
+    "neither ranks"
+   ],
+   "a": 0,
+   "why": "Rule 1.",
+   "part": "p1"
+  },
+  {
+   "q": "A −C≡N group counts as a carbon bonded to:",
+   "options": [
+    "N, N, N",
+    "N, H, H",
+    "N only",
+    "C, C, C"
+   ],
+   "a": 0,
+   "why": "Rule 3.",
+   "part": "p1"
+  },
+  {
+   "q": "Counterclockwise 1 → 2 → 3 with 4 at the back is:",
+   "options": [
+    "S",
+    "R",
+    "meso",
+    "(−)"
+   ],
+   "a": 0,
+   "why": "Section 5.5.",
+   "part": "p1"
+  },
+  {
+   "q": "(R)-Lactic acid rotates light:",
+   "options": [
+    "to the left, (−)",
+    "to the right, (+)",
+    "not at all",
+    "you can't tell from R"
+   ],
+   "a": 0,
+   "why": "Section 5.5.",
+   "part": "p1"
+  },
+  {
+   "q": "Threonine has how many stereoisomers?",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "8"
+   ],
+   "a": 0,
+   "why": "Section 5.6.",
+   "part": "p2"
+  },
+  {
+   "q": "Which threonine occurs in nature?",
+   "options": [
+    "2S,3R",
+    "2R,3R",
+    "2R,3S",
+    "2S,3S"
+   ],
+   "a": 0,
+   "why": "Section 5.6.",
+   "part": "p2"
+  },
+  {
+   "q": "Cholestanol and coprostanol are:",
+   "options": [
+    "epimers at C5",
+    "enantiomers",
+    "constitutional isomers",
+    "meso"
+   ],
+   "a": 0,
+   "why": "Section 5.6.",
+   "part": "p2"
+  },
+  {
+   "q": "meso-Tartaric acid's symmetry plane cuts:",
+   "options": [
+    "the C2–C3 bond",
+    "both C=O groups",
+    "no bond",
+    "the O–H bonds"
+   ],
+   "a": 0,
+   "why": "Section 5.7.",
+   "part": "p3"
+  },
+  {
+   "q": "Which pair has identical melting points?",
+   "options": [
+    "(+)- and (−)-tartaric acid",
+    "(+)- and meso-tartaric acid",
+    "(−)- and meso-tartaric acid",
+    "all three"
+   ],
+   "a": 0,
+   "why": "Table 5.3.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Rule 1",
+   "body": "Rank by {{atomic number}}.",
+   "say": "Br > Cl > S > P > O > N > C > H."
+  },
+  {
+   "title": "Rule 2",
+   "body": "Tie? Go to the {{next}} atoms out.",
+   "say": "First difference wins."
+  },
+  {
+   "title": "Rule 3",
+   "body": "Double bonds count {{twice}}.",
+   "say": "−CH=O is C(O,O,H)."
+  },
+  {
+   "title": "R or S",
+   "body": "Group 4 back; {{clockwise}} is R.",
+   "say": "Steering wheel."
+  },
+  {
+   "title": "Diastereomers",
+   "body": "Opposite at {{some}} centers.",
+   "say": "Not mirror images."
+  },
+  {
+   "title": "Meso",
+   "body": "Centers plus a symmetry {{plane}}.",
+   "say": "Tartaric acid."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "I always get confused when the H isn't at the back."
+  },
+  {
+   "who": "T",
+   "text": "Two ways out. Turn the drawing in your head, or read 1 → 2 → 3 as drawn and reverse the answer if group 4 points toward you. Try the R/S drill: every drawing comes in both configurations."
+  },
+  {
+   "who": "S",
+   "text": "How can enantiomers have identical properties but diastereomers not?"
+  },
+  {
+   "who": "T",
+   "text": "Enantiomers are mirror images, so every distance and angle inside them is the same, and so is their energy. Diastereomers have different internal distances. The live figure shows it: the computed energies and dipoles of (R,R)- and (S,S)-tartaric acid match, the meso form's don't."
+  },
+  {
+   "who": "S",
+   "text": "Is a meso compound optically active?"
+  },
+  {
+   "who": "T",
+   "text": "No. It's achiral overall, so [α]D is 0, even though each chirality center by itself is handed."
+  }
+ ],
+ "mindmap": {
+  "label": "Configuration",
+  "part": "p1",
+  "children": [
+   {
+    "label": "R and S",
+    "part": "p1",
+    "children": [
+     {
+      "label": "sequence rules",
+      "part": "p1"
+     },
+     {
+      "label": "steering wheel",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Diastereomers",
+    "part": "p2",
+    "children": [
+     {
+      "label": "2ⁿ",
+      "part": "p2"
+     },
+     {
+      "label": "epimers",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Meso",
+    "part": "p3",
+    "children": [
+     {
+      "label": "tartaric acid",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

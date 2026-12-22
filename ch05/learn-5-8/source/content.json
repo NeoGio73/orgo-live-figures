@@ -1,0 +1,475 @@
+{
+ "title": "Racemates, Chirality at N, P and S, Prochirality and Chiral Drugs",
+ "section": "5.8–5.12",
+ "chapter": "Chapter 5",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/5-8-racemic-mixtures-and-the-resolution-of-enantiomers",
+ "figureUrl": "../chirality/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Racemates",
+   "title": "Racemic mixtures, resolution and isomerism",
+   "text": {
+    "book": "<p>Pasteur's optically inactive starting salt was not meso-tartaric acid, which can't become the chiral forms without breaking bonds. It was a 50 : 50 mixture of the two enantiomers: a <b>racemate</b> or <b>racemic mixture</b>, written (±) or <i>d,l</i>. Racemates show no rotation because the two rotations cancel. Separating, or <b>resolving</b>, a racemate by crystallization rarely works, so chemists usually react a racemic acid with a single enantiomer of a chiral amine. With an achiral amine such as methylamine, (+)- and (−)-lactic acid give enantiomeric salts, another racemate (two hands picking up a ball). With (<i>R</i>)-1-phenylethylamine, they give the <i>R,R</i> and <i>S,R</i> salts, which are <b>diastereomers</b> (two hands in one right-handed glove). Diastereomers differ in properties and can be separated; acid then frees each enantiomer and the amine is recovered.</p><p>In review, <b>constitutional isomers</b> are connected differently (skeletal, functional and positional isomers); <b>stereoisomers</b> are connected the same way but differ in space: enantiomers, configurational diastereomers and cis–trans isomers, which are a kind of diastereomer.</p>",
+    "plain": "<p><b>Racemate (±):</b> 50 : 50, no rotation.</p><p><b>Resolution:</b> react with one enantiomer of a chiral amine → diastereomeric salts → separate → free the acid.</p><p><b>Isomers:</b> constitutional, or stereo (enantiomers, diastereomers, cis–trans).</p>"
+   },
+   "examples": {
+    "sports": "Sorting a pile of left and right gloves is resolution; a chiral glove-sorting machine makes it easy.",
+    "music": "Two speakers playing the same signal out of phase cancel, like a racemate's rotations.",
+    "food": "Natural flavor molecules are usually single enantiomers, made by chiral enzymes.",
+    "gaming": "Resolution is a matchmaking trick: pair each player with the same partner and sort the teams that form.",
+    "health": "Many generic drugs are racemates; some are sold later as the single active enantiomer.",
+    "racing": "A racemic grid: half the cars run clockwise, half counterclockwise, and the net lap direction is zero."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "resolution"
+    },
+    {
+     "type": "steps",
+     "id": "isomers"
+    }
+   ],
+   "check": {
+    "q": "Racemic lactic acid with (R)-1-phenylethylamine gives salts that are:",
+    "options": [
+     {
+      "t": "diastereomers",
+      "ok": true,
+      "fb": "Right. R,R and S,R."
+     },
+     {
+      "t": "enantiomers",
+      "ok": false,
+      "fb": "Not quite. That needs an achiral amine."
+     },
+     {
+      "t": "identical",
+      "ok": false,
+      "fb": "Not quite. Their configurations differ at the acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "N, P, S",
+   "title": "Chirality at nitrogen, phosphorus and sulfur",
+   "text": {
+    "book": "<p>The chirality center need not be carbon. Trivalent nitrogen is tetrahedral, with its lone pair as the fourth \"substituent,\" so ethylmethylamine is chiral in principle. In practice it isn't resolvable: trivalent nitrogen undergoes a rapid umbrella-like inversion that interconverts the enantiomers.</p><p>Phosphines invert much more slowly, so stable chiral phosphines can be isolated: (<i>R</i>)- and (<i>S</i>)-methylpropylphenylphosphine are configurationally stable for several hours at 100 °C (Section 26.7 uses chiral phosphines to make amino acids). Divalent sulfur compounds are achiral, but trivalent <i>sulfonium salts</i> (R<sub>3</sub>S<sup>+</sup>) can be chiral and also invert slowly. The coenzyme <i>S</i>-adenosylmethionine, the biological methyl donor, is <i>S</i> at sulfur and configurationally stable for several days at room temperature; its <i>R</i> enantiomer is not biologically active.</p>",
+    "plain": "<p><b>N:</b> lone pair = 4th group, but fast umbrella inversion: can't resolve.</p><p><b>P:</b> slow inversion; stable for hours at 100 °C.</p><p><b>S⁺ (sulfonium):</b> slow; SAM stable for days.</p>"
+   },
+   "examples": {
+    "sports": "Amine inversion is like a goalkeeper flipping sides faster than you can blink.",
+    "music": "An umbrella flipping inside out in the wind, back and forth: that's nitrogen inversion.",
+    "food": "Amines give fish their smell; none of them stays chiral at nitrogen.",
+    "gaming": "Nitrogen's barrier is a low wall you hop constantly; phosphorus's is a castle wall.",
+    "health": "S-Adenosylmethionine moves methyl groups in your metabolism; only its S form works.",
+    "racing": "Ammonia's inversion is so fast its microwave spectrum splits: the ammonia maser of the 1950s used it."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "nps"
+    },
+    {
+     "type": "figure",
+     "view": "inversion",
+     "caption": "Computed: the inversion barriers of amines, phosphines and a sulfonium ion, and how long each would keep its configuration."
+    }
+   ],
+   "check": {
+    "q": "Why can chiral phosphines be isolated but chiral amines can't?",
+    "options": [
+     {
+      "t": "phosphines invert much more slowly",
+      "ok": true,
+      "fb": "Right. Section 5.10."
+     },
+     {
+      "t": "phosphines have no lone pair",
+      "ok": false,
+      "fb": "Not quite. They do; it's the fourth group."
+     },
+     {
+      "t": "amines aren't tetrahedral",
+      "ok": false,
+      "fb": "Not quite. They are, with the lone pair."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Prochirality",
+   "title": "Prochirality",
+   "text": {
+    "book": "<p>A molecule is <b>prochiral</b> if one chemical step can convert it from achiral to chiral. 2-Butanone becomes 2-butanol on adding hydrogen (Section 17.4), and which enantiomer forms depends on which face of the planar C=O reacts. Rank the three groups on the sp<sup>2</sup> carbon: the face on which 1 → 2 → 3 curves clockwise is the <b>Re face</b>; counterclockwise, the <b>Si face</b>. Hydrogen added from the Re face gives (<i>S</i>)-2-butanol, from the Si face (<i>R</i>)-2-butanol.</p><p>An sp<sup>3</sup> atom is a <b>prochirality center</b> if changing one of its groups makes it a chirality center, like the −CH<sub>2</sub>OH carbon of ethanol. Imagine replacing one <sup>1</sup>H by <sup>2</sup>H, which ranks higher but stays below the other groups: the H whose replacement gives an <i>R</i> center is <b>pro-<i>R</i></b>, the other <b>pro-<i>S</i></b>. Biology is full of this: in the citric acid cycle, −OH adds to the Si face of fumarate to give (<i>S</i>)-malate; yeast alcohol dehydrogenase removes only the pro-<i>R</i> hydrogen of ethanol and adds only to the Re face of NAD<sup>+</sup>; and citrate loses a pro-<i>R</i> hydrogen on the way to <i>cis</i>-aconitate, so its OH and H leave from opposite sides.</p>",
+    "plain": "<p><b>Prochiral:</b> one step from chiral (2-butanone).</p><p><b>Re face:</b> 1 → 2 → 3 clockwise; <b>Si:</b> counterclockwise.</p><p><b>Pro-R / pro-S:</b> which H, if made ²H, gives R or S. Enzymes pick one.</p>"
+   },
+   "examples": {
+    "sports": "A flat coin is prochiral: once you choose heads up and put a sticker on, it becomes handed.",
+    "music": "A blank sheet becomes a left- or right-handed part the moment you write on one side.",
+    "food": "Yeast turns acetaldehyde into ethanol by adding hydrogen to one face only.",
+    "gaming": "Re and Si faces are the two sides of a card: the same card, but which side you play matters.",
+    "health": "Your citric acid cycle adds water to one face of fumarate, every time.",
+    "racing": "Two identical mirrors on a car become left and right once the car has a direction of travel."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "prochiral"
+    }
+   ],
+   "check": {
+    "q": "Hydrogen added to the Re face of 2-butanone gives:",
+    "options": [
+     {
+      "t": "(S)-2-butanol",
+      "ok": true,
+      "fb": "Right. Section 5.11."
+     },
+     {
+      "t": "(R)-2-butanol",
+      "ok": false,
+      "fb": "Not quite. That's the Si face."
+     },
+     {
+      "t": "a racemate",
+      "ok": false,
+      "fb": "Not quite. One face gives one enantiomer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Chiral drugs",
+   "title": "Chirality in nature and Chemistry Matters: chiral drugs",
+   "text": {
+    "book": "<p>Enantiomers share physical properties but usually differ biologically. Racemic fluoxetine (Prozac) is an antidepressant with no activity against migraine; the pure <i>S</i> enantiomer prevents migraine well. A drug must fit a receptor of complementary shape, and receptors are chiral, so only one enantiomer fits, like a hand in a glove: picture a left hand holding a chiral object by thumb, palm and pinkie, where the mirror-image object can't match all three. The receptor provides a <b>chiral environment</b> that also distinguishes the two \"identical\" groups of a prochiral molecule, much as your hand makes one side of a coffee mug the side you drink from.</p><p><b>Chemistry Matters: chiral drugs.</b> About 33% of approved drugs are made entirely in the laboratory. Drugs from natural sources are usually single enantiomers: penicillin V, from <i>Penicillium</i>, is 2<i>S</i>,5<i>R</i>,6<i>R</i>, and its enantiomer has no antibiotic activity. Laboratory drugs, if chiral, are often sold as racemates. Ibuprofen (Advil, Nuprin, Motrin) is 50 : 50 <i>R</i> and <i>S</i>, but only <i>S</i> is the analgesic; <i>R</i> is slowly converted to <i>S</i> in the body, and its presence slows the <i>S</i> form's onset from 12 to 38 minutes. Companies therefore develop <i>enantioselective</i> syntheses; (<i>S</i>)-ibuprofen is marketed in Europe (Chapter 19).</p>",
+    "plain": "<p><b>Chiral receptors</b> fit one enantiomer: a chiral environment.</p><p><b>Natural drugs:</b> single enantiomers (penicillin V). <b>Lab drugs:</b> often racemic (ibuprofen; only S works).</p><p><b>Enantioselective synthesis</b> makes just one.</p>"
+   },
+   "examples": {
+    "sports": "(S)-Ibuprofen eases sports injuries; the R form in Advil does little at first.",
+    "music": "A right-handed guitarist can't play a left-handed guitar well: receptor and drug are the same story.",
+    "food": "Your taste and smell receptors are chiral, so some enantiomers taste or smell different.",
+    "gaming": "Only one key fits the lock, even if the wrong one is its exact mirror image.",
+    "health": "Pure (S)-ibuprofen works faster: racemic ibuprofen takes about 38 minutes instead of 12.",
+    "racing": "Ibuprofen is a common painkiller for athletes in endurance sports."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "drugs"
+    },
+    {
+     "type": "figure",
+     "view": "mirror",
+     "caption": "Computed: (S)- and (R)-ibuprofen on the same charge-map scale. Identical charges, opposite hands."
+    },
+    {
+     "type": "names",
+     "id": "stereo"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "isomers"
+     ],
+     "title": "Practice: racemates, N, P and S, prochirality and chiral drugs"
+    }
+   ],
+   "check": {
+    "q": "Why are only some enantiomers biologically active?",
+    "options": [
+     {
+      "t": "biological receptors are chiral",
+      "ok": true,
+      "fb": "Right. Section 5.12."
+     },
+     {
+      "t": "enantiomers have different formulas",
+      "ok": false,
+      "fb": "Not quite. They don't."
+     },
+     {
+      "t": "one enantiomer is always unstable",
+      "ok": false,
+      "fb": "Not quite. Both are equally stable."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Racemates are written:",
+   "options": [
+    "(±) or d,l",
+    "meso",
+    "R,S",
+    "(+)"
+   ],
+   "a": 0,
+   "why": "Section 5.8.",
+   "part": "p1"
+  },
+  {
+   "q": "Resolution with a chiral amine works because the salts are:",
+   "options": [
+    "diastereomers",
+    "enantiomers",
+    "racemic",
+    "achiral"
+   ],
+   "a": 0,
+   "why": "Section 5.8.",
+   "part": "p1"
+  },
+  {
+   "q": "Isopropylamine and propylamine are:",
+   "options": [
+    "constitutional isomers",
+    "enantiomers",
+    "diastereomers",
+    "identical"
+   ],
+   "a": 0,
+   "why": "Section 5.9.",
+   "part": "p1"
+  },
+  {
+   "q": "In a chiral amine, the fourth 'group' is:",
+   "options": [
+    "the lone pair",
+    "a hydrogen",
+    "a proton",
+    "a methyl"
+   ],
+   "a": 0,
+   "why": "Section 5.10.",
+   "part": "p2"
+  },
+  {
+   "q": "Which inverts fastest?",
+   "options": [
+    "an amine",
+    "a phosphine",
+    "a sulfonium salt",
+    "they're the same"
+   ],
+   "a": 0,
+   "why": "Section 5.10.",
+   "part": "p2"
+  },
+  {
+   "q": "Divalent sulfur compounds are:",
+   "options": [
+    "achiral",
+    "chiral",
+    "meso",
+    "always R"
+   ],
+   "a": 0,
+   "why": "Section 5.10.",
+   "part": "p2"
+  },
+  {
+   "q": "The −CH₂OH carbon of ethanol is a:",
+   "options": [
+    "prochirality center",
+    "chirality center",
+    "meso center",
+    "Re face"
+   ],
+   "a": 0,
+   "why": "Section 5.11.",
+   "part": "p3"
+  },
+  {
+   "q": "Alcohol dehydrogenase removes which hydrogen of ethanol?",
+   "options": [
+    "pro-R",
+    "pro-S",
+    "either",
+    "the OH hydrogen"
+   ],
+   "a": 0,
+   "why": "Section 5.11.",
+   "part": "p3"
+  },
+  {
+   "q": "Penicillin V's configuration is:",
+   "options": [
+    "2S,5R,6R",
+    "2R,5S,6S",
+    "racemic",
+    "meso"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p4"
+  },
+  {
+   "q": "About what fraction of drugs are made entirely in the lab?",
+   "options": [
+    "33%",
+    "5%",
+    "75%",
+    "100%"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Racemate",
+   "body": "50 : 50, rotation {{0}}.",
+   "say": "(±)."
+  },
+  {
+   "title": "Resolution",
+   "body": "Chiral amine → {{diastereomeric}} salts.",
+   "say": "Separate, then free the acid."
+  },
+  {
+   "title": "N, P, S",
+   "body": "Amines invert {{fast}}.",
+   "say": "Phosphines and sulfonium salts don't."
+  },
+  {
+   "title": "Prochirality",
+   "body": "Re face: {{clockwise}}.",
+   "say": "Si: counterclockwise."
+  },
+  {
+   "title": "Chiral environment",
+   "body": "A {{chiral}} receptor tells enantiomers apart.",
+   "say": "Hand and glove."
+  },
+  {
+   "title": "Chiral drugs",
+   "body": "Only {{(S)}}-ibuprofen works.",
+   "say": "Enantioselective synthesis."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If an amine's nitrogen is a chirality center, why doesn't it count?"
+  },
+  {
+   "who": "T",
+   "text": "It counts in principle. But the nitrogen flips through a flat transition state, like an umbrella turning inside out, faster than anyone can separate the two forms. The live figure computes how high that flip's barrier is for nitrogen, phosphorus and sulfur."
+  },
+  {
+   "who": "S",
+   "text": "How does a barrier turn into 'hours at 100 °C'?"
+  },
+  {
+   "who": "T",
+   "text": "The rate falls off exponentially with the barrier. The figure turns each computed barrier into a half-life at room temperature and at 100 °C, so you can check the book's statements against the numbers."
+  },
+  {
+   "who": "S",
+   "text": "Why would a company sell a racemate if only one enantiomer works?"
+  },
+  {
+   "who": "T",
+   "text": "Making a single enantiomer is harder and costs more. Enantioselective synthesis, Chapter 19, is how chemists get around that."
+  }
+ ],
+ "mindmap": {
+  "label": "Stereochemistry in action",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Racemates",
+    "part": "p1",
+    "children": [
+     {
+      "label": "resolution",
+      "part": "p1"
+     },
+     {
+      "label": "kinds of isomers",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "N, P, S",
+    "part": "p2",
+    "children": [
+     {
+      "label": "inversion",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Prochirality",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Re and Si",
+      "part": "p3"
+     },
+     {
+      "label": "pro-R and pro-S",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Chiral drugs",
+    "part": "p4",
+    "children": [
+     {
+      "label": "chiral receptors",
+      "part": "p4"
+     },
+     {
+      "label": "ibuprofen",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}
