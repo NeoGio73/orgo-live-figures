@@ -24,7 +24,8 @@ LABELS = {"[Nh]": ("NO<sub>2</sub>", "[N+]([O-])(=O)"), "[Sh]": ("SO<sub>3</sub>
           "[Ts]": ("OTos", "OS(=O)(=O)c1ccc(C)cc1"), "[Tm]": ("OSi(CH<sub>3</sub>)<sub>3</sub>", "O[Si](C)(C)C"),
           "[Qp]": ("OPP", "OP(=O)(O)OP(=O)(O)O"), "[Qs]": ("SCoA", "S"),   # OPP = diphosphate, as in the textbook; SCoA formula counted as SH
           "[Qd]": ("DMT", "C(c1ccccc1)(c1ccc(OC)cc1)c1ccc(OC)cc1"),   # 4,4'-dimethoxytrityl, as in the textbook
-          "[Qi]": ("silica", "[SiH3]"), "[Qn]": ("DNA", "[H]"), "[Qr]": ("tRNA", "[H]"), "[Qg]": ("sugar", "[H]")}   # stand-ins for a support or the rest of a chain: formula not meaningful
+          "[Qi]": ("silica", "[SiH3]"), "[Qn]": ("DNA", "[H]"), "[Qr]": ("tRNA", "[H]"), "[Qg]": ("sugar", "[H]"),
+          "[Qa]": ("SACP", "S"), "[Qz]": ("Enz", "[H]"), "[Ra]": ("R", "C"), "[Rb]": ("R′", "C")}   # SACP = acyl carrier protein (formula counted as SH); Enz = the enzyme   # stand-ins for a support or the rest of a chain: formula not meaningful
 
 
 CHARGE = {"[Om]": -1, "[Sm]": -1, "[Ox]": 1}
@@ -107,6 +108,16 @@ def draw(smiles, name, scale=30, hl=None):
             y = p.y + (12 if ay > 0.75 else -12)   # below only when the label hangs straight down
         else:
             x, y = p.x + 9, p.y - 9
+        # if the mark would sit on a bond line or another mark (crowded phosphates), move it round its atom to the clearest spot
+        segs = [((d.GetDrawCoords(b.GetBeginAtomIdx()).x, d.GetDrawCoords(b.GetBeginAtomIdx()).y), (d.GetDrawCoords(b.GetEndAtomIdx()).x, d.GetDrawCoords(b.GetEndAtomIdx()).y)) for b in m.GetBonds()]
+        def seg_d(px, py, s):
+            (x1, y1), (x2, y2) = s; vx, vy = x2 - x1, y2 - y1; L2 = vx * vx + vy * vy or 1e-9
+            tt = max(0.0, min(1.0, ((px - x1) * vx + (py - y1) * vy) / L2)); return math.hypot(px - x1 - tt * vx, py - y1 - tt * vy)
+        others = [(d.GetDrawCoords(k).x, d.GetDrawCoords(k).y) for k in range(m.GetNumAtoms()) if k != i and (m.GetAtomWithIdx(k).GetAtomicNum() != 6 or m.GetAtomWithIdx(k).HasProp("atomLabel"))]
+        def clear(px, py): return min([seg_d(px, py, s) for s in segs] + [math.hypot(px - ox, py - oy) - 4 for ox, oy in others] + [math.hypot(px - qx, py - qy) - 6 for qx, qy in pts] + [99.0])
+        if clear(x, y) < 7.5:
+            rad = max(13.0, math.hypot(x - p.x, y - p.y))
+            x, y = max(((p.x + rad * math.cos(k * math.pi / 12), p.y + rad * math.sin(k * math.pi / 12)) for k in range(24)), key=lambda c: clear(*c))
         pts.append((x, y))
         marks += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/>'
         marks += f'<line x1="{x - 3.3:.1f}" y1="{y:.1f}" x2="{x + 3.3:.1f}" y2="{y:.1f}" stroke="currentColor" stroke-width="1.5"/>'

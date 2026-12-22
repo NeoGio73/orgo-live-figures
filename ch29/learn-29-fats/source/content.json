@@ -1,0 +1,521 @@
+{
+ "title": "Metabolism, ATP and Fatty Acids",
+ "section": "29.1–29.4",
+ "chapter": "Chapter 29",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/29-1-an-overview-of-metabolism-and-biochemical-energy",
+ "figureUrl": "../metabolism/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "ATP",
+   "title": "Metabolism and biochemical energy",
+   "text": {
+    "book": "<p>The reactions in living cells are collectively called <b>metabolism</b>. Pathways that break larger molecules into smaller ones are <b>catabolism</b>, usually exergonic, releasing energy; pathways that build larger biomolecules from smaller ones are <b>anabolism</b>, often endergonic, absorbing energy. Biochemical reactions are not mysterious: they are the same additions, eliminations, substitutions and carbonyl condensations as in the laboratory, so keep your focus on the part of each molecule that changes.</p><p>Catabolism has four stages (Figure 29.2). <i>Digestion</i> hydrolyzes the ester, acetal (glycoside) and amide (peptide) bonds of food into fatty acids, simple sugars and amino acids. These are degraded further to acetyl groups bonded as thioesters to coenzyme A: <b>acetyl CoA</b>, a key substance in many pathways. In mitochondria the <i>citric acid cycle</i> oxidizes the acetyl groups to CO<sub>2</sub>, and the energy released is used by the <i>electron-transport chain</i> to phosphorylate adenosine diphosphate (ADP) with hydrogen phosphate (HOPO<sub>3</sub><sup>2–</sup>, P<sub>i</sub>), giving adenosine triphosphate (ATP), the cell's “energy currency.”</p><p>ADP and ATP are <i>phosphoric acid anhydrides</i>. Just as carboxylic acid anhydrides react with alcohols to give esters, they react with alcohols by breaking a P–O bond to give phosphate esters, ROPO<sub>3</sub><sup>2–</sup>: a nucleophilic acyl substitution at phosphorus, which generally needs Mg<sup>2+</sup> in the enzyme to complex the phosphate oxygens and neutralize their charge.</p><p>A reaction can occur spontaneously only if its free-energy change Δ<i>G</i> is negative. An unfavorable reaction can be made to go by <i>coupling</i> it, through a shared intermediate, to a very favorable one, so that the sum is favorable. Glucose + HOPO<sub>3</sub><sup>2–</sup> → glucose 6-phosphate + H<sub>2</sub>O has Δ<i>G</i>°′ = +13.8 kJ/mol (Δ<i>G</i>°′ is for 1.0 M reactants and products at pH 7), while ATP + H<sub>2</sub>O → ADP + HOPO<sub>3</sub><sup>2–</sup> has Δ<i>G</i>°′ = –30.5 kJ/mol. Coupled, glucose + ATP → glucose 6-phosphate + ADP is favorable by about 16.7 kJ/mol (4.0 kcal/mol). Phosphates are much better leaving groups than the alcohols they come from, which makes them chemically useful.</p>",
+    "plain": "<p><b>Catabolism</b> breaks down (releases energy); <b>anabolism</b> builds up (uses energy). Same reactions as in the lab.</p><p><b>Four stages:</b> digestion → acetyl CoA → citric acid cycle (CO₂) → electron-transport chain (ATP).</p><p><b>ATP:</b> a phosphoric anhydride; transfers a phosphate to ROH (Mg²⁺ needed).</p><p><b>Coupling:</b> +13.8 (glucose + Pᵢ) − 30.5 (ATP) = −16.7 kJ/mol.</p>"
+   },
+   "examples": {
+    "sports": "A sprinter's muscles hold only a few seconds' worth of ATP, so it must be remade continuously from food.",
+    "music": "Coupled reactions are a duet: the strong voice (ATP hydrolysis) carries the weak one (glucose phosphorylation) through the hard passage.",
+    "food": "Digestion is stage 1 of catabolism: it hydrolyzes the esters, glycosides and amides in a meal.",
+    "gaming": "ATP is in-game currency: catabolism earns it, anabolism spends it.",
+    "health": "Many enzymes that use ATP need Mg²⁺, one reason magnesium is an essential mineral.",
+    "racing": "Coupling is like a tow strap: the favorable reaction pulls the unfavorable one up the hill."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "atp"
+    },
+    {
+     "type": "bars",
+     "id": "coupling"
+    },
+    {
+     "type": "figure",
+     "view": "atp",
+     "caption": "Computed: ATP's triphosphate alone and with Mg²⁺, with charge maps: how the metal ion neutralizes the negative charge."
+    }
+   ],
+   "check": {
+    "q": "Why can glucose + ATP → glucose 6-phosphate + ADP go when glucose + Pᵢ can't?",
+    "options": [
+     {
+      "t": "the reaction is coupled to ATP hydrolysis, so the total ΔG°′ is negative",
+      "ok": true,
+      "fb": "Right. −16.7 kJ/mol overall."
+     },
+     {
+      "t": "ATP lowers the activation energy only",
+      "ok": false,
+      "fb": "Not quite. Enzymes do that; coupling changes ΔG."
+     },
+     {
+      "t": "glucose 6-phosphate is more stable than glucose",
+      "ok": false,
+      "fb": "Not quite. By itself its formation is uphill, +13.8 kJ/mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Glycerol",
+   "title": "Triacylglycerols: lipase and the fate of glycerol",
+   "text": {
+    "book": "<p>The breakdown of triacylglycerols begins with their hydrolysis in the stomach and small intestine to glycerol and fatty acids, catalyzed by a lipase (Figure 29.3). The enzyme's active site holds a <i>catalytic triad</i> of aspartic acid, histidine and serine, which together provide the acid and base catalysis for two nucleophilic acyl substitutions. In the first, histidine deprotonates the serine –OH to a more nucleophilic alkoxide, helped by a nearby aspartate carboxylate that makes the histidine more basic and stabilizes the histidinium ion. The serine adds to an ester carbonyl, and the tetrahedral intermediate expels a diacylglycerol, protonated by histidine so it leaves as a neutral alcohol: an acyl enzyme. In the second, histidine deprotonates water, which adds to the acyl enzyme; the tetrahedral intermediate expels the neutral serine, freeing the fatty acid and restoring the enzyme.</p><p>The fatty acids go to the mitochondria to be degraded to acetyl CoA, and the glycerol goes to the liver. There it is phosphorylated by ATP and then oxidized by NAD<sup>+</sup> to dihydroxyacetone phosphate (DHAP), which enters glycolysis (Section 29.5). C2 of glycerol is prochiral, with two identical arms, and as is typical of enzymes the phosphorylation is selective: only the pro-<i>R</i> arm reacts, though this can't be predicted in advance. The product is named <i>sn</i>-glycerol 3-phosphate, where <i>sn</i> (stereospecific numbering) means it is drawn as a Fischer projection with the C2 –OH to the left and numbered from the top.</p>",
+    "plain": "<p><b>Lipase</b> (Asp–His–Ser triad): Ser attacks an ester → acyl enzyme + diacylglycerol; water frees the fatty acid.</p><p><b>Glycerol</b> → (ATP) <i>sn</i>-glycerol 3-phosphate → (NAD⁺) DHAP → glycolysis. Only the pro-<i>R</i> arm is phosphorylated.</p>"
+   },
+   "examples": {
+    "sports": "During long exercise, lipases release fatty acids from stored fat to fuel your muscles.",
+    "music": "The catalytic triad is a trio: aspartate tunes histidine, histidine cues serine, serine plays the attack.",
+    "food": "Lipases in your gut digest the fats in butter and oil; some are added to cheese and in baking.",
+    "gaming": "The acyl enzyme is a temporary hold: the fatty acid is parked on serine until water collects it.",
+    "health": "Orlistat, a weight-loss drug, blocks gut lipase so less dietary fat is absorbed.",
+    "racing": "Glycerol takes a short route back into the main track: two steps and it merges into glycolysis as DHAP."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "lipase"
+    },
+    {
+     "type": "steps",
+     "id": "glycerol"
+    }
+   ],
+   "check": {
+    "q": "In lipase, the job of the aspartate is to:",
+    "options": [
+     {
+      "t": "make the histidine more basic and stabilize its cation",
+      "ok": true,
+      "fb": "Right. Section 29.2."
+     },
+     {
+      "t": "attack the ester carbonyl",
+      "ok": false,
+      "fb": "Not quite. Serine does."
+     },
+     {
+      "t": "bind the leaving glycerol",
+      "ok": false,
+      "fb": "Not quite. Histidine protonates it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "β-Oxidation",
+   "title": "β-Oxidation of fatty acids",
+   "text": {
+    "book": "<p>Fatty acids are converted to thioesters with coenzyme A and then broken down by a repeating four-step <b>β-oxidation pathway</b> (Figure 29.4), each pass cutting an acetyl group from the end of the chain, which then enters the citric acid cycle.</p><p><b>Step 1</b> introduces a double bond: one of a family of acyl-CoA dehydrogenases removes hydrogens from C2 and C3 with the coenzyme flavin adenine dinucleotide (FAD), giving an α,β-unsaturated acyl CoA and FADH<sub>2</sub>. Flavins can react by two-electron (polar) and one-electron (radical) paths, so the mechanism isn't settled, but it is known that the pro-<i>R</i> hydrogen at the acidic α position is removed first, giving a thioester enolate (hydrogen bonds from FAD's ribitol –OH groups to the carbonyl make it more acidic); the pro-<i>R</i> hydrogen at the β position is transferred to FAD; and the product's double bond is trans. One proposal is that the enolate expels a β hydride that adds to N5 of FAD, as in alcohol oxidations by NAD<sup>+</sup>.</p><p><b>Step 2</b> is the conjugate addition of water, catalyzed by enoyl CoA hydratase: water adds to the β carbon and the enolate is protonated at α, giving an (<i>S</i>)-β-hydroxyacyl CoA. <b>Step 3</b> oxidizes the alcohol to a β-ketoacyl CoA with NAD<sup>+</sup> (L-3-hydroxyacyl-CoA dehydrogenases, specific for chain length), a histidine removing the –OH proton. <b>Step 4</b>, catalyzed by β-ketoacyl-CoA thiolase, is the reverse of a Claisen condensation: a cysteine –SH adds to the ketone, the C2–C3 bond breaks to expel acetyl CoA's enolate, which is protonated, and coenzyme A then releases the enzyme-bound acyl group as an acyl CoA two carbons shorter, which goes around again.</p><p>Myristic acid (C<sub>14</sub>, Figure 29.5) becomes lauroyl CoA (C<sub>12</sub>), then the C<sub>10</sub>, C<sub>8</sub> and so on; the last pass splits a C<sub>4</sub> unit into two acetyl CoA, so seven acetyl CoA come from six passes. Most fatty acids have an even number of carbons, so nothing is left over; odd-numbered ones end as three-carbon propionyl CoA (properly <i>propanoyl</i>), which a multistep radical pathway converts to succinate for the citric acid cycle.</p>",
+    "plain": "<p><b>β-Oxidation</b> (repeat until done): (1) FAD makes a trans C2=C3; (2) water adds → (<i>S</i>)-β-OH; (3) NAD⁺ oxidizes → β-keto; (4) retro-Claisen with HSCoA → acetyl CoA + a chain 2 C shorter.</p><p>C<sub>n</sub> acid: n/2 acetyl CoA in n/2 − 1 passes (myristic: 7 in 6). Odd chains end as propionyl CoA.</p>"
+   },
+   "examples": {
+    "sports": "On a long run, β-oxidation clips your fat two carbons at a time; each acetyl CoA then goes on to the citric acid cycle.",
+    "music": "β-Oxidation is a four-bar loop played over and over, the chain two notes shorter every time.",
+    "food": "Coconut oil's medium-length chains (lauric acid, C12) need fewer passes than the C16 and C18 chains of most fats.",
+    "gaming": "Each pass through the loop drops one two-carbon loot item, acetyl CoA, until nothing is left.",
+    "health": "Inherited defects in acyl-CoA dehydrogenases, such as MCAD deficiency, are found by newborn screening.",
+    "racing": "The retro-Claisen is the pit stop where the car leaves two carbons behind and rejoins the race."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "betaox"
+    },
+    {
+     "type": "bars",
+     "id": "passes"
+    }
+   ],
+   "check": {
+    "q": "How many acetyl CoA does palmitic acid (C16) give?",
+    "options": [
+     {
+      "t": "8, in 7 passes",
+      "ok": true,
+      "fb": "Right. 16 ÷ 2."
+     },
+     {
+      "t": "16",
+      "ok": false,
+      "fb": "Not quite. Each acetyl CoA has two carbons."
+     },
+     {
+      "t": "7",
+      "ok": false,
+      "fb": "Not quite. That's the number of passes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Biosynthesis",
+   "title": "Biosynthesis of fatty acids",
+   "text": {
+    "book": "<p>Common fatty acids have an even number of carbons because they are all made from acetyl CoA by adding two-carbon units to a growing chain. The acetyl CoA comes mainly from carbohydrates, so carbohydrates eaten beyond immediate needs are stored as fat. As a rule, the pathway that makes a substance is not the reverse of the one that breaks it down; both must be favorable, so they differ: here, in the acyl-group carrier, the stereochemistry of the β-hydroxy intermediate, and the redox coenzyme (FAD makes a double bond in β-oxidation; NADPH reduces one in synthesis). In bacteria each step has its own enzyme; in vertebrates one immense <i>synthase</i>, two identical subunits of 2505 amino acids, carries out all the steps, 42 for an 18-carbon acid (Figure 29.6).</p><p><b>Steps 1–2</b> are priming reactions. A nucleophilic acyl substitution moves the acetyl group from CoA to the acyl carrier protein (ACP), a 77-residue protein in bacteria and a long arm of the synthase in vertebrates; like CoA it holds the acyl group as a thioester on phosphopantetheine, which is bonded to a serine of ACP. (Biochemists often draw such substitutions in an abbreviated form, a “heart-shaped” electron path around the carbonyl oxygen standing for the two steps.) Another thioester exchange then moves the acetyl group to a cysteine of the synthase. <b>Step 3</b> loads a second acetyl CoA: acetyl CoA carboxylase uses ATP, HCO<sub>3</sub><sup>–</sup> and the coenzyme biotin, bonded to a lysine, to make malonyl CoA. Biotin and bicarbonate give <i>N</i>-carboxybiotin, which releases CO<sub>2</sub>, helped by a hydrogen bond to an acidic site, while a basic site deprotonates acetyl CoA, and the thioester enolate captures the CO<sub>2</sub> as it forms (Figure 29.7). <b>Step 4</b> moves the malonyl group to ACP.</p><p><b>Step 5</b> is a Claisen condensation: malonyl ACP loses CO<sub>2</sub> to give an enolate, which adds to the acetyl synthase carbonyl; the tetrahedral intermediate gives acetoacetyl ACP and frees the synthase site. <b>Steps 6–8:</b> NADPH reduces the ketone to (<i>R</i>)-β-hydroxybutyryl ACP; E1cB dehydration gives <i>trans</i>-crotonyl ACP; and NADPH reduces the double bond to butyryl (butanoyl) ACP by conjugate addition of hydride to the β carbon, a net syn addition in vertebrates. Two two-carbon acetyl groups have become a four-carbon butyryl group. Further rounds with malonyl ACP add two carbons at a time up to palmitoyl ACP (C<sub>16</sub>); longer chains are made by similar reactions with CoA as the carrier and separate enzymes.</p>",
+    "plain": "<p><b>Built from acetyl CoA</b>, two carbons at a time → even chains. Not the reverse of β-oxidation: ACP carrier, (<i>R</i>)-β-OH, NADPH.</p><p><b>Steps:</b> 1–2 acetyl → ACP → synthase; 3 acetyl CoA + HCO₃⁻ (ATP, biotin) → malonyl CoA; 4 → malonyl ACP; 5 Claisen (−CO₂) → acetoacetyl ACP; 6 NADPH → (<i>R</i>)-OH; 7 −H₂O → trans; 8 NADPH → butyryl ACP. Repeat to C₁₆.</p>"
+   },
+   "examples": {
+    "sports": "Eat more carbohydrate than you burn and the extra acetyl CoA is built into fatty acids for storage.",
+    "music": "Synthesis and β-oxidation are two different songs on the same theme, not one song played backward.",
+    "food": "The palmitic acid in palm oil and in your own fat comes from eight acetyl units joined end to end.",
+    "gaming": "Fatty-acid synthase is a single boss with 42 moves for a C18 chain.",
+    "health": "Fatty-acid synthase is unusually active in many tumors and is being studied as a drug target.",
+    "racing": "The ACP arm swings the growing chain from station to station around the synthase, like a crane on an assembly line."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "fasynth"
+    },
+    {
+     "type": "rx",
+     "id": "fatty"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:fatty",
+      "fats"
+     ],
+     "title": "Practice: ATP and fatty acids"
+    }
+   ],
+   "check": {
+    "q": "Why does fatty-acid synthesis use malonyl ACP instead of a second acetyl group?",
+    "options": [
+     {
+      "t": "losing CO₂ from malonyl gives the enolate that drives the Claisen condensation",
+      "ok": true,
+      "fb": "Right. Step 5."
+     },
+     {
+      "t": "malonyl has more carbons to add",
+      "ok": false,
+      "fb": "Not quite. Only two end up in the chain."
+     },
+     {
+      "t": "ACP can't carry acetyl groups",
+      "ok": false,
+      "fb": "Not quite. It carries acetyl in step 1."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Anabolic pathways:",
+   "options": [
+    "build larger molecules and often absorb energy",
+    "break molecules down",
+    "always release energy",
+    "only occur in mitochondria"
+   ],
+   "a": 0,
+   "why": "Section 29.1.",
+   "part": "p1"
+  },
+  {
+   "q": "ATP's useful bonds are:",
+   "options": [
+    "phosphoric anhydride P–O–P bonds",
+    "ester bonds",
+    "glycosidic bonds",
+    "thioester bonds"
+   ],
+   "a": 0,
+   "why": "Section 29.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Coupling an unfavorable reaction to ATP hydrolysis works because the two share a(n):",
+   "options": [
+    "intermediate",
+    "enzyme",
+    "product",
+    "activation energy"
+   ],
+   "a": 0,
+   "why": "Section 29.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Lipase's nucleophile is a:",
+   "options": [
+    "serine –OH",
+    "cysteine –SH",
+    "histidine N",
+    "water molecule first"
+   ],
+   "a": 0,
+   "why": "Section 29.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Glycerol enters glycolysis as:",
+   "options": [
+    "DHAP",
+    "pyruvate",
+    "glucose",
+    "acetyl CoA"
+   ],
+   "a": 0,
+   "why": "Section 29.2.",
+   "part": "p2"
+  },
+  {
+   "q": "β-Oxidation step 2 adds water by:",
+   "options": [
+    "conjugate addition",
+    "SN2",
+    "hydrolysis",
+    "hydration of a ketone"
+   ],
+   "a": 0,
+   "why": "Section 29.3.",
+   "part": "p3"
+  },
+  {
+   "q": "The β-hydroxyacyl CoA of β-oxidation is:",
+   "options": [
+    "S",
+    "R",
+    "racemic",
+    "achiral"
+   ],
+   "a": 0,
+   "why": "Section 29.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Odd-numbered fatty acids end as:",
+   "options": [
+    "propionyl CoA",
+    "acetyl CoA only",
+    "malonyl CoA",
+    "butyryl CoA"
+   ],
+   "a": 0,
+   "why": "Section 29.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Acetyl CoA carboxylase makes:",
+   "options": [
+    "malonyl CoA",
+    "acetoacetyl CoA",
+    "succinyl CoA",
+    "HMG-CoA"
+   ],
+   "a": 0,
+   "why": "Section 29.4.",
+   "part": "p4"
+  },
+  {
+   "q": "Fatty-acid synthase stops at:",
+   "options": [
+    "palmitoyl (C16)",
+    "stearoyl (C18)",
+    "butyryl (C4)",
+    "lauroyl (C12)"
+   ],
+   "a": 0,
+   "why": "Section 29.4.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Metabolism",
+   "body": "{{Catabolism}} breaks down; {{anabolism}} builds up.",
+   "say": "Same organic reactions."
+  },
+  {
+   "title": "Four stages",
+   "body": "Digestion → {{acetyl CoA}} → citric acid cycle → ATP.",
+   "say": "Figure 29.2."
+  },
+  {
+   "title": "ATP",
+   "body": "A phosphoric {{anhydride}}; transfers phosphate with {{Mg²⁺}}.",
+   "say": "Energy currency."
+  },
+  {
+   "title": "Coupling",
+   "body": "+13.8 − 30.5 = {{−16.7}} kJ/mol.",
+   "say": "Glucose + ATP."
+  },
+  {
+   "title": "Lipase",
+   "body": "Asp–His–{{Ser}} triad; an acyl enzyme.",
+   "say": "Figure 29.3."
+  },
+  {
+   "title": "β-Oxidation",
+   "body": "FAD, water, NAD⁺, {{retro-Claisen}}.",
+   "say": "Two carbons per pass."
+  },
+  {
+   "title": "Carboxylation",
+   "body": "{{Biotin}} carries CO₂ → malonyl CoA.",
+   "say": "Figure 29.7."
+  },
+  {
+   "title": "Synthesis",
+   "body": "{{Claisen}}, reduce, dehydrate, reduce ({{NADPH}}).",
+   "say": "Up to C16."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is ATP called the energy currency?"
+  },
+  {
+   "who": "T",
+   "text": "Catabolism earns it and anabolism spends it. ATP is a phosphoric anhydride, so it can hand a phosphate group to an alcohol, and that transfer is favorable enough to pull other reactions along."
+  },
+  {
+   "who": "S",
+   "text": "How can adding ATP make an uphill reaction go?"
+  },
+  {
+   "who": "T",
+   "text": "Coupling. Glucose plus phosphate is uphill by 13.8 kJ/mol, but ATP hydrolysis is downhill by 30.5. Couple them through a shared intermediate and the total is minus 16.7."
+  },
+  {
+   "who": "S",
+   "text": "Why does Mg²⁺ matter?"
+  },
+  {
+   "who": "T",
+   "text": "ATP's phosphates carry four negative charges, which repel an incoming nucleophile. Mg²⁺ sits on the oxygens and cancels some of that charge. The live figure shows the charge map with and without it."
+  },
+  {
+   "who": "S",
+   "text": "Is fatty-acid synthesis just β-oxidation backward?"
+  },
+  {
+   "who": "T",
+   "text": "No, and it can't be, or one direction would be uphill. Synthesis uses ACP instead of CoA, makes the R alcohol instead of S, and uses NADPH where β-oxidation uses FAD. And it adds carbons from malonyl, losing CO₂ to drive the Claisen."
+  },
+  {
+   "who": "S",
+   "text": "Why are natural fatty acids even-numbered?"
+  },
+  {
+   "who": "T",
+   "text": "Because they're built two carbons at a time from acetyl CoA."
+  }
+ ],
+ "mindmap": {
+  "label": "Metabolism & fats",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Energy",
+    "part": "p1",
+    "children": [
+     {
+      "label": "catabolism",
+      "part": "p1"
+     },
+     {
+      "label": "ATP",
+      "part": "p1"
+     },
+     {
+      "label": "coupling",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Fats in",
+    "part": "p2",
+    "children": [
+     {
+      "label": "lipase",
+      "part": "p2"
+     },
+     {
+      "label": "glycerol → DHAP",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "β-Oxidation",
+    "part": "p3",
+    "children": [
+     {
+      "label": "FAD",
+      "part": "p3"
+     },
+     {
+      "label": "hydration",
+      "part": "p3"
+     },
+     {
+      "label": "retro-Claisen",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Synthesis",
+    "part": "p4",
+    "children": [
+     {
+      "label": "malonyl ACP",
+      "part": "p4"
+     },
+     {
+      "label": "Claisen",
+      "part": "p4"
+     },
+     {
+      "label": "NADPH",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,512 @@
+{
+ "title": "The Citric Acid Cycle, Gluconeogenesis and Deamination",
+ "section": "29.7–29.10",
+ "chapter": "Chapter 29",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/29-7-the-citric-acid-cycle",
+ "figureUrl": "../metabolism/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Citric acid cycle",
+   "title": "The citric acid cycle",
+   "text": {
+    "book": "<p>Fats and carbohydrates both end up as acetyl groups on coenzyme A, which enter the <b>citric acid cycle</b>, also called the <i>tricarboxylic acid (TCA) cycle</i> or <i>Krebs cycle</i> after Hans Krebs, who unraveled it in 1937. Its eight steps (Figure 29.14) convert an acetyl group into two CO<sub>2</sub> plus reduced coenzymes. It is a closed loop: the product of the last step, oxaloacetate, is a reactant in the first, and the cycle runs as long as NAD<sup>+</sup> and FAD are available. Their reduced forms must be reoxidized by the electron-transport chain, which uses oxygen as the final electron acceptor, so the cycle depends on oxygen.</p><p><b>Step 1:</b> citrate synthase catalyzes the aldol addition of acetyl CoA to the ketone of oxaloacetate, from its Si face, giving (<i>S</i>)-citryl CoA, and then hydrolyzes it to citrate. Citrate's –OH carbon is a prochirality center: its pro-<i>S</i> arm comes from acetyl CoA and its pro-<i>R</i> arm from oxaloacetate. <b>Step 2:</b> aconitase isomerizes citrate, a prochiral tertiary alcohol, to (2<i>R</i>,3<i>S</i>)-isocitrate, a chiral secondary alcohol, by E1cB dehydration on the pro-<i>R</i> arm to <i>cis</i>-aconitate and conjugate addition of water. <b>Step 3:</b> isocitrate dehydrogenase oxidizes isocitrate with NAD<sup>+</sup> to the ketone oxalosuccinate, which as a β-keto acid loses CO<sub>2</sub> to give α-ketoglutarate; a divalent cation polarizes the carbonyl. <b>Step 4:</b> α-ketoglutarate is converted to succinyl CoA by a multienzyme complex exactly as pyruvate becomes acetyl CoA: TPP ylide addition, decarboxylation, lipoamide, elimination of the ylide and transfer to coenzyme A.</p><p><b>Step 5:</b> succinyl CoA synthetase converts succinyl CoA to succinate while phosphorylating GDP to GTP, through an acyl phosphate as in glycolysis: a “hydrolysis” of the thioester without water. <b>Step 6:</b> FAD-dependent succinate dehydrogenase removes the pro-<i>S</i> hydrogen from one carbon and the pro-<i>R</i> from the other to give fumarate, as in β-oxidation. <b>Steps 7–8:</b> fumarase adds water by conjugate addition through an enolate protonated on the side opposite the –OH, a net anti addition, giving (<i>S</i>)-malate, and malate dehydrogenase oxidizes it with NAD<sup>+</sup> to oxaloacetate. Overall: acetyl CoA + 3 NAD<sup>+</sup> + FAD + GDP + P<sub>i</sub> + 2 H<sub>2</sub>O → 2 CO<sub>2</sub> + HSCoA + 3 NADH + 2 H<sup>+</sup> + FADH<sub>2</sub> + GTP.</p>",
+    "plain": "<p><b>Cycle:</b> acetyl CoA + oxaloacetate → citrate → isocitrate → α-ketoglutarate (−CO₂, NADH) → succinyl CoA (−CO₂, NADH) → succinate (GTP) → fumarate (FADH₂) → malate → oxaloacetate (NADH).</p><p><b>Per acetyl:</b> 2 CO₂, 3 NADH, 1 FADH₂, 1 GTP. Needs O₂ (to reoxidize NADH, FADH₂).</p>"
+   },
+   "examples": {
+    "sports": "Endurance training multiplies your muscles' mitochondria, where the citric acid cycle runs.",
+    "music": "The cycle is a round: oxaloacetate, the last voice, comes back in as the first.",
+    "food": "Citric acid gives lemons their sourness; the cycle is named for it.",
+    "gaming": "Each lap of the cycle collects 3 NADH, 1 FADH₂ and 1 GTP and drops 2 CO₂.",
+    "health": "Cyanide is deadly because it blocks the electron-transport chain, which stops the cycle too.",
+    "racing": "It's a closed circuit: every lap starts and ends at oxaloacetate, burning one acetyl group per lap."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "tca"
+    },
+    {
+     "type": "bars",
+     "id": "tca"
+    }
+   ],
+   "check": {
+    "q": "Which two steps release the cycle's CO₂?",
+    "options": [
+     {
+      "t": "3 (isocitrate) and 4 (α-ketoglutarate)",
+      "ok": true,
+      "fb": "Right. Both decarboxylations."
+     },
+     {
+      "t": "1 and 8",
+      "ok": false,
+      "fb": "Not quite. Those make and use oxaloacetate."
+     },
+     {
+      "t": "5 and 6",
+      "ok": false,
+      "fb": "Not quite. Those make GTP and FADH₂."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Gluconeogenesis",
+   "title": "Gluconeogenesis: making glucose",
+   "text": {
+    "book": "<p>When food is plentiful glucose is the main fuel, but in fasting or prolonged exercise glucose stores run low. Most tissues then burn fats for acetyl CoA, but the brain depends almost entirely on glucose supplied continuously in the blood, and even a brief failure can cause irreversible damage, so a pathway for making glucose is crucial. Higher organisms can't make glucose from acetyl CoA; they use the three-carbon precursors lactate, glycerol or alanine, all readily converted into pyruvate. Pyruvate is the starting point of <b>gluconeogenesis</b>, an 11-step pathway (Figures 29.15 and 29.16) that is not the reverse of glycolysis: as with fatty acids, the two directions differ in details so that both are favorable.</p><p><b>Step 1:</b> pyruvate carboxylase carboxylates pyruvate to oxaloacetate with ATP, bicarbonate and biotin, as in the carboxylation of acetyl CoA. <b>Step 2:</b> PEP carboxykinase decarboxylates oxaloacetate, a β-keto acid, by the retro-aldol-type mechanism of citric acid cycle step 3, while GTP phosphorylates the pyruvate enolate, giving phosphoenolpyruvate. <b>Steps 3–4:</b> conjugate addition of water gives 2-phosphoglycerate, and phosphorylation of C3 and dephosphorylation of C2 give 3-phosphoglycerate, the reverse of glycolysis steps 9 and 8, which have equilibrium constants near 1. <b>Steps 5–7:</b> ATP makes the acyl phosphate 1,3-bisphosphoglycerate, which binds to glyceraldehyde 3-phosphate dehydrogenase as a cysteine thioester; NADH/H<sup>+</sup> reduces the thioester to the aldehyde, and tautomerization gives dihydroxyacetone phosphate, all reversals of glycolysis steps 7, 6 and 5. <b>Step 8:</b> DHAP and GAP join by an aldol reaction to fructose 1,6-bisphosphate, through the lysine iminium ion and enamine of a class I aldolase.</p><p><b>Steps 9–10:</b> the C1 phosphate of fructose 1,6-bisphosphate is removed by direct hydrolysis (fructose 1,6-bisphosphatase), because the reverse of glycolysis step 3, transferring the phosphate to ADP, would be unfavorable: ATP is too high in energy. Tautomerization then gives glucose 6-phosphate. <b>Step 11:</b> a second phosphatase hydrolyzes glucose 6-phosphate to glucose for the same reason, but by a different mechanism: in step 9 water attacks phosphorus, while in step 11 a histidine of the enzyme attacks, giving a phosphoryl enzyme that then reacts with water. Overall: 2 pyruvate + 4 ATP + 2 GTP + 2 NADH/H<sup>+</sup> + 4 H<sub>2</sub>O → glucose + 4 ADP + 2 GDP + 6 P<sub>i</sub> + 2 NAD<sup>+</sup>.</p>",
+    "plain": "<p><b>Why:</b> the brain needs glucose. <b>From:</b> lactate, alanine, glycerol → pyruvate (not acetyl CoA).</p><p><b>Different from glycolysis:</b> 1–2 pyruvate → oxaloacetate (biotin) → PEP (GTP); 9 and 11 phosphatases (hydrolysis). <b>The rest</b> (3–8, 10) reverse glycolysis steps with K ≈ 1.</p>"
+   },
+   "examples": {
+    "sports": "After a hard race, the liver turns muscle lactate back into glucose by gluconeogenesis (the Cori cycle).",
+    "music": "Gluconeogenesis replays glycolysis backward, except for three passages rewritten so the music can flow uphill.",
+    "food": "Between meals and overnight, your liver keeps blood glucose up by gluconeogenesis.",
+    "gaming": "Three irreversible gates of glycolysis need side paths: pyruvate carboxylase, PEP carboxykinase and two phosphatases.",
+    "health": "Metformin, a common diabetes drug, works partly by reducing gluconeogenesis in the liver.",
+    "racing": "Going back up the glycolysis hill costs fuel: 4 ATP and 2 GTP for every glucose made."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "gng"
+    }
+   ],
+   "check": {
+    "q": "Why does gluconeogenesis use a phosphatase instead of reversing hexokinase?",
+    "options": [
+     {
+      "t": "transferring the phosphate back to ADP to make ATP would be uphill",
+      "ok": true,
+      "fb": "Right. ATP is too high in energy."
+     },
+     {
+      "t": "hexokinase is in another organ",
+      "ok": false,
+      "fb": "Not quite. The problem is energetic."
+     },
+     {
+      "t": "glucose 6-phosphate can't be hydrolyzed",
+      "ok": false,
+      "fb": "Not quite. It is hydrolyzed in step 11."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Deamination",
+   "title": "Catabolism of proteins: deamination",
+   "text": {
+    "book": "<p>Protein catabolism is more complex than that of fats and carbohydrates because each of the 20 amino acids has its own pathway. In general, (1) the α-amino group is removed as ammonia by <b>deamination</b>, (2) the ammonia becomes urea, and (3) the carbon skeleton, usually an α-keto acid, becomes a compound that enters the citric acid cycle: pyruvate, oxaloacetate, α-ketoglutarate, succinyl CoA, fumarate, acetoacetate or acetyl CoA.</p><p>Deamination is usually a <b>transamination</b>: the –NH<sub>2</sub> of the amino acid trades places with the keto group of α-ketoglutarate, giving a new α-keto acid and glutamate. Aminotransferases catalyze it in two parts with the coenzyme pyridoxal phosphate (PLP), a derivative of pyridoxine (vitamin B<sub>6</sub>); they differ in which amino acids they accept, but the mechanism is the same (Figure 29.17). PLP starts out bonded to the enzyme as an imine of its aldehyde with a lysine side-chain –NH<sub>2</sub>. <b>Step 1</b> is <i>transimination</i>: the amino acid's –NH<sub>2</sub> adds to the C=N of the PLP imine, as an amine adds to a C=O, and after a proton transfer the lysine is expelled, giving a PLP–amino acid imine. <b>Step 2:</b> the freed lysine removes the acidic α proton, with the protonated pyridine ring of PLP as the electron acceptor, and reprotonation on the carbon next to the ring moves the C=N, giving the imine of an α-keto acid with pyridoxamine phosphate (PMP). <b>Steps 3–4:</b> hydrolysis, the reverse of imine formation, gives the α-keto acid and PMP.</p><p>To finish the catalytic cycle, PMP transaminates an α-keto acid, usually α-ketoglutarate, by the exact reverse of these steps, giving PLP bonded to lysine again and glutamate.</p>",
+    "plain": "<p><b>Protein catabolism:</b> remove NH₂ (→ urea), skeleton → citric acid cycle.</p><p><b>Transamination</b> (PLP, vitamin B₆): amino acid + α-ketoglutarate → α-keto acid + glutamate. Steps: transimination → tautomerization (pyridinium = electron sink) → hydrolysis → PMP; PMP + α-ketoglutarate → PLP + Glu.</p>"
+   },
+   "examples": {
+    "sports": "On long efforts some muscle protein is burned too: its amino groups go to urea and its skeletons to the citric acid cycle.",
+    "music": "Transamination is a swap of parts between two singers: the amino group moves from one keto acid's line to the other's.",
+    "food": "Vitamin B₆, the source of PLP, is in fish, poultry, potatoes and bananas.",
+    "gaming": "PLP is an item that carries the amino group between quests and is returned at the end.",
+    "health": "Liver tests measure aminotransferases (ALT and AST) leaking into the blood from damaged liver cells.",
+    "racing": "The protonated pyridine ring of PLP is the electron sink that lets the α proton come off."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "transam"
+    }
+   ],
+   "check": {
+    "q": "In transamination, the amino group of most amino acids ends up on:",
+    "options": [
+     {
+      "t": "glutamate, made from α-ketoglutarate",
+      "ok": true,
+      "fb": "Right. Section 29.9."
+     },
+     {
+      "t": "PLP permanently",
+      "ok": false,
+      "fb": "Not quite. PMP passes it on."
+     },
+     {
+      "t": "acetyl CoA",
+      "ok": false,
+      "fb": "Not quite. No nitrogen there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Statins",
+   "title": "Biochemistry is organic chemistry: statin drugs",
+   "text": {
+    "book": "<p>The main conclusion from the metabolic pathways is how much the mechanisms of biological reactions resemble those of laboratory reactions. Look at the steps of vitamin B<sub>12</sub> biosynthesis and you would see nucleophilic substitutions, eliminations, aldol reactions and nucleophilic acyl substitutions, the same kinds of reactions as throughout this book. Living systems are more complex and their molecules larger, but the mechanisms are the same.</p><p><b>Statin drugs</b> show what knowing a pathway can do. Coronary heart disease, the buildup of cholesterol-containing plaques in heart arteries (Figure 29.18), is the leading cause of death for people over 20 in industrialized countries; up to one-third of women and one-half of men may develop it. Its onset correlates with blood cholesterol, but only about 25% of blood cholesterol comes from food; the other 75%, about 1 gram a day, is made in the liver from fats and carbohydrates. All steroids come from lanosterol, which comes from acetyl CoA through isopentenyl diphosphate, and the rate-limiting step is the reduction of 3-hydroxy-3-methylglutaryl CoA (HMG-CoA) to mevalonate by HMG-CoA reductase. To find drugs that block it, chemists tested candidates from soil microbes in liver extract with and without added mevalonate: a compound that stopped cholesterol formation only when mevalonate was absent must block the step before it.</p><p>These drugs, the <i>statins</i>, include atorvastatin (Lipitor), simvastatin (Zocor), rosuvastatin (Crestor), pravastatin (Pravachol) and lovastatin (Mevacor). In the 10 years after their introduction in 1994 the U.S. death rate from coronary heart disease fell by 33%, and nearly 30 years on they remain among the most prescribed drugs in the world, with annual sales of about $14 billion, though they have serious side effects that people considering them should know. An X-ray crystal structure shows atorvastatin bound tightly in the active site of HMG-CoA reductase, stopping the enzyme.</p>",
+    "plain": "<p><b>Conclusion:</b> biological mechanisms = laboratory mechanisms.</p><p><b>Statins:</b> block HMG-CoA reductase (HMG-CoA → mevalonate), the rate-limiting step of cholesterol synthesis (75% of blood cholesterol is made, ~1 g/day). Atorvastatin, simvastatin, rosuvastatin, pravastatin, lovastatin. U.S. coronary deaths −33% in 10 years after 1994.</p>"
+   },
+   "examples": {
+    "sports": "Regular exercise raises HDL and helps lower LDL, working alongside or instead of statins for many people.",
+    "music": "Statins silence one instrument, HMG-CoA reductase, and the whole cholesterol orchestra goes quiet.",
+    "food": "Red yeast rice contains monacolin K, which is chemically the same as lovastatin.",
+    "gaming": "Statins were found by a clever screen: add mevalonate back and see whether cholesterol production returns.",
+    "health": "Statins are among the most prescribed drugs in the world; muscle pain is one of their known side effects.",
+    "racing": "Block the slowest gate in the pathway, the rate-limiting step, and the whole line slows down."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "statins"
+    },
+    {
+     "type": "steps",
+     "id": "statin"
+    },
+    {
+     "type": "figure",
+     "view": "statin",
+     "caption": "Measured: atorvastatin in the active site of human HMG-CoA reductase (crystal structure 1HWK), with its hydrogen bonds to the enzyme."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "cycle"
+     ],
+     "title": "Practice: the cycle, gluconeogenesis and deamination"
+    }
+   ],
+   "check": {
+    "q": "Why does blocking HMG-CoA reductase lower blood cholesterol so effectively?",
+    "options": [
+     {
+      "t": "it is the rate-limiting step, and most blood cholesterol is made in the body",
+      "ok": true,
+      "fb": "Right. 75% is biosynthesized."
+     },
+     {
+      "t": "it destroys dietary cholesterol",
+      "ok": false,
+      "fb": "Not quite. Statins act on synthesis."
+     },
+     {
+      "t": "it removes cholesterol from arteries directly",
+      "ok": false,
+      "fb": "Not quite. They lower how much is made."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The citric acid cycle is also called the:",
+   "options": [
+    "Krebs cycle",
+    "Cori cycle",
+    "Calvin cycle",
+    "urea cycle"
+   ],
+   "a": 0,
+   "why": "Section 29.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Citrate synthase step 1 is a(n):",
+   "options": [
+    "aldol reaction",
+    "Claisen condensation",
+    "Michael addition",
+    "SN2 reaction"
+   ],
+   "a": 0,
+   "why": "Section 29.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Isocitrate's configuration is:",
+   "options": [
+    "2R,3S",
+    "2S,3R",
+    "2R,3R",
+    "achiral"
+   ],
+   "a": 0,
+   "why": "Step 2.",
+   "part": "p1"
+  },
+  {
+   "q": "Step 5 of the cycle makes:",
+   "options": [
+    "GTP",
+    "ATP directly",
+    "NADH",
+    "FADH₂"
+   ],
+   "a": 0,
+   "why": "Succinyl CoA synthetase.",
+   "part": "p1"
+  },
+  {
+   "q": "Gluconeogenesis can't start from:",
+   "options": [
+    "acetyl CoA",
+    "lactate",
+    "alanine",
+    "glycerol"
+   ],
+   "a": 0,
+   "why": "Section 29.8.",
+   "part": "p2"
+  },
+  {
+   "q": "Phosphoenolpyruvate is made in gluconeogenesis from:",
+   "options": [
+    "oxaloacetate",
+    "pyruvate directly",
+    "2-phosphoglycerate",
+    "malate"
+   ],
+   "a": 0,
+   "why": "PEP carboxykinase.",
+   "part": "p2"
+  },
+  {
+   "q": "In gluconeogenesis step 11, the nucleophile at phosphorus is first:",
+   "options": [
+    "a histidine",
+    "water",
+    "ADP",
+    "a serine"
+   ],
+   "a": 0,
+   "why": "Section 29.8.",
+   "part": "p2"
+  },
+  {
+   "q": "PLP is derived from vitamin:",
+   "options": [
+    "B₆",
+    "B₁",
+    "B₁₂",
+    "B₂"
+   ],
+   "a": 0,
+   "why": "Section 29.9.",
+   "part": "p3"
+  },
+  {
+   "q": "Transamination of alanine gives:",
+   "options": [
+    "pyruvate",
+    "oxaloacetate",
+    "lactate",
+    "acetyl CoA"
+   ],
+   "a": 0,
+   "why": "Its α-keto acid.",
+   "part": "p3"
+  },
+  {
+   "q": "About what share of blood cholesterol is made in the body?",
+   "options": [
+    "75%",
+    "25%",
+    "50%",
+    "95%"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Citric acid cycle",
+   "body": "Acetyl CoA + {{oxaloacetate}} → citrate.",
+   "say": "Krebs, 1937."
+  },
+  {
+   "title": "Two CO₂",
+   "body": "Steps {{3}} and {{4}} decarboxylate.",
+   "say": "Isocitrate, α-ketoglutarate."
+  },
+  {
+   "title": "Per turn",
+   "body": "3 {{NADH}}, 1 FADH₂, 1 GTP.",
+   "say": "Needs O₂."
+  },
+  {
+   "title": "Gluconeogenesis",
+   "body": "Pyruvate → oxaloacetate → {{PEP}}.",
+   "say": "Biotin, GTP."
+  },
+  {
+   "title": "Phosphatases",
+   "body": "Steps 9 and 11: {{hydrolysis}}, not ADP.",
+   "say": "ATP too high in energy."
+  },
+  {
+   "title": "Deamination",
+   "body": "{{Transamination}} with α-ketoglutarate → glutamate.",
+   "say": "PLP, vitamin B₆."
+  },
+  {
+   "title": "PLP",
+   "body": "Pyridinium ring = electron {{sink}}.",
+   "say": "Imine tautomerization."
+  },
+  {
+   "title": "Statins",
+   "body": "Block {{HMG-CoA reductase}}.",
+   "say": "Rate-limiting step."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Where do the two carbons of acetyl CoA go in the cycle?"
+  },
+  {
+   "who": "T",
+   "text": "Two CO₂ leave in steps 3 and 4, but they actually come from the oxaloacetate part. The acetyl carbons stay on and leave in later turns. Count the carbons and it balances: two in, two out per turn."
+  },
+  {
+   "who": "S",
+   "text": "Why does the cycle need oxygen if O₂ never appears in it?"
+  },
+  {
+   "who": "T",
+   "text": "Because it makes NADH and FADH₂, and those have to be reoxidized to keep going. The electron-transport chain does that, and it hands the electrons to oxygen."
+  },
+  {
+   "who": "S",
+   "text": "Why can't we make glucose from fat?"
+  },
+  {
+   "who": "T",
+   "text": "Fat gives acetyl CoA, and in the cycle both acetyl carbons are, in effect, lost as CO₂ before any can be pulled out as oxaloacetate. So higher organisms start gluconeogenesis from three-carbon pieces: lactate, alanine, glycerol."
+  },
+  {
+   "who": "S",
+   "text": "What does PLP actually do?"
+  },
+  {
+   "who": "T",
+   "text": "It forms an imine with the amino acid. Its protonated pyridine ring then soaks up the electrons when the α proton comes off, so the C=N can move and the nitrogen ends up on the pyridoxamine."
+  },
+  {
+   "who": "S",
+   "text": "How do statins fit in?"
+  },
+  {
+   "who": "T",
+   "text": "Their dihydroxy acid end mimics the HMG part of HMG-CoA, so they sit in the enzyme's active site and block it. The live figure shows atorvastatin there in the crystal structure, with its hydrogen bonds."
+  }
+ ],
+ "mindmap": {
+  "label": "Cycle & beyond",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Citric acid cycle",
+    "part": "p1",
+    "children": [
+     {
+      "label": "8 steps",
+      "part": "p1"
+     },
+     {
+      "label": "2 CO₂",
+      "part": "p1"
+     },
+     {
+      "label": "NADH, FADH₂, GTP",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Gluconeogenesis",
+    "part": "p2",
+    "children": [
+     {
+      "label": "pyruvate carboxylase",
+      "part": "p2"
+     },
+     {
+      "label": "PEP carboxykinase",
+      "part": "p2"
+     },
+     {
+      "label": "phosphatases",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Deamination",
+    "part": "p3",
+    "children": [
+     {
+      "label": "transamination",
+      "part": "p3"
+     },
+     {
+      "label": "PLP",
+      "part": "p3"
+     },
+     {
+      "label": "urea",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Statins",
+    "part": "p4",
+    "children": [
+     {
+      "label": "HMG-CoA reductase",
+      "part": "p4"
+     },
+     {
+      "label": "atorvastatin",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

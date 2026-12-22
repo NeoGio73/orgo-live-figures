@@ -564,6 +564,34 @@
      "title": "Nucleic acids, computed"
     }
    ]
+  },
+  {
+   "n": 29,
+   "title": "The Organic Chemistry of Metabolic Pathways",
+   "short": "Metabolic pathways",
+   "pages": [
+    {
+     "path": "ch29/learn-29-fats",
+     "sections": "29.1–29.4",
+     "title": "Metabolism, ATP and Fatty Acids"
+    },
+    {
+     "path": "ch29/learn-29-glycolysis",
+     "sections": "29.5–29.6",
+     "title": "Glycolysis and Pyruvate"
+    },
+    {
+     "path": "ch29/learn-29-cycle",
+     "sections": "29.7–29.10",
+     "title": "The Citric Acid Cycle, Gluconeogenesis and Deamination"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch29/metabolism",
+     "title": "Metabolism, computed"
+    }
+   ]
   }
  ]
 }

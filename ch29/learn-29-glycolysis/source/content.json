@@ -1,0 +1,518 @@
+{
+ "title": "Glycolysis and Pyruvate",
+ "section": "29.5–29.6",
+ "chapter": "Chapter 29",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/29-5-catabolism-of-carbohydrates-glycolysis",
+ "figureUrl": "../metabolism/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Steps 1–5",
+   "title": "Glycolysis, steps 1–5: glucose to two triose phosphates",
+   "text": {
+    "book": "<p>Glucose is the body's main short-term energy source. Its catabolism begins with <b>glycolysis</b>, ten enzyme-catalyzed steps that break glucose into two pyruvate ions, CH<sub>3</sub>COCO<sub>2</sub><sup>–</sup>; the pathway is also called the <i>Embden–Meyerhof pathway</i> after its discoverers (Figures 29.8 and 29.9).</p><p><b>Steps 1–2:</b> hexokinase phosphorylates the C6 –OH of glucose with ATP (Mg<sup>2+</sup> complexes the phosphate oxygens), and glucose 6-phosphate isomerase converts glucose 6-phosphate to fructose 6-phosphate: the hemiacetal ring opens, keto–enol tautomerization gives a cis enediol, HO–C=C–OH, which glucose and fructose share, and tautomerization to the other keto form and ring closure give fructose (Figure 29.10). <b>Step 3:</b> phosphofructokinase phosphorylates fructose 6-phosphate with ATP to fructose 1,6-bisphosphate (FBP). Step 2 gives the α anomer but the β anomer is phosphorylated, so the two must equilibrate rapidly through the open chain.</p><p><b>Step 4:</b> aldolase cleaves the C3–C4 bond of FBP into dihydroxyacetone phosphate (DHAP) and glyceraldehyde 3-phosphate (GAP), forming a C=O at C4: the reverse of an aldol reaction, which joins two carbonyl compounds into a β-hydroxy carbonyl compound. Fungi, algae and some bacteria use class II aldolases, with Zn<sup>2+</sup> as a Lewis acid on the carbonyl. Plants and animals use class I aldolases, which work not on the free ketone but on a protonated imine, a <b>Schiff base</b>, formed with a lysine side-chain –NH<sub>2</sub> of the enzyme. Because of its positive charge, the iminium ion is a better electron acceptor than a ketone; retro-aldol cleavage gives GAP and an enamine, which is protonated to another iminium ion and hydrolyzed to DHAP (Figure 29.11). <b>Step 5:</b> triose phosphate isomerase converts DHAP into a second GAP through the same kind of enediol, a base removing a proton from C1 and returning the same hydrogen to C2. So both halves continue, and steps 6–10 occur twice for each glucose.</p>",
+    "plain": "<p><b>1.</b> Glucose + ATP → G6P (hexokinase). <b>2.</b> G6P ⇌ F6P through a cis enediol. <b>3.</b> F6P + ATP → FBP (phosphofructokinase). <b>4.</b> FBP → DHAP + GAP: retro-aldol, through a lysine <b>Schiff base</b> (iminium, a better electron acceptor). <b>5.</b> DHAP ⇌ GAP (enediol).</p><p>So steps 6–10 happen twice per glucose.</p>"
+   },
+   "examples": {
+    "sports": "In a sprint, glycolysis is the fast lane: it makes ATP from glucose without waiting for oxygen.",
+    "music": "Steps 1–5 are the setup verse: two ATP spent to tune glucose before it splits into two identical lines.",
+    "food": "The glucose from bread and pasta starts down this pathway minutes after you eat.",
+    "gaming": "Phosphorylating glucose is an investment: spend two ATP now to earn four later.",
+    "health": "Cancer cells run glycolysis unusually fast (the Warburg effect), which PET scans with a glucose analog can reveal.",
+    "racing": "The lysine Schiff base is a turbocharger for the retro-aldol: a positive iminium pulls electrons harder than a plain ketone."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "glyc1"
+    },
+    {
+     "type": "figure",
+     "view": "iminium",
+     "caption": "Computed: a ketone and its iminium ion, with charge maps and LUMO energies: why class I aldolase works on a Schiff base."
+    }
+   ],
+   "check": {
+    "q": "Why does class I aldolase convert the ketone to an iminium ion first?",
+    "options": [
+     {
+      "t": "the positive iminium ion is a better electron acceptor for the retro-aldol cleavage",
+      "ok": true,
+      "fb": "Right. Section 29.5."
+     },
+     {
+      "t": "to make the molecule more soluble",
+      "ok": false,
+      "fb": "Not quite. The point is electron-accepting power."
+     },
+     {
+      "t": "to phosphorylate C1",
+      "ok": false,
+      "fb": "Not quite. No phosphate transfer happens here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Steps 6–10",
+   "title": "Glycolysis, steps 6–10: triose phosphate to pyruvate",
+   "text": {
+    "book": "<p><b>Step 6:</b> glyceraldehyde 3-phosphate dehydrogenase oxidizes and phosphorylates GAP to 1,3-bisphosphoglycerate (Figure 29.12). A cysteine –SH adds to the aldehyde to give a <i>hemithioacetal</i>, the sulfur analog of a hemiacetal; NAD<sup>+</sup> oxidizes its –OH to give a thioester; and phosphate ion attacks the thioester to give 1,3-bisphosphoglycerate, a mixed anhydride of a carboxylic acid and phosphoric acid. <b>Step 7:</b> like all anhydrides it is reactive, and with ADP it transfers a phosphate (phosphoglycerate kinase, Mg<sup>2+</sup>) to give ATP and 3-phosphoglycerate. Steps 6 and 7 together oxidize an aldehyde to a carboxylic acid.</p><p><b>Step 8:</b> phosphoglycerate mutase isomerizes 3-phosphoglycerate to 2-phosphoglycerate. In plants the phosphoryl group moves from O3 to a histidine and then to O2; in animals and yeast a phosphohistidine phosphorylates O2 first, giving 2,3-bisphosphoglycerate, and then takes the phosphate from O3. <b>Step 9:</b> like most β-hydroxy carbonyl compounds, 2-phosphoglycerate dehydrates easily by an E1cB mechanism, catalyzed by enolase with two Mg<sup>2+</sup> ions, to phosphoenolpyruvate (PEP). <b>Step 10:</b> pyruvate kinase transfers the phosphoryl group to ADP, giving ATP and enolpyruvate, which tautomerizes to pyruvate; the enzyme needs fructose 1,6-bisphosphate and two Mg<sup>2+</sup> ions, one coordinated to ADP and one making a water molecule acidic enough to protonate the enolate.</p><p>Overall: glucose + 2 NAD<sup>+</sup> + 2 P<sub>i</sub> + 2 ADP → 2 pyruvate + 2 NADH + 2 ATP + 2 H<sub>2</sub>O.</p>",
+    "plain": "<p><b>6.</b> GAP + NAD⁺ + Pᵢ → 1,3-BPG (Cys hemithioacetal → thioester → acyl phosphate). <b>7.</b> 1,3-BPG + ADP → 3-PG + ATP. <b>8.</b> 3-PG → 2-PG. <b>9.</b> E1cB → PEP. <b>10.</b> PEP + ADP → pyruvate + ATP.</p><p><b>Net:</b> 2 pyruvate, 2 ATP, 2 NADH per glucose.</p>"
+   },
+   "examples": {
+    "sports": "Steps 7 and 10 each run twice per glucose, so a sprinter's glycolysis earns four ATP and spends two.",
+    "music": "Steps 6 and 7 are a two-chord cadence: oxidize the aldehyde, then cash the anhydride in for ATP.",
+    "food": "Yeast run the same ten steps on the sugar in dough or grape juice before fermenting pyruvate to ethanol and CO₂.",
+    "gaming": "1,3-Bisphosphoglycerate is a charged-up power-up: its anhydride hands a phosphate straight to ADP.",
+    "health": "Fluoride inhibits enolase, which is why blood-sugar tubes contain sodium fluoride: it stops glycolysis in the sample.",
+    "racing": "PEP is the highest-energy phosphate of the pathway; pyruvate kinase cashes it in at the finish line."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "glyc2"
+    },
+    {
+     "type": "bars",
+     "id": "atp"
+    }
+   ],
+   "check": {
+    "q": "Which glycolysis steps make ATP?",
+    "options": [
+     {
+      "t": "7 and 10",
+      "ok": true,
+      "fb": "Right. Each twice per glucose."
+     },
+     {
+      "t": "1 and 3",
+      "ok": false,
+      "fb": "Not quite. Those use ATP."
+     },
+     {
+      "t": "6 and 9",
+      "ok": false,
+      "fb": "Not quite. Step 6 makes NADH; step 9 is a dehydration."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Pyruvate's fates",
+   "title": "What happens to pyruvate",
+   "text": {
+    "book": "<p>Pyruvate, produced from glucose and from several amino acids, has several possible fates depending on the conditions and the organism. Without oxygen it is either reduced by NADH to lactate, CH<sub>3</sub>CH(OH)CO<sub>2</sub><sup>–</sup>, or, in yeast, fermented to ethanol. Under typical aerobic conditions in mammals, it undergoes <i>oxidative decarboxylation</i> to acetyl CoA and CO<sub>2</sub>: oxidative because the carbonyl carbon goes from the oxidation level of a ketone to that of a thioester. The conversion is a multistep sequence catalyzed by the <i>pyruvate dehydrogenase complex</i>, with three stages each catalyzed by one of its enzymes, and the acetyl CoA it makes is the fuel for the citric acid cycle.</p>",
+    "plain": "<p><b>No O₂:</b> pyruvate → lactate (NADH), or ethanol in yeast.</p><p><b>With O₂:</b> pyruvate → acetyl CoA + CO₂ (oxidative decarboxylation, pyruvate dehydrogenase complex) → citric acid cycle.</p>"
+   },
+   "examples": {
+    "sports": "When you sprint faster than oxygen can arrive, pyruvate becomes lactate so glycolysis can keep making ATP.",
+    "music": "Pyruvate is a fork in the score: one branch to lactate, one to ethanol, one to acetyl CoA and the citric acid cycle.",
+    "food": "Yogurt's tang is lactate from bacteria; beer's alcohol is ethanol from yeast: two fates of the same pyruvate.",
+    "gaming": "Pyruvate's next move depends on the map: no oxygen, it takes the short route; with oxygen, the long and lucrative one.",
+    "health": "Thiamin (vitamin B₁) deficiency weakens pyruvate dehydrogenase; severe deficiency causes beriberi.",
+    "racing": "Oxidative decarboxylation drops one carbon as CO₂ and hands the other two on as acetyl CoA."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "glyc"
+    }
+   ],
+   "check": {
+    "q": "In conversion of pyruvate to acetyl CoA, the carbonyl carbon goes from the oxidation level of a:",
+    "options": [
+     {
+      "t": "ketone to a thioester",
+      "ok": true,
+      "fb": "Right. Hence oxidative."
+     },
+     {
+      "t": "ketone to an alcohol",
+      "ok": false,
+      "fb": "Not quite. That's a reduction, to lactate."
+     },
+     {
+      "t": "carboxylic acid to CO₂",
+      "ok": false,
+      "fb": "Not quite. That's the carbon that leaves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Pyruvate dehydrogenase",
+   "title": "The pyruvate dehydrogenase complex",
+   "text": {
+    "book": "<p>The conversion (Figure 29.13) needs three enzymes and four coenzymes. <b>Step 1</b> adds pyruvate to thiamin diphosphate (TPP; formerly thiamin <i>pyro</i>phosphate, also spelled <i>thiamine</i>), a derivative of vitamin B<sub>1</sub>. Its key feature is the thiazolium ring, a five-membered unsaturated ring with a sulfur and a positively charged nitrogen. The ring hydrogen between N and S is weakly acidic, p<i>K</i><sub>a</sub> ≈ 18, so a base can remove it to give an ylide, much like the phosphonium ylides of the Wittig reaction; the ylide is a nucleophile and adds to the ketone carbonyl of pyruvate.</p><p><b>Step 2:</b> the addition product has an iminium ion β to a carboxylate and decarboxylates as a β-keto acid does, the C=N<sup>+</sup> accepting the electrons as CO<sub>2</sub> leaves, to give hydroxyethylthiamin diphosphate (HETPP). <b>Step 3:</b> HETPP is an enamine, R<sub>2</sub>N–C=C, and like all enamines it is nucleophilic: it attacks a sulfur of the enzyme-bound disulfide lipoamide, displacing the other sulfur in an S<sub>N</sub>2-like process. <b>Step 4:</b> the resulting hemithioacetal eliminates the TPP ylide, the reverse of step 1, to give acetyl dihydrolipoamide. <b>Step 5:</b> this thioester undergoes nucleophilic acyl substitution with coenzyme A to give acetyl CoA and dihydrolipoamide, which FAD oxidizes back to lipoamide; NAD<sup>+</sup> then reoxidizes the FADH<sub>2</sub>, completing the catalytic cycle.</p>",
+    "plain": "<p><b>1.</b> TPP's thiazolium C–H (p<i>K</i><sub>a</sub> ≈ 18) → ylide; adds to pyruvate's C=O. <b>2.</b> −CO₂ (C=N⁺ as electron sink) → HETPP, an enamine. <b>3.</b> Enamine attacks lipoamide's S–S. <b>4.</b> TPP ylide leaves → acetyl dihydrolipoamide. <b>5.</b> HSCoA → acetyl CoA; FAD and NAD⁺ reset lipoamide.</p>"
+   },
+   "examples": {
+    "sports": "Each acetyl CoA your muscles burn aerobically from glucose passed through this complex.",
+    "music": "Four coenzymes, TPP, lipoamide, CoA and FAD, play one after another, with NAD⁺ closing the piece.",
+    "food": "Whole grains, pork and legumes supply thiamin, the vitamin part of TPP.",
+    "gaming": "The TPP ylide is a reusable key: it grabs pyruvate, opens the CO₂ lock, passes the acetyl on and comes back unchanged.",
+    "health": "Alcohol use disorder often causes thiamin deficiency, which can lead to the neurological Wernicke–Korsakoff syndrome.",
+    "racing": "Lipoamide's long arm swings the acetyl group between the complex's active sites like a relay baton."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "pdh"
+    },
+    {
+     "type": "figure",
+     "view": "ylide",
+     "caption": "Computed: the thiazolium ring of TPP and its ylide, compared with an imidazolium ion, against the measured pKa values."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:glyc",
+      "glycolysis"
+     ],
+     "title": "Practice: glycolysis and pyruvate"
+    }
+   ],
+   "check": {
+    "q": "Why is TPP's ring C–H acidic enough to remove (pKa ≈ 18)?",
+    "options": [
+     {
+      "t": "the adjacent N⁺ and S stabilize the ylide carbanion",
+      "ok": true,
+      "fb": "Right. Section 29.6."
+     },
+     {
+      "t": "it is a carboxylic acid",
+      "ok": false,
+      "fb": "Not quite. It's a C–H."
+     },
+     {
+      "t": "the ring is aromatic like benzene",
+      "ok": false,
+      "fb": "Not quite. Aromaticity alone doesn't make C–H acidic."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Glycolysis is also called the:",
+   "options": [
+    "Embden–Meyerhof pathway",
+    "Krebs cycle",
+    "β-oxidation pathway",
+    "Calvin cycle"
+   ],
+   "a": 0,
+   "why": "Section 29.5.",
+   "part": "p1"
+  },
+  {
+   "q": "Hexokinase phosphorylates glucose at:",
+   "options": [
+    "C6",
+    "C1",
+    "C2",
+    "C4"
+   ],
+   "a": 0,
+   "why": "Step 1.",
+   "part": "p1"
+  },
+  {
+   "q": "Glucose and fructose phosphates interconvert through a:",
+   "options": [
+    "cis enediol",
+    "carbocation",
+    "carbanion",
+    "hemiacetal only"
+   ],
+   "a": 0,
+   "why": "Step 2.",
+   "part": "p1"
+  },
+  {
+   "q": "A Schiff base is a(n):",
+   "options": [
+    "imine formed with an amine",
+    "ester",
+    "enol",
+    "thioester"
+   ],
+   "a": 0,
+   "why": "Step 4.",
+   "part": "p1"
+  },
+  {
+   "q": "Glyceraldehyde 3-phosphate dehydrogenase first forms a:",
+   "options": [
+    "hemithioacetal",
+    "hemiacetal",
+    "thioester directly",
+    "phosphate ester"
+   ],
+   "a": 0,
+   "why": "Step 6.",
+   "part": "p2"
+  },
+  {
+   "q": "Which intermediate is an enol phosphate?",
+   "options": [
+    "PEP",
+    "1,3-BPG",
+    "DHAP",
+    "2-PG"
+   ],
+   "a": 0,
+   "why": "Step 9.",
+   "part": "p2"
+  },
+  {
+   "q": "Glycolysis's net yield per glucose is:",
+   "options": [
+    "2 ATP and 2 NADH",
+    "4 ATP",
+    "2 ATP only",
+    "36 ATP"
+   ],
+   "a": 0,
+   "why": "Section 29.5.",
+   "part": "p2"
+  },
+  {
+   "q": "Yeast ferment pyruvate to:",
+   "options": [
+    "ethanol",
+    "lactate",
+    "acetyl CoA",
+    "citrate"
+   ],
+   "a": 0,
+   "why": "Section 29.6.",
+   "part": "p3"
+  },
+  {
+   "q": "TPP is a derivative of vitamin:",
+   "options": [
+    "B₁",
+    "B₆",
+    "B₁₂",
+    "C"
+   ],
+   "a": 0,
+   "why": "Section 29.6.",
+   "part": "p4"
+  },
+  {
+   "q": "HETPP attacks lipoamide because it is a(n):",
+   "options": [
+    "enamine",
+    "iminium ion",
+    "carbocation",
+    "aldehyde"
+   ],
+   "a": 0,
+   "why": "Step 3.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Glycolysis",
+   "body": "10 steps: glucose → 2 {{pyruvate}}.",
+   "say": "Embden–Meyerhof."
+  },
+  {
+   "title": "Setup",
+   "body": "Two {{ATP}} spent (steps 1 and 3).",
+   "say": "Hexokinase, PFK."
+  },
+  {
+   "title": "Isomerize",
+   "body": "Through a cis {{enediol}}.",
+   "say": "Steps 2 and 5."
+  },
+  {
+   "title": "Aldolase",
+   "body": "Retro-aldol through a lysine {{Schiff base}}.",
+   "say": "Step 4."
+  },
+  {
+   "title": "Payoff",
+   "body": "Steps 7 and 10 make {{4}} ATP.",
+   "say": "Net 2 ATP, 2 NADH."
+  },
+  {
+   "title": "Pyruvate",
+   "body": "No O₂: {{lactate}} or ethanol; with O₂: acetyl CoA.",
+   "say": "Section 29.6."
+  },
+  {
+   "title": "TPP",
+   "body": "Thiazolium {{ylide}} adds to pyruvate.",
+   "say": "pKa ≈ 18."
+  },
+  {
+   "title": "PDH",
+   "body": "TPP, {{lipoamide}}, CoA, FAD (+ NAD⁺).",
+   "say": "Three enzymes."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why does glycolysis spend ATP at the start?"
+  },
+  {
+   "who": "T",
+   "text": "To set up the split. Phosphorylating at C6 and then C1 gives fructose 1,6-bisphosphate, which cleaves into two phosphorylated three-carbon pieces. You get the ATP back with interest in steps 7 and 10."
+  },
+  {
+   "who": "S",
+   "text": "Why does aldolase make an imine first?"
+  },
+  {
+   "who": "T",
+   "text": "A protonated imine, an iminium ion, is positively charged, so it pulls electrons much harder than a neutral ketone. That makes the retro-aldol much easier. The live figure compares the two."
+  },
+  {
+   "who": "S",
+   "text": "What makes 1,3-bisphosphoglycerate so reactive?"
+  },
+  {
+   "who": "T",
+   "text": "It's a mixed anhydride, a carboxylic acid joined to phosphoric acid. Anhydrides transfer their acyl or phosphoryl group easily, so it hands a phosphate straight to ADP."
+  },
+  {
+   "who": "S",
+   "text": "How can a C–H on thiamin be acidic?"
+  },
+  {
+   "who": "T",
+   "text": "It sits between a positive nitrogen and a sulfur, which stabilize the ylide. Its pKa is about 18, not 50 like an ordinary C–H. The live figure computes it against an imidazolium ion."
+  },
+  {
+   "who": "S",
+   "text": "And then the decarboxylation?"
+  },
+  {
+   "who": "T",
+   "text": "Once the ylide adds to pyruvate, the C=N⁺ is two atoms from the carboxylate, just like the carbonyl in a β-keto acid. So CO₂ leaves easily."
+  }
+ ],
+ "mindmap": {
+  "label": "Glycolysis",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Steps 1–5",
+    "part": "p1",
+    "children": [
+     {
+      "label": "phosphorylation",
+      "part": "p1"
+     },
+     {
+      "label": "enediol",
+      "part": "p1"
+     },
+     {
+      "label": "Schiff base",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Steps 6–10",
+    "part": "p2",
+    "children": [
+     {
+      "label": "acyl phosphate",
+      "part": "p2"
+     },
+     {
+      "label": "E1cB",
+      "part": "p2"
+     },
+     {
+      "label": "net 2 ATP",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Pyruvate",
+    "part": "p3",
+    "children": [
+     {
+      "label": "lactate",
+      "part": "p3"
+     },
+     {
+      "label": "ethanol",
+      "part": "p3"
+     },
+     {
+      "label": "acetyl CoA",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "PDH complex",
+    "part": "p4",
+    "children": [
+     {
+      "label": "TPP ylide",
+      "part": "p4"
+     },
+     {
+      "label": "lipoamide",
+      "part": "p4"
+     },
+     {
+      "label": "CoA",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}
