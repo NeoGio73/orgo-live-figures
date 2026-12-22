@@ -128,6 +128,36 @@ def scatter(points, xlab, ylab, xr, yr, line=None, legend=None, W=640, H=470, xs
     return f'<svg viewBox="0 0 {W} {H}" role="img" style="color:var(--ink)">' + "".join(s) + "</svg>"
 
 
+def curves(series, xlab, ylab, xr, yr, xstep=60, ystep=5, notes=None, W=640, H=470):
+    """Energy-profile style plot. series: [{xs, ys, color, dash?, label, dots?: [[x, y], ...]}]; notes: [[x, y, text, anchor]]
+    (text placed at the data point x, y, offset upward). Plain (unsigned) tick labels."""
+    L, R, T, B = 74, 620, 26, 410
+    X = lambda x: L + (x - xr[0]) / (xr[1] - xr[0]) * (R - L)
+    Y = lambda y: B - (y - yr[0]) / (yr[1] - yr[0]) * (B - T)
+    s = [f'<rect x="{L}" y="{T}" width="{R - L}" height="{B - T}" fill="none" stroke="currentColor" opacity=".25"/>']
+    y = np.ceil(yr[0] / ystep) * ystep
+    while y <= yr[1] + 1e-9:
+        s.append(f'<line x1="{L}" x2="{R}" y1="{Y(y):.1f}" y2="{Y(y):.1f}" stroke="currentColor" opacity="{0.35 if y == 0 else 0.08}"/><text x="{L - 6}" y="{Y(y) + 4:.1f}" text-anchor="end" class="muted">{y:g}</text>')
+        y += ystep
+    x = np.ceil(xr[0] / xstep) * xstep
+    while x <= xr[1] + 1e-9:
+        s.append(f'<line x1="{X(x):.1f}" x2="{X(x):.1f}" y1="{B}" y2="{B + 5}" stroke="currentColor" opacity=".4"/><text x="{X(x):.1f}" y="{B + 19}" text-anchor="middle" class="muted">{(x + 0.0):g}</text>')
+        x += xstep
+    s.append(f'<text x="{(L + R) / 2}" y="{B + 42}" text-anchor="middle">{xlab}</text>')
+    s.append(f'<text transform="translate(16 {(T + B) / 2}) rotate(-90)" text-anchor="middle">{ylab}</text>')
+    for i, c in enumerate(series):
+        pts = " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in zip(c["xs"], c["ys"]))
+        dash = f' stroke-dasharray="{c["dash"]}"' if c.get("dash") else ""
+        s.append(f'<polyline points="{pts}" fill="none" stroke="{c["color"]}" stroke-width="2.5"{dash}/>')
+        for a, b in c.get("dots", []):
+            s.append(f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="4" fill="{c["color"]}"><title>{a:g}°: {b:.1f} kJ/mol</title></circle>')
+        cy = T + 16 + i * 18
+        s.append(f'<line x1="{L + 10}" x2="{L + 32}" y1="{cy - 4}" y2="{cy - 4}" stroke="{c["color"]}" stroke-width="2.5"{dash}/><text x="{L + 38}" y="{cy}" class="muted">{c["label"]}</text>')
+    for x0, y0, t, anc in (notes or []):
+        s.append(f'<text x="{X(x0):.1f}" y="{Y(y0) - 10:.1f}" text-anchor="{anc}">{t}</text>')
+    return f'<svg viewBox="0 0 {W} {H}" role="img" style="color:var(--ink)">' + "".join(s) + "</svg>"
+
+
 def hbars(rows, xlab, xr, W=640, rowh=40, note=None, L=210, xstep=None):
     """rows: [(label, value, color, value_text)] drawn as horizontal bars from 0."""
     R, T = 600, 16

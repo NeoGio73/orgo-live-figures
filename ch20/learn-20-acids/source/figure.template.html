@@ -487,16 +487,18 @@ footer.ly-credit a { color: var(--accent); }
     var d = S.bars[v.id], box = el("div", "tool");
     box.appendChild(el("h3", null, d.title));
     var vals = []; d.rows.forEach(function (r) { vals.push(r[1], r[3]); });
-    var single = d.rows.every(function (r) { return !r[2]; }), lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals), W = 640, rowH = single ? 30 : 54, L = 250, R = 560;
+    var single = d.rows.every(function (r) { return !r[2]; }), lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals), W = 640, rowH = single ? 30 : 54, L = 250;
+    var longest = 0; d.rows.forEach(function (r) { [[r[1], r[4]], [r[3], r[5]]].forEach(function (b) { var t = b[1] != null ? String(b[1]) : String(b[0]) + " " + d.unit; longest = Math.max(longest, t.length); }); });
+    var R = Math.max(440, Math.min(560, W - 12 - longest * 7.4));   // leave room for the value label after the longest bar
     var X = function (x) { return L + (x - lo) / (hi - lo) * (R - L); }, s = "";
     d.rows.forEach(function (r, i) {
       var y = 14 + i * rowH;
-      [[r[0], r[1], "var(--accent)", 0], [r[2], r[3], "#c0611a", 22]].forEach(function (b) {
+      [[r[0], r[1], "var(--accent)", 0, r[4]], [r[2], r[3], "#c0611a", 22, r[5]]].forEach(function (b) {   // r[4], r[5]: optional text shown instead of "value unit" (e.g. for a log scale)
         if (!b[0]) return;   // a row with only one bar
         var x0 = X(0), x1 = X(b[1]);
         s += '<text x="' + (L - 8) + '" y="' + (y + b[3] + 13) + '" text-anchor="end" style="font:12.5px var(--font-ui)">' + b[0] + '</text>' +
           '<rect x="' + Math.min(x0, x1) + '" y="' + (y + b[3]) + '" width="' + Math.max(1, Math.abs(x1 - x0)) + '" height="18" rx="3" fill="' + b[2] + '" opacity=".85"/>' +
-          '<text x="' + (Math.max(x0, x1) + 6) + '" y="' + (y + b[3] + 13) + '" style="font:12px var(--font-num)">' + String(b[1]).replace("-", "−") + " " + d.unit + "</text>";
+          '<text x="' + (Math.max(x0, x1) + 6) + '" y="' + (y + b[3] + 13) + '" style="font:12px var(--font-num)">' + (b[4] != null ? b[4] : String(b[1]).replace("-", "−") + " " + d.unit) + "</text>";
       });
     });
     s += '<line x1="' + X(0) + '" x2="' + X(0) + '" y1="6" y2="' + (d.rows.length * rowH + 6) + '" stroke="currentColor" opacity=".4"/>';
@@ -573,16 +575,17 @@ footer.ly-credit a { color: var(--accent); }
     var P = { kind: kind }, x, idx;
     if (EXTRA_PROBLEMS[kind]) return EXTRA_PROBLEMS[kind](P);
     if (kind.indexOf("rx:") === 0) {
-      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { return cc.prods.filter(function (p) { return typeof p !== "string"; }).map(function (p) { return p.name; }).join(" + "); };
+      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { var m = cc.prods.filter(function (p) { return typeof p !== "string"; }); return m.length ? m.map(function (p) { return p.name; }).join(" + ") : cc.prods.join(" "); };   // a case whose product is only words ("no reaction") uses the words
       var right = nm(c), others = shuffle(d.cases.map(nm).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
       if (c.alt) others = shuffle(c.alt.concat(others).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
-      P.q = (d.q || "What forms?") + " <b>" + c.label + "</b>, " + c.cond + ".";
+      P.q = (d.q || "What forms?") + " <b>" + (c.drill || c.label) + "</b>, " + c.cond + ".";   // drill: the reactant alone, where the label also names the conditions
       P.options = shuffle([right].concat(others)); P.a = P.options.indexOf(right);
       P.why = P.options.map(function (o) { return o === right ? "" : c.why.replace(/<[^>]+>/g, ""); }); P.steps = c.why.replace(/<[^>]+>/g, "");
       return P;
     }
     if (kind.indexOf("plan:") === 0) {
-      var dp = S.plan[kind.slice(5)], t = pick(dp.targets.filter(function (tt) { return tt.routes.some(function (r) { return r.ok; }) && tt.routes.some(function (r) { return !r.ok; }); }) || dp.targets);
+      var dp = S.plan[kind.slice(5)], both = dp.targets.filter(function (tt) { return tt.routes.some(function (r) { return r.ok; }) && tt.routes.some(function (r) { return !r.ok; }); });
+      var t = pick(both.length ? both : dp.targets);   // targets with a ✓ and a ✗ route make the question; an empty filter falls back
       var good = pick(t.routes.filter(function (r) { return r.ok; })), bad = t.routes.filter(function (r) { return !r.ok; });
       var opts = shuffle([good].concat(shuffle(bad).slice(0, 3)));
       P.q = (dp.q || "Which route works best for") + " <b>" + t.mol.name + "</b>?"; P.options = opts.map(function (r) { return r.label; }); P.a = opts.indexOf(good);

@@ -58,6 +58,34 @@
    "short": "Polar Bonds; Acids and Bases"
   },
   {
+   "n": 3,
+   "title": "Organic Compounds: Alkanes and Their Stereochemistry",
+   "pages": [
+    {
+     "path": "ch03/learn-3-1",
+     "sections": "3.1",
+     "title": "Functional Groups"
+    },
+    {
+     "path": "ch03/learn-3-2",
+     "sections": "3.2–3.5",
+     "title": "Alkanes: Isomers, Alkyl Groups, Names and Properties"
+    },
+    {
+     "path": "ch03/learn-3-6",
+     "sections": "3.6–3.7",
+     "title": "Conformations of Alkanes"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch03/alkanes",
+     "title": "Alkanes and functional groups: charge maps, branching and rotation barriers"
+    }
+   ],
+   "short": "Alkanes"
+  },
+  {
    "n": 10,
    "title": "Organohalides",
    "pages": [

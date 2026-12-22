@@ -1,0 +1,419 @@
+{
+ "title": "Conformations of Alkanes",
+ "section": "3.6–3.7",
+ "chapter": "Chapter 3",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/3-6-conformations-of-ethane",
+ "figureUrl": "../alkanes/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Ethane",
+   "title": "Conformations of ethane",
+   "text": {
+    "book": "<p><b>Stereochemistry</b> is the branch of chemistry concerned with the three-dimensional aspects of molecules. Because σ bonds are cylindrically symmetrical, rotation is possible around carbon–carbon single bonds in open-chain molecules. The different arrangements that result are <b>conformations</b>, and molecules with different arrangements are <b>conformational isomers</b>, or <b>conformers</b>; unlike constitutional isomers they usually can't be isolated, because they interconvert too rapidly. A <b>sawhorse representation</b> views the C–C bond obliquely; a <b>Newman projection</b> views it end-on, the front carbon's bonds meeting at the center of a circle and the back carbon's bonds starting at its edge.</p><p>Rotation in ethane isn't perfectly free. Experiments show a 12 kJ/mol (2.9 kcal/mol) barrier. The lowest-energy conformation has all six C–H bonds as far apart as possible, <b>staggered</b>; the highest has them as close as possible, <b>eclipsed</b>. At any instant about 99% of ethane molecules are approximately staggered and 1% near eclipsed. The extra 12 kJ/mol of the eclipsed form is <b>torsional strain</b>. Its cause has been controversial, but the major factor is an interaction between C–H bonding orbitals on one carbon and antibonding orbitals on the adjacent carbon, which stabilizes the staggered conformation. Three equal H⟷H eclipsing interactions make up the 12 kJ/mol, about 4.0 kJ/mol (1.0 kcal/mol) each. Plotted against the dihedral angle from 0 to 360°, the energy has minima at staggered and maxima at eclipsed conformations.</p>",
+    "plain": "<p><b>Conformers:</b> shapes made by rotating about single bonds; they interconvert too fast to isolate.</p><p><b>Newman projection:</b> look down the C–C bond.</p><p><b>Ethane:</b> staggered lowest; eclipsed 12 kJ/mol higher (torsional strain), 4.0 kJ/mol per H⟷H.</p>"
+   },
+   "examples": {
+    "sports": "Ethane's rotation is like a revolving door with slight bumps: it spins easily but clicks past the eclipsed spots.",
+    "music": "The energy curve is a wave with three peaks per turn, like three beats in a waltz bar.",
+    "food": "At room temperature ethane flips between staggered forms billions of times a second, faster than any whisk.",
+    "gaming": "The barrier is a small speed bump: 12 kJ/mol, easily cleared with thermal energy.",
+    "health": "How freely bonds rotate decides which shapes a drug can take to fit its target.",
+    "racing": "Torsional strain is like a car's suspension at a bump: a small energy cost each time you pass it."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "torsion",
+     "caption": "Computed: ethane's and propane's energy as one methyl turns, with the barriers compared with the textbook's 12 and 14 kJ/mol."
+    },
+    {
+     "type": "steps",
+     "id": "conf"
+    }
+   ],
+   "check": {
+    "q": "How much does each H⟷H eclipsing interaction cost?",
+    "options": [
+     {
+      "t": "about 4.0 kJ/mol",
+      "ok": true,
+      "fb": "Right. 12 ÷ 3."
+     },
+     {
+      "t": "12 kJ/mol",
+      "ok": false,
+      "fb": "Not quite. That's all three together."
+     },
+     {
+      "t": "0",
+      "ok": false,
+      "fb": "Not quite. Eclipsing costs energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Butane",
+   "title": "Conformations of propane, butane and larger alkanes",
+   "text": {
+    "book": "<p>Propane's barrier is slightly higher, 14 kJ/mol (3.4 kcal/mol). Its eclipsed conformation has two ethane-type H⟷H interactions and one H⟷CH<sub>3</sub>; so the H⟷CH<sub>3</sub> interaction costs 14 − (2 × 4.0) = 6.0 kJ/mol (1.4 kcal/mol).</p><p>In butane not all staggered or eclipsed conformations have the same energy. The lowest, the <b>anti conformation</b>, has the two methyls 180° apart. Rotating 60° gives an eclipsed conformation with two CH<sub>3</sub>⟷H interactions and one H⟷H: 2 × 6.0 + 4.0 = 16 kJ/mol (3.8 kcal/mol). Another 60° gives the <b>gauche conformation</b>, methyls 60° apart, 3.8 kJ/mol (0.9 kcal/mol) above anti though it has no eclipsing: the methyl hydrogens are close together, causing <b>steric strain</b>, the repulsion when atoms are forced closer than their radii allow. With the methyls eclipsed, at 0°, both torsional and steric strain are present, estimated at 19 kJ/mol (4.5 kcal/mol) in total, which makes the CH<sub>3</sub>⟷CH<sub>3</sub> eclipsing interaction 19 − (2 × 4.0) = 11 kJ/mol (2.6 kcal/mol). Table 3.5 summarizes these costs. The same principles apply to all higher alkanes: the most favorable conformation has every C–C bond staggered and the large groups anti, as in a zigzag chain of decane. At room temperature all conformers are in rapid equilibrium, with more molecules in the more stable ones.</p>",
+    "plain": "<p><b>Propane:</b> 14 kJ/mol; H⟷CH₃ = 6.0.</p><p><b>Butane:</b> anti (0) → eclipsed (16) → gauche (3.8, steric strain) → syn (19; CH₃⟷CH₃ = 11).</p><p><b>Larger alkanes:</b> everything staggered, big groups anti: zigzag.</p>"
+   },
+   "examples": {
+    "sports": "Gauche butane is like two players standing shoulder to shoulder: no collision, but crowded.",
+    "music": "Anti is the methyls at opposite ends of the stage; syn is them crammed at one microphone.",
+    "food": "The long chains in fats prefer the zigzag anti shape, which is why saturated fats pack into solids.",
+    "gaming": "Table 3.5 is a damage table: add up each interaction to get a conformer's total strain.",
+    "health": "Protein chains fold by choosing among exactly these anti and gauche arrangements.",
+    "racing": "Like positioning cars in a pit: maximum spacing (anti) is the safest."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "butane",
+     "caption": "Computed: butane's energy over a half turn, with anti, gauche and the two eclipsed conformations compared with the textbook's."
+    },
+    {
+     "type": "figure",
+     "view": "conformers",
+     "caption": "Computed: staggered and eclipsed ethane, and anti, gauche and syn butane, in 3D."
+    },
+    {
+     "type": "bars",
+     "id": "strain"
+    }
+   ],
+   "check": {
+    "q": "Why is gauche butane 3.8 kJ/mol above anti even though nothing is eclipsed?",
+    "options": [
+     {
+      "t": "steric strain between the close methyl groups",
+      "ok": true,
+      "fb": "Right. Section 3.7."
+     },
+     {
+      "t": "torsional strain",
+      "ok": false,
+      "fb": "Not quite. Gauche is staggered; no eclipsing."
+     },
+     {
+      "t": "angle strain",
+      "ok": false,
+      "fb": "Not quite. Its bond angles are normal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Gasoline",
+   "title": "Chemistry Matters: gasoline",
+   "text": {
+    "book": "<p>Natural gas and petroleum deposits, thought to come mainly from the decomposition of tiny marine organisms called foraminifera, are by far the major sources of alkanes. Natural gas is chiefly methane, with ethane, propane and butane; petroleum is a complex hydrocarbon mixture that must be separated and refined. The petroleum era began in August 1859 with Edwin Drake's well near Titusville, Pennsylvania. Kerosene, lamp oil, was the prize then; gasoline was a volatile by-product.</p><p>Refining starts with fractional distillation into straight-run gasoline (bp 30–200 °C), kerosene (175–300 °C) and heating oil or diesel fuel (275–400 °C); further distillation gives lubricating oils and waxes, leaving asphalt. Straight-run gasoline is a poor fuel because of engine knock, uncontrolled combustion in a hot engine. A fuel's antiknock quality is its <i>octane number</i>: straight-chain hydrocarbons knock much more than branched ones. Heptane is defined as 0 and 2,2,4-trimethylpentane (isooctane) as 100. <i>Catalytic cracking</i> breaks kerosene (C<sub>11</sub>–C<sub>14</sub>) into smaller branched molecules, and <i>reforming</i> converts C<sub>6</sub>–C<sub>8</sub> alkanes into aromatics like benzene and toluene, with much higher octane numbers. Pump gasoline is about 15% C<sub>4</sub>–C<sub>8</sub> straight-chain alkanes, 25% to 40% C<sub>4</sub>–C<sub>10</sub> branched alkanes, 10% cyclic alkanes, 10% straight-chain and cyclic alkenes and 25% arenes.</p>",
+    "plain": "<p>Petroleum → distillation: gasoline (30–200 °C), kerosene (175–300), diesel (275–400).</p><p><b>Octane number:</b> heptane 0, isooctane 100. Branched and aromatic = less knock. Cracking and reforming improve gasoline.</p>"
+   },
+   "examples": {
+    "sports": "Octane rating is a handicap system for fuels, set by two reference 'players': heptane and isooctane.",
+    "music": "Knock is the engine's off-beat: fuel firing out of rhythm.",
+    "food": "Kerosene lamps once lit kitchens; gasoline was a waste product then.",
+    "gaming": "Cracking and reforming are crafting: break big parts into better small parts.",
+    "health": "Benzene in gasoline is regulated because it's toxic.",
+    "racing": "High-compression racing engines need high-octane, highly branched or aromatic fuels."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "octane"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "conf"
+     ],
+     "title": "Practice: conformations and gasoline"
+    }
+   ],
+   "check": {
+    "q": "Which has an octane number of 100?",
+    "options": [
+     {
+      "t": "2,2,4-trimethylpentane (isooctane)",
+      "ok": true,
+      "fb": "Right. By definition."
+     },
+     {
+      "t": "heptane",
+      "ok": false,
+      "fb": "Not quite. Heptane is 0."
+     },
+     {
+      "t": "octane",
+      "ok": false,
+      "fb": "Not quite. Straight-chain octane knocks badly."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Conformers interconvert by:",
+   "options": [
+    "rotation about single bonds",
+    "breaking bonds",
+    "moving electrons",
+    "adding H₂"
+   ],
+   "a": 0,
+   "why": "Section 3.6.",
+   "part": "p1"
+  },
+  {
+   "q": "In a Newman projection, the front carbon's bonds:",
+   "options": [
+    "meet at the center",
+    "start at the circle",
+    "aren't shown",
+    "point away"
+   ],
+   "a": 0,
+   "why": "Section 3.6.",
+   "part": "p1"
+  },
+  {
+   "q": "Ethane's barrier in kcal/mol is:",
+   "options": [
+    "2.9",
+    "12",
+    "4.0",
+    "1.0"
+   ],
+   "a": 0,
+   "why": "Section 3.6.",
+   "part": "p1"
+  },
+  {
+   "q": "The major cause of ethane's torsional strain is:",
+   "options": [
+    "bonding–antibonding orbital interaction",
+    "steric repulsion",
+    "charge",
+    "angle strain"
+   ],
+   "a": 0,
+   "why": "Section 3.6.",
+   "part": "p1"
+  },
+  {
+   "q": "Propane's eclipsed form has how many H⟷CH₃ interactions?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ],
+   "a": 0,
+   "why": "Section 3.7.",
+   "part": "p2"
+  },
+  {
+   "q": "Butane's first eclipsed conformation (from anti) costs:",
+   "options": [
+    "16 kJ/mol",
+    "19 kJ/mol",
+    "3.8 kJ/mol",
+    "12 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 3.7.",
+   "part": "p2"
+  },
+  {
+   "q": "Syn (methyls eclipsed) butane is estimated at:",
+   "options": [
+    "19 kJ/mol",
+    "16 kJ/mol",
+    "11 kJ/mol",
+    "3.8 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 3.7.",
+   "part": "p2"
+  },
+  {
+   "q": "Decane's most stable conformation is:",
+   "options": [
+    "all anti, zigzag",
+    "all gauche",
+    "all eclipsed",
+    "a ring"
+   ],
+   "a": 0,
+   "why": "Section 3.7.",
+   "part": "p2"
+  },
+  {
+   "q": "Straight-run gasoline boils at:",
+   "options": [
+    "30–200 °C",
+    "175–300 °C",
+    "275–400 °C",
+    "below 0 °C"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p3"
+  },
+  {
+   "q": "Reforming produces:",
+   "options": [
+    "aromatics",
+    "methane",
+    "asphalt",
+    "waxes"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Conformers",
+   "body": "Rotation about {{single}} bonds.",
+   "say": "Interconvert rapidly."
+  },
+  {
+   "title": "Ethane",
+   "body": "Eclipsed is {{12}} kJ/mol higher.",
+   "say": "Torsional strain."
+  },
+  {
+   "title": "Propane",
+   "body": "14 kJ/mol: H⟷CH₃ = {{6.0}}.",
+   "say": "Two H⟷H plus one."
+  },
+  {
+   "title": "Butane",
+   "body": "Anti < gauche ({{3.8}}) < eclipsed.",
+   "say": "Steric strain."
+  },
+  {
+   "title": "Syn butane",
+   "body": "{{19}} kJ/mol; CH₃⟷CH₃ = 11.",
+   "say": "Torsional plus steric."
+  },
+  {
+   "title": "Octane number",
+   "body": "Heptane 0, isooctane {{100}}.",
+   "say": "Branching stops knock."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If ethane has a 12 kJ/mol barrier, does it ever get stuck in one conformation?"
+  },
+  {
+   "who": "T",
+   "text": "No. At room temperature there's plenty of thermal energy to cross 12 kJ/mol, so it rotates millions of times a second. It just spends most of its time near staggered."
+  },
+  {
+   "who": "S",
+   "text": "Where do numbers like 4.0 and 6.0 kJ/mol come from?"
+  },
+  {
+   "who": "T",
+   "text": "From dividing measured barriers among the eclipsing interactions. The live figure recomputes the whole energy curves of ethane, propane and butane, so you can see how well the simple bookkeeping holds."
+  },
+  {
+   "who": "S",
+   "text": "Why is gauche higher if nothing is eclipsed?"
+  },
+  {
+   "who": "T",
+   "text": "The two methyls are only 60° apart, so their hydrogens bump. That's steric strain, a different cause from the torsional strain of eclipsing."
+  }
+ ],
+ "mindmap": {
+  "label": "Conformations",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Ethane",
+    "part": "p1",
+    "children": [
+     {
+      "label": "staggered vs eclipsed",
+      "part": "p1"
+     },
+     {
+      "label": "torsional strain",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Butane",
+    "part": "p2",
+    "children": [
+     {
+      "label": "anti, gauche",
+      "part": "p2"
+     },
+     {
+      "label": "steric strain",
+      "part": "p2"
+     },
+     {
+      "label": "Table 3.5",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Gasoline",
+    "part": "p3",
+    "children": [
+     {
+      "label": "octane number",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

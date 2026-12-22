@@ -1,0 +1,408 @@
+{
+ "title": "Functional Groups",
+ "section": "3.1",
+ "chapter": "Chapter 3",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups",
+ "figureUrl": "../alkanes/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Families",
+   "title": "Functional groups: why families behave alike",
+   "text": {
+    "book": "<p>More than 195 million organic compounds are known, each with its own physical properties and chemical reactivity. Experience shows they fall into a few dozen families whose chemistry is reasonably predictable, classified by structural features called <i>functional groups</i>. A <b>functional group</b> is a group of atoms within a molecule that has a characteristic chemical behavior, nearly the same in every molecule it's part of.</p><p>Compare ethylene, a plant hormone that causes fruit to ripen, with menthene, a much more complicated molecule from peppermint oil. Both contain a carbon–carbon double bond, and both react with Br<sub>2</sub> in the same way, a Br atom adding to each double-bond carbon. Their double bonds have a similar polarity pattern; the size and complexity of the rest of the molecule don't matter. <i>The chemistry of every organic molecule, regardless of size and complexity, is determined by the functional groups it contains.</i> Table 3.1 lists the common functional groups; much of the chemistry in this book is the chemistry of these groups.</p>",
+    "plain": "<p><b>Functional group:</b> a group of atoms that reacts the same way in every molecule.</p><p>Ethylene and menthene both add Br₂ to their C=C: same group, same reaction, whatever else is attached.</p><p>About 195 million compounds, but only a few dozen families.</p>"
+   },
+   "examples": {
+    "sports": "A functional group is like a position on a team: a goalkeeper does the same job whatever team they play for.",
+    "music": "Like a chord progression: the same progression sounds familiar in any song it appears in.",
+    "food": "Ethylene, the C=C hormone that ripens fruit, reacts like the C=C in peppermint's menthene.",
+    "gaming": "Functional groups are character classes: learn what a class does and you can predict any character in it.",
+    "health": "Drug designers swap functional groups to tune how a medicine binds and how long it lasts.",
+    "racing": "Fuel additives are chosen by their functional groups: ethers and alcohols raise octane."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "groups"
+    }
+   ],
+   "check": {
+    "q": "Why do ethylene and menthene react with Br₂ the same way?",
+    "options": [
+     {
+      "t": "both have a C=C functional group",
+      "ok": true,
+      "fb": "Right. Section 3.1."
+     },
+     {
+      "t": "both are small molecules",
+      "ok": false,
+      "fb": "Not quite. Menthene is much larger than ethylene."
+     },
+     {
+      "t": "both contain oxygen",
+      "ok": false,
+      "fb": "Not quite. Neither does."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Multiple bonds",
+   "title": "Carbon–carbon multiple bonds, and carbon bonded to electronegative atoms",
+   "text": {
+    "book": "<p>Alkenes, alkynes and arenes (aromatic compounds) all contain carbon–carbon multiple bonds. <i>Alkenes</i> have a double bond, <i>alkynes</i> a triple bond, and <i>arenes</i> alternating double and single bonds in a six-membered ring. They look different but, because of their structural similarities, have chemical similarities too.</p><p>Alkyl halides (haloalkanes), alcohols, ethers, alkyl phosphates, amines, thiols, sulfides and disulfides all have a carbon singly bonded to an electronegative atom. <b>Alkyl halides</b> have carbon bonded to halogen (–X); <b>alcohols</b> to the oxygen of a hydroxyl group (–OH); <b>ethers</b> have two carbons bonded to the same oxygen; organophosphates a carbon bonded to the oxygen of a phosphate group (–OPO<sub>3</sub><sup>2−</sup>); <b>amines</b> a carbon bonded to nitrogen; <b>thiols</b> a carbon bonded to the sulfur of an –SH group; <b>sulfides</b> two carbons bonded to the same sulfur; and <b>disulfides</b> carbons bonded to two sulfurs joined together. In all of them the bonds are polar, the carbon δ+ and the electronegative atom δ−.</p>",
+    "plain": "<p><b>Multiple bonds:</b> alkenes (C=C), alkynes (C≡C), arenes (benzene rings).</p><p><b>C–X single bonds:</b> alkyl halides (C–X), alcohols (C–OH), ethers (C–O–C), phosphates, amines (C–N), thiols (C–SH), sulfides (C–S–C), disulfides (C–S–S–C). Carbon δ+, the heteroatom δ−.</p>"
+   },
+   "examples": {
+    "sports": "Polar C–O and C–N bonds are like magnets with a plus end and a minus end; other molecules line up to them.",
+    "music": "Alkene, alkyne, arene: like a single, double and triple stop on a violin, more strings bowed together.",
+    "food": "Garlic's smell comes from sulfur groups: sulfides and disulfides.",
+    "gaming": "The electronegative atom is the boss of the bond, pulling the electrons its way.",
+    "health": "Disulfide bonds between cysteines hold the shape of insulin and many other proteins.",
+    "racing": "MTBE, an ether, was once added to gasoline to raise its octane number."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "groups",
+     "caption": "Computed: charge maps of ethylene, acetylene, benzene and the C–X single-bond families, on one color scale."
+    }
+   ],
+   "check": {
+    "q": "In an alcohol, the carbon bonded to the –OH is:",
+    "options": [
+     {
+      "t": "δ+",
+      "ok": true,
+      "fb": "Right. Section 3.1."
+     },
+     {
+      "t": "δ−",
+      "ok": false,
+      "fb": "Not quite. Oxygen is more electronegative and takes the δ−."
+     },
+     {
+      "t": "neutral",
+      "ok": false,
+      "fb": "Not quite. The C–O bond is polar."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Carbonyls",
+   "title": "Functional groups with a carbon–oxygen double bond (carbonyl groups)",
+   "text": {
+    "book": "<p>The <b>carbonyl group</b>, C=O (pronounced car-bo-<b>neel</b>), is common to many families. Carbonyl groups are present in a majority of organic compounds and in practically all biological molecules. These compounds behave similarly in many respects but differ depending on the other atoms bonded to the carbonyl carbon. <b>Aldehydes</b> have at least one hydrogen bonded to the C=O; <b>ketones</b> two carbons; <b>carboxylic acids</b> an –OH group; <b>esters</b> an ether-like oxygen; <b>thioesters</b> a sulfide-like sulfur; <b>amides</b> an amine-like nitrogen; <b>acid chlorides</b> a chlorine; and so on. In all these functional groups the carbonyl carbon bears a partial positive charge (δ+) and the oxygen a partial negative charge (δ−).</p>",
+    "plain": "<p><b>Carbonyl, C=O:</b> in most organic and nearly all biological molecules.</p><p>What's on the carbon decides the family: H (aldehyde), two C (ketone), OH (acid), OR (ester), SR (thioester), N (amide), Cl (acid chloride).</p><p>Always: C δ+, O δ−.</p>"
+   },
+   "examples": {
+    "sports": "The carbonyl carbon is the open target: electron-rich attackers go for its δ+ end.",
+    "music": "The C=O is the theme; the atoms on the carbon are variations that change its character.",
+    "food": "Vanilla (an aldehyde), butter flavor (a ketone), vinegar (an acid) and fruity esters are all carbonyl compounds.",
+    "gaming": "Same base item, different enchantments: the C=O with H, C, OH, OR, N or Cl attached.",
+    "health": "Every peptide bond in your proteins is an amide carbonyl.",
+    "racing": "Acetone, a ketone, is a common cleaning solvent in race shops."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "carbonyl",
+     "caption": "Computed: the carbonyl families on one color scale, with the charge on each carbonyl carbon and oxygen."
+    },
+    {
+     "type": "names",
+     "id": "groups"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "groups"
+     ],
+     "title": "Practice: functional groups"
+    }
+   ],
+   "check": {
+    "q": "Which family has an –OH bonded to the C=O?",
+    "options": [
+     {
+      "t": "carboxylic acids",
+      "ok": true,
+      "fb": "Right. Section 3.1."
+     },
+     {
+      "t": "alcohols",
+      "ok": false,
+      "fb": "Not quite. Alcohols have –OH on a carbon with no C=O."
+     },
+     {
+      "t": "esters",
+      "ok": false,
+      "fb": "Not quite. Esters have an ether-like OR."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "About how many organic compounds are known?",
+   "options": [
+    "more than 195 million",
+    "about 10,000",
+    "about 1 million",
+    "a few dozen"
+   ],
+   "a": 0,
+   "why": "Chapter 3 opener.",
+   "part": "p1"
+  },
+  {
+   "q": "The chemistry of an organic molecule is determined by its:",
+   "options": [
+    "functional groups",
+    "size",
+    "molecular weight",
+    "color"
+   ],
+   "a": 0,
+   "why": "Section 3.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Arenes have:",
+   "options": [
+    "alternating double and single bonds in a six-membered ring",
+    "a triple bond",
+    "an –OH",
+    "only single bonds"
+   ],
+   "a": 0,
+   "why": "Section 3.1.",
+   "part": "p2"
+  },
+  {
+   "q": "A disulfide has:",
+   "options": [
+    "two sulfurs joined together",
+    "an –SH",
+    "a C–S–C",
+    "an S=O"
+   ],
+   "a": 0,
+   "why": "Section 3.1.",
+   "part": "p2"
+  },
+  {
+   "q": "Amines have carbon bonded to:",
+   "options": [
+    "nitrogen",
+    "oxygen",
+    "sulfur",
+    "chlorine"
+   ],
+   "a": 0,
+   "why": "Section 3.1.",
+   "part": "p2"
+  },
+  {
+   "q": "Which group has carbon bonded to a halogen?",
+   "options": [
+    "alkyl halide",
+    "ether",
+    "thiol",
+    "nitrile"
+   ],
+   "a": 0,
+   "why": "Section 3.1.",
+   "part": "p2"
+  },
+  {
+   "q": "A thioester has which atom bonded to the C=O?",
+   "options": [
+    "sulfur",
+    "oxygen",
+    "nitrogen",
+    "chlorine"
+   ],
+   "a": 0,
+   "why": "Section 3.1.",
+   "part": "p3"
+  },
+  {
+   "q": "An acid chloride has which atom on the C=O?",
+   "options": [
+    "Cl",
+    "O",
+    "N",
+    "S"
+   ],
+   "a": 0,
+   "why": "Section 3.1.",
+   "part": "p3"
+  },
+  {
+   "q": "Carbonyl groups appear in:",
+   "options": [
+    "practically all biological molecules",
+    "only acids",
+    "only alkenes",
+    "no natural products"
+   ],
+   "a": 0,
+   "why": "Section 3.1.",
+   "part": "p3"
+  },
+  {
+   "q": "The ending -al means:",
+   "options": [
+    "aldehyde",
+    "alcohol",
+    "alkene",
+    "alkane"
+   ],
+   "a": 0,
+   "why": "Table 3.1.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Functional group",
+   "body": "Atoms with characteristic {{behavior}}.",
+   "say": "Same in every molecule."
+  },
+  {
+   "title": "Multiple bonds",
+   "body": "Alkene, alkyne, {{arene}}.",
+   "say": "C=C, C≡C, benzene ring."
+  },
+  {
+   "title": "C–X single bonds",
+   "body": "Halide, alcohol, ether, {{amine}}, thiol…",
+   "say": "Carbon δ+."
+  },
+  {
+   "title": "Carbonyl",
+   "body": "C={{O}}.",
+   "say": "Most organic molecules."
+  },
+  {
+   "title": "What's on the C=O",
+   "body": "H, C, OH, OR, SR, N, {{Cl}}.",
+   "say": "Aldehyde to acid chloride."
+  },
+  {
+   "title": "Polarity",
+   "body": "Carbonyl carbon {{δ+}}.",
+   "say": "Oxygen δ−."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Do I really have to memorize all of Table 3.1?"
+  },
+  {
+   "who": "T",
+   "text": "Learn to recognize them, yes. Almost every chapter after this one is about one or two of these groups, and the name endings, -ol, -al, -one, -oic acid, tell you the group at a glance."
+  },
+  {
+   "who": "S",
+   "text": "Why does it matter that the carbonyl carbon is δ+?"
+  },
+  {
+   "who": "T",
+   "text": "Because electron-rich reagents attack it there. The live figure shows every carbonyl carbon is electron-poor, but how much depends on what's attached: compare the acid chloride with the amide."
+  },
+  {
+   "who": "S",
+   "text": "And alkenes have no polar bond at all?"
+  },
+  {
+   "who": "T",
+   "text": "The C=C itself isn't polar, but its π electrons sit above and below the bond, an electron-rich region. That's what Br₂ reacts with."
+  }
+ ],
+ "mindmap": {
+  "label": "Functional groups",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Why",
+    "part": "p1",
+    "children": [
+     {
+      "label": "same group, same chemistry",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "C–C multiple bonds",
+    "part": "p2",
+    "children": [
+     {
+      "label": "alkene, alkyne, arene",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "C–X single bonds",
+    "part": "p2",
+    "children": [
+     {
+      "label": "halide, alcohol, ether, amine, thiol",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Carbonyls",
+    "part": "p3",
+    "children": [
+     {
+      "label": "aldehyde, ketone, acid, ester, amide",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}
