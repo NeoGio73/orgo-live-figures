@@ -9,7 +9,7 @@ pieces done in PySCF at those geometries, writing NUC28_OUT/<key>.json for expor
     charge maps from B3LYP/6-31+G* at the ORCA geometry.
 Run: ORCA_DIR=orca/ch28_orca NUC28_OUT=dir python3 counterpoise.py
 """
-import glob, json, os, re, sys, time
+import glob, gzip, json, os, re, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import compute as C
@@ -21,8 +21,9 @@ S = json.load(open(os.path.join(HERE, "orca", "starts.json")))
 KJ = 2625.4996
 
 def orca(k):
-    t = open(os.path.join(D, k + ".out"), errors="replace").read()
-    assert t.count("ORCA TERMINATED NORMALLY") >= 3, k + " did not finish"
+    f = os.path.join(D, k + ".out")
+    t = open(f, errors="replace").read() if os.path.exists(f) else gzip.open(f + ".gz", "rt", errors="replace").read()
+    assert "ORCA TERMINATED NORMALLY" in t and "JOB NUMBER  3" in t, k + " did not finish"   # one line at the very end, after all three jobs
     assert "THE OPTIMIZATION HAS CONVERGED" in t, k + " optimization did not converge"
     e = [float(x) for x in re.findall(r"FINAL SINGLE POINT ENERGY\s+(-?\d+\.\d+)", t)]
     lines = open(os.path.join(D, k + ".xyz")).read().splitlines()

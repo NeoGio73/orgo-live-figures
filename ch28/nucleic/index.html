@@ -206,7 +206,7 @@ p.tcap { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4
         <div class="tabs center vars" id="vars" role="group" aria-label="Choose a version of the plot" hidden></div>
         <p id="settext"></p>
         <div id="mapbox">
-          <label class="check" for="showmap"><input type="checkbox" id="showmap" checked> <span>Show the charge map</span></label>
+          <label class="check" for="showmap"><input type="checkbox" id="showmap" checked> <span id="showmaplabel">Show the charge map</span></label>
           <div class="scale" aria-hidden="true"><div class="bar"></div><div class="ends"><span id="scale-neg"></span><span id="scale-pos"></span></div></div>
           <p class="s" id="scalenote" style="font-size:12.5px;color:var(--muted)"></p>
         </div>
@@ -457,6 +457,7 @@ var LiveFigure = (function () {
     }
     vars.hidden = true; $("settext").innerHTML = v.text;
     $("mapbox").hidden = !v.scale;   // a structure-only view (no surfaces) has no charge map
+    $("showmaplabel").textContent = v.mapLabel || "Show the charge map";   // e.g. orbital views show orbital lobes
     if (v.scale) { $("scale-neg").textContent = v.scale.neg; $("scale-pos").textContent = v.scale.pos; $("scalenote").textContent = v.scale.note || ""; }
     fillTable(v.table);
   }

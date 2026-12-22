@@ -64,7 +64,7 @@ if all(k in M for k in ("gc", "at")):
             e.update({k: s[k] for k in ("verts", "faces", "esp", "esp_min_au", "esp_max_au")})
             e["_v"] = unpack(s["verts"], "<f4").reshape(-1, 3); e["_f"] = unpack(s["faces"], "<u4").reshape(-1, 3); e["_e"] = unpack(s["esp"], "<f4"); base[b] = e
     col, sc = shared_scale(base, list(base))
-    txt = ("Figure 28.3's charge maps, computed: each base of the two pairs alone, at its shape in the pair, pulled apart so the edges that meet show. Red is electron-rich (negative), blue electron-poor (positive). "
+    txt = ("Figure 28.3's charge maps, computed: each base of the two pairs alone, at its shape in the pair, side by side (turn them to find the pairing edges). Red is electron-rich (negative), blue electron-poor (positive). "
            "Each face is nearly neutral, as the textbook says, but the edges are not: guanine's pairing edge shows red (its C=O), then blue (two N–H), and cytosine's facing edge blue (N–H), red (its ring N) and red (its C=O), so the three contacts all match. "
            "Adenine and thymine match at two places. Turn a base around, or put A across from C, and red meets red: no pair.")
     views.append({"id": "edges", "kind": "3d", "tab": "Figure 28.3", "sub": "matching edges", "mols": ["G", "C", "A", "T"], "colors": col, "scale": sc,
@@ -146,6 +146,7 @@ if "phosphate" in M:
 
 # ---------------------------------------------------------------- Section 28.7, step 2: the DMT cation
 if all(k in M for k in ("tr_cat", "dmt_cat", "tr_oh", "dmt_oh")):
+    def sg(x): return f"{x:+.2f}".replace("-", "−")
     def iso(w): return ((M["dmt_cat"][w] - M["dmt_oh"][w]) - (M["tr_cat"][w] - M["tr_oh"][w])) * HART
     ew, eg = iso("energy_water_hartree"), iso("energy_hartree")
     meas = 5.708 * (6.63 - 1.24)   # 2.303RT x (pKR+ difference), 25 °C
@@ -156,10 +157,10 @@ if all(k in M for k in ("tr_cat", "dmt_cat", "tr_oh", "dmt_oh")):
     oq = [M["dmt_cat"]["iao_charges"][i] for i, a in enumerate(M["dmt_cat"]["atoms"]) if a["el"] == "O"]
     oq_oh = [M["dmt_oh"]["iao_charges"][i] for i, a in enumerate(M["dmt_oh"]["atoms"]) if a["el"] == "O" and any(M["dmt_oh"]["atoms"][j]["el"] == "C" and j != i for x, y, *_ in M["dmt_oh"]["bonds"] if i in (x, y) for j in (x, y)) and sum(1 for x, y, *_ in M["dmt_oh"]["bonds"] if i in (x, y) and M["dmt_oh"]["atoms"][y if x == i else x]["el"] == "C") == 2]
     txt = ("Section 28.7, step 2, computed: the trityl (triphenylmethyl) cation and the 4,4′-dimethoxytrityl (DMT) cation that leaves when acid removes the 5′ protecting group, with charge maps. "
-           "Both are flat at the central carbon, with the rings turned like a propeller. "
+           "Both are flat at the central carbon (its three bond angles add up to 360°), with the rings turned 30–38° out of that plane like the blades of a propeller. "
            f"How much easier do the two methoxy groups make the cation? For the exchange Tr⁺ + DMT–OH → Tr–OH + DMT⁺, the calculation gives {kj(ew)} in water ({kj(eg)} in the gas phase): the DMT cation is that much more stable, relative to its alcohol, than trityl. "
-           f"Measured, the DMT cation forms from its alcohol 10^5.4 times more readily (pK<sub>R+</sub> −1.24 against −6.63), worth {r0(meas)} kJ/mol. "
-           f"The oxygen lone pairs push electrons into the rings, and the positive charge spreads out to them: the central carbon carries +{qc_t:.2f} e in trityl and +{qc_d:.2f} e in DMT, and the two methoxy oxygens are less negative in the cation ({np.mean(oq):.2f} e) than in the alcohol ({np.mean(oq_oh):.2f} e). "
+           f"Measured, the DMT cation forms from its alcohol 10<sup>5.4</sup> times more readily (pK<sub>R+</sub> −1.24 against −6.63), worth {r0(meas)} kJ/mol. "
+           f"The oxygen lone pairs push electrons into the rings, and the positive charge spreads out to them: the central carbon carries {sg(qc_t)} e in trityl but {sg(qc_d)} e in DMT, and the two methoxy oxygens are less negative in the cation ({np.mean(oq):.2f} e) than in the alcohol ({np.mean(oq_oh):.2f} e). "
            "That stability is why DMT ethers come off with mild dichloroacetic acid, by S<sub>N</sub>1, without harming the rest of the chain, and the bright orange DMT cation lets a synthesizer measure each coupling.").replace("(-0.", "(−0.")
     col, sc = median_scale(["tr_cat", "dmt_cat"], lambda k: M[k]["_e"], "Both cations share this scale, centered on their median potential (both are cations, so the whole surface is positive).", "less positive")
     sc = {"neg": sc["neg"].replace(", less positive", ", most electron-rich"), "pos": sc["pos"].replace("less, ", "most positive, "), "note": sc["note"]}
@@ -167,8 +168,8 @@ if all(k in M for k in ("tr_cat", "dmt_cat", "tr_oh", "dmt_oh")):
                   "title": "Why the DMT group comes off so easily", "text": txt,
                   "table": {"caption": "B3LYP-D3(BJ)/6-31+G* at B3LYP-D3(BJ)/6-31G* gas-phase geometries (ORCA), electronic energies, water by CPCM; IAO charges (PySCF, B3LYP/6-31+G*). "
                                        "Measured: pK<sub>R+</sub> for R⁺ + H₂O ⇌ ROH + H⁺ in aqueous sulfuric acid, Deno, Jaruzelski & Schriesheim, <i>J. Am. Chem. Soc.</i> 1955, 77, 3044; 5.39 pK units × 5.71 kJ/mol at 25 °C.",
-                            "head": ["", "Tr⁺ + DMT–OH → Tr–OH + DMT⁺", "Central C⁺ charge"],
-                            "rows": [["trityl cation", "", f"+{qc_t:.2f} e"], ["DMT cation", "", f"+{qc_d:.2f} e"], ["computed, water", kj(ew), ""], ["computed, gas", kj(eg), ""], ["measured (from pK<sub>R+</sub>)", f"−{r0(meas)} kJ/mol", ""]]}})
+                            "head": ["", "Tr⁺ + DMT–OH → Tr–OH + DMT⁺", "Central carbon charge"],
+                            "rows": [["trityl cation", "", f"{sg(qc_t)} e"], ["DMT cation", "", f"{sg(qc_d)} e"], ["computed, water", kj(ew), ""], ["computed, gas", kj(eg), ""], ["measured (from pK<sub>R+</sub>)", f"−{r0(meas)} kJ/mol", ""]]}})
     mols["dmt"] = {"tr_cat": mol_entry(M["tr_cat"], "trityl cation"), "dmt_cat": mol_entry(M["dmt_cat"], "DMT cation")}
 
 ORDER = ["backbone", "pairs", "edges", "helix", "dmt"]
