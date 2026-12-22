@@ -1,0 +1,462 @@
+{
+ "title": "Chain-Growth Polymers, Tacticity and Copolymers",
+ "section": "31.1–31.3",
+ "chapter": "Chapter 31",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/31-1-chain-growth-polymers",
+ "figureUrl": "../polymers/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Chain growth",
+   "title": "Polymers and chain-growth polymerization",
+   "text": {
+    "book": "<p>A <b>polymer</b>, synthetic or biological, is a large molecule built up by repeated bonding of many smaller units, or <b>monomers</b>: polyethylene from ethylene, nylon from a diacid and a diamine, proteins from amino acids. A polymer is often drawn as its repeating unit in parentheses; the repeating unit of polystyrene comes from styrene. Polymers are everywhere, from coffee cups to cars to clothing, and in medicine they make pacemakers, artificial heart valves and biodegradable sutures. Most bike helmets are two polymers: a hard polycarbonate shell over polystyrene (Figure 31.1).</p><p>Synthetic polymers are classed by how they're made as <i>chain-growth</i> or <i>step-growth</i>, a somewhat imprecise but useful distinction. <b>Chain-growth polymers</b> come from a chain reaction in which an initiator adds to the C=C of a <i>vinyl monomer</i>, giving a reactive intermediate that adds to a second monomer, then a third, and so on. The initiator can be a radical, an acid or a base. Radical polymerization (Section 8.10) was historically the most common because it works with practically any vinyl monomer: benzoyl peroxide, for instance, breaks on heating into benzoyloxy radicals, which lose CO<sub>2</sub> to phenyl radicals that start the chain.</p><p>Acid-catalyzed (<b>cationic</b>) polymerization works only with monomers carrying an electron-donating group that stabilizes the chain-carrying carbocation. 2-Methylpropene (isobutylene) polymerizes rapidly this way, commercially at –80 °C with BF<sub>3</sub> and a little water, which generate the BF<sub>3</sub>OH<sup>–</sup> H<sup>+</sup> catalyst; the product goes into truck and bicycle inner tubes. Monomers with electron-withdrawing groups polymerize with basic (<b>anionic</b>) catalysts, the chain-carrying step being a conjugate addition of an anion to the monomer. Acrylonitrile, methyl methacrylate and styrene can all be polymerized anionically; the polystyrene of foam coffee cups is made with butyllithium.</p><p>Anionic polymerization explains <b>super glue</b>, a solution of pure methyl α-cyanoacrylate, one drop of which can support up to 2000 lb. With two electron-withdrawing groups, anionic addition is especially easy: traces of water or base on a surface start it, and skin is a good source of basic initiators, as many people have found with stuck fingers. Related cyanoacrylates such as Dermabond are used in place of sutures to close wounds.</p>",
+    "plain": "<p><b>Polymer</b> = many <b>monomers</b> bonded together.</p><p><b>Chain growth:</b> an initiator adds to a vinyl monomer, and the reactive end keeps adding monomers.</p><p><b>Radical:</b> almost any vinyl monomer (benzoyl peroxide). <b>Cationic:</b> needs an electron-donating group (isobutylene, BF₃/H₂O). <b>Anionic:</b> needs an electron-withdrawing group (styrene + BuLi; acrylonitrile; super glue, which water alone starts).</p>"
+   },
+   "examples": {
+    "sports": "Your bike helmet is two polymers: a hard polycarbonate shell over a polystyrene foam liner.",
+    "music": "Chain growth is like a conga line: the leader (the reactive end) keeps grabbing the next dancer.",
+    "food": "Foam takeout cups are polystyrene made by anionic polymerization with butyllithium.",
+    "gaming": "Chain growth is a combo streak: each hit sets up the next until something ends the chain.",
+    "health": "Cyanoacrylate glues such as Dermabond close small cuts in place of stitches.",
+    "racing": "Truck and bike inner tubes are polyisobutylene, made by cationic polymerization at −80 °C."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "chain"
+    },
+    {
+     "type": "bars",
+     "id": "pa"
+    },
+    {
+     "type": "figure",
+     "view": "cations",
+     "caption": "Computed: the cations from protonating ethylene, propene and 2-methylpropene, with charge maps and proton affinities."
+    },
+    {
+     "type": "figure",
+     "view": "monomers",
+     "caption": "Computed: why super glue is so eager to react with a nucleophile, from its LUMO and charge map."
+    }
+   ],
+   "check": {
+    "q": "Which monomer polymerizes best by a cationic mechanism?",
+    "options": [
+     {
+      "t": "2-methylpropene",
+      "ok": true,
+      "fb": "Right. Two methyls stabilize the carbocation."
+     },
+     {
+      "t": "methyl α-cyanoacrylate",
+      "ok": false,
+      "fb": "Not quite. Its electron-withdrawing groups suit an anionic path."
+     },
+     {
+      "t": "acrylonitrile",
+      "ok": false,
+      "fb": "Not quite. The nitrile withdraws electrons; anionic."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Ziegler–Natta",
+   "title": "Stereochemistry of polymerization: Ziegler–Natta catalysts",
+   "text": {
+    "book": "<p>Polymerizing a substituted vinyl monomer creates a chirality center in every unit. Propylene can give three stereochemical outcomes (Figure 31.2): <b>isotactic</b>, with all the methyls on the same side of the zigzag backbone; <b>syndiotactic</b>, with the methyls alternating regularly from side to side; and <b>atactic</b>, with the methyls oriented randomly. The three have somewhat different properties, and all can be made with the right catalyst. Radical initiators don't work well for propylene, but <i>Ziegler–Natta catalysts</i> give all three forms.</p><p><b>Ziegler–Natta catalysts</b>, of which there are many formulations, are organometallic transition-metal complexes made from an alkylaluminum and a titanium compound, typically triethylaluminum with titanium tetrachloride. After their introduction in 1953 they revolutionized polymer chemistry, for two reasons: the polymers are linear, with practically no branching, and their stereochemistry can be controlled. The active form is an alkyltitanium with a vacant coordination site. The alkene coordinates to titanium and then inserts into the carbon–titanium bond, extending the chain; a new coordination site opens during insertion, so the process repeats.</p><p>Linear Ziegler–Natta polyethylene, <i>high-density polyethylene</i>, is highly crystalline, with 4000 to 7000 ethylene units per chain and molecular weights of 100,000 to 200,000 amu. It is stronger and more heat resistant than the branched <i>low-density polyethylene</i> of radical polymerization, and goes into squeeze bottles and molded housewares. High-molecular-weight (HMW) polyethylene, 10,000 to 18,000 units and 300,000 to 500,000 amu, makes underground pipes and large containers. Ultrahigh-molecular-weight (UHMW) polyethylene, over 100,000 units and 3,000,000 to 6,000,000 amu, is used in bearings, conveyor belts and bulletproof vests.</p>",
+    "plain": "<p><b>Tacticity</b> (polypropylene): isotactic = methyls all one side; syndiotactic = alternating; atactic = random.</p><p><b>Ziegler–Natta</b> (Et₃Al + TiCl₄): alkene binds Ti, inserts into C–Ti, repeat. Linear chains, controlled stereochemistry.</p><p><b>Polyethylene grades:</b> HDPE (100,000–200,000 amu), HMW (300,000–500,000), UHMW (3–6 million, bulletproof vests).</p>"
+   },
+   "examples": {
+    "sports": "UHMW polyethylene, with over 100,000 units per chain, is spun into fibers for body armor and is used in artificial joints' bearing surfaces.",
+    "music": "Isotactic is every note on the beat, syndiotactic is a steady off-beat, atactic is random drumming.",
+    "food": "Squeeze bottles for ketchup are high-density polyethylene from Ziegler–Natta catalysts.",
+    "gaming": "The titanium is a docking port: the alkene docks, slots in, and the port opens again for the next one.",
+    "health": "Polypropylene is replacing PVC in some IV bags (Section 31.7).",
+    "racing": "Isotactic polypropylene shows up in car bumpers and battery cases because it is tough and crystalline."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "tactic"
+    },
+    {
+     "type": "steps",
+     "id": "zn"
+    },
+    {
+     "type": "bars",
+     "id": "pe"
+    },
+    {
+     "type": "figure",
+     "view": "tacticity",
+     "caption": "Computed: 12-unit polypropylene chains held in the planar zigzag of Figure 31.2. Turn them to see the methyls."
+    },
+    {
+     "type": "figure",
+     "view": "helix",
+     "caption": "Computed: why isotactic polypropylene coils into a helix instead of staying a zigzag."
+    }
+   ],
+   "check": {
+    "q": "A polypropylene whose methyls alternate regularly from side to side is:",
+    "options": [
+     {
+      "t": "syndiotactic",
+      "ok": true,
+      "fb": "Right. Figure 31.2."
+     },
+     {
+      "t": "isotactic",
+      "ok": false,
+      "fb": "Not quite. Isotactic has them all on one side."
+     },
+     {
+      "t": "atactic",
+      "ok": false,
+      "fb": "Not quite. Atactic is random."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Copolymers",
+   "title": "Copolymers",
+   "text": {
+    "book": "<p><b>Homopolymers</b> are made of identical repeating units, but <b>copolymers</b>, made when two or more different monomers polymerize together, are more important commercially. Copolymerizing vinyl chloride with vinylidene chloride (1,1-dichloroethylene) in a 1 : 4 ratio gives Saran. A copolymer's properties can differ greatly from those of either homopolymer, giving polymer chemists great flexibility. Table 31.1 lists some common ones: Saran (fibers, food packaging), SBR from styrene and 1,3-butadiene (tires), Viton from hexafluoropropene and vinylidene fluoride (gaskets, seals), nitrile rubber from acrylonitrile and butadiene (adhesives, hoses), butyl rubber from isobutylene and isoprene (inner tubes), and ABS from acrylonitrile, butadiene and styrene (pipes, high-impact uses).</p><p>The two units can be distributed <i>randomly</i> or <i>alternately</i> along the chain, depending on the starting proportions and relative reactivities; in practice most copolymers have many random imperfections. Two more types can be made under certain conditions. <b>Block copolymers</b> have blocks of identical units alternating with each other; they are made by starting to grow a homopolymer chain and then adding an excess of the second monomer to the still-active mixture. <b>Graft copolymers</b> have homopolymer branches of one monomer grafted onto a chain of another; they are made by gamma irradiation of a finished homopolymer in the presence of the second monomer, which knocks hydrogen atoms off the chain at random and creates radical sites that start new chains.</p>",
+    "plain": "<p><b>Copolymer:</b> two or more monomers in one chain (Saran, SBR, Viton, nitrile rubber, butyl rubber, ABS).</p><p><b>Random</b> or <b>alternating</b> (real ones are imperfect); <b>block</b> (long runs: add the second monomer to living chains); <b>graft</b> (branches: γ-irradiation makes radical sites).</p>"
+   },
+   "examples": {
+    "sports": "Running-shoe soles and bike tires often use SBR, styrene–butadiene rubber.",
+    "music": "A block copolymer is a song in sections, verse then chorus; a random copolymer mixes them note by note.",
+    "food": "Saran wrap began as a vinyl chloride–vinylidene chloride copolymer.",
+    "gaming": "LEGO bricks are ABS, a three-monomer copolymer chosen for toughness.",
+    "health": "Nitrile gloves are made of nitrile rubber, an acrylonitrile–butadiene copolymer.",
+    "racing": "Viton seals and gaskets survive fuel and heat in engines."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "copoly"
+    },
+    {
+     "type": "rx",
+     "id": "init"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:init",
+      "chain"
+     ],
+     "title": "Practice: chain-growth polymers"
+    }
+   ],
+   "check": {
+    "q": "A copolymer made by adding a second monomer to still-growing chains of the first is a:",
+    "options": [
+     {
+      "t": "block copolymer",
+      "ok": true,
+      "fb": "Right. Long runs of each."
+     },
+     {
+      "t": "graft copolymer",
+      "ok": false,
+      "fb": "Not quite. Grafts are made by irradiating a finished chain."
+     },
+     {
+      "t": "random copolymer",
+      "ok": false,
+      "fb": "Not quite. That comes from polymerizing a mixture."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Chain-growth polymers start when an initiator adds to:",
+   "options": [
+    "a C=C double bond",
+    "a carbonyl",
+    "an amine",
+    "an ester"
+   ],
+   "a": 0,
+   "why": "Section 31.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Which initiator works with practically any vinyl monomer?",
+   "options": [
+    "a radical",
+    "an acid",
+    "a base",
+    "a Grubbs catalyst"
+   ],
+   "a": 0,
+   "why": "Section 31.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Cationic polymerization needs a monomer with:",
+   "options": [
+    "an electron-donating group",
+    "an electron-withdrawing group",
+    "two halogens",
+    "a ring"
+   ],
+   "a": 0,
+   "why": "Section 31.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Super glue polymerizes when it meets:",
+   "options": [
+    "traces of water or base",
+    "light",
+    "oxygen",
+    "heat above 200 °C"
+   ],
+   "a": 0,
+   "why": "Section 31.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Isotactic polypropylene has methyls:",
+   "options": [
+    "all on one side",
+    "alternating",
+    "random",
+    "absent"
+   ],
+   "a": 0,
+   "why": "Figure 31.2.",
+   "part": "p2"
+  },
+  {
+   "q": "A typical Ziegler–Natta catalyst comes from triethylaluminum and:",
+   "options": [
+    "TiCl₄",
+    "BF₃",
+    "BuLi",
+    "benzoyl peroxide"
+   ],
+   "a": 0,
+   "why": "Section 31.2.",
+   "part": "p2"
+  },
+  {
+   "q": "High-density polyethylene is:",
+   "options": [
+    "linear and highly crystalline",
+    "highly branched",
+    "a copolymer",
+    "a thermoset"
+   ],
+   "a": 0,
+   "why": "Section 31.2.",
+   "part": "p2"
+  },
+  {
+   "q": "UHMW polyethylene has molecular weights of about:",
+   "options": [
+    "3–6 million amu",
+    "100,000 amu",
+    "10,000 amu",
+    "1000 amu"
+   ],
+   "a": 0,
+   "why": "Section 31.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Saran is made from vinyl chloride and vinylidene chloride in the ratio:",
+   "options": [
+    "1 : 4",
+    "1 : 1",
+    "4 : 1",
+    "2 : 1"
+   ],
+   "a": 0,
+   "why": "Section 31.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Graft copolymers are made using:",
+   "options": [
+    "gamma irradiation",
+    "Ziegler–Natta catalysts",
+    "UV light",
+    "acid"
+   ],
+   "a": 0,
+   "why": "Section 31.3.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Polymers",
+   "body": "Many {{monomers}} bonded together.",
+   "say": "Synthetic or biological."
+  },
+  {
+   "title": "Chain growth",
+   "body": "Initiator + {{vinyl monomer}} → chain reaction.",
+   "say": "Radical, cationic or anionic."
+  },
+  {
+   "title": "Cationic",
+   "body": "Needs an electron-{{donating}} group.",
+   "say": "Isobutylene, BF₃."
+  },
+  {
+   "title": "Anionic",
+   "body": "Needs an electron-{{withdrawing}} group.",
+   "say": "Super glue."
+  },
+  {
+   "title": "Tacticity",
+   "body": "Iso, {{syndio}}, atactic.",
+   "say": "Same side, alternating, random."
+  },
+  {
+   "title": "Ziegler–Natta",
+   "body": "Alkene inserts into {{C–Ti}}.",
+   "say": "Linear, stereocontrolled."
+  },
+  {
+   "title": "Copolymers",
+   "body": "Random, alternating, {{block}}, graft.",
+   "say": "Saran, SBR, ABS."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why does isobutylene need acid but styrene works with butyllithium?"
+  },
+  {
+   "who": "T",
+   "text": "It depends on what the chain end can stand. A cationic chain end is a carbocation, so it needs electron donors; isobutylene's two methyls give a tertiary cation. An anionic chain end is a carbanion, which needs something to spread the negative charge, like styrene's ring, a nitrile or an ester."
+  },
+  {
+   "who": "S",
+   "text": "Why is super glue so fast?"
+  },
+  {
+   "who": "T",
+   "text": "Its double bond carries two electron-withdrawing groups, a nitrile and an ester, so even water is nucleophilic enough to start the chain. The live figure shows its LUMO, the lowest of four monomers, and the least negative CH₂ carbon."
+  },
+  {
+   "who": "S",
+   "text": "What's the point of controlling tacticity?"
+  },
+  {
+   "who": "T",
+   "text": "Regular chains pack together. Isotactic polypropylene is crystalline and tough; atactic is soft and gummy. Ziegler–Natta catalysts let you choose."
+  },
+  {
+   "who": "S",
+   "text": "And the helix in the live figure?"
+  },
+  {
+   "who": "T",
+   "text": "Held as a flat zigzag, isotactic chains crowd their methyls, all on one side. Let the chain relax and it twists into a helix, which is how it packs in the crystal."
+  }
+ ],
+ "mindmap": {
+  "label": "Chain growth",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Initiators",
+    "part": "p1",
+    "children": [
+     {
+      "label": "radical",
+      "part": "p1"
+     },
+     {
+      "label": "cationic (EDG)",
+      "part": "p1"
+     },
+     {
+      "label": "anionic (EWG)",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Ziegler–Natta",
+    "part": "p2",
+    "children": [
+     {
+      "label": "tacticity",
+      "part": "p2"
+     },
+     {
+      "label": "insertion at Ti",
+      "part": "p2"
+     },
+     {
+      "label": "HDPE, UHMW",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Copolymers",
+    "part": "p3",
+    "children": [
+     {
+      "label": "random, alternating",
+      "part": "p3"
+     },
+     {
+      "label": "block, graft",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

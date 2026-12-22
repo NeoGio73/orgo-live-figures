@@ -1,0 +1,422 @@
+{
+ "title": "Step-Growth Polymers and Olefin Metathesis",
+ "section": "31.4–31.6",
+ "chapter": "Chapter 31",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/31-4-step-growth-polymers",
+ "figureUrl": "../polymers/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Nylons",
+   "title": "Step-growth polymers: nylons and polycarbonates",
+   "text": {
+    "book": "<p><b>Step-growth polymers</b> are made by reactions in which each bond forms stepwise, independently of the others. Like the polyamides (nylons) and polyesters of Section 21.9, most come from two difunctional reactants. Nylon 66 is made from the six-carbon adipic acid and the six-carbon hexamethylenediamine (1,6-hexanediamine). Alternatively, one reactant with two different functional groups can polymerize: nylon 6 is made from the six-carbon caprolactam. A little water hydrolyzes some caprolactam to 6-aminohexanoic acid, and nucleophilic addition of its amino group to more caprolactam then propagates the polymerization.</p><p><b>Polycarbonates</b> are like polyesters, but their carbonyl carbon is bonded to two –OR groups, O=C(OR)<sub>2</sub>. Lexan is made from diphenyl carbonate and bisphenol A at 300 °C, releasing phenol. Its unusually high impact strength makes it valuable for machinery housings, telephones, bicycle safety helmets and bulletproof glass.</p>",
+    "plain": "<p><b>Step growth:</b> each bond forms on its own; usually two difunctional monomers.</p><p><b>Nylon 66:</b> adipic acid + hexamethylenediamine. <b>Nylon 6:</b> caprolactam (water starts it).</p><p><b>Polycarbonate:</b> O=C(OR)₂ links. <b>Lexan:</b> diphenyl carbonate + bisphenol A, 300 °C; very impact resistant.</p>"
+   },
+   "examples": {
+    "sports": "The clear shell of many bike helmets and visors is polycarbonate.",
+    "music": "Guitar strings for classical guitars are nylon, a step-growth polyamide.",
+    "food": "Food-safe nylon cooking utensils are polyamides like nylon 66.",
+    "gaming": "Many electronics housings are polycarbonate or polycarbonate blends, chosen for impact resistance.",
+    "health": "Nylon sutures are a step-growth polyamide; protein chains are polyamides too.",
+    "racing": "Polycarbonate makes impact-resistant visors and windows."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "step"
+    }
+   ],
+   "check": {
+    "q": "Nylon 6 is made from:",
+    "options": [
+     {
+      "t": "caprolactam",
+      "ok": true,
+      "fb": "Right. One monomer with two functional groups."
+     },
+     {
+      "t": "adipic acid and hexamethylenediamine",
+      "ok": false,
+      "fb": "Not quite. That's nylon 66."
+     },
+     {
+      "t": "bisphenol A",
+      "ok": false,
+      "fb": "Not quite. That goes into Lexan."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Polyurethanes",
+   "title": "Polyurethanes",
+   "text": {
+    "book": "<p>A <b>urethane</b> is a carbonyl group whose carbon is bonded to both an –OR and an –NR<sub>2</sub> group, halfway between a carbonate and a urea. It is usually made by nucleophilic addition of an alcohol to an isocyanate, R–N=C=O, so a <b>polyurethane</b> comes from a diol and a diisocyanate. The diol is usually a low-molecular-weight polymer (MW ≈ 1000 amu) with hydroxyl end groups; the diisocyanate is often toluene-2,4-diisocyanate.</p><p>Different polymeric alcohols give different polyurethanes. One major use is the stretchable spandex fiber of bathing suits and athletic gear, a polyurethane with a fairly low degree of cross-linking, so it is soft and elastic. Another is foam for insulation. Foaming happens when a little water is added during polymerization: water adds to the isocyanate to give a carbamic acid, which spontaneously loses bubbles of CO<sub>2</sub>. Foams are usually made with a <i>poly</i>alcohol instead of a diol, so the polymer is extensively cross-linked in three dimensions, giving a rigid but very light foam for building insulation and portable ice chests.</p>",
+    "plain": "<p><b>Urethane:</b> C=O with –OR and –NR₂ (between carbonate and urea). Alcohol + isocyanate.</p><p><b>Polyurethane:</b> diol + diisocyanate (toluene-2,4-diisocyanate). Lightly cross-linked → spandex.</p><p><b>Foam:</b> water + isocyanate → carbamic acid → CO₂ bubbles; polyalcohol → rigid, cross-linked insulation.</p>"
+   },
+   "examples": {
+    "sports": "Spandex in athletic gear is a lightly cross-linked polyurethane that stretches and snaps back.",
+    "music": "Many foam ear tips and studio acoustic panels are polyurethane foam.",
+    "food": "The rigid foam inside a cooler is cross-linked polyurethane blown by CO₂.",
+    "gaming": "Gaming-chair cushions are flexible polyurethane foam.",
+    "health": "Polyurethanes are used in some medical tubing and wound dressings for their flexibility.",
+    "racing": "Polyurethane bushings and seat foam soak up vibration in cars."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "urethane"
+    }
+   ],
+   "check": {
+    "q": "The bubbles in polyurethane foam are:",
+    "options": [
+     {
+      "t": "CO₂ from a carbamic acid",
+      "ok": true,
+      "fb": "Right. Water + isocyanate → carbamic acid → amine + CO₂."
+     },
+     {
+      "t": "N₂ from the isocyanate",
+      "ok": false,
+      "fb": "Not quite. The nitrogen stays as an amine."
+     },
+     {
+      "t": "air whipped in",
+      "ok": false,
+      "fb": "Not quite. The gas is made chemically."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Metathesis",
+   "title": "Olefin metathesis polymerization",
+   "text": {
+    "book": "<p>Perhaps the most important recent advance in polymer synthesis is <b>olefin metathesis polymerization</b>, developed by Yves Chauvin, Robert H. Grubbs and Richard R. Schrock, who shared the 2005 Nobel Prize in Chemistry. At its simplest, olefin metathesis is two alkenes exchanging the substituents on their double bonds. Catalysts such as the Grubbs catalyst contain a carbon–metal double bond, usually to ruthenium, M=CH–R. They react reversibly with an alkene to form a four-membered, metal-containing <i>metallacycle</i>, which opens to give a different catalyst and a different alkene (Figure 31.3): ring-forming and ring-opening steps then repeat.</p><p>In <i>ring-opening metathesis polymerization</i> (<b>ROMP</b>), a moderately strained cycloalkene such as cyclopentene is used; the ring strain drives ring-opening, and the polymer has regularly spaced double bonds that can be hydrogenated or functionalized further. In <i>acyclic diene metathesis</i> (<b>ADMET</b>), an open-chain substrate with double bonds at both ends, such as 1,8-nonadiene, polymerizes while ethylene gas escapes, driving the equilibrium; molecular weights as high as 80,000 amu have been reached. Both tolerate many functional groups in the monomer. Commercial metathesis polymers include Vestenamer (tires and molded rubber objects) and Norsorex (automotive sealing material).</p><p>Intramolecular metathesis, <b>ring-closing metathesis</b> (RCM), is used more and more in complex synthesis (Section 31.6). The best catalyst is a Ru(II) complex, and cyclic alkenes with rings of up to 30 atoms are easily made.</p>",
+    "plain": "<p><b>Metathesis:</b> two alkenes swap substituents, via a four-membered <b>metallacycle</b> with Ru=CHR (Nobel 2005).</p><p><b>ROMP:</b> ring strain opens cycloalkenes (cyclopentene, norbornene → Norsorex). <b>ADMET:</b> α,ω-dienes, ethylene escapes. <b>RCM:</b> closes rings up to 30 atoms.</p>"
+   },
+   "examples": {
+    "sports": "Metathesis is a doubles switch: two pairs meet at the net, swap partners and play on.",
+    "music": "Metathesis is partner-swapping in a square dance: two couples meet, trade partners and move on.",
+    "food": "Metathesis is used industrially to convert plant-oil alkenes into other useful chemicals.",
+    "gaming": "The metallacycle is the trading post where two alkenes swap their items.",
+    "health": "Ring-closing metathesis is used to make large-ring drug molecules, such as some antiviral drugs.",
+    "racing": "Norsorex, a ROMP polymer, is used as a sealing material in cars."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "metathesis"
+    },
+    {
+     "type": "rx",
+     "id": "step"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:step",
+      "step"
+     ],
+     "title": "Practice: step growth and metathesis"
+    }
+   ],
+   "check": {
+    "q": "What drives ADMET polymerization forward?",
+    "options": [
+     {
+      "t": "ethylene gas escapes",
+      "ok": true,
+      "fb": "Right. Le Châtelier's principle."
+     },
+     {
+      "t": "ring strain",
+      "ok": false,
+      "fb": "Not quite. That drives ROMP."
+     },
+     {
+      "t": "loss of water",
+      "ok": false,
+      "fb": "Not quite. That's a condensation like nylon."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In step-growth polymerization, each bond forms:",
+   "options": [
+    "independently",
+    "by a chain reaction",
+    "at a radical end",
+    "only with light"
+   ],
+   "a": 0,
+   "why": "Section 31.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Nylon 66 comes from adipic acid and:",
+   "options": [
+    "hexamethylenediamine",
+    "caprolactam",
+    "bisphenol A",
+    "terephthalic acid"
+   ],
+   "a": 0,
+   "why": "Section 31.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Polymerization of caprolactam is started by:",
+   "options": [
+    "a little water",
+    "BF₃",
+    "light",
+    "TiCl₄"
+   ],
+   "a": 0,
+   "why": "Section 31.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Lexan is a:",
+   "options": [
+    "polycarbonate",
+    "polyurethane",
+    "polyamide",
+    "polyolefin"
+   ],
+   "a": 0,
+   "why": "Section 31.4.",
+   "part": "p1"
+  },
+  {
+   "q": "A urethane is made from an alcohol and an:",
+   "options": [
+    "isocyanate",
+    "acid chloride",
+    "amine",
+    "alkene"
+   ],
+   "a": 0,
+   "why": "Section 31.4.",
+   "part": "p2"
+  },
+  {
+   "q": "Rigid insulating foams use a polyalcohol so that the polymer is:",
+   "options": [
+    "highly cross-linked",
+    "linear",
+    "isotactic",
+    "biodegradable"
+   ],
+   "a": 0,
+   "why": "Section 31.4.",
+   "part": "p2"
+  },
+  {
+   "q": "The Nobel Prize for olefin metathesis was awarded in:",
+   "options": [
+    "2005",
+    "1963",
+    "1953",
+    "2020"
+   ],
+   "a": 0,
+   "why": "Section 31.5.",
+   "part": "p3"
+  },
+  {
+   "q": "Metathesis catalysts contain a:",
+   "options": [
+    "metal–carbon double bond",
+    "C≡C triple bond",
+    "peroxide",
+    "carbocation"
+   ],
+   "a": 0,
+   "why": "Section 31.5.",
+   "part": "p3"
+  },
+  {
+   "q": "ROMP uses:",
+   "options": [
+    "a strained cycloalkene",
+    "a diol",
+    "an amino acid",
+    "two alkynes"
+   ],
+   "a": 0,
+   "why": "Section 31.5.",
+   "part": "p3"
+  },
+  {
+   "q": "Ring-closing metathesis makes rings of up to about:",
+   "options": [
+    "30 atoms",
+    "5 atoms",
+    "8 atoms",
+    "1000 atoms"
+   ],
+   "a": 0,
+   "why": "Section 31.6.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Step growth",
+   "body": "Each bond forms {{independently}}.",
+   "say": "Two difunctional monomers."
+  },
+  {
+   "title": "Nylons",
+   "body": "66 from two monomers; 6 from {{caprolactam}}.",
+   "say": "Polyamides."
+  },
+  {
+   "title": "Polycarbonate",
+   "body": "O=C({{OR}})₂.",
+   "say": "Lexan, helmets."
+  },
+  {
+   "title": "Polyurethane",
+   "body": "Diol + {{diisocyanate}}.",
+   "say": "Spandex, foam."
+  },
+  {
+   "title": "Foam",
+   "body": "Carbamic acid loses {{CO₂}}.",
+   "say": "Bubbles."
+  },
+  {
+   "title": "Metathesis",
+   "body": "Alkenes swap partners via a {{metallacycle}}.",
+   "say": "Grubbs, Schrock, Chauvin."
+  },
+  {
+   "title": "ROMP, ADMET",
+   "body": "Ring strain; {{ethylene}} escapes.",
+   "say": "RCM closes rings."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "What's the real difference between chain growth and step growth?"
+  },
+  {
+   "who": "T",
+   "text": "In chain growth, a reactive end adds monomers one after another, so long chains appear early. In step growth, any two molecules with the right groups can join, monomer to monomer, dimer to dimer, and long chains form only near the end."
+  },
+  {
+   "who": "S",
+   "text": "Why does water make polyurethane foam?"
+  },
+  {
+   "who": "T",
+   "text": "Water adds to an isocyanate just as an alcohol does, but the product is a carbamic acid, which falls apart into an amine and CO₂. The gas blows the bubbles while the polymer sets."
+  },
+  {
+   "who": "S",
+   "text": "How can metathesis make a polymer if it just swaps partners?"
+  },
+  {
+   "who": "T",
+   "text": "Pull something out of the equilibrium. In ROMP, opening a strained ring releases energy, so ring-opening wins. In ADMET, ethylene leaves as a gas, so the chain keeps growing."
+  }
+ ],
+ "mindmap": {
+  "label": "Step growth & metathesis",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Step growth",
+    "part": "p1",
+    "children": [
+     {
+      "label": "nylon 66, 6",
+      "part": "p1"
+     },
+     {
+      "label": "polycarbonate",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Polyurethanes",
+    "part": "p2",
+    "children": [
+     {
+      "label": "isocyanates",
+      "part": "p2"
+     },
+     {
+      "label": "spandex",
+      "part": "p2"
+     },
+     {
+      "label": "foam, CO₂",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Metathesis",
+    "part": "p3",
+    "children": [
+     {
+      "label": "metallacycle",
+      "part": "p3"
+     },
+     {
+      "label": "ROMP, ADMET",
+      "part": "p3"
+     },
+     {
+      "label": "RCM",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

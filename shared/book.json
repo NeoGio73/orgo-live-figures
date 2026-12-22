@@ -620,6 +620,34 @@
      "title": "Pericyclic reactions, computed"
     }
    ]
+  },
+  {
+   "n": 31,
+   "title": "Synthetic Polymers",
+   "short": "Synthetic polymers",
+   "pages": [
+    {
+     "path": "ch31/learn-31-chain",
+     "sections": "31.1–31.3",
+     "title": "Chain-Growth Polymers, Tacticity and Copolymers"
+    },
+    {
+     "path": "ch31/learn-31-step",
+     "sections": "31.4–31.6",
+     "title": "Step-Growth Polymers and Olefin Metathesis"
+    },
+    {
+     "path": "ch31/learn-31-properties",
+     "sections": "31.7",
+     "title": "Polymer Structure, Properties and Degradable Polymers"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch31/polymers",
+     "title": "Polymers, computed"
+    }
+   ]
   }
  ]
 }

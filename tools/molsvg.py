@@ -25,7 +25,8 @@ LABELS = {"[Nh]": ("NO<sub>2</sub>", "[N+]([O-])(=O)"), "[Sh]": ("SO<sub>3</sub>
           "[Qp]": ("OPP", "OP(=O)(O)OP(=O)(O)O"), "[Qs]": ("SCoA", "S"),   # OPP = diphosphate, as in the textbook; SCoA formula counted as SH
           "[Qd]": ("DMT", "C(c1ccccc1)(c1ccc(OC)cc1)c1ccc(OC)cc1"),   # 4,4'-dimethoxytrityl, as in the textbook
           "[Qi]": ("silica", "[SiH3]"), "[Qn]": ("DNA", "[H]"), "[Qr]": ("tRNA", "[H]"), "[Qg]": ("sugar", "[H]"),
-          "[Qa]": ("SACP", "S"), "[Qz]": ("Enz", "[H]"), "[Ra]": ("R", "C"), "[Rb]": ("R′", "C")}   # SACP = acyl carrier protein (formula counted as SH); Enz = the enzyme   # stand-ins for a support or the rest of a chain: formula not meaningful
+          "[Qa]": ("SACP", "S"), "[Qz]": ("Enz", "[H]"), "[Ra]": ("R", "C"), "[Rb]": ("R'", "C"),
+          "[Qe]": (" ", "[H]"), "[Qm]": ("Ru", "[Ru]"), "[Qt]": ("Ti", "[Ti]")}   # [Qe]: the chain continues, drawn as a wavy bond (a polymer drawn as a segment); Ru = the metathesis catalyst's metal; Ti = the Ziegler–Natta titanium   # SACP = acyl carrier protein (formula counted as SH); Enz = the enzyme   # stand-ins for a support or the rest of a chain: formula not meaningful
 
 
 CHARGE = {"[Om]": -1, "[Sm]": -1, "[Ox]": 1}
@@ -58,8 +59,12 @@ def formula(smiles):
     return rdMolDescriptors.CalcMolFormula(real(smiles))
 
 
-def draw(smiles, name, scale=30, hl=None):
-    """SVG of the structure; every formal charge is drawn circled. hl: atom indices to highlight."""
+def draw(smiles, name, scale=30, hl=None, wedge_terminal=False, zigzag=False):
+    """SVG of the structure; every formal charge is drawn circled. hl: atom indices to highlight.
+    wedge_terminal: put each chirality center's wedge or hash on its bond to a one-atom branch (a methyl), as
+    textbooks draw tactic polymers, instead of wherever RDKit puts it.
+    zigzag: lay a chain whose every branch is one atom (a polypropylene segment) out as a regular zigzag, each
+    branch pointing straight out from its vertex, so the wedges and hashes read as in Figure 31.2."""
     m = _labelled(smiles)
     Chem.Kekulize(m, clearAromaticFlags=True)   # keep the drawn double bonds as written
     fcs = {}
@@ -70,7 +75,35 @@ def draw(smiles, name, scale=30, hl=None):
             fcs[a.GetIdx()] = a.GetFormalCharge()
             h = a.GetTotalNumHs(); a.SetFormalCharge(0); a.SetNoImplicit(True); a.SetNumExplicitHs(h)
     m.UpdatePropertyCache(strict=False)
+    if zigzag:
+        ends = [x.GetIdx() for x in m.GetAtoms() if x.GetAtomicNum() == 0]
+        chain, prev, cur = [ends[0]], -1, ends[0]
+        while True:
+            nxt = [n.GetIdx() for n in m.GetAtomWithIdx(cur).GetNeighbors() if n.GetIdx() != prev and (n.GetDegree() > 1 or n.GetAtomicNum() == 0)]
+            if not nxt: break
+            prev, cur = cur, nxt[0]; chain.append(cur)
+        conf = Chem.Conformer(m.GetNumAtoms()); pos = {}
+        for k, i in enumerate(chain): pos[i] = (k * 1.3, 0.75 * (k % 2))
+        for i in chain:
+            for n in m.GetAtomWithIdx(i).GetNeighbors():
+                if n.GetIdx() not in pos: pos[n.GetIdx()] = (pos[i][0], pos[i][1] + (1.5 if pos[i][1] > 0 else -1.5))
+        assert len(pos) == m.GetNumAtoms(), name
+        from rdkit.Geometry import Point3D
+        for i, (x, y) in pos.items(): conf.SetAtomPosition(i, Point3D(x, y, 0.0))
+        m.RemoveAllConformers(); m.AddConformer(conf)
     m = rdMolDraw2D.PrepareMolForDrawing(m, kekulize=False, addChiralHs=True)
+    for a in m.GetAtoms():   # chain-continues ends ([Qe]): no label, and the bond to them drawn wavy
+        if a.HasProp("atomLabel") and a.GetProp("atomLabel") == " ":
+            for b in a.GetBonds(): b.SetBondDir(Chem.BondDir.UNKNOWN)
+    if wedge_terminal:
+        for b in m.GetBonds():
+            if b.GetBondDir() in (Chem.BondDir.BEGINWEDGE, Chem.BondDir.BEGINDASH): b.SetBondDir(Chem.BondDir.NONE)
+        conf = m.GetConformer()
+        for a in m.GetAtoms():
+            if a.GetChiralTag() == Chem.ChiralType.CHI_UNSPECIFIED: continue
+            br = [b for b in a.GetBonds() if b.GetOtherAtom(a).GetDegree() == 1 and b.GetOtherAtom(a).GetAtomicNum() > 1]
+            assert br, name
+            Chem.WedgeBond(br[0], a.GetIdx(), conf)
     d = rdMolDraw2D.MolDraw2DSVG(-1, -1)
     o = d.drawOptions()
     o.prepareMolsBeforeDrawing = False
@@ -136,7 +169,7 @@ def draw(smiles, name, scale=30, hl=None):
     return svg.replace("<svg ", f'<svg role="img" aria-label="{name}" ', 1)
 
 
-def entry(smiles, name, hl=None, **kw):
-    e = {"name": name, "smiles": smiles, "formula": formula(smiles), "svg": draw(smiles, name, hl=hl)}
+def entry(smiles, name, hl=None, wedge_terminal=False, zigzag=False, **kw):
+    e = {"name": name, "smiles": smiles, "formula": formula(smiles), "svg": draw(smiles, name, hl=hl, wedge_terminal=wedge_terminal, zigzag=zigzag)}
     e.update(kw)
     return e

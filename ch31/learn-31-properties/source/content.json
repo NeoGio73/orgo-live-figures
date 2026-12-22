@@ -1,0 +1,417 @@
+{
+ "title": "Polymer Structure, Properties and Degradable Polymers",
+ "section": "31.7",
+ "chapter": "Chapter 31",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/31-7-polymer-structure-and-physical-properties",
+ "figureUrl": "../polymers/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Crystallinity",
+   "title": "Crystallites, T<sub>m</sub> and T<sub>g</sub>",
+   "text": {
+    "book": "<p>Polymers aren't really that different from other organic molecules. They're much larger, but their chemistry matches that of small molecules: the alkane chains of polyethylene undergo radical halogenation, polystyrene's rings undergo electrophilic aromatic substitution, and nylon's amides are hydrolyzed by aqueous base. The big difference is in physical properties. Their size gives polymers much larger van der Waals forces, and because those forces act only at short range, they are strongest where chains pack closely and regularly, as in high-density polyethylene. Many polymers have essentially crystalline regions, <b>crystallites</b>, where zigzag chains are held together by van der Waals forces (Figure 31.4).</p><p>Crystallinity depends strongly on the bulk of the substituents. Linear polyethylene is highly crystalline; poly(methyl methacrylate) is noncrystalline because its chains can't pack regularly. Highly crystalline polymers are generally hard and durable, and on heating their crystalline regions melt at the <b>melt transition temperature, <i>T</i><sub>m</sub></b>, to an amorphous material. Amorphous polymers such as poly(methyl methacrylate), sold as Plexiglas, have little long-range order but can still be very hard at room temperature; on heating they become soft and flexible at the <b>glass transition temperature, <i>T</i><sub>g</sub></b>. Much of the art of polymer synthesis lies in controlling crystallinity and <i>T</i><sub>g</sub>.</p>",
+    "plain": "<p>Same chemistry as small molecules; the difference is <b>physical properties</b>.</p><p><b>Crystallites:</b> chains packed by van der Waals forces (linear PE). Bulky groups (PMMA) → amorphous.</p><p><b>T<sub>m</sub>:</b> crystallites melt. <b>T<sub>g</sub>:</b> a hard amorphous polymer softens.</p>"
+   },
+   "examples": {
+    "sports": "The clear “glass” around many hockey rinks is acrylic, amorphous PMMA: hard at room temperature, though it would soften above its Tg.",
+    "music": "Vinyl records are PVC; warping in a hot car is the polymer softening near its glass transition.",
+    "food": "A plastic container that sags in the dishwasher has passed its glass transition temperature.",
+    "gaming": "Crystallites are tightly packed squads; amorphous regions are a crowd milling around.",
+    "health": "Hard contact lenses were originally PMMA, an amorphous, glassy polymer.",
+    "racing": "Tire rubber grips because its Tg lies far below road temperature; in deep cold, rubber stiffens as it nears its Tg."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "props"
+    }
+   ],
+   "check": {
+    "q": "Poly(methyl methacrylate) is amorphous because:",
+    "options": [
+     {
+      "t": "its bulky groups keep chains from packing regularly",
+      "ok": true,
+      "fb": "Right. Section 31.7."
+     },
+     {
+      "t": "it has no van der Waals forces",
+      "ok": false,
+      "fb": "Not quite. It has them, just no regular packing."
+     },
+     {
+      "t": "it is cross-linked",
+      "ok": false,
+      "fb": "Not quite. It is a thermoplastic."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Four kinds",
+   "title": "Thermoplastics, fibers, elastomers and thermosetting resins",
+   "text": {
+    "book": "<p>By physical behavior, polymers fall into four groups. <b>Thermoplastics</b> are what most people mean by <i>plastic</i>: with a high glass transition temperature, they are hard at room temperature but soft and viscous when heated, so they can be molded into toys, beads, housings and much else. With little or no cross-linking, their chains slip past one another in the melt. Some, like poly(methyl methacrylate) and polystyrene, are amorphous; others, like polyethylene and nylon, are partly crystalline. Poly(ethylene terephthalate), PET, makes soft-drink bottles. <b>Plasticizers</b>, small molecules that lubricate between chains, keep thermoplastics from becoming brittle: pure poly(vinyl chloride) is brittle but becomes supple with a plasticizer, and most IV drip bags are PVC, though polypropylene is appearing. Dialkyl phthalates such as di(2-ethylhexyl) phthalate (“dioctyl phthalate”) are common plasticizers, but their safety has been questioned: the FDA has advised alternative materials for compromised patients and infants though it found no evidence of toxicity in healthy people, and children's toys containing phthalates have been banned in the United States.</p><p><b>Fibers</b> are made by extruding molten polymer through the small holes of a spinneret, then cooling and drawing the threads, which orients the crystallites along the fiber and adds tensile strength (Figure 31.5). Nylon, Dacron and polyethylene have the semicrystalline structure needed. <b>Elastomers</b> are amorphous polymers that stretch and spring back: they need a low <i>T</i><sub>g</sub>, a little cross-linking to keep chains from slipping, and irregular chains that can't form crystallites. Stretched, the coiled chains straighten along the pull; van der Waals forces are too weak to hold them, so they recoil when released (Figure 31.6). Natural rubber is the common example; its cis double bonds keep it irregular, whereas gutta-percha, with trans double bonds, packs into crystallites and isn't elastic (Figure 31.7).</p><p><b>Thermosetting resins</b> become highly cross-linked and set into a hard, insoluble mass when heated. Bakelite, first made in 1907 and in commercial use longer than any other synthetic polymer, is a phenolic resin from phenol and formaldehyde: heating eliminates water and forms so many three-dimensional cross-links that a piece of Bakelite is essentially one large molecule. It is used for molded parts, adhesives, coatings and even missile nose cones.</p>",
+    "plain": "<p><b>Thermoplastics:</b> high T<sub>g</sub>, little cross-linking, moldable (PET, PS, PE). Plasticizers (phthalates) soften PVC.</p><p><b>Fibers:</b> drawn to orient crystallites (nylon, Dacron).</p><p><b>Elastomers:</b> low T<sub>g</sub>, few cross-links, irregular chains (cis rubber; trans gutta-percha isn't elastic).</p><p><b>Thermosets:</b> heavily cross-linked on heating (Bakelite).</p>"
+   },
+   "examples": {
+    "sports": "Early golf balls, “gutties,” were solid gutta-percha: hard and crystalline, not stretchy like rubber.",
+    "music": "Old radio and phonograph cases were often Bakelite, a thermoset that doesn't melt.",
+    "food": "PET soft-drink bottles are a thermoplastic that can be remelted and recycled.",
+    "gaming": "Elastomers are spring-loaded: stretch them and the chains snap back to their tangle.",
+    "health": "Phthalate plasticizers are why PVC medical tubing is flexible, and why alternatives are advised for infants.",
+    "racing": "Tire rubber is vulcanized: a little cross-linking keeps it elastic without letting the chains slide."
+   },
+   "visual": [
+    {
+     "type": "names",
+     "id": "codes"
+    }
+   ],
+   "check": {
+    "q": "Natural rubber is elastic but gutta-percha isn't because:",
+    "options": [
+     {
+      "t": "rubber's cis double bonds keep its chains irregular",
+      "ok": true,
+      "fb": "Right. Figure 31.7."
+     },
+     {
+      "t": "gutta-percha has no double bonds",
+      "ok": false,
+      "fb": "Not quite. Both have them; gutta-percha's are trans."
+     },
+     {
+      "t": "rubber is heavily cross-linked",
+      "ok": false,
+      "fb": "Not quite. Elastomers have only a little cross-linking."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Degradable",
+   "title": "Chemistry Matters: degradable polymers",
+   "text": {
+    "book": "<p>The chemical stability of many polymers is both a blessing and a curse. Heat resistance, wear resistance and long life are valuable in clothing fibers, helmets, pipes and food wrappers, but when these items outlive their use, disposal is a problem (Figure 31.8). Recycling is the best solution, and six common plastics are stamped with codes from the Society of the Plastics Industry (Table 31.2): 1 PET (soft-drink bottles), 2 HDPE (bottles), 3 V, poly(vinyl chloride) (floor mats), 4 LDPE (grocery bags), 5 PP (furniture), 6 PS (molded articles), and 7 for mixed plastics (benches, plastic lumber). Sorted by type, they are shredded, washed, dried and melted for reuse: soft-drink bottles from recycled PET, trash bags from recycled LDPE, garden furniture from recycled polypropylene and mixed plastics.</p><p>Often, though, plastics are thrown away, so much work has gone into biodegradable polymers that soil microorganisms can break down. The most common are polyglycolic acid (PGA), polylactic acid (PLA) and polyhydroxybutyrate (PHB), all polyesters and so open to hydrolysis of their ester links. A 90/10 copolymer of PGA with PLA makes absorbable sutures that the body degrades within 90 days after surgery. Better still would be a general way to break down any polymer, even hydrocarbons like polyethylene and polypropylene; chemists at the University of Delaware have reported one, using hydrogen at 200 °C and 2 atm with an organozirconium catalyst to turn polyethylene into simple hydrocarbons. It uses a lot of hydrogen so far, but it is an impressive start.</p>",
+    "plain": "<p><b>Recycling codes:</b> 1 PET, 2 HDPE, 3 V (PVC), 4 LDPE, 5 PP, 6 PS, 7 mixed.</p><p><b>Biodegradable:</b> PGA, PLA, PHB, all polyesters (ester hydrolysis). 90/10 PGA/PLA → absorbable sutures (90 days).</p><p><b>New:</b> H₂, 200 °C, Zr catalyst breaks polyethylene down.</p>"
+   },
+   "examples": {
+    "sports": "Recycled PET bottles are spun into polyester fiber for team jerseys.",
+    "music": "Many 3D-printed instrument parts and accessories are PLA, a biodegradable polyester.",
+    "food": "“Compostable” cups and cutlery are often PLA, made from lactic acid from corn sugar.",
+    "gaming": "Check the triangle on a game case: the number tells the recycler which polymer it is.",
+    "health": "Absorbable sutures of PGA/PLA dissolve by ester hydrolysis, so they never need removing.",
+    "racing": "Recycled polypropylene shows up in car parts like bumpers and battery cases."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "degrade"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "props"
+     ],
+     "title": "Practice: polymer structure and properties"
+    }
+   ],
+   "check": {
+    "q": "PGA, PLA and PHB biodegrade because they are:",
+    "options": [
+     {
+      "t": "polyesters, whose ester links hydrolyze",
+      "ok": true,
+      "fb": "Right. Chemistry Matters."
+     },
+     {
+      "t": "hydrocarbons",
+      "ok": false,
+      "fb": "Not quite. Hydrocarbon polymers resist degradation."
+     },
+     {
+      "t": "cross-linked thermosets",
+      "ok": false,
+      "fb": "Not quite. They are thermoplastic polyesters."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The chemistry of polymers is:",
+   "options": [
+    "like that of small molecules with the same groups",
+    "completely different",
+    "always radical",
+    "always ionic"
+   ],
+   "a": 0,
+   "why": "Section 31.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Crystallites are held together by:",
+   "options": [
+    "van der Waals forces",
+    "covalent cross-links",
+    "ionic bonds",
+    "metal atoms"
+   ],
+   "a": 0,
+   "why": "Figure 31.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Plexiglas is:",
+   "options": [
+    "amorphous poly(methyl methacrylate)",
+    "crystalline polyethylene",
+    "a thermoset",
+    "an elastomer"
+   ],
+   "a": 0,
+   "why": "Section 31.7.",
+   "part": "p1"
+  },
+  {
+   "q": "T<sub>g</sub> is where an amorphous polymer:",
+   "options": [
+    "softens",
+    "melts its crystallites",
+    "decomposes",
+    "boils"
+   ],
+   "a": 0,
+   "why": "Section 31.7.",
+   "part": "p1"
+  },
+  {
+   "q": "Thermoplastics can be molded because they have:",
+   "options": [
+    "little cross-linking",
+    "heavy cross-linking",
+    "no van der Waals forces",
+    "a low molecular weight"
+   ],
+   "a": 0,
+   "why": "Section 31.7.",
+   "part": "p2"
+  },
+  {
+   "q": "A common plasticizer is:",
+   "options": [
+    "di(2-ethylhexyl) phthalate",
+    "formaldehyde",
+    "TiCl₄",
+    "caprolactam"
+   ],
+   "a": 0,
+   "why": "Section 31.7.",
+   "part": "p2"
+  },
+  {
+   "q": "Drawing a fiber orients its:",
+   "options": [
+    "crystallites",
+    "cross-links",
+    "plasticizers",
+    "double bonds"
+   ],
+   "a": 0,
+   "why": "Figure 31.5.",
+   "part": "p2"
+  },
+  {
+   "q": "Gutta-percha is:",
+   "options": [
+    "trans, crystalline and not elastic",
+    "cis and elastic",
+    "a thermoset",
+    "a polyester"
+   ],
+   "a": 0,
+   "why": "Figure 31.7.",
+   "part": "p2"
+  },
+  {
+   "q": "Recycling code 6 is:",
+   "options": [
+    "polystyrene",
+    "polypropylene",
+    "PET",
+    "PVC"
+   ],
+   "a": 0,
+   "why": "Table 31.2.",
+   "part": "p3"
+  },
+  {
+   "q": "PGA/PLA sutures are absorbed within about:",
+   "options": [
+    "90 days",
+    "1 day",
+    "10 years",
+    "never"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Same chemistry",
+   "body": "Polymers differ in {{physical}} properties.",
+   "say": "Size and packing."
+  },
+  {
+   "title": "Crystallites",
+   "body": "Packed by {{van der Waals}} forces.",
+   "say": "Linear polyethylene."
+  },
+  {
+   "title": "Tm and Tg",
+   "body": "Crystallites melt; glass {{softens}}.",
+   "say": "PMMA is amorphous."
+  },
+  {
+   "title": "Four kinds",
+   "body": "Thermoplastics, fibers, {{elastomers}}, thermosets.",
+   "say": "By behavior."
+  },
+  {
+   "title": "Rubber",
+   "body": "{{cis}} double bonds: elastic.",
+   "say": "Trans gutta-percha isn't."
+  },
+  {
+   "title": "Bakelite",
+   "body": "Phenol + {{formaldehyde}}.",
+   "say": "One giant molecule."
+  },
+  {
+   "title": "Degradable",
+   "body": "PGA, PLA, PHB are {{polyesters}}.",
+   "say": "Ester hydrolysis."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If polymers react like small molecules, why do they behave so differently?"
+  },
+  {
+   "who": "T",
+   "text": "Size. A chain thousands of units long touches its neighbors at thousands of points, so van der Waals forces add up. Whether chains can line up, crystallites, or stay tangled, amorphous, decides most of the properties."
+  },
+  {
+   "who": "S",
+   "text": "What makes rubber stretchy?"
+  },
+  {
+   "who": "T",
+   "text": "Three things: a low glass transition so the chains move at room temperature, a few cross-links so they don't slide apart, and irregular chains that won't crystallize. Natural rubber's cis double bonds give it that irregularity; gutta-percha's trans double bonds don't."
+  },
+  {
+   "who": "S",
+   "text": "Why are the biodegradable ones all polyesters?"
+  },
+  {
+   "who": "T",
+   "text": "Because the ester link is a weak point water can attack, just as in ester hydrolysis in Chapter 21. A polyethylene chain has nothing like that, which is why breaking it down needs hydrogen and a catalyst."
+  }
+ ],
+ "mindmap": {
+  "label": "Structure & properties",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Packing",
+    "part": "p1",
+    "children": [
+     {
+      "label": "crystallites",
+      "part": "p1"
+     },
+     {
+      "label": "Tm, Tg",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Four kinds",
+    "part": "p2",
+    "children": [
+     {
+      "label": "thermoplastics",
+      "part": "p2"
+     },
+     {
+      "label": "fibers",
+      "part": "p2"
+     },
+     {
+      "label": "elastomers",
+      "part": "p2"
+     },
+     {
+      "label": "thermosets",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "End of life",
+    "part": "p3",
+    "children": [
+     {
+      "label": "recycling codes",
+      "part": "p3"
+     },
+     {
+      "label": "PGA, PLA, PHB",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

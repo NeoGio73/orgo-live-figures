@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polymers Live Figure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Shared styles for every live figure. Layout idea: one textbook figure. A 3D stage
+   on the left, a narrow column of controls and a plain-language readout on the right,
+   caption underneath. Stacks to a single column on a phone. */
+:root {
+  --bg: #f3f6f7;
+  --panel: #ffffff;
+  --stage: #e8eef0;
+  --ink: #17232a;
+  --muted: #55676f;
+  --line: #d3dce0;
+  --accent: #0d6e77;
+  --accent-ink: #ffffff;
+  --phase-a: #1c8a94;   /* orbital phase + */
+  --phase-b: #dd962a;   /* orbital phase - */
+  --spin-a: #b23a92;    /* unpaired-electron spin */
+  --spin-b: #5c9f4b;    /* opposite spin */
+  --atom-c: #38444a;
+  --atom-h: #fbfcfc;
+  --bond: #8d9aa0;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-read: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+    --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+    --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+    --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+  --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+  --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+  --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 15px; line-height: 1.5;
+  padding: 20px 16px 28px;
+}
+.figure { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.head h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+.head .where { color: var(--muted); font-size: 13px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.stagewrap {
+  position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; min-height: 320px; aspect-ratio: 4 / 3; align-self: start; width: 100%;
+}
+.stagewrap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stagewrap canvas:active { cursor: grabbing; }
+.atomlabel {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--line);
+  padding: 1px 6px; border-radius: 999px; transform: translate(-50%, -50%);
+}
+.atomlabel.spin-pos { border-color: var(--spin-a); }
+.atomlabel.spin-neg { border-color: var(--spin-b); }
+.stagetools { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+.stagetools button, .hint {
+  font: 500 12px var(--font-ui); color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 7px;
+}
+.stagetools button { min-width: 32px; height: 30px; padding: 0 9px; cursor: pointer; }
+.stagetools button:hover { border-color: var(--accent); }
+.hint { position: absolute; left: 8px; bottom: 8px; padding: 5px 9px; color: var(--muted); font-weight: 400; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tabs button {
+  font: 500 13.5px var(--font-ui); color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 8px; cursor: pointer; text-align: left;
+}
+.tabs button .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-size: 12px; }
+.tabs button:hover { border-color: var(--accent); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tabs button[aria-pressed="true"] .n { color: var(--accent-ink); opacity: .8; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pane { display: none; flex-direction: column; gap: 12px; }
+.pane.on { display: flex; }
+.pane p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 65ch; }
+.pane h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: .93em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+table.pop { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+table.pop th, table.pop td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+table.pop th { font-weight: 500; color: var(--muted); font-size: 12px; }
+table.pop td.num { text-align: right; }
+table.pop th:last-child { text-align: right; }
+.caption { font-family: var(--font-read); font-size: 14.5px; color: var(--ink); max-width: 78ch; margin: 0; }
+.caption b { font-family: var(--font-ui); font-weight: 600; }
+details { font-size: 13px; color: var(--muted); max-width: 78ch; }
+details summary { cursor: pointer; color: var(--ink); font-weight: 500; width: fit-content; }
+details p { margin: 6px 0 0; }
+.credit { font-size: 12.5px; color: var(--muted); max-width: 78ch; margin: 0; }
+.credit a { color: var(--accent); }
+.nogl { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); }
+@media (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .stagewrap { aspect-ratio: 1 / 1; min-height: 280px; }
+}
+
+/* ---- additions shared by the charge-map figures ---- */
+.tabs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tabs.four button, .tabs.center button { text-align: center; }
+.tabs button small { display: block; font-weight: 400; font-size: 11.5px; opacity: .8; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.readout > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.readout .k { font-size: 12px; color: var(--muted); }
+.readout .v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 19px; }
+.readout .s { font-size: 12px; color: var(--muted); }
+.scale { display: flex; flex-direction: column; gap: 4px; }
+.scale .bar { height: 12px; border-radius: 6px; border: 1px solid var(--line);
+  background: linear-gradient(90deg, rgb(199,41,33), rgb(242,240,230), rgb(33,84,204)); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+.scale .ends span:last-child { text-align: right; }
+.wide { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px 10px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+table.cmp caption { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; }
+table.cmp th, table.cmp td { text-align: right; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); }
+table.cmp th { font-weight: 500; color: var(--muted); font-size: 12px; vertical-align: bottom; }
+table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+table.cmp td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+table.cmp td:first-child { font-family: var(--font-ui); }
+table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+table.cmp tr:last-child td { border-bottom: 0; }
+.moltag { font-family: var(--font-ui); }
+
+/* ---- a figure embedded in a section page (embed.js adds html.embedded) ----
+   The section page's column is under about 920 px wide. Two columns there leave
+   the 3D stage short beside a long explanation, so the figure stacks: a wide,
+   shorter stage on top, the controls and the explanation under it. */
+@media (max-width: 920px) {
+  html.embedded .body { grid-template-columns: minmax(0, 1fr); }
+  html.embedded .stagewrap { aspect-ratio: 16 / 9; min-height: 280px; }
+  html.embedded .tabs:not(.views) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  html.embedded .tabs.views { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+@media (max-width: 560px) {
+  html.embedded .stagewrap { aspect-ratio: 1 / 1; }
+}
+
+/* ---- table titles stay put while a wide table scrolls (embed.js moves each
+   caption out of its table into p.tcap, and the table into div.tscroll) ---- */
+.wide.split { overflow-x: visible; }
+.tscroll { overflow-x: auto; }
+p.tcap { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; margin: 0; }
+
+.tabs.sets { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.tabs.sets button { text-align: left; }
+.atomlabel.nm { font-size: 12px; text-align: center; line-height: 1.25; }
+.atomlabel.nm.on { font-weight: 600; border-color: var(--accent); }
+.tabs.vars { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+.plot { position: absolute; inset: 0; display: none; background: var(--panel); padding: 4px; }
+.plot svg { width: 100%; height: 100%; display: block; }
+.plot text { font: 12px var(--font-ui, sans-serif); fill: var(--ink, #222); }
+.plot .muted { fill: var(--muted, #777); }
+.stagewrap.plotmode .plot { display: block; }
+.stagewrap.plotmode canvas, .stagewrap.plotmode .stagetools, .stagewrap.plotmode .hint { visibility: hidden; }
+.loading { font-size: 13px; color: var(--muted); }
+.cmp td.num, .cmp th.num { text-align: right; font-family: var(--font-num); }
+.cmp tr.on td { font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="figure">
+  <header class="head">
+    <h1 id="ttl"></h1>
+    <span class="where" id="where"></span>
+  </header>
+  <div class="body">
+    <div class="stagewrap" id="stage">
+      <canvas id="gl" aria-label="Rotatable three-dimensional models of the molecules in the chosen view, each with its computed charge map. The panel and table give the same information in words and numbers." role="img"></canvas>
+      <div class="plot" id="plot"></div>
+      <div class="nogl" id="nogl">This figure needs WebGL, which this browser has turned off. The panel and table still give every value.</div>
+      <div class="hint" id="hint">Drag to rotate</div>
+      <div class="stagetools">
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="tabs sets" id="tabs" role="group" aria-label="Choose a view"></div>
+      <section class="pane on">
+        <h2 id="setname"></h2>
+        <div class="tabs center vars" id="vars" role="group" aria-label="Choose a version of the plot" hidden></div>
+        <p id="settext"></p>
+        <div id="mapbox">
+          <label class="check" for="showmap"><input type="checkbox" id="showmap" checked> <span id="showmaplabel">Show the charge map</span></label>
+          <div class="scale" aria-hidden="true"><div class="bar"></div><div class="ends"><span id="scale-neg"></span><span id="scale-pos"></span></div></div>
+          <p class="s" id="scalenote" style="font-size:12.5px;color:var(--muted)"></p>
+        </div>
+        <p class="loading" id="loading" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+  <div class="wide">
+    <table class="cmp" id="cmp"><caption id="cmpcap"></caption><thead id="cmphead"></thead><tbody></tbody></table>
+  </div>
+  <p class="caption" id="caption"></p>
+  <details class="how"><summary>How this was computed</summary><div id="how"></div></details>
+  <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
+  <p class="credit" id="credit"></p>
+</main>
+<script src="data/index.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* Shared three.js helpers for the live figures.
+   Needs THREE (r128) and THREE.OrbitControls to be loaded first. */
+var LiveFigure = (function () {
+  "use strict";
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function bytes(s, Type) {
+    var bin = atob(s), buf = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    return new Type(buf.buffer);
+  }
+  // Charge-map colors, following the textbook convention:
+  // red = electron-rich (negative potential), blue = electron-poor (positive potential).
+  var NEG = [199 / 255, 41 / 255, 33 / 255], MID = [242 / 255, 240 / 255, 230 / 255], POS = [33 / 255, 84 / 255, 204 / 255];
+  function espColor(t, arr, o) {           // t in [-1, 1]
+    t = Math.max(-1, Math.min(1, t));
+    var a = t < 0 ? NEG : POS, w = Math.abs(t);
+    arr[o] = MID[0] + (a[0] - MID[0]) * w; arr[o + 1] = MID[1] + (a[1] - MID[1]) * w; arr[o + 2] = MID[2] + (a[2] - MID[2]) * w;
+  }
+  // Decode a packed surface. If it carries potentials, color every vertex on the range +-rangeAu.
+  function outward(pos, idx) {   // marching cubes wound these triangles inward; flip them so the near side is drawn and lit
+    var vol = 0;
+    for (var t = 0; t < idx.length; t += 3) {
+      var a = 3 * idx[t], b = 3 * idx[t + 1], c = 3 * idx[t + 2];
+      vol += pos[a] * (pos[b + 1] * pos[c + 2] - pos[b + 2] * pos[c + 1]) - pos[a + 1] * (pos[b] * pos[c + 2] - pos[b + 2] * pos[c]) + pos[a + 2] * (pos[b] * pos[c + 1] - pos[b + 1] * pos[c]);
+    }
+    if (vol < 0) for (var u = 0; u < idx.length; u += 3) { var x = idx[u + 1]; idx[u + 1] = idx[u + 2]; idx[u + 2] = x; }
+    return idx;
+  }
+  function surface(s, rangeAu) {
+    var q = bytes(s.p, Int16Array), pos = new Float32Array(q.length);
+    var R = s.r || 8;   // coordinates were stored as int16 over ±R Å (8 Å unless the surface is larger)
+    for (var i = 0; i < q.length; i++) pos[i] = q[i] * R / 32767;
+    var g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setIndex(new THREE.BufferAttribute(outward(pos, bytes(s.i, s.w === 4 ? Uint32Array : Uint16Array)), 1));
+    g.computeVertexNormals();
+    if (s.esp && rangeAu) {
+      var v = bytes(s.esp, Int16Array), col = new Float32Array(v.length * 3);
+      for (var k = 0; k < v.length; k++) espColor(v[k] / 40000 / rangeAu, col, 3 * k);
+      g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    }
+    return g;
+  }
+  function stick(a, b, r, mat) {
+    var d = new THREE.Vector3().subVectors(b, a), len = d.length();
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 20, 1, true), mat);
+    m.position.copy(a).addScaledVector(d, 0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+    return m;
+  }
+  // Chemist's dipole arrow: crossed tail at the positive end, head at the negative end.
+  function dipoleArrow(a, b, mat) {
+    var g = new THREE.Group(), d = new THREE.Vector3().subVectors(b, a), len = d.length(), u = d.clone().normalize();
+    var head = Math.min(0.42, len * 0.4);
+    g.add(stick(a, a.clone().addScaledVector(u, len - head), 0.045, mat));
+    var cone = new THREE.Mesh(new THREE.ConeGeometry(0.14, head, 24), mat);
+    cone.position.copy(a).addScaledVector(u, len - head / 2);
+    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), u); g.add(cone);
+    var up = new THREE.Vector3(0, 0, 1), c = a.clone().addScaledVector(u, 0.2);
+    g.add(stick(c.clone().addScaledVector(up, -0.2), c.clone().addScaledVector(up, 0.2), 0.045, mat));
+    return g;
+  }
+  var ELEMENT = {
+    H: { r: 0.19 }, C: { r: 0.30 },
+    N: { r: 0.29, color: "#3d63d6" }, O: { r: 0.28, color: "#d6372e" },
+    F: { r: 0.27, color: "#86c440" }, Cl: { r: 0.37, color: "#2f9e55" }, Br: { r: 0.42, color: "#a6492f" },
+    I: { r: 0.48, color: "#7b46aa" }, Mg: { r: 0.46, color: "#c98a1b" }
+  };
+
+  // Set up the stage: renderer, camera, controls, theme, labels, zoom buttons, render loop.
+  // o: { stage, canvas, home:[x,y,z], target:[x,y,z], fov, fovNarrow }
+  function stage(o) {
+    var renderer;
+    try {
+      if (!window.THREE) throw new Error("three.js did not load");
+      renderer = new THREE.WebGLRenderer({ canvas: o.canvas, antialias: true, alpha: false });
+    } catch (err) {
+      var n = document.getElementById("nogl"); if (n) n.style.display = "flex";
+      var h0 = document.getElementById("hint"); if (h0) h0.style.display = "none";
+      return null;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(o.fov || 32, 4 / 3, 0.1, 200);
+    camera.up.set(0, 0, 1);
+    var HOME = new THREE.Vector3().fromArray(o.home), TARGET = new THREE.Vector3().fromArray(o.target);
+    camera.position.copy(HOME);
+    var controls = new THREE.OrbitControls(camera, o.canvas);
+    controls.target.copy(TARGET);
+    controls.enableZoom = false;   // do not hijack page scrolling inside a course page
+    controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = 0.12; controls.update();
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x556066, 0.9));
+    var key = new THREE.DirectionalLight(0xffffff, 0.7);
+    camera.add(key); key.position.set(-2, 3, 4); scene.add(camera);
+
+    var mats = {
+      C: new THREE.MeshStandardMaterial({ roughness: 0.55 }), H: new THREE.MeshStandardMaterial({ roughness: 0.6 }),
+      bond: new THREE.MeshStandardMaterial({ roughness: 0.6 }), ink: new THREE.MeshStandardMaterial({ roughness: 0.5 }),
+      hb: new THREE.MeshStandardMaterial({ roughness: 0.5, color: 0x2a9d8f })
+    };
+    var themeHooks = [];
+    function applyTheme() {
+      renderer.setClearColor(new THREE.Color(css("--stage")), 1);
+      mats.C.color.set(css("--atom-c")); mats.H.color.set(css("--atom-h")); mats.bond.color.set(css("--bond")); mats.ink.color.set(css("--ink"));
+      themeHooks.forEach(function (f) { f(); });
+    }
+    applyTheme();
+    new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) mq.addEventListener("change", applyTheme); else if (mq.addListener) mq.addListener(applyTheme);
+    }
+    var elementMats = {};
+    function matFor(el) {
+      if (el === "C" || el === "H") return mats[el];
+      if (!elementMats[el]) elementMats[el] = new THREE.MeshStandardMaterial({ roughness: 0.5, color: (ELEMENT[el] || {}).color || "#888888" });
+      return elementMats[el];
+    }
+    // atoms: [{el, xyz}], bonds: [[i, j], ...]
+    function molecule(atoms, bonds) {
+      var g = new THREE.Group(), P = atoms.map(function (a) { return new THREE.Vector3().fromArray(a.xyz); });
+      atoms.forEach(function (a, i) {
+        var m = new THREE.Mesh(new THREE.SphereGeometry((ELEMENT[a.el] || { r: 0.3 }).r, 36, 26), matFor(a.el));
+        m.position.copy(P[i]); g.add(m);
+      });
+      bonds.forEach(function (b) {
+        if (b[2] === "hb") {   // hydrogen bond: a dashed line of short thin sticks
+          var d = new THREE.Vector3().subVectors(P[b[1]], P[b[0]]), n = Math.max(3, Math.round(d.length() / 0.32));
+          for (var s = 0; s < n; s += 2) g.add(stick(P[b[0]].clone().addScaledVector(d, s / n), P[b[0]].clone().addScaledVector(d, Math.min(1, (s + 1) / n)), 0.035, mats.hb));
+        } else g.add(stick(P[b[0]], P[b[1]], 0.07, mats.bond));
+      });
+      g.userData.P = P; return g;
+    }
+
+    var labels = [];
+    // getPos returns a THREE.Vector3 in world space, or null to hide the label
+    function addLabel(getPos, dy) {
+      var el = document.createElement("div"); el.className = "atomlabel"; o.stage.appendChild(el);
+      var l = { el: el, getPos: getPos, dy: dy || 0 }; labels.push(l); return el;
+    }
+    var v = new THREE.Vector3();
+    function placeLabels() {
+      var w = o.stage.clientWidth, h = o.stage.clientHeight;
+      labels.forEach(function (l) {
+        var p = l.getPos();
+        if (!p) { l.el.style.display = "none"; return; }
+        l.el.style.display = "";
+        v.copy(p).project(camera);
+        var x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h + l.dy;
+        l.el.style.transform = "translate(-50%,-50%) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+      });
+    }
+    function resize() {
+      var w = o.stage.clientWidth, h = o.stage.clientHeight; if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h;
+      camera.fov = w / h < 1.15 ? (o.fovNarrow || 40) : (o.fov || 32); camera.updateProjectionMatrix();
+    }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(o.stage); else window.addEventListener("resize", resize);
+    resize();
+    function zoom(f) {
+      var d = new THREE.Vector3().subVectors(camera.position, controls.target), len = Math.min(HOME.distanceTo(TARGET) * 2.2, Math.max(HOME.distanceTo(TARGET) * 0.45, d.length() * f));
+      camera.position.copy(controls.target).addScaledVector(d.normalize(), len);
+    }
+    function on(id, fn) { var e = document.getElementById(id); if (e) e.addEventListener("click", fn); }
+    on("zin", function () { zoom(0.85); }); on("zout", function () { zoom(1.18); });
+    on("reset", function () { camera.position.copy(HOME); controls.target.copy(TARGET); });
+    o.canvas.addEventListener("pointerdown", function () { var h1 = document.getElementById("hint"); if (h1) h1.style.display = "none"; }, { once: true });
+    (function loop() { controls.update(); placeLabels(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+    return { scene: scene, camera: camera, controls: controls, renderer: renderer, mats: mats, molecule: molecule, addLabel: addLabel,
+      onTheme: function (f) { themeHooks.push(f); f(); } };
+  }
+  return { css: css, bytes: bytes, surface: surface, stick: stick, dipoleArrow: dipoleArrow, stage: stage, ELEMENT: ELEMENT };
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = window.FIG_DATA;
+  function $(id) { return document.getElementById(id); }
+  if (!D) { $("settext").textContent = "The figure's data (data/index.js) did not load."; return; }
+  $("ttl").textContent = D.title; $("where").textContent = D.where; $("caption").innerHTML = D.caption; $("credit").innerHTML = D.credit; $("how").innerHTML = D.how;
+  function viewOf(id) { return D.views.filter(function (v) { return v.id === id; })[0]; }
+  var state = { view: D.views[0].id, variant: 0, focus: null, map: true };
+  function applyView(s) {
+    if (!s) return;
+    var parts = String(s).split(":");
+    if (viewOf(parts[0])) { state.view = parts[0]; state.focus = null; state.variant = parts[1] ? Number(parts[1]) || 0 : 0; return; }
+    for (var i = 0; i < D.views.length; i++) {
+      var al = D.views[i].aliases;
+      if (al && al[s] != null) { state.view = D.views[i].id; state.focus = al[s]; state.variant = 0; return; }
+    }
+  }
+  applyView(new URLSearchParams(location.search).get("view"));
+  D.views.forEach(function (v) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-v", v.id);
+    b.innerHTML = v.tab + (v.sub ? "<small>" + v.sub + "</small>" : "");
+    b.addEventListener("click", function () { state.view = v.id; state.focus = null; state.variant = 0; update(); });
+    $("tabs").appendChild(b);
+  });
+  $("showmap").addEventListener("change", function (e) { state.map = e.target.checked; update(); });
+  window.addEventListener("message", function (e) { var d = e.data; if (!d || d.type !== "live-figure-view") return; applyView(d.view); update(); });
+
+  function fillTable(t) {
+    var head = $("cmphead"), tb = document.querySelector("#cmp tbody"); tb.innerHTML = ""; head.innerHTML = "";
+    $("cmp").style.display = t ? "" : "none"; if (!t) return;
+    head.innerHTML = "<tr>" + t.head.map(function (h, i) { return "<th" + (i ? ' class="num"' : "") + ">" + h + "</th>"; }).join("") + "</tr>";
+    t.rows.forEach(function (r) {
+      var tr = document.createElement("tr"); if (r.on || (state.focus && r.key === state.focus)) tr.className = "on";
+      tr.innerHTML = (r.cells || r).map(function (c, i) { return "<td" + (i ? ' class="num"' : "") + ">" + c + "</td>"; }).join(""); tb.appendChild(tr);
+    });
+    $("cmpcap").innerHTML = t.caption || "";
+  }
+  function syncPanel() {
+    var v = viewOf(state.view), plot = v.kind === "plot";
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === v.id)); });
+    $("stage").classList.toggle("plotmode", plot); $("mapbox").hidden = plot;
+    $("setname").innerHTML = v.title;
+    var vars = $("vars"); vars.innerHTML = "";
+    if (plot) {
+      var V = v.variants, cur = V[Math.min(state.variant, V.length - 1)];
+      vars.hidden = V.length < 2;
+      V.forEach(function (x, i) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = x.label; b.setAttribute("aria-pressed", String(i === state.variant));
+        b.addEventListener("click", function () { state.variant = i; update(); }); vars.appendChild(b);
+      });
+      $("plot").innerHTML = cur.svg; $("settext").innerHTML = cur.text || v.text; fillTable(cur.table || v.table);
+      return;
+    }
+    vars.hidden = true; $("settext").innerHTML = v.text;
+    $("mapbox").hidden = !v.scale;   // a structure-only view (no surfaces) has no charge map
+    $("showmaplabel").textContent = v.mapLabel || "Show the charge map";   // e.g. orbital views show orbital lobes
+    if (v.scale) { $("scale-neg").textContent = v.scale.neg; $("scale-pos").textContent = v.scale.pos; $("scalenote").textContent = v.scale.note || ""; }
+    fillTable(v.table);
+  }
+  var loading = {};
+  function need(id, done) {
+    var M = window.FIG_MOLS || {};
+    if (M[id]) { done(); return; }
+    if (loading[id]) { loading[id].push(done); return; }
+    loading[id] = [done]; $("loading").textContent = "Loading the 3D models…";
+    var s = document.createElement("script"); s.src = "data/" + id + ".js";
+    s.onload = function () { $("loading").textContent = ""; var q = loading[id]; delete loading[id]; q.forEach(function (f) { f(); }); };
+    s.onerror = function () { $("loading").textContent = "The 3D models for this view did not load."; delete loading[id]; };
+    document.head.appendChild(s);
+  }
+  var sync3d = function () {};
+  // the address bar names the view (an alias if one picked it, ":n" for a variant)
+  function urlView() {
+    var v = viewOf(state.view), al = v && v.aliases;
+    if (state.focus != null && al) for (var k in al) if (al[k] === state.focus) return k;
+    return state.view + (state.variant ? ":" + state.variant : "");
+  }
+  function update() { syncPanel(); sync3d(); if (window.LFurl) LFurl({ view: urlView() }); }
+  syncPanel();
+  var st = LiveFigure.stage({ stage: $("stage"), canvas: $("gl"), home: [0, -14, 20], target: [0, 0, 0], fov: 32, fovNarrow: 44 });
+  if (!st) return;
+  var NEG = [199 / 255, 41 / 255, 33 / 255], MID = [242 / 255, 240 / 255, 230 / 255], POS = [33 / 255, 84 / 255, 204 / 255];
+  function colors(geo, s, offset, range) {
+    var ev = LiveFigure.bytes(s.esp, Int16Array), col = new Float32Array(ev.length * 3);
+    for (var k = 0; k < ev.length; k++) {
+      var t = Math.max(-1, Math.min(1, (ev[k] / 40000 - offset) / range)), a = t < 0 ? NEG : POS, w = Math.abs(t);
+      col[3 * k] = MID[0] + (a[0] - MID[0]) * w; col[3 * k + 1] = MID[1] + (a[1] - MID[1]) * w; col[3 * k + 2] = MID[2] + (a[2] - MID[2]) * w;
+    }
+    geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  }
+  var groups = {};
+  function build(v) {
+    var M = window.FIG_MOLS[v.id], g = new THREE.Group(), ext = [], hts = [], subs = {};
+    v.mols.forEach(function (k) {
+      var xs = M[k].atoms.map(function (a) { return a.xyz[0]; }), ys = M[k].atoms.map(function (a) { return a.xyz[1]; });
+      ext.push(Math.max.apply(null, xs) - Math.min.apply(null, xs) + 4.4); hts.push(Math.max.apply(null, ys) - Math.min.apply(null, ys) + 4.4);
+    });
+    // one row for up to four molecules; more than four wrap into two rows (e.g. 3 + 2)
+    var per = v.mols.length > 4 ? Math.ceil(v.mols.length / 2) : v.mols.length, nrows = Math.ceil(v.mols.length / per);
+    var maxh = Math.max.apply(null, hts), rowH = maxh + 3.2, widest = 0, rowTotal = [];
+    for (var r = 0; r < nrows; r++) {
+      var t = 0; for (var j = r * per; j < Math.min(v.mols.length, (r + 1) * per); j++) t += ext[j] + (j > r * per ? 0.6 : 0);
+      rowTotal.push(t); widest = Math.max(widest, t);
+    }
+    var cur = 0, row = -1;
+    v.mols.forEach(function (k, i) {
+      if (i % per === 0) { row++; cur = -rowTotal[row] / 2; }
+      var y0 = nrows > 1 ? ((nrows - 1) / 2 - row) * rowH + 0.2 * rowH : 0;   // nudged up: the tilted camera enlarges the near (lower) row
+      var m = M[k], sub = new THREE.Group();
+      sub.add(st.molecule(m.atoms, m.bonds));
+      var surf = null;   // a molecule may come without a surface (structure only)
+      if (m.surface) {
+        var geo = LiveFigure.surface(m.surface, null); colors(geo, m.surface, v.colors[k][0], v.colors[k][1]);
+        surf = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, transparent: true, opacity: 0.86, depthWrite: true }));
+        surf.renderOrder = 2; sub.add(surf);
+      }
+      var cx = cur + ext[i] / 2; sub.position.set(cx, y0, 0); cur += ext[i] + 0.6;
+      sub.userData = { surf: surf }; g.add(sub); subs[k] = sub;
+      var ys = m.atoms.map(function (a) { return a.xyz[1]; }), ymin = Math.min.apply(null, ys) - 3.3;
+      var lab = st.addLabel(function () { return state.view === v.id ? new THREE.Vector3(cx, y0 + ymin, 0) : null; }, 0);
+      lab.classList.add("nm"); lab.innerHTML = m.name; sub.userData.label = lab;
+    });
+    var total = widest;
+    g.userData = { span: Math.max(total, nrows > 1 ? nrows * rowH * 1.5 : maxh * 1.3), subs: subs };
+    st.scene.add(g); groups[v.id] = g;
+  }
+  sync3d = function () {
+    var v = viewOf(state.view);
+    Object.keys(groups).forEach(function (id) { groups[id].visible = id === state.view; });
+    if (v.kind === "plot") return;
+    need(v.id, function () {
+      if (!groups[v.id]) build(v);
+      Object.keys(groups).forEach(function (id) { groups[id].visible = id === state.view; });
+      var g = groups[state.view]; if (!g) return;
+      Object.keys(g.userData.subs).forEach(function (k) { var sub = g.userData.subs[k]; if (sub.userData.surf) sub.userData.surf.visible = state.map; sub.userData.label.classList.toggle("on", k === state.focus); });
+    });
+  };
+  var lastView = null;
+  function frame() { var g = groups[state.view]; if (!g) return; var d = g.userData.span * 1.25 + 4; st.camera.position.set(0, -0.55 * d, 0.85 * d); st.controls.target.set(0, 0, 0); }
+  var inner = sync3d;
+  sync3d = function () { inner(); if (lastView !== state.view) { lastView = state.view; if (viewOf(state.view).kind !== "plot") need(state.view, frame); } };
+  $("reset").addEventListener("click", frame);
+  sync3d();
+  window.__fig = { state: state, update: update };
+})();
+</script>
+<script>
+/* Shared by every figure.
+   1. Table titles: each wide table's caption moves out of the table into a
+      paragraph above it, so on a phone the title wraps and only the table
+      scrolls sideways. The paragraph keeps the caption's id, so code that
+      writes the title by id still works, and the table is labelled by it.
+   2. When a figure is shown inside another page, mark it (html.embedded, for
+      the stacked layout in base.css), tell that page how tall the figure is so
+      the frame fits it exactly, and tell it once the figure has loaded and can
+      take "live-figure-view" messages. Harmless when opened by itself. */
+/* 3. LFurl({view: "...", mo: 2}): keep the address bar in step with what the
+      student picked, so a refresh keeps their place and a copied link opens
+      the same view. null or "" removes a key. Nothing is written until the
+      student (or the page around the figure) picks something, so opening a
+      figure never changes its address. */
+(function () {
+  function touch() { window.LFtouched = true; }
+  ["pointerdown", "keydown", "message"].forEach(function (t) { window.addEventListener(t, touch, true); });
+})();
+window.LFurl = function (params) {
+  try {
+    if (!window.LFtouched || !window.history || !history.replaceState) return;
+    var u = new URL(location.href);
+    Object.keys(params).forEach(function (k) {
+      var v = params[k];
+      if (v == null || v === "") u.searchParams.delete(k); else u.searchParams.set(k, String(v));
+    });
+    var search = u.search.replace(/%3A/gi, ":").replace(/%2C/gi, ",");   // keep "aldol:1" readable
+    var next = u.pathname + search + u.hash;
+    if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", next);
+  } catch (e) { /* a sandboxed frame may refuse; the figure works the same */ }
+};
+(function () {
+  "use strict";
+  var n = 0;
+  Array.prototype.forEach.call(document.querySelectorAll(".wide > table"), function (t) {
+    var cap = t.querySelector(":scope > caption"), wrap = t.parentNode;
+    var sc = document.createElement("div"); sc.className = "tscroll";
+    wrap.insertBefore(sc, t); sc.appendChild(t); wrap.classList.add("split");
+    if (!cap) return;
+    var p = document.createElement("p"); p.className = "tcap";
+    p.id = cap.id || ("tcap" + (++n)); cap.removeAttribute("id");
+    p.innerHTML = cap.innerHTML; wrap.insertBefore(p, sc); t.removeChild(cap);
+    t.setAttribute("aria-labelledby", p.id);
+  });
+  if (window.parent === window) return;
+  document.documentElement.classList.add("embedded");
+  var last = 0;
+  function post() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (h && h !== last) { last = h; window.parent.postMessage({ type: "live-figure-height", height: h }, "*"); }
+  }
+  if (window.ResizeObserver) new ResizeObserver(post).observe(document.body);
+  window.addEventListener("load", function () { post(); window.parent.postMessage({ type: "live-figure-ready" }, "*"); });
+  post();
+})();
+
+</script>
+<script>
+var BOOK = {"title": "Organic Chemistry Live Figures", "chapters": [{"n": 10, "title": "Organohalides", "pages": [{"path": "ch10/learn-10-4", "sections": "10.4", "title": "Stability of the Allyl Radical"}], "figures": [{"path": "ch10/halomethanes", "title": "The carbon–halogen bond: CH₃F, CH₃Cl, CH₃Br and CH₃I"}, {"path": "ch10/allyl-radical", "title": "The allyl radical: resonance, p orbitals, π orbitals, spin density"}, {"path": "ch10/grignard-polarity", "title": "From electrophile to nucleophile: CH₃I and CH₃MgI"}], "short": "Organohalides"}, {"n": 11, "title": "Reactions of Alkyl Halides: Nucleophilic Substitutions and Eliminations", "short": "Substitution & elimination", "pages": [{"path": "ch11/learn-11-sn2", "sections": "11.1–11.3", "title": "Nucleophilic Substitution and the SN2 Reaction"}, {"path": "ch11/learn-11-sn1", "sections": "11.4–11.6", "title": "The SN1 Reaction and Biological Substitutions"}, {"path": "ch11/learn-11-elim", "sections": "11.7–11.12", "title": "Elimination Reactions: Zaitsev's Rule, E2, E1 and E1cB"}], "figures": [{"path": "ch11/paths", "title": "Substitution and elimination paths, computed"}, {"path": "ch11/substitution", "title": "Substitution and elimination, computed"}]}, {"n": 12, "title": "Structure Determination: Mass Spectrometry and Infrared Spectroscopy", "pages": [{"path": "ch12/learn-12-ms", "sections": "12.1–12.4", "title": "Mass Spectrometry"}, {"path": "ch12/learn-12-ir", "sections": "12.5–12.8", "title": "Infrared Spectroscopy"}], "figures": [{"path": "ch12/ir-vibrations", "title": "Molecular vibrations and IR spectra, computed"}], "short": "Mass spec and IR"}, {"n": 13, "title": "Structure Determination: Nuclear Magnetic Resonance Spectroscopy", "pages": [{"path": "ch13/learn-13-basics", "sections": "13.1–13.3", "title": "NMR Basics"}, {"path": "ch13/learn-13-1h", "sections": "13.4–13.9", "title": "¹H NMR Spectroscopy"}, {"path": "ch13/learn-13-13c", "sections": "13.10–13.13", "title": "¹³C NMR Spectroscopy"}], "figures": [{"path": "ch13/ring-flip", "title": "The cyclohexane ring flip, computed"}], "short": "NMR"}, {"n": 14, "title": "Conjugated Compounds and Ultraviolet Spectroscopy", "pages": [{"path": "ch14/learn-14-dienes", "sections": "14.1–14.3", "title": "Conjugated Dienes"}, {"path": "ch14/learn-14-diels-alder", "sections": "14.4–14.6", "title": "The Diels–Alder Reaction"}, {"path": "ch14/learn-14-uv", "sections": "14.7–14.9", "title": "UV Spectroscopy and Color"}], "figures": [{"path": "ch14/conjugated-pi", "title": "Conjugated π systems, computed"}, {"path": "ch14/charge-maps", "title": "Charge maps of conjugated compounds, computed"}, {"path": "ch14/diels-alder-ts", "title": "Reaction paths: the Diels–Alder transition state, computed"}, {"path": "ch14/uv-spectra", "title": "UV spectra, computed"}], "short": "Conjugated compounds"}, {"n": 15, "title": "Benzene and Aromaticity", "pages": [{"path": "ch15/learn-15-benzene", "sections": "15.1–15.2", "title": "Naming Aromatic Compounds and the Stability of Benzene"}, {"path": "ch15/learn-15-aromaticity", "sections": "15.3–15.5", "title": "Aromaticity, Aromatic Ions and Heterocycles"}, {"path": "ch15/learn-15-polycyclic", "sections": "15.6–15.7", "title": "Polycyclic Aromatics and Spectroscopy"}], "figures": [{"path": "ch15/aromatic-pi", "title": "Aromatic π orbitals, computed"}, {"path": "ch15/charge-maps", "title": "Charge maps of aromatic compounds, computed"}, {"path": "ch15/hydrogenation", "title": "Heats of hydrogenation, computed"}], "short": "Benzene and aromaticity"}, {"n": 16, "title": "Chemistry of Benzene: Electrophilic Aromatic Substitution", "pages": [{"path": "ch16/learn-16-eas", "sections": "16.1–16.3", "title": "Electrophilic Aromatic Substitution"}, {"path": "ch16/learn-16-effects", "sections": "16.4–16.5", "title": "Substituent Effects"}, {"path": "ch16/learn-16-more", "sections": "16.6–16.10", "title": "Nucleophilic Substitution, Benzyne, Oxidation, Reduction and Synthesis"}], "figures": [{"path": "ch16/directing-effects", "title": "Directing effects, computed: arenium ions of substituted benzenes"}], "short": "Aromatic substitution"}, {"n": 17, "title": "Alcohols and Phenols", "short": "Alcohols and phenols", "pages": [{"path": "ch17/learn-17-properties", "sections": "17.1–17.3", "title": "Naming, Properties and Preparation"}, {"path": "ch17/learn-17-synthesis", "sections": "17.4–17.5", "title": "Alcohols from Carbonyl Compounds: Reduction and Grignard Reaction"}, {"path": "ch17/learn-17-reactions", "sections": "17.6–17.8", "title": "Reactions of Alcohols: Substitution, Dehydration, Oxidation and Protection"}, {"path": "ch17/learn-17-phenols", "sections": "17.9–17.11", "title": "Phenols: Uses, Reactions and the Spectroscopy of Alcohols and Phenols"}], "figures": [{"path": "ch17/alcohols", "title": "Alcohols and phenols, computed"}]}, {"n": 18, "title": "Ethers and Epoxides; Thiols and Sulfides", "short": "Ethers and sulfides", "pages": [{"path": "ch18/learn-18-ethers", "sections": "18.1–18.3", "title": "Ethers: Names, Properties, Preparation and Acidic Cleavage"}, {"path": "ch18/learn-18-epoxides", "sections": "18.4–18.6", "title": "Epoxides, Ring-Opening Reactions and Crown Ethers"}, {"path": "ch18/learn-18-sulfur", "sections": "18.7–18.8", "title": "Thiols and Sulfides, and the Spectroscopy of Ethers"}], "figures": [{"path": "ch18/ethers", "title": "Ethers, epoxides and sulfides, computed"}]}, {"n": 19, "title": "Aldehydes and Ketones: Nucleophilic Addition Reactions", "short": "Aldehydes and ketones", "pages": [{"path": "ch19/learn-19-basics", "sections": "19.1–19.3", "title": "Aldehydes and Ketones: Naming, Preparation and Oxidation"}, {"path": "ch19/learn-19-addition", "sections": "19.4–19.7", "title": "Nucleophilic Addition: Water, HCN, Hydride and Grignard Reagents"}, {"path": "ch19/learn-19-nitrogen", "sections": "19.8–19.10", "title": "Imines, Enamines, the Wolff–Kishner Reaction and Acetals"}, {"path": "ch19/learn-19-more", "sections": "19.11–19.14", "title": "The Wittig Reaction, Biological Reductions, Conjugate Addition and Spectroscopy"}], "figures": [{"path": "ch19/carbonyls", "title": "Aldehydes and ketones, computed"}]}, {"n": 20, "title": "Carboxylic Acids and Nitriles", "short": "Carboxylic acids", "pages": [{"path": "ch20/learn-20-acids", "sections": "20.1–20.3", "title": "Carboxylic Acids: Naming, Structure, Acidity and the Henderson–Hasselbalch Equation"}, {"path": "ch20/learn-20-effects", "sections": "20.4–20.5", "title": "Substituent Effects on Acidity and Preparing Carboxylic Acids"}, {"path": "ch20/learn-20-nitriles", "sections": "20.6–20.8", "title": "Reactions of Carboxylic Acids, Chemistry of Nitriles and Spectroscopy"}], "figures": [{"path": "ch20/acids", "title": "Carboxylic acids, computed"}]}, {"n": 21, "title": "Carboxylic Acid Derivatives: Nucleophilic Acyl Substitution Reactions", "short": "Acid derivatives", "pages": [{"path": "ch21/learn-21-basics", "sections": "21.1–21.2", "title": "Naming Acid Derivatives and Nucleophilic Acyl Substitution"}, {"path": "ch21/learn-21-acids", "sections": "21.3–21.5", "title": "Reactions of Carboxylic Acids, Acid Halides and Anhydrides"}, {"path": "ch21/learn-21-esters", "sections": "21.6–21.7", "title": "Chemistry of Esters and Amides"}, {"path": "ch21/learn-21-more", "sections": "21.8–21.10", "title": "Thioesters, Polymers, Spectroscopy and β-Lactams"}], "figures": [{"path": "ch21/acyl", "title": "Carboxylic acid derivatives, computed"}]}, {"n": 22, "title": "Carbonyl Alpha-Substitution Reactions", "short": "α Substitution", "pages": [{"path": "ch22/learn-22-enols", "sections": "22.1–22.4", "title": "Keto–Enol Tautomerism, Enols and α Halogenation"}, {"path": "ch22/learn-22-enolates", "sections": "22.5–22.6", "title": "Acidity of α Hydrogens and Reactivity of Enolate Ions"}, {"path": "ch22/learn-22-alkylation", "sections": "22.7", "title": "Alkylation of Enolate Ions"}], "figures": [{"path": "ch22/alpha", "title": "α Hydrogens, enols and enolates, computed"}]}, {"n": 23, "title": "Carbonyl Condensation Reactions", "short": "Condensations", "pages": [{"path": "ch23/learn-23-aldol", "sections": "23.1–23.4", "title": "The Aldol Reaction and Aldol Condensation"}, {"path": "ch23/learn-23-claisen", "sections": "23.5–23.9", "title": "Mixed and Intramolecular Aldols, Claisen and Dieckmann Reactions"}, {"path": "ch23/learn-23-michael", "sections": "23.10–23.13", "title": "Michael, Stork Enamine and Robinson Reactions; Biological Condensations"}], "figures": [{"path": "ch23/condense", "title": "Carbonyl condensations, computed"}]}, {"n": 24, "title": "Amines and Heterocycles", "short": "Amines", "pages": [{"path": "ch24/learn-24-basicity", "sections": "24.1–24.5", "title": "Naming, Structure and Basicity of Amines"}, {"path": "ch24/learn-24-synthesis", "sections": "24.6–24.8", "title": "Synthesis and Reactions of Amines"}, {"path": "ch24/learn-24-hetero", "sections": "24.9–24.10", "title": "Heterocyclic Amines and Spectroscopy of Amines"}], "figures": [{"path": "ch24/amines", "title": "Amines and heterocycles, computed"}]}, {"n": 25, "title": "Biomolecules: Carbohydrates", "short": "Carbohydrates", "pages": [{"path": "ch25/learn-25-stereo", "sections": "25.1–25.4", "title": "Classification and Stereochemistry of Carbohydrates"}, {"path": "ch25/learn-25-rings", "sections": "25.5–25.6", "title": "Cyclic Structures and Reactions of Monosaccharides"}, {"path": "ch25/learn-25-di", "sections": "25.7–25.10", "title": "Essential Monosaccharides, Disaccharides and Polysaccharides"}], "figures": [{"path": "ch25/sugars", "title": "Carbohydrates, computed"}]}, {"n": 26, "title": "Biomolecules: Amino Acids, Peptides, and Proteins", "short": "Amino acids and proteins", "pages": [{"path": "ch26/learn-26-amino", "sections": "26.1–26.3", "title": "Amino Acids: Structures, Isoelectric Points and Synthesis"}, {"path": "ch26/learn-26-peptides", "sections": "26.4–26.8", "title": "Peptides: Structure, Analysis, Sequencing and Synthesis"}, {"path": "ch26/learn-26-proteins", "sections": "26.9–26.11", "title": "Proteins and Enzymes"}], "figures": [{"path": "ch26/amino", "title": "Amino acids, peptides and proteins, computed"}]}, {"n": 27, "title": "Biomolecules: Lipids", "short": "Lipids", "pages": [{"path": "ch27/learn-27-fats", "sections": "27.1–27.3", "title": "Fats, Oils, Soaps and Phospholipids"}, {"path": "ch27/learn-27-terpenoids", "sections": "27.4–27.5", "title": "Eicosanoids and Terpenoids"}, {"path": "ch27/learn-27-steroids", "sections": "27.6–27.7", "title": "Steroids"}], "figures": [{"path": "ch27/lipids", "title": "Lipids, computed"}]}, {"n": 28, "title": "Biomolecules: Nucleic Acids", "short": "Nucleic acids", "pages": [{"path": "ch28/learn-28-nucleotides", "sections": "28.1–28.2", "title": "Nucleotides and Base Pairing"}, {"path": "ch28/learn-28-replication", "sections": "28.3–28.5", "title": "Replication, Transcription and Translation"}, {"path": "ch28/learn-28-sequencing", "sections": "28.6–28.8", "title": "DNA Sequencing, Synthesis and PCR"}], "figures": [{"path": "ch28/nucleic", "title": "Nucleic acids, computed"}]}, {"n": 29, "title": "The Organic Chemistry of Metabolic Pathways", "short": "Metabolic pathways", "pages": [{"path": "ch29/learn-29-fats", "sections": "29.1–29.4", "title": "Metabolism, ATP and Fatty Acids"}, {"path": "ch29/learn-29-glycolysis", "sections": "29.5–29.6", "title": "Glycolysis and Pyruvate"}, {"path": "ch29/learn-29-cycle", "sections": "29.7–29.10", "title": "The Citric Acid Cycle, Gluconeogenesis and Deamination"}], "figures": [{"path": "ch29/metabolism", "title": "Metabolism, computed"}]}, {"n": 30, "title": "Orbitals and Organic Chemistry: Pericyclic Reactions", "short": "Pericyclic reactions", "pages": [{"path": "ch30/learn-30-orbitals", "sections": "30.1–30.4", "title": "Molecular Orbitals and Electrocyclic Reactions"}, {"path": "ch30/learn-30-cycloadditions", "sections": "30.5–30.6", "title": "Cycloaddition Reactions"}, {"path": "ch30/learn-30-sigmatropic", "sections": "30.7–30.9", "title": "Sigmatropic Rearrangements and the Rules"}], "figures": [{"path": "ch30/pericyclic", "title": "Pericyclic reactions, computed"}]}, {"n": 31, "title": "Synthetic Polymers", "short": "Synthetic polymers", "pages": [{"path": "ch31/learn-31-chain", "sections": "31.1–31.3", "title": "Chain-Growth Polymers, Tacticity and Copolymers"}, {"path": "ch31/learn-31-step", "sections": "31.4–31.6", "title": "Step-Growth Polymers and Olefin Metathesis"}, {"path": "ch31/learn-31-properties", "sections": "31.7", "title": "Polymer Structure, Properties and Degradable Polymers"}], "figures": [{"path": "ch31/polymers", "title": "Polymers, computed"}]}]};
+var HERE = "ch31/polymers";
+/* Book shell, added to every page by tools/build.py (BOOK and HERE are set there).
+   Adapted section pages get a navigation bar at the top and bottom: Contents,
+   Previous and Next. A figure opened by itself gets a link back to the Contents;
+   a figure shown inside another page gets nothing visible, and its own title is
+   announced as a second-level heading so the embedding page keeps one h1. */
+(function () {
+  "use strict";
+  var ROOT = "../../";
+  var pages = [], figs = [];
+  BOOK.chapters.forEach(function (c) {
+    c.pages.forEach(function (p) { pages.push({ path: p.path, label: p.sections + " " + p.title, ch: c.n }); });
+    c.figures.forEach(function (f) { figs.push({ path: f.path, label: f.title, ch: c.n }); });
+  });
+  var embedded = window.parent !== window;
+  try {
+    var seen = JSON.parse(localStorage.getItem("ly-visited") || "[]");
+    if (seen.indexOf(HERE) < 0) { seen.push(HERE); localStorage.setItem("ly-visited", JSON.stringify(seen)); }
+    localStorage.setItem("ly-last", HERE);
+  } catch (e) {}
+
+  var css = ".bk-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:13.5px;padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line,#ddd)}" +
+    ".bk-nav.bottom{border-bottom:0;border-top:1px solid var(--line,#ddd);margin:18px 0 6px;padding-top:12px}" +
+    ".bk-nav a{color:var(--accent,#0f766e);text-decoration:none}.bk-nav a:hover,.bk-nav a:focus-visible{text-decoration:underline}" +
+    ".bk-nav .bk-home{font-weight:600}.bk-nav .bk-step{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 16px}" +
+    ".bk-nav .bk-off{color:var(--muted,#777)}" +
+    "@media (max-width:640px){.bk-nav .bk-step{margin-left:0;width:100%;justify-content:space-between}}";
+  function addStyle() { var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); }
+  function link(href, text, cls) { var a = document.createElement("a"); a.href = href; a.textContent = text; if (cls) a.className = cls; return a; }
+
+  var i = -1;
+  pages.forEach(function (p, k) { if (p.path === HERE) i = k; });
+
+  if (i >= 0) {
+    addStyle();
+    var prev = pages[i - 1], next = pages[i + 1];
+    var make = function (bottom) {
+      var nav = document.createElement("nav");
+      nav.className = "bk-nav" + (bottom ? " bottom" : "");
+      nav.setAttribute("aria-label", bottom ? "Book, end of page" : "Book");
+      nav.appendChild(link(ROOT, "☰ Contents", "bk-home"));
+      var step = document.createElement("span"); step.className = "bk-step";
+      if (prev) { var a = link(ROOT + prev.path + "/", "← " + prev.label); a.rel = "prev"; step.appendChild(a); }
+      else { var s1 = document.createElement("span"); s1.className = "bk-off"; s1.textContent = "First section"; step.appendChild(s1); }
+      if (next) { var b = link(ROOT + next.path + "/", next.label + " →"); b.rel = "next"; step.appendChild(b); }
+      else { var s2 = document.createElement("span"); s2.className = "bk-off"; s2.textContent = "Last section so far"; step.appendChild(s2); }
+      nav.appendChild(step);
+      return nav;
+    };
+    var main = document.querySelector("main") || document.body;
+    main.insertBefore(make(false), main.firstChild);
+    var foot = main.querySelector("footer.ly-credit");
+    if (foot) main.insertBefore(make(true), foot); else main.appendChild(make(true));
+  } else if (!embedded) {
+    addStyle();
+    var bar = document.createElement("nav");
+    bar.className = "bk-nav"; bar.setAttribute("aria-label", "Book");
+    bar.appendChild(link(ROOT, "☰ Contents: all figures and section pages", "bk-home"));
+    document.body.insertBefore(bar, document.body.firstChild);
+  } else {
+    var h = document.querySelector("h1");
+    if (h) { h.setAttribute("role", "heading"); h.setAttribute("aria-level", "2"); }
+  }
+})();
+</script>
+</body>
+</html>
