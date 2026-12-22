@@ -1,0 +1,28 @@
+# Chapter 30, (2E,4Z)-2,4-hexadiene: B3LYP-D3(BJ)/6-31G* Opt + Freq, then def2-TZVP single point (start: GFN2-xTB, lowest of 12 conformers)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF Opt Freq
+%pal nprocs 8 end
+%maxcore 4000
+* xyz 0 1
+  C     -2.836509    -0.170065    -0.622420
+  C     -1.601244     0.627445    -0.381412
+  C     -0.407140     0.110127    -0.094928
+  C      0.769698     0.916109     0.132761
+  C      1.997344     0.481404     0.423258
+  C      2.446510    -0.932442     0.581664
+  H     -3.609961     0.105032     0.095445
+  H     -2.639643    -1.235977    -0.534456
+  H     -3.229478     0.033818    -1.619036
+  H     -1.717782     1.701991    -0.451906
+  H     -0.302176    -0.963939    -0.027022
+  H      0.609548     1.984805     0.052831
+  H      2.782366     1.213908     0.567047
+  H      1.639408    -1.642128     0.432027
+  H      3.239788    -1.150653    -0.134242
+  H      2.859273    -1.079435     1.580387
+*
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 ez_hexadiene.xyz

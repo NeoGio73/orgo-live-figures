@@ -1,0 +1,22 @@
+# Chapter 30, cyclobutene: B3LYP-D3(BJ)/6-31G* Opt + Freq, then def2-TZVP single point (start: GFN2-xTB, lowest of 12 conformers)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF Opt Freq
+%pal nprocs 8 end
+%maxcore 4000
+* xyz 0 1
+  C      1.106130     0.185507    -0.172111
+  C      0.122703     1.036278    -0.445680
+  C     -0.960922     0.111541     0.034986
+  C      0.186724    -0.881297     0.354238
+  H      2.176080     0.211463    -0.274132
+  H      0.076304     2.028000    -0.858246
+  H     -1.520244     0.459622     0.902171
+  H     -1.659211    -0.225729    -0.729639
+  H      0.305701    -1.120017     1.410112
+  H      0.166734    -1.805368    -0.221698
+*
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 cyclobutene.xyz

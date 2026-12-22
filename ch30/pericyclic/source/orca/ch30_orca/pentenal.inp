@@ -1,0 +1,26 @@
+# Chapter 30, 4-pentenal: B3LYP-D3(BJ)/6-31G* Opt + Freq, then def2-TZVP single point (start: GFN2-xTB, lowest of 12 conformers)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF Opt Freq
+%pal nprocs 8 end
+%maxcore 4000
+* xyz 0 1
+  C     -2.406368     0.406598     0.197924
+  C     -1.379822     0.253864    -0.616231
+  C     -0.147098    -0.527609    -0.287317
+  C      1.093860     0.374748    -0.316438
+  C      2.352864    -0.411411    -0.107425
+  O      3.242338    -0.119260     0.639133
+  H     -2.423884    -0.041714     1.177867
+  H     -3.274427     0.979957    -0.078735
+  H     -1.384267     0.716485    -1.595022
+  H     -0.020336    -1.328442    -1.022151
+  H     -0.246604    -0.981241     0.700145
+  H      1.019158     1.159785     0.437637
+  H      1.168277     0.847793    -1.300610
+  H      2.406311    -1.329553    -0.728588
+*
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 pentenal.xyz

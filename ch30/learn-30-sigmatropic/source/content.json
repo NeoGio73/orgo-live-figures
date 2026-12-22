@@ -1,0 +1,532 @@
+{
+ "title": "Sigmatropic Rearrangements and the Rules",
+ "section": "30.7–30.9",
+ "chapter": "Chapter 30",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/30-7-sigmatropic-rearrangements",
+ "figureUrl": "../pericyclic/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Sigmatropic",
+   "title": "Sigmatropic rearrangements",
+   "text": {
+    "book": "<p>A <b>sigmatropic rearrangement</b>, the third kind of pericyclic reaction, is one in which a σ-bonded atom or group migrates across a π electron system: a σ bond breaks, the π bonds move, and a new σ bond forms. The group can be at the end or in the middle of the π system, as in [1,5] and [3,3] rearrangements.</p><p>The numbers name the two groups joined by the σ bond in the reactant and the positions in each to which migration occurs. In the [1,5] rearrangement of a 1,3-diene, a hydrogen and a pentadienyl group are joined: migration goes to position 1 of the H (the only one) and position 5 of the pentadienyl. In the [3,3] rearrangement of an allylic vinylic ether, an allylic group and a vinylic ether are joined, and migration goes to position 3 of each.</p><p>Orbital symmetry controls these too. Migration across the same face of the π system is suprafacial; from one face to the other, antarafacial (Figure 30.12). Both are symmetry-allowed, but suprafacial is often easier for geometric reasons, and the selection rules are the same as for cycloadditions (Table 30.3): thermal and even, antarafacial; thermal and odd, suprafacial; light reverses both.</p>",
+    "plain": "<p><b>Sigmatropic:</b> a σ-bonded group moves across a π system.</p><p><b>[i,j]:</b> the positions in each of the two joined groups where the new σ bond lands. [1,5] H shift; [3,3] Claisen and Cope.</p><p><b>Rules</b> = cycloaddition rules (Table 30.3): odd pairs + heat → suprafacial.</p>"
+   },
+   "examples": {
+    "sports": "A sigmatropic shift is a player sliding along the bench to a new seat without ever standing up.",
+    "music": "The [i,j] numbers are like a chord's intervals: they tell you which positions connect.",
+    "food": "Eugenol, the main flavor of clove oil, is an allylphenol, the same kind of product the Claisen rearrangement of an allyl aryl ether gives.",
+    "gaming": "A teleport move: the group vanishes from one end of the π system and appears at the other in one turn.",
+    "health": "The last step of vitamin D synthesis in skin is a sigmatropic [1,7] hydrogen shift.",
+    "racing": "Suprafacial is staying in your lane across the whole straight; antarafacial is crossing to the other side."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "shift"
+    }
+   ],
+   "check": {
+    "q": "In a [3,3] rearrangement of an allyl vinyl ether, the new σ bond forms between:",
+    "options": [
+     {
+      "t": "position 3 of the allyl group and position 3 of the vinyl ether",
+      "ok": true,
+      "fb": "Right. Section 30.7."
+     },
+     {
+      "t": "positions 1 and 1",
+      "ok": false,
+      "fb": "Not quite. Those are the atoms of the bond that breaks."
+     },
+     {
+      "t": "position 1 and position 5",
+      "ok": false,
+      "fb": "Not quite. That's a [1,5] shift."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "[1,5] H",
+   "title": "[1,5] hydrogen shifts",
+   "text": {
+    "book": "<p>A [1,5] sigmatropic rearrangement involves three electron pairs, two π bonds and one σ bond, so the rules predict a suprafacial reaction. Indeed, a suprafacial [1,5] shift of hydrogen across two double bonds is commonly observed. 5-Methyl-1,3-cyclopentadiene rearranges quickly at room temperature to a mixture of the 1-methyl, 2-methyl and 5-methyl isomers, and heating 5,5,5-trideuterio-(3<i>Z</i>)-1,3-pentadiene scrambles deuterium between positions 1 and 5.</p><p>Both go by the symmetry-allowed suprafacial path (Figure 30.13): the hydrogen stays on one face, bonded to same-phase lobes of C1 and C5 in the transition state. Thermal [1,3] hydrogen shifts, by contrast, are unknown: two electron pairs, so they would need a strained antarafacial path.</p>",
+    "plain": "<p><b>[1,5] H shift:</b> 3 pairs → thermal suprafacial, common (methylcyclopentadienes interconvert at 25 °C; D scrambles in pentadiene).</p><p><b>[1,3] H shift:</b> 2 pairs → would need antarafacial → unknown.</p>"
+   },
+   "examples": {
+    "sports": "The hydrogen hops along the top of the π system like a hurdler who never changes lanes.",
+    "music": "A [1,5] shift is a five-note run played on the same string; a [1,3] would need a leap across the neck.",
+    "food": "Like a sauce that settles into one blend, 5-methylcyclopentadiene settles into a mixture of three isomers at room temperature.",
+    "gaming": "Deuterium is a tracking marker: it shows you exactly where the hydrogen went.",
+    "health": "Deuterium labels like these are how chemists, and drug developers, trace where atoms go in a reaction.",
+    "racing": "On the five-carbon track, the hydrogen can stay on the same side all the way; on a three-carbon track it would have to cross over."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "sig"
+    }
+   ],
+   "check": {
+    "q": "Thermal [1,3] hydrogen shifts are unknown because they:",
+    "options": [
+     {
+      "t": "would have to be antarafacial",
+      "ok": true,
+      "fb": "Right. Two pairs, thermal."
+     },
+     {
+      "t": "would have to be suprafacial",
+      "ok": false,
+      "fb": "Not quite. Suprafacial is the easy geometry."
+     },
+     {
+      "t": "involve three electron pairs",
+      "ok": false,
+      "fb": "Not quite. [1,3] involves two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Claisen, Cope",
+   "title": "The Claisen and Cope rearrangements",
+   "text": {
+    "book": "<p>Two very useful sigmatropic reactions are the <b>Claisen rearrangement</b> of an allyl aryl ether or an allyl vinyl ether, and the <b>Cope rearrangement</b> of a 1,5-hexadiene to an isomeric 1,5-hexadiene. With the Diels–Alder reaction they are among the most generally useful pericyclic reactions in synthesis; thousands of examples of each are known.</p><p>Like the Diels–Alder, the Claisen goes in one step through a six-membered cyclic transition state, the C–O bond breaking as the C–C bond forms (Figure 30.14). From allyl phenyl ether the product is 6-allyl-2,4-cyclohexadienone, which tautomerizes to <i>o</i>-allylphenol. The evidence: the allyl group is transposed. A <sup>14</sup>C label on the allyl ether carbon ends up on the <i>terminal</i> vinylic carbon of the product. Both the Claisen and the Cope are suprafacial [3,3] shifts (Figure 30.15).</p><p>The Cope rearrangement itself is somewhat limited, but the <b>oxy-Cope rearrangement</b> is wider in scope. A 1,5-diene with an –OH next to a double bond is deprotonated by a strong base such as potassium hydride, KH; the alkoxide undergoes the Cope rearrangement, and aqueous acid gives an enol that tautomerizes to an aldehyde: 1,5-hexadien-3-ol becomes 5-hexenal.</p><p>Biological pericyclic reactions are rare, but a much-studied one occurs in bacteria in the biosynthesis of phenylalanine (Figure 30.16): chorismate undergoes a Claisen rearrangement to prephenate, which loses CO<sub>2</sub> and water to give phenylpyruvate, and reductive amination gives phenylalanine. That last step is the exact reverse of transamination (Section 29.9), and reductive amination of ketones is a standard laboratory way to make amines (Section 24.6).</p>",
+    "plain": "<p><b>Claisen</b> ([3,3]): allyl aryl ether → o-allylphenol (via a dienone); allyl vinyl ether → γ,δ-unsaturated carbonyl. ¹⁴C label proves the allyl group flips.</p><p><b>Cope</b> ([3,3]): 1,5-diene → 1,5-diene. <b>Oxy-Cope:</b> KH, then H₃O⁺ → aldehyde.</p><p><b>Biology:</b> chorismate → prephenate (Claisen) → phenylpyruvate → phenylalanine.</p>"
+   },
+   "examples": {
+    "sports": "The ¹⁴C label is the tracking chip on a marathoner: it shows the allyl group crossed the finish line from the other end.",
+    "music": "A [3,3] shift is a six-member circle dance: everyone moves one place at once.",
+    "food": "Phenylalanine, made in bacteria by way of a Claisen rearrangement, is an essential amino acid you must get from food.",
+    "gaming": "The oxy-Cope is a combo: KH charges the move, the Cope fires, and acid cashes it in as an aldehyde.",
+    "health": "The herbicide glyphosate blocks the pathway to chorismate, which plants and bacteria need but people don't.",
+    "racing": "A [3,3] shift takes the corner in one smooth line: the old σ bond lets go just as the new one grips."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "claisen"
+    }
+   ],
+   "check": {
+    "q": "Where does a ¹⁴C label on the ether carbon of allyl phenyl ether end up?",
+    "options": [
+     {
+      "t": "on the terminal vinylic carbon of o-allylphenol",
+      "ok": true,
+      "fb": "Right. The allyl group is transposed."
+     },
+     {
+      "t": "on the carbon bonded to the ring",
+      "ok": false,
+      "fb": "Not quite. That would mean no transposition."
+     },
+     {
+      "t": "in the aromatic ring",
+      "ok": false,
+      "fb": "Not quite. The ring carbons don't exchange."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "TECA",
+   "title": "A summary of rules for pericyclic reactions",
+   "text": {
+    "book": "<p>All of Tables 30.1, 30.2 and 30.3 can be compressed into one mnemonic, <b>“The Electrons Circle Around” (TECA)</b>: <b>T</b>hermal reactions with an <b>E</b>ven number of electron pairs are <b>C</b>onrotatory or <b>A</b>ntarafacial.</p><p>Change either thermal to photochemical or even to odd, and the outcome changes from conrotatory/antarafacial to disrotatory/suprafacial. Change both, photochemical and odd, and nothing changes: two negatives make a positive (Table 30.4). Knowing these rules lets you predict the stereochemistry of literally thousands of pericyclic reactions.</p><table class=\"t\"><tr><th>Electronic state</th><th>Electron pairs</th><th>Stereochemistry</th></tr><tr><td>Ground state (thermal)</td><td>Even</td><td>Antara–con</td></tr><tr><td>Ground state (thermal)</td><td>Odd</td><td>Supra–dis</td></tr><tr><td>Excited state (photochemical)</td><td>Even</td><td>Supra–dis</td></tr><tr><td>Excited state (photochemical)</td><td>Odd</td><td>Antara–con</td></tr></table>",
+    "plain": "<p><b>TECA:</b> Thermal + Even → Conrotatory or Antarafacial.</p><p>Flip one (light, or odd) → dis/supra. Flip both → back to con/antara.</p>"
+   },
+   "examples": {
+    "sports": "TECA is the one play you memorize; every other situation is that play with one or two switches flipped.",
+    "music": "Two flats make it natural again: two changes cancel.",
+    "food": "One rule, many dishes: TECA covers every pericyclic recipe in the chapter.",
+    "gaming": "Two toggles, light and odd: flip one and the result flips, flip both and it's back.",
+    "health": "Even vitamin D formation fits: light with three pairs is conrotatory.",
+    "racing": "Start in default mode (thermal, even: con/antara); each switch flips the mode."
+   },
+   "visual": [
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:sig",
+      "sig"
+     ],
+     "title": "Practice: sigmatropic rearrangements and the rules"
+    }
+   ],
+   "check": {
+    "q": "A photochemical reaction with an odd number of electron pairs is:",
+    "options": [
+     {
+      "t": "conrotatory or antarafacial",
+      "ok": true,
+      "fb": "Right. Two changes from TECA cancel."
+     },
+     {
+      "t": "disrotatory or suprafacial",
+      "ok": false,
+      "fb": "Not quite. That's one change only."
+     },
+     {
+      "t": "not possible",
+      "ok": false,
+      "fb": "Not quite. It is allowed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Vitamin D",
+   "title": "Chemistry Matters: vitamin D, the sunshine vitamin",
+   "text": {
+    "book": "<p>Vitamin D, discovered in 1918, is the name for two related compounds, <b>cholecalciferol</b> (vitamin D<sub>3</sub>) and <b>ergocalciferol</b> (vitamin D<sub>2</sub>). Both come from steroids and differ only in the hydrocarbon side chain on the five-membered ring. Cholecalciferol comes mainly from dairy products and fish, ergocalciferol from some vegetables. Vitamin D controls bone calcification by increasing calcium absorption from the intestine: with enough vitamin D about 30% of ingested calcium is absorbed, without it about 10%. A deficiency leads to poor bone growth: rickets in children and osteoporosis in adults.</p><p>Neither vitamin is actually present in food. Foods contain the precursors 7-dehydrocholesterol and ergosterol, which sunlight converts to the vitamins in the outer, epidermal layer of the skin, hence the nickname. The conversion is one of only a few well-studied pericyclic reactions in living organisms, and it has two steps: an electrocyclic ring-opening of a cyclohexadiene to an open-chain hexatriene, which needs UVB light of 295 to 300 nm, followed by a spontaneous thermal [1,7] sigmatropic hydrogen shift to an isomeric hexatriene. The liver and kidney then add two more –OH groups to give the active forms, calcitriol and ergocalcitriol.</p>",
+    "plain": "<p><b>Vitamins D₃ and D₂</b> control calcium absorption (≈30% with, ≈10% without); deficiency → rickets, osteoporosis.</p><p><b>In skin:</b> 7-dehydrocholesterol (or ergosterol) → UVB electrocyclic ring-opening → previtamin → thermal [1,7] H shift → vitamin.</p>"
+   },
+   "examples": {
+    "sports": "Athletes who train indoors through the winter can run low in vitamin D, which is why some teams test for it.",
+    "music": "Two movements: a fast one that needs the spotlight (UVB), then a quiet one that plays itself (the thermal shift).",
+    "food": "Milk is often fortified with vitamin D, and UV-exposed mushrooms make vitamin D₂ from their ergosterol.",
+    "gaming": "Stage 1 needs the UVB power-up; stage 2 runs on its own.",
+    "health": "Sunscreen blocks UVB, so the skin makes less vitamin D; diet and supplements can fill the gap.",
+    "racing": "The ring-opening is the green light; the [1,7] shift is the car rolling on by itself."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "bio"
+    }
+   ],
+   "check": {
+    "q": "The ring-opening of 7-dehydrocholesterol in skin is an example of:",
+    "options": [
+     {
+      "t": "a photochemical electrocyclic reaction",
+      "ok": true,
+      "fb": "Right. UVB light, a cyclohexadiene → hexatriene."
+     },
+     {
+      "t": "a Claisen rearrangement",
+      "ok": false,
+      "fb": "Not quite. No ether oxygen moves."
+     },
+     {
+      "t": "a thermal Diels–Alder",
+      "ok": false,
+      "fb": "Not quite. Nothing adds; a ring opens."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "A sigmatropic rearrangement moves:",
+   "options": [
+    "a σ-bonded group across a π system",
+    "a π bond into a ring",
+    "two molecules together",
+    "an electron only"
+   ],
+   "a": 0,
+   "why": "Section 30.7.",
+   "part": "p1"
+  },
+  {
+   "q": "The rules for sigmatropic rearrangements are the same as for:",
+   "options": [
+    "cycloadditions",
+    "SN2 reactions",
+    "radical reactions",
+    "E1 reactions"
+   ],
+   "a": 0,
+   "why": "Table 30.3.",
+   "part": "p1"
+  },
+  {
+   "q": "A thermal [1,5] H shift is:",
+   "options": [
+    "suprafacial",
+    "antarafacial",
+    "conrotatory",
+    "not possible"
+   ],
+   "a": 0,
+   "why": "Three pairs.",
+   "part": "p2"
+  },
+  {
+   "q": "5-Methyl-1,3-cyclopentadiene at room temperature gives:",
+   "options": [
+    "a mixture of 1-, 2- and 5-methyl isomers",
+    "only 5-methyl",
+    "methylenecyclopentane",
+    "a dimer only"
+   ],
+   "a": 0,
+   "why": "Section 30.8.",
+   "part": "p2"
+  },
+  {
+   "q": "The Claisen rearrangement goes through a:",
+   "options": [
+    "six-membered cyclic transition state",
+    "carbocation",
+    "radical pair",
+    "four-membered ring"
+   ],
+   "a": 0,
+   "why": "Section 30.8.",
+   "part": "p3"
+  },
+  {
+   "q": "Allyl vinyl ether rearranges to:",
+   "options": [
+    "4-pentenal",
+    "2-pentenal",
+    "allyl alcohol",
+    "pentanal"
+   ],
+   "a": 0,
+   "why": "A γ,δ-unsaturated aldehyde.",
+   "part": "p3"
+  },
+  {
+   "q": "In the oxy-Cope, the base used is:",
+   "options": [
+    "KH",
+    "NaOH in water",
+    "pyridine",
+    "H₂SO₄"
+   ],
+   "a": 0,
+   "why": "Section 30.8.",
+   "part": "p3"
+  },
+  {
+   "q": "Chorismate → prephenate is a:",
+   "options": [
+    "Claisen rearrangement",
+    "Cope rearrangement",
+    "Diels–Alder",
+    "[1,5] H shift"
+   ],
+   "a": 0,
+   "why": "Phenylalanine biosynthesis.",
+   "part": "p3"
+  },
+  {
+   "q": "TECA stands for:",
+   "options": [
+    "The Electrons Circle Around",
+    "Thermal Electrons Cyclize Always",
+    "Two Even Conrotatory Additions",
+    "Total Electron Count Allowed"
+   ],
+   "a": 0,
+   "why": "Section 30.9.",
+   "part": "p4"
+  },
+  {
+   "q": "The UVB step of vitamin D synthesis is:",
+   "options": [
+    "the electrocyclic ring-opening",
+    "the [1,7] H shift",
+    "the hydroxylation",
+    "absorption in the gut"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p5"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Sigmatropic",
+   "body": "A σ-bonded group {{migrates}}.",
+   "say": "Across a π system."
+  },
+  {
+   "title": "[1,5] H",
+   "body": "Three pairs: {{suprafacial}}.",
+   "say": "[1,3] is unknown."
+  },
+  {
+   "title": "Claisen",
+   "body": "Allyl aryl ether → {{o-allylphenol}}.",
+   "say": "¹⁴C shows transposition."
+  },
+  {
+   "title": "Cope",
+   "body": "1,5-Diene → {{1,5-diene}}.",
+   "say": "Oxy-Cope: KH, then acid."
+  },
+  {
+   "title": "In bacteria",
+   "body": "Chorismate → {{prephenate}}.",
+   "say": "On the way to phenylalanine."
+  },
+  {
+   "title": "TECA",
+   "body": "Thermal, Even: {{Conrotatory}} or Antarafacial.",
+   "say": "Flip one, flip the result."
+  },
+  {
+   "title": "Vitamin D",
+   "body": "UVB ring-opening, then a [1,{{7}}] H shift.",
+   "say": "In your skin."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "How do I read a name like [3,3]?"
+  },
+  {
+   "who": "T",
+   "text": "Find the σ bond that breaks. Number outward from it in each of the two pieces, starting at 1 for the atoms of that bond. The new σ bond forms between the atoms with those numbers, so [3,3] joins atom 3 of one piece to atom 3 of the other."
+  },
+  {
+   "who": "S",
+   "text": "How do we know the Claisen is really concerted?"
+  },
+  {
+   "who": "T",
+   "text": "The ¹⁴C label. If the allyl group just fell off and came back, the label could end up at either end. It always ends up at the far end, which is what a six-membered cyclic transition state requires."
+  },
+  {
+   "who": "S",
+   "text": "Do I have to memorize three tables?"
+  },
+  {
+   "who": "T",
+   "text": "No, just TECA: thermal and even gives conrotatory or antarafacial. Light flips it, an odd number of pairs flips it, and both together flip it back."
+  },
+  {
+   "who": "S",
+   "text": "And vitamin D fits the rules?"
+  },
+  {
+   "who": "T",
+   "text": "Yes. The ring-opening uses three electron pairs and light, so it's conrotatory. The [1,7] H shift that follows involves four pairs and runs on its own heat, so TECA says antarafacial, which a seven-atom chain is long enough to manage."
+  }
+ ],
+ "mindmap": {
+  "label": "Sigmatropic & rules",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Sigmatropic",
+    "part": "p1",
+    "children": [
+     {
+      "label": "[i,j] names",
+      "part": "p1"
+     },
+     {
+      "label": "supra / antara",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "[1,5] H",
+    "part": "p2",
+    "children": [
+     {
+      "label": "cyclopentadienes",
+      "part": "p2"
+     },
+     {
+      "label": "no [1,3]",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "[3,3]",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Claisen",
+      "part": "p3"
+     },
+     {
+      "label": "Cope, oxy-Cope",
+      "part": "p3"
+     },
+     {
+      "label": "chorismate",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "TECA",
+    "part": "p4",
+    "children": [
+     {
+      "label": "thermal + even",
+      "part": "p4"
+     },
+     {
+      "label": "flip one, flip all",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "Vitamin D",
+    "part": "p5",
+    "children": [
+     {
+      "label": "UVB opening",
+      "part": "p5"
+     },
+     {
+      "label": "[1,7] H",
+      "part": "p5"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -202,10 +202,10 @@
     var P = { kind: kind }, x, idx;
     if (EXTRA_PROBLEMS[kind]) return EXTRA_PROBLEMS[kind](P);
     if (kind.indexOf("rx:") === 0) {
-      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { return cc.prods.filter(function (p) { return typeof p !== "string"; }).map(function (p) { return p.name; }).join(" + "); };
+      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { var m = cc.prods.filter(function (p) { return typeof p !== "string"; }); return m.length ? m.map(function (p) { return p.name; }).join(" + ") : cc.prods.join(" "); };   // a case whose product is only words ("no reaction") uses the words
       var right = nm(c), others = shuffle(d.cases.map(nm).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
       if (c.alt) others = shuffle(c.alt.concat(others).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
-      P.q = (d.q || "What forms?") + " <b>" + c.label + "</b>, " + c.cond + ".";
+      P.q = (d.q || "What forms?") + " <b>" + (c.drill || c.label) + "</b>, " + c.cond + ".";   // drill: the reactant alone, where the label also names the conditions
       P.options = shuffle([right].concat(others)); P.a = P.options.indexOf(right);
       P.why = P.options.map(function (o) { return o === right ? "" : c.why.replace(/<[^>]+>/g, ""); }); P.steps = c.why.replace(/<[^>]+>/g, "");
       return P;

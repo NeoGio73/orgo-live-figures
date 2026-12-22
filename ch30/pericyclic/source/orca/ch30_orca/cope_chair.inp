@@ -1,0 +1,44 @@
+# Chapter 30, Cope transition-state guess (chair): B3LYP-D3(BJ)/6-31G* OptTS + Freq, def2-TZVP single point, then IRC (start: constrained GFN2-xTB guess)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF OptTS Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom
+  Calc_Hess true
+  Recalc_Hess 5
+  MaxIter 200
+end
+* xyz 0 1
+  C     -1.206327     0.070292     0.997103
+  C     -0.000001     0.721507     1.241381
+  C      1.206328     0.070298     0.997104
+  H     -2.128530     0.603784     1.173915
+  H     -1.262389    -0.987190     1.209919
+  H     -0.000003     1.804095     1.255704
+  H      2.128528     0.603793     1.173914
+  H      1.262394    -0.987183     1.209921
+  C     -1.206328    -0.070291    -0.997102
+  C     -0.000001    -0.721507    -1.241385
+  C      1.206328    -0.070298    -0.997103
+  H     -2.128529    -0.603784    -1.173914
+  H     -1.262389     0.987190    -1.209917
+  H     -0.000003    -1.804095    -1.255707
+  H      2.128528    -0.603794    -1.173914
+  H      1.262394     0.987183    -1.209919
+*
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 cope_chair.xyz
+
+$new_job
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF IRC
+%pal nprocs 8 end
+%maxcore 4000
+%irc
+  MaxIter 80
+  InitHess read
+  Hess_Filename "cope_chair.hess"
+end
+* xyzfile 0 1 cope_chair.xyz

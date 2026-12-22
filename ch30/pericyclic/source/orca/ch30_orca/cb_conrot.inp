@@ -1,0 +1,38 @@
+# Chapter 30, conrotatory ring-opening transition-state guess, cyclobutene: B3LYP-D3(BJ)/6-31G* OptTS + Freq, def2-TZVP single point, then IRC (start: constrained GFN2-xTB guess)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF OptTS Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom
+  Calc_Hess true
+  Recalc_Hess 5
+  MaxIter 200
+end
+* xyz 0 1
+  C      0.994833     0.209361    -0.353412
+  C      0.449604    -0.943615     0.256761
+  C     -0.886681    -0.738340     0.215154
+  C      0.053929     1.161522    -0.159503
+  H      1.848788     0.290088    -1.002364
+  H      0.951820    -1.713711     0.815073
+  H     -1.393063    -0.295233    -0.619721
+  H     -1.557211    -1.302097     0.865539
+  H      0.047519     2.069418    -0.764585
+  H     -0.509540     1.262609     0.747060
+*
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 cb_conrot.xyz
+
+$new_job
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF IRC
+%pal nprocs 8 end
+%maxcore 4000
+%irc
+  MaxIter 80
+  InitHess read
+  Hess_Filename "cb_conrot.hess"
+end
+* xyzfile 0 1 cb_conrot.xyz

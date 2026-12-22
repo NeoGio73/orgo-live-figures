@@ -1,0 +1,491 @@
+{
+ "title": "Molecular Orbitals and Electrocyclic Reactions",
+ "section": "30.1–30.4",
+ "chapter": "Chapter 30",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/30-1-molecular-orbitals-of-conjugated-pi-systems",
+ "figureUrl": "../pericyclic/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "π MOs",
+   "title": "Pericyclic reactions and the π molecular orbitals of polyenes",
+   "text": {
+    "book": "<p>Most organic reactions are <i>polar</i>, a nucleophile giving two electrons to an electrophile, or <i>radical</i>, each partner giving one. A third, less common class is the <b>pericyclic reaction</b>: one that takes place in a single concerted step, all bonding changes at once and no intermediates, through a cyclic transition state. Before the mid-1960s they were sometimes called “no-mechanism reactions.” The three main kinds are <i>electrocyclic reactions</i>, <i>cycloadditions</i> and <i>sigmatropic rearrangements</i>.</p><p>In a conjugated polyene, the <i>p</i> orbitals of the <i>sp</i><sup>2</sup> carbons combine into a set of π molecular orbitals, one per carbon. The more nodes an MO has between nuclei, the higher its energy: those below the energy of an isolated <i>p</i> orbital are bonding, those above are antibonding (marked with an asterisk). Ethylene has two π MOs, 1,3-butadiene four (Figure 30.2), and 1,3,5-hexatriene six (Figure 30.3). In ground-state hexatriene the three bonding MOs, ψ<sub>1</sub> to ψ<sub>3</sub>, are filled; ultraviolet light promotes an electron from ψ<sub>3</sub> to ψ<sub>4</sub>*, giving an excited state in which both are half filled.</p><p>Why do orbitals matter? R. B. Woodward and Roald Hoffmann showed that a pericyclic reaction can take place only if the symmetries of the reactant MOs match those of the product MOs: the lobes must have the right algebraic signs for bonding in the transition state. A reaction whose orbitals correlate is <b>symmetry-allowed</b> and often goes under mild conditions; one whose orbitals don't is <b>symmetry-disallowed</b> and can't go by a concerted path. Kenichi Fukui simplified the analysis to two <b>frontier orbitals</b>: the <b>highest occupied molecular orbital (HOMO)</b> and the <b>lowest unoccupied molecular orbital (LUMO)</b>. In ground-state hexatriene ψ<sub>3</sub> is the HOMO and ψ<sub>4</sub>* the LUMO; in the excited state ψ<sub>4</sub>* is the HOMO and ψ<sub>5</sub>* the LUMO. Hoffmann and Fukui shared the Nobel Prize; Woodward had died before it was awarded.</p>",
+    "plain": "<p><b>Pericyclic:</b> one concerted step, cyclic transition state, no intermediates. Three kinds: electrocyclic, cycloaddition, sigmatropic.</p><p><b>π MOs:</b> one per carbon; more nodes = higher energy. Butadiene: ψ₁, ψ₂ filled; hexatriene: ψ₁–ψ₃ filled.</p><p><b>Frontier orbitals:</b> HOMO and LUMO. Light moves one electron up, so the HOMO changes (hexatriene: ψ₃ → ψ₄*).</p><p><b>Rule:</b> lobe signs must match where new bonds form (symmetry-allowed).</p>"
+   },
+   "examples": {
+    "sports": "Like a relay baton pass done in one smooth motion, a pericyclic reaction makes and breaks all its bonds at once, with no stop in between.",
+    "music": "The π MOs are like the harmonics of a string: each higher one has one more node.",
+    "food": "The color of carrots comes from a long polyene; its HOMO–LUMO gap is small enough to absorb visible light (Chapter 14).",
+    "gaming": "Only two cards matter in Fukui's hand: the HOMO and the LUMO.",
+    "health": "Sunlight drives a pericyclic reaction in your skin that makes vitamin D (Chemistry Matters).",
+    "racing": "Nodes are like gear changes: every extra node shifts the orbital up to a higher energy."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "butadiene",
+     "caption": "Computed: the four π MOs of 1,3-butadiene (Figure 30.2). Look at the colors of the end lobes."
+    },
+    {
+     "type": "figure",
+     "view": "hexatriene",
+     "caption": "Computed: the six π MOs of 1,3,5-hexatriene (Figure 30.3)."
+    }
+   ],
+   "check": {
+    "q": "In ground-state 1,3-butadiene, the HOMO is:",
+    "options": [
+     {
+      "t": "ψ₂",
+      "ok": true,
+      "fb": "Right. Four π electrons fill ψ₁ and ψ₂."
+     },
+     {
+      "t": "ψ₃*",
+      "ok": false,
+      "fb": "Not quite. That's the LUMO."
+     },
+     {
+      "t": "ψ₁",
+      "ok": false,
+      "fb": "Not quite. ψ₁ is filled but lower than ψ₂."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Electrocyclic",
+   "title": "Electrocyclic reactions: conrotatory and disrotatory",
+   "text": {
+    "book": "<p>An <b>electrocyclic reaction</b> is the cyclization of a conjugated acyclic polyene: one π bond breaks, the others move, and a new σ bond forms between the ends. A conjugated triene becomes a 1,3-cyclohexadiene, and a conjugated diene a cyclobutene. Pericyclic reactions are reversible; the triene ⇌ cyclohexadiene equilibrium favors the ring, while the diene ⇌ cyclobutene equilibrium favors the less strained open chain.</p><p>Their most striking feature is stereochemistry. On heating, (2<i>E</i>,4<i>Z</i>,6<i>E</i>)-2,4,6-octatriene gives only <i>cis</i>-5,6-dimethyl-1,3-cyclohexadiene, and (2<i>E</i>,4<i>Z</i>,6<i>Z</i>)-2,4,6-octatriene only the <i>trans</i> isomer. Under <i>photochemical</i> conditions (ultraviolet light, hν) the results reverse: the 2<i>E</i>,4<i>Z</i>,6<i>E</i> triene gives the <i>trans</i> product (Figure 30.4). Likewise, heating <i>trans</i>-3,4-dimethylcyclobutene gives only (2<i>E</i>,4<i>E</i>)-2,4-hexadiene and the <i>cis</i> isomer only (2<i>E</i>,4<i>Z</i>)-2,4-hexadiene, while UV light closes the 2<i>E</i>,4<i>E</i> diene to the <i>cis</i> ring (Figure 30.5).</p><p>The explanation lies in the two outermost lobes of the polyene MO, the ones that join. For a bond to form, like signs must meet. If lobes of like sign are on the same side of the molecule, the two ends must rotate in opposite directions, one clockwise and one counterclockwise: <b>disrotatory</b>. If like lobes are on opposite sides, both ends must rotate the same way: <b>conrotatory</b>.</p>",
+    "plain": "<p><b>Electrocyclic:</b> polyene ⇌ ring; the ends join with a new σ bond. Triene → cyclohexadiene (ring favored); cyclobutene → diene (open chain favored).</p><p><b>Stereospecific:</b> (2E,4Z,6E)-octatriene + heat → cis; + light → trans.</p><p><b>Disrotatory:</b> ends turn opposite ways (like lobes on the same side). <b>Conrotatory:</b> ends turn the same way (like lobes on opposite sides).</p>"
+   },
+   "examples": {
+    "sports": "Conrotatory is two divers twisting the same way; disrotatory is a synchronized pair turning as mirror images.",
+    "music": "Disrotatory ends move like a conductor's two hands opening outward together; conrotatory like two hands turning a steering wheel.",
+    "food": "Twisting the two halves of a sandwich cookie in the same direction is conrotatory; opening a book is closer to disrotatory.",
+    "gaming": "Rotate both end pieces the same way or opposite ways: only one move fits each puzzle, and the HOMO tells you which.",
+    "health": "The same stereochemical rules decide which vitamin D isomer forms in skin.",
+    "racing": "Conrotatory is both front wheels turning together; disrotatory would be them splaying apart."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "electro"
+    }
+   ],
+   "check": {
+    "q": "If the like-sign end lobes are on the same side of the molecule, the ring closes:",
+    "options": [
+     {
+      "t": "disrotatory",
+      "ok": true,
+      "fb": "Right. Opposite rotations bring them together."
+     },
+     {
+      "t": "conrotatory",
+      "ok": false,
+      "fb": "Not quite. That's for like lobes on opposite sides."
+     },
+     {
+      "t": "it can't close",
+      "ok": false,
+      "fb": "Not quite. It can, with the right rotation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Thermal",
+   "title": "Stereochemistry of thermal electrocyclic reactions",
+   "text": {
+    "book": "<p>Frontier orbital theory says the stereochemistry of an electrocyclic reaction is set by the symmetry of the polyene's HOMO, whose electrons are the most loosely held and most easily moved. For thermal reactions the ground-state HOMO is used; for <b>photochemical reactions</b>, the excited-state HOMO.</p><p>The ground-state HOMO of a conjugated triene, ψ<sub>3</sub>, has lobes of like sign on the same side at its ends, so ring closure must be disrotatory, exactly as observed: (2<i>E</i>,4<i>Z</i>,6<i>E</i>)-octatriene gives the <i>cis</i> product and the 2<i>E</i>,4<i>Z</i>,6<i>Z</i> isomer the <i>trans</i> (Figure 30.6). The ground-state HOMO of a conjugated diene, ψ<sub>2</sub>, has like lobes on opposite sides, which predicts conrotatory motion. Because the equilibrium lies on the diene side, the reaction is seen as a ring-opening: <i>cis</i>-3,4-dimethylcyclobutene opens conrotatory to (2<i>E</i>,4<i>Z</i>)-2,4-hexadiene, and the <i>trans</i> isomer to (2<i>E</i>,4<i>E</i>)-2,4-hexadiene (Figure 30.7).</p><p>So a diene and a triene react with opposite stereochemistry, because their HOMOs differ. In general the outcome alternates with the number of electron pairs (double bonds) being reorganized: polyenes with an <i>even</i> number react thermally in a conrotatory sense, those with an <i>odd</i> number in a disrotatory sense.</p>",
+    "plain": "<p><b>Look at the HOMO</b> (ground state for heat).</p><p><b>Triene</b> (3 pairs, ψ₃): like lobes same side → <b>disrotatory</b>.</p><p><b>Diene</b> (2 pairs, ψ₂): like lobes opposite sides → <b>conrotatory</b>.</p><p><b>Thermal:</b> even pairs → con; odd pairs → dis.</p>"
+   },
+   "examples": {
+    "sports": "Odd or even decides the play: two pairs, the ends spin the same way; three pairs, they spin opposite ways.",
+    "music": "Like a rhythm that alternates strong and weak beats, the rule flips with each added double bond.",
+    "food": "Count the double bonds the way you count eggs in a recipe: even or odd decides the outcome.",
+    "gaming": "A parity check: even electron pairs, conrotatory; odd, disrotatory. Light flips the result.",
+    "health": "Ring-opening of 7-dehydrocholesterol in skin follows these rules, but with light (photochemical).",
+    "racing": "Cyclobutene's ring is under tension like a compressed spring; opening it releases strain, which is why that direction wins."
+   },
+   "visual": [
+    {
+     "type": "figure",
+     "view": "butadiene",
+     "caption": "ψ₂ of butadiene, the ground-state HOMO: the end lobes on the top face have opposite colors, so the ends must conrotate."
+    },
+    {
+     "type": "figure",
+     "view": "hexatriene",
+     "caption": "ψ₃ of hexatriene, the ground-state HOMO: the end lobes on the top face match, so the ends disrotate."
+    }
+   ],
+   "check": {
+    "q": "A thermal electrocyclic ring-opening of a cyclobutene is:",
+    "options": [
+     {
+      "t": "conrotatory",
+      "ok": true,
+      "fb": "Right. Two electron pairs, ground-state HOMO ψ₂."
+     },
+     {
+      "t": "disrotatory",
+      "ok": false,
+      "fb": "Not quite. That's the triene, or the photochemical diene."
+     },
+     {
+      "t": "suprafacial",
+      "ok": false,
+      "fb": "Not quite. That term is for cycloadditions and sigmatropic shifts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Light",
+   "title": "Photochemical electrocyclic reactions",
+   "text": {
+    "book": "<p>Ultraviolet irradiation of a polyene excites one electron from the ground-state HOMO into the ground-state LUMO. The excited-state HOMO has the opposite end-lobe symmetry, so the stereochemistry reverses too. (2<i>E</i>,4<i>E</i>)-2,4-Hexadiene closes photochemically by a disrotatory path, whereas the thermal reaction is conrotatory; (2<i>E</i>,4<i>Z</i>,6<i>E</i>)-2,4,6-octatriene closes photochemically by a conrotatory path, whereas the thermal reaction is disrotatory (Figure 30.8).</p><p>Thermal and photochemical electrocyclic reactions always take place with opposite stereochemistry, because the frontier orbitals always have different symmetries. Table 30.1 sums it up:</p><table class=\"t\"><tr><th>Electron pairs (double bonds)</th><th>Thermal</th><th>Photochemical</th></tr><tr><td>Even number</td><td>Conrotatory</td><td>Disrotatory</td></tr><tr><td>Odd number</td><td>Disrotatory</td><td>Conrotatory</td></tr></table>",
+    "plain": "<p><b>Light</b> promotes an electron: the new HOMO has the opposite end symmetry → opposite stereochemistry.</p><p><b>Table 30.1:</b> even pairs: heat con, light dis. Odd pairs: heat dis, light con.</p>"
+   },
+   "examples": {
+    "sports": "Changing from heat to light is like switching from offense to defense: the same players, opposite moves.",
+    "music": "Light transposes the piece: the same melody, but the end notes now resolve the other way.",
+    "food": "Some vitamins break down in sunlight by photochemical reactions, one reason milk is sold in opaque cartons.",
+    "gaming": "Light is the toggle switch: hit it, and every con becomes dis.",
+    "health": "UVB light, not heat, opens the ring of 7-dehydrocholesterol in skin.",
+    "racing": "Thermal and photochemical paths are two different tracks to the same finish line, run in opposite directions."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "electro"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:electro",
+      "orbitals"
+     ],
+     "title": "Practice: orbitals and electrocyclic reactions"
+    }
+   ],
+   "check": {
+    "q": "Photochemical ring closure of a conjugated triene is:",
+    "options": [
+     {
+      "t": "conrotatory",
+      "ok": true,
+      "fb": "Right. Odd pairs, excited state: Table 30.1."
+     },
+     {
+      "t": "disrotatory",
+      "ok": false,
+      "fb": "Not quite. That's the thermal reaction."
+     },
+     {
+      "t": "not possible",
+      "ok": false,
+      "fb": "Not quite. It goes; only the stereochemistry changes."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "A pericyclic reaction takes place through:",
+   "options": [
+    "a cyclic transition state in one step",
+    "a carbocation intermediate",
+    "a radical chain",
+    "two steps"
+   ],
+   "a": 0,
+   "why": "Chapter 30 introduction.",
+   "part": "p1"
+  },
+  {
+   "q": "1,3,5-Hexatriene has how many π MOs?",
+   "options": [
+    "6",
+    "3",
+    "4",
+    "12"
+   ],
+   "a": 0,
+   "why": "Section 30.1.",
+   "part": "p1"
+  },
+  {
+   "q": "The ground-state LUMO of hexatriene is:",
+   "options": [
+    "ψ₄*",
+    "ψ₃",
+    "ψ₅*",
+    "ψ₆*"
+   ],
+   "a": 0,
+   "why": "Section 30.1.",
+   "part": "p1"
+  },
+  {
+   "q": "The diene ⇌ cyclobutene equilibrium lies toward:",
+   "options": [
+    "the diene",
+    "cyclobutene",
+    "the middle",
+    "the transition state"
+   ],
+   "a": 0,
+   "why": "Ring strain.",
+   "part": "p2"
+  },
+  {
+   "q": "Ends rotating the same way is called:",
+   "options": [
+    "conrotatory",
+    "disrotatory",
+    "suprafacial",
+    "antarafacial"
+   ],
+   "a": 0,
+   "why": "Section 30.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Heating (2E,4Z,6E)-2,4,6-octatriene gives:",
+   "options": [
+    "cis-5,6-dimethyl-1,3-cyclohexadiene",
+    "trans-5,6-dimethyl-1,3-cyclohexadiene",
+    "a mixture",
+    "no reaction"
+   ],
+   "a": 0,
+   "why": "Disrotatory.",
+   "part": "p3"
+  },
+  {
+   "q": "Heating trans-3,4-dimethylcyclobutene gives:",
+   "options": [
+    "(2E,4E)-2,4-hexadiene",
+    "(2E,4Z)-2,4-hexadiene",
+    "(2Z,4Z)-2,4-hexadiene",
+    "cyclohexene"
+   ],
+   "a": 0,
+   "why": "Conrotatory, both methyls outward.",
+   "part": "p3"
+  },
+  {
+   "q": "Thermal reactions of polyenes with an odd number of electron pairs are:",
+   "options": [
+    "disrotatory",
+    "conrotatory",
+    "forbidden",
+    "photochemical"
+   ],
+   "a": 0,
+   "why": "Section 30.3.",
+   "part": "p3"
+  },
+  {
+   "q": "UV light makes (2E,4E)-2,4-hexadiene close to:",
+   "options": [
+    "cis-3,4-dimethylcyclobutene",
+    "trans-3,4-dimethylcyclobutene",
+    "1,3-cyclohexadiene",
+    "nothing"
+   ],
+   "a": 0,
+   "why": "Disrotatory.",
+   "part": "p4"
+  },
+  {
+   "q": "Why do thermal and photochemical reactions differ?",
+   "options": [
+    "the HOMO changes symmetry",
+    "light breaks σ bonds",
+    "heat adds a catalyst",
+    "light makes radicals only"
+   ],
+   "a": 0,
+   "why": "Section 30.4.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Pericyclic",
+   "body": "One step, a {{cyclic}} transition state.",
+   "say": "No intermediates."
+  },
+  {
+   "title": "π MOs",
+   "body": "More {{nodes}}, higher energy.",
+   "say": "One MO per carbon."
+  },
+  {
+   "title": "Frontier orbitals",
+   "body": "{{HOMO}} and LUMO.",
+   "say": "Fukui."
+  },
+  {
+   "title": "Electrocyclic",
+   "body": "Polyene ⇌ {{ring}}.",
+   "say": "A new σ bond between the ends."
+  },
+  {
+   "title": "Two motions",
+   "body": "Same way: {{conrotatory}}. Opposite: disrotatory.",
+   "say": "Like lobes must meet."
+  },
+  {
+   "title": "Heat",
+   "body": "Even pairs con, {{odd}} pairs dis.",
+   "say": "Ground-state HOMO."
+  },
+  {
+   "title": "Light",
+   "body": "Everything {{reverses}}.",
+   "say": "Excited-state HOMO."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why do we only look at the end lobes?"
+  },
+  {
+   "who": "T",
+   "text": "Because the ends are where the new σ bond forms. The inner lobes just rearrange into π bonds; the question is whether the two end lobes can overlap with matching signs."
+  },
+  {
+   "who": "S",
+   "text": "And the HOMO decides it?"
+  },
+  {
+   "who": "T",
+   "text": "Yes. Its electrons are the most loosely held, so they're the ones that move. In butadiene's HOMO, ψ₂, the end lobes on the top face have opposite signs, so the ends have to twist the same way, conrotatory, to bring like lobes together."
+  },
+  {
+   "who": "S",
+   "text": "And a triene is different?"
+  },
+  {
+   "who": "T",
+   "text": "Its HOMO, ψ₃, has matching end lobes on the same face, so the ends turn opposite ways: disrotatory. Each extra double bond flips the pattern, which is the odd-even rule."
+  },
+  {
+   "who": "S",
+   "text": "What does light do?"
+  },
+  {
+   "who": "T",
+   "text": "It lifts an electron into the next orbital up, which becomes the new HOMO, with the opposite end symmetry. So the photochemical reaction always goes the other way from the thermal one."
+  }
+ ],
+ "mindmap": {
+  "label": "Orbitals & electrocyclic",
+  "part": "p1",
+  "children": [
+   {
+    "label": "π MOs",
+    "part": "p1",
+    "children": [
+     {
+      "label": "nodes",
+      "part": "p1"
+     },
+     {
+      "label": "HOMO / LUMO",
+      "part": "p1"
+     },
+     {
+      "label": "symmetry-allowed",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Electrocyclic",
+    "part": "p2",
+    "children": [
+     {
+      "label": "conrotatory",
+      "part": "p2"
+     },
+     {
+      "label": "disrotatory",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Thermal",
+    "part": "p3",
+    "children": [
+     {
+      "label": "even: con",
+      "part": "p3"
+     },
+     {
+      "label": "odd: dis",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Photochemical",
+    "part": "p4",
+    "children": [
+     {
+      "label": "reverses",
+      "part": "p4"
+     },
+     {
+      "label": "Table 30.1",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

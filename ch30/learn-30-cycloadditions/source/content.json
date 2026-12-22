@@ -1,0 +1,366 @@
+{
+ "title": "Cycloaddition Reactions",
+ "section": "30.5–30.6",
+ "chapter": "Chapter 30",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/30-5-cycloaddition-reactions",
+ "figureUrl": "../pericyclic/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Cycloadditions",
+   "title": "Cycloaddition reactions: suprafacial and antarafacial",
+   "text": {
+    "book": "<p>A <b>cycloaddition reaction</b> is one in which two unsaturated molecules add to one another to give a cyclic product. Like electrocyclic reactions, cycloadditions are governed by orbital symmetry: symmetry-allowed processes often go readily, symmetry-disallowed ones with difficulty if at all, and then only by nonconcerted pathways.</p><p>The Diels–Alder reaction (Sections 14.4 and 14.5) is a pericyclic reaction between a diene (four π electrons) and a dienophile (two π electrons) that gives a cyclohexene. Many thousands are known; they often go at or slightly above room temperature and are stereospecific with respect to substituents. Butadiene and diethyl maleate (cis) give only the cis-disubstituted cyclohexene, and butadiene and diethyl fumarate (trans) only the trans product. In contrast, the [2 + 2]-π-electron cycloaddition of two alkenes does not occur thermally; it takes place only on irradiation, giving cyclobutanes.</p><p>For a successful cycloaddition, the terminal π lobes of the two reactants must have the right symmetry for bonding, which can happen in two ways (Figure 30.9). A <b>suprafacial</b> cycloaddition joins lobes on the same face of one reactant with lobes on the same face of the other. An <b>antarafacial</b> cycloaddition joins lobes on the same face of one reactant with lobes on <i>opposite</i> faces of the other, which needs a twist in one π system. Both are symmetry-allowed, but the twist makes antarafacial reactions hard, so suprafacial cycloadditions are much more common for small π systems.</p>",
+    "plain": "<p><b>Cycloaddition:</b> two π systems → a ring.</p><p><b>[4 + 2] Diels–Alder:</b> easy, thermal, stereospecific (cis → cis, trans → trans).</p><p><b>[2 + 2] two alkenes:</b> no reaction on heating; only with light.</p><p><b>Suprafacial:</b> same face on both partners. <b>Antarafacial:</b> opposite faces on one partner, which needs a twist, so it's rare.</p>"
+   },
+   "examples": {
+    "sports": "Suprafacial is a two-handed catch from the same side; antarafacial is catching behind your back with one hand.",
+    "music": "A Diels–Alder is a duet in which the partners harmonize easily; the thermal [2 + 2] is a pair that can't find a common key.",
+    "food": "A cis dienophile gives only a cis product, as reliably as a recipe that always turns out the same way.",
+    "gaming": "Two alkenes refuse to combine until you power up with light.",
+    "health": "UV light can join two neighboring thymine bases in DNA into a cyclobutane, a [2 + 2] photoreaction that damages DNA.",
+    "racing": "An antarafacial approach is like taking a corner with a twisted chassis: possible on paper, too strained in practice."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "cyclo"
+    }
+   ],
+   "check": {
+    "q": "Why don't two alkenes give a cyclobutane on heating?",
+    "options": [
+     {
+      "t": "a thermal [2 + 2] would have to be antarafacial, which is too strained",
+      "ok": true,
+      "fb": "Right. Section 30.6."
+     },
+     {
+      "t": "cyclobutanes are unstable at any temperature",
+      "ok": false,
+      "fb": "Not quite. They form fine with light."
+     },
+     {
+      "t": "alkenes have no π electrons",
+      "ok": false,
+      "fb": "Not quite. Each has two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "HOMO + LUMO",
+   "title": "Stereochemistry of cycloadditions",
+   "text": {
+    "book": "<p>Frontier orbital theory says a cycloaddition takes place when the HOMO of one reactant bonds with the LUMO of the other: one reactant donates its most loosely held electrons, the other accepts them into its vacant orbital. For a [4 + 2] Diels–Alder reaction, take the diene LUMO and the alkene HOMO (either choice works): their terminal lobes can bond with suprafacial geometry, so the reaction goes readily on heating (Figure 30.10). As with electrocyclic reactions, only the terminal lobes need be considered.</p><p>For a [2 + 2] cycloaddition, the ground-state HOMO of one alkene and the LUMO of the other could bond only by an antarafacial pathway, and that geometry is too strained, so concerted thermal [2 + 2] cycloadditions aren't observed (Figure 30.11a). Irradiation, however, excites an electron from ψ<sub>1</sub> to ψ<sub>2</sub>*, which becomes the excited-state HOMO, and it can bond with the other alkene's LUMO suprafacially (Figure 30.11b). Photochemical [2 + 2] cycloadditions go smoothly, especially with α,β-unsaturated carbonyl compounds, and are among the best ways to make cyclobutane rings; 2-cyclohexenone and 2-methylpropene give a fused cyclobutane in 40% yield.</p><p>Thermal and photochemical cycloadditions always take place with opposite stereochemistry. By electron pairs: the thermal Diels–Alder has three (odd), suprafacial; the thermal [2 + 2] has two (even), antarafacial; light reverses both (Table 30.2).</p><table class=\"t\"><tr><th>Electron pairs (double bonds)</th><th>Thermal</th><th>Photochemical</th></tr><tr><td>Even number</td><td>Antarafacial</td><td>Suprafacial</td></tr><tr><td>Odd number</td><td>Suprafacial</td><td>Antarafacial</td></tr></table>",
+    "plain": "<p><b>HOMO of one + LUMO of the other.</b> Only the end lobes matter.</p><p><b>[4 + 2]</b> (3 pairs): suprafacial, thermal ✓.</p><p><b>[2 + 2]</b> (2 pairs): thermal needs antarafacial ✗; light → suprafacial ✓ (great for cyclobutanes).</p><p><b>Table 30.2:</b> even: heat antara, light supra. Odd: heat supra, light antara.</p>"
+   },
+   "examples": {
+    "sports": "A good pass needs a thrower (HOMO) and an open receiver (LUMO), lined up the right way.",
+    "music": "The HOMO plays, the LUMO listens: the reaction works only if they are in phase at both ends.",
+    "food": "Beer in clear bottles turns “skunky” in sunlight: light drives reactions that heat alone can't, just as it does for the [2 + 2].",
+    "gaming": "Light swaps your HOMO card for a better one, and suddenly the [2 + 2] move is legal.",
+    "health": "Sunscreens absorb UVB that would otherwise drive [2 + 2] reactions between DNA bases in your skin.",
+    "racing": "Three pairs: take the corner on the inside line (suprafacial). Two pairs: only possible after the light turns green."
+   },
+   "visual": [
+    {
+     "type": "rx",
+     "id": "cyclo"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "rx:cyclo",
+      "cyclo"
+     ],
+     "title": "Practice: cycloadditions"
+    }
+   ],
+   "check": {
+    "q": "A photochemical [4 + 2] cycloaddition would have to be:",
+    "options": [
+     {
+      "t": "antarafacial",
+      "ok": true,
+      "fb": "Right. Three pairs, excited state: Table 30.2."
+     },
+     {
+      "t": "suprafacial",
+      "ok": false,
+      "fb": "Not quite. That's the thermal Diels–Alder."
+     },
+     {
+      "t": "conrotatory",
+      "ok": false,
+      "fb": "Not quite. That term is for electrocyclic reactions."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "A Diels–Alder reaction combines:",
+   "options": [
+    "a diene and a dienophile",
+    "two alkenes",
+    "two dienes only",
+    "an alkene and an alcohol"
+   ],
+   "a": 0,
+   "why": "Section 30.5.",
+   "part": "p1"
+  },
+  {
+   "q": "Butadiene + diethyl fumarate gives:",
+   "options": [
+    "only the trans diester",
+    "only the cis diester",
+    "both",
+    "no reaction"
+   ],
+   "a": 0,
+   "why": "Stereospecific.",
+   "part": "p1"
+  },
+  {
+   "q": "Two alkenes react to give a cyclobutane only:",
+   "options": [
+    "with light",
+    "with heat",
+    "with acid",
+    "never"
+   ],
+   "a": 0,
+   "why": "Section 30.5.",
+   "part": "p1"
+  },
+  {
+   "q": "Antarafacial bonding requires:",
+   "options": [
+    "a twist in one π system",
+    "two twists",
+    "a metal catalyst",
+    "a radical"
+   ],
+   "a": 0,
+   "why": "Section 30.5.",
+   "part": "p1"
+  },
+  {
+   "q": "For small π systems, which is more common?",
+   "options": [
+    "suprafacial",
+    "antarafacial",
+    "they are equal",
+    "neither occurs"
+   ],
+   "a": 0,
+   "why": "Geometry.",
+   "part": "p1"
+  },
+  {
+   "q": "Frontier orbital theory pairs:",
+   "options": [
+    "the HOMO of one partner with the LUMO of the other",
+    "two HOMOs",
+    "two LUMOs",
+    "σ with σ*"
+   ],
+   "a": 0,
+   "why": "Section 30.6.",
+   "part": "p2"
+  },
+  {
+   "q": "A thermal Diels–Alder involves how many electron pairs?",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "6"
+   ],
+   "a": 0,
+   "why": "Two from the diene, one from the dienophile.",
+   "part": "p2"
+  },
+  {
+   "q": "A thermal [2 + 2] would have to be:",
+   "options": [
+    "antarafacial",
+    "suprafacial",
+    "disrotatory",
+    "photochemical"
+   ],
+   "a": 0,
+   "why": "Table 30.2.",
+   "part": "p2"
+  },
+  {
+   "q": "In a photochemical [2 + 2], the excited-state HOMO of the alkene is:",
+   "options": [
+    "ψ₂*",
+    "ψ₁",
+    "the LUMO of the other alkene",
+    "σ*"
+   ],
+   "a": 0,
+   "why": "Section 30.6.",
+   "part": "p2"
+  },
+  {
+   "q": "2-Cyclohexenone + 2-methylpropene + light gives:",
+   "options": [
+    "a fused cyclobutane",
+    "a cyclohexene",
+    "an alcohol",
+    "no reaction"
+   ],
+   "a": 0,
+   "why": "40% yield.",
+   "part": "p2"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Cycloaddition",
+   "body": "Two π systems → a {{ring}}.",
+   "say": "Orbital symmetry decides."
+  },
+  {
+   "title": "Diels–Alder",
+   "body": "[4 + 2], {{thermal}}, stereospecific.",
+   "say": "Cis stays cis."
+  },
+  {
+   "title": "[2 + 2]",
+   "body": "Only with {{light}}.",
+   "say": "Cyclobutanes."
+  },
+  {
+   "title": "Faces",
+   "body": "{{Suprafacial}}: same face on both.",
+   "say": "Antarafacial needs a twist."
+  },
+  {
+   "title": "Frontier rule",
+   "body": "{{HOMO}} of one + LUMO of the other.",
+   "say": "End lobes only."
+  },
+  {
+   "title": "Table 30.2",
+   "body": "Odd pairs, heat: {{supra}}.",
+   "say": "Light reverses it."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is the Diels–Alder so easy but two alkenes won't react?"
+  },
+  {
+   "who": "T",
+   "text": "Check the end lobes. The diene's LUMO and the alkene's HOMO match on the same face at both ends, so they bond suprafacially. For two alkenes, one HOMO and one LUMO match only if one partner bonds from opposite faces, antarafacially, and a two-carbon π bond can't twist that far."
+  },
+  {
+   "who": "S",
+   "text": "So light fixes it?"
+  },
+  {
+   "who": "T",
+   "text": "Light puts an electron into ψ₂*, which becomes the HOMO. Its lobes match the other alkene's LUMO on the same face, so the suprafacial path opens. That's why cyclobutanes are made photochemically."
+  },
+  {
+   "who": "S",
+   "text": "Does it matter which partner gives the HOMO?"
+  },
+  {
+   "who": "T",
+   "text": "Not for predicting the stereochemistry. In a Diels–Alder, diene HOMO with dienophile LUMO or the other way round gives the same answer."
+  }
+ ],
+ "mindmap": {
+  "label": "Cycloadditions",
+  "part": "p1",
+  "children": [
+   {
+    "label": "[4 + 2]",
+    "part": "p1",
+    "children": [
+     {
+      "label": "Diels–Alder",
+      "part": "p1"
+     },
+     {
+      "label": "stereospecific",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Faces",
+    "part": "p1",
+    "children": [
+     {
+      "label": "suprafacial",
+      "part": "p1"
+     },
+     {
+      "label": "antarafacial",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Frontier",
+    "part": "p2",
+    "children": [
+     {
+      "label": "HOMO + LUMO",
+      "part": "p2"
+     },
+     {
+      "label": "[2 + 2] with light",
+      "part": "p2"
+     },
+     {
+      "label": "Table 30.2",
+      "part": "p2"
+     }
+    ]
+   }
+  ]
+ }
+}

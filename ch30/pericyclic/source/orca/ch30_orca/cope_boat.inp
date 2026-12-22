@@ -1,0 +1,44 @@
+# Chapter 30, Cope transition-state guess (boat): B3LYP-D3(BJ)/6-31G* OptTS + Freq, def2-TZVP single point, then IRC (start: constrained GFN2-xTB guess)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF OptTS Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom
+  Calc_Hess true
+  Recalc_Hess 5
+  MaxIter 200
+end
+* xyz 0 1
+  C     -1.204907     0.047251     0.999749
+  C     -0.000000     0.636565     1.374349
+  C      1.204907     0.047251     0.999751
+  H     -2.120783     0.566381     1.241574
+  H     -1.277367    -1.025983     1.093489
+  H      0.000000     1.708129     1.539072
+  H      2.120783     0.566381     1.241571
+  H      1.277367    -1.025983     1.093491
+  C     -1.204909     0.047253    -0.999746
+  C     -0.000000     0.636567    -1.374358
+  C      1.204909     0.047253    -0.999748
+  H     -2.120784     0.566384    -1.241573
+  H     -1.277370    -1.025981    -1.093487
+  H     -0.000000     1.708130    -1.539075
+  H      2.120784     0.566384    -1.241570
+  H      1.277370    -1.025981    -1.093489
+*
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 cope_boat.xyz
+
+$new_job
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF IRC
+%pal nprocs 8 end
+%maxcore 4000
+%irc
+  MaxIter 80
+  InitHess read
+  Hess_Filename "cope_boat.hess"
+end
+* xyzfile 0 1 cope_boat.xyz
