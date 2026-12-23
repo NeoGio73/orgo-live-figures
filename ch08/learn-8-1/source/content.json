@@ -240,6 +240,11 @@
      "id": "hb"
     },
     {
+     "type": "figure",
+     "view": "hbts",
+     "caption": "Computed: the two possible transition states for BH₃ adding to propene, and which is lower."
+    },
+    {
      "type": "drill",
      "kinds": [
       "add1"

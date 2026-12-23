@@ -101,23 +101,42 @@ if A and Mk and BH3 and PR and A["n_imag"] == 1 and Mk["n_imag"] == 1:
     def bar(lab, v, col, t): return (lab, v, col, t)
     svg = hbars([bar("B to CH₂: ΔE‡", ia["dE"], TEAL, f"{m(ia['dE'], 1)} kJ/mol"), bar("B to CH: ΔE‡", im["dE"], ORANGE, f"{m(im['dE'], 1)} kJ/mol"),
                  bar("B to CH₂: ΔH‡", ia["dH"], TEAL, f"{m(ia['dH'], 1)} kJ/mol"), bar("B to CH: ΔH‡", im["dH"], ORANGE, f"{m(im['dH'], 1)} kJ/mol")],
-                "energy of the transition state above BH₃ + propene, kJ/mol", (min(0, np.floor(min(ia["dE"], im["dE"], ia["dH"], im["dH"]) / 10) * 10 - 10), np.ceil(max(ia["dE"], im["dE"], ia["dH"], im["dH"], 0) / 10) * 10 + 20), L=170, xstep=10)
+                "energy of the transition state relative to BH₃ + propene, kJ/mol", (min(0, np.floor(min(ia["dE"], im["dE"], ia["dH"], im["dH"]) / 10) * 10 - 10), np.ceil(max(ia["dE"], im["dE"], ia["dH"], im["dH"], 0) / 10) * 10 + 20), L=170, xstep=10)
     gap = im["dE"] - ia["dE"]
     ratio = np.exp((im["dH"] - ia["dH"]) / (R_kJ * T0))
-    txt = (f"Section 8.5, computed: the two ways BH₃ can add to propene, each through a single four-centre transition state where the C–B and C–H bonds form together on the same face. "
-           f"With boron going to the CH₂ end (the observed, non-Markovnikov direction) the transition state lies {m(ia['dE'], 1)} kJ/mol from the separated molecules; with boron going to the CH carbon, {m(im['dE'], 1)} kJ/mol. "
-           f"The observed path is lower by {m(gap, 1)} kJ/mol, about a {ratio:.0f} : 1 preference at 25 °C if nothing else intervened (in enthalpy terms). "
-           + ("Both energies are below the separated molecules: BH₃ first binds to the π bond in a weak complex, and the transition state is reached from there, so these numbers say which path is preferred rather than how slow the reaction is. " if max(ia["dE"], im["dE"]) < 0 else "")
-           + f"In the preferred transition state the boron is {ia['bc']:.0f} pm from the CH₂ carbon and the transferring hydrogen {ia['ch']:.0f} pm from the other carbon (still {ia['bh']:.0f} pm from boron). "
-           f"The charges show the textbook's second reason: the carbon receiving the hydrogen carries {sgn(ia['q_co'])} (with its own hydrogens and methyl) when it is the CH carbon, against {sgn(im['q_co'])} when it is the CH₂ carbon. "
-           "The transition state has some carbocation character at the carbon not bonded to boron, and a more substituted carbon carries that positive charge better, which helps the boron-to-CH₂ path along with steric crowding. "
-           f"Each transition state has exactly one imaginary vibration ({ia['imag']:.0f}i and {im['imag']:.0f}i cm⁻¹), the bonds forming.")
+    sa = A.get("scan") or []; sm = Mk.get("scan") or []
+    def bar_scan(sc):
+        es = [e for _, e in sc]; j = int(np.argmin(es[:4])); return (max(es[j + 1:]) - es[j]) * HART if len(es) > j + 1 else None
+    ba, bm = bar_scan(sa), bar_scan(sm)
+    txt = (f"Section 8.5, computed: the two ways BH₃ can add to propene, each through a single four-centre transition state in which the C–B and C–H bonds form together on the same face. "
+           f"With boron going to the CH₂ end (the observed, non-Markovnikov direction) the transition state lies {m(-ia['dE'], 1)} kJ/mol below the separated molecules; with boron going to the CH carbon, {m(-im['dE'], 1)} kJ/mol below. "
+           f"The observed path is lower by {m(gap, 1)} kJ/mol ({m(im['dH'] - ia['dH'], 1)} kJ/mol in enthalpy), so it is strongly preferred. "
+           "Both transition states lie below the separated molecules because BH₃, with its empty orbital, first binds to the π electrons in a complex; the reaction then runs downhill from there. "
+           + (f"The second chart follows each path in a constrained scan: from its π complex the boron-to-CH₂ path climbs less than {max(1, round(ba)):.0f} kJ/mol before running down to the product, the boron-to-CH path about {bm:.0f} kJ/mol. " if ba is not None and bm is not None else "")
+           + f"In the preferred transition state the boron is {ia['bc']:.0f} pm from the CH₂ carbon and the moving hydrogen {ia['ch']:.0f} pm from the other carbon, still {ia['bh']:.0f} pm from boron: both bonds forming at once, on one face, which is why the addition is syn. "
+           f"The partial charges on the carbon receiving the hydrogen hardly differ between the two paths ({sgn(ia['q_co'])} and {sgn(im['q_co'])}), so in this small molecule the preference is not a matter of one carbon holding more positive charge; "
+           "it fits the book's explanation, that the bulky BH₂ group bonds more easily to the less crowded carbon. "
+           f"Each transition state has exactly one imaginary vibration ({ia['imag']:.0f}i and {im['imag']:.0f}i cm⁻¹), the motion of the bonds forming. "
+           "These are gas-phase numbers for free BH₃; in the lab, BH₃ comes from its THF complex, so the real reaction runs much less steeply downhill than these numbers suggest.")
     rows = [["B to CH₂ (non-Markovnikov)", m(ia["dE"], 1), m(ia["dH"], 1), f"{ia['bc']:.0f}", f"{ia['ch']:.0f}", sgn(ia["q_co"]), f"{ia['imag']:.0f}i"],
             ["B to CH (Markovnikov)", m(im["dE"], 1), m(im["dH"], 1), f"{im['bc']:.0f}", f"{im['ch']:.0f}", sgn(im["q_co"]), f"{im['imag']:.0f}i"]]
+    variants = [{"label": "Transition-state energies", "svg": svg}]
+    eb = lambda d: d.get("e_b3lyp", d.get("e_b3lyp_631gs"))
+    e0b = eb(BH3) + eb(PR)
+    ser = []
+    for t, col, lab in ((A, TEAL, "boron to CH₂"), (Mk, ORANGE, "boron to CH")):
+        sc = t.get("scan") or []
+        if len(sc) > 2:
+            xs = [d * 100 for d, _ in sc]; ys = [(e - e0b) * HART for _, e in sc]
+            ser.append({"xs": xs, "ys": ys, "color": col, "label": f"{lab}: constrained scan (B3LYP-D3)", "dots": list(zip(xs, ys))})
+    if ser:
+        lo = min(min(c["ys"]) for c in ser); hi = max(max(c["ys"]) for c in ser)
+        variants.append({"label": "The path, step by step", "svg": curves(ser, "C···H distance as the hydrogen moves from boron to carbon, pm (right to left)", "energy relative to BH₃ + propene, kJ/mol",
+                                                                          (120, 260), (np.floor(lo / 10) * 10 - 10, np.ceil(hi / 10) * 10 + 20), xstep=20, ystep=10)})
     views.append({"id": "hbts", "kind": "plot", "tab": "Section 8.5", "sub": "hydroboration", "title": "Hydroboration's two transition states", "text": txt,
-                  "variants": [{"label": "Transition-state energies", "svg": svg}],
+                  "variants": variants,
                   "table": {"caption": "Relative to BH₃ + propene. Transition states located with geomeTRIC at B3LYP-D3(BJ)/6-31G* from a numerical starting Hessian; analytic frequencies (one imaginary each); ωB97M-V/def2-TZVP energies; ΔH at 298 K. Distances in pm; charge on the carbon receiving H (with its substituents), intrinsic atomic orbitals.",
-                            "head": ["Path", "ΔE‡, kJ/mol", "ΔH‡, kJ/mol", "B–C, pm", "C···H, pm", "Charge on C receiving H", "Imaginary frequency"], "rows": rows}})
+                            "head": ["Path", "ΔE‡, kJ/mol", "ΔH‡, kJ/mol", "B–C, pm", "C···H, pm", "Charge on C receiving H (with its H atoms)", "Imaginary frequency"], "rows": rows}})
 
 # ---------------------------------------------------------------- addition energies
 AD = [("H₂ → ethane", [("ethylene", 1), ("H2", 1)], [("ethane", 1)]),
