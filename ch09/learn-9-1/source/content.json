@@ -1,0 +1,467 @@
+{
+ "title": "Alkynes: Names, Preparation, Additions and Hydration",
+ "section": "9.1–9.4",
+ "chapter": "Chapter 9",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/9-1-naming-alkynes",
+ "figureUrl": "../alkynes/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Alkynes",
+   "title": "Alkynes, and naming them",
+   "text": {
+    "book": "<p>Alkynes are less common than alkenes in the lab and in living organisms, so this chapter covers them briefly; its real purpose is to use alkyne chemistry to start looking at the strategies of <i>organic synthesis</i>, the construction of complex molecules in the lab, without which many medicines would not exist. An <b>alkyne</b> is a hydrocarbon with a carbon–carbon triple bond. Acetylene, H–C≡C–H, was once a major industrial starting material for acetaldehyde, acetic acid and vinyl chloride, but routes from ethylene are now more efficient. It is still used to make acrylic polymers such as Plexiglas and Lucite, and is best known as the fuel of oxy–acetylene welding torches. Research also continues on <i>polyynes</i>, linear chains of alternating single and triple bonds: polyynes with up to eight triple bonds are thought to exist in interstellar space, evidence has been presented for <i>carbyne</i>, an allotrope of indefinitely long such chains, and their electronic properties are being explored for nanotechnology.</p><p>Alkynes are named by the general hydrocarbon rules with the suffix <i>-yne</i>, giving the position of the triple bond by the number of its first carbon, and numbering from the end nearer the triple bond. Compounds with more than one triple bond are diynes, triynes and so on; compounds with both double and triple bonds are <i>enynes</i> (not ynenes). An enyne chain is numbered from the end nearer the first multiple bond of either kind; when there is a choice, double bonds get lower numbers than triple bonds. Alkynyl groups are named like alkyl and alkenyl groups.</p>",
+    "plain": "<p><b>Alkyne:</b> C≡C. Suffix -yne; number from the end nearer the triple bond.</p><p><b>Enynes:</b> number from the end nearer either multiple bond; on a tie, the double bond gets the lower number.</p>"
+   },
+   "examples": {
+    "sports": "The triple bond is the team captain in naming: numbering starts on its side.",
+    "music": "A polyyne is a riff of alternating single and triple notes, played thousands of times.",
+    "food": "Some plants make polyyne compounds; falcarinol in carrots is one.",
+    "gaming": "Enyne naming has a tiebreaker rule, like a sudden-death round: the double bond wins.",
+    "health": "Several antifungal and anticancer natural products contain triple bonds.",
+    "racing": "Oxy–acetylene torches weld and cut the steel in car frames."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "intro"
+    },
+    {
+     "type": "steps",
+     "id": "name"
+    },
+    {
+     "type": "names",
+     "id": "alkynes"
+    }
+   ],
+   "check": {
+    "q": "CH₂=CHCH₂CH₂C≡CH is named:",
+    "options": [
+     {
+      "t": "1-hexen-5-yne",
+      "ok": true,
+      "fb": "Right. A tie, so the double bond gets the lower number."
+     },
+     {
+      "t": "5-hexen-1-yne",
+      "ok": false,
+      "fb": "Not quite. On a tie, the double bond wins."
+     },
+     {
+      "t": "1-hexyn-5-ene",
+      "ok": false,
+      "fb": "Not quite. The ending is -yne."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Preparation",
+   "title": "Preparing alkynes: elimination reactions of dihalides",
+   "text": {
+    "book": "<p>Alkynes can be made by eliminating HX from alkyl halides, much as alkenes are. A 1,2-dihaloalkane, a <i>vicinal</i> dihalide, treated with an excess of a strong base such as KOH or NaNH<sub>2</sub>, undergoes a twofold elimination of HX to give an alkyne. The mechanisms come in Chapter 11.</p><p>Vicinal dihalides are easy to make by adding Br<sub>2</sub> or Cl<sub>2</sub> to alkenes, so halogenation followed by double dehydrohalogenation takes an alkene to an alkyne: diphenylethylene with Br<sub>2</sub> and then base gives diphenylacetylene. The twofold elimination passes through a <i>vinylic</i> halide (a halogen on a double-bond carbon), and vinylic halides themselves give alkynes with strong base.</p>",
+    "plain": "<p><b>Make an alkyne:</b> vicinal dihalide + 2 equivalents of strong base (KOH, NaNH₂) → lose 2 HX.</p><p>Alkene → (Br₂) → dihalide → (base) → alkyne.</p>"
+   },
+   "examples": {
+    "sports": "Two eliminations in a row: two players sent off, and the formation tightens into a triple.",
+    "music": "Remove two notes in a row and two chords collapse into one power chord.",
+    "food": "Most lab alkynes come from acetylene or this kind of double elimination, not from food.",
+    "gaming": "A two-stage combo: halogenate, then eliminate twice.",
+    "health": "Some contraceptive steroids, such as ethinylestradiol, carry an alkyne made from acetylide.",
+    "racing": "Like a double downshift: two steps to the same lower gear."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "prep"
+    }
+   ],
+   "check": {
+    "q": "A vicinal dihalide is:",
+    "options": [
+     {
+      "t": "a 1,2-dihalide",
+      "ok": true,
+      "fb": "Right. Halogens on adjacent carbons."
+     },
+     {
+      "t": "a 1,1-dihalide",
+      "ok": false,
+      "fb": "Not quite. That's geminal."
+     },
+     {
+      "t": "a vinylic halide",
+      "ok": false,
+      "fb": "Not quite. That's a halogen on a C=C carbon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "HX and X₂",
+   "title": "Reactions of alkynes: addition of HX and X₂",
+   "text": {
+    "book": "<p>A triple bond comes from two <i>sp</i>-hybridized carbons: one <i>sp</i>–<i>sp</i> σ bond and two <i>p</i>–<i>p</i> π bonds, with the remaining <i>sp</i> orbitals bonding to other atoms at 180°. Acetylene is linear, with H–C≡C angles of 180°; the C≡C bond is 120 pm long and about 965 kJ/mol (231 kcal/mol) strong, the shortest and strongest known carbon–carbon bond. The electrostatic potential map shows the π bonds as a negative belt around the molecule.</p><p>Electrophiles generally add to alkynes as they do to alkenes. One equivalent of HX can often be added, but excess HX gives a dihalide: 1-hexyne and two equivalents of HBr give 2,2-dibromohexane. The regiochemistry follows Markovnikov's rule, halogen to the more substituted side and hydrogen to the less, and H and X usually, though not always, add trans. Bromine and chlorine also add, again with trans stereochemistry.</p><p>The mechanism is similar but not identical to alkene addition. If HBr added to an alkyne by the alkene mechanism, it would form a <i>vinylic carbocation</i>, whose cationic carbon is <i>sp</i>-hybridized with a vacant <i>p</i> orbital perpendicular to the π bond and only one R group attached rather than two. Vinylic cations form less readily than alkyl cations: a secondary vinylic cation forms about as readily as a primary alkyl cation, and a primary vinylic cation forms so poorly that there is no clear evidence it exists. Many alkyne additions therefore follow more complex pathways.</p>",
+    "plain": "<p><b>C≡C:</b> sp carbons, 180°, 120 pm, 965 kJ/mol.</p><p><b>HX:</b> Markovnikov, usually trans; 2 HX → geminal dihalide. <b>X₂:</b> trans.</p><p><b>Vinylic cations</b> are hard to form, so the mechanisms are more complex.</p>"
+   },
+   "examples": {
+    "sports": "A vinylic cation is a player with only one teammate for support: it rarely gets the ball.",
+    "music": "The negative belt around acetylene is a ring of sound around a single note.",
+    "food": "Acetylene was once used to ripen fruit, like ethylene, though less effectively.",
+    "gaming": "Same attack as on alkenes, but the vinylic-cation checkpoint is much harder to reach.",
+    "health": "Oxy–acetylene torches reach over 3000 °C, which is why welders wear eye protection.",
+    "racing": "The triple bond is the strongest C–C connection there is, the roll cage of bonds."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "addx"
+    },
+    {
+     "type": "figure",
+     "view": "maps",
+     "caption": "Computed: acetylene's negative belt, and the secondary vinylic cation's charge map, as the book shows them."
+    },
+    {
+     "type": "figure",
+     "view": "vinylcat",
+     "caption": "Computed: the energy to make vinylic cations, beside Chapter 7's alkyl cations."
+    }
+   ],
+   "check": {
+    "q": "A secondary vinylic carbocation forms about as easily as:",
+    "options": [
+     {
+      "t": "a primary alkyl carbocation",
+      "ok": true,
+      "fb": "Right. Section 9.3."
+     },
+     {
+      "t": "a tertiary alkyl carbocation",
+      "ok": false,
+      "fb": "Not quite. Far harder than that."
+     },
+     {
+      "t": "a secondary alkyl carbocation",
+      "ok": false,
+      "fb": "Not quite. Harder than that."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Hydration",
+   "title": "Hydration of alkynes",
+   "text": {
+    "book": "<p>Like alkenes, alkynes can be hydrated two ways: direct addition of water catalyzed by mercury(II) gives the Markovnikov product, and hydroboration–oxidation the non-Markovnikov product. Alkynes don't react with aqueous acid alone, but hydrate readily with mercury(II) sulfate as a Lewis acid catalyst, the OH going to the more substituted carbon. The product isolated is not a vinylic alcohol, an <b>enol</b> (<i>ene</i> + <i>ol</i>), but a ketone: the enol is an intermediate that immediately rearranges by <i>keto–enol tautomerism</i>. <b>Tautomers</b> are isomers that interconvert spontaneously with a change in the position of a hydrogen; with few exceptions the equilibrium lies on the ketone side, and enols are almost never isolated (Section 22.1). The mechanism parallels oxymercuration: Hg<sup>2+</sup> adds to give a vinylic cation, water adds and a proton is lost to give a mercury-containing enol, and, unlike in oxymercuration, the acidic conditions alone replace the mercury with hydrogen; tautomerization then gives the ketone. An unsymmetrical internal alkyne gives a mixture of two ketones, so the reaction is most useful for terminal alkynes, which give only methyl ketones.</p><p>Borane adds to alkynes as it does to alkenes, and H<sub>2</sub>O<sub>2</sub> oxidizes the vinylic borane to an enol, which tautomerizes to a ketone or an aldehyde. An internal alkyne such as 3-hexyne gives a ketone. Terminal alkynes are more complex, because two boranes often add to the triple bond, so a bulky borane, bis(1,2-dimethylpropyl)borane, disiamylborane, is used instead of BH<sub>3</sub>: with a terminal alkyne such as 1-butyne it adds once, and the bulk of the dialkylborane hinders a second addition. Oxidation then gives an aldehyde. So the two methods are complementary: Hg<sup>2+</sup> and aqueous acid turn a terminal alkyne into a methyl ketone, hydroboration–oxidation into an aldehyde.</p>",
+    "plain": "<p><b>HgSO₄, H₃O⁺:</b> Markovnikov → enol → <b>methyl ketone</b>.</p><p><b>Sia₂BH, then H₂O₂:</b> non-Markovnikov → enol → <b>aldehyde</b>.</p><p>Enols tautomerize to the keto form.</p>"
+   },
+   "examples": {
+    "sports": "An enol is a player out of position who immediately runs back to the keto spot.",
+    "music": "Keto and enol are two voicings of the same chord; the keto voicing almost always wins.",
+    "food": "Many flavor ketones and aldehydes could in principle be made from alkynes this way.",
+    "gaming": "Two routes, two loot drops: Hg²⁺ gives a ketone, Sia₂BH an aldehyde.",
+    "health": "Mercury salts are toxic, which is one reason modern catalysts based on gold are studied for this reaction.",
+    "racing": "Disiamylborane is the wide car that blocks the second lane: only one can pass."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "hyd"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "alk1"
+     ],
+     "title": "Practice: naming, preparation, additions and hydration"
+    }
+   ],
+   "check": {
+    "q": "1-Octyne + Sia₂BH, then H₂O₂/OH⁻ gives:",
+    "options": [
+     {
+      "t": "octanal",
+      "ok": true,
+      "fb": "Right. Non-Markovnikov, then tautomerization."
+     },
+     {
+      "t": "2-octanone",
+      "ok": false,
+      "fb": "Not quite. That's the Hg²⁺ product."
+     },
+     {
+      "t": "1-octanol",
+      "ok": false,
+      "fb": "Not quite. The enol becomes an aldehyde, not an alcohol."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Acetylene is best known today as:",
+   "options": [
+    "the fuel of welding torches",
+    "a plant hormone",
+    "a solvent",
+    "a refrigerant"
+   ],
+   "a": 0,
+   "why": "Section 9.0.",
+   "part": "p1"
+  },
+  {
+   "q": "A compound with a double and a triple bond is an:",
+   "options": [
+    "enyne",
+    "ynene",
+    "allene",
+    "diene"
+   ],
+   "a": 0,
+   "why": "Section 9.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Polyynes with up to eight triple bonds are thought to exist in:",
+   "options": [
+    "interstellar space",
+    "carrots only",
+    "crude oil",
+    "the ozone layer"
+   ],
+   "a": 0,
+   "why": "Section 9.0.",
+   "part": "p1"
+  },
+  {
+   "q": "Alkynes are made by double elimination from:",
+   "options": [
+    "vicinal dihalides",
+    "alcohols",
+    "ethers",
+    "alkanes"
+   ],
+   "a": 0,
+   "why": "Section 9.2.",
+   "part": "p2"
+  },
+  {
+   "q": "A vinylic halide has its halogen on:",
+   "options": [
+    "a double-bond carbon",
+    "a ring",
+    "a tertiary carbon",
+    "oxygen"
+   ],
+   "a": 0,
+   "why": "Section 9.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Acetylene's carbons are:",
+   "options": [
+    "sp",
+    "sp²",
+    "sp³",
+    "unhybridized"
+   ],
+   "a": 0,
+   "why": "Section 9.3.",
+   "part": "p3"
+  },
+  {
+   "q": "The shortest, strongest C–C bond is:",
+   "options": [
+    "C≡C",
+    "C=C",
+    "C–C",
+    "C–H"
+   ],
+   "a": 0,
+   "why": "Section 9.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Alkyne hydration first gives:",
+   "options": [
+    "an enol",
+    "a ketone",
+    "an epoxide",
+    "an alcohol"
+   ],
+   "a": 0,
+   "why": "Section 9.4.",
+   "part": "p4"
+  },
+  {
+   "q": "Terminal alkynes + HgSO₄/H₃O⁺ give:",
+   "options": [
+    "methyl ketones",
+    "aldehydes",
+    "carboxylic acids",
+    "alkenes"
+   ],
+   "a": 0,
+   "why": "Section 9.4.",
+   "part": "p4"
+  },
+  {
+   "q": "Disiamylborane is used because it:",
+   "options": [
+    "adds only once",
+    "is Markovnikov",
+    "is cheap",
+    "adds anti"
+   ],
+   "a": 0,
+   "why": "Section 9.4.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Alkynes",
+   "body": "C≡C, suffix {{-yne}}.",
+   "say": "Enynes: the double bond wins ties."
+  },
+  {
+   "title": "Making them",
+   "body": "Twofold {{elimination}}.",
+   "say": "Vicinal dihalide + strong base."
+  },
+  {
+   "title": "The bond",
+   "body": "120 pm, {{965}} kJ/mol.",
+   "say": "Linear, sp."
+  },
+  {
+   "title": "HX and X₂",
+   "body": "Markovnikov, usually {{trans}}.",
+   "say": "Vinylic cations are hard to form."
+  },
+  {
+   "title": "Hydration",
+   "body": "Enol → {{ketone}}.",
+   "say": "Keto–enol tautomerism."
+  },
+  {
+   "title": "Two routes",
+   "body": "Hg²⁺: methyl ketone. Sia₂BH: {{aldehyde}}.",
+   "say": "Complementary."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why do alkyne additions need more complicated mechanisms than alkenes?"
+  },
+  {
+   "who": "T",
+   "text": "Because the simple route would go through a vinylic cation, with only one carbon group to support the positive charge. The figure computes what that costs, next to Chapter 7's alkyl cations, and also what happens to the simplest vinylic cation when it's left alone."
+  },
+  {
+   "who": "S",
+   "text": "And the negative belt around acetylene?"
+  },
+  {
+   "who": "T",
+   "text": "Two π bonds at right angles add up to a cylinder of electrons around the C≡C axis. The computed charge map shows it as a red belt with blue hydrogens at the ends."
+  },
+  {
+   "who": "S",
+   "text": "Why don't we ever see the enol?"
+  },
+  {
+   "who": "T",
+   "text": "The keto form is much more stable, so the enol rearranges as soon as it forms. Chapter 22 comes back to how much more stable."
+  }
+ ],
+ "mindmap": {
+  "label": "Alkynes I",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Naming",
+    "part": "p1",
+    "children": [
+     {
+      "label": "-yne, enynes",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Preparation",
+    "part": "p2",
+    "children": [
+     {
+      "label": "double elimination",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "HX and X₂",
+    "part": "p3",
+    "children": [
+     {
+      "label": "vinylic cations",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Hydration",
+    "part": "p4",
+    "children": [
+     {
+      "label": "keto–enol",
+      "part": "p4"
+     },
+     {
+      "label": "Hg²⁺ vs Sia₂BH",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

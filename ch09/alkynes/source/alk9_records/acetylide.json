@@ -1,0 +1,54 @@
+{
+"key": "acetylide",
+"smiles": "C#[C-]",
+"charge": -1,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -76.72394991981861,
+"energy_water_hartree": -76.83339691961874,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+0.6248,
+0.0,
+-0.0
+]
+},
+{
+"el": "C",
+"xyz": [
+-0.6248,
+0.0,
+0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+1.7004,
+0.0,
+-0.0001
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.2497
+],
+[
+0,
+2,
+1.0756
+]
+],
+"iao_charges": [
+-0.519,
+-0.594,
+0.113
+],
+"esp_min_au": -0.2551081947729119,
+"esp_max_au": -0.11786991689785564,
+"seconds": 23
+}

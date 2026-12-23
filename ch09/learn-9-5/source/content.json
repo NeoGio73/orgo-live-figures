@@ -1,0 +1,472 @@
+{
+ "title": "Reduction, Cleavage, Acidity and Alkylation of Alkynes",
+ "section": "9.5–9.8",
+ "chapter": "Chapter 9",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/9-5-reduction-of-alkynes",
+ "figureUrl": "../alkynes/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Reduction",
+   "title": "Reduction of alkynes",
+   "text": {
+    "book": "<p>Alkynes are reduced to alkanes by H<sub>2</sub> over a metal catalyst, in two steps through an alkene; measurements show that the first step is more exothermic than the second. Palladium on carbon (Pd/C) gives complete reduction, but the less active <b>Lindlar catalyst</b>, finely divided palladium precipitated onto calcium carbonate and deactivated with lead acetate and quinoline, an aromatic amine, stops at the alkene. The addition is syn, giving a <i>cis</i> alkene. Hoffmann–La Roche uses this hydrogenation in its commercial synthesis of vitamin A; the cis isomer formed first is converted to the trans by heating.</p><p>Sodium or lithium metal in liquid ammonia is complementary, giving <i>trans</i> alkenes: 5-decyne gives <i>trans</i>-5-decene. Alkali metals dissolve in liquid ammonia at −33 °C to give a deep blue solution of metal cations and ammonia-solvated electrons. An electron adds to the triple bond to give an <i>anion radical</i>, both an anion and a radical; it is a strong base and takes H<sup>+</sup> from ammonia, giving a vinylic radical. A second electron gives a vinylic anion, which takes a second H<sup>+</sup> to give the trans alkene. The trans geometry is set in that second reduction: vinylic radicals equilibrate rapidly between cis and trans, but vinylic anions much less so, so the more stable, less hindered trans anion forms and is protonated without equilibrating.</p>",
+    "plain": "<p><b>H₂, Pd/C:</b> alkane. <b>H₂, Lindlar:</b> cis alkene. <b>Li or Na, NH₃:</b> trans alkene.</p><p>The first H₂ releases more heat than the second.</p>"
+   },
+   "examples": {
+    "sports": "Lindlar is a coach who stops the play halfway; Pd/C lets it run to the end.",
+    "music": "Cis and trans alkenes from the same alkyne: one melody, two harmonizations.",
+    "food": "Industrial vitamin A synthesis uses a Lindlar hydrogenation.",
+    "gaming": "Choose your reducing agent and you choose the stereo outcome: cis or trans.",
+    "health": "Vitamin A is made commercially by a route that includes a Lindlar reduction.",
+    "racing": "Lithium in ammonia turns blue from solvated electrons, a color you won't forget."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "red"
+    },
+    {
+     "type": "figure",
+     "view": "h2",
+     "caption": "Computed: the heat released by each of the two hydrogenation steps for acetylene, propyne and 2-butyne."
+    }
+   ],
+   "check": {
+    "q": "To make cis-5-decene from 5-decyne use:",
+    "options": [
+     {
+      "t": "H₂ with the Lindlar catalyst",
+      "ok": true,
+      "fb": "Right. Syn addition."
+     },
+     {
+      "t": "Li in NH₃",
+      "ok": false,
+      "fb": "Not quite. That gives trans."
+     },
+     {
+      "t": "H₂ with Pd/C",
+      "ok": false,
+      "fb": "Not quite. That goes to decane."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Cleavage",
+   "title": "Oxidative cleavage of alkynes",
+   "text": {
+    "book": "<p>Like alkenes, alkynes can be cleaved by powerful oxidizing agents such as ozone or KMnO<sub>4</sub>, though the reaction is of little practical value and is mentioned only for completeness. A triple bond is generally less reactive than a double bond, and yields can be low. An internal alkyne gives carboxylic acids; a terminal alkyne gives a carboxylic acid and CO<sub>2</sub>.</p>",
+    "plain": "<p><b>O₃ or KMnO₄:</b> internal alkyne → 2 carboxylic acids; terminal → acid + CO₂.</p>"
+   },
+   "examples": {
+    "sports": "Splitting the triple threat: each half leaves as a carboxylic acid.",
+    "music": "Cut at the triple bond and each half ends on a C(=O)OH cadence.",
+    "food": "Carboxylic acids such as acetic acid give vinegar its sour taste.",
+    "gaming": "A rarely used move: low yield, but good to know it exists.",
+    "health": "Ozone is a strong oxidant, which is why it irritates the lungs.",
+    "racing": "Ozone cracks rubber parts over time by oxidative cleavage."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "cleave"
+    }
+   ],
+   "check": {
+    "q": "Ozonolysis of 1-hexyne gives:",
+    "options": [
+     {
+      "t": "pentanoic acid and CO₂",
+      "ok": true,
+      "fb": "Right. A terminal alkyne."
+     },
+     {
+      "t": "two acids",
+      "ok": false,
+      "fb": "Not quite. The terminal carbon becomes CO₂."
+     },
+     {
+      "t": "hexanal",
+      "ok": false,
+      "fb": "Not quite. Cleavage breaks the chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Acidity",
+   "title": "Alkyne acidity: formation of acetylide anions",
+   "text": {
+    "book": "<p>The most striking difference between alkenes and alkynes is that terminal alkynes are relatively acidic. A strong base such as sodium amide, Na<sup>+</sup> <sup>−</sup>NH<sub>2</sub>, removes the terminal hydrogen to give an <b>acetylide anion</b>. Any compound with a hydrogen can act as a Brønsted–Lowry acid under the right circumstances, and measured dissociation constants give an acidity order (lower p<i>K</i><sub>a</sub>, stronger acid). Methane (p<i>K</i><sub>a</sub> ≈ 60) and ethylene (p<i>K</i><sub>a</sub> = 44) are very weak acids that don't react with any common base, but acetylene (p<i>K</i><sub>a</sub> = 25) can be deprotonated by the conjugate base of any acid with a p<i>K</i><sub>a</sub> above 25. Amide ion, the conjugate base of ammonia (p<i>K</i><sub>a</sub> = 35), is often used.</p><p>Why are acetylide anions more stable than vinylic or alkyl anions? The simplest explanation is hybridization. An acetylide carbon is <i>sp</i>-hybridized, so its negative charge sits in an orbital with 50% <i>s</i> character; a vinylic carbon (<i>sp</i><sup>2</sup>) has 33% and an alkyl carbon (<i>sp</i><sup>3</sup>) 25%. <i>s</i> orbitals are nearer the nucleus and lower in energy than <i>p</i> orbitals, so the more <i>s</i> character, the more the negative charge is stabilized, and the more acidic the hydrocarbon. Electrostatic potential maps show the effect: placing the charge closer to the nucleus makes the carbon look less negative.</p>",
+    "plain": "<p><b>pKa:</b> acetylene 25, NH₃ 35, ethylene 44, methane 60.</p><p><b>NaNH₂</b> deprotonates terminal alkynes. More s character, more stable anion.</p>"
+   },
+   "examples": {
+    "sports": "The s character is how close the defender stays to the goal: closer means safer.",
+    "music": "Holding the note close to the root (more s) keeps it stable.",
+    "food": "No food alkyne is acidic enough to taste sour; pKa 25 is far weaker than vinegar's 4.8.",
+    "gaming": "50% s character is a defense buff; sp³ carbanions are glass cannons.",
+    "health": "Ethinylestradiol is made by adding an acetylide to a steroid ketone.",
+    "racing": "Each 10 pKa units is a factor of 10 billion in acidity: a huge gap between pole and the back of the grid."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "acid"
+    },
+    {
+     "type": "bars",
+     "id": "pka"
+    },
+    {
+     "type": "figure",
+     "view": "acidity",
+     "caption": "Computed: the energy to pull H⁺ off methane, ethylene, ammonia and acetylene in the gas phase, in the same order as Table 9.1."
+    },
+    {
+     "type": "figure",
+     "view": "anions",
+     "caption": "Computed: the alkyl, vinylic and acetylide anions on one color scale, as in the book."
+    }
+   ],
+   "check": {
+    "q": "NaNH₂ can deprotonate acetylene but not ethylene because:",
+    "options": [
+     {
+      "t": "ammonia's pKa (35) lies between them",
+      "ok": true,
+      "fb": "Right. A base deprotonates acids stronger than its conjugate acid."
+     },
+     {
+      "t": "ethylene has no hydrogens",
+      "ok": false,
+      "fb": "Not quite. It has four."
+     },
+     {
+      "t": "amide is a weak base",
+      "ok": false,
+      "fb": "Not quite. It's very strong."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Alkylation",
+   "title": "Alkylation of acetylide anions",
+   "text": {
+    "book": "<p>The negative charge and lone pair make an acetylide anion strongly nucleophilic, so it reacts with electrophiles such as alkyl halides, replacing the halide to give a new alkyne. The details come in Chapter 11, but the picture is simple: the acetylide uses its electron pair to bond to the positively polarized carbon of bromomethane, and Br<sup>−</sup> leaves with the electron pair of the former C–Br bond, giving propyne. This is an <b>alkylation</b>, because a new alkyl group becomes attached to the alkyne.</p><p>It works for any terminal alkyne: 1-hexyne gives 5-decyne with NaNH<sub>2</sub> and then 1-bromobutane. Acetylene can be alkylated to a terminal alkyne, and a terminal alkyne to an internal one, which makes acetylide alkylation a good, general method. The one limit is the alkyl halide: only primary alkyl bromides and iodides work, because acetylides are strong enough bases to cause elimination with secondary and tertiary halides. Bromocyclohexane and the propyne anion give cyclohexene, not 1-propynylcyclohexane.</p>",
+    "plain": "<p><b>Acetylide + primary RX → new alkyne.</b> Acetylene → terminal → internal alkyne.</p><p>2° and 3° halides give elimination instead.</p>"
+   },
+   "examples": {
+    "sports": "Alkylation adds a new player to the end of the line; elimination happens if the new player is too crowded.",
+    "music": "Each alkylation adds a new bar to the end of the phrase.",
+    "food": "Acetylide chemistry is used to build many fragrance and flavor molecules in industry.",
+    "gaming": "Chain-building: acetylene → terminal → internal, one alkyl halide at a time.",
+    "health": "Many drug syntheses build carbon chains this way.",
+    "racing": "Only primary halides make the corner: secondary and tertiary ones spin off into elimination."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "alkyl"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "alk2"
+     ],
+     "title": "Practice: reduction, cleavage, acidity and alkylation"
+    }
+   ],
+   "check": {
+    "q": "Propyne anion + 2-bromopropane gives mainly:",
+    "options": [
+     {
+      "t": "propene from elimination",
+      "ok": true,
+      "fb": "Right. A secondary halide."
+     },
+     {
+      "t": "4-methyl-2-pentyne",
+      "ok": false,
+      "fb": "Not quite. That would need a primary halide."
+     },
+     {
+      "t": "no reaction",
+      "ok": false,
+      "fb": "Not quite. The acetylide reacts as a base."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The first H₂ added to an alkyne releases:",
+   "options": [
+    "more heat than the second",
+    "less heat than the second",
+    "the same heat",
+    "no heat"
+   ],
+   "a": 0,
+   "why": "Section 9.5.",
+   "part": "p1"
+  },
+  {
+   "q": "The Lindlar catalyst support is:",
+   "options": [
+    "calcium carbonate",
+    "charcoal",
+    "silica",
+    "alumina"
+   ],
+   "a": 0,
+   "why": "Section 9.5.",
+   "part": "p1"
+  },
+  {
+   "q": "Alkali metals in liquid ammonia give a solution that is:",
+   "options": [
+    "deep blue",
+    "colorless",
+    "red",
+    "yellow"
+   ],
+   "a": 0,
+   "why": "Section 9.5.",
+   "part": "p1"
+  },
+  {
+   "q": "An anion radical is:",
+   "options": [
+    "both an anion and a radical",
+    "a cation",
+    "a carbene",
+    "a neutral molecule"
+   ],
+   "a": 0,
+   "why": "Section 9.5.",
+   "part": "p1"
+  },
+  {
+   "q": "Oxidative cleavage of alkynes is:",
+   "options": [
+    "of little practical value",
+    "the main route to acids",
+    "faster than for alkenes",
+    "a reduction"
+   ],
+   "a": 0,
+   "why": "Section 9.6.",
+   "part": "p2"
+  },
+  {
+   "q": "Methane's pKa is about:",
+   "options": [
+    "60",
+    "44",
+    "25",
+    "35"
+   ],
+   "a": 0,
+   "why": "Table 9.1.",
+   "part": "p3"
+  },
+  {
+   "q": "A vinylic anion has how much s character?",
+   "options": [
+    "33%",
+    "50%",
+    "25%",
+    "0%"
+   ],
+   "a": 0,
+   "why": "Section 9.7.",
+   "part": "p3"
+  },
+  {
+   "q": "Acetylide anions react with alkyl halides as:",
+   "options": [
+    "nucleophiles",
+    "electrophiles",
+    "radicals",
+    "acids"
+   ],
+   "a": 0,
+   "why": "Section 9.8.",
+   "part": "p4"
+  },
+  {
+   "q": "Which alkyl halides work for acetylide alkylation?",
+   "options": [
+    "primary bromides and iodides",
+    "tertiary chlorides",
+    "secondary iodides",
+    "any halide"
+   ],
+   "a": 0,
+   "why": "Section 9.8.",
+   "part": "p4"
+  },
+  {
+   "q": "Acetylide + bromomethane gives:",
+   "options": [
+    "propyne",
+    "propene",
+    "ethane",
+    "methylacetylene oxide"
+   ],
+   "a": 0,
+   "why": "Section 9.8.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Lindlar",
+   "body": "H₂ → {{cis}} alkene.",
+   "say": "Pd on CaCO₃, poisoned."
+  },
+  {
+   "title": "Li/NH₃",
+   "body": "Solvated electrons → {{trans}} alkene.",
+   "say": "Set at the vinylic anion."
+  },
+  {
+   "title": "Cleavage",
+   "body": "O₃ → {{carboxylic acids}}.",
+   "say": "Rarely used."
+  },
+  {
+   "title": "Acidity",
+   "body": "HC≡CH pKa {{25}}.",
+   "say": "Methane 60, ethylene 44."
+  },
+  {
+   "title": "Why",
+   "body": "More {{s character}}, more stable anion.",
+   "say": "sp: 50% s."
+  },
+  {
+   "title": "Alkylation",
+   "body": "Primary {{RX}} only.",
+   "say": "Otherwise elimination."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why is the first hydrogenation step more exothermic than the second?"
+  },
+  {
+   "who": "T",
+   "text": "The figure computes both steps for three alkynes. Turning the triple bond into a double bond releases more heat than turning the double bond into a single bond, partly because the triple bond's second π bond is weaker than the last one."
+  },
+  {
+   "who": "S",
+   "text": "Do pKa values like 60 for methane actually mean anything? Nobody can measure that in water."
+  },
+  {
+   "who": "T",
+   "text": "Good point: they're estimates on an extended scale. The figure sidesteps water by computing the energy to remove H⁺ in the gas phase. It gives the same order, with ammonia landing between ethylene and acetylene, which is exactly why amide works on acetylene and not ethylene."
+  },
+  {
+   "who": "S",
+   "text": "And the anion maps?"
+  },
+  {
+   "who": "T",
+   "text": "Same color scale for all three. The acetylide's lone pair, held in an sp orbital close to the nucleus, looks the least spread out."
+  }
+ ],
+ "mindmap": {
+  "label": "Alkynes II",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Reduction",
+    "part": "p1",
+    "children": [
+     {
+      "label": "Lindlar: cis",
+      "part": "p1"
+     },
+     {
+      "label": "Li/NH₃: trans",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Cleavage",
+    "part": "p2",
+    "children": [
+     {
+      "label": "acids + CO₂",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Acidity",
+    "part": "p3",
+    "children": [
+     {
+      "label": "pKa 25",
+      "part": "p3"
+     },
+     {
+      "label": "s character",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Alkylation",
+    "part": "p4",
+    "children": [
+     {
+      "label": "primary RX",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

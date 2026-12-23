@@ -1,0 +1,388 @@
+{
+ "title": "An Introduction to Organic Synthesis",
+ "section": "9.9",
+ "chapter": "Chapter 9",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/9-9-an-introduction-to-organic-synthesis",
+ "figureUrl": "../alkynes/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Retrosynthesis",
+   "title": "An introduction to organic synthesis",
+   "text": {
+    "book": "<p>There are many reasons to synthesize an organic compound: in the pharmaceutical industry, to make new molecules that might become drugs; in the chemical industry, to find cheaper routes to known compounds; in academic labs, sometimes just for the intellectual challenge of a very complex molecule, or to discover new chemistry along the way. In this book the purpose is to learn. Planning a multistep synthesis needs a working knowledge of many reactions, their uses and their limits, and the practical skill to piece them together so that each step does only what is wanted. It makes you approach a problem logically, draw on what you know, and organize it into a workable plan.</p><p>There's no secret: it takes knowledge of the reactions and practice. The one real trick is to work backward, in what is called the <b>retrosynthetic</b> direction. Don't look at a starting material and ask what it might do; look at the final product and ask, \"What was the immediate precursor of this?\" An alkyl halide might come from an alkene and HX; a cis alkene might come from an alkyne by hydrogenation with the Lindlar catalyst. Having found the immediate precursor, work backward again, one step at a time, until you reach a suitable starting material.</p>",
+    "plain": "<p><b>Retrosynthesis:</b> start from the target; ask what it was made from; repeat until you reach the starting material.</p>"
+   },
+   "examples": {
+    "sports": "Retrosynthesis is reverse-engineering a winning play from the final score.",
+    "music": "Composing backward: start from the final chord and ask what led to it.",
+    "food": "Planning a meal backward: the dish needs a sauce, the sauce needs a stock, the stock needs bones.",
+    "gaming": "Like planning a speedrun from the final boss back to the start.",
+    "health": "Every new drug candidate is planned this way before anyone weighs a reagent.",
+    "racing": "Pit strategy is retrosynthesis: decide the finish, then plan the stops backward."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "synth"
+    }
+   ],
+   "check": {
+    "q": "The key habit in planning a synthesis is to:",
+    "options": [
+     {
+      "t": "work backward from the target",
+      "ok": true,
+      "fb": "Right. Retrosynthesis."
+     },
+     {
+      "t": "start from the cheapest reagent",
+      "ok": false,
+      "fb": "Not quite. That's the forward direction."
+     },
+     {
+      "t": "try reactions at random",
+      "ok": false,
+      "fb": "Not quite. Plan one step at a time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Worked examples",
+   "title": "Devising a synthesis route: three worked examples",
+   "text": {
+    "book": "<p><b>cis-2-Hexene from 1-pentyne and an alkyl halide.</b> The product is a cis-disubstituted alkene, so ask what its immediate precursor is. Alkynes are reduced to alkenes, trans with lithium in ammonia, cis with hydrogen over the Lindlar catalyst, so Lindlar reduction of 2-hexyne will give cis-2-hexene. What is the immediate precursor of 2-hexyne? An internal alkyne comes from alkylating a terminal alkyne's anion, so 1-pentyne's anion plus iodomethane gives 2-hexyne. Three steps: NaNH<sub>2</sub>; CH<sub>3</sub>I; H<sub>2</sub> with the Lindlar catalyst.</p><p><b>2-Bromopentane from acetylene and an alkyl halide.</b> An alkyl bromide could come from an alkene and HBr. Markovnikov addition to 1-pentene is better than addition to 2-pentene, which would give a mixture. The alkene could come from an alkyne by reduction, and a terminal alkyne from sodium acetylide and an alkyl halide. Four steps from acetylene and 1-bromopropane.</p><p><b>5-Methyl-1-hexanol from acetylene and an alkyl halide.</b> A primary alcohol could come from a terminal alkene by non-Markovnikov hydration, borane then H<sub>2</sub>O<sub>2</sub>. The terminal alkene could come from a terminal alkyne by reduction, and 5-methyl-1-hexyne from acetylene and 1-bromo-3-methylbutane. Four steps.</p>",
+    "plain": "<p><b>cis-2-hexene</b> ⇐ 2-hexyne (Lindlar) ⇐ 1-pentyne + CH₃I.</p><p><b>2-bromopentane</b> ⇐ 1-pentene (HBr) ⇐ 1-pentyne ⇐ HC≡CH + PrBr.</p><p><b>5-methyl-1-hexanol</b> ⇐ alkene (BH₃; H₂O₂) ⇐ alkyne ⇐ HC≡CH + RBr.</p>"
+   },
+   "examples": {
+    "sports": "Three set plays, each worked backward from the goal.",
+    "music": "Three songs, each arranged from the last chord back.",
+    "food": "Three recipes, each planned from the plated dish back to the groceries.",
+    "gaming": "Three quests, each solved from the reward back to the first step.",
+    "health": "Real drug syntheses can run 10 to 20 steps, planned the same way.",
+    "racing": "Three race strategies, each planned from the finish line back to the grid."
+   },
+   "visual": [
+    {
+     "type": "drill",
+     "kinds": [
+      "synth"
+     ],
+     "title": "Practice: synthesis planning and the art of synthesis"
+    }
+   ],
+   "check": {
+    "q": "To make trans-3-hexene from 3-hexyne use:",
+    "options": [
+     {
+      "t": "Li in NH₃",
+      "ok": true,
+      "fb": "Right. Trans alkene."
+     },
+     {
+      "t": "H₂, Lindlar",
+      "ok": false,
+      "fb": "Not quite. That gives cis."
+     },
+     {
+      "t": "H₂, Pd/C",
+      "ok": false,
+      "fb": "Not quite. That gives hexane."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "The art of synthesis",
+   "title": "Chemistry Matters: the art of organic synthesis",
+   "text": {
+    "book": "<p>If the synthesis problems in this chapter seem hard, consider making vitamin B<sub>12</sub> from simple chemicals you can buy from a catalog. That achievement was reported in 1973 by a collaboration headed by Robert B. Woodward of Harvard University and Albert Eschenmoser of the Swiss Federal Institute of Technology in Zürich; more than 100 graduate students and postdoctoral associates worked on it for more than a decade. Bacteria growing on sludge from municipal sewage plants do the job far more easily.</p><p>Why make, with such effort, a molecule so easily obtained from nature? The challenge is one reason, like a climber's challenge in a difficult ascent. Completing a difficult synthesis also sets new standards and raises the field to a new level: if vitamin B<sub>12</sub> can be made, why not any natural molecule? Since then, many enormously complex and valuable substances have been made in the lab; some, such as the anticancer compound paclitaxel (Taxol), are scarce in nature, so synthesis is the only way to get larger amounts. But perhaps the most important reason is that complex syntheses discover new reactions and new chemistry. At some point the planned route always fails, and the only choices are to quit or to find a way around the difficulty. In the B<sub>12</sub> work, unexpected findings led to the understanding of a whole new class of reactions, the <i>pericyclic</i> reactions of Chapter 30. No one could have predicted that link at the start, but that is the way of science.</p>",
+    "plain": "<p><b>Vitamin B₁₂</b> (Woodward and Eschenmoser, 1973): 100+ people, 10+ years.</p><p><b>Why:</b> challenge, standards, supply (Taxol), and new chemistry, such as pericyclic reactions.</p>"
+   },
+   "examples": {
+    "sports": "A total synthesis is a decade-long season, with more than a hundred players on the roster.",
+    "music": "The B₁₂ synthesis was an orchestra of more than 100 people, conducted by two.",
+    "food": "Bacteria on sewage sludge make vitamin B₁₂ far more cheaply than any chemist.",
+    "gaming": "The hardest raid in chemistry: the payoff was a whole new skill tree, pericyclic reactions.",
+    "health": "Paclitaxel (Taxol) supply depended on synthetic and semisynthetic routes.",
+    "racing": "Building B₁₂ from scratch is like building an F1 car from raw ore: possible, but not how you'd supply a team."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "art"
+    }
+   ],
+   "check": {
+    "q": "The B₁₂ synthesis led to understanding:",
+    "options": [
+     {
+      "t": "pericyclic reactions",
+      "ok": true,
+      "fb": "Right. Chemistry Matters."
+     },
+     {
+      "t": "radical polymerization",
+      "ok": false,
+      "fb": "Not quite. That was earlier."
+     },
+     {
+      "t": "hydroboration",
+      "ok": false,
+      "fb": "Not quite. That was Brown's work."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Retrosynthesis means working:",
+   "options": [
+    "backward from the target",
+    "forward from reagents",
+    "randomly",
+    "only with alkynes"
+   ],
+   "a": 0,
+   "why": "Section 9.9.",
+   "part": "p1"
+  },
+  {
+   "q": "An alkyl halide's immediate precursor could be:",
+   "options": [
+    "an alkene + HX",
+    "an alkyne + H₂",
+    "an alcohol + H₂",
+    "a ketone"
+   ],
+   "a": 0,
+   "why": "Section 9.9.",
+   "part": "p1"
+  },
+  {
+   "q": "cis-2-Hexene from 1-pentyne needs how many steps?",
+   "options": [
+    "three",
+    "one",
+    "five",
+    "two"
+   ],
+   "a": 0,
+   "why": "Worked example 1.",
+   "part": "p2"
+  },
+  {
+   "q": "Iodomethane in worked example 1 is used to:",
+   "options": [
+    "alkylate the acetylide",
+    "reduce the alkyne",
+    "add HI",
+    "make an enol"
+   ],
+   "a": 0,
+   "why": "Worked example 1.",
+   "part": "p2"
+  },
+  {
+   "q": "2-Bromopentane is made from 1-pentene by:",
+   "options": [
+    "Markovnikov HBr addition",
+    "non-Markovnikov HBr",
+    "Br₂",
+    "NBS"
+   ],
+   "a": 0,
+   "why": "Worked example 2.",
+   "part": "p2"
+  },
+  {
+   "q": "5-Methyl-1-hexanol's OH is added by:",
+   "options": [
+    "hydroboration–oxidation",
+    "oxymercuration",
+    "acid hydration",
+    "ozonolysis"
+   ],
+   "a": 0,
+   "why": "Worked example 3.",
+   "part": "p2"
+  },
+  {
+   "q": "The B₁₂ synthesis was led by Woodward and:",
+   "options": [
+    "Eschenmoser",
+    "Brown",
+    "Olah",
+    "Lindlar"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p3"
+  },
+  {
+   "q": "More than how many people worked on it?",
+   "options": [
+    "100",
+    "10",
+    "1000",
+    "3"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p3"
+  },
+  {
+   "q": "Paclitaxel (Taxol) is an:",
+   "options": [
+    "anticancer compound",
+    "antibiotic",
+    "anesthetic",
+    "vitamin"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p3"
+  },
+  {
+   "q": "What makes B₁₂ cheaply?",
+   "options": [
+    "bacteria on sewage sludge",
+    "a 10-step synthesis",
+    "plants",
+    "the human liver"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Why synthesize",
+   "body": "Drugs, cheaper routes, {{new chemistry}}.",
+   "say": "And to learn."
+  },
+  {
+   "title": "The trick",
+   "body": "Work {{backward}}.",
+   "say": "Retrosynthesis."
+  },
+  {
+   "title": "Example 1",
+   "body": "cis-2-Hexene ⇐ {{2-hexyne}}.",
+   "say": "Lindlar."
+  },
+  {
+   "title": "Example 2",
+   "body": "2-Bromopentane ⇐ {{1-pentene}}.",
+   "say": "Markovnikov HBr."
+  },
+  {
+   "title": "Example 3",
+   "body": "Primary alcohol ⇐ {{terminal alkene}}.",
+   "say": "BH₃, then H₂O₂."
+  },
+  {
+   "title": "B₁₂",
+   "body": "1973, 100+ people, {{a decade}}.",
+   "say": "And pericyclic reactions came of it."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "How do I know which reaction to pick when I work backward?"
+  },
+  {
+   "who": "T",
+   "text": "Look at the functional group in the target and list every way you know to make it. Then check each against the limits: a secondary halide won't alkylate an acetylide, a symmetric alkene gives a mixture with HBr, and so on."
+  },
+  {
+   "who": "S",
+   "text": "Why did they bother making vitamin B₁₂ if bacteria make it?"
+  },
+  {
+   "who": "T",
+   "text": "Partly the challenge, but mostly because hard syntheses discover new chemistry. The B₁₂ work helped uncover the rules for pericyclic reactions, a whole chapter of this book."
+  }
+ ],
+ "mindmap": {
+  "label": "Synthesis",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Retrosynthesis",
+    "part": "p1",
+    "children": [
+     {
+      "label": "work backward",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Worked examples",
+    "part": "p2",
+    "children": [
+     {
+      "label": "cis-2-hexene",
+      "part": "p2"
+     },
+     {
+      "label": "2-bromopentane",
+      "part": "p2"
+     },
+     {
+      "label": "5-methyl-1-hexanol",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Art of synthesis",
+    "part": "p3",
+    "children": [
+     {
+      "label": "vitamin B₁₂",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+{
+"key": "acetylene",
+"smiles": "C#C",
+"charge": 0,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -77.33137842424122,
+"energy_water_hartree": -77.33677452490625,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+0.6026,
+0.0,
+0.0
+]
+},
+{
+"el": "C",
+"xyz": [
+-0.6026,
+0.0,
+0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+1.6691,
+0.0,
+0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.6691,
+-0.0,
+-0.0
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.2052
+],
+[
+0,
+2,
+1.0665
+],
+[
+1,
+3,
+1.0665
+]
+],
+"iao_charges": [
+-0.2,
+-0.2,
+0.2,
+0.2
+],
+"esp_min_au": -0.027578004330129247,
+"esp_max_au": 0.06304053322547887,
+"seconds": 14
+}

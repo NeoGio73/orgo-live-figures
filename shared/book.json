@@ -226,6 +226,34 @@
    "short": "Additions"
   },
   {
+   "n": 9,
+   "title": "Alkynes: An Introduction to Organic Synthesis",
+   "pages": [
+    {
+     "path": "ch09/learn-9-1",
+     "sections": "9.1–9.4",
+     "title": "Alkynes: Names, Preparation, Additions and Hydration"
+    },
+    {
+     "path": "ch09/learn-9-5",
+     "sections": "9.5–9.8",
+     "title": "Reduction, Cleavage, Acidity and Alkylation of Alkynes"
+    },
+    {
+     "path": "ch09/learn-9-9",
+     "sections": "9.9",
+     "title": "An Introduction to Organic Synthesis"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch09/alkynes",
+     "title": "Alkynes: charge maps, vinylic cations, two-step hydrogenation and acidity"
+    }
+   ],
+   "short": "Alkynes"
+  },
+  {
    "n": 10,
    "title": "Organohalides",
    "pages": [

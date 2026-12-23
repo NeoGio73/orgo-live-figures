@@ -1,0 +1,22 @@
+{
+"key": "Cl-",
+"smiles": "[Cl-]",
+"charge": -1,
+"h_corr": 0.002360462204561657,
+"g_corr": null,
+"zpe": 0.0,
+"n_imag": 0,
+"atoms": [
+{
+"el": "Cl",
+"xyz": [
+0.0,
+0.0,
+0.0
+]
+}
+],
+"e_wb97mv": -460.26027285887466,
+"sp_basis": "def2-tzvpd",
+"seconds": 2
+}
