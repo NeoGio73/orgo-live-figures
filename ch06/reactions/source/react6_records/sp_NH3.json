@@ -53,5 +53,7 @@
 "imag_cm": [],
 "n_imag": 0,
 "smiles": "N",
-"seconds": 64
+"seconds": 64,
+"ccsdt": -56.47313847830649,
+"ccsdt_seconds": 6
 }

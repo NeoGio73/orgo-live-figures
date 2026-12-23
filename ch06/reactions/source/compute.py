@@ -7,7 +7,7 @@
               The transition states of Cl + CH4 -> HCl + CH3 and CH3 + Cl2 -> CH3Cl + Cl are searched with geomeTRIC from
               linear guesses (exactly one imaginary frequency required).
   part cc   - CCSD(T)/cc-pVTZ single points (frozen core; RHF, or ROHF orbitals with UCCSD(T) for open shells) for species with
-              at most three heavy atoms, smallest first.
+              at most three heavy atoms (open shells: at most five atoms, for memory), smallest first.
 Run: REACT6_OUT=dir python3 compute.py [parts: maps dft cc]
 """
 import json, os, sys, time, tempfile
@@ -152,8 +152,9 @@ def run_cc():
     for d in recs:
         if "atoms" not in d or "ccsdt" in d: continue
         if sum(a["el"] != "H" for a in d["atoms"]) > 3: continue
+        if d["spin"] and len(d["atoms"]) > 5: continue   # open-shell UCCSD with cc-pVTZ beyond five atoms runs out of this machine's 7 GB
         t0 = time.time(); sym = [a["el"] for a in d["atoms"]]; spin = d["spin"]
-        mol = gto.M(atom=[(a["el"], a["xyz"]) for a in d["atoms"]], basis="cc-pvtz", spin=spin, unit="Ang", verbose=0, max_memory=5500)
+        mol = gto.M(atom=[(a["el"], a["xyz"]) for a in d["atoms"]], basis="cc-pvtz", spin=spin, unit="Ang", verbose=0, max_memory=3000)
         if mol.nelectron == 1:
             mf = scf.ROHF(mol).run(); e = float(mf.e_tot)
         else:

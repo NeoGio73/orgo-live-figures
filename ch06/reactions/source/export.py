@@ -60,7 +60,7 @@ if all(S(k) for k in R_ + P_):
         dH = (dH - tot(R_, H, lvl)) * HART; dG = (dG - tot(R_, G, lvl)) * HART
         res[lab] = {"dH": dH, "dG": dG, "dS": (dH - dG) / T0, "K": np.exp(-dG / (R_kJ * T0))}
     book = {"dH": -84.1, "dG": -44.8, "dS": -0.132, "K": 7.1e7}
-    best = res.get("CCSD(T)") or res["ωB97M-V"]; bl = "CCSD(T)" if "CCSD(T)" in res else "ωB97M-V"
+    best = res["ωB97M-V"]; bl = "ωB97M-V"; ccr = res.get("CCSD(T)")
     def kfmt(k):
         e = int(np.floor(np.log10(k))); return f"{k / 10 ** e:.1f} × 10<sup>{e}</sup>"
     rows = [["ΔH°, kJ/mol"] + [m(res[l]['dH']) for l in res] + ["−84.1 (from ΔG° and ΔS°)"],
@@ -76,7 +76,8 @@ if all(S(k) for k in R_ + P_):
            f"and ΔS° = {m(best['dS'], 3)} kJ/(K·mol) (the book: −0.132), negative because two molecules become one. Together, ΔG° = ΔH° − TΔS° = {m(best['dG'])} kJ/mol (the book: −44.8), "
            f"so K<sub>eq</sub> = e<sup>−ΔG°/RT</sup> ≈ {kfmt(best['K'])} (the book: 7.1 × 10<sup>7</sup>). "
            f"Because K depends exponentially on ΔG°, every 5.7 kJ/mol in ΔG° multiplies K by ten at 298 K: the {abs(best['dG'] + 44.8):.1f} kJ/mol between the computed and textbook ΔG° makes K differ by a factor of {np.exp(abs(best['dG'] + 44.8) / (R_kJ * T0)):.1f}. "
-           "Entropy alone works against the addition by about 40 kJ/mol; the strong new C–H and C–Br bonds pay for it.")
+           + (f"CCSD(T), usually the reference method, gives ΔH° = {m(ccr['dH'])} kJ/mol and ΔG° = {m(ccr['dG'])} kJ/mol here, further off: with the cc-pVTZ basis set affordable on this machine, CCSD(T) bond energies are not yet converged (bromine especially), a known limit of the method at this size. " if ccr else "")
+           + "Entropy alone works against the addition by about 40 kJ/mol; the strong new C–H and C–Br bonds pay for it.")
     views.append({"id": "thermo", "kind": "plot", "tab": "Section 6.7", "sub": "ΔH, ΔS, ΔG, K", "title": "Ethylene + HBr, from first principles", "text": txt,
                   "variants": [{"label": "ΔH°, −TΔS° and ΔG°", "svg": svg}],
                   "table": {"caption": "M06-2X/def2-SVP geometries and harmonic frequencies (thermal enthalpy and entropy, 298.15 K, 1 atm, ideal gas); electronic energies at ωB97M-V/def2-TZVP and CCSD(T)/cc-pVTZ (frozen core). Textbook: Section 6.7 (ΔH° from ΔG° = −44.8 kJ/mol and ΔS° = −0.132 kJ/(K·mol)).",
@@ -94,21 +95,25 @@ if len(recs) >= 15:
     pts = []
     for lab, book, dft, ccv in recs:
         pts.append({"x": book, "y": dft, "label": "", "color": ORANGE, "open": True, "title": f"{lab}: textbook {book}, ωB97M-V {dft:.0f} kJ/mol"})
-        if ccv is not None: pts.append({"x": book, "y": ccv, "label": lab if lab in ("H₂C=CH₂", "Br–Br", "H–F", "HO–OH", "Cl–Cl") else "", "color": TEAL, "dx": 8, "dy": -6, "title": f"{lab}: textbook {book}, CCSD(T) {ccv:.0f} kJ/mol"})
+        OFF = {"H₂C=CH₂": (-10, 18, "end"), "Br–Br": (8, 16, "start"), "HO–OH": (-6, -14, "end"), "H–F": (8, -6, "start"), "Cl–Cl": (8, -8, "start"), "CH₃–NH₂": (8, 14, "start")}
+        if ccv is not None:
+            o = OFF.get(lab); pts.append({"x": book, "y": ccv, "label": lab if o else "", "color": TEAL, "dx": o[0] if o else 8, "dy": o[1] if o else -6, "anchor": o[2] if o else "start", "title": f"{lab}: textbook {book}, CCSD(T) {ccv:.0f} kJ/mol"})
     svg = scatter(pts, "textbook D, kJ/mol (Table 6.3)", "computed D, kJ/mol", (150, 760), (150, 760), line=[[150, 150], [760, 760], "computed = textbook"],
                   legend=[["CCSD(T)", TEAL, False], ["ωB97M-V", ORANGE, True]], xstep=100, ystep=100, signed=False)
     dd = np.array([r[2] - r[1] for r in recs]); cc_ = [(r[3] - r[1]) for r in recs if r[3] is not None]
     worst = max(recs, key=lambda r: abs((r[3] if r[3] is not None else r[2]) - r[1]))
     txt = (f"Section 6.8, computed: {len(recs)} bond strengths of Table 6.3, each the enthalpy at 25 °C of the two radicals minus that of the molecule. "
            f"ωB97M-V, a modern density functional, lands within {np.mean(np.abs(dd)):.0f} kJ/mol of the table on average (largest gap {np.max(np.abs(dd)):.0f}). "
-           + (f"CCSD(T), the 'gold standard' affordable here for molecules with up to three heavy atoms, averages {np.mean(np.abs(cc_)):.0f} kJ/mol off for {len(cc_)} bonds. " if cc_ else "")
+           + (f"CCSD(T), the 'gold standard', affordable here only for the smaller molecules and radicals, averages {np.mean(np.abs(cc_)):.0f} kJ/mol off for {len(cc_)} bonds. " if cc_ else "")
            + f"The order of the table is reproduced: from Br–Br and Cl–Cl, the weakest, to the C=C double bond of ethylene. "
-           f"The biggest difference is {worst[0]} ({worst[1]} in the table, {(worst[3] if worst[3] is not None else worst[2]):.0f} computed). "
+           f"The biggest difference is {worst[0]} ({worst[1]} in the table, {(worst[3] if worst[3] is not None else worst[2]):.0f} computed by CCSD(T), {[r[2] for r in recs if r[0] == worst[0]][0]:.0f} by ωB97M-V). "
+           + ("A <a href=\"https://escholarship.org/uc/item/3s25w17g\">methylamine photodissociation study</a> lists the CH₃–NH₂ dissociation energy as 3.633 eV, about 351 kJ/mol, close to the computed values, so the table's 386 may be a misprint. " if worst[0] == "CH₃–NH₂" else "")
+           + "CCSD(T) with the cc-pVTZ basis set affordable here runs systematically low, because its bond energies need larger basis sets to converge. "
            "Hover over a point for its values.")
     rows = [[lab, f"{book}", f"{dft:.0f}", "—" if ccv is None else f"{ccv:.0f}"] for lab, book, dft, ccv in recs]
     views.append({"id": "bde", "kind": "plot", "tab": "Section 6.8", "sub": "bond strengths", "title": "Table 6.3, recomputed", "text": txt,
                   "variants": [{"label": "Computed versus textbook", "svg": svg}],
-                  "table": {"caption": "D = H(radical 1) + H(radical 2) − H(molecule) at 298 K. M06-2X/def2-SVP geometries and frequencies (radicals unrestricted); electronic energies at ωB97M-V/def2-TZVP and, for molecules with up to three heavy atoms, CCSD(T)/cc-pVTZ (frozen core; ROHF-based UCCSD(T) for radicals). All in kJ/mol. Textbook: Table 6.3.",
+                  "table": {"caption": "D = H(radical 1) + H(radical 2) − H(molecule) at 298 K. M06-2X/def2-SVP geometries and frequencies (radicals unrestricted); electronic energies at ωB97M-V/def2-TZVP and, where memory allowed (up to three heavy atoms; radicals up to five atoms), CCSD(T)/cc-pVTZ (frozen core; ROHF-based UCCSD(T) for radicals). All in kJ/mol. Textbook: Table 6.3.",
                             "head": ["Bond", "Textbook", "ωB97M-V", "CCSD(T)"], "rows": rows}})
 
 # ---------------------------------------------------------------- methane chlorination chain
@@ -183,7 +188,7 @@ views.sort(key=lambda v: ORDER.index(v["id"]))
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
 how = ("<p>Charge maps: B3LYP/6-31G* geometries, B3LYP/6-31+G* electrostatic potential on the 0.002 e/bohr<sup>3</sup> surface (PySCF).</p>"
        "<p>Reaction energies, bond strengths and the chain reaction: M06-2X/def2-SVP geometries and harmonic frequencies (Hessians from analytic gradients by finite differences; radicals unrestricted), thermal corrections at 298.15 K and 1 atm; "
-       "electronic energies at ωB97M-V/def2-TZVP and, for molecules with up to three heavy atoms, CCSD(T)/cc-pVTZ (frozen core). Transition states located with geomeTRIC (PySCF).</p>")
+       "electronic energies at ωB97M-V/def2-TZVP and, for the smaller species, CCSD(T)/cc-pVTZ (frozen core). Transition states located with geomeTRIC (PySCF).</p>")
 index = {"title": "Organic reactions, computed", "where": "Live figure for Sections 6.3–6.10",
          "caption": "<b>Live figure.</b> Charge maps of nucleophiles and electrophiles; the thermodynamics of ethylene + HBr from first principles; the bond strengths of Table 6.3 recomputed; and a real energy diagram, with transition states, for the radical chlorination of methane.",
          "credit": "An original companion figure for Chapter 6 of " + BOOK, "how": how, "views": views}

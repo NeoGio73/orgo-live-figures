@@ -64,5 +64,7 @@
 "n_imag": 0,
 "smiles": "C",
 "seconds": 207,
-"wb97mv_grid": "3/1"
+"wb97mv_grid": "3/1",
+"ccsdt": -40.43796447481003,
+"ccsdt_seconds": 6
 }
