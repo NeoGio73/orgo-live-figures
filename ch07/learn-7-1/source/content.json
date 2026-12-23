@@ -1,0 +1,511 @@
+{
+ "title": "Alkenes: Industry, Unsaturation, Names and Stereochemistry",
+ "section": "7.1–7.5",
+ "chapter": "Chapter 7",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/7-1-industrial-preparation-and-use-of-alkenes",
+ "figureUrl": "../alkenes/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Industry",
+   "title": "Alkenes in nature and industry",
+   "text": {
+    "book": "<p>Carbon–carbon double bonds are present in most organic and biological molecules. An <b>alkene</b>, sometimes called an <i>olefin</i> (from a German term for \"oil forming\"), is a hydrocarbon with a C=C double bond; an <b>alkyne</b> has a C≡C triple bond. Alkenes are abundant in nature: ethylene is a plant hormone that ripens fruit, α-pinene is the major component of turpentine, and lycopene, the red pigment of tomatoes, watermelon and papaya, has 13 double bonds. Triple bonds are much less common, so this chapter concentrates on alkenes.</p><p>Ethylene and propylene, the simplest alkenes, are the two most important organic chemicals made industrially: about 220 million tons of ethylene and 138 million tons of propylene a year, for polyethylene, polypropylene, ethylene glycol, acetic acid, acetaldehyde and much more. They are made, with butene, by <i>steam cracking</i> C<sub>2</sub>–C<sub>8</sub> alkanes at up to 900 °C. The process involves radical reactions: at that temperature C–C and C–H bonds break spontaneously, so butane might split into two ethyl radicals, each of which loses a hydrogen atom to give ethylene.</p><p>Cracking is a reaction whose energetics are dominated by entropy. A C–C bond is strong (about 370 kJ/mol), so cracking is endothermic, but breaking one large molecule into several small ones has a large positive ΔS°, and at high temperature the TΔS° term in ΔG° = ΔH° − TΔS° outweighs ΔH°.</p>",
+    "plain": "<p><b>Alkene:</b> C=C. <b>Alkyne:</b> C≡C.</p><p><b>Industry:</b> ethylene and propylene are made by steam cracking alkanes at 900 °C. It's endothermic, but entropy wins at high T.</p>"
+   },
+   "examples": {
+    "sports": "Cracking is a team breaking into smaller squads for drills: more pieces, more freedom.",
+    "music": "Lycopene's 13 double bonds absorb blue-green light, so tomatoes look red.",
+    "food": "Put a banana in a bag with unripe avocados: the ethylene it gives off ripens them.",
+    "gaming": "Cracking trades enthalpy for entropy, like breaking one big item into many crafting parts.",
+    "health": "Lycopene from cooked tomatoes is studied as an antioxidant.",
+    "racing": "The plastic in a car's bumper and fuel tank starts as ethylene and propylene."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "make"
+    }
+   ],
+   "check": {
+    "q": "Steam cracking is endothermic. Why does it still go?",
+    "options": [
+     {
+      "t": "the large positive TΔS° at high temperature outweighs ΔH°",
+      "ok": true,
+      "fb": "Right. Section 7.1."
+     },
+     {
+      "t": "it is exothermic after all",
+      "ok": false,
+      "fb": "Not quite. C–C bonds are strong; breaking them takes energy."
+     },
+     {
+      "t": "a catalyst makes ΔH negative",
+      "ok": false,
+      "fb": "Not quite. Catalysts don't change ΔH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Unsaturation",
+   "title": "Calculating the degree of unsaturation",
+   "text": {
+    "book": "<p>Because of its double bond, an alkene has fewer hydrogens than an alkane with the same number of carbons, C<sub>n</sub>H<sub>2n</sub> versus C<sub>n</sub>H<sub>2n+2</sub>, so it is called <b>unsaturated</b>. Each ring or double bond corresponds to the loss of two hydrogens. Working backward from a formula gives the <b>degree of unsaturation</b>: the number of rings and multiple bonds. An unknown hydrocarbon of molecular weight 82 amu is C<sub>6</sub>H<sub>10</sub>; hexane is C<sub>6</sub>H<sub>14</sub>, four hydrogens (two pairs) more, so the unknown has two degrees of unsaturation: two double bonds, a ring and a double bond, two rings, or a triple bond.</p><p>Other elements need small corrections. <b>Halogens</b> replace hydrogens, so add them to the hydrogen count: C<sub>4</sub>H<sub>6</sub>Br<sub>2</sub> is like C<sub>4</sub>H<sub>8</sub>, one degree. <b>Oxygen</b> forms two bonds; inserting it into C–C or C–H changes no hydrogen count, so ignore it: C<sub>5</sub>H<sub>8</sub>O is like C<sub>5</sub>H<sub>8</sub>, two degrees. <b>Nitrogen</b> forms three bonds; inserting NH adds a hydrogen, so subtract one hydrogen per nitrogen: C<sub>5</sub>H<sub>9</sub>N is like C<sub>5</sub>H<sub>8</sub>, two degrees.</p>",
+    "plain": "<p><b>Degree of unsaturation</b> = rings + π bonds = (2C + 2 − H) ÷ 2, after adjusting H.</p><p><b>Adjust:</b> add halogens, ignore O, subtract N.</p>"
+   },
+   "examples": {
+    "sports": "Each ring or π bond is a player sent off: two hydrogens fewer on the roster.",
+    "music": "Count the rests: each missing pair of hydrogens marks a ring or a double bond.",
+    "food": "\"Unsaturated\" fats on food labels have C=C bonds; saturated fats have none.",
+    "gaming": "It's a quick scan that tells you how many rings and π bonds are hiding, not where.",
+    "health": "Omega-3 fats are polyunsaturated: several C=C bonds per chain.",
+    "racing": "Like checking fuel load before the race: the formula tells you the total, not where it sits."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "dou"
+    }
+   ],
+   "check": {
+    "q": "C₅H₉N has how many degrees of unsaturation?",
+    "options": [
+     {
+      "t": "2",
+      "ok": true,
+      "fb": "Right. Subtract N: like C₅H₈."
+     },
+     {
+      "t": "1",
+      "ok": false,
+      "fb": "Not quite. Don't add the nitrogen; subtract it."
+     },
+     {
+      "t": "3",
+      "ok": false,
+      "fb": "Not quite. Compare with C₅H₁₂."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Naming",
+   "title": "Naming alkenes",
+   "text": {
+    "book": "<p>Alkenes are named like alkanes, with the suffix <i>-ene</i>, in three steps. <b>Step 1:</b> name the parent hydrocarbon, the longest carbon chain <i>that contains the double bond</i>. <b>Step 2:</b> number the chain from the end nearer the double bond, so the double-bond carbons get the lowest numbers; if the double bond is equidistant from the two ends, begin at the end nearer the first branch point. <b>Step 3:</b> write the full name, numbering substituents by position and listing them alphabetically. Give the position of the double bond by the number of the first alkene carbon, placed before the parent name; for more than one double bond use <i>-diene</i>, <i>-triene</i> and so on.</p><p>IUPAC changed its recommendation in 1993 to put the locant immediately before the suffix (but-2-ene rather than 2-butene), but the change isn't widely used in the United States, so the older names are used here. Cycloalkenes are numbered so that the double bond is between C1 and C2 and the first substituent gets as low a number as possible; no locant is needed for the double bond. A few common names are accepted by IUPAC: ethylene (ethene), propylene (propene), isobutylene (2-methylpropene) and isoprene (2-methyl-1,3-butadiene). A =CH<sub>2</sub> substituent is a <b>methylene group</b>, H<sub>2</sub>C=CH– a <b>vinyl group</b>, and H<sub>2</sub>C=CHCH<sub>2</sub>– an <b>allyl group</b>.</p>",
+    "plain": "<p><b>1.</b> Longest chain with the C=C; suffix -ene. <b>2.</b> Number from the end nearer the C=C. <b>3.</b> Substituents alphabetically; locant of the first C=C carbon.</p><p><b>Rings:</b> the C=C is C1–C2. <b>Groups:</b> methylene, vinyl, allyl.</p>"
+   },
+   "examples": {
+    "sports": "The double bond is the team captain: the numbering starts on its side.",
+    "music": "Isoprene is the repeating motif of terpenes, a five-carbon riff played over and over.",
+    "food": "Allyl compounds give garlic and mustard their bite.",
+    "gaming": "Vinyl, allyl, methylene: three substituent tags worth learning on sight.",
+    "health": "Natural rubber in latex gloves is polyisoprene.",
+    "racing": "Tire rubber started as polyisoprene; synthetic rubbers use 1,3-butadiene."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "name"
+    },
+    {
+     "type": "names",
+     "id": "alkenes"
+    }
+   ],
+   "check": {
+    "q": "CH₂=CHCH(CH₃)₂ is named:",
+    "options": [
+     {
+      "t": "3-methyl-1-butene",
+      "ok": true,
+      "fb": "Right. Number from the end nearer the C=C."
+     },
+     {
+      "t": "2-methyl-3-butene",
+      "ok": false,
+      "fb": "Not quite. That numbers from the wrong end."
+     },
+     {
+      "t": "isopentene",
+      "ok": false,
+      "fb": "Not quite. Use the systematic name."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Cis–trans",
+   "title": "Cis–trans isomerism in alkenes",
+   "text": {
+    "book": "<p>In valence-bond terms, the carbons of a double bond are <i>sp</i><sup>2</sup>-hybridized, with three hybrid orbitals in a plane at 120°; they form a σ bond by head-on overlap of <i>sp</i><sup>2</sup> orbitals and a π bond by sideways overlap of unhybridized <i>p</i> orbitals perpendicular to that plane. In molecular-orbital terms, the <i>p</i> orbitals combine into a bonding π MO, with no node between the nuclei, and an antibonding π* MO, with a node.</p><p>Free rotation happens around single bonds, but not around double bonds: for rotation to occur, the π bond must break and re-form. The barrier must therefore be at least as large as the strength of the π bond, an estimated 350 kJ/mol (84 kcal/mol), compared with 12 kJ/mol for ethane. In a disubstituted alkene such as 2-butene, the two methyl groups can be on the same side of the double bond or on opposite sides, and the two forms can't interconvert: they are separate, isolable <b>cis–trans stereoisomers</b>, <i>cis</i>-2-butene and <i>trans</i>-2-butene. Cis–trans isomerism isn't limited to disubstituted alkenes. It occurs whenever both double-bond carbons carry two different groups; if either carbon carries two identical groups, it isn't possible.</p>",
+    "plain": "<p><b>No rotation</b> around C=C: turning it breaks the π bond (~350 kJ/mol).</p><p><b>Cis:</b> same side. <b>Trans:</b> opposite sides. Needs two different groups on <i>each</i> double-bond carbon.</p>"
+   },
+   "examples": {
+    "sports": "A double bond is a two-handed grip: you can't twist without letting go with one hand.",
+    "music": "Cis and trans are the same notes voiced on opposite sides of the staff.",
+    "food": "Trans fats have trans C=C bonds; they pack straighter and stay solid like saturated fats.",
+    "gaming": "The π bond is a lock: rotating costs the whole bond, far more than any single-bond turn.",
+    "health": "Your eyes work by a cis–trans flip: light turns 11-cis-retinal into all-trans.",
+    "racing": "A rigid rear axle versus independent suspension: one bond turns freely, the other doesn't."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "cistrans"
+    },
+    {
+     "type": "figure",
+     "view": "twist",
+     "caption": "Computed: twisting one end of ethylene from 0° to 90°, with the energy and the share of electrons left in π. The barrier comes out near the book's 350 kJ/mol."
+    }
+   ],
+   "check": {
+    "q": "Which alkene has cis–trans isomers?",
+    "options": [
+     {
+      "t": "2-pentene",
+      "ok": true,
+      "fb": "Right. Both C=C carbons carry two different groups."
+     },
+     {
+      "t": "2-methyl-2-butene",
+      "ok": false,
+      "fb": "Not quite. One carbon carries two methyls."
+     },
+     {
+      "t": "1-butene",
+      "ok": false,
+      "fb": "Not quite. C1 carries two hydrogens."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "E,Z",
+   "title": "Alkene stereochemistry and the E,Z designation",
+   "text": {
+    "book": "<p>The cis–trans system works only for disubstituted alkenes. For trisubstituted and tetrasubstituted double bonds, a more general method is needed: the <b><i>E</i>,<i>Z</i> system</b>, which uses the same Cahn–Ingold–Prelog sequence rules as for chirality centers. <b>Rule 1:</b> for each double-bond carbon separately, rank its two substituents by the atomic number of the first atom: higher atomic number ranks higher. <b>Rule 2:</b> if that doesn't decide, look at the second, third or fourth atoms away from the double bond until the first difference. <b>Rule 3:</b> multiple-bonded atoms are equivalent to the same number of single-bonded atoms.</p><p>Then look at the whole molecule. If the higher-ranked groups on the two carbons are on the same side, the alkene is <b><i>Z</i></b> (German <i>zusammen</i>, together; \"ze zame zide\"); if on opposite sides, <b><i>E</i></b> (<i>entgegen</i>, opposite). In 2-chloro-2-butene, Cl outranks CH<sub>3</sub> on one carbon and CH<sub>3</sub> outranks H on the other, so the isomer with Cl and that CH<sub>3</sub> on opposite sides is <i>E</i>. Worked example: on one carbon, −CH<sub>3</sub> beats −H by rule 1; on the other, −CH<sub>2</sub>OH and −CH(CH<sub>3</sub>)<sub>2</sub> tie at the first atom, but by rule 2 −CH<sub>2</sub>OH wins because its highest second atom is O rather than C. The two winners are on the same side, so the configuration is <i>Z</i>.</p>",
+    "plain": "<p><b>Rank</b> the two groups on each C=C carbon by the sequence rules.</p><p><b>Z:</b> winners on the same side. <b>E:</b> opposite sides.</p>"
+   },
+   "examples": {
+    "sports": "On each side of the net, pick the stronger player; Z if they line up, E if they're diagonal.",
+    "music": "Z: both melodies on the top staff; E: one on top, one on the bottom.",
+    "food": "Citral, the lemon smell, is a mix of E and Z isomers with different scents.",
+    "gaming": "E/Z is cis/trans with a ranking system: it works on every double bond, not just the easy ones.",
+    "health": "Tamoxifen, a breast-cancer drug, is the Z isomer; the E isomer works differently.",
+    "racing": "Grid positions: the fastest car from each row either lines up (Z) or alternates (E)."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "ez"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "ez"
+     ],
+     "title": "Practice: E or Z, degree of unsaturation and naming"
+    }
+   ],
+   "check": {
+    "q": "Higher-ranked groups on opposite sides of a C=C means:",
+    "options": [
+     {
+      "t": "E",
+      "ok": true,
+      "fb": "Right. Entgegen."
+     },
+     {
+      "t": "Z",
+      "ok": false,
+      "fb": "Not quite. Z is the same side."
+     },
+     {
+      "t": "cis",
+      "ok": false,
+      "fb": "Not quite. Use E/Z with the sequence rules."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "An alkene is also called a(n):",
+   "options": [
+    "olefin",
+    "paraffin",
+    "arene",
+    "alkyne"
+   ],
+   "a": 0,
+   "why": "Section 7.0.",
+   "part": "p1"
+  },
+  {
+   "q": "Which alkene is a plant hormone?",
+   "options": [
+    "ethylene",
+    "propylene",
+    "isoprene",
+    "α-pinene"
+   ],
+   "a": 0,
+   "why": "Section 7.0.",
+   "part": "p1"
+  },
+  {
+   "q": "Steam cracking runs at up to about:",
+   "options": [
+    "900 °C",
+    "90 °C",
+    "300 °C",
+    "2000 °C"
+   ],
+   "a": 0,
+   "why": "Section 7.1.",
+   "part": "p1"
+  },
+  {
+   "q": "C₆H₁₀ has how many degrees of unsaturation?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "a": 0,
+   "why": "Section 7.2.",
+   "part": "p2"
+  },
+  {
+   "q": "In a degree-of-unsaturation count, oxygen is:",
+   "options": [
+    "ignored",
+    "added to H",
+    "subtracted from H",
+    "counted as carbon"
+   ],
+   "a": 0,
+   "why": "Section 7.2.",
+   "part": "p2"
+  },
+  {
+   "q": "H₂C=CHCH₂– is the:",
+   "options": [
+    "allyl group",
+    "vinyl group",
+    "methylene group",
+    "propyl group"
+   ],
+   "a": 0,
+   "why": "Section 7.3.",
+   "part": "p3"
+  },
+  {
+   "q": "A cycloalkene is numbered so that the double bond is:",
+   "options": [
+    "C1–C2",
+    "C2–C3",
+    "anywhere",
+    "next to the substituent"
+   ],
+   "a": 0,
+   "why": "Section 7.3.",
+   "part": "p3"
+  },
+  {
+   "q": "The π bond strength is estimated at:",
+   "options": [
+    "350 kJ/mol",
+    "12 kJ/mol",
+    "2.8 kJ/mol",
+    "728 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 7.4.",
+   "part": "p4"
+  },
+  {
+   "q": "Cis-2-butene and trans-2-butene:",
+   "options": [
+    "are separate, isolable compounds",
+    "interconvert at room temperature",
+    "are the same compound",
+    "are enantiomers"
+   ],
+   "a": 0,
+   "why": "Section 7.4.",
+   "part": "p4"
+  },
+  {
+   "q": "Z comes from the German for:",
+   "options": [
+    "together",
+    "opposite",
+    "double",
+    "same"
+   ],
+   "a": 0,
+   "why": "Section 7.5.",
+   "part": "p5"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Alkenes",
+   "body": "C=C: also called {{olefins}}.",
+   "say": "Ethylene ripens fruit; lycopene colors tomatoes."
+  },
+  {
+   "title": "Cracking",
+   "body": "Entropy wins at {{900 °C}}.",
+   "say": "Endothermic, but ΔS is large."
+  },
+  {
+   "title": "Unsaturation",
+   "body": "Rings + π bonds = {{degree}}.",
+   "say": "Add X, ignore O, subtract N."
+  },
+  {
+   "title": "Naming",
+   "body": "Suffix {{-ene}}; number from the C=C end.",
+   "say": "Vinyl, allyl, methylene."
+  },
+  {
+   "title": "Cis–trans",
+   "body": "No rotation: the {{π bond}} would break.",
+   "say": "Both carbons need two different groups."
+  },
+  {
+   "title": "E,Z",
+   "body": "Z = ze {{zame}} zide.",
+   "say": "Rank with the sequence rules."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why can't a double bond just rotate like a single bond?"
+  },
+  {
+   "who": "T",
+   "text": "Because the π bond only exists while the two p orbitals are parallel. Twist one end by 90° and they don't overlap at all: the π bond is gone. So the barrier is roughly the strength of the π bond."
+  },
+  {
+   "who": "S",
+   "text": "The book says about 350 kJ/mol. Is that measured?"
+  },
+  {
+   "who": "T",
+   "text": "It's an estimate. The live figure computes the twist directly. It uses a method that can describe the twisted molecule properly, because at 90° the two π electrons sit in separate orbitals, which ordinary methods get badly wrong."
+  },
+  {
+   "who": "S",
+   "text": "And when do I use E and Z instead of cis and trans?"
+  },
+  {
+   "who": "T",
+   "text": "E and Z always work; cis and trans only work cleanly for disubstituted alkenes. Rank the two groups on each carbon, and look at whether the winners are on the same side."
+  }
+ ],
+ "mindmap": {
+  "label": "Alkenes",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Industry",
+    "part": "p1",
+    "children": [
+     {
+      "label": "steam cracking",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Unsaturation",
+    "part": "p2",
+    "children": [
+     {
+      "label": "rings + π bonds",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Naming",
+    "part": "p3",
+    "children": [
+     {
+      "label": "-ene",
+      "part": "p3"
+     },
+     {
+      "label": "vinyl, allyl",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Cis–trans",
+    "part": "p4",
+    "children": [
+     {
+      "label": "no rotation",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "E,Z",
+    "part": "p5",
+    "children": [
+     {
+      "label": "sequence rules",
+      "part": "p5"
+     }
+    ]
+   }
+  ]
+ }
+}

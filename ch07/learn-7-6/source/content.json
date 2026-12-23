@@ -1,0 +1,409 @@
+{
+ "title": "Alkene Stability, Electrophilic Addition and Markovnikov's Rule",
+ "section": "7.6–7.8",
+ "chapter": "Chapter 7",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/7-6-stability-of-alkenes",
+ "figureUrl": "../alkenes/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Stability",
+   "title": "Stability of alkenes",
+   "text": {
+    "book": "<p>Cis and trans alkenes don't interconvert on their own, but a strong acid catalyst can make them. At equilibrium, <i>cis</i>- and <i>trans</i>-2-butene aren't equally stable: trans is more stable by 2.8 kJ/mol (0.66 kcal/mol) at room temperature, a 76 : 24 ratio. Cis alkenes are less stable because of steric strain between the two larger substituents on the same side, the same kind of crowding as in axial methylcyclohexane.</p><p>A more general way to compare alkenes is <i>hydrogenation</i>: with H<sub>2</sub> and a palladium or platinum catalyst, an alkene gives the corresponding alkane. Both 2-butenes give butane, so the less stable cis isomer, which starts higher in energy, releases more heat. Its heat of hydrogenation, ΔH°<sub>hydrog</sub>, is −119 kJ/mol (−28.3 kcal/mol); the trans isomer's is −115 kJ/mol (−27.4 kcal/mol), a 4 kJ/mol difference. That agrees reasonably well with the 2.8 kJ/mol from equilibrium, but not exactly, because heats of hydrogenation are hard to measure accurately and because heats of reaction measure ΔH° while equilibria measure ΔG°.</p><p>Table 7.2 shows that alkenes become more stable with increasing substitution: tetrasubstituted > trisubstituted > disubstituted > monosubstituted > ethylene. Two factors contribute. One is <b>hyperconjugation</b>, a stabilizing interaction between the C=C π orbital and C–H σ bonds on neighboring substituents: in MO terms, a bonding orbital extends over the four-atom C=C–C–H unit, and more substituents give more of it. The other is bond strength: a bond between an <i>sp</i><sup>2</sup> and an <i>sp</i><sup>3</sup> carbon is somewhat stronger than one between two <i>sp</i><sup>3</sup> carbons, and more substituted alkenes have a higher ratio of <i>sp</i><sup>3</sup>–<i>sp</i><sup>2</sup> to <i>sp</i><sup>3</sup>–<i>sp</i><sup>3</sup> bonds.</p>",
+    "plain": "<p><b>Trans > cis</b> (less crowding): 2.8 kJ/mol, 76 : 24.</p><p><b>More substituted = more stable</b>, shown by smaller heats of hydrogenation. Reasons: hyperconjugation and stronger sp³–sp² bonds.</p>"
+   },
+   "examples": {
+    "sports": "Cis is two big players squeezed onto the same bench; trans spreads them out.",
+    "music": "A heat of hydrogenation is the drop in pitch when the chord resolves: higher start, bigger drop.",
+    "food": "Margarine was made by partly hydrogenating vegetable oils, which also made trans fats.",
+    "gaming": "Each alkyl group on the double bond is a small defense buff.",
+    "health": "Partially hydrogenated oils were phased out of US foods because of trans fats.",
+    "racing": "More substituents bracing the double bond: more stable, like extra chassis bracing."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "stab"
+    },
+    {
+     "type": "bars",
+     "id": "hydrog"
+    },
+    {
+     "type": "figure",
+     "view": "hydrog",
+     "caption": "Computed: the heats of hydrogenation of Table 7.2, recalculated from scratch and set beside the book's values."
+    }
+   ],
+   "check": {
+    "q": "Which releases more heat on hydrogenation?",
+    "options": [
+     {
+      "t": "cis-2-butene",
+      "ok": true,
+      "fb": "Right. It starts higher in energy."
+     },
+     {
+      "t": "trans-2-butene",
+      "ok": false,
+      "fb": "Not quite. Trans is more stable, so it releases less."
+     },
+     {
+      "t": "they release the same",
+      "ok": false,
+      "fb": "Not quite. They give the same product from different starting energies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Addition",
+   "title": "Electrophilic addition reactions of alkenes",
+   "text": {
+    "book": "<p>In polar reactions alkenes behave as nucleophiles (Lewis bases), donating a pair of electrons from the electron-rich C=C bond to an electrophile (Lewis acid). Reaction of 2-methylpropene with HBr yields 2-bromo-2-methylpropane. Studies by Christopher Ingold and others in the 1930s led to the accepted mechanism for this <b>electrophilic addition reaction</b>. The π electrons attack the hydrogen of HBr, forming a new σ bond between that hydrogen and an alkene carbon. The resulting carbocation intermediate is itself an electrophile and accepts an electron pair from Br<sup>−</sup>, forming the C–Br bond and the neutral addition product.</p><p>The energy diagram has two peaks (transition states) separated by a valley (the carbocation intermediate). The intermediate is higher in energy than the alkene, but the reaction as a whole is exergonic. The first step, protonation, is relatively slow; once formed, the cation reacts quickly, so ΔG<sup>‡</sup><sub>1</sub> is larger than ΔG<sup>‡</sup><sub>2</sub>. Electrophilic addition works with HCl, HI and H<sub>2</sub>O as well as HBr. HI is usually generated in the mixture from potassium iodide and phosphoric acid, and water needs a strong acid catalyst.</p><p>Equations can be written in different ways for different emphasis: A + B → C when both reactants matter equally, with solvent and conditions above or below the arrow; or with the second reagent above the arrow when one reactant is of more interest. Biological equations usually show only the main reactant and product, with coenzymes and by-products on a curved arrow crossing the reaction arrow, as for glucose + ATP → glucose 6-phosphate + ADP.</p>",
+    "plain": "<p><b>Step 1 (slow):</b> C=C attacks H–X → carbocation + X⁻.</p><p><b>Step 2 (fast):</b> X⁻ attacks the carbocation.</p><p>Works for HCl, HBr, HI and acid-catalyzed H₂O.</p>"
+   },
+   "examples": {
+    "sports": "Step 1 is the hard tackle; step 2, the easy tap-in once the defense is open.",
+    "music": "Two beats: a slow downbeat, then a quick pickup that finishes the phrase.",
+    "food": "Acid-catalyzed addition of water to alkenes is how industrial ethanol is made.",
+    "gaming": "The carbocation is a short-lived buffed enemy: it grabs the first nucleophile it meets.",
+    "health": "In your body, enzymes run additions to C=C bonds, such as adding water in the citric acid cycle.",
+    "racing": "Two-stage turbo: the first stage takes the effort, the second spools fast."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "add"
+    }
+   ],
+   "check": {
+    "q": "In HBr addition, the slow step is:",
+    "options": [
+     {
+      "t": "protonation of the alkene",
+      "ok": true,
+      "fb": "Right. ΔG‡₁ > ΔG‡₂."
+     },
+     {
+      "t": "bromide adding to the cation",
+      "ok": false,
+      "fb": "Not quite. That step is fast."
+     },
+     {
+      "t": "product release",
+      "ok": false,
+      "fb": "Not quite. There's no such step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Markovnikov",
+   "title": "Orientation of electrophilic additions: Markovnikov's rule",
+   "text": {
+    "book": "<p>In each addition so far, an unsymmetrically substituted alkene has given a single product rather than a mixture. 2-Methylpropene with HCl might give 2-chloro-2-methylpropane or 1-chloro-2-methylpropane, but it gives only the first. Reactions in which only one of two possible orientations occurs are <b>regiospecific</b>, and biological additions to alkenes invariably give a single product.</p><p>After many such reactions, Vladimir Markovnikov proposed in 1869 what is now called <b>Markovnikov's rule</b>: in the addition of HX to an alkene, the H attaches to the carbon with fewer alkyl substituents and the X to the carbon with more. When both double-bond carbons are equally substituted, a mixture results. Because carbocations are the intermediates, the rule can be restated: in the addition of HX to an alkene, the more highly substituted carbocation is formed. Protonating 2-methylpropene gives the tertiary cation, not the primary one, and protonating 1-methylcyclohexene gives a tertiary cation rather than a secondary one.</p><p>Worked example: HCl and 1-ethylcyclopentene. The H goes to ring C2, which has one alkyl group, and the Cl to C1, which has two: 1-chloro-1-ethylcyclopentane. Worked example in reverse: to make a tertiary alkyl chloride, work backward. The carbon bearing Cl must have been one of the double-bond carbons, and each alkene with its double bond to that carbon is a possible starting material.</p>",
+    "plain": "<p><b>Markovnikov:</b> H to the carbon with fewer alkyl groups, X to the one with more.</p><p><b>Why:</b> the more substituted carbocation forms. Equal substitution → mixture.</p>"
+   },
+   "examples": {
+    "sports": "The rich get richer: the carbon with more alkyl teammates gets the halogen.",
+    "music": "The X lands on the downbeat with the most supporting voices.",
+    "food": "Hydration of propene follows Markovnikov's rule, making isopropyl (rubbing) alcohol rather than 1-propanol.",
+    "gaming": "Always route through the more stable checkpoint: the more substituted cation.",
+    "health": "Rubbing alcohol, 2-propanol, is the Markovnikov product of water and propene.",
+    "racing": "The car takes the line with the most support: the most substituted carbon."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "mark"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "mark"
+     ],
+     "title": "Practice: stability, electrophilic addition and Markovnikov's rule"
+    }
+   ],
+   "check": {
+    "q": "HBr + 2-methyl-2-butene gives mainly:",
+    "options": [
+     {
+      "t": "2-bromo-2-methylbutane",
+      "ok": true,
+      "fb": "Right. Br goes to the carbon with two alkyl groups."
+     },
+     {
+      "t": "2-bromo-3-methylbutane",
+      "ok": false,
+      "fb": "Not quite. That would come from the secondary cation."
+     },
+     {
+      "t": "a 50 : 50 mixture",
+      "ok": false,
+      "fb": "Not quite. The two carbons aren't equally substituted."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Trans-2-butene is more stable than cis by about:",
+   "options": [
+    "2.8 kJ/mol",
+    "28 kJ/mol",
+    "0.28 kJ/mol",
+    "119 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 7.6.",
+   "part": "p1"
+  },
+  {
+   "q": "A hydrogenation catalyst is:",
+   "options": [
+    "palladium or platinum",
+    "sulfuric acid",
+    "light",
+    "sodium hydroxide"
+   ],
+   "a": 0,
+   "why": "Section 7.6.",
+   "part": "p1"
+  },
+  {
+   "q": "ΔH°hydrog of ethylene is:",
+   "options": [
+    "−136 kJ/mol",
+    "−110 kJ/mol",
+    "+136 kJ/mol",
+    "−32.6 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Table 7.2.",
+   "part": "p1"
+  },
+  {
+   "q": "A bond between sp² and sp³ carbons is ___ than one between two sp³ carbons:",
+   "options": [
+    "stronger",
+    "weaker",
+    "longer",
+    "the same"
+   ],
+   "a": 0,
+   "why": "Section 7.6.",
+   "part": "p1"
+  },
+  {
+   "q": "In electrophilic addition, the alkene acts as a:",
+   "options": [
+    "nucleophile",
+    "electrophile",
+    "radical",
+    "solvent"
+   ],
+   "a": 0,
+   "why": "Section 7.7.",
+   "part": "p2"
+  },
+  {
+   "q": "HI for additions is usually made from:",
+   "options": [
+    "KI and phosphoric acid",
+    "I₂ and water",
+    "NaI and NaOH",
+    "HCl and iodine"
+   ],
+   "a": 0,
+   "why": "Section 7.7.",
+   "part": "p2"
+  },
+  {
+   "q": "The energy diagram of HBr addition has:",
+   "options": [
+    "two transition states and one intermediate",
+    "one transition state",
+    "two intermediates",
+    "no intermediate"
+   ],
+   "a": 0,
+   "why": "Section 7.7.",
+   "part": "p2"
+  },
+  {
+   "q": "Markovnikov proposed his rule in:",
+   "options": [
+    "1869",
+    "1930",
+    "1993",
+    "1776"
+   ],
+   "a": 0,
+   "why": "Section 7.8.",
+   "part": "p3"
+  },
+  {
+   "q": "Protonating 1-methylcyclohexene gives a:",
+   "options": [
+    "tertiary cation",
+    "secondary cation",
+    "primary cation",
+    "radical"
+   ],
+   "a": 0,
+   "why": "Section 7.8.",
+   "part": "p3"
+  },
+  {
+   "q": "A reaction giving only one of two possible orientations is:",
+   "options": [
+    "regiospecific",
+    "stereospecific",
+    "racemic",
+    "reversible"
+   ],
+   "a": 0,
+   "why": "Section 7.8.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Trans > cis",
+   "body": "Less {{crowding}}: 76 : 24.",
+   "say": "2.8 kJ/mol at room temperature."
+  },
+  {
+   "title": "Hydrogenation",
+   "body": "Less stable alkene, {{more}} heat.",
+   "say": "Table 7.2."
+  },
+  {
+   "title": "Substitution",
+   "body": "More alkyl groups, more {{stable}}.",
+   "say": "Hyperconjugation and sp³–sp² bonds."
+  },
+  {
+   "title": "Addition",
+   "body": "Slow {{protonation}}, fast capture.",
+   "say": "Carbocation intermediate."
+  },
+  {
+   "title": "Markovnikov",
+   "body": "H to the carbon with {{fewer}} alkyl groups.",
+   "say": "1869."
+  },
+  {
+   "title": "Restated",
+   "body": "The more {{substituted}} cation forms.",
+   "say": "Tertiary over primary."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why does cis-2-butene give off more heat than trans when hydrogenated? They make the same butane."
+  },
+  {
+   "who": "T",
+   "text": "Exactly because they make the same product. The cis isomer starts higher in energy, so it has farther to fall. The difference in the heats is the difference in stability."
+  },
+  {
+   "who": "S",
+   "text": "The book says the two measurements disagree a bit, 4 versus 2.8 kJ/mol."
+  },
+  {
+   "who": "T",
+   "text": "Right: one is an enthalpy, the other a free energy, and calorimetry is hard. The live figure recomputes every alkene in Table 7.2, so you can see how closely theory follows the stability order."
+  },
+  {
+   "who": "S",
+   "text": "So Markovnikov's rule is really about carbocations?"
+  },
+  {
+   "who": "T",
+   "text": "Yes. The proton goes where it leaves the more stable cation behind. The next page shows how much more stable a tertiary cation is, computed."
+  }
+ ],
+ "mindmap": {
+  "label": "Stability and addition",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Stability",
+    "part": "p1",
+    "children": [
+     {
+      "label": "trans > cis",
+      "part": "p1"
+     },
+     {
+      "label": "heats of hydrogenation",
+      "part": "p1"
+     },
+     {
+      "label": "hyperconjugation",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Addition",
+    "part": "p2",
+    "children": [
+     {
+      "label": "carbocation intermediate",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Markovnikov",
+    "part": "p3",
+    "children": [
+     {
+      "label": "more substituted cation",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

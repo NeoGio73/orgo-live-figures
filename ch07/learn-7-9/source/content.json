@@ -1,0 +1,467 @@
+{
+ "title": "Carbocations, the Hammond Postulate and Rearrangements",
+ "section": "7.9–7.11",
+ "chapter": "Chapter 7",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/7-9-carbocation-structure-and-stability",
+ "figureUrl": "../alkenes/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Carbocations",
+   "title": "Carbocation structure and stability",
+   "text": {
+    "book": "<p>A great deal of evidence shows that carbocations are planar. The trivalent carbon is <i>sp</i><sup>2</sup>-hybridized, with its three substituents at the corners of an equilateral triangle. It has only six valence electrons, all used in the three σ bonds, so the <i>p</i> orbital extending above and below the plane is empty.</p><p>2-Methylpropene could be protonated to a tertiary (3°) cation, with three alkyl groups on the positive carbon, or to a primary (1°) one, with one. Only the tertiary chloride forms, so the tertiary cation is favored, and thermodynamic measurements agree: carbocation stability increases with substitution, tertiary > secondary > primary > methyl. One measure is the energy to dissociate an alkyl halide into ions, R–X → R<sup>+</sup> + :X<sup>−</sup>: tertiary alkyl chlorides dissociate more easily than secondary or primary ones. These are gas-phase values. In polar solvents the dissociation enthalpies are much lower because the solvent stabilizes the ions, but the order is the same.</p><p>There are at least two reasons. <b>Inductive effects</b>: electrons in a σ bond shift toward a nearby charge, and an alkyl group, larger and more polarizable than a hydrogen, shifts its electrons more easily; more alkyl groups mean more electron density on the positive carbon, which becomes less electron-poor (less blue on an electrostatic potential map). <b>Hyperconjugation</b>: C–H σ bonds on neighboring carbons that lie roughly parallel to the empty <i>p</i> orbital interact with it and lower the cation's energy. In the ethyl cation, CH<sub>3</sub>CH<sub>2</sub><sup>+</sup>, the two C–H bonds more nearly parallel to the <i>p</i> orbital take part; the one perpendicular to it can't.</p>",
+    "plain": "<p><b>Structure:</b> planar, sp², empty p orbital.</p><p><b>Stability:</b> 3° > 2° > 1° > methyl, from inductive effects and hyperconjugation.</p>"
+   },
+   "examples": {
+    "sports": "Each alkyl group is a teammate covering the weak spot; three teammates, best coverage.",
+    "music": "The empty p orbital is a gap in the chord; neighboring C–H bonds lean in to fill it.",
+    "food": "The menthol in mint leaves is built by plant enzymes through carbocation intermediates.",
+    "gaming": "Tertiary cations are the tank class: three alkyl shields soaking up the positive charge.",
+    "health": "Your body builds cholesterol through a chain of carbocation steps.",
+    "racing": "A planar cation is a car stripped to three wheels: stable only with extra support."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "cation"
+    },
+    {
+     "type": "figure",
+     "view": "dissoc",
+     "caption": "Computed: the gas-phase energy to pull Cl⁻ off methyl, ethyl, isopropyl and tert-butyl chloride."
+    },
+    {
+     "type": "figure",
+     "view": "cmaps",
+     "caption": "Computed: charge maps of the four carbocations on one color scale. The positive carbon gets less blue as alkyl groups are added."
+    }
+   ],
+   "check": {
+    "q": "A carbocation's empty orbital is:",
+    "options": [
+     {
+      "t": "a p orbital perpendicular to the plane",
+      "ok": true,
+      "fb": "Right. Section 7.9."
+     },
+     {
+      "t": "an sp³ orbital",
+      "ok": false,
+      "fb": "Not quite. The carbon is sp²."
+     },
+     {
+      "t": "an sp² orbital in the plane",
+      "ok": false,
+      "fb": "Not quite. The sp² orbitals hold the σ bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Hammond",
+   "title": "The Hammond postulate",
+   "text": {
+    "book": "<p>So far: electrophilic addition to an unsymmetrically substituted alkene gives the more substituted carbocation, which forms faster than a less substituted one and quickly goes on to the product; and a more substituted carbocation is more stable. But why should stability (ΔG°) affect the rate of formation (set by ΔG<sup>‡</sup>)? The two quantities aren't directly related. There's no simple quantitative relationship, but there is an intuitive one: for two similar reactions, the more stable intermediate usually forms faster. The energy curves of two similar reactions don't cross.</p><p>The explanation is the <b>Hammond postulate</b>. Transition states are energy maxima that can't be observed, but we can get an idea of one's structure from the nearest stable species. In an endergonic step, the transition state is closer in energy to the product than to the reactant, and so we assume it's closer in structure too: it resembles the product. In an exergonic step, the transition state is closer in energy, and so in structure, to the reactant. <b>Hammond postulate:</b> the structure of a transition state resembles the structure of the nearest stable species.</p><p>Protonation of an alkene is endergonic, so its transition state resembles the carbocation, and whatever stabilizes the carbocation also stabilizes the nearby transition state. Since alkyl substitution stabilizes carbocations, it also stabilizes the transition states leading to them, and more stable carbocations form faster. In the transition state one alkene carbon has almost completely rehybridized from <i>sp</i><sup>2</sup> to <i>sp</i><sup>3</sup>, and the other carries much of the positive charge, stabilized by hyperconjugation and inductive effects just like the cation.</p>",
+    "plain": "<p><b>Hammond:</b> a transition state looks like the nearest stable species: the product for an endergonic step, the reactant for an exergonic one.</p><p><b>Applied:</b> protonation is endergonic → TS looks like the cation → more stable cation, faster formation.</p>"
+   },
+   "examples": {
+    "sports": "The moment before scoring looks more like the goal than the kickoff.",
+    "music": "A suspended chord that's about to resolve already sounds like where it's going.",
+    "food": "Halfway to a soufflé that's going to rise, it already looks mostly risen.",
+    "gaming": "Near the top of an uphill path, the view already looks like the summit.",
+    "health": "Enzyme inhibitors that mimic the transition state bind tightly; that's a Hammond-type idea in drug design.",
+    "racing": "Coming up a steep climb, the last few meters look like the crest."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "hammond"
+    }
+   ],
+   "check": {
+    "q": "For an endergonic step, the transition state resembles:",
+    "options": [
+     {
+      "t": "the product",
+      "ok": true,
+      "fb": "Right. Closer in energy, closer in structure."
+     },
+     {
+      "t": "the reactant",
+      "ok": false,
+      "fb": "Not quite. That's for an exergonic step."
+     },
+     {
+      "t": "neither",
+      "ok": false,
+      "fb": "Not quite. It resembles the nearer species."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Rearrangements",
+   "title": "Evidence for the mechanism: carbocation rearrangements",
+   "text": {
+    "book": "<p>We don't know with complete certainty that the carbocation mechanism is correct: an incorrect mechanism can be disproved by data it can't explain, but a correct one can never be entirely proved. The best we can do is show that it accounts for all the known facts.</p><p>Some of the best evidence came in the 1930s from F. C. Whitmore of Pennsylvania State University, who found that structural rearrangements often occur when HX adds to an alkene. 3-Methyl-1-butene and HCl give a substantial amount of 2-chloro-2-methylbutane as well as the expected 2-chloro-3-methylbutane. A one-step reaction would be hard to reconcile with this, but a multistep one explains it. The secondary carbocation from protonation rearranges to a more stable tertiary cation by a <b>hydride shift</b>: a hydrogen moves with its electron pair (a hydride ion, :H<sup>−</sup>) to the neighboring carbon.</p><p>An alkyl group can shift with its electron pair too. 3,3-Dimethyl-1-butene and HCl give an equal mixture of unrearranged 3-chloro-2,2-dimethylbutane and rearranged 2-chloro-2,3-dimethylbutane: the secondary cation becomes tertiary by a methyl shift. In both cases a group moves to the neighboring positive carbon with its bonding pair, and a less stable cation becomes a more stable one. Such rearrangements are common in carbocation chemistry and important in biology, in the pathways to steroids: a hydride shift occurs on the way to cholesterol. In a complicated molecule, focus on the small part where the change happens.</p>",
+    "plain": "<p><b>Rearrangement:</b> a 2° cation becomes 3° by a <b>hydride shift</b> (:H⁻) or an <b>alkyl shift</b> (:CH₃⁻) from the next carbon.</p><p>It's evidence for a carbocation intermediate.</p>"
+   },
+   "examples": {
+    "sports": "A quick lateral pass to the player in the better position.",
+    "music": "A key change mid-song to a more stable key before the finish.",
+    "food": "The pathway that gives citrus and pine scents (terpenes) is full of carbocation shifts.",
+    "gaming": "The cation teleports its charge one tile over to a safer square.",
+    "health": "Statins block cholesterol synthesis early, before the steps with these shifts.",
+    "racing": "Changing lanes into the faster line just before the corner."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "shift"
+    }
+   ],
+   "check": {
+    "q": "3-Methyl-1-butene + HCl gives a rearranged product by:",
+    "options": [
+     {
+      "t": "a hydride shift from a 2° to a 3° cation",
+      "ok": true,
+      "fb": "Right. Section 7.11."
+     },
+     {
+      "t": "a methyl shift",
+      "ok": false,
+      "fb": "Not quite. That's 3,3-dimethyl-1-butene."
+     },
+     {
+      "t": "a radical chain",
+      "ok": false,
+      "fb": "Not quite. This is a polar reaction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Bioprospecting",
+   "title": "Chemistry Matters: bioprospecting for natural products",
+   "text": {
+    "book": "<p>Besides proteins, carbohydrates, lipids and nucleic acids, living organisms contain a vast range of <b>natural products</b>: strictly, any naturally occurring substance, but usually a <i>secondary metabolite</i>, a small molecule that isn't essential to the organism's growth and development and isn't classified by structure. Well over 300,000 are estimated to exist, probably to help their producers survive by repelling or attracting other organisms. Examples include alkaloids such as morphine, antibiotics such as erythromycin and the penicillins, and immunosuppressants such as rapamycin (sirolimus), prescribed for liver-transplant recipients.</p><p>Bioprospectors hunt for new ones, scuba diving on South Pacific islands or trekking through the rainforests of South America and Southeast Asia. More than half of new drug candidates come directly or indirectly from natural products: morphine from the opium poppy, prostaglandin E<sub>1</sub> from sheep prostate glands, erythromycin A from a <i>Streptomyces erythreus</i> bacterium from a Philippine soil sample, benzylpenicillin from the mold <i>Penicillium notatum</i>, and rapamycin from a <i>Streptomyces hygroscopicus</i> in soil from Rapa Nui (Easter Island), 2200 miles off the coast of Chile. Less than 1% of living organisms have been investigated, and rainforests are being destroyed fast enough that species may vanish before they're examined; there is not yet an international treaty on biodiversity that could help.</p>",
+    "plain": "<p><b>Natural products:</b> small, non-essential molecules (300,000+), such as morphine, penicillin and rapamycin.</p><p>Over half of new drug candidates come from them; under 1% of organisms have been studied.</p>"
+   },
+   "examples": {
+    "sports": "Scouting the far-off leagues for talent nobody has signed yet.",
+    "music": "Crate-digging for rare records: most of the best samples haven't been found.",
+    "food": "Many spices are natural products that plants make to deter insects.",
+    "gaming": "Unexplored map: less than 1% revealed, and parts of it are disappearing.",
+    "health": "Rapamycin, from an Easter Island soil sample, helps prevent transplant rejection.",
+    "racing": "Like testing on every track in the world: you don't know what works until you look."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "bio"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "cation"
+     ],
+     "title": "Practice: carbocations, the Hammond postulate, rearrangements and natural products"
+    }
+   ],
+   "check": {
+    "q": "A secondary metabolite is:",
+    "options": [
+     {
+      "t": "a small molecule not essential to growth",
+      "ok": true,
+      "fb": "Right. Chemistry Matters."
+     },
+     {
+      "t": "a protein",
+      "ok": false,
+      "fb": "Not quite. Proteins are primary."
+     },
+     {
+      "t": "always an antibiotic",
+      "ok": false,
+      "fb": "Not quite. Many kinds exist."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "A carbocation's three substituents point to the corners of:",
+   "options": [
+    "an equilateral triangle",
+    "a tetrahedron",
+    "a square",
+    "a line"
+   ],
+   "a": 0,
+   "why": "Section 7.9.",
+   "part": "p1"
+  },
+  {
+   "q": "Dissociation enthalpies of alkyl halides are lower in:",
+   "options": [
+    "polar solvents",
+    "the gas phase",
+    "a vacuum",
+    "nonpolar solvents"
+   ],
+   "a": 0,
+   "why": "Section 7.9.",
+   "part": "p1"
+  },
+  {
+   "q": "On a charge map, more alkyl groups make the positive carbon:",
+   "options": [
+    "less blue",
+    "more blue",
+    "red",
+    "unchanged"
+   ],
+   "a": 0,
+   "why": "Section 7.9.",
+   "part": "p1"
+  },
+  {
+   "q": "Stability (ΔG°) and rate (ΔG‡) are:",
+   "options": [
+    "not directly related",
+    "the same thing",
+    "always equal",
+    "inversely equal"
+   ],
+   "a": 0,
+   "why": "Section 7.10.",
+   "part": "p2"
+  },
+  {
+   "q": "For an exergonic step, the transition state resembles the:",
+   "options": [
+    "reactant",
+    "product",
+    "catalyst",
+    "solvent"
+   ],
+   "a": 0,
+   "why": "Section 7.10.",
+   "part": "p2"
+  },
+  {
+   "q": "In the protonation transition state, one alkene carbon is nearly:",
+   "options": [
+    "sp³",
+    "sp",
+    "sp²",
+    "unhybridized"
+   ],
+   "a": 0,
+   "why": "Section 7.10.",
+   "part": "p2"
+  },
+  {
+   "q": "Rearrangements were found by:",
+   "options": [
+    "F. C. Whitmore",
+    "Markovnikov",
+    "Ingold",
+    "Hammond"
+   ],
+   "a": 0,
+   "why": "Section 7.11.",
+   "part": "p3"
+  },
+  {
+   "q": "3,3-Dimethyl-1-butene + HCl gives rearranged and unrearranged products in a ratio of about:",
+   "options": [
+    "1 : 1",
+    "9 : 1",
+    "1 : 9",
+    "all rearranged"
+   ],
+   "a": 0,
+   "why": "Section 7.11.",
+   "part": "p3"
+  },
+  {
+   "q": "A hydride ion is:",
+   "options": [
+    ":H⁻",
+    "H⁺",
+    "H·",
+    "H₂"
+   ],
+   "a": 0,
+   "why": "Section 7.11.",
+   "part": "p3"
+  },
+  {
+   "q": "Rapamycin came from a bacterium in soil from:",
+   "options": [
+    "Rapa Nui",
+    "the Philippines",
+    "Chile's mainland",
+    "Antarctica"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Structure",
+   "body": "Planar, sp², an empty {{p orbital}}.",
+   "say": "Six valence electrons."
+  },
+  {
+   "title": "Stability",
+   "body": "3° > 2° > 1° > {{methyl}}.",
+   "say": "From R–Cl dissociation energies."
+  },
+  {
+   "title": "Why",
+   "body": "Induction and {{hyperconjugation}}.",
+   "say": "Parallel C–H bonds feed the empty p."
+  },
+  {
+   "title": "Hammond",
+   "body": "The TS looks like the {{nearest}} stable species.",
+   "say": "Endergonic: like the product."
+  },
+  {
+   "title": "Shifts",
+   "body": "{{:H⁻}} or :CH₃⁻ moves next door.",
+   "say": "2° becomes 3°."
+  },
+  {
+   "title": "Bioprospecting",
+   "body": "Under {{1%}} of organisms studied.",
+   "say": "Rapamycin from Easter Island soil."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "How do we know a tertiary cation is more stable? We can't put one in a bottle."
+  },
+  {
+   "who": "T",
+   "text": "One way is to measure how much energy it takes to pull a chloride off the alkyl chloride in the gas phase. The figure computes those four dissociations, from methyl to tert-butyl, so you can see the steps between them."
+  },
+  {
+   "who": "S",
+   "text": "Why are the gas-phase numbers so big?"
+  },
+  {
+   "who": "T",
+   "text": "Because nothing helps separate the charges. In water the ions are surrounded by solvent and the cost drops a lot, but the order stays the same."
+  },
+  {
+   "who": "S",
+   "text": "And the Hammond postulate just says the transition state looks like whatever it's closest to in energy?"
+  },
+  {
+   "who": "T",
+   "text": "That's it. Protonating an alkene is uphill, so the transition state looks like the cation, and anything that helps the cation helps the transition state. That's why the tertiary cation forms faster."
+  }
+ ],
+ "mindmap": {
+  "label": "Carbocations",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Structure and stability",
+    "part": "p1",
+    "children": [
+     {
+      "label": "3° > 2° > 1°",
+      "part": "p1"
+     },
+     {
+      "label": "induction",
+      "part": "p1"
+     },
+     {
+      "label": "hyperconjugation",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Hammond postulate",
+    "part": "p2",
+    "children": [
+     {
+      "label": "TS like nearest species",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Rearrangements",
+    "part": "p3",
+    "children": [
+     {
+      "label": "hydride shift",
+      "part": "p3"
+     },
+     {
+      "label": "methyl shift",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Bioprospecting",
+    "part": "p4",
+    "children": [
+     {
+      "label": "natural products",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}

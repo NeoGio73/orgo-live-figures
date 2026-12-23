@@ -170,6 +170,34 @@
    "short": "Reactions"
   },
   {
+   "n": 7,
+   "title": "Alkenes: Structure and Reactivity",
+   "pages": [
+    {
+     "path": "ch07/learn-7-1",
+     "sections": "7.1–7.5",
+     "title": "Alkenes: Industry, Unsaturation, Names and Stereochemistry"
+    },
+    {
+     "path": "ch07/learn-7-6",
+     "sections": "7.6–7.8",
+     "title": "Alkene Stability, Electrophilic Addition and Markovnikov's Rule"
+    },
+    {
+     "path": "ch07/learn-7-9",
+     "sections": "7.9–7.11",
+     "title": "Carbocations, the Hammond Postulate and Rearrangements"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch07/alkenes",
+     "title": "Alkenes: turning a double bond, heats of hydrogenation and carbocations"
+    }
+   ],
+   "short": "Alkenes"
+  },
+  {
    "n": 10,
    "title": "Organohalides",
    "pages": [
