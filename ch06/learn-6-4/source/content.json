@@ -1,0 +1,406 @@
+{
+ "title": "HBr Addition, Curved Arrows and Radical Reactions",
+ "section": "6.4–6.6",
+ "chapter": "Chapter 6",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/6-4-an-example-of-a-polar-reaction-addition-of-hbr-to-ethylene",
+ "figureUrl": "../reactions/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "HBr + ethylene",
+   "title": "An example of a polar reaction: addition of HBr to ethylene",
+   "text": {
+    "book": "<p>Ethylene and HBr at room temperature give bromoethane, an <i>electrophilic addition</i>. Ethylene's C=C double bond has σ (sp<sup>2</sup>–sp<sup>2</sup>) and π (p–p) parts. Alkanes are fairly inert because their electrons are tied up in strong, nonpolar σ bonds sheltered between nuclei. An alkene is different: a double bond has four electrons, more electron density than a single bond, and its π electrons lie above and below the plane, accessible to approaching reactants. The double bond is nucleophilic, and the map of ethylene shows it as the region of highest negative charge. HBr, a strong acid, is a powerful H<sup>+</sup> donor and electrophile.</p><p>In the first step, the alkene donates a pair of electrons from the C=C bond to the H of HBr: one curved arrow from the middle of the double bond to H (a new C–H bond), another from the H–Br bond to Br (Br<sup>−</sup> leaves with both electrons). The other carbon, left with six valence electrons and a positive charge, is a <b>carbocation</b>, itself an electrophile. In the second step, Br<sup>−</sup> donates an electron pair to it, forming the C–Br bond. All polar reactions, whatever their details, involve an electron pair moving from a nucleophile to an electrophile.</p>",
+    "plain": "<p><b>Nucleophile:</b> the C=C π electrons. <b>Electrophile:</b> HBr.</p><p><b>Step 1:</b> C=C electrons → H; Br⁻ leaves; carbocation forms. <b>Step 2:</b> Br⁻ bonds to the carbocation.</p>"
+   },
+   "examples": {
+    "sports": "Two-step play: the π bond passes to H, then the carbocation receives from Br⁻.",
+    "music": "A call and response: the alkene calls, the bromide answers.",
+    "food": "Ethylene gas ripens bananas; its reactive double bond is the same one HBr attacks.",
+    "gaming": "A two-move combo: grab the proton, then catch the bromide.",
+    "health": "Many drug syntheses start with additions to C=C bonds.",
+    "racing": "Ethylene comes from cracking petroleum, the same refining that makes racing fuel."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "hbr"
+    },
+    {
+     "type": "figure",
+     "view": "polar",
+     "caption": "Computed: ethylene's π bond is its most electron-rich region; the hydrogen of HCl, standing in for HBr, is electron-poor."
+    }
+   ],
+   "check": {
+    "q": "In step 1 of HBr addition, a curved arrow goes from:",
+    "options": [
+     {
+      "t": "the C=C bond to the H of HBr",
+      "ok": true,
+      "fb": "Right. Electrons flow from the nucleophile."
+     },
+     {
+      "t": "H to the C=C bond",
+      "ok": false,
+      "fb": "Not quite. Arrows start at electrons."
+     },
+     {
+      "t": "Br to carbon",
+      "ok": false,
+      "fb": "Not quite. That's step 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Curved arrows",
+   "title": "Using curved arrows in polar reaction mechanisms",
+   "text": {
+    "book": "<p>Curved arrows take practice, but four rules help. <b>Rule 1:</b> electrons move <i>from</i> a nucleophilic source (Nu: or Nu:<sup>−</sup>), which needs an available pair (a lone pair or a multiple bond), <i>to</i> an electrophilic sink (E or E<sup>+</sup>), which can accept a pair because of a positive or positively polarized atom. <b>Rule 2:</b> the nucleophile can be negative, its donating atom becoming neutral, or neutral, its donating atom becoming positive. <b>Rule 3:</b> the electrophile can be positive, its atom becoming neutral, or neutral, the accepting atom becoming negative, which works only if the negative charge lands on an electronegative atom such as O, N or a halogen; carbon and hydrogen don't stabilize negative charge. Together, Rules 2 and 3 conserve charge.</p><p><b>Rule 4:</b> the octet rule must be followed: no second-row atom with ten electrons, no hydrogen with four. If a pair moves to an atom that already has an octet, another pair must leave it at the same time: when the C=C electrons of ethylene move to an H of H<sub>3</sub>O<sup>+</sup>, the H–O bond breaks and its electrons stay on oxygen, giving water. Worked example: a nucleophilic carbon attacks CH<sub>3</sub>Br, so one arrow runs from its lone pair to the carbon of CH<sub>3</sub>Br and a second from the C–Br bond to Br, which leaves as Br<sup>−</sup>.</p>",
+    "plain": "<p><b>1.</b> From nucleophile to electrophile. <b>2.</b> Nucleophile: − → neutral, or neutral → +. <b>3.</b> Electrophile: + → neutral, or neutral → − (on O, N, halogen).</p><p><b>4.</b> Octets: if electrons arrive, others must leave.</p>"
+   },
+   "examples": {
+    "sports": "Arrows are passes: always from the player with the ball to an open teammate.",
+    "music": "Charge is conserved like beats in a bar: what goes in one measure comes out in another.",
+    "food": "Hydronium in sour foods donates H⁺ by Rule 4: its O–H bond breaks as a new bond forms.",
+    "gaming": "Rules 1–4 are the move validation: an illegal arrow is an invalid move.",
+    "health": "Enzymes move electrons by exactly these rules; the curved arrows are the same.",
+    "racing": "Octets are a full grid: one car can only enter when another leaves."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "arrows"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "arrows"
+     ],
+     "title": "Practice: HBr addition, curved arrows and radicals"
+    }
+   ],
+   "check": {
+    "q": "A neutral nucleophile that donates a pair becomes:",
+    "options": [
+     {
+      "t": "positively charged",
+      "ok": true,
+      "fb": "Right. Rule 2."
+     },
+     {
+      "t": "negatively charged",
+      "ok": false,
+      "fb": "Not quite. It gave electrons away."
+     },
+     {
+      "t": "a radical",
+      "ok": false,
+      "fb": "Not quite. It shared a pair, not one electron."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Radicals",
+   "title": "Radical reactions",
+   "text": {
+    "book": "<p>Radical reactions are less common than polar ones but matter in industry and in biology. A radical, with an odd number of valence electrons (usually seven), is highly reactive. It can abstract an atom and one bonding electron from another reactant, leaving a new radical (a <b>radical substitution</b>), or add to a double bond, taking one of its electrons (a <b>radical addition</b>).</p><p>The industrial chlorination of methane to chloromethane, used to make dichloromethane and chloroform, begins when ultraviolet light breaks the weak Cl–Cl bond of Cl<sub>2</sub> into chlorine radicals. A chlorine radical abstracts a hydrogen atom from methane to give HCl and a methyl radical, which reacts with Cl<sub>2</sub> to give chloromethane and a new chlorine radical. The two steps repeat: a self-sustaining <b>chain reaction</b>. In biology, prostaglandin synthesis (prostaglandins are behind medicines that induce labor, treat glaucoma and asthma, and help with congenital heart defects) starts when an iron–oxygen radical abstracts a hydrogen atom from arachidonic acid; the carbon radical then adds O<sub>2</sub>, and the oxygen radical adds to a C=C bond within the same molecule.</p>",
+    "plain": "<p><b>Radical substitution:</b> abstract an atom, make a new radical. <b>Radical addition:</b> add to C=C.</p><p><b>Chain:</b> Cl· + CH₄ → HCl + ·CH₃; ·CH₃ + Cl₂ → CH₃Cl + Cl·; repeat.</p>"
+   },
+   "examples": {
+    "sports": "A chain reaction is a relay: every radical passes the baton to make a new one.",
+    "music": "One note triggering the next in an arpeggio: a chain.",
+    "food": "Fats go rancid through radical chains; vitamin E breaks them.",
+    "gaming": "A combo chain: each hit sets up the next until something breaks it.",
+    "health": "Prostaglandins, made by a radical pathway, control inflammation; aspirin blocks the enzyme.",
+    "racing": "Dichloromethane, made from chloromethane, has been used as a parts degreaser."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "radical"
+    },
+    {
+     "type": "figure",
+     "view": "chain",
+     "caption": "Computed: the energy diagram of the methane chlorination chain, with its transition states."
+    }
+   ],
+   "check": {
+    "q": "In step (a) of methane chlorination, Cl· reacts with CH₄ to give:",
+    "options": [
+     {
+      "t": "HCl + ·CH₃",
+      "ok": true,
+      "fb": "Right. Hydrogen abstraction."
+     },
+     {
+      "t": "CH₃Cl + H·",
+      "ok": false,
+      "fb": "Not quite. Cl· takes the H atom."
+     },
+     {
+      "t": "Cl₂ + CH₃·",
+      "ok": false,
+      "fb": "Not quite. No Cl₂ forms in this step."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ethylene + HBr is an example of:",
+   "options": [
+    "electrophilic addition",
+    "radical substitution",
+    "elimination",
+    "rearrangement"
+   ],
+   "a": 0,
+   "why": "Section 6.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Why are alkanes relatively inert?",
+   "options": [
+    "their electrons are in strong, sheltered σ bonds",
+    "they are ionic",
+    "they have π bonds",
+    "they are radicals"
+   ],
+   "a": 0,
+   "why": "Section 6.4.",
+   "part": "p1"
+  },
+  {
+   "q": "A carbocation has how many valence electrons on the positive carbon?",
+   "options": [
+    "six",
+    "eight",
+    "seven",
+    "four"
+   ],
+   "a": 0,
+   "why": "Section 6.4.",
+   "part": "p1"
+  },
+  {
+   "q": "In step 2, Br⁻ acts as:",
+   "options": [
+    "a nucleophile",
+    "an electrophile",
+    "a radical",
+    "a catalyst"
+   ],
+   "a": 0,
+   "why": "Section 6.4.",
+   "part": "p1"
+  },
+  {
+   "q": "Rules 2 and 3 together mean that:",
+   "options": [
+    "charge is conserved",
+    "radicals form",
+    "octets break",
+    "energy is released"
+   ],
+   "a": 0,
+   "why": "Section 6.5.",
+   "part": "p2"
+  },
+  {
+   "q": "A neutral electrophile's accepting atom must be:",
+   "options": [
+    "electronegative, like O or N",
+    "carbon",
+    "hydrogen",
+    "a metal"
+   ],
+   "a": 0,
+   "why": "Rule 3.",
+   "part": "p2"
+  },
+  {
+   "q": "No second-row atom may end up with:",
+   "options": [
+    "ten electrons",
+    "eight electrons",
+    "six electrons",
+    "a charge"
+   ],
+   "a": 0,
+   "why": "Rule 4.",
+   "part": "p2"
+  },
+  {
+   "q": "Methane chlorination is started by:",
+   "options": [
+    "UV light breaking Cl–Cl",
+    "heat breaking C–H",
+    "acid",
+    "a catalyst"
+   ],
+   "a": 0,
+   "why": "Section 6.6.",
+   "part": "p3"
+  },
+  {
+   "q": "A radical adding to a C=C bond gives:",
+   "options": [
+    "a new radical",
+    "a carbocation",
+    "an anion",
+    "no reaction"
+   ],
+   "a": 0,
+   "why": "Section 6.6.",
+   "part": "p3"
+  },
+  {
+   "q": "Prostaglandin synthesis starts with:",
+   "options": [
+    "hydrogen-atom abstraction by an iron–oxygen radical",
+    "HBr addition",
+    "an elimination",
+    "a rearrangement"
+   ],
+   "a": 0,
+   "why": "Section 6.6.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "The nucleophile",
+   "body": "Ethylene's {{π}} electrons.",
+   "say": "Above and below the plane."
+  },
+  {
+   "title": "Step 1",
+   "body": "C=C electrons → H; a {{carbocation}} forms.",
+   "say": "Br⁻ leaves."
+  },
+  {
+   "title": "Step 2",
+   "body": "Br⁻ bonds to the {{carbocation}}.",
+   "say": "Bromoethane."
+  },
+  {
+   "title": "Arrows",
+   "body": "From {{nucleophile}} to electrophile.",
+   "say": "Rule 1."
+  },
+  {
+   "title": "Octets",
+   "body": "Electrons in, electrons {{out}}.",
+   "say": "Rule 4."
+  },
+  {
+   "title": "Radical chain",
+   "body": "Cl· + CH₄; ·CH₃ + Cl₂; {{repeat}}.",
+   "say": "Chain reaction."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Where exactly should a curved arrow start?"
+  },
+  {
+   "who": "T",
+   "text": "At the electrons themselves: a lone pair or the middle of a bond. Never at an atom that has no electrons to give, like H⁺."
+  },
+  {
+   "who": "S",
+   "text": "Why doesn't the chlorination chain just stop?"
+  },
+  {
+   "who": "T",
+   "text": "Each propagation step makes a new radical, so the chain keeps itself going until two radicals happen to meet and combine. The live figure computes the energy of each step and the transition states between them."
+  },
+  {
+   "who": "S",
+   "text": "Is the carbocation really a stable thing?"
+  },
+  {
+   "who": "T",
+   "text": "No, it's an intermediate. It exists only briefly between the two steps, and Br⁻ snaps it up. Section 6.10 shows where it sits on an energy diagram."
+  }
+ ],
+ "mindmap": {
+  "label": "Mechanisms in action",
+  "part": "p1",
+  "children": [
+   {
+    "label": "HBr + ethylene",
+    "part": "p1",
+    "children": [
+     {
+      "label": "carbocation",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Curved arrows",
+    "part": "p2",
+    "children": [
+     {
+      "label": "four rules",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Radicals",
+    "part": "p3",
+    "children": [
+     {
+      "label": "chain reaction",
+      "part": "p3"
+     },
+     {
+      "label": "prostaglandins",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

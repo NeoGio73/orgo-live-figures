@@ -1,0 +1,409 @@
+{
+ "title": "Kinds of Reactions, Mechanisms and Polar Reactions",
+ "section": "6.1–6.3",
+ "chapter": "Chapter 6",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/6-1-kinds-of-organic-reactions",
+ "figureUrl": "../reactions/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Kinds",
+   "title": "Kinds of organic reactions",
+   "text": {
+    "book": "<p>All chemical reactions, in the laboratory or in living organisms, follow the same rules; living systems only look more complex because of the size of biomolecules and the enzymes that catalyze their reactions. Organic chemistry can seem overwhelming, with tens of millions of compounds and dozens of functional groups, but a few broad themes unify it.</p><p>Reactions can be organized by <i>what</i> happens and by <i>how</i>. There are four general kinds. <b>Addition reactions</b> join two reactants into one product with nothing left over: ethylene + HBr gives bromoethane. <b>Elimination reactions</b> are the opposite: one reactant splits into two products, often including a small molecule such as water or HBr, as when an alcohol loses water to give an alkene. <b>Substitution reactions</b> exchange parts between two reactants: methyl acetate + water gives acetic acid + methanol, as in the metabolism of dietary fats. <b>Rearrangement reactions</b> reorganize one reactant into an isomer: dihydroxyacetone phosphate becomes glyceraldehyde 3-phosphate in glycolysis.</p>",
+    "plain": "<p><b>Addition:</b> A + B → C. <b>Elimination:</b> A → B + C. <b>Substitution:</b> A–B + C–D → A–C + B–D. <b>Rearrangement:</b> A → isomer of A.</p>"
+   },
+   "examples": {
+    "sports": "Addition is two players merging into a tandem; elimination, a player leaving the field; substitution, a swap off the bench; rearrangement, a formation change.",
+    "music": "Adding a harmony line, dropping an instrument, swapping a part, or rearranging the same notes: four ways a piece changes.",
+    "food": "Fats are digested by substitution: water swaps in where the ester bonds were.",
+    "gaming": "Four move types: merge, split, trade, and rearrange.",
+    "health": "Glycolysis, which powers your cells, includes a rearrangement step.",
+    "racing": "A pit stop is a substitution: old tires off, new ones on."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "kinds"
+    }
+   ],
+   "check": {
+    "q": "Methyl acetate + water → acetic acid + methanol is:",
+    "options": [
+     {
+      "t": "a substitution",
+      "ok": true,
+      "fb": "Right. Two reactants exchange parts."
+     },
+     {
+      "t": "an addition",
+      "ok": false,
+      "fb": "Not quite. Two products form, not one."
+     },
+     {
+      "t": "a rearrangement",
+      "ok": false,
+      "fb": "Not quite. That has one reactant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Mechanisms",
+   "title": "How reactions occur: mechanisms",
+   "text": {
+    "book": "<p>A <b>reaction mechanism</b> describes in detail what happens at each stage of a reaction: which bonds break and form, in what order, and at what relative rates. A complete mechanism accounts for all reactants and products. A covalent two-electron bond can break in two ways. <i>Heterolytic</i> cleavage is unsymmetrical: both electrons stay with one fragment, leaving the other with a vacant orbital (shown with a full-headed curved arrow). <i>Homolytic</i> cleavage is symmetrical: one electron goes to each fragment (shown with half-headed \"fishhook\" arrows). Bonds can form in the same two ways.</p><p>Processes with unsymmetrical bond breaking and making are <b>polar reactions</b>; they involve only paired electrons and are by far the most common in organic and biological chemistry. Symmetrical ones are <b>radical reactions</b>: a <b>radical</b> (free radical) is a neutral species with an odd number of electrons, one of them unpaired. A third, less common kind, the <i>pericyclic reaction</i>, comes in Chapter 30.</p>",
+    "plain": "<p><b>Mechanism:</b> the step-by-step story of a reaction.</p><p><b>Heterolytic</b> (2 electrons to one side, full arrow) → polar reactions. <b>Homolytic</b> (1 each, fishhook) → radical reactions.</p>"
+   },
+   "examples": {
+    "sports": "A heterolytic split is one team keeping the ball; homolytic, both teams getting one.",
+    "music": "A duet splitting up: either one singer keeps both parts, or each takes one.",
+    "food": "Browning and rancid fats involve radical reactions; most cooking chemistry is polar.",
+    "gaming": "Full arrows move two electrons, fishhooks move one: two different move animations.",
+    "health": "Antioxidants in your diet mop up radicals before they damage cells.",
+    "racing": "A radical is like a car with one wheel loose: unstable until it grabs what it needs."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "mechanism"
+    }
+   ],
+   "check": {
+    "q": "A radical reaction involves:",
+    "options": [
+     {
+      "t": "homolytic bond breaking and making",
+      "ok": true,
+      "fb": "Right. Section 6.2."
+     },
+     {
+      "t": "heterolytic bond breaking",
+      "ok": false,
+      "fb": "Not quite. That's polar."
+     },
+     {
+      "t": "only paired electrons",
+      "ok": false,
+      "fb": "Not quite. Radicals have an unpaired electron."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Polar reactions",
+   "title": "Polar reactions: nucleophiles and electrophiles",
+   "text": {
+    "book": "<p>Polar reactions happen because of the attraction between positively and negatively polarized centers. Bond polarity comes from electronegativity: carbon bonded to O, N, F or Cl is δ+, and carbon bonded to a metal is δ−, as the electrostatic potential maps of chloromethane (electron-poor carbon) and methyllithium (electron-rich carbon) show. Carbon is always positively polarized except when bonded to a metal. Acids increase polarity: protonating methanol puts a full positive charge on oxygen, making the carbon much more electron-poor. <b>Polarizability</b> matters too: large atoms with loosely held electrons, like sulfur and iodine, respond to nearby charges, so C–S and C–I bonds react as if polar.</p><p>Electron-rich sites react with electron-poor sites; a curved arrow shows the electron pair moving. A <b>nucleophile</b> (\"nucleus-loving\") has an electron-rich atom and donates a pair: ammonia, water, hydroxide, chloride. An <b>electrophile</b> (\"electron-loving\") has an electron-poor atom and accepts a pair: acids, alkyl halides, carbonyl compounds. Neutral compounds can be either: water is an electrophile when it donates H<sup>+</sup> and a nucleophile when it donates a lone pair. Lewis bases behave as nucleophiles and Lewis acids as electrophiles. Worked example: NO<sub>2</sub><sup>+</sup> and (CH<sub>3</sub>)<sub>3</sub>S<sup>+</sup> are electrophiles, CN<sup>−</sup> a nucleophile, and CH<sub>3</sub>NH<sub>2</sub> could be either.</p>",
+    "plain": "<p><b>Polarity:</b> C is δ+ next to O, N, halogens; δ− next to metals.</p><p><b>Nucleophile:</b> electron-rich, donates a pair (Lewis base). <b>Electrophile:</b> electron-poor, accepts a pair (Lewis acid).</p><p>Electron-rich reacts with electron-poor.</p>"
+   },
+   "examples": {
+    "sports": "Nucleophile and electrophile are attacker and open net: the electron pair goes where there's room.",
+    "music": "A charge map is a heat map of a stage: red where the energy is, blue where it's missing.",
+    "food": "Vinegar's acetic acid donates H⁺: an electrophile in the kitchen.",
+    "gaming": "Red zones donate, blue zones accept: read the charge map like a minimap.",
+    "health": "Many drugs act as electrophiles that bond to a nucleophilic site on a target enzyme.",
+    "racing": "Opposite charges attract like magnets on a slot-car track."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "polar"
+    },
+    {
+     "type": "figure",
+     "view": "polar",
+     "caption": "Computed: charge maps of nucleophiles and electrophiles. Red is electron-rich, blue electron-poor."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "polar"
+     ],
+     "title": "Practice: kinds of reactions, mechanisms and polar reactions"
+    }
+   ],
+   "check": {
+    "q": "CN⁻ is likely to behave as:",
+    "options": [
+     {
+      "t": "a nucleophile",
+      "ok": true,
+      "fb": "Right. It is negatively charged."
+     },
+     {
+      "t": "an electrophile",
+      "ok": false,
+      "fb": "Not quite. It has electrons to give."
+     },
+     {
+      "t": "a radical",
+      "ok": false,
+      "fb": "Not quite. All its electrons are paired."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "How many general kinds of organic reactions are there?",
+   "options": [
+    "four",
+    "two",
+    "three",
+    "six"
+   ],
+   "a": 0,
+   "why": "Section 6.1.",
+   "part": "p1"
+  },
+  {
+   "q": "An addition reaction leaves:",
+   "options": [
+    "no atoms left over",
+    "a small molecule",
+    "two products",
+    "an isomer"
+   ],
+   "a": 0,
+   "why": "Section 6.1.",
+   "part": "p1"
+  },
+  {
+   "q": "A rearrangement gives:",
+   "options": [
+    "an isomer",
+    "two products",
+    "a polymer",
+    "a radical"
+   ],
+   "a": 0,
+   "why": "Section 6.1.",
+   "part": "p1"
+  },
+  {
+   "q": "A reaction mechanism tells:",
+   "options": [
+    "which bonds break and form, and in what order",
+    "only the product",
+    "only the yield",
+    "the price"
+   ],
+   "a": 0,
+   "why": "Section 6.2.",
+   "part": "p2"
+  },
+  {
+   "q": "A full-headed curved arrow shows:",
+   "options": [
+    "two electrons moving",
+    "one electron moving",
+    "a proton moving",
+    "light"
+   ],
+   "a": 0,
+   "why": "Section 6.2.",
+   "part": "p2"
+  },
+  {
+   "q": "A radical is:",
+   "options": [
+    "a species with an unpaired electron",
+    "an anion",
+    "a cation",
+    "a polar molecule"
+   ],
+   "a": 0,
+   "why": "Section 6.2.",
+   "part": "p2"
+  },
+  {
+   "q": "The carbon of chloromethane is:",
+   "options": [
+    "δ+",
+    "δ−",
+    "neutral",
+    "a radical"
+   ],
+   "a": 0,
+   "why": "Section 6.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Protonating methanol makes its carbon:",
+   "options": [
+    "more electron-poor",
+    "more electron-rich",
+    "a radical",
+    "unchanged"
+   ],
+   "a": 0,
+   "why": "Section 6.3.",
+   "part": "p3"
+  },
+  {
+   "q": "A nucleophile:",
+   "options": [
+    "donates an electron pair",
+    "accepts an electron pair",
+    "has an unpaired electron",
+    "is always positive"
+   ],
+   "a": 0,
+   "why": "Section 6.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Water acts as an electrophile when it:",
+   "options": [
+    "donates H⁺",
+    "donates a lone pair",
+    "forms a radical",
+    "boils"
+   ],
+   "a": 0,
+   "why": "Section 6.3.",
+   "part": "p3"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Four kinds",
+   "body": "Addition, elimination, substitution, {{rearrangement}}.",
+   "say": "What happens."
+  },
+  {
+   "title": "Mechanism",
+   "body": "Which bonds break and {{form}}, in what order.",
+   "say": "How it happens."
+  },
+  {
+   "title": "Two ways to break",
+   "body": "Heterolytic: {{polar}}. Homolytic: radical.",
+   "say": "Full arrows versus fishhooks."
+  },
+  {
+   "title": "Polarity",
+   "body": "C is δ+ except next to a {{metal}}.",
+   "say": "Chloromethane versus methyllithium."
+  },
+  {
+   "title": "Nucleophile",
+   "body": "Electron-rich, {{donates}} a pair.",
+   "say": "Lewis base."
+  },
+  {
+   "title": "Electrophile",
+   "body": "Electron-poor, {{accepts}} a pair.",
+   "say": "Lewis acid."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "How is a nucleophile different from a Lewis base?"
+  },
+  {
+   "who": "T",
+   "text": "Mostly in vocabulary. Both donate an electron pair. Chemists say nucleophile when the pair goes to carbon, and base when it goes to a proton."
+  },
+  {
+   "who": "S",
+   "text": "How do I tell which atom in a molecule is the reactive one?"
+  },
+  {
+   "who": "T",
+   "text": "Look at the charge map. The live figure colors each molecule's surface: red is electron-rich, where a nucleophile attacks from, and blue is electron-poor, where an electrophile gets attacked. Compare chloromethane's carbon with methyllithium's."
+  },
+  {
+   "who": "S",
+   "text": "Why are radical reactions less common?"
+  },
+  {
+   "who": "T",
+   "text": "Radicals are so reactive they're hard to control, and most organic molecules have only paired electrons. Polar reactions dominate both the lab and the cell."
+  }
+ ],
+ "mindmap": {
+  "label": "Organic reactions",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Kinds",
+    "part": "p1",
+    "children": [
+     {
+      "label": "addition, elimination",
+      "part": "p1"
+     },
+     {
+      "label": "substitution, rearrangement",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Mechanisms",
+    "part": "p2",
+    "children": [
+     {
+      "label": "polar",
+      "part": "p2"
+     },
+     {
+      "label": "radical",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Polar reactions",
+    "part": "p3",
+    "children": [
+     {
+      "label": "nucleophiles",
+      "part": "p3"
+     },
+     {
+      "label": "electrophiles",
+      "part": "p3"
+     }
+    ]
+   }
+  ]
+ }
+}

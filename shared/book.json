@@ -142,6 +142,34 @@
    "short": "Stereochemistry"
   },
   {
+   "n": 6,
+   "title": "An Overview of Organic Reactions",
+   "pages": [
+    {
+     "path": "ch06/learn-6-1",
+     "sections": "6.1–6.3",
+     "title": "Kinds of Reactions, Mechanisms and Polar Reactions"
+    },
+    {
+     "path": "ch06/learn-6-4",
+     "sections": "6.4–6.6",
+     "title": "HBr Addition, Curved Arrows and Radical Reactions"
+    },
+    {
+     "path": "ch06/learn-6-7",
+     "sections": "6.7–6.11",
+     "title": "Equilibria, Bond Strengths, Energy Diagrams and Biological Reactions"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch06/reactions",
+     "title": "Organic reactions: charge maps, ethylene + HBr, bond strengths and an energy diagram"
+    }
+   ],
+   "short": "Reactions"
+  },
+  {
    "n": 10,
    "title": "Organohalides",
    "pages": [

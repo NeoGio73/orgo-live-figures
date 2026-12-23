@@ -1,0 +1,521 @@
+{
+ "title": "Equilibria, Bond Strengths, Energy Diagrams and Biological Reactions",
+ "section": "6.7–6.11",
+ "chapter": "Chapter 6",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/6-7-describing-a-reaction-equilibria-rates-and-energy-changes",
+ "figureUrl": "../reactions/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Equilibria",
+   "title": "Equilibria, rates and energy changes",
+   "text": {
+    "book": "<p>Every reaction can run forward or backward. For aA + bB ⇌ cC + dD, the equilibrium constant is K<sub>eq</sub> = [C]<sup>c</sup>[D]<sup>d</sup>/[A]<sup>a</sup>[B]<sup>b</sup>. K<sub>eq</sub> much larger than 1 means products are favored; near 1, both are present; much smaller than 1, the reaction runs backward. For ethylene + HBr, K<sub>eq</sub> ≈ 7.1 × 10<sup>7</sup> at room temperature, so more than 99.999 99% of the ethylene becomes bromoethane; above about 10<sup>3</sup>, less than 0.1% of the reactant is left.</p><p>The <b>Gibbs free-energy change</b> ΔG = G<sub>products</sub> − G<sub>reactants</sub> decides: negative is <b>exergonic</b>, positive <b>endergonic</b>. Standard values (ΔG°: 1 atm, usually 298 K; ΔG°′ for biology, pH 7.0 and 1.0 M) relate to K<sub>eq</sub> by ΔG° = −RT ln K<sub>eq</sub>, with R = 8.314 J/(K·mol): for ethylene + HBr, ΔG° = −44.8 kJ/mol. ΔG° = ΔH° − TΔS°. The <b>enthalpy change</b>, the heat of reaction, measures the change in bonding energy (negative: <b>exothermic</b>); the <b>entropy change</b> measures the change in freedom of motion: positive for A → B + C, negative for A + B → C, such as ethylene + HBr, ΔS° = −0.132 kJ/(K·mol). K<sub>eq</sub> tells how far a reaction goes, not how fast: gasoline is stable at 298 K despite a huge K<sub>eq</sub> for burning.</p>",
+    "plain": "<p><b>K<sub>eq</sub></b> ≫ 1: products. <b>ΔG° = −RT ln K<sub>eq</sub></b>: negative = exergonic.</p><p><b>ΔG° = ΔH° − TΔS°.</b> Ethylene + HBr: K 7.1 × 10⁷, ΔG° −44.8, ΔS° −0.132 kJ/(K·mol).</p><p>Equilibrium ≠ rate.</p>"
+   },
+   "examples": {
+    "sports": "K tells you who wins the game; the rate tells you how long it takes.",
+    "music": "An exergonic reaction resolves like a chord going home to the tonic.",
+    "food": "Sugar and oxygen have a huge K for burning, yet sugar sits safely in your pantry.",
+    "gaming": "ΔG is the net score; ΔH and TΔS are two stats that add up to it.",
+    "health": "Biochemists use ΔG°′, at pH 7, because cells aren't at pH 0.",
+    "racing": "Gasoline needs a spark: thermodynamics says burn, kinetics says wait."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "thermo"
+    },
+    {
+     "type": "figure",
+     "view": "thermo",
+     "caption": "Computed: ΔH°, ΔS°, ΔG° and K for ethylene + HBr → bromoethane, from scratch."
+    }
+   ],
+   "check": {
+    "q": "ΔG° = −44.8 kJ/mol means the reaction is:",
+    "options": [
+     {
+      "t": "exergonic, with a large K",
+      "ok": true,
+      "fb": "Right. Section 6.7."
+     },
+     {
+      "t": "endergonic",
+      "ok": false,
+      "fb": "Not quite. Negative ΔG° is exergonic."
+     },
+     {
+      "t": "necessarily fast",
+      "ok": false,
+      "fb": "Not quite. ΔG° says nothing about rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Bond strengths",
+   "title": "Bond dissociation energies",
+   "text": {
+    "book": "<p>Heat is released when bonds form and absorbed when they break. The energy needed to break a bond into two radical fragments in the gas phase at 25 °C is the <b>bond strength</b>, or <b>bond dissociation energy (D)</b>. A C–H bond in methane has D = 439.3 kJ/mol (105.0 kcal/mol): 439.3 kJ/mol must be added to break it into ·CH<sub>3</sub> and ·H, and the same amount is released when they combine. Table 6.3 lists many others, from Cl–Cl (242) and Br–Br (194) to H–F (570) and the C=C bond of ethylene (728).</p><p>Because forming product bonds releases heat and breaking reactant bonds absorbs it, exothermic reactions are favored by weak bonds in the reactants and strong bonds in the products. \"Energy-rich\" compounds such as ATP aren't special; they have relatively weak bonds. When glycerol 3-phosphate reacts with water only 9 kJ/mol of heat is released (ΔH°′ = −9 kJ/mol), but ATP releases 30 kJ/mol, because the bond broken in ATP is substantially weaker.</p>",
+    "plain": "<p><b>D:</b> energy to break a bond into two radicals (gas, 25 °C). CH₃–H: 439 kJ/mol.</p><p><b>Exothermic</b> when weak bonds break and strong bonds form. ATP's bond is weak: 30 versus 9 kJ/mol.</p>"
+   },
+   "examples": {
+    "sports": "Breaking a tackle takes energy; locking into a stronger hold releases it.",
+    "music": "A tight string stores energy; its snap releases it.",
+    "food": "Your food's energy comes from turning weaker bonds into the strong bonds of CO₂ and water.",
+    "gaming": "Bond strength is a durability stat: Cl–Cl breaks easily, H–F hardly at all.",
+    "health": "ATP powers muscles by trading a weak bond for stronger ones.",
+    "racing": "Fuel's energy: weak C–C and C–H bonds become strong C=O and O–H bonds."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "bde"
+    },
+    {
+     "type": "figure",
+     "view": "bde",
+     "caption": "Computed: 23 bond strengths of Table 6.3 recalculated, with the CCSD(T) gold standard where the molecules are small enough."
+    }
+   ],
+   "check": {
+    "q": "Which reaction is favored to be exothermic?",
+    "options": [
+     {
+      "t": "one that breaks weak bonds and forms strong ones",
+      "ok": true,
+      "fb": "Right. Section 6.8."
+     },
+     {
+      "t": "one that breaks strong bonds and forms weak ones",
+      "ok": false,
+      "fb": "Not quite. That absorbs heat."
+     },
+     {
+      "t": "any with a catalyst",
+      "ok": false,
+      "fb": "Not quite. Catalysts change rates, not ΔH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Energy diagrams",
+   "title": "Energy diagrams, transition states and intermediates",
+   "text": {
+    "book": "<p>An <b>energy diagram</b> plots energy against the <b>reaction coordinate</b>, the progress from reactants to products. As ethylene and HBr approach, their electron clouds repel and the energy rises until, with enough force and the right orientation, the new C–H bond starts to form. The maximum is the <b>transition state</b>: an unstable activated complex with the π and H–Br bonds partly broken and the C–H bond partly formed. The difference between reactants and transition state is the <b>activation energy, ΔG<sup>‡</sup></b>: high means slow, low means fast, like a mountain pass for hikers. Many organic reactions have 40–150 kJ/mol (10–35 kcal/mol); ethylene + HBr about 140 kJ/mol. Below about 80 kJ/mol reactions run at or below room temperature. Each reaction has its own profile: fast or slow, exergonic or endergonic.</p><p>The carbocation formed in the first step is a <b>reaction intermediate</b>: it reacts further with Br<sup>−</sup> in a second step with its own ΔG<sup>‡</sup> and ΔG°. It sits in an energy well between the two transition states, higher than reactants and products, so it can't normally be isolated. The overall ΔG<sup>‡</sup> runs from the reactants to the highest transition state; the overall ΔG° from reactants to products. Biological reactions must have low barriers at body temperature and release energy in small amounts, so enzymes route them through many small steps.</p>",
+    "plain": "<p><b>Transition state:</b> the energy maximum of a step. <b>ΔG‡:</b> its height (rate). <b>ΔG°:</b> reactants to products (equilibrium).</p><p><b>Intermediate:</b> a well between steps. Overall ΔG‡ = to the highest TS.</p>"
+   },
+   "examples": {
+    "sports": "The transition state is the top of the high-jump bar: you can't stay there.",
+    "music": "A suspended chord is a transition state: it has to resolve one way or the other.",
+    "food": "Cooking raises the temperature so more molecules clear the activation barrier.",
+    "gaming": "Intermediates are checkpoints in a valley between two bosses.",
+    "health": "Enzymes lower barriers so reactions run at 37 °C.",
+    "racing": "A hill climb: the summit is the transition state, the dip between peaks an intermediate."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "diagram"
+    },
+    {
+     "type": "figure",
+     "view": "chain",
+     "caption": "Computed: a real energy diagram, the methane chlorination chain, with its transition states and radical intermediates."
+    }
+   ],
+   "check": {
+    "q": "The overall rate of a multistep reaction is set by:",
+    "options": [
+     {
+      "t": "the highest transition state",
+      "ok": true,
+      "fb": "Right. Section 6.10."
+     },
+     {
+      "t": "the first step always",
+      "ok": false,
+      "fb": "Not quite. Only if its TS is highest."
+     },
+     {
+      "t": "the most stable intermediate",
+      "ok": false,
+      "fb": "Not quite. Intermediates aren't the barrier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Biology vs lab",
+   "title": "Biological and laboratory reactions",
+   "text": {
+    "book": "<p>Laboratory reactions usually run in an organic solvent such as ether or dichloromethane, over a wide range of temperatures (−80 to 150 °C), often without catalysts; biological reactions run in water inside cells, at the organism's temperature, catalyzed by <b>enzymes</b>. An enzyme is a large, globular protein with an <b>active site</b>, a protected pocket lined with acidic or basic groups and shaped to hold the substrate in the right orientation. Hexokinase, for instance, transfers a phosphate from ATP to glucose in the first step of glucose metabolism, with a lysine acting as a base.</p><p>Laboratory reagents are small and simple (Br<sub>2</sub>, HCl, NaBH<sub>4</sub>, CrO<sub>3</sub>), while biology uses complex <i>coenzymes</i> such as ATP and NADH; of all of NADH's atoms, only one hydrogen is transferred to a double bond, and the rest provides shape for binding and solubility. Biological equations often show only the main reactant and product, with ATP → ADP written on a curved arrow. Finally, a laboratory catalyst may work on thousands of substrates, but an enzyme usually catalyzes one specific reaction; that exquisite specificity makes life possible.</p>",
+    "plain": "<p><b>Lab:</b> organic solvent, any temperature, simple reagents, little specificity.</p><p><b>Biology:</b> water, body temperature, enzymes with active sites, coenzymes (ATP, NADH), high specificity.</p>"
+   },
+   "examples": {
+    "sports": "An enzyme is a specialist coach; a lab catalyst, a generalist trainer.",
+    "music": "Lab chemistry is a solo; biology is an orchestra with a conductor for every part.",
+    "food": "Yeast enzymes ferment sugar at room temperature; the lab would need heat and acid.",
+    "gaming": "Coenzymes are reusable power-ups: ATP gets recharged and spent again.",
+    "health": "Hexokinase starts the metabolism of every glucose you eat.",
+    "racing": "An enzyme's active site is a pit box built for one car."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "bio"
+    }
+   ],
+   "check": {
+    "q": "Of NADH's atoms, how many are transferred to a C=C bond?",
+    "options": [
+     {
+      "t": "one hydrogen",
+      "ok": true,
+      "fb": "Right. Section 6.11."
+     },
+     {
+      "t": "all of them",
+      "ok": false,
+      "fb": "Not quite. Most of it is for binding."
+     },
+     {
+      "t": "none",
+      "ok": false,
+      "fb": "Not quite. One hydrogen is transferred."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Drugs",
+   "title": "Chemistry Matters: where do drugs come from?",
+   "text": {
+    "book": "<p>U.S. pharmaceutical companies spent some $200 billion on drug research and development in 2020, and government agencies and private foundations another $28 billion. From 1983 to 2022, the result was 1237 <i>new molecular entities</i> (NMEs) approved by the FDA. A study at the U.S. National Cancer Institute found that only about 33% of new drugs are entirely synthetic and unrelated to any natural substance. The other 67% take their lead from nature: vaccines and engineered proteins 15%, unmodified <i>natural products</i> (small molecules from bacteria, plants, algae and other organisms) 24%, and chemically modified natural products 28%.</p><p>After a candidate is found among thousands screened, it takes on average 9 to 10 years to win approval. Safety in animals and an economical synthesis come first, then an Investigational New Drug (IND) application. Phase I trials in healthy volunteers check safety (about 70% pass); phase II, 1 to 2 years in several hundred patients, checks safety and efficacy (about 33% of the original group pass); phase III, on a large sample of patients, documents safety, dosage and efficacy, and only about 25% of the original group reach the end. A New Drug Application (NDA) then goes to the FDA, whose review can take another 2 years. Ten years and at least $500 million later, about 20% of the drugs that began testing are approved. Gardasil, introduced in June 2006, was the first vaccine approved to prevent a cancer.</p>",
+    "plain": "<p><b>Sources:</b> 33% synthetic; 67% from nature (24% natural products, 28% modified, 15% biologics).</p><p><b>Trials:</b> phase I (70% pass), II (33%), III (25%); ~10 years, $500 million+, ~20% approved.</p>"
+   },
+   "examples": {
+    "sports": "Drug trials are a playoff bracket: most entrants go home early.",
+    "music": "Like a hit record: thousands of demos for one chart-topper.",
+    "food": "Many drugs began as plant compounds: aspirin's ancestor came from willow bark.",
+    "gaming": "Phases I–III are levels; only about 1 in 5 players beats the game.",
+    "health": "Gardasil prevents infections that cause cervical cancer.",
+    "racing": "Developing a drug takes about as long as a full F1 career."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "drugs"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "energy"
+     ],
+     "title": "Practice: equilibria, bond strengths, energy diagrams and drugs"
+    }
+   ],
+   "check": {
+    "q": "About what fraction of new drugs take their lead from nature?",
+    "options": [
+     {
+      "t": "67%",
+      "ok": true,
+      "fb": "Right. Chemistry Matters."
+     },
+     {
+      "t": "33%",
+      "ok": false,
+      "fb": "Not quite. That's the entirely synthetic share."
+     },
+     {
+      "t": "5%",
+      "ok": false,
+      "fb": "Not quite. Far more."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "K_eq above about 10³ means less than ___ reactant left:",
+   "options": [
+    "0.1%",
+    "50%",
+    "10%",
+    "1%"
+   ],
+   "a": 0,
+   "why": "Section 6.7.",
+   "part": "p1"
+  },
+  {
+   "q": "ΔG°′ refers to:",
+   "options": [
+    "pH 7.0 and 1.0 M",
+    "0 K",
+    "pH 0",
+    "1 atm only"
+   ],
+   "a": 0,
+   "why": "Section 6.7.",
+   "part": "p1"
+  },
+  {
+   "q": "An endothermic reaction has ΔH that is:",
+   "options": [
+    "positive",
+    "negative",
+    "zero",
+    "undefined"
+   ],
+   "a": 0,
+   "why": "Section 6.7.",
+   "part": "p1"
+  },
+  {
+   "q": "D for the C–H bond of methane is:",
+   "options": [
+    "439.3 kJ/mol",
+    "105.0 kJ/mol",
+    "728 kJ/mol",
+    "242 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 6.8.",
+   "part": "p2"
+  },
+  {
+   "q": "ATP + water releases about:",
+   "options": [
+    "30 kJ/mol",
+    "9 kJ/mol",
+    "300 kJ/mol",
+    "0"
+   ],
+   "a": 0,
+   "why": "Section 6.8.",
+   "part": "p2"
+  },
+  {
+   "q": "Ethylene + HBr's activation energy is about:",
+   "options": [
+    "140 kJ/mol",
+    "14 kJ/mol",
+    "44.8 kJ/mol",
+    "728 kJ/mol"
+   ],
+   "a": 0,
+   "why": "Section 6.9.",
+   "part": "p3"
+  },
+  {
+   "q": "A transition state can be:",
+   "options": [
+    "imagined but not isolated",
+    "isolated and bottled",
+    "the final product",
+    "a catalyst"
+   ],
+   "a": 0,
+   "why": "Section 6.9.",
+   "part": "p3"
+  },
+  {
+   "q": "An enzyme's protected pocket is its:",
+   "options": [
+    "active site",
+    "coenzyme",
+    "substrate",
+    "transition state"
+   ],
+   "a": 0,
+   "why": "Section 6.11.",
+   "part": "p4"
+  },
+  {
+   "q": "Hexokinase transfers a phosphate from ATP to:",
+   "options": [
+    "glucose",
+    "NADH",
+    "water",
+    "lysine"
+   ],
+   "a": 0,
+   "why": "Section 6.11.",
+   "part": "p4"
+  },
+  {
+   "q": "About what share of drugs entering human trials is approved?",
+   "options": [
+    "20%",
+    "70%",
+    "50%",
+    "1%"
+   ],
+   "a": 0,
+   "why": "Chemistry Matters.",
+   "part": "p5"
+  }
+ ],
+ "slides": [
+  {
+   "title": "K and ΔG°",
+   "body": "ΔG° = −RT ln {{K_eq}}.",
+   "say": "−44.8 kJ/mol for ethylene + HBr."
+  },
+  {
+   "title": "ΔH and ΔS",
+   "body": "ΔG° = ΔH° − {{TΔS°}}.",
+   "say": "Additions lose entropy."
+  },
+  {
+   "title": "Bond strengths",
+   "body": "CH₃–H: {{439}} kJ/mol.",
+   "say": "Table 6.3."
+  },
+  {
+   "title": "Transition state",
+   "body": "The {{top}} of the barrier.",
+   "say": "ΔG‡ sets the rate."
+  },
+  {
+   "title": "Intermediate",
+   "body": "A {{well}} between steps.",
+   "say": "The carbocation."
+  },
+  {
+   "title": "Enzymes",
+   "body": "Many {{small}} steps.",
+   "say": "Active site, specificity."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "If a reaction has a big K, why doesn't it happen right away?"
+  },
+  {
+   "who": "T",
+   "text": "K is about where the reaction ends up; the barrier, ΔG‡, is about how fast it gets there. Gasoline and oxygen have a huge K but need a spark to clear the barrier."
+  },
+  {
+   "who": "S",
+   "text": "How good are the numbers in Table 6.3?"
+  },
+  {
+   "who": "T",
+   "text": "They're experimental, mostly good to a few kJ/mol. The live figure recalculates 23 of them from scratch with two methods and plots computed against tabulated, so you can see which bonds agree and where the methods drift."
+  },
+  {
+   "who": "S",
+   "text": "Can you actually compute a transition state?"
+  },
+  {
+   "who": "T",
+   "text": "Yes: it's a saddle point, a maximum along one direction and a minimum along all others. The figure finds the transition state where Cl· pulls a hydrogen off methane, confirms it has exactly one imaginary vibration, and puts it on a real energy diagram."
+  }
+ ],
+ "mindmap": {
+  "label": "Describing reactions",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Equilibria",
+    "part": "p1",
+    "children": [
+     {
+      "label": "K and ΔG°",
+      "part": "p1"
+     },
+     {
+      "label": "ΔH and ΔS",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Bond strengths",
+    "part": "p2",
+    "children": [
+     {
+      "label": "Table 6.3",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Energy diagrams",
+    "part": "p3",
+    "children": [
+     {
+      "label": "transition states",
+      "part": "p3"
+     },
+     {
+      "label": "intermediates",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Biology",
+    "part": "p4",
+    "children": [
+     {
+      "label": "enzymes",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "Drugs",
+    "part": "p5",
+    "children": [
+     {
+      "label": "trials",
+      "part": "p5"
+     }
+    ]
+   }
+  ]
+ }
+}
