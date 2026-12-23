@@ -198,6 +198,34 @@
    "short": "Alkenes"
   },
   {
+   "n": 8,
+   "title": "Alkenes: Reactions and Synthesis",
+   "pages": [
+    {
+     "path": "ch08/learn-8-1",
+     "sections": "8.1–8.5",
+     "title": "Preparing Alkenes, Halogenation, Halohydrins and Hydration"
+    },
+    {
+     "path": "ch08/learn-8-6",
+     "sections": "8.6–8.9",
+     "title": "Hydrogenation, Epoxidation, Hydroxylation, Cleavage and Carbenes"
+    },
+    {
+     "path": "ch08/learn-8-10",
+     "sections": "8.10–8.13",
+     "title": "Polymers, Biological Radicals, Reaction Stereochemistry and Terpenes"
+    }
+   ],
+   "figures": [
+    {
+     "path": "ch08/additions",
+     "title": "Alkene additions: bromonium ions, hydration, hydroboration, addition energies and carbenes"
+    }
+   ],
+   "short": "Additions"
+  },
+  {
    "n": 10,
    "title": "Organohalides",
    "pages": [

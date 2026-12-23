@@ -1,0 +1,512 @@
+{
+ "title": "Preparing Alkenes, Halogenation, Halohydrins and Hydration",
+ "section": "8.1–8.5",
+ "chapter": "Chapter 8",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/8-1-preparing-alkenes-a-preview-of-elimination-reactions",
+ "figureUrl": "../additions/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Preparing",
+   "title": "Preparing alkenes: a preview of eliminations",
+   "text": {
+    "book": "<p>With the background of reactions in place, the chapters now turn to the major functional groups one at a time. The aim is to see the general patterns that tie the reactions together, but there are no shortcuts: you have to know the reactions. Alkene additions occur widely in the lab and in living organisms. Besides HX, this chapter covers adding a halogen (X<sub>2</sub>) to give a 1,2-dihalide, a hypohalous acid (HOX) to give a halohydrin, water to give an alcohol, hydrogen to give an alkane, one oxygen to give a three-membered cyclic ether called an <b>epoxide</b>, and two OH groups to give a 1,2-diol.</p><p>Alkenes are made mostly by <b>elimination</b> reactions, the reverse of additions: usually from alcohols in living systems and from alcohols or alkyl halides in the lab. The two most common are <i>dehydrohalogenation</i>, loss of HX from an alkyl halide with a strong base (bromocyclohexane and KOH in ethanol give cyclohexene), and <i>dehydration</i>, loss of water from an alcohol with a strong acid (1-methylcyclohexanol warmed with aqueous sulfuric acid in THF gives 1-methylcyclohexene). Biological dehydrations rarely involve isolated alcohols; the −OH is normally two carbons from a C=O group, as when β-hydroxybutyryl ACP becomes <i>trans</i>-crotonyl ACP in fat biosynthesis (ACP: acyl carrier protein). Chapter 11 covers eliminations in detail.</p>",
+    "plain": "<p><b>Elimination makes alkenes:</b> lose HX with a base (dehydrohalogenation) or lose H₂O with an acid (dehydration).</p><p>In biology, the OH is two carbons from a C=O.</p>"
+   },
+   "examples": {
+    "sports": "Addition and elimination are a substitution and its reverse: one player on, one player off.",
+    "music": "Elimination is a rest: take a note out and the line closes up into a new chord.",
+    "food": "Your body builds fats by a cycle that includes a dehydration step every two carbons.",
+    "gaming": "Add and eliminate are inverse moves, like equip and unequip.",
+    "health": "Fatty-acid synthesis in your liver runs a dehydration step on every cycle.",
+    "racing": "Dehydration in the lab: a strong acid strips water off, like a pit crew pulling a wheel."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "prep"
+    }
+   ],
+   "check": {
+    "q": "Bromocyclohexane + KOH in ethanol gives:",
+    "options": [
+     {
+      "t": "cyclohexene",
+      "ok": true,
+      "fb": "Right. Dehydrohalogenation."
+     },
+     {
+      "t": "cyclohexanol",
+      "ok": false,
+      "fb": "Not quite. That would be a substitution."
+     },
+     {
+      "t": "bromocyclohexene",
+      "ok": false,
+      "fb": "Not quite. HBr is lost, not H₂."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Halogenation",
+   "title": "Halogenation: addition of X₂",
+   "text": {
+    "book": "<p>Bromine and chlorine add rapidly to alkenes to give 1,2-dihalides. Nearly 50 million tons of 1,2-dichloroethane (ethylene dichloride) are made each year, much of it from Cl<sub>2</sub> and ethylene, as a solvent and as the starting material for poly(vinyl chloride), PVC. Fluorine is too reactive to control in most lab work, and iodine doesn't react with most alkenes.</p><p>A plausible mechanism would add Br<sup>+</sup> to give a carbocation, which Br<sup>−</sup> then captures. But that doesn't fit the stereochemistry. Bromination of cyclopentene gives only <i>trans</i>-1,2-dibromocyclopentane, not the cis/trans mixture a planar carbocation would allow: the two bromines come from opposite faces, <b>anti stereochemistry</b>. In 1937 George Kimball and Irving Roberts proposed that the intermediate is a <b>bromonium ion</b>, R<sub>2</sub>Br<sup>+</sup>, formed in one step as the alkene reacts with Br<sub>2</sub> and Br<sup>−</sup> leaves (a chloronium ion, R<sub>2</sub>Cl<sup>+</sup>, is similar). The large bromine shields one face, so Br<sup>−</sup> attacks from the other, giving the trans product.</p><p>The bromonium ion was deduced from experiments more than 85 years ago, a striking piece of chemical logic. Strong support came later from George Olah at the University of Southern California, who made stable solutions of cyclic bromonium ions in liquid SO<sub>2</sub>. Halogenation also occurs in nature, mainly in marine organisms in halide-rich water: <i>haloperoxidases</i> use H<sub>2</sub>O<sub>2</sub> to oxidize Br<sup>−</sup> or Cl<sup>−</sup> to an equivalent of Br<sup>+</sup> or Cl<sup>+</sup>. Halomon, an antitumor pentahalide from red algae, probably forms by two additions of BrCl through bromonium ions.</p>",
+    "plain": "<p><b>Halogenation:</b> alkene + Br₂ or Cl₂ → 1,2-dihalide.</p><p><b>Anti addition</b> through a cyclic <b>bromonium ion</b>: Br⁻ attacks from the back.</p>"
+   },
+   "examples": {
+    "sports": "The bromonium ion is a defender blocking one side, so the attack has to come from the other.",
+    "music": "Anti addition: one note above the staff, one below, never both on the same side.",
+    "food": "PVC food wrap starts from 1,2-dichloroethane, made by adding Cl₂ to ethylene.",
+    "gaming": "The bromonium ion is a shield bubble on one face: you can only hit the open side.",
+    "health": "Red algae make halogenated compounds such as halomon, studied for anticancer activity.",
+    "racing": "Much car wiring insulation is PVC, built from chlorinated ethylene."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "halo"
+    },
+    {
+     "type": "figure",
+     "view": "bromo",
+     "caption": "Computed: the bromonium ions of ethylene, propene and 2-methylpropene, and how unevenly the bromine bridges the two carbons."
+    }
+   ],
+   "check": {
+    "q": "Cyclopentene + Br₂ gives only the trans dibromide because:",
+    "options": [
+     {
+      "t": "a bromonium ion blocks one face",
+      "ok": true,
+      "fb": "Right. Section 8.2."
+     },
+     {
+      "t": "a planar carbocation forms",
+      "ok": false,
+      "fb": "Not quite. That would give both."
+     },
+     {
+      "t": "Br₂ adds in one step to one face",
+      "ok": false,
+      "fb": "Not quite. That would give cis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Halohydrins",
+   "title": "Halohydrins from alkenes: addition of HO–X",
+   "text": {
+    "book": "<p>With Br<sub>2</sub> or Cl<sub>2</sub> in the presence of water, alkenes give 1,2-halo alcohols, <b>halohydrins</b>. The bromonium ion normally reacts with the only nucleophile around, Br<sup>−</sup>, but another nucleophile can intercept it. At high concentration, water competes with Br<sup>−</sup> and attacks the bromonium ion; loss of a proton gives a <i>bromohydrin</i>, the net addition of HO–Br. The OH ends up on the more substituted carbon.</p><p>Few alkenes dissolve in water, so bromohydrins are usually made in aqueous dimethyl sulfoxide, CH<sub>3</sub>SOCH<sub>3</sub> (DMSO), with <i>N</i>-bromosuccinimide (NBS), a stable, easily handled solid that slowly releases Br<sub>2</sub> in water. Bromine itself works but is more dangerous. An aromatic ring in the same molecule doesn't react, even though it seems to have three double bonds: aromatic rings are unusually stable (Section 15.2). Halohydrin formation also occurs in marine organisms, again through haloperoxidases.</p>",
+    "plain": "<p><b>Halohydrin:</b> X₂ + H₂O adds X and OH. Water opens the bromonium ion.</p><p><b>OH → more substituted carbon.</b> NBS in aqueous DMSO is the usual Br₂ source.</p>"
+   },
+   "examples": {
+    "sports": "Water is the substitute who gets in first because there are so many of them on the bench.",
+    "music": "Two instruments compete for the same note; the louder section (water) wins.",
+    "food": "In water, H₂O molecules vastly outnumber bromide ions, so water wins the race.",
+    "gaming": "A crowded server: the most common player (water) grabs the drop first.",
+    "health": "Marine algae and sponges make many halogenated compounds, some studied as drug leads.",
+    "racing": "When the field is full of one make, that make usually wins the pole."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "hydrin"
+    }
+   ],
+   "check": {
+    "q": "In bromohydrin formation, water attacks:",
+    "options": [
+     {
+      "t": "the more substituted carbon of the bromonium ion",
+      "ok": true,
+      "fb": "Right. It carries more positive charge."
+     },
+     {
+      "t": "the less substituted carbon",
+      "ok": false,
+      "fb": "Not quite. That's where Br stays bonded more tightly."
+     },
+     {
+      "t": "the bromine",
+      "ok": false,
+      "fb": "Not quite. Water attacks carbon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Oxymercuration",
+   "title": "Hydration by acid and by oxymercuration",
+   "text": {
+    "book": "<p>Water adds to alkenes to give alcohols, <i>hydration</i>. With a strong acid such as H<sub>2</sub>SO<sub>4</sub> the mechanism resembles HX addition: protonation gives a carbocation, water adds to give ROH<sub>2</sub><sup>+</sup>, and loss of H<sup>+</sup> gives the alcohol and regenerates the catalyst. Most ethanol is now made by fermentation, but about 90,000 tons a year in the United States come from hydration of ethylene, an industrial process that needs 250 °C and strong acid, too harsh for lab use. Biological hydrations need a C=O next to the C=C; fumarate becomes malate in the citric acid cycle by a mechanism through an anion, not a carbocation (Section 19.13).</p><p>Lab chemists can choose any solvent, temperature and element. Alkenes are often hydrated by <b>oxymercuration–demercuration</b>: mercury(II) acetate adds Hg<sup>2+</sup> to the alkene to give a <i>mercurinium ion</i>, similar to a bromonium ion; water attacks, a proton is lost, and a stable organomercury compound forms. Sodium borohydride, NaBH<sub>4</sub>, then replaces the mercury with hydrogen, a complex step involving radicals; that hydrogen can come from either face. The OH attaches to the more substituted carbon: Markovnikov addition of water.</p>",
+    "plain": "<p><b>Acid hydration:</b> carbocation route; industrial, harsh.</p><p><b>Oxymercuration:</b> Hg(OAc)₂, H₂O; then NaBH₄. Markovnikov OH, mild, no carbocation.</p>"
+   },
+   "examples": {
+    "sports": "Oxymercuration is a set play: mercury holds the position until NaBH₄ swaps in the hydrogen.",
+    "music": "Acid hydration is playing loud and fast (250 °C); oxymercuration gets the same notes at room temperature.",
+    "food": "Most drinking alcohol comes from fermentation; industrial ethanol is also made by hydrating ethylene.",
+    "gaming": "Two ways to the same Markovnikov loot: brute force (acid, heat) or a precise combo (mercury).",
+    "health": "Every turn of your citric acid cycle hydrates fumarate to malate.",
+    "racing": "US fuel ethanol comes from corn fermentation; ethylene hydration makes industrial ethanol."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "hg"
+    },
+    {
+     "type": "figure",
+     "view": "hydration",
+     "caption": "Computed: ethylene + water → ethanol, ΔG° and the equilibrium constant from room temperature to 300 °C."
+    }
+   ],
+   "check": {
+    "q": "Oxymercuration–demercuration gives:",
+    "options": [
+     {
+      "t": "the Markovnikov alcohol, without rearrangements",
+      "ok": true,
+      "fb": "Right. Section 8.4."
+     },
+     {
+      "t": "the non-Markovnikov alcohol",
+      "ok": false,
+      "fb": "Not quite. That's hydroboration."
+     },
+     {
+      "t": "a diol",
+      "ok": false,
+      "fb": "Not quite. Only one OH is added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Hydroboration",
+   "title": "Hydration by hydroboration",
+   "text": {
+    "book": "<p>A method that gives the complementary, non-Markovnikov product was discovered in 1959 by H. C. Brown at Purdue: <b>hydroboration</b>, the addition of a B–H bond of borane, BH<sub>3</sub>, to an alkene to give an organoborane, RBH<sub>2</sub>, which basic hydrogen peroxide oxidizes to an alcohol. Boron has only six valence electrons, so BH<sub>3</sub> is a strong Lewis acid; in tetrahydrofuran it accepts a pair from the solvent to form a stable BH<sub>3</sub>–THF complex. It adds rapidly three times: one BH<sub>3</sub> and three cyclohexenes give tricyclohexylborane, and H<sub>2</sub>O<sub>2</sub> in base replaces the three C–B bonds with C–OH, giving three cyclohexanols.</p><p>The regiochemistry is what makes it useful. 1-Methylcyclopentene gives <i>trans</i>-2-methylcyclopentanol: B and H add from the same face (<b>syn stereochemistry</b>), with boron on the less substituted carbon, and the oxidation replaces boron by OH with the same stereochemistry, an overall syn, non-Markovnikov addition of water. The reaction occurs in one step without a carbocation: the C–H and C–B bonds form at the same time on the same face, and the transition state with boron on the less crowded carbon is lower in energy.</p><p>Worked examples. 2-Methyl-2-pentene with BH<sub>3</sub> then H<sub>2</sub>O<sub>2</sub>/OH<sup>−</sup> gives 2-methyl-3-pentanol; with Hg(OAc)<sub>2</sub> then NaBH<sub>4</sub>, 2-methyl-2-pentanol. To make 4-methyl-3-hexanol, work backward: the OH carbon was a double-bond carbon, so the starting alkene was 4-methyl-2-hexene or 3-methyl-3-hexene. The first, with two equally substituted alkene carbons, would give a mixture; the second, trisubstituted, gives only the target by hydroboration.</p>",
+    "plain": "<p><b>Hydroboration–oxidation:</b> BH₃, then H₂O₂/OH⁻. OH → less substituted carbon, syn.</p><p>One step, no carbocation. Complement to oxymercuration.</p>"
+   },
+   "examples": {
+    "sports": "Hydroboration is a two-on-one: H and B arrive together from the same side.",
+    "music": "Two notes struck together, from the same hand: syn.",
+    "food": "Hydroboration is a standard lab route from a terminal alkene to a primary alcohol.",
+    "gaming": "The anti-Markovnikov route: the same alkene, the other loot table.",
+    "health": "Brown's hydroboration earned a share of the 1979 Nobel Prize in Chemistry.",
+    "racing": "Boron takes the outside line, the less crowded carbon."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "hb"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "add1"
+     ],
+     "title": "Practice: eliminations, halogenation, halohydrins and hydration"
+    }
+   ],
+   "check": {
+    "q": "1-Methylcyclopentene + BH₃, then H₂O₂/OH⁻ gives:",
+    "options": [
+     {
+      "t": "trans-2-methylcyclopentanol",
+      "ok": true,
+      "fb": "Right. Syn, non-Markovnikov."
+     },
+     {
+      "t": "1-methylcyclopentanol",
+      "ok": false,
+      "fb": "Not quite. That's the Markovnikov product."
+     },
+     {
+      "t": "cis-2-methylcyclopentanol",
+      "ok": false,
+      "fb": "Not quite. H and OH add syn, so OH ends up trans to the methyl."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Additions and eliminations are:",
+   "options": [
+    "reverse processes",
+    "the same reaction",
+    "both radical",
+    "unrelated"
+   ],
+   "a": 0,
+   "why": "Section 8.1.",
+   "part": "p1"
+  },
+  {
+   "q": "Dehydration needs:",
+   "options": [
+    "a strong acid",
+    "a strong base",
+    "light",
+    "H₂"
+   ],
+   "a": 0,
+   "why": "Section 8.1.",
+   "part": "p1"
+  },
+  {
+   "q": "The bromonium ion was proposed by:",
+   "options": [
+    "Kimball and Roberts, 1937",
+    "Olah, 1990",
+    "Markovnikov, 1869",
+    "Brown, 1959"
+   ],
+   "a": 0,
+   "why": "Section 8.2.",
+   "part": "p2"
+  },
+  {
+   "q": "Anti stereochemistry means the two groups add from:",
+   "options": [
+    "opposite faces",
+    "the same face",
+    "the same carbon",
+    "a carbocation"
+   ],
+   "a": 0,
+   "why": "Section 8.2.",
+   "part": "p2"
+  },
+  {
+   "q": "NBS is:",
+   "options": [
+    "N-bromosuccinimide",
+    "nitrobenzene sulfonate",
+    "a mercury salt",
+    "a borane"
+   ],
+   "a": 0,
+   "why": "Section 8.3.",
+   "part": "p3"
+  },
+  {
+   "q": "An aromatic ring in the substrate during bromohydrin formation:",
+   "options": [
+    "doesn't react",
+    "adds Br₂",
+    "adds water",
+    "is cleaved"
+   ],
+   "a": 0,
+   "why": "Section 8.3.",
+   "part": "p3"
+  },
+  {
+   "q": "Industrial hydration of ethylene runs at about:",
+   "options": [
+    "250 °C",
+    "25 °C",
+    "1000 °C",
+    "−78 °C"
+   ],
+   "a": 0,
+   "why": "Section 8.4.",
+   "part": "p4"
+  },
+  {
+   "q": "The intermediate in oxymercuration is a:",
+   "options": [
+    "mercurinium ion",
+    "carbocation",
+    "radical",
+    "borane"
+   ],
+   "a": 0,
+   "why": "Section 8.4.",
+   "part": "p4"
+  },
+  {
+   "q": "Borane is a strong Lewis acid because boron has:",
+   "options": [
+    "six valence electrons",
+    "a lone pair",
+    "a negative charge",
+    "eight electrons"
+   ],
+   "a": 0,
+   "why": "Section 8.5.",
+   "part": "p5"
+  },
+  {
+   "q": "Hydroboration was discovered by:",
+   "options": [
+    "H. C. Brown",
+    "George Olah",
+    "Roger Adams",
+    "Simmons and Smith"
+   ],
+   "a": 0,
+   "why": "Section 8.5.",
+   "part": "p5"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Eliminations",
+   "body": "Lose HX or {{H₂O}} to make an alkene.",
+   "say": "The reverse of addition."
+  },
+  {
+   "title": "Bromination",
+   "body": "{{Anti}} addition through a bromonium ion.",
+   "say": "Cyclopentene gives only trans."
+  },
+  {
+   "title": "Halohydrins",
+   "body": "Water opens the {{bromonium}} ion.",
+   "say": "OH on the more substituted carbon."
+  },
+  {
+   "title": "Oxymercuration",
+   "body": "Markovnikov OH, no {{rearrangements}}.",
+   "say": "Hg(OAc)₂ then NaBH₄."
+  },
+  {
+   "title": "Hydroboration",
+   "body": "Syn, {{non-Markovnikov}} OH.",
+   "say": "BH₃ then H₂O₂, OH⁻."
+  },
+  {
+   "title": "Complementary",
+   "body": "Two methods, {{two}} alcohols.",
+   "say": "Pick by where you want the OH."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "How did anyone know there was a bromonium ion in 1937, if they couldn't see it?"
+  },
+  {
+   "who": "T",
+   "text": "From the stereochemistry. Cyclopentene gives only the trans dibromide, and a flat carbocation can't explain that. A bridged ion that blocks one face can. Olah later made them in solution and studied them directly."
+  },
+  {
+   "who": "S",
+   "text": "And why does water go to the more substituted carbon in a halohydrin?"
+  },
+  {
+   "who": "T",
+   "text": "Because the bromonium ion isn't symmetric when the carbons differ. The figure computes it: with more alkyl groups on one carbon, the bromine sits farther from that carbon, which holds more of the positive charge, so water attacks there."
+  },
+  {
+   "who": "S",
+   "text": "So hydroboration is the opposite?"
+  },
+  {
+   "who": "T",
+   "text": "Its result is. There's no carbocation at all: B and H add together through one transition state. The figure finds both possible transition states for propene and shows the one with boron on the end carbon is lower."
+  }
+ ],
+ "mindmap": {
+  "label": "Additions I",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Eliminations",
+    "part": "p1",
+    "children": [
+     {
+      "label": "dehydration",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Halogenation",
+    "part": "p2",
+    "children": [
+     {
+      "label": "bromonium ion",
+      "part": "p2"
+     },
+     {
+      "label": "anti",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Halohydrins",
+    "part": "p3",
+    "children": [
+     {
+      "label": "NBS, H₂O",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Oxymercuration",
+    "part": "p4",
+    "children": [
+     {
+      "label": "Markovnikov",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "Hydroboration",
+    "part": "p5",
+    "children": [
+     {
+      "label": "syn, non-Markovnikov",
+      "part": "p5"
+     }
+    ]
+   }
+  ]
+ }
+}

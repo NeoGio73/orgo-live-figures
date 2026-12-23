@@ -1,0 +1,463 @@
+{
+ "title": "Hydrogenation, Epoxidation, Hydroxylation, Cleavage and Carbenes",
+ "section": "8.6–8.9",
+ "chapter": "Chapter 8",
+ "bookUrl": "https://openstax.org/books/organic-chemistry/pages/8-6-reduction-of-alkenes-hydrogenation",
+ "figureUrl": "../additions/index.html",
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "worked": {},
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Hydrogenation",
+   "title": "Reduction of alkenes: hydrogenation",
+   "text": {
+    "book": "<p>With H<sub>2</sub> and a metal catalyst such as palladium or platinum, alkenes give alkanes: the double bond is <b>hydrogenated</b>, or <i>reduced</i>. In organic chemistry a <b>reduction</b> is a reaction that increases electron density on carbon, by forming a bond to a less electronegative atom (usually H) or breaking a bond to a more electronegative one (usually O, N or a halogen). Palladium is used as a fine powder on charcoal (Pd/C); platinum as PtO<sub>2</sub>, <i>Adams' catalyst</i>, after Roger Adams of the University of Illinois.</p><p>Hydrogenation is <i>heterogeneous</i>: it occurs on the surface of solid catalyst particles. H<sub>2</sub> adsorbs on the surface, the alkene's π orbital complexes with a vacant metal orbital, hydrogen is inserted, and the alkane diffuses away. Both hydrogens come from the same surface, so the addition is usually <b>syn</b>. The reaction is very sensitive to steric hindrance: in α-pinene a methyl group over the top face blocks the catalyst, so hydrogen adds only from the bottom. Alkenes are hydrogenated much more easily than most other unsaturated groups; aldehydes, ketones, esters, nitriles and aromatic rings usually survive.</p><p>In the food industry, polyunsaturated vegetable oils (glycerol triesters of fatty acids with cis double bonds) are hydrogenated to make saturated fats for margarine and cooking. Incomplete hydrogenation can isomerize a remaining cis C=C to trans; trans fatty acids raise blood cholesterol and may contribute to heart disease. Biological reductions work differently: NADPH delivers a hydride ion (H:<sup>−</sup>) to a C=C next to a carbonyl, and an acid HA protonates the anion, as when <i>trans</i>-crotonyl ACP becomes butyryl ACP in fatty-acid biosynthesis.</p>",
+    "plain": "<p><b>Hydrogenation:</b> H₂ + Pd/C or PtO₂ → alkane, syn, from the less hindered face.</p><p><b>Reduction</b> (organic): more C–H, fewer C–O/N/X bonds.</p><p>Partial hydrogenation of oils can make trans fats.</p>"
+   },
+   "examples": {
+    "sports": "The catalyst surface is a dock both hydrogens launch from, so they land on the same side.",
+    "music": "Hydrogenation smooths a jagged line into a steady drone: every C=C becomes C–C.",
+    "food": "Margarine and shortening were made by hydrogenating vegetable oils.",
+    "gaming": "Pd/C is a buff that works on C=C but leaves ketones and esters alone.",
+    "health": "Trans fats from partial hydrogenation raise LDL cholesterol; the FDA has removed partially hydrogenated oils from US foods.",
+    "racing": "Catalytic converters also use platinum and palladium surfaces, for a different reaction."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "h2"
+    },
+    {
+     "type": "figure",
+     "view": "energies",
+     "caption": "Computed: how much energy each addition in this chapter releases, from hydrogenation to polymerization."
+    }
+   ],
+   "check": {
+    "q": "Hydrogenation of α-pinene gives one product because:",
+    "options": [
+     {
+      "t": "a methyl group blocks one face from the catalyst",
+      "ok": true,
+      "fb": "Right. Section 8.6."
+     },
+     {
+      "t": "the reaction is anti",
+      "ok": false,
+      "fb": "Not quite. It's syn."
+     },
+     {
+      "t": "α-pinene is achiral",
+      "ok": false,
+      "fb": "Not quite. It's about sterics, not symmetry."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Epoxidation",
+   "title": "Oxidation of alkenes: epoxidation and hydroxylation",
+   "text": {
+    "book": "<p>In organic chemistry an <b>oxidation</b> lowers electron density on carbon, by forming a bond to a more electronegative atom (usually O, N or a halogen) or breaking a bond to a less electronegative one (usually H). Oxidation often adds oxygen; reduction often adds hydrogen. Peroxyacids, RCO<sub>3</sub>H, such as <i>meta</i>-chloroperoxybenzoic acid, convert alkenes into <b>epoxides</b> (<b>oxiranes</b>), cyclic ethers with an oxygen in a three-membered ring. The oxygen is transferred in one step with syn stereochemistry, both C–O bonds forming on the same face; it is the oxygen farthest from the carbonyl. Epoxides also form when halohydrins are treated with base, which eliminates HX.</p><p>Aqueous acid opens epoxides to 1,2-diols, also called <b>glycols</b>: the net result of epoxidation and hydrolysis is <b>hydroxylation</b>, an OH on each double-bond carbon. Some 204 million tons a year of ethylene glycol, mostly for antifreeze, are made this way from ethylene, by the book's figure. The opening starts with protonation of the oxygen and continues with water attacking a carbon, like the opening of a bromonium ion, so an epoxycycloalkane gives a <i>trans</i>-1,2-diol. Hydroxylation can also be done directly with osmium tetroxide, OsO<sub>4</sub>, through a cyclic osmate formed in one step, so the two OH groups add syn; the osmate is cleaved with aqueous NaHSO<sub>3</sub>. Because OsO<sub>4</sub> is expensive and very toxic, a catalytic amount is used with a cheap co-oxidant, <i>N</i>-methylmorpholine <i>N</i>-oxide (NMO), which regenerates it.</p>",
+    "plain": "<p><b>Epoxide:</b> RCO₃H (mCPBA), syn, one step. Acid + water opens it to a <b>trans</b> diol.</p><p><b>OsO₄ (cat.) + NMO:</b> a <b>cis</b> diol directly.</p>"
+   },
+   "examples": {
+    "sports": "OsO₄ hands both OH groups to the same side in one move; epoxide opening is a two-move play from opposite sides.",
+    "music": "A cis diol is two notes on the same beat; a trans diol, a call and response.",
+    "food": "Food-grade propylene glycol, a close relative of ethylene glycol, is made the same way from propene.",
+    "gaming": "Two routes to a diol with opposite stereo outcomes: choose your path.",
+    "health": "Liver enzymes turn some drugs into epoxides as they break them down.",
+    "racing": "Engine coolant is mostly ethylene glycol, made by this chemistry."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "epox"
+    }
+   ],
+   "check": {
+    "q": "Cyclohexene → OsO₄/NMO gives:",
+    "options": [
+     {
+      "t": "cis-1,2-cyclohexanediol",
+      "ok": true,
+      "fb": "Right. Syn addition."
+     },
+     {
+      "t": "trans-1,2-cyclohexanediol",
+      "ok": false,
+      "fb": "Not quite. That comes from epoxide opening."
+     },
+     {
+      "t": "cyclohexene oxide",
+      "ok": false,
+      "fb": "Not quite. OsO₄ gives the diol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Cleavage",
+   "title": "Oxidation of alkenes: cleavage to carbonyl compounds",
+   "text": {
+    "book": "<p>The additions so far keep the carbon skeleton; some powerful oxidants instead cleave the C=C bond to give two carbonyl fragments. Ozone, O<sub>3</sub>, made by passing O<sub>2</sub> through an electric discharge, is the most useful. It adds to a C=C at low temperature to give a cyclic <i>molozonide</i>, which comes apart and recombines into an <b>ozonide</b>. Low-molecular-weight ozonides are explosive, so they are not isolated but reduced at once, with zinc in acetic acid, to carbonyl compounds. The net result: the C=C is cleaved and each former alkene carbon gets a doubly bonded oxygen. A tetrasubstituted double bond gives two ketones; a trisubstituted one, a ketone and an aldehyde; and so on.</p><p>Potassium permanganate, KMnO<sub>4</sub>, in neutral or acidic solution also cleaves alkenes: a carbon with a hydrogen becomes a carboxylic acid, and a carbon with two hydrogens becomes CO<sub>2</sub>. Worked example: what alkene gives cyclopentanone and propanal on ozonolysis and zinc reduction? Work backward: remove the two oxygens and join the two carbons with a double bond, giving propylidenecyclopentane.</p>",
+    "plain": "<p><b>Ozonolysis:</b> O₃, then Zn/AcOH. C=C → two C=O.</p><p>Tetrasubstituted → 2 ketones; trisubstituted → ketone + aldehyde. <b>KMnO₄</b> goes further: acids, CO₂.</p>"
+   },
+   "examples": {
+    "sports": "Ozonolysis splits the team down the middle: each half leaves with an oxygen.",
+    "music": "Cut a melody at the double bar; each half gets its own final note (C=O).",
+    "food": "Ozone is used to sanitize produce and water because it attacks C=C bonds in microbes.",
+    "gaming": "Work it backward: glue the two C=O pieces together to find the original alkene.",
+    "health": "Ground-level ozone damages lungs partly by attacking C=C bonds in lung lipids.",
+    "racing": "Ozone cracks rubber tires by cleaving the C=C bonds in the polymer."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "oz"
+    }
+   ],
+   "check": {
+    "q": "Ozonolysis of 2-methyl-2-butene (then Zn) gives:",
+    "options": [
+     {
+      "t": "acetone and acetaldehyde",
+      "ok": true,
+      "fb": "Right. Trisubstituted: a ketone and an aldehyde."
+     },
+     {
+      "t": "two acetone",
+      "ok": false,
+      "fb": "Not quite. One carbon has an H."
+     },
+     {
+      "t": "butanone",
+      "ok": false,
+      "fb": "Not quite. The C=C is cleaved."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Carbenes",
+   "title": "Addition of carbenes: cyclopropane synthesis",
+   "text": {
+    "book": "<p>Alkenes also react with <i>carbenes</i> to give cyclopropanes. A <b>carbene</b>, R<sub>2</sub>C:, is a neutral molecule with a divalent carbon that has only six valence electrons. It is highly reactive, formed only as an intermediate, and electrophilic, so it reacts with nucleophilic C=C bonds, in one step without intermediates. Chloroform and a strong base such as KOH give a substituted carbene: losing a proton gives the trichloromethanide anion, <sup>−</sup>:CCl<sub>3</sub>, which expels Cl<sup>−</sup> to give dichlorocarbene, :CCl<sub>2</sub>. Its carbon is <i>sp</i><sup>2</sup>-hybridized, with a vacant <i>p</i> orbital above and below the plane and a lone pair in the third <i>sp</i><sup>2</sup> lobe: like a carbocation in its hybridization and empty <i>p</i> orbital, as electrostatic potential maps show, but with a lone pair the cation lacks.</p><p>Dichlorocarbene adds to an alkene to give a dichlorocyclopropane, <b>stereospecifically</b>: <i>cis</i>-2-pentene gives only the cis-disubstituted cyclopropane, a trans alkene only the trans. Nonhalogenated cyclopropanes are best made by the <b>Simmons–Smith reaction</b>, first studied at DuPont. Diiodomethane and a zinc–copper mixture give (iodomethyl)zinc iodide, ICH<sub>2</sub>ZnI, a <i>carbenoid</i> with carbene-like reactivity but no free carbene, which transfers CH<sub>2</sub> to a double bond; cyclohexene gives the corresponding cyclopropane cleanly.</p>",
+    "plain": "<p><b>Carbene</b> R₂C:: six electrons, an empty p orbital and a lone pair.</p><p>:CCl₂ from CHCl₃ + KOH. Adds in one step, stereospecific. <b>Simmons–Smith:</b> CH₂I₂ + Zn(Cu).</p>"
+   },
+   "examples": {
+    "sports": "A carbene is a player with one empty hand and one full: it can catch and pass at once.",
+    "music": "A cyclopropane is the tightest chord: three notes squeezed into one triangle.",
+    "food": "Many bacteria put cyclopropane rings into the fatty acids of their membranes.",
+    "gaming": "Stereospecific: the alkene's cis/trans state is carried over unchanged, like a saved build.",
+    "health": "Several drugs, including ciprofloxacin, carry a cyclopropane ring.",
+    "racing": "Simmons–Smith is a pit-lane swap: the CH₂ gets delivered without a free carbene ever on track."
+   },
+   "visual": [
+    {
+     "type": "steps",
+     "id": "carbene"
+    },
+    {
+     "type": "figure",
+     "view": "carbene",
+     "caption": "Computed: dichlorocarbene and the methyl cation side by side, as in the book: the blue empty p orbital in both, and the carbene's red lone pair."
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "add2"
+     ],
+     "title": "Practice: hydrogenation, oxidation, cleavage and carbenes"
+    }
+   ],
+   "check": {
+    "q": "Trans-2-pentene + :CCl₂ gives:",
+    "options": [
+     {
+      "t": "only the trans-disubstituted cyclopropane",
+      "ok": true,
+      "fb": "Right. Stereospecific."
+     },
+     {
+      "t": "only cis",
+      "ok": false,
+      "fb": "Not quite. Trans stays trans."
+     },
+     {
+      "t": "a cis/trans mixture",
+      "ok": false,
+      "fb": "Not quite. The addition is one step."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Pd/C is palladium on:",
+   "options": [
+    "charcoal",
+    "copper",
+    "clay",
+    "carbonate"
+   ],
+   "a": 0,
+   "why": "Section 8.6.",
+   "part": "p1"
+  },
+  {
+   "q": "Hydrogenation is heterogeneous because it occurs:",
+   "options": [
+    "on a solid catalyst surface",
+    "in the gas phase",
+    "in water",
+    "inside an enzyme"
+   ],
+   "a": 0,
+   "why": "Section 8.6.",
+   "part": "p1"
+  },
+  {
+   "q": "Biological C=C reduction uses:",
+   "options": [
+    "NADPH and an acid",
+    "H₂ and Pd",
+    "OsO₄",
+    "BH₃"
+   ],
+   "a": 0,
+   "why": "Section 8.6.",
+   "part": "p1"
+  },
+  {
+   "q": "An epoxide is a:",
+   "options": [
+    "three-membered cyclic ether",
+    "1,2-diol",
+    "ketone",
+    "cyclopropane"
+   ],
+   "a": 0,
+   "why": "Section 8.7.",
+   "part": "p2"
+  },
+  {
+   "q": "A halohydrin + base gives:",
+   "options": [
+    "an epoxide",
+    "an alkene",
+    "a diol",
+    "a ketone"
+   ],
+   "a": 0,
+   "why": "Section 8.7.",
+   "part": "p2"
+  },
+  {
+   "q": "NMO is used with OsO₄ to:",
+   "options": [
+    "reoxidize the osmium",
+    "open the epoxide",
+    "make the diol trans",
+    "add hydrogen"
+   ],
+   "a": 0,
+   "why": "Section 8.7.",
+   "part": "p2"
+  },
+  {
+   "q": "Ozonides are reduced at once because they are:",
+   "options": [
+    "explosive",
+    "gases",
+    "very expensive",
+    "unreactive"
+   ],
+   "a": 0,
+   "why": "Section 8.8.",
+   "part": "p3"
+  },
+  {
+   "q": "Ozonolysis of a tetrasubstituted alkene gives:",
+   "options": [
+    "two ketones",
+    "two aldehydes",
+    "a ketone and an aldehyde",
+    "an acid"
+   ],
+   "a": 0,
+   "why": "Section 8.8.",
+   "part": "p3"
+  },
+  {
+   "q": "A carbene has how many valence electrons on its carbon?",
+   "options": [
+    "six",
+    "eight",
+    "seven",
+    "four"
+   ],
+   "a": 0,
+   "why": "Section 8.9.",
+   "part": "p4"
+  },
+  {
+   "q": "The Simmons–Smith reaction was first studied at:",
+   "options": [
+    "DuPont",
+    "Purdue",
+    "USC",
+    "Illinois"
+   ],
+   "a": 0,
+   "why": "Section 8.9.",
+   "part": "p4"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Reduction",
+   "body": "More C–{{H}} bonds.",
+   "say": "H₂ with Pd/C or PtO₂, syn."
+  },
+  {
+   "title": "Epoxidation",
+   "body": "mCPBA gives an {{epoxide}}.",
+   "say": "Syn, one step."
+  },
+  {
+   "title": "Diols",
+   "body": "Epoxide + H₃O⁺: {{trans}}. OsO₄: cis.",
+   "say": "Two routes, two outcomes."
+  },
+  {
+   "title": "Ozonolysis",
+   "body": "C=C → two {{C=O}}.",
+   "say": "O₃ then zinc."
+  },
+  {
+   "title": "Carbenes",
+   "body": "Empty p and a {{lone pair}}.",
+   "say": "Like a carbocation, with a twist."
+  },
+  {
+   "title": "Cyclopropanes",
+   "body": "{{Stereospecific}} addition.",
+   "say": "Cis stays cis."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "S",
+   "text": "Why are there two ways to make a diol?"
+  },
+  {
+   "who": "T",
+   "text": "Because they give different stereochemistry. OsO₄ puts both OH groups on the same face, a cis diol. Epoxidation followed by acid opening puts them on opposite faces, a trans diol."
+  },
+  {
+   "who": "S",
+   "text": "The book says a carbene looks like a carbocation. How alike are they?"
+  },
+  {
+   "who": "T",
+   "text": "Both have an empty p orbital, which shows up blue on a charge map. The live figure computes both maps side by side, and you can see the difference: the carbene also has a red lone pair in the plane."
+  },
+  {
+   "who": "S",
+   "text": "And how much energy do these additions give off?"
+  },
+  {
+   "who": "T",
+   "text": "The figure computes each one with ethylene. Most release a lot of heat, because a π bond, the weakest part of the double bond, is traded for two σ bonds."
+  }
+ ],
+ "mindmap": {
+  "label": "Additions II",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Hydrogenation",
+    "part": "p1",
+    "children": [
+     {
+      "label": "syn, Pd/C",
+      "part": "p1"
+     },
+     {
+      "label": "trans fats",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Epoxides and diols",
+    "part": "p2",
+    "children": [
+     {
+      "label": "mCPBA",
+      "part": "p2"
+     },
+     {
+      "label": "OsO₄",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Cleavage",
+    "part": "p3",
+    "children": [
+     {
+      "label": "ozonolysis",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Carbenes",
+    "part": "p4",
+    "children": [
+     {
+      "label": "cyclopropanes",
+      "part": "p4"
+     }
+    ]
+   }
+  ]
+ }
+}
