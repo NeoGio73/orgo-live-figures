@@ -1,4 +1,4 @@
-# Chapter 4, cyclohexanecarboxylic acid, ax: B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+# Chapter 4, cyclohexanecarboxylic acid, ax: B3LYP-D3(BJ)/6-31G* Opt + Freq, then a B3LYP-D3(BJ)/def2-TZVP single point (start: GFN2-xTB)
 ! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
 %pal nprocs 8 end
 %maxcore 4000
@@ -26,12 +26,6 @@
   H     -2.208069     1.574292     0.422485
   H      3.370259    -0.113945     1.271531
 *
-
-$new_job
-! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
-%pal nprocs 8 end
-%maxcore 4000
-* xyzfile 0 1 CO2H_ax.xyz
 
 $new_job
 ! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF

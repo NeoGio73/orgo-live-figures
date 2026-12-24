@@ -1,4 +1,4 @@
-# Chapter 4, cis-1-tert-butyl-4-chlorocyclohexane, eq,ax: B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+# Chapter 4, cis-1-tert-butyl-4-chlorocyclohexane, eq,ax: B3LYP-D3(BJ)/6-31G* Opt + Freq, then a B3LYP-D3(BJ)/def2-TZVP single point (start: GFN2-xTB)
 ! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
 %pal nprocs 8 end
 %maxcore 4000
@@ -35,12 +35,6 @@
   H      0.883251     0.562551     1.590443
   H      0.238936     2.005763     0.799467
 *
-
-$new_job
-! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
-%pal nprocs 8 end
-%maxcore 4000
-* xyzfile 0 1 tBuCl_eqax.xyz
 
 $new_job
 ! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF

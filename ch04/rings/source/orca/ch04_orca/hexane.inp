@@ -1,4 +1,4 @@
-# Chapter 4, hexane (all anti): B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+# Chapter 4, hexane (all anti): B3LYP-D3(BJ)/6-31G* Opt + Freq, then a B3LYP-D3(BJ)/def2-TZVP single point (start: GFN2-xTB)
 ! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
 %pal nprocs 8 end
 %maxcore 4000
@@ -25,12 +25,6 @@
   H      3.238798     0.976661    -0.914077
   H      3.991232    -0.574405    -0.538164
 *
-
-$new_job
-! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
-%pal nprocs 8 end
-%maxcore 4000
-* xyzfile 0 1 hexane.xyz
 
 $new_job
 ! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF

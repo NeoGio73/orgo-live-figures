@@ -1,4 +1,4 @@
-# Chapter 4, cyclohexanecarbonitrile, ax: B3LYP-D3(BJ)/6-31G* Opt + Freq, then DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP single points (start: GFN2-xTB)
+# Chapter 4, cyclohexanecarbonitrile, ax: B3LYP-D3(BJ)/6-31G* Opt + Freq, then a B3LYP-D3(BJ)/def2-TZVP single point (start: GFN2-xTB)
 ! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
 %pal nprocs 8 end
 %maxcore 4000
@@ -24,12 +24,6 @@
   H      1.167303    -1.034817     1.125371
   H      1.911051    -1.636132    -0.359860
 *
-
-$new_job
-! DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
-%pal nprocs 8 end
-%maxcore 4000
-* xyzfile 0 1 CN_ax.xyz
 
 $new_job
 ! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF

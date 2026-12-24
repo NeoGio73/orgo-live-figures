@@ -1,0 +1,5 @@
+# Chapter 4, cyclohexanecarboxylic acid, ax: DLPNO-CCSD(T)/cc-pVTZ single point at the B3LYP-D3(BJ)/6-31G* geometry from CO2H_ax.inp
+! RHF DLPNO-CCSD(T) cc-pVTZ cc-pVTZ/C TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 CO2H_ax.xyz
