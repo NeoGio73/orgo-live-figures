@@ -60,6 +60,11 @@
     {
      "type": "bars",
      "id": "diaxial"
+    },
+    {
+     "type": "figure",
+     "view": "axial",
+     "caption": "Computed: the axial-minus-equatorial energy for eleven substituents, compared with twice the Table 4.1 values, and what molecular mechanics predicts."
     }
    ],
    "check": {
@@ -103,6 +108,11 @@
     {
      "type": "steps",
      "id": "di"
+    },
+    {
+     "type": "figure",
+     "view": "axial",
+     "caption": "Computed: cis- and trans-1,2-dimethylcyclohexane and cis-1-tert-butyl-4-chlorocyclohexane, each in both chairs."
     }
    ],
    "check": {
@@ -195,6 +205,11 @@
     "racing": "Like iterating a car setup in a simulator until the lap time stops improving."
    },
    "visual": [
+    {
+     "type": "figure",
+     "view": "axial",
+     "caption": "Computed: molecular mechanics (MMFF94) beside quantum chemistry for axial versus equatorial energies."
+    },
     {
      "type": "drill",
      "kinds": [

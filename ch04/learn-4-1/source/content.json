@@ -144,6 +144,11 @@
      "id": "strain"
     },
     {
+     "type": "figure",
+     "view": "strain",
+     "caption": "Computed: the strain energy of each ring from C₃ to C₈, recalculated from scratch."
+    },
+    {
      "type": "steps",
      "id": "strain"
     },

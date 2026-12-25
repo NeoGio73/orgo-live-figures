@@ -35,29 +35,33 @@ ST = {k: J(f"st_{k}") for k in [f"ring{n}" for n in range(3, 9)] + ["hexane", "h
 if all(ST.values()):
     def H(d, key): return (d[key] + d["h298_corr_hartree"]) * HART
     S = {}
-    for key, lab in (("e_mp2_tz", "MP2"), ("e_b3lyp_tz", "B3LYP-D3")):
+    for key, lab in (("e_cc", "CC"), ("e_b3lyp_tz", "B3LYP-D3")):
         inc = (H(ST["octane"], key) - H(ST["hexane"], key)) / 2
         S[lab] = {n: H(ST[f"ring{n}"], key) - n * inc for n in range(3, 9)}
     BOOKV = {3: 115, 4: 110, 5: 26, 6: 0}
     ns = list(range(3, 9))
-    rows = [[f"cyclo{['propane','butane','pentane','hexane','heptane','octane'][n - 3]}", f"{S['MP2'][n]:.0f} kJ/mol", f"{S['B3LYP-D3'][n]:.0f} kJ/mol", f"{BOOKV[n]} kJ/mol" if n in BOOKV else "—"] for n in ns]
+    rows = [[f"cyclo{['propane','butane','pentane','hexane','heptane','octane'][n - 3]}", f"{S['CC'][n]:.0f} kJ/mol", f"{S['CC'][n] / n:.1f} kJ/mol", f"{S['B3LYP-D3'][n]:.0f} kJ/mol", f"{BOOKV[n]} kJ/mol" if n in BOOKV else "—"] for n in ns]
     pts = []
     for n in ns:
-        pts.append({"x": n, "y": S["MP2"][n], "label": "", "color": TEAL, "title": f"C{n}: MP2 {S['MP2'][n]:.0f} kJ/mol"})
+        pts.append({"x": n, "y": S["CC"][n], "label": "", "color": TEAL, "title": f"C{n}: DLPNO-CCSD(T) {S['CC'][n]:.0f} kJ/mol"})
         pts.append({"x": n, "y": S["B3LYP-D3"][n], "label": "", "color": ORANGE, "open": True, "title": f"C{n}: B3LYP-D3 {S['B3LYP-D3'][n]:.0f} kJ/mol"})
         if n in BOOKV: pts.append({"x": n, "y": BOOKV[n], "label": "", "color": GREY, "title": f"C{n}: textbook {BOOKV[n]} kJ/mol"})
-    svg = scatter(pts, "carbons in the ring", "strain energy, kJ/mol", (2.5, 8.5), (-10, 130), legend=[["MP2", TEAL, False], ["B3LYP-D3", ORANGE, True], ["textbook (Sections 4.3–4.4)", GREY, False]], xstep=1, ystep=20, signed=False)
-    m = S["MP2"]
-    txt = (f"Figure 4.4, computed: each ring's strain, its enthalpy minus that of the same number of CH₂ units in a strain-free chain (the CH₂ increment from hexane and octane), the comparison that heats of combustion make. "
-           f"MP2 gives cyclopropane {m[3]:.0f} kJ/mol (textbook 115), cyclobutane {m[4]:.0f} (110), cyclopentane {m[5]:.0f} (26) and cyclohexane {m[6]:.0f} (0): the textbook's pattern, with cyclohexane strain-free and C₃ and C₄ about equally strained. "
-           f"Cycloheptane ({m[7]:.0f}) and cyclooctane ({m[8]:.0f}) carry the modest strain of medium rings, mostly torsional and steric rather than angle strain.")
+    svg = scatter(pts, "carbons in the ring", "strain energy, kJ/mol", (2.5, 8.5), (-20, 160), legend=[["coupled cluster, DLPNO-CCSD(T)", TEAL, False], ["B3LYP-D3", ORANGE, True], ["textbook (Sections 4.3–4.4)", GREY, False]], xstep=1, ystep=20, signed=False)
+    m = S["CC"]
+    inc_a = (H(ST["heptane"], "e_cc") - H(ST["hexane"], "e_cc")); inc_b = (H(ST["octane"], "e_cc") - H(ST["heptane"], "e_cc"))
+    txt = (f"Figure 4.4, computed: each ring's strain, its enthalpy minus that of the same number of CH₂ units in a strain-free chain, the comparison that heats of combustion make. "
+           f"The CH₂ unit's enthalpy comes from the straight chains: hexane to heptane and heptane to octane give the same value to within {abs(inc_a - inc_b):.1f} kJ/mol, so the chains really are strain-free. "
+           f"Coupled-cluster theory, the most accurate method used here, gives cyclopropane {m[3]:.0f} kJ/mol (textbook 115), cyclobutane {m[4]:.0f} (110), cyclopentane {m[5]:.0f} (26) and cyclohexane {m[6]:.0f} (0): "
+           "the textbook's pattern, with cyclohexane essentially strain-free and C₃ and C₄ about equally strained in total. "
+           f"Per CH₂, though, cyclopropane's strain ({m[3] / 3:.0f} kJ/mol) is well above cyclobutane's ({m[4] / 4:.0f}), as its 60° angles suggest. "
+           f"Cycloheptane ({m[7]:.0f}) and cyclooctane ({m[8]:.0f}) carry the strain of medium rings, mostly torsional and steric rather than angle strain.")
     views.append({"id": "strain", "kind": "plot", "tab": "Section 4.3", "sub": "ring strain", "title": "Ring strain, recomputed", "text": txt,
                   "variants": [{"label": "Strain by ring size", "svg": svg}],
-                  "table": {"caption": "Enthalpies at 298 K: B3LYP/6-31G* geometries and harmonic frequencies (zero-point and thermal), single points at MP2/cc-pVTZ (frozen core, density fitting) and B3LYP-D3(BJ)/def2-TZVP. Strain = H(ring) − n × [H(octane) − H(hexane)]/2, all-anti chains. Textbook: Sections 4.3 and 4.4.",
-                            "head": ["Ring", "Strain, MP2", "B3LYP-D3", "Textbook"], "rows": rows}})
-    STRAIN_MP2 = m
+                  "table": {"caption": "Enthalpies at 298.15 K, calculated in ORCA 6.1.1 on the author's computer: B3LYP-D3(BJ)/6-31G* geometries and harmonic frequencies (zero-point and thermal enthalpy; no imaginary frequencies), single points at DLPNO-CCSD(T)/cc-pVTZ (frozen core, NormalPNO) and B3LYP-D3(BJ)/def2-TZVP. Strain = H(ring) − n × [H(octane) − H(hexane)]/2, all-anti chains. Textbook: Sections 4.3 and 4.4.",
+                            "head": ["Ring", "Strain, coupled cluster", "Per CH₂", "Strain, B3LYP-D3", "Textbook"], "rows": rows}})
+    STRAIN_CC = m
 else:
-    STRAIN_MP2 = None
+    STRAIN_CC = None
 
 # ---------------------------------------------------------------- bent bonds
 if "ibo_cyclopropane" in M and "ibo_propane" in M:
@@ -96,7 +100,11 @@ if all(k in M for k, _ in RK):
     P6 = X(M["cyclohexane"]); r6 = ring_atoms(M["cyclohexane"], 6)
     a6 = np.mean([angle(M["cyclohexane"], r6[i - 1], r6[i], r6[(i + 1) % 6]) for i in range(6)])
     a3 = np.mean([angle(M["cyclopropane"], 0, 1, 2)])
-    tb = (M["twistboat"]["energy_hartree"] - M["cyclohexane"]["energy_hartree"]) * HART
+    TB, C6 = J("st_twistboat"), J("st_ring6")
+    if TB and C6:
+        tb = (TB["e_cc"] + TB["h298_corr_hartree"] - C6["e_cc"] - C6["h298_corr_hartree"]) * HART; TBNOTE = "twist-boat energy: DLPNO-CCSD(T)/cc-pVTZ enthalpies at 298 K on B3LYP-D3(BJ)/6-31G* geometries (ORCA; the twist-boat is a true minimum, no imaginary frequency)"
+    else:
+        tb = (M["twistboat"]["energy_hartree"] - M["cyclohexane"]["energy_hartree"]) * HART; TBNOTE = "twist-boat energy from B3LYP/6-31+G* single points, without zero-point energy"
     def tors(d, r):
         P = X(d); out = []
         for i in range(len(r)):
@@ -113,7 +121,7 @@ if all(k in M for k, _ in RK):
            f"The twist-boat lies {tb:.0f} kJ/mol above the chair (textbook: about 23); its ring torsions range from {min(ttb):.0f}° to {max(ttb):.0f}°, so some bonds are partly eclipsed. "
            "Turn each ring edge-on to see the puckering; the charge map can be switched on below.")
     views.append({"id": "rings", "kind": "3d", "mapOff": True, "tab": "Sections 4.4–4.5", "sub": "ring shapes", "mols": keys, "colors": col, "scale": sc, "title": "How rings pucker", "text": txt,
-                  "table": {"caption": "B3LYP/6-31G* geometries (the twist-boat started from the Chapter 13 ring-flip figure's twist-boat); twist-boat energy from B3LYP/6-31+G* single points, without zero-point energy. Textbook: Sections 4.4 and 4.5.",
+                  "table": {"caption": "B3LYP/6-31G* geometries (the twist-boat started from the Chapter 13 ring-flip figure's twist-boat); " + TBNOTE + ". Textbook: Sections 4.4 and 4.5.",
                             "head": ["Ring", "Computed", "Textbook"],
                             "rows": [["cyclopropane C–C–C", f"{a3:.0f}°", "60°"], ["cyclobutane fold", f"{fold:.0f}°", "about 25°"], ["cyclopentane, carbon out of plane", f"{oop(P5, r5):.0f} pm", "one carbon out of plane"], ["chair ring torsion", f"{np.mean(t6):.0f}°", "staggered"],
                                      ["chair C–C–C", f"{a6:.1f}°", "111.5°"], ["twist-boat above chair", f"{tb:.0f} kJ/mol", "about 23 kJ/mol"]]}})
@@ -132,45 +140,55 @@ if all(k in M for k, _ in RK):
 TAB = [("Me", "CH₃", 3.8), ("Et", "CH₂CH₃", 4.0), ("iPr", "CH(CH₃)₂", 4.6), ("tBu", "C(CH₃)₃", 11.4), ("Ph", "C₆H₅", 6.3),
        ("F", "F", 0.5), ("Cl", "Cl", 1.0), ("Br", "Br", 1.0), ("OH", "OH", 2.1), ("CN", "CN", 0.4), ("CO2H", "CO₂H", 2.9)]
 AX = {k: J(f"ax_{k}") for k, _, _ in TAB}
+def dE(d, key, a="ax", b="eq"): return (d["forms"][a][key] - d["forms"][b][key]) * HART
+def dG(d, a="ax", b="eq"):
+    A, B = d["forms"][a], d["forms"][b]; return (A["e_cc"] + A["g298_corr_hartree"] - B["e_cc"] - B["g298_corr_hartree"]) * HART
+def dMM(d, a="ax", b="eq"): return d["forms"][a]["mmff_kJ"] - d["forms"][b]["mmff_kJ"]
 if all(AX.values()):
-    def dE(d, key, a="ax", b="eq"): return (d["forms"][a][key] - d["forms"][b][key]) * HART
-    R = {k: {"MP2": dE(AX[k], "e_mp2_tz"), "B3LYP-D3": dE(AX[k], "e_b3lyp_tz"), "MMFF94": AX[k]["forms"]["ax"]["mmff_kJ"] - AX[k]["forms"]["eq"]["mmff_kJ"],
+    R = {k: {"G": dG(AX[k]), "CC": dE(AX[k], "e_cc"), "B3LYP-D3": dE(AX[k], "e_b3lyp_tz"), "MMFF94": dMM(AX[k]),
              "book": 2 * v, "ok": all(AX[k]["forms"][f]["kind_after_opt"] == f for f in ("ax", "eq"))} for k, _, v in TAB}
     pts = []
     for k, n, v in TAB:
         dx, dy = 8, -8
         if k in ("Cl", "Br", "F", "CN"): dy = 14 if k in ("Br", "CN") else -8
-        pts.append({"x": R[k]["book"], "y": R[k]["MP2"], "label": n, "color": TEAL, "dx": dx, "dy": dy, "title": f"{n}: textbook 2 × {v} = {2 * v:.1f}; MP2 {R[k]['MP2']:.1f}; B3LYP-D3 {R[k]['B3LYP-D3']:.1f}; MMFF94 {R[k]['MMFF94']:.1f} kJ/mol"})
+        if k == "Et": dx, dy = -54, 14
+        pts.append({"x": R[k]["book"], "y": R[k]["G"], "label": n, "color": TEAL, "dx": dx, "dy": dy, "title": f"{n}: textbook 2 × {v} = {2 * v:.1f}; coupled cluster ΔG {R[k]['G']:.1f}; MMFF94 {R[k]['MMFF94']:.1f} kJ/mol"})
         pts.append({"x": R[k]["book"], "y": R[k]["MMFF94"], "label": "", "color": ORANGE, "open": True, "title": f"{n}: MMFF94 {R[k]['MMFF94']:.1f} kJ/mol"})
-    hi = max(max(r["MP2"], r["MMFF94"], r["book"]) for r in R.values()) + 2
+    hi = max(max(r["G"], r["MMFF94"], r["book"]) for r in R.values()) + 2
     svg = scatter(pts, "textbook: 2 × Table 4.1 value, kJ/mol", "computed axial − equatorial, kJ/mol", (-2, 26), (-4, max(26, hi)), line=[[-2, -2], [26, 26], "computed = textbook"],
-                  legend=[["quantum chemistry (MP2)", TEAL, False], ["molecular mechanics (MMFF94)", ORANGE, True]], xstep=4, ystep=4, signed=True)
-    rows = [[n, f"{2 * v:.1f}", f"{R[k]['MP2']:.1f}", f"{R[k]['B3LYP-D3']:.1f}", f"{R[k]['MMFF94']:.1f}"] for k, n, v in TAB]
-    order_book = [k for k, _, _ in sorted(TAB, key=lambda t: t[2])]
-    alk = ["Me", "Et", "iPr", "tBu"]
-    alk_ok = all(R[alk[i]]["MP2"] < R[alk[i + 1]]["MP2"] for i in range(3))
-    neg_mm = [n for k, n, v in TAB if R[k]["MMFF94"] < 0]
-    devs = {k: R[k]["MP2"] - R[k]["book"] for k, _, _ in TAB}
-    big = sorted(devs, key=lambda k: -abs(devs[k]))[:2]; nm = dict((k, n) for k, n, _ in TAB)
+                  legend=[["quantum chemistry (coupled cluster, free energy)", TEAL, False], ["molecular mechanics (MMFF94)", ORANGE, True]], xstep=4, ystep=4, signed=True)
+    def mf(x): return "0.0" if abs(x) < 0.05 else f"{x:.1f}".replace("-", "−")
+    rows = [[n, f"{2 * v:.1f}", mf(R[k]['G']), mf(R[k]['CC']), mf(R[k]['B3LYP-D3']), mf(R[k]['MMFF94'])] for k, n, v in TAB]
+    nm = dict((k, n) for k, n, _ in TAB)
+    devs = {k: R[k]["G"] - R[k]["book"] for k, _, _ in TAB}
+    big = sorted(devs, key=lambda k: -abs(devs[k]))[:3]
+    alk = ["Me", "Et", "iPr"]; rising = all(R[alk[i]]["G"] < R[alk[i + 1]]["G"] for i in range(2))
+    small = [k for k in ("F", "Cl", "Br", "CN") if abs(R[k]["G"]) < 3]
+    neg_mm = [nm[k] for k, n, v in TAB if R[k]["MMFF94"] < 0]
+    txt = ("Table 4.1, computed: for each substituent, the free energy of the axial chair minus the equatorial chair at 25 °C, each in its best conformation, set against twice the textbook's per-interaction value "
+           "(two 1,3-diaxial interactions per axial group). The textbook's numbers come from experiments, and they are free energies too. "
+           f"tert-Butyl comes out {R['tBu']['G']:.1f} kJ/mol (textbook 22.8): far too costly to sit axial, so it locks the ring. Methyl comes out {R['Me']['G']:.1f} (textbook 7.6). "
+           + ("Ethyl and isopropyl follow, a little above methyl, as the textbook says. " if rising else
+              f"Ethyl ({R['Et']['G']:.1f}) and isopropyl ({R['iPr']['G']:.1f}), though, come out a little below methyl, where the textbook has them a little above (8.0 and 9.2). "
+              "Each chair here is a single conformation, and the likely reason is that an equatorial ethyl or isopropyl can rotate its side chain into more comfortable positions than an axial one can, a gain in entropy that experiments include and this calculation leaves out. ")
+           + f"The small or thin groups barely care: {', '.join(nm[k] + ' ' + f'{R[k][chr(71)]:.1f}'.replace('-', '−') for k in small)}; for F and CN the two chairs are essentially equal in the isolated molecule. "
+           f"The largest gaps from the textbook are {', '.join(nm[k] + ' (' + f'{devs[k]:+.1f}'.replace('-', '−') + ')' for k in big)}; the textbook's values come from molecules in solution, the computed ones from isolated molecules. "
+           "The open circles are molecular mechanics (MMFF94), the method of Chemistry Matters: fast and close for the alkyl groups, " + (f"but it puts {', '.join(neg_mm)} axial below equatorial." if neg_mm else "and close to the quantum results throughout."))
     di = {k: J(f"ax_{k}") for k in ("trans12", "cis12", "tBuCl")}
-    txt = (f"Table 4.1, computed: for each substituent, the energy of the axial chair minus the equatorial chair, each in its best conformation, against twice the textbook's per-interaction value. "
-           f"Methyl comes out {R['Me']['MP2']:.1f} kJ/mol (textbook 7.6). "
-           + (f"The alkyl series rises as the textbook says, methyl < ethyl < isopropyl ≪ tert-butyl ({R['Me']['MP2']:.1f}, {R['Et']['MP2']:.1f}, {R['iPr']['MP2']:.1f}, {R['tBu']['MP2']:.1f}). " if alk_ok else "")
-           + f"The halogens and CN, small or thin, barely care ({', '.join(f'{nm[k]} {R[k][chr(77)+chr(80)+chr(50)]:.1f}' for k in ('F', 'Cl', 'Br', 'CN'))}). "
-           f"The largest gaps from the textbook are {nm[big[0]]} ({devs[big[0]]:+.1f}) and {nm[big[1]]} ({devs[big[1]]:+.1f}); the textbook's values come from experiments in solution and are free energies, the computed ones isolated-molecule energies. "
-           f"The open circles are molecular mechanics (MMFF94), the method of Chemistry Matters: fast and right for the alkyl groups, " + (f"but it puts {', '.join(neg_mm)} axial below equatorial." if neg_mm else "and close to the quantum results throughout."))
     if all(di.values()):
-        t12 = dE(di["trans12"], "e_mp2_tz", "ax,ax", "eq,eq"); c12 = dE(di["cis12"], "e_mp2_tz", "ax,eq", "eq,ax"); tbc = dE(di["tBuCl"], "e_mp2_tz", "ax,eq", "eq,ax")
-        txt += (f" Disubstituted (Section 4.8): trans-1,2-dimethylcyclohexane's diaxial chair is {t12:.1f} kJ/mol above the diequatorial one (textbook 11.4); cis-1,2-dimethylcyclohexane's two chairs differ by only {abs(c12):.1f} kJ/mol (textbook: equal); "
-                f"and cis-1-tert-butyl-4-chlorocyclohexane prefers tert-butyl equatorial, Cl axial, by {tbc:.1f} kJ/mol (textbook 20.8).")
-        rows += [["trans-1,2-dimethyl: a,a − e,e", "11.4", f"{t12:.1f}", f"{dE(di['trans12'], 'e_b3lyp_tz', 'ax,ax', 'eq,eq'):.1f}", f"{di['trans12']['forms']['ax,ax']['mmff_kJ'] - di['trans12']['forms']['eq,eq']['mmff_kJ']:.1f}"],
-                 ["cis-1,2-dimethyl: the two chairs", "0", f"{c12:.1f}", f"{dE(di['cis12'], 'e_b3lyp_tz', 'ax,eq', 'eq,ax'):.1f}", f"{di['cis12']['forms']['ax,eq']['mmff_kJ'] - di['cis12']['forms']['eq,ax']['mmff_kJ']:.1f}"],
-                 ["cis-1-tert-butyl-4-chloro: t-Bu axial − Cl axial", "20.8", f"{tbc:.1f}", f"{dE(di['tBuCl'], 'e_b3lyp_tz', 'ax,eq', 'eq,ax'):.1f}", f"{di['tBuCl']['forms']['ax,eq']['mmff_kJ'] - di['tBuCl']['forms']['eq,ax']['mmff_kJ']:.1f}"]]
+        t12 = dG(di["trans12"], "ax,ax", "eq,eq"); c12 = dG(di["cis12"], "ax,eq", "eq,ax"); tbc = dG(di["tBuCl"], "ax,eq", "eq,ax")
+        txt += (f" Disubstituted (Section 4.8): trans-1,2-dimethylcyclohexane's diaxial chair lies {t12:.1f} kJ/mol above the diequatorial one (textbook 11.4); cis-1,2-dimethylcyclohexane's two chairs differ by only {abs(c12):.1f} kJ/mol (textbook: equal, since each has one methyl axial); "
+                f"and cis-1-tert-butyl-4-chlorocyclohexane keeps tert-butyl equatorial and Cl axial, the other chair {tbc:.1f} kJ/mol higher (textbook 20.8).")
+        for lab, d, a, b, bk in (("trans-1,2-dimethyl: a,a − e,e", di["trans12"], "ax,ax", "eq,eq", "11.4"), ("cis-1,2-dimethyl: the two chairs", di["cis12"], "ax,eq", "eq,ax", "0"),
+                                 ("cis-1-tert-butyl-4-chloro: t-Bu axial − Cl axial", di["tBuCl"], "ax,eq", "eq,ax", "20.8")):
+            rows.append([lab, bk, mf(dG(d, a, b)), mf(dE(d, 'e_cc', a, b)), mf(dE(d, 'e_b3lyp_tz', a, b)), mf(dMM(d, a, b))])
     bad = [n for k, n, _ in TAB if not R[k]["ok"]]
     views.append({"id": "axial", "kind": "plot", "tab": "Sections 4.7–4.8", "sub": "axial vs equatorial", "title": "Axial versus equatorial, recomputed", "text": txt + (f" (Note: {', '.join(bad)} changed conformation during optimization.)" if bad else ""),
                   "variants": [{"label": "Table 4.1", "svg": svg}],
-                  "table": {"caption": "For each chair, conformers searched with MMFF94 (RDKit), the best re-ranked with GFN2-xTB, the lowest optimized at B3LYP-D3(BJ)/6-31G*; energies at MP2/cc-pVTZ (frozen core, density fitting) and B3LYP-D3(BJ)/def2-TZVP, electronic energies of isolated molecules (no zero-point, thermal or solvent terms). MMFF94: the lowest force-field energies. All in kJ/mol. Textbook: Table 4.1 (doubled) and Section 4.8.",
-                            "head": ["Substituent or compound", "Textbook", "MP2", "B3LYP-D3", "MMFF94"], "rows": rows}})
+                  "table": {"caption": "For each chair, conformers searched with MMFF94 (RDKit), the best re-ranked with GFN2-xTB, the lowest optimized at B3LYP-D3(BJ)/6-31G* with frequencies in ORCA 6.1.1 on the author's computer (every structure a true minimum, still the intended chair after optimization). "
+                                       "ΔG: DLPNO-CCSD(T)/cc-pVTZ energy plus the B3LYP-D3(BJ)/6-31G* free-energy correction at 298.15 K (quasi-RRHO entropy), gas phase. ΔE: electronic energies only, DLPNO-CCSD(T)/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP. MMFF94: the lowest force-field energies. "
+                                       "All in kJ/mol, axial minus equatorial. Textbook: Table 4.1 (doubled) and Section 4.8.",
+                            "head": ["Substituent or compound", "Textbook", "ΔG, coupled cluster", "ΔE, coupled cluster", "ΔE, B3LYP-D3", "MMFF94"], "rows": rows}})
 
 # ---------------------------------------------------------------- polycyclic
 PK = [("norbornane", "norbornane"), ("camphor", "camphor")]
@@ -181,18 +199,20 @@ if all(k in M for k, _ in PK) and HAVE_DEC:
         f = dec[k]["forms"]["chairs"]; sym = [a["el"] for a in f["atoms"]]; P = X(f)
         bonds = [[i, j, 0] for i in range(len(sym)) for j in range(i + 1, len(sym)) if np.linalg.norm(P[i] - P[j]) < (1.25 if "H" in (sym[i], sym[j]) else 1.7)]
         M[k] = {"key": k, "charge": 0, "atoms": f["atoms"], "bonds": bonds}
-    dd = (dec["cisdecalin"]["forms"]["chairs"]["e_mp2_tz"] - dec["transdecalin"]["forms"]["chairs"]["e_mp2_tz"]) * HART
+    cD, tD = dec["cisdecalin"]["forms"]["chairs"], dec["transdecalin"]["forms"]["chairs"]
+    dd = (cD["e_cc"] + cD["g298_corr_hartree"] - tD["e_cc"] - tD["g298_corr_hartree"]) * HART
+    dh = (cD["e_cc"] + cD["h298_corr_hartree"] - tD["e_cc"] - tD["h298_corr_hartree"]) * HART
     db = (dec["cisdecalin"]["forms"]["chairs"]["e_b3lyp_tz"] - dec["transdecalin"]["forms"]["chairs"]["e_b3lyp_tz"]) * HART
     dm = dec["cisdecalin"]["forms"]["chairs"]["mmff_kJ"] - dec["transdecalin"]["forms"]["chairs"]["mmff_kJ"]
     keys = [k for k, _ in PK]; col, sc = shared_scale(M, keys)
     txt = (f"Section 4.9, computed: trans- and cis-decalin (both rings chairs), norbornane and camphor. "
-           f"cis-Decalin is {dd:.1f} kJ/mol less stable than trans (MP2; B3LYP-D3 {db:.1f}, molecular mechanics {dm:.1f}). "
+           f"cis-Decalin is {dd:.1f} kJ/mol less stable than trans in free energy ({dh:.1f} in enthalpy, coupled cluster; B3LYP-D3 {db:.1f}, molecular mechanics {dm:.1f}). "
            f"In trans-decalin each ring is attached to the other through two equatorial bonds; in cis-decalin one bond is axial, which brings three gauche-butane-like interactions (3 × 3.8 = 11.4 kJ/mol by the textbook's bookkeeping). "
            f"Norbornane's six-membered ring is a locked boat, bridged across by a single CH₂; camphor is a substituted norbornane, with the C=O oxygen red on its charge map.")
     views.append({"id": "poly", "kind": "3d", "tab": "Section 4.9", "sub": "polycyclic", "mols": ["transdecalin", "cisdecalin"] + keys,
                   "colors": dict({k: list(col[keys[0]]) for k in ("transdecalin", "cisdecalin")}, **col), "scale": sc, "title": "Polycyclic molecules", "text": txt,
-                  "table": {"caption": "Decalins: lowest MMFF94 chair–chair conformers re-ranked with GFN2-xTB, optimized at B3LYP-D3(BJ)/6-31G*; energies MP2/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP. Norbornane and camphor: B3LYP/6-31G* geometries and B3LYP/6-31+G* charge maps. The decalins are shown without charge maps.",
-                            "head": ["Quantity", "MP2", "B3LYP-D3", "MMFF94"], "rows": [["cis-decalin − trans-decalin", f"{dd:.1f} kJ/mol", f"{db:.1f} kJ/mol", f"{dm:.1f} kJ/mol"]]}})
+                  "table": {"caption": "Decalins: lowest MMFF94 chair–chair conformers re-ranked with GFN2-xTB, optimized at B3LYP-D3(BJ)/6-31G* with frequencies (ORCA 6.1.1); ΔG and ΔH at 298.15 K from DLPNO-CCSD(T)/cc-pVTZ energies with the B3LYP-D3(BJ)/6-31G* thermal corrections; ΔE at B3LYP-D3(BJ)/def2-TZVP. Norbornane and camphor: B3LYP/6-31G* geometries and B3LYP/6-31+G* charge maps. The decalins are shown without charge maps.",
+                            "head": ["Quantity", "ΔG, coupled cluster", "ΔH, coupled cluster", "ΔE, B3LYP-D3", "MMFF94"], "rows": [["cis-decalin − trans-decalin", f"{dd:.1f} kJ/mol", f"{dh:.1f} kJ/mol", f"{db:.1f} kJ/mol", f"{dm:.1f} kJ/mol"]]}})
     mols["poly"] = {"transdecalin": {"name": "trans-decalin", "atoms": M["transdecalin"]["atoms"], "bonds": M["transdecalin"]["bonds"], "charge": 0},
                     "cisdecalin": {"name": "cis-decalin", "atoms": M["cisdecalin"]["atoms"], "bonds": M["cisdecalin"]["bonds"], "charge": 0}}
     mols["poly"].update(ents(keys, [n for _, n in PK]))
@@ -209,8 +229,10 @@ elif all(k in M for k, _ in PK):
 ORDER = ["strain", "bent", "rings", "axial", "poly"]
 views.sort(key=lambda v: ORDER.index(v["id"]))
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
-how = ("<p>Ring strain: cyclopropane to cyclooctane and all-anti hexane and octane at B3LYP/6-31G* with harmonic frequencies (zero-point and thermal enthalpy at 298 K), single points at MP2/cc-pVTZ (frozen core, density fitting) and B3LYP-D3(BJ)/def2-TZVP; strain is the ring's enthalpy minus n CH₂ increments from the chains.</p>"
-       "<p>Axial and equatorial: for each chair, conformers searched with MMFF94 (RDKit), the best few re-ranked with GFN2-xTB, the lowest optimized at B3LYP-D3(BJ)/6-31G* (PySCF with geomeTRIC) and its energy computed at MP2/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP.</p>"
+how = ("<p>Ring strain, axial and equatorial chairs, the decalins and the twist-boat were calculated in ORCA 6.1.1 on the author's computer: B3LYP-D3(BJ)/6-31G* optimizations with analytic frequencies "
+       "(zero-point energy, enthalpy and free energy at 298.15 K, quasi-RRHO entropy; no imaginary frequencies), then single points at DLPNO-CCSD(T)/cc-pVTZ (RHF reference, frozen core, NormalPNO) and B3LYP-D3(BJ)/def2-TZVP. "
+       "Ring strain is the ring's enthalpy minus n CH₂ increments from all-anti hexane, heptane and octane. For each chair, the starting conformer came from an MMFF94 search (RDKit) re-ranked with GFN2-xTB, "
+       "and each optimized structure was checked to still be the intended chair with its groups axial or equatorial.</p>"
        "<p>Charge maps: B3LYP/6-31G* geometries, B3LYP/6-31+G* electrostatic potential on the 0.002 e/bohr<sup>3</sup> surface. Bent bonds: intrinsic bond orbitals of the B3LYP/6-31G* wave function.</p>")
 index = {"title": "Cycloalkanes, computed", "where": "Live figure for Sections 4.3–4.9",
          "caption": "<b>Live figure.</b> Ring strain from cyclopropane to cyclooctane recomputed; cyclopropane's bent bonds; how rings pucker; the axial–equatorial energies of Table 4.1 and Section 4.8 recomputed, with molecular mechanics beside them; and polycyclic molecules.",
