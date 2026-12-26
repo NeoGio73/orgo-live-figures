@@ -16,9 +16,10 @@ def M(smi, name, hl=None):
     k = (smi, name, tuple(hl or ()))
     if k not in _c: _c[k] = entry(smi, name, hl=hl)
     return _c[k]
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
+    c.update(kw)
     return c
 PLUS = "+"
 
@@ -41,11 +42,11 @@ P1["rx"]["sn2"] = {"title": "S<sub>N</sub>2 reactions", "q": "What forms from", 
     case("bromomethane + hydroxide", [MEBR, "+ HO⁻"], "water", [MEOH, PLUS, "Br⁻"], "Section 11.2: the reaction whose second-order kinetics led to the S<sub>N</sub>2 mechanism.", alt=["CH₃O⁻ + HBr"]),
     case("(S)-2-bromobutane + hydroxide", [S_BB, "+ HO⁻"], "", [R_BOH, PLUS, "Br⁻"], "Backside attack inverts the chirality center: S becomes R (Figure 11.4).", alt=["(S)-2-butanol"]),
     case("(R)-1-bromo-1-phenylethane + cyanide", [M("C[C@@H](Br)c1ccccc1", "(R)-1-bromo-1-phenylethane"), "+ NaCN"], "", [M("C[C@H](C#N)c1ccccc1", "(S)-2-phenylpropanenitrile")], "Worked Example 11.1: draw the R reactant, then change the configuration as –CN replaces –Br.", alt=["(R)-2-phenylpropanenitrile"]),
-    case("a tosylate + acetate", [M("C[C@H](OS(=O)(=O)c1ccc(C)cc1)Cc1ccccc1", "1-phenyl-2-propyl tosylate"), "+ CH₃CO₂⁻"], "", [M("C[C@@H](OC(C)=O)Cc1ccccc1", "1-phenyl-2-propyl acetate")], "Figure 11.3, step 2: the only step of the Walden cycle that breaks a bond to the chirality center, so the step where inversion happens.", alt=["retention"]),
+    case("1-phenyl-2-propyl tosylate + acetate", [M("C[C@H](OS(=O)(=O)c1ccc(C)cc1)Cc1ccccc1", "1-phenyl-2-propyl tosylate"), "+ CH₃CO₂⁻"], "", [M("C[C@@H](OC(C)=O)Cc1ccccc1", "1-phenyl-2-propyl acetate")], "Figure 11.3, step 2: the only step of the Walden cycle that breaks a bond to the chirality center, so the step where inversion happens.", alt=["retention"]),
     case("bromomethane + an acetylide", [MEBR, "+", M("[C-]#CCCC", "1-pentynide anion")], "", [M("CC#CCCC", "2-hexyne"), PLUS, "Br⁻"], "An acetylide anion is a carbon nucleophile: this alkylation (Section 9.8) is an S<sub>N</sub>2 reaction. The pentynide was chosen here to show the rule.", alt=["an alkene"]),
     case("1-bromobutane + azide", [M("CCCCBr", "1-bromobutane"), "+ N₃⁻"], "polar aprotic solvent (DMSO, DMF, CH₃CN)", [M("CCCCN=[N+]=[N-]", "1-azidobutane"), PLUS, "Br⁻"], "Polar aprotic solvents leave the anion unsolvated and reactive: 200,000 times faster in HMPA than in methanol (Section 11.3).", alt=["butane"]),
     case("propene oxide + HCl", [M("CC1CO1", "propene oxide"), "+ HCl"], "", [M("CC(O)CCl", "1-chloro-2-propanol")], "The strained epoxide is the exception among ethers: protonated, it is opened by backside attack at the less hindered primary carbon.", alt=["2-chloro-1-propanol"]),
-    case("an alcohol + PBr₃", [M("CCCCO", "1-butanol"), "+ PBr₃"], "", [M("CCCCBr", "1-bromobutane")], "–OH is a poor leaving group; PBr₃ (or SOCl₂ for the chloride) first turns it into a good one, then bromide displaces it. 1-Butanol was chosen here to show the rule.", alt=["no reaction"])]}
+    case("1-butanol + PBr₃", [M("CCCCO", "1-butanol"), "+ PBr₃"], "", [M("CCCCBr", "1-bromobutane")], "–OH is a poor leaving group; PBr₃ (or SOCl₂ for the chloride) first turns it into a good one, then bromide displaces it. 1-Butanol was chosen here to show the rule.", alt=["no reaction"])]}
 P1["plan"]["sn2pick"] = {"title": "Will this S<sub>N</sub>2 work?", "q": "Which route makes", "intro": "Check the four variables of Section 11.3: an unhindered substrate, a good nucleophile, a good leaving group, and a polar aprotic solvent.",
     "note": "Section 11.3 and Worked Example 11.1. The targets and the ✗ routes were chosen here to show the rules.", "targets": [
     {"label": "1-azidobutane", "mol": M("CCCCN=[N+]=[N-]", "1-azidobutane"), "routes": [
@@ -128,7 +129,7 @@ P3["rx"]["elim"] = {"title": "Elimination reactions", "q": "What forms from", "n
     case("2-bromo-2-methylbutane + ethoxide", [M("CCC(C)(C)Br", "2-bromo-2-methylbutane"), "+ NaOEt"], "ethanol", [M("CC=C(C)C", "2-methyl-2-butene, 70%"), PLUS, M("C=C(C)CC", "2-methyl-1-butene, 30%")], "The trisubstituted alkene wins over the disubstituted one.", alt=["only 2-methyl-1-butene"]),
     case("1-chloro-1-methylcyclohexane + KOH", [M("CC1(Cl)CCCCC1", "1-chloro-1-methylcyclohexane"), "+ KOH"], "ethanol", [M("CC1=CCCCC1", "1-methylcyclohexene (major)"), PLUS, M("C=C1CCCCC1", "methylenecyclohexane (minor)")], "Worked Example 11.4: remove HCl every way possible; the most substituted alkene is major.", alt=["cyclohexene"]),
     case("meso-1,2-dibromo-1,2-diphenylethane + KOH", [M("Br[C@@H](c1ccccc1)[C@H](Br)c1ccccc1", "meso-1,2-dibromo-1,2-diphenylethane"), "+ KOH"], "ethanol", [M("Br/C(c1ccccc1)=C/c1ccccc1", "(E)-1-bromo-1,2-diphenylethylene")], "Anti periplanar elimination gives only the E alkene; the Z isomer would need syn geometry.", alt=["the Z alkene"]),
-    case("(1S,2S)-1,2-dibromo-1,2-diphenylethane + base", [M("Br[C@@H](c1ccccc1)[C@@H](Br)c1ccccc1", "(1S,2S)-dibromide"), "+ base"], "", [M("Br/C(c1ccccc1)=C\\c1ccccc1", "(Z)-1-bromo-1,2-diphenylethylene")], "Worked Example 11.5: line up H and Br anti, eliminate, and keep the other groups where they are.", alt=["the E alkene"]),
+    case("(1S,2S)-1,2-dibromo-1,2-diphenylethane + base", [M("Br[C@@H](c1ccccc1)[C@@H](Br)c1ccccc1", "(1S,2S)-1,2-dibromo-1,2-diphenylethane"), "+ base"], "", [M("Br/C(c1ccccc1)=C\\c1ccccc1", "(Z)-1-bromo-1,2-diphenylethylene")], "Worked Example 11.5: line up H and Br anti, eliminate, and keep the other groups where they are.", alt=["the E alkene"]),
     case("neomenthyl chloride + ethoxide", [M("CC(C)[C@@H]1CC[C@@H](C)C[C@@H]1Cl", "neomenthyl chloride"), "+ NaOEt"], "ethanol (fast)", [M("CC(C)C1=CCC(C)CC1", "1-menthene (major)")], "Cl is already axial in the stable chair, with a trans-diaxial H on each neighboring carbon; the H on the isopropyl-bearing carbon is lost, giving the more substituted alkene (Zaitsev), 200 times faster than menthyl chloride.", alt=["no reaction"]),
     case("menthyl chloride + ethoxide", [M("CC(C)[C@@H]1CC[C@@H](C)C[C@H]1Cl", "menthyl chloride"), "+ NaOEt"], "ethanol (slow)", [M("CC(C)C1C=CC(C)CC1", "2-menthene, 100%")], "Menthyl chloride must first ring-flip so that all three groups are axial; only one H is then trans-diaxial: the non-Zaitsev 2-menthene (Figure 11.21b).", alt=["1-menthene"]),
     case("2-chloro-2-methylpropane, 80% aqueous ethanol, 65 °C", [TBUCL], "80% aqueous ethanol, 65 °C", [TBUOH, "(S<sub>N</sub>1, 64%)", PLUS, M("C=C(C)C", "2-methylpropene"), "(E1, 36%)"], "S<sub>N</sub>1 and E1 share the carbocation, so they happen together.", alt=["only the alkene"]),

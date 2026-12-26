@@ -18,9 +18,10 @@ def M(smi, name, hl=None):
     k = (smi, name, tuple(hl or ()))
     if k not in _c: _c[k] = entry(smi, name, hl=hl)
     return _c[k]
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
+    c.update(kw)
     return c
 PLUS = "+"
 
@@ -129,7 +130,7 @@ P2["plan"]["ester"] = {"title": "Plan an ester or an amide", "q": "Which route m
 
 P2["rx"]["halide"] = {"title": "Reactions of acid chlorides", "q": "What forms from", "note": "Reactions and yields from Section 21.4. The hydrolysis is drawn for acetyl chloride; the textbook gives it as a general reaction.", "cases": [
     case("acetyl chloride + water", [AcCl, PLUS, "H₂O"], "pyridine", [M("CC(=O)O", "acetic acid"), PLUS, "HCl"], "Hydrolysis. Pyridine or NaOH takes up the HCl.", alt=["ethanol"]),
-    case("4-(hydroxymethyl)cyclohexanol + acetyl chloride", [M("OCC1CCC(O)CC1", "4-(hydroxymethyl)cyclohexanol"), PLUS, AcCl], "pyridine", [M("CC(=O)OCC1CCC(O)CC1", "the primary acetate")], "Steric hindrance: primary &gt; secondary &gt; tertiary, so only the primary –OH is esterified.", alt=["the secondary acetate"]),
+    case("4-(hydroxymethyl)cyclohexanol + acetyl chloride", [M("OCC1CCC(O)CC1", "4-(hydroxymethyl)cyclohexanol"), PLUS, AcCl], "pyridine", [M("CC(=O)OCC1CCC(O)CC1", "(4-hydroxycyclohexyl)methyl acetate")], "Steric hindrance: primary &gt; secondary &gt; tertiary, so only the primary –OH is esterified.", alt=["the secondary acetate"]),
     case("2-methylpropanoyl chloride + ammonia", [M("CC(C)C(=O)Cl", "2-methylpropanoyl chloride"), PLUS, "2 NH₃"], "", [M("CC(C)C(N)=O", "2-methylpropanamide"), PLUS, "NH₄Cl"], "Aminolysis: two equivalents, one to react, one for the HCl.", alt=["2-methylpropanoic acid"]),
     case("3,4,5-trimethoxybenzoyl chloride + morpholine", [M("COc1cc(C(=O)Cl)cc(OC)c1OC", "3,4,5-trimethoxybenzoyl chloride"), PLUS, M("C1COCCN1", "morpholine")], "NaOH, H₂O", [M("COc1cc(C(=O)N2CCOCC2)cc(OC)c1OC", "trimetozine")], "The sedative trimetozine. Cheap NaOH, not a second equivalent of amine, takes up the HCl.", alt=["an ester"]),
     case("benzoyl chloride + LiAlH₄", [PhCOCl], "1. LiAlH₄, ether  2. H₃O⁺", [M("OCc1ccccc1", "benzyl alcohol")], "Hydride substitutes for Cl to give an aldehyde, which is reduced again (96%).", alt=["benzaldehyde"]),
@@ -159,7 +160,7 @@ P3["rx"]["ester"] = {"title": "Reactions of esters", "q": "What forms from", "no
     case("ethyl propanoate (¹⁸O in the ether oxygen) + NaOH", [M("CCC(=O)[18O]CC", "ethyl propanoate")], "1. NaOH, H₂O  2. H₃O⁺", [M("CCC(=O)O", "propanoic acid"), PLUS, M("CC[18OH]", "ethanol")], "Saponification. The label ends up in the ethanol, so the C–OR′ bond is the one that breaks.", alt=["propanoic acid with the label"]),
     case("methyl benzoate + ammonia", [M("COC(=O)c1ccccc1", "methyl benzoate")], "NH₃, ether", [M("NC(=O)c1ccccc1", "benzamide"), PLUS, M("CO", "methanol")], "Aminolysis; rarely used, because acid chlorides are easier.", alt=["methylamine"]),
     case("ethyl 2-pentenoate + LiAlH₄", [M("CCC=CC(=O)OCC", "ethyl 2-pentenoate")], "1. LiAlH₄, ether  2. H₃O⁺", [M("CCC=CCO", "2-penten-1-ol"), PLUS, M("CCO", "ethanol")], "Hydride adds, ethoxide leaves, the aldehyde is reduced again (92%). The C=C is not touched.", alt=["pentanoic acid"]),
-    case("a five-membered lactone + LiAlH₄", [M("CC1CCC(=O)O1", "the lactone")], "1. LiAlH₄, ether  2. H₃O⁺", [M("CC(O)CCCO", "1,4-pentanediol")], "A cyclic ester gives a diol (86%).", alt=["a cyclic ether"]),
+    case("a five-membered lactone + LiAlH₄", [M("CC1CCC(=O)O1", "γ-valerolactone")], "1. LiAlH₄, ether  2. H₃O⁺", [M("CC(O)CCCO", "1,4-pentanediol")], "A cyclic ester gives a diol (86%).", alt=["a cyclic ether"], drill="γ-valerolactone"),
     case("ethyl dodecanoate + DIBAH", [M("CCCCCCCCCCCC(=O)OCC", "ethyl dodecanoate")], "1. DIBAH, toluene, −78 °C  2. H₃O⁺", [M("CCCCCCCCCCCC=O", "dodecanal"), PLUS, M("CCO", "ethanol")], "One equivalent of DIBAH at −78 °C stops at the aldehyde (88%).", alt=["1-dodecanol"]),
     case("methyl benzoate + phenylmagnesium bromide", [M("COC(=O)c1ccccc1", "methyl benzoate")], "1. 2 C₆H₅MgBr, ether  2. H₃O⁺", [M("OC(c1ccccc1)(c1ccccc1)c1ccccc1", "triphenylmethanol")], "Two equivalents: substitution gives benzophenone, which adds a second (96%).", alt=["benzophenone"])]}
 
@@ -200,7 +201,7 @@ P4["rx"]["bio"] = {"title": "Biological acyl substitutions", "q": "What forms fr
 P4["rx"]["poly"] = {"title": "Step-growth polymers", "q": "What forms from", "note": "Section 21.9 and Table 21.2. Polymers are written as text.", "cases": [
     case("adipic acid + hexamethylenediamine", [M("OC(=O)CCCCC(=O)O", "adipic acid"), PLUS, M("NCCCCCCN", "hexamethylenediamine")], "280 °C", ["nylon 66, –[NH(CH₂)₆NHCO(CH₂)₄CO]ₙ–", PLUS, "H₂O"], "Each partner forms two amide bonds. 66: six carbons in the diamine, six in the diacid.", alt=["a polyester"]),
     case("dimethyl terephthalate + ethylene glycol", [M("COC(=O)c1ccc(C(=O)OC)cc1", "dimethyl terephthalate"), PLUS, M("OCCO", "ethylene glycol")], "200 °C", ["Dacron / Mylar, a polyester", PLUS, "CH₃OH"], "Transesterification, over and over. Mylar film's tensile strength nearly equals steel's.", alt=["a nylon"]),
-    case("diphenyl carbonate + bisphenol A", [M("O=C(Oc1ccccc1)Oc1ccccc1", "diphenyl carbonate"), PLUS, M("CC(C)(c1ccc(O)cc1)c1ccc(O)cc1", "bisphenol A")], "300 °C", ["Lexan, a polycarbonate", PLUS, M("Oc1ccccc1", "phenol")], "A polyester of carbonic acid; very high impact strength (bicycle helmets).", alt=["a polyamide"]),
+    case("diphenyl carbonate + bisphenol A", [M("O=C(Oc1ccccc1)Oc1ccccc1", "diphenyl carbonate"), PLUS, M("CC(C)(c1ccc(O)cc1)c1ccc(O)cc1", "bisphenol A")], "300 °C", ["Lexan, a polycarbonate", PLUS, M("Oc1ccccc1", "phenol")], "A polyester of carbonic acid; very high impact strength (bicycle helmets).", alt=["a polyamide"], answer="Lexan (a polycarbonate) + phenol"),
     case("lactic acid, heated", [M("CC(O)C(=O)O", "lactic acid")], "heat", ["poly(lactic acid), PLA", PLUS, "H₂O"], "Biodegradable polyesters (PGA, PLA, PHB) are broken down by ester hydrolysis; PGA–PLA copolymers make dissolving sutures.", alt=["polyethylene"])]}
 
 P4["ir"]["deriv"] = {"title": "IR: carbonyl bands of acid derivatives", "note": "C=O positions from Section 21.10 (Table 21.3), drawn schematically; C–H and other bands are typical values. Not measured spectra.", "spectra": [

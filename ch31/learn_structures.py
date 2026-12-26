@@ -23,10 +23,11 @@ def M(smi, name, hl=None):
     k = ("m", smi, name, tuple(hl or ()))
     if k not in _c: _c[k] = entry(smi, name, hl=hl, wedge_terminal=smi in TACTIC, zigzag=smi in TACTIC)
     return _c[k]
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
     if ", " in label: c["drill"] = label.split(", ")[0]   # the practice question adds the conditions itself
+    c.update(kw)
     return c
 PLUS = "+"
 def bond_labels(s):
@@ -158,9 +159,9 @@ P2["rx"]["step"] = {"title": "Step growth and metathesis: what forms?", "q": "Wh
     case("adipic acid + hexamethylenediamine", [M(ADIPIC, "adipic acid"), PLUS, M(HMDA, "hexamethylenediamine")], "heat", [M(NYLON66, "nylon 66")], "A polyamide, water lost.", alt=["nylon 6"]),
     case("caprolactam", [M(CAPRO, "caprolactam")], "a little water, heat", [M(NYLON6, "nylon 6")], "Ring-opening, one monomer.", alt=["nylon 66"]),
     case("diphenyl carbonate + bisphenol A", [M(DPC, "diphenyl carbonate"), PLUS, M(BPA, "bisphenol A")], "300 °C", [M(LEXAN, "Lexan")], "A polycarbonate; phenol is lost.", alt=["a polyurethane"]),
-    case("a diol + toluene-2,4-diisocyanate", ["HO–(polymer)–OH", PLUS, M(TDI, "toluene-2,4-diisocyanate")], "", [M(PU, "a polyurethane")], "Alcohol + isocyanate → urethane.", alt=["a polycarbonate"]),
+    case("a diol + toluene-2,4-diisocyanate", ["HO–(polymer)–OH", PLUS, M(TDI, "toluene-2,4-diisocyanate")], "", [M(PU, "a polyurethane")], "Alcohol + isocyanate → urethane.", alt=["a polycarbonate"], class_answer=True),
     case("cyclopentene, Grubbs catalyst", [M("C1=CCCC1", "cyclopentene")], "Grubbs catalyst (ROMP)", [M("[Qe]C=CCCCC=CCCC[Qe]", "polypentenamer")], "Ring strain drives ring-opening.", alt=["polyethylene"]),
-    case("1,8-nonadiene, metathesis catalyst", [M("C=CCCCCCC=C", "1,8-nonadiene")], "catalyst (ADMET)", [M("[Qe]C=CCCCCCC=CCCCCC[Qe]", "an unsaturated polymer"), "+ ethylene"], "Ethylene escapes.", alt=["cyclooctene"]),
+    case("1,8-nonadiene, metathesis catalyst", [M("C=CCCCCCC=C", "1,8-nonadiene")], "catalyst (ADMET)", [M("[Qe]C=CCCCCCC=CCCCCC[Qe]", "an unsaturated polymer"), "+ ethylene"], "Ethylene escapes.", alt=["cyclooctene"], class_answer=True),
     case("norbornene, Grubbs catalyst", [M("C1=CC2CCC1C2", "norbornene")], "Grubbs catalyst (ROMP)", [M("[Qe]C=CC1CCC(C=C[Qe])C1", "Norsorex")], "A strained bicyclic alkene opens; used as a sealing material.", alt=["polypentenamer"])]}
 P2["bank"]["step"] = [
     ["In step-growth polymers, each bond forms:", ["independently, step by step", "by a chain reaction", "only at a radical end", "photochemically"], 0, "Section 31.4."],

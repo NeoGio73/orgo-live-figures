@@ -16,9 +16,10 @@ _c = {}
 def M(smi, name):
     if (smi, name) not in _c: _c[(smi, name)] = entry(smi, name)
     return _c[(smi, name)]
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
+    c.update(kw)
     return c
 PLUS = "+"
 
@@ -66,9 +67,9 @@ P2["bars"]["benz"] = {"title": "Table 20.4: substituted benzoic acids", "unit": 
     "note": "pKa values from Table 20.4."}
 alkB = M("CC(C)Cc1ccc(C(C)Cl)cc1", "1-(1-chloroethyl)-4-isobutylbenzene")
 P2["rx"]["prep"] = {"title": "Four ways to a carboxylic acid", "q": "What forms from", "note": "Section 20.5 and Worked Example 20.2. The alkylbenzene oxidation is drawn with p-nitrotoluene as an example; the textbook states the rule (Section 16.8) without a specific compound here.", "cases": [
-    case("a substituted alkylbenzene + KMnO₄", [M("Cc1ccc(cc1)[Nh]", "p-nitrotoluene")], "KMnO₄, H₂O, heat", [M("OC(=O)c1ccc(cc1)[Nh]", "p-nitrobenzoic acid")], "Primary and secondary alkyl side chains are oxidized to –CO₂H; tertiary ones are not affected.", alt=["p-nitrobenzaldehyde"]),
-    case("a primary alcohol + KMnO₄", [M("CCCCCO", "1-pentanol")], "KMnO₄", [M("CCCCC(=O)O", "pentanoic acid")], "Primary alcohols and aldehydes are oxidized to acids (Sections 17.7 and 19.3). Example chosen to show the rule.", alt=["pentanal"]),
-    case("ibuprofen from its chloride", [alkB], "1. NaCN  2. NaOH, H₂O  3. H₃O⁺", [M("CC(C)Cc1ccc(C(C)C(=O)O)cc1", "ibuprofen")], "Cyanide displaces chloride (S<sub>N</sub>2), and hydrolysis turns the nitrile into a carboxylic acid: one carbon longer than the halide. A commercial route to ibuprofen.", alt=["an alcohol"]),
+    case("a substituted alkylbenzene + KMnO₄", [M("Cc1ccc(cc1)[Nh]", "p-nitrotoluene")], "KMnO₄, H₂O, heat", [M("OC(=O)c1ccc(cc1)[Nh]", "p-nitrobenzoic acid")], "Primary and secondary alkyl side chains are oxidized to –CO₂H; tertiary ones are not affected.", alt=["p-nitrobenzaldehyde"], drill="p-nitrotoluene"),
+    case("a primary alcohol + KMnO₄", [M("CCCCCO", "1-pentanol")], "KMnO₄", [M("CCCCC(=O)O", "pentanoic acid")], "Primary alcohols and aldehydes are oxidized to acids (Sections 17.7 and 19.3). Example chosen to show the rule.", alt=["pentanal"], drill="1-pentanol"),
+    case("ibuprofen from its chloride", [alkB], "1. NaCN  2. NaOH, H₂O  3. H₃O⁺", [M("CC(C)Cc1ccc(C(C)C(=O)O)cc1", "ibuprofen")], "Cyanide displaces chloride (S<sub>N</sub>2), and hydrolysis turns the nitrile into a carboxylic acid: one carbon longer than the halide. A commercial route to ibuprofen.", alt=["an alcohol"], drill="1-(1-chloroethyl)-4-isobutylbenzene"),
     case("phenylmagnesium bromide + CO₂", [M("Br[Mg]c1ccccc1", "phenylmagnesium bromide")], "1. CO₂, ether  2. H₃O⁺", [M("OC(=O)c1ccccc1", "benzoic acid")], "Carboxylation: the Grignard reagent adds to a C=O of CO₂, and acid protonates the carboxylate.", alt=["benzaldehyde"]),
     case("benzyl bromide, by cyanide", [M("BrCc1ccccc1", "benzyl bromide")], "1. NaCN  2. H₃O⁺, heat", [M("OC(=O)Cc1ccccc1", "phenylacetic acid")], "S<sub>N</sub>2 then nitrile hydrolysis (Worked Example 20.2).", alt=["benzoic acid"]),
     case("benzyl bromide, by Grignard", [M("BrCc1ccccc1", "benzyl bromide")], "1. Mg  2. CO₂  3. H₃O⁺", [M("OC(=O)Cc1ccccc1", "phenylacetic acid")], "Grignard then carboxylation: the other route of Worked Example 20.2.", alt=["toluene"])]}

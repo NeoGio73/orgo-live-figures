@@ -22,9 +22,10 @@ def F(smi, name):
     k = ("f", smi, name)
     if k not in _c: _c[k] = fischer(smi, name)
     return _c[k]
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
+    c.update(kw)
     return c
 PLUS = "+"
 
@@ -99,8 +100,8 @@ P1["rx"]["synth"] = {"title": "Synthesis of amino acids (Section 26.3)", "q": "W
          "Like the malonic ester synthesis: alkylate the enolate, then hydrolyze the esters and the amide and decarboxylate. Racemic.", alt=["(R,S)-alanine"]),
     case("pyruvic acid (reductive amination)", [M("CC(=O)C(=O)O", "pyruvic acid")], "NH₃, NaBH₄", [M("CC(N)C(=O)O", "(R,S)-alanine")],
          "An imine forms from the ketone and ammonia, and NaBH₄ reduces it. Racemic.", alt=["lactic acid"]),
-    case("a Z enamido acid (Knowles)", [M("CC(=O)N/C(=C\\c1ccccc1)C(=O)O", "(Z)-enamido acid")], "1. H₂, [Rh(DiPAMP)(COD)]⁺ BF₄⁻  2. NaOH, H₂O", [M(S["phenylalanine"], "(S)-phenylalanine (98.7%, only 1.3% R)")],
-         "A chiral rhodium catalyst adds H₂ to one face of the double bond: an enantioselective synthesis (Knowles, 2001 Nobel Prize).", alt=["(R,S)-phenylalanine"])]}
+    case("a Z enamido acid (Knowles)", [M("CC(=O)N/C(=C\\c1ccccc1)C(=O)O", "(Z)-2-acetamido-3-phenylpropenoic acid")], "1. H₂, [Rh(DiPAMP)(COD)]⁺ BF₄⁻  2. NaOH, H₂O", [M(S["phenylalanine"], "(S)-phenylalanine (98.7%, only 1.3% R)")],
+         "A chiral rhodium catalyst adds H₂ to one face of the double bond: an enantioselective synthesis (Knowles, 2001 Nobel Prize).", alt=["(R,S)-phenylalanine"], drill="(Z)-2-acetamido-3-phenylpropenoic acid")]}
 P1["plan"]["make"] = {"title": "Choose the route", "q": "Which route makes", "intro": "Two targets.", "note": "Section 26.3. The ✗ routes were added here to show common mistakes.", "targets": [
     {"label": "(S)-phenylalanine", "mol": M(S["phenylalanine"], "(S)-phenylalanine"), "routes": [
         {"label": "chiral hydrogenation", "react": [M("CC(=O)N/C(=C\\c1ccccc1)C(=O)O", "(Z)-enamido acid")], "cond": "1. H₂, Rh(DiPAMP) catalyst  2. NaOH, H₂O", "prods": [M(S["phenylalanine"], "(S)-phenylalanine")], "ok": True, "why": "The chiral catalyst gives 98.7% S."},

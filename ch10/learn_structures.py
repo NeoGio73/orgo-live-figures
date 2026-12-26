@@ -23,10 +23,11 @@ def M(smi, name, hl=None):
     k = ("m", smi, name, tuple(hl or ()))
     if k not in _c: _c[k] = entry(smi, name, hl=hl)
     return _c[k]
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
     if ", " in label: c["drill"] = label.split(", ")[0]   # the practice question adds the conditions itself
+    c.update(kw)
     return c
 PLUS = "+"
 def labels(s):

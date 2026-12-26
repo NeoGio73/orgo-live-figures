@@ -19,9 +19,10 @@ def M(smi, name, **kw):
     if k not in _cache: _cache[k] = entry(smi, name, **kw)
     return _cache[k]
 
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
+    c.update(kw)
     return c
 
 PLUS = "+"
@@ -106,7 +107,7 @@ tbrme = M("C[C@]1(Br)CCCC[C@@H]1O", "trans-2-bromo-2-methylcyclohexanol"); asser
 P2["rx"]["prep"] = {"title": "Three ways to an epoxide", "open": True, "cases": [
     case("industrial: ethylene + O₂", [ethylene], "O₂, Ag₂O, 300 °C", [M("C1CO1", "ethylene oxide")], "Air oxidation over a silver catalyst: about 37 million tons a year, mostly for ethylene glycol (antifreeze) and polyesters. It doesn't work for other epoxides."),
     case("peroxyacid: cycloheptene + mCPBA", [M("C1=CCCCCC1", "cycloheptene")], "mCPBA, CH₂Cl₂", [M("C1CCC2OC2CC1", "1,2-epoxycycloheptane"), PLUS, M("OC(=O)c1cccc(Cl)c1", "m-chlorobenzoic acid")], "The usual laboratory route: a peroxyacid delivers one oxygen to the double bond."),
-    case("from a halohydrin: base", [tclol], "NaOH, H₂O", [epch], "Base removes the –OH proton, and the alkoxide displaces chloride from the neighboring carbon: an intramolecular Williamson ether synthesis.")]}
+    case("from a halohydrin: base", [tclol], "NaOH, H₂O", [epch], "Base removes the –OH proton, and the alkoxide displaces chloride from the neighboring carbon: an intramolecular Williamson ether synthesis.", drill="trans-2-chlorocyclohexanol")]}
 P2["rx"]["open"] = {"title": "Open the ring: where does the nucleophile go?", "q": "What forms from", "intro": "Acid: attack at the less substituted carbon, unless one carbon is tertiary; then at the tertiary carbon. Base: always at the less hindered carbon. Either way, attack is from the back side.",
     "note": "Reactions and yields from Section 18.5 and Worked Example 18.3. Ring products are drawn trans, as the back-side attack requires (checked in 3D).", "cases": [
     case("1,2-epoxycyclohexane", [epch], "H₃O⁺", [tdiol], "Water attacks the protonated epoxide from the back side, so the two –OH groups end up trans (86%).", alt=["cis-1,2-cyclohexanediol"]),
@@ -151,8 +152,8 @@ octBr = M("CCCCCCCCBr", "1-bromooctane"); octSH = M("CCCCCCCCS", "1-octanethiol"
 P3["rx"]["sulfur"] = {"title": "Reactions of thiols and sulfides", "q": "What forms from", "note": "Reactions and yields from Section 18.7. Formal charges are circled.", "cases": [
     case("1-bromooctane + hydrosulfide", [octBr, PLUS, M("[SH-]", "hydrosulfide ion")], "S<sub>N</sub>2", [octSH, PLUS, M("[Br-]", "bromide")], "S<sub>N</sub>2 gives the thiol (83%), but it works well only with excess ⁻SH: the product thiol can react with more alkyl halide to give a sulfide.", alt=["dioctyl ether"]),
     case("1-bromooctane + thiourea", [octBr, PLUS, M("NC(N)=S", "thiourea")], "1. S<sub>N</sub>2  2. NaOH, H₂O", [octSH, PLUS, M("NC(N)=O", "urea")], "Thiourea's sulfur displaces bromide to give an alkyl isothiourea salt, which aqueous base hydrolyzes to the thiol (83%). No sulfide by-product.", alt=["1-octanol"]),
-    case("two thiols + I₂", [M("CCS", "ethanethiol"), "(two)"], "I₂", [M("CCSSCC", "diethyl disulfide"), "+ 2 HI"], "Mild oxidation joins two thiols by an S–S bond: a disulfide. In proteins, disulfide bridges link cysteine units.", alt=["diethyl sulfide"]),
-    case("a disulfide + Zn, H⁺", [M("CCSSCC", "diethyl disulfide")], "Zn, H⁺", [M("CCS", "ethanethiol"), "(two)"], "The reaction is easily reversed: reduction gives back the thiols. Cells use the same thiol–disulfide pair in glutathione, reduced back by FADH₂.", alt=["ethanol"]),
+    case("two thiols + I₂", [M("CCS", "ethanethiol"), "(two)"], "I₂", [M("CCSSCC", "diethyl disulfide"), "+ 2 HI"], "Mild oxidation joins two thiols by an S–S bond: a disulfide. In proteins, disulfide bridges link cysteine units.", alt=["diethyl sulfide"], drill="ethanethiol (two)"),
+    case("a disulfide + Zn, H⁺", [M("CCSSCC", "diethyl disulfide")], "Zn, H⁺", [M("CCS", "ethanethiol"), "(two)"], "The reaction is easily reversed: reduction gives back the thiols. Cells use the same thiol–disulfide pair in glutathione, reduced back by FADH₂.", alt=["ethanol"], drill="diethyl disulfide"),
     case("sodium benzenethiolate + iodomethane", [M("[S-]c1ccccc1", "benzenethiolate ion"), PLUS, MeI], "S<sub>N</sub>2", [PhSMe, PLUS, "I<span class=\"fc\">−</span>"], "Thiolate ions are excellent nucleophiles: methyl phenyl sulfide (96%), the sulfur version of a Williamson synthesis.", alt=["thioanisole oxide"]),
     case("dimethyl sulfide + iodomethane", [M("CSC", "dimethyl sulfide"), PLUS, MeI], "THF", [M("C[S+](C)C", "trimethylsulfonium ion"), PLUS, "I<span class=\"fc\">−</span>"], "Sulfides are much more nucleophilic than ethers (3p electrons are held less tightly than 2p), so they are alkylated to sulfonium ions. S-Adenosylmethionine is a biological sulfonium ion.", alt=["no reaction (sulfides are unreactive)"]),
     case("methyl phenyl sulfide + H₂O₂", [PhSMe], "H₂O₂, H₂O, 25 °C", [M("CS(=O)c1ccccc1", "methyl phenyl sulfoxide")], "Sulfides are easily oxidized: H₂O₂ at room temperature gives the sulfoxide.", alt=["methyl phenyl sulfone"]),

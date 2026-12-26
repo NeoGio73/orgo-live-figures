@@ -22,9 +22,10 @@ def M(smi, name, hl=None):
     k = ("m", smi, name, tuple(hl or ()))
     if k not in _c: _c[k] = entry(smi, name, hl=hl)
     return _c[k]
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
+    c.update(kw)
     return c
 PLUS = "+"
 
@@ -103,9 +104,9 @@ P1["steps"]["fasynth"] = {"title": "Fatty-acid biosynthesis (Figure 29.6)", "not
     {"d": [M(AAACP, "acetoacetyl ACP"), "NADPH →", M(HBACP, "(R)-β-hydroxybutyryl ACP"), "− H₂O →", M(CROT, "trans-crotonyl ACP"), "NADPH →", M(BUTACP, "butyryl ACP")], "t": "<b>6–8.</b> NADPH reduces the ketone, E1cB dehydration gives the trans double bond, and NADPH reduces it by conjugate hydride addition."},
     {"d": ["butyryl (C4) → C6 → … → palmitoyl ACP (C16)"], "t": "<b>9.</b> Each round adds two carbons from malonyl ACP, until palmitoyl ACP (C16). In vertebrates one huge synthase (two 2505-residue subunits) does all 42 steps for a C18 acid."}]}
 P1["rx"]["fatty"] = {"title": "Fatty-acid reactions", "q": "What forms from", "note": "Sections 29.3 and 29.4.", "cases": [
-    case("a fatty acyl CoA + FAD", [M(HEX, "hexanoyl CoA")], "acyl-CoA dehydrogenase, FAD", [M(ENOYL, "trans-hex-2-enoyl CoA")], "Step 1 of β-oxidation: a trans C2=C3 double bond.", alt=["(S)-3-hydroxyhexanoyl CoA"]),
-    case("an α,β-unsaturated acyl CoA + H₂O", [M(ENOYL, "trans-hex-2-enoyl CoA")], "enoyl CoA hydratase", [M(HYD, "(S)-3-hydroxyhexanoyl CoA")], "Conjugate addition of water to the β carbon.", alt=["3-oxohexanoyl CoA"]),
-    case("a β-ketoacyl CoA + HSCoA", [M(KETO, "3-oxohexanoyl CoA")], "thiolase", [M(BUT, "butanoyl CoA"), PLUS, M(ACCOA, "acetyl CoA")], "Retro-Claisen: the chain loses two carbons.", alt=["hexanoyl CoA"]),
+    case("a fatty acyl CoA + FAD", [M(HEX, "hexanoyl CoA")], "acyl-CoA dehydrogenase, FAD", [M(ENOYL, "trans-hex-2-enoyl CoA")], "Step 1 of β-oxidation: a trans C2=C3 double bond.", alt=["(S)-3-hydroxyhexanoyl CoA"], drill="hexanoyl CoA"),
+    case("an α,β-unsaturated acyl CoA + H₂O", [M(ENOYL, "trans-hex-2-enoyl CoA")], "enoyl CoA hydratase", [M(HYD, "(S)-3-hydroxyhexanoyl CoA")], "Conjugate addition of water to the β carbon.", alt=["3-oxohexanoyl CoA"], drill="trans-hex-2-enoyl CoA + H₂O"),
+    case("a β-ketoacyl CoA + HSCoA", [M(KETO, "3-oxohexanoyl CoA")], "thiolase", [M(BUT, "butanoyl CoA"), PLUS, M(ACCOA, "acetyl CoA")], "Retro-Claisen: the chain loses two carbons.", alt=["hexanoyl CoA"], drill="3-oxohexanoyl CoA + HSCoA"),
     case("acetyl CoA + HCO₃⁻", [M(ACCOA, "acetyl CoA")], "acetyl CoA carboxylase, biotin, ATP", [M(MAL, "malonyl CoA")], "Biotin carries CO₂ to the thioester enolate.", alt=["acetoacetyl CoA"]),
     case("acetoacetyl ACP + NADPH", [M(AAACP, "acetoacetyl ACP")], "β-keto thioester reductase, NADPH", [M(HBACP, "(R)-β-hydroxybutyryl ACP")], "Ketone reduction; R in biosynthesis, S in β-oxidation.", alt=["butyryl ACP"])]}
 P1["bank"]["fats"] = [

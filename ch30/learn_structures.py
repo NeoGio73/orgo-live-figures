@@ -23,11 +23,12 @@ def M(smi, name, hl=None):
     k = ("m", smi, name, tuple(hl or ()))
     if k not in _c: _c[k] = entry(smi, name, hl=hl)
     return _c[k]
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
     for tail in (", heat", ", light", ", room temperature", ", KH then H₃O⁺"):   # the practice question adds the conditions itself
         if label.endswith(tail): c["drill"] = label[: -len(tail)]
+    c.update(kw)
     return c
 PLUS = "+"
 
@@ -101,12 +102,12 @@ P1["steps"]["electro"] = {"title": "Electrocyclic reactions and their stereochem
     {"d": [M(CB_TRANS, "trans-3,4-dimethylcyclobutene"), "heat, conrotatory →", M(HEX_EE, "(2E,4E)-2,4-hexadiene")], "t": "<b>7.</b> From the trans isomer both methyls rotate outward."},
     {"d": [M(HEX_EE, "(2E,4E)-2,4-hexadiene"), "hν, disrotatory →", M(CB_CIS, "cis-3,4-dimethylcyclobutene")], "t": "<b>8.</b> Photochemically a diene closes disrotatory: thermal and photochemical reactions always go with opposite stereochemistry (Table 30.1)."}]}
 P1["rx"]["electro"] = {"title": "Electrocyclic reactions: which product?", "q": "What forms from", "note": "Sections 30.2–30.4. Count the electron pairs, then apply thermal or photochemical.", "cases": [
-    case("(2E,4Z,6E)-octatriene, heat", [M(OCT_EZE, "(2E,4Z,6E)-2,4,6-octatriene")], "heat", [M(CHD_CIS, "cis-5,6-dimethyl-1,3-cyclohexadiene")], "Three pairs, thermal: disrotatory.", alt=["trans-5,6-dimethyl-1,3-cyclohexadiene"]),
-    case("(2E,4Z,6E)-octatriene, light", [M(OCT_EZE, "(2E,4Z,6E)-2,4,6-octatriene")], "hν", [M(CHD_TRANS, "trans-5,6-dimethyl-1,3-cyclohexadiene")], "Three pairs, photochemical: conrotatory.", alt=["cis-5,6-dimethyl-1,3-cyclohexadiene"]),
-    case("(2E,4Z,6Z)-octatriene, heat", [M(OCT_EZZ, "(2E,4Z,6Z)-2,4,6-octatriene")], "heat", [M(CHD_TRANS, "trans-5,6-dimethyl-1,3-cyclohexadiene")], "Disrotatory with one methyl inward.", alt=["cis-5,6-dimethyl-1,3-cyclohexadiene"]),
+    case("(2E,4Z,6E)-2,4,6-octatriene, heat", [M(OCT_EZE, "(2E,4Z,6E)-2,4,6-octatriene")], "heat", [M(CHD_CIS, "cis-5,6-dimethyl-1,3-cyclohexadiene")], "Three pairs, thermal: disrotatory.", alt=["trans-5,6-dimethyl-1,3-cyclohexadiene"]),
+    case("(2E,4Z,6E)-2,4,6-octatriene, light", [M(OCT_EZE, "(2E,4Z,6E)-2,4,6-octatriene")], "hν", [M(CHD_TRANS, "trans-5,6-dimethyl-1,3-cyclohexadiene")], "Three pairs, photochemical: conrotatory.", alt=["cis-5,6-dimethyl-1,3-cyclohexadiene"]),
+    case("(2E,4Z,6Z)-2,4,6-octatriene, heat", [M(OCT_EZZ, "(2E,4Z,6Z)-2,4,6-octatriene")], "heat", [M(CHD_TRANS, "trans-5,6-dimethyl-1,3-cyclohexadiene")], "Disrotatory with one methyl inward.", alt=["cis-5,6-dimethyl-1,3-cyclohexadiene"]),
     case("cis-3,4-dimethylcyclobutene, heat", [M(CB_CIS, "cis-3,4-dimethylcyclobutene")], "heat", [M(HEX_EZ, "(2E,4Z)-2,4-hexadiene")], "Two pairs, thermal: conrotatory.", alt=["(2E,4E)-2,4-hexadiene"]),
     case("trans-3,4-dimethylcyclobutene, heat", [M(CB_TRANS, "trans-3,4-dimethylcyclobutene")], "heat", [M(HEX_EE, "(2E,4E)-2,4-hexadiene")], "Conrotatory, both methyls outward.", alt=["(2E,4Z)-2,4-hexadiene"]),
-    case("(2E,4E)-hexadiene, light", [M(HEX_EE, "(2E,4E)-2,4-hexadiene")], "hν", [M(CB_CIS, "cis-3,4-dimethylcyclobutene")], "Two pairs, photochemical: disrotatory.", alt=["trans-3,4-dimethylcyclobutene"])]}
+    case("(2E,4E)-2,4-hexadiene, light", [M(HEX_EE, "(2E,4E)-2,4-hexadiene")], "hν", [M(CB_CIS, "cis-3,4-dimethylcyclobutene")], "Two pairs, photochemical: disrotatory.", alt=["trans-3,4-dimethylcyclobutene"])]}
 P1["bank"]["orbitals"] = [
     ["A pericyclic reaction is one that goes:", ["in one concerted step through a cyclic transition state", "through a carbocation", "through a radical chain", "in two steps"], 0, "Chapter 30 introduction."],
     ["1,3-Butadiene has how many π molecular orbitals?", ["4", "2", "3", "6"], 0, "One per p orbital."],
@@ -132,8 +133,8 @@ P2["steps"]["cyclo"] = {"title": "Cycloadditions (Sections 30.5 and 30.6)", "not
 P2["rx"]["cyclo"] = {"title": "Cycloadditions: what forms?", "q": "What forms from", "note": "Sections 30.5 and 30.6.", "cases": [
     case("butadiene + diethyl maleate", [M(BUTADIENE, "1,3-butadiene"), PLUS, M(MALEATE, "diethyl maleate")], "room temperature", [M(DA_CIS, "cis-diester")], "Suprafacial and stereospecific: cis stays cis.", alt=["trans-diester"]),
     case("butadiene + diethyl fumarate", [M(BUTADIENE, "1,3-butadiene"), PLUS, M(FUMARATE, "diethyl fumarate")], "room temperature", [M(DA_TRANS, "trans-diester")], "Trans stays trans.", alt=["cis-diester"]),
-    case("two alkenes, heat", [M("C=C", "ethylene"), PLUS, M("C=C", "ethylene")], "heat", ["no reaction"], "Thermal [2 + 2] would have to be antarafacial.", alt=["cyclobutane"]),
-    case("two alkenes, light", [M("C=C", "ethylene"), PLUS, M("C=C", "ethylene")], "hν", [M("C1CCC1", "cyclobutane")], "Photochemical [2 + 2] is suprafacial.", alt=["no reaction"]),
+    case("two alkenes, heat", [M("C=C", "ethylene"), PLUS, M("C=C", "ethylene")], "heat", ["no reaction"], "Thermal [2 + 2] would have to be antarafacial.", alt=["cyclobutane"], drill="ethylene + ethylene"),
+    case("two alkenes, light", [M("C=C", "ethylene"), PLUS, M("C=C", "ethylene")], "hν", [M("C1CCC1", "cyclobutane")], "Photochemical [2 + 2] is suprafacial.", alt=["no reaction"], drill="ethylene + ethylene"),
     case("2-cyclohexenone + 2-methylpropene", [M(ENONE, "2-cyclohexenone"), PLUS, M(ISOBUTENE, "2-methylpropene")], "hν", [M(PHOTO, "7,7-dimethylbicyclo[4.2.0]octan-2-one")], "A fused cyclobutane, 40%.", alt=["a Diels–Alder adduct"])]}
 P2["bank"]["cyclo"] = [
     ["A cycloaddition joins two unsaturated molecules to give:", ["a cyclic product", "two radicals", "an acyclic dimer", "a carbocation"], 0, "Section 30.5."],

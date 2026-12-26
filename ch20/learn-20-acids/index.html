@@ -865,14 +865,29 @@ window.LFurl = function (params) {
   // kind "plan:<id>": which route works for a random target;
   // any other kind: a question from S.bank[kind] ([q, options, index of answer, why]).
   var EXTRA_PROBLEMS = {};
+  function strip(h) { return String(h || "").replace(/<[^>]+>/g, ""); }
+  // a case label as the question's reactants: what comes before any "→" (the rest names the answer), without a
+  // "+ reagent" part that the conditions name again (tools/audit_drills.py mirrors this)
+  function drillStem(label, cond) {   // a case label as the question's reactants: no "→ answer", and no part (", then CH₃I", "+ NaOH", "(chymotrypsin)") that the conditions repeat
+    var cn = strip(cond).toLowerCase(), said = function (x) { var w = strip(x).toLowerCase().replace(/^(then|with|by)\s+/, "").trim(); return !w || cn.indexOf(w) >= 0; };
+    var segs = [], depth = 0, cur = "", l = String(label).split("→")[0].trim();
+    for (var k = 0; k < l.length; k++) { var ch = l[k]; depth += ch === "(" ? 1 : ch === ")" ? -1 : 0; if (!depth && l.substr(k, 2) === ", ") { segs.push(cur); cur = ""; k++; } else cur += ch; }
+    segs.push(cur);
+    segs = segs.filter(function (x, i) { return i === 0 || !said(x); }).map(function (seg, si) {
+      var parts = seg.split(" + ").map(function (p) { return p.replace(/\s*\(([^()]*)\)\s*$/, function (m, x) { return said(x) ? "" : m; }); });
+      return parts.filter(function (p, i) { return (si === 0 && i === 0) || !said(p); }).join(" + ");
+    });
+    return segs.filter(function (x) { return x.trim(); }).join(", ");
+  }
+
   function makeProblem(kind) {
     var P = { kind: kind }, x, idx;
     if (EXTRA_PROBLEMS[kind]) return EXTRA_PROBLEMS[kind](P);
     if (kind.indexOf("rx:") === 0) {
-      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { var m = cc.prods.filter(function (p) { return typeof p !== "string"; }); return m.length ? m.map(function (p) { return p.name; }).join(" + ") : cc.prods.join(" "); };   // a case whose product is only words ("no reaction") uses the words
+      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { if (cc.answer) return cc.answer; var m = cc.prods.filter(function (p) { return typeof p !== "string"; }); return m.length ? m.map(function (p) { return p.name; }).join(" + ") : cc.prods.join(" "); };   // a case whose product is only words ("no reaction") uses the words
       var right = nm(c), others = shuffle(d.cases.map(nm).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
       if (c.alt) others = shuffle(c.alt.concat(others).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
-      P.q = (d.q || "What forms?") + " <b>" + (c.drill || c.label) + "</b>, " + c.cond + ".";   // drill: the reactant alone, where the label also names the conditions
+      P.q = (d.q || "What forms?") + " <b>" + (c.drill || drillStem(c.label, c.cond)) + "</b>" + (strip(c.cond).trim() ? ", " + c.cond : "") + ".";   // drill: the question's own text for the reactants
       P.options = shuffle([right].concat(others)); P.a = P.options.indexOf(right);
       P.why = P.options.map(function (o) { return o === right ? "" : c.why.replace(/<[^>]+>/g, ""); }); P.steps = c.why.replace(/<[^>]+>/g, "");
       return P;

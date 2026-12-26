@@ -15,9 +15,10 @@ def M(smi, name, hl=None):
     k = (smi, name, tuple(hl or ()))
     if k not in _c: _c[k] = entry(smi, name, hl=hl)
     return _c[k]
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
+    c.update(kw)
     return c
 PLUS = "+"
 
@@ -96,7 +97,7 @@ P2["rx"]["make"] = {"title": "Making amines", "q": "What forms from", "note": "R
     case("1-bromo-2-phenylethane (azide route)", [M("BrCCc1ccccc1", "1-bromo-2-phenylethane")], "1. NaN₃, ethanol  2. LiAlH₄, ether  3. H₂O", [M("NCCc1ccccc1", "2-phenylethylamine")], "Azide can't be alkylated twice, so the primary amine comes out cleanly (89%). Small organic azides are explosive.", alt=["N,N-di(2-phenylethyl)amine"]),
     case("phenylacetaldehyde + methylamine (Worked Example 24.1)", [M("O=CCc1ccccc1", "phenylacetaldehyde"), PLUS, M("CN", "methylamine")], "NaBH₄ (excess methylamine)", [M("CNCCc1ccccc1", "N-methyl-2-phenylethylamine")], "Reductive amination: an imine forms and is reduced in the same pot.", alt=["2-phenylethanol"]),
     case("o-methylphenylacetic acid (Worked Example 24.2, Hofmann)", [M("Cc1ccccc1CC(=O)O", "o-methylphenylacetic acid")], "1. SOCl₂  2. NH₃  3. Br₂, NaOH, H₂O", [M("Cc1ccccc1CN", "o-methylbenzylamine"), PLUS, "CO₂"], "The amide loses its carbonyl carbon as CO₂: one carbon shorter.", alt=["o-methylphenylethylamine"]),
-    case("trans-2-phenylcyclopropanecarbonyl chloride (Curtius)", [M("ClC(=O)[C@@H]1C[C@H]1c1ccccc1", "the acid chloride")], "1. NaN₃  2. heat  3. H₂O", [M("N[C@@H]1C[C@H]1c1ccccc1", "tranylcypromine"), PLUS, "CO₂"], "Curtius rearrangement: acyl azide → isocyanate → amine with one carbon fewer. Tranylcypromine is an antidepressant.", alt=["the carboxylic acid"])]}
+    case("trans-2-phenylcyclopropanecarbonyl chloride (Curtius)", [M("ClC(=O)[C@@H]1C[C@H]1c1ccccc1", "trans-2-phenylcyclopropanecarbonyl chloride")], "1. NaN₃  2. heat  3. H₂O", [M("N[C@@H]1C[C@H]1c1ccccc1", "tranylcypromine"), PLUS, "CO₂"], "Curtius rearrangement: acyl azide → isocyanate → amine with one carbon fewer. Tranylcypromine is an antidepressant.", alt=["the carboxylic acid"])]}
 P2["steps"]["redam"] = {"title": "Figure 24.6, step by step: reductive amination", "note": "Drawn for Worked Example 24.1 (phenylacetaldehyde and methylamine, NaBH₄); formal charges circled.", "steps": [
     {"d": [M("O=CCc1ccccc1", "phenylacetaldehyde"), PLUS, M("CN", "methylamine"), "→", M("CNC(O)Cc1ccccc1", "carbinolamine")], "t": "<b>1.</b> The amine adds to the C=O, giving a carbinolamine (as in imine formation, Section 19.8)."},
     {"d": [M("CNC(O)Cc1ccccc1", "carbinolamine"), "→", M("C/N=C/Cc1ccccc1", "imine"), "+ H₂O"], "t": "<b>2.</b> Loss of water gives the imine."},

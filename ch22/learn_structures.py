@@ -15,9 +15,10 @@ def M(smi, name, hl=None):
     k = (smi, name, tuple(hl or ()))
     if k not in _c: _c[k] = entry(smi, name, hl=hl)
     return _c[k]
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
+    c.update(kw)
     return c
 PLUS = "+"
 
@@ -77,7 +78,7 @@ P2["steps"]["enolate"] = {"title": "Figure 22.5: forming an enolate ion", "note"
 P2["rx"]["enolate"] = {"title": "Making and using enolate ions", "q": "What forms from", "note": "Section 22.5 and 22.6. The haloform reaction is drawn for acetophenone and iodine to show the general reaction the textbook gives; the base-promoted bromination is drawn for acetone.", "cases": [
     case("diisopropylamine + butyllithium", [M("CC(C)NC(C)C", "diisopropylamine")], "BuLi, THF", [M("CC(C)N([Li])C(C)C", "LDA"), PLUS, M("CCCC", "butane")], "LDA, lithium diisopropylamide: a strong base, soluble in organic solvents because of its alkyl groups.", alt=["diisopropylamine hydrochloride"]),
     case("cyclohexanone + LDA", [CHX], "LDA, THF", [M("[O-]C1=CCCCC1", "cyclohexanone enolate"), PLUS, M("CC(C)NC(C)C", "diisopropylamine")], "Complete conversion to the enolate ion.", alt=["cyclohexanol"]),
-    case("acetone + Br₂ in base", [ACE], "Br₂, NaOH, H₂O", [M("CC(=O)CBr", "bromoacetone"), "and more highly brominated products"], "Base-promoted halogenation is hard to stop: each α-halo ketone is more acidic than the last, so it is halogenated again.", alt=["2-bromopropane"]),
+    case("acetone + Br₂ in base", [ACE], "Br₂, NaOH, H₂O", [M("CC(=O)CBr", "bromoacetone"), "and more highly brominated products"], "Base-promoted halogenation is hard to stop: each α-halo ketone is more acidic than the last, so it is halogenated again.", alt=["2-bromopropane", "bromoacetone only"], answer="a mixture: bromoacetone and more highly brominated products", class_answer=True),
     case("acetophenone + excess I₂ and NaOH", [M("CC(=O)c1ccccc1", "acetophenone")], "excess I₂, NaOH", [M("[O-]C(=O)c1ccccc1", "benzoate"), PLUS, "CHI₃ (iodoform)"], "The haloform reaction: the methyl group is triply halogenated, then ⁻CI₃ is expelled by hydroxide in an acyl substitution.", alt=["iodobenzene"])]}
 P2["bank"]["acid"] = [
     ["The carbonyl group makes acetone more acidic than ethane by a factor of about:", ["10⁴⁰", "10", "10⁴", "10¹⁰⁰"], 0, "pKa 19.3 against about 60."],

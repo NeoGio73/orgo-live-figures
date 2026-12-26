@@ -259,7 +259,7 @@ footer.ly-credit a { color: var(--accent); }
   <footer class="ly-credit">
     <p><b>Text adapted from</b> <i>Organic Chemistry: A Tenth Edition</i> by John McMurry, Sections 30.7–30.9 (<a id="booklink2" href="#">“Sigmatropic Rearrangements”</a>, “Some Examples of Sigmatropic Rearrangements”, “A Summary of Rules for Pericyclic Reactions” and the chapter's Chemistry Matters), © OpenStax (Rice University), licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Access for free at <a href="https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter">https://openstax.org/books/organic-chemistry/pages/1-why-this-chapter</a>.</p>
     <p><b>Changes made:</b> the sections' text was rewritten at two reading levels, with added examples matched to student interests, [1,5] hydrogen shifts, the Claisen and Cope rearrangements, phenylalanine and vitamin D biosynthesis step by step, and a sigmatropic product explorer, practice problems, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted page is shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> for noncommercial educational use.</p>
-    <p><b>Figures and numbers:</b> structure drawings made and formula-checked with RDKit, with formal charges circled; vitamin D structures from ChEMBL; every configuration and double-bond geometry checked with RDKit; yields and other numbers from the textbook; π molecular orbitals computed with PySCF (B3LYP/6-31G*). Figures are CC BY-NC-SA 4.0 and code is MIT-licensed. Source: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>. Not affiliated with or endorsed by OpenStax.</p>
+    <p><b>Figures and numbers:</b> structure drawings made and formula-checked with RDKit, with formal charges circled; vitamin D structures from ChEMBL; every configuration and double-bond geometry checked with RDKit; yields and other numbers from the textbook; π molecular orbitals computed with PySCF (B3LYP/6-31G*); transition states and reaction paths computed with ORCA (B3LYP-D3(BJ) geometries, frequencies and IRC paths, def2-TZVP energies). Figures are CC BY-NC-SA 4.0 and code is MIT-licensed. Source: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>. Not affiliated with or endorsed by OpenStax.</p>
   </footer>
 </main>
 
@@ -568,14 +568,29 @@ footer.ly-credit a { color: var(--accent); }
   // kind "plan:<id>": which route works for a random target;
   // any other kind: a question from S.bank[kind] ([q, options, index of answer, why]).
   var EXTRA_PROBLEMS = {};
+  function strip(h) { return String(h || "").replace(/<[^>]+>/g, ""); }
+  // a case label as the question's reactants: what comes before any "→" (the rest names the answer), without a
+  // "+ reagent" part that the conditions name again (tools/audit_drills.py mirrors this)
+  function drillStem(label, cond) {   // a case label as the question's reactants: no "→ answer", and no part (", then CH₃I", "+ NaOH", "(chymotrypsin)") that the conditions repeat
+    var cn = strip(cond).toLowerCase(), said = function (x) { var w = strip(x).toLowerCase().replace(/^(then|with|by)\s+/, "").trim(); return !w || cn.indexOf(w) >= 0; };
+    var segs = [], depth = 0, cur = "", l = String(label).split("→")[0].trim();
+    for (var k = 0; k < l.length; k++) { var ch = l[k]; depth += ch === "(" ? 1 : ch === ")" ? -1 : 0; if (!depth && l.substr(k, 2) === ", ") { segs.push(cur); cur = ""; k++; } else cur += ch; }
+    segs.push(cur);
+    segs = segs.filter(function (x, i) { return i === 0 || !said(x); }).map(function (seg, si) {
+      var parts = seg.split(" + ").map(function (p) { return p.replace(/\s*\(([^()]*)\)\s*$/, function (m, x) { return said(x) ? "" : m; }); });
+      return parts.filter(function (p, i) { return (si === 0 && i === 0) || !said(p); }).join(" + ");
+    });
+    return segs.filter(function (x) { return x.trim(); }).join(", ");
+  }
+
   function makeProblem(kind) {
     var P = { kind: kind }, x, idx;
     if (EXTRA_PROBLEMS[kind]) return EXTRA_PROBLEMS[kind](P);
     if (kind.indexOf("rx:") === 0) {
-      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { var m = cc.prods.filter(function (p) { return typeof p !== "string"; }); return m.length ? m.map(function (p) { return p.name; }).join(" + ") : cc.prods.join(" "); };   // a case whose product is only words ("no reaction") uses the words
+      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { if (cc.answer) return cc.answer; var m = cc.prods.filter(function (p) { return typeof p !== "string"; }); return m.length ? m.map(function (p) { return p.name; }).join(" + ") : cc.prods.join(" "); };   // a case whose product is only words ("no reaction") uses the words
       var right = nm(c), others = shuffle(d.cases.map(nm).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
       if (c.alt) others = shuffle(c.alt.concat(others).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
-      P.q = (d.q || "What forms?") + " <b>" + (c.drill || c.label) + "</b>, " + c.cond + ".";   // drill: the reactant alone, where the label also names the conditions
+      P.q = (d.q || "What forms?") + " <b>" + (c.drill || drillStem(c.label, c.cond)) + "</b>" + (strip(c.cond).trim() ? ", " + c.cond : "") + ".";   // drill: the question's own text for the reactants
       P.options = shuffle([right].concat(others)); P.a = P.options.indexOf(right);
       P.why = P.options.map(function (o) { return o === right ? "" : c.why.replace(/<[^>]+>/g, ""); }); P.steps = c.why.replace(/<[^>]+>/g, "");
       return P;
