@@ -149,5 +149,5 @@ t = open(os.path.join(ROOT, "tools", "figure_generic.template.html")).read().rep
 open(os.path.join(HERE, "figure.template.html"), "w").write(t)
 records({k: v for k, v in M.items() if "_e" in v}, os.path.join(HERE, "chir5_records"))
 for k, _, _ in IK:
-    if INV.get(k): json.dump(INV[k], open(os.path.join(HERE, "chir5_records", f"inv_{k}.json"), "w"), indent=0)
+    if INV.get(k): json.dump(json.load(open(os.path.join(IN, f"inv_{k}.json"))), open(os.path.join(HERE, "chir5_records", f"inv_{k}.json"), "w"), indent=0)   # the raw record; sigma_used.json says how G is corrected
 for v in views: print(v["id"], "|", v["text"], "\n")
