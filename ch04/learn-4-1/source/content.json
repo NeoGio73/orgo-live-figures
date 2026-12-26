@@ -42,7 +42,7 @@
    "title": "Naming cycloalkanes",
    "text": {
     "book": "<p>Most organic compounds contain rings of carbon atoms: chrysanthemic acid (insecticidal esters in chrysanthemum flowers) has a cyclopropane ring, prostaglandins a cyclopentane ring, and steroids such as cortisone three cyclohexane rings and one cyclopentane ring fused together. Saturated cyclic hydrocarbons are <b>cycloalkanes</b>, or <b>alicyclic</b> compounds (<b>ali</b>phatic <b>cyclic</b>), with the general formula (CH<sub>2</sub>)<sub>n</sub>, or C<sub>n</sub>H<sub>2n</sub>, drawn as polygons.</p><p>Naming takes two steps. <b>Step 1. Find the parent.</b> If the ring has at least as many carbons as the largest substituent, the compound is an alkyl-substituted cycloalkane (methylcyclopentane); if the substituent has more, a cycloalkyl-substituted alkane (1-cyclopropylbutane). <b>Step 2. Number the substituents and write the name.</b> Choose a point of attachment as C1 and number so the <i>second</i> substituent has as low a number as possible (1,3-dimethylcyclohexane, not 1,5), then the third or fourth if still tied. (a) When different alkyl groups could take the same numbers, number them in alphabetical order, ignoring di- and tri-: 1-ethyl-2-methylcyclopentane. (b) Halogens are treated just like alkyl groups: 1-bromo-2-methylcyclobutane.</p>",
-    "plain": "<p><b>Cycloalkanes:</b> CₙH₂ₙ rings, drawn as polygons.</p><p><b>Parent:</b> ring vs biggest substituent; more carbons wins.</p><p><b>Numbers:</b> lowest for the second substituent; ties go alphabetical; halogens count like alkyls.</p>"
+    "plain": "<p><b>Cycloalkanes:</b> CₙH₂ₙ rings, drawn as polygons.</p><p><b>Parent:</b> ring vs biggest substituent; more carbons wins, and a tie goes to the ring.</p><p><b>Numbers:</b> lowest for the second substituent; ties go alphabetical; halogens count like alkyls.</p>"
    },
    "examples": {
     "sports": "Naming a ring is like numbering seats at a round table: start anywhere, but pick the start that keeps the important guests closest.",
@@ -50,7 +50,7 @@
     "food": "Menthol in mint and the flavor compounds of many spices are built on cyclohexane rings.",
     "gaming": "Ring nomenclature is a loop with an optimization rule: lowest numbers win.",
     "health": "Steroid drugs, prostaglandins and most pharmaceuticals contain rings.",
-    "racing": "Cyclohexane and methylcyclohexane are part of the 10% cyclic alkanes in gasoline."
+    "racing": "Cyclohexane and methylcyclohexane are among the cyclic alkanes in gasoline."
    },
    "visual": [
     {
@@ -69,7 +69,7 @@
      {
       "t": "butylcyclopropane",
       "ok": false,
-      "fb": "Not quite. The ring has fewer carbons than the substituent."
+      "fb": "Not quite. By the textbook's rule the ring, with fewer carbons than the substituent, is not the parent. (Current IUPAC rules do accept butylcyclopropane; this book uses the older rule.) The ring has fewer carbons than the substituent."
      },
      {
       "t": "1-butylcyclopropane",
@@ -90,10 +90,10 @@
    "examples": {
     "sports": "Cis and trans are like two players on the same side of the net or on opposite sides: same game, different positions.",
     "music": "Two notes on the same staff line versus opposite ends: same notes, different arrangement.",
-    "food": "Cis and trans isomers in fats (Chapter 27) differ in shape, and that changes how they pack.",
+    "food": "Cis and trans fats (Chapter 27) differ in shape too, which changes how they pack, though there the cis/trans is about a C=C double bond rather than a ring.",
     "gaming": "Stereoisomers are skins of the same character: same parts, different 3D layout, different stats.",
     "health": "Many drugs come in cis and trans forms with different effects.",
-    "racing": "A cis–trans pair is like two identical cars in mirrored pit boxes: neither can become the other without being rebuilt."
+    "racing": "A cis–trans pair is like two identical cars, one with its spoiler on the same side as its exhaust and one with them on opposite sides: neither can become the other without being rebuilt."
    },
    "visual": [
     {
@@ -127,8 +127,8 @@
    "short": "Ring strain",
    "title": "Stability of cycloalkanes: ring strain",
    "text": {
-    "book": "<p>In 1885 Adolf von Baeyer suggested that small and large rings are unstable because of <b>angle strain</b>, the strain when bond angles deviate from the ideal 109°. A flat cyclopropane would have 60° angles, cyclobutane 90°, a regular pentagon 108°, and larger rings angles greater than 109°.</p><p>To measure strain, chemists compare a cycloalkane's <i>heat of combustion</i> per CH<sub>2</sub> unit with that of a strain-free acyclic alkane and multiply the difference by the number of CH<sub>2</sub> units: (CH<sub>2</sub>)<sub>n</sub> + 3n/2 O<sub>2</sub> → n CO<sub>2</sub> + n H<sub>2</sub>O + heat. The results (Figure 4.4) show Baeyer only partly right: cyclopropane and cyclobutane are strained, but cyclopentane is more strained than predicted and cyclohexane is strain-free. Medium rings have modest strain, and rings of 14 or more carbons are strain-free. Baeyer assumed all rings are flat; in fact most pucker, so bond angles stay nearly tetrahedral. Angle strain matters only for three- and four-membered rings; for most sizes, especially C<sub>7</sub>–C<sub>11</sub>, <b>torsional strain</b> from eclipsing and <b>steric strain</b> from nonbonded atoms too close together are more important.</p>",
-    "plain": "<p><b>Measured</b> from heats of combustion per CH₂.</p><p><b>Results:</b> C₃ 115, C₄ 110, C₅ 26 kJ/mol, C₆ 0; big rings 0.</p><p><b>Three strains:</b> angle (C₃, C₄), torsional (eclipsing), steric (crowding). Baeyer was wrong because rings aren't flat.</p>"
+    "book": "<p>In 1885 Adolf von Baeyer suggested that small and large rings might be unstable because of <b>angle strain</b>, the strain when bond angles deviate from the ideal 109°. A flat cyclopropane would have 60° angles, cyclobutane 90°, a regular pentagon 108°, and larger rings angles greater than 109°.</p><p>To measure strain, chemists compare a cycloalkane's <i>heat of combustion</i> per CH<sub>2</sub> unit with that of a strain-free acyclic alkane and multiply the difference by the number of CH<sub>2</sub> units: (CH<sub>2</sub>)<sub>n</sub> + 3n/2 O<sub>2</sub> → n CO<sub>2</sub> + n H<sub>2</sub>O + heat. The results (Figure 4.4) show Baeyer only partly right: cyclopropane and cyclobutane are strained, but cyclopentane is more strained than predicted and cyclohexane is strain-free. Medium rings have modest strain, and rings of 14 or more carbons are strain-free. Baeyer assumed all rings are flat; in fact most pucker, so bond angles stay nearly tetrahedral. Angle strain matters only for three- and four-membered rings; for most sizes, especially C<sub>7</sub>–C<sub>11</sub>, <b>torsional strain</b> from eclipsing and <b>steric strain</b> from nonbonded atoms too close together are more important.</p>",
+    "plain": "<p><b>Measured</b> from heats of combustion per CH₂.</p><p><b>Results:</b> C₃ 115 kJ/mol, C₄ 110 kJ/mol, C₅ 26 kJ/mol, C₆ 0 kJ/mol; big rings 0 kJ/mol.</p><p><b>Three strains:</b> angle (C₃, C₄), torsional (eclipsing), steric (crowding). Baeyer was wrong because rings aren't flat.</p>"
    },
    "examples": {
     "sports": "Ring strain is like a bent hockey stick: the more you force it from its natural shape, the more energy it stores.",
@@ -327,7 +327,7 @@
   },
   {
    "title": "Measured",
-   "body": "C₃ 115, C₄ 110, C₅ 26, C₆ {{0}} kJ/mol.",
+   "body": "C₃ 115 kJ/mol, C₄ 110 kJ/mol, C₅ 26 kJ/mol, C₆ {{0}} kJ/mol.",
    "say": "Heats of combustion."
   },
   {

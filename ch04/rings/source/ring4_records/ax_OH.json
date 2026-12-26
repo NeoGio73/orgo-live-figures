@@ -166,6 +166,8 @@
 ]
 }
 ],
+"chiral_conf": false,
+"mirror_rms": 0.001,
 "mmff_kJ": 8.669596688489877,
 "kind_after_opt": "eq"
 },
@@ -333,6 +335,8 @@
 ]
 }
 ],
+"chiral_conf": false,
+"mirror_rms": 0.001,
 "mmff_kJ": 10.018615690745824,
 "kind_after_opt": "ax"
 }

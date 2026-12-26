@@ -81,7 +81,20 @@ def classify(d, fam):
     if fam == "cis12" and sorted(kinds) == ["ax", "eq"]: lab = S[d["key"]]["form"]   # the two chairs are mirror images: one methyl axial, one equatorial either way
     return lab if ok else lab + " (not a chair)"
 
+def chiral_conf(atoms):
+    """True if this conformation cannot be superimposed on its mirror image (best RMS over symmetry-equivalent atom matchings above 0.1 Å).
+    A chiral conformation of an achiral molecule has an equal-energy mirror-image twin, worth RT ln 2 in free energy."""
+    from rdkit import Chem
+    from rdkit.Chem import rdDetermineBonds, rdMolAlign
+    m = Chem.MolFromXYZBlock(f"{len(atoms)}\n\n" + "\n".join(f"{a['el']} {a['xyz'][0]:.6f} {a['xyz'][1]:.6f} {a['xyz'][2]:.6f}" for a in atoms)); rdDetermineBonds.DetermineConnectivity(m)
+    mir = Chem.Mol(m); c = mir.GetConformer()
+    for i in range(m.GetNumAtoms()):
+        q = c.GetAtomPosition(i); c.SetAtomPosition(i, (-q.x, q.y, q.z))
+    rms = rdMolAlign.GetBestRMS(Chem.Mol(m), mir)
+    return bool(rms > 0.10), round(float(rms), 3)
+
 ALL = {k: read(k) for k in S}
+for k, d in ALL.items(): d["chiral_conf"], d["mirror_rms"] = chiral_conf(d["atoms"])
 for k, d in ALL.items():
     if d["imag"]: print("IMAGINARY:", k, d["imag"])
     if "n" in S[k] or k == "twistboat":

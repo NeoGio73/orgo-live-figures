@@ -47,10 +47,10 @@
    "examples": {
     "sports": "A bent bond is like two players passing at an angle instead of straight on: the ball still gets there, but with less control.",
     "music": "Cyclobutane's pucker is a compromise, like a chord voiced to avoid clashes at the cost of a slightly awkward stretch.",
-    "food": "Cyclopropane rings are in the chrysanthemum's natural insecticides, pyrethrins.",
+    "food": "Cyclopropane rings are in pyrethrins, natural insecticides from chrysanthemum flowers used to protect food crops.",
     "gaming": "Cyclopentane balances two debuffs: flatten it and torsion goes up; pucker it and angle strain rises.",
     "health": "Cyclopropane was once used as a general anesthetic.",
-    "racing": "Strained rings release extra energy on burning: cyclopropane releases about 115 kJ/mol more than an unstrained ring would."
+    "racing": "Strained rings release extra energy on burning: cyclopropane releases about 115 kJ/mol more than the same number of CH₂ groups in an open chain would."
    },
    "visual": [
     {
@@ -101,7 +101,7 @@
     "music": "The chair's alternating up-down carbons are like a zigzag melody, up a step, down a step.",
     "food": "Glucose and the other sugars you eat are built on chair-shaped rings.",
     "gaming": "The chair is the optimal build: zero angle and torsional strain.",
-    "health": "Steroid hormones like testosterone are rigid stacks of chair-shaped rings.",
+    "health": "Steroid hormones like testosterone are built from four fused rings, and their saturated six-membered rings are chairs.",
     "racing": "The twist-boat is like a car pulled out of its optimal racing line: still moving, but at a cost of 23 kJ/mol."
    },
    "visual": [
@@ -197,7 +197,7 @@
     "115 kJ/mol",
     "110 kJ/mol",
     "26 kJ/mol",
-    "0"
+    "0 kJ/mol"
    ],
    "a": 0,
    "why": "Section 4.4.",
@@ -208,7 +208,7 @@
    "options": [
     "torsional",
     "angle",
-    "no",
+    "bond-stretching",
     "steric only"
    ],
    "a": 0,
@@ -302,10 +302,10 @@
   {
    "q": "The ring-flip barrier in kcal/mol is about:",
    "options": [
-    "10.8",
-    "45",
-    "1.8",
-    "5.5"
+    "10.8 kcal/mol",
+    "45 kcal/mol",
+    "1.8 kcal/mol",
+    "5.5 kcal/mol"
    ],
    "a": 0,
    "why": "Section 4.6.",

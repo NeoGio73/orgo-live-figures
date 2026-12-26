@@ -104,7 +104,7 @@ def scatter(points, xlab, ylab, xr, yr, line=None, legend=None, W=640, H=470, xs
     s = [f'<rect x="{L}" y="{T}" width="{R - L}" height="{B - T}" fill="none" stroke="currentColor" opacity=".25"/>']
     y = np.ceil(yr[0] / ystep) * ystep
     while y <= yr[1] + 1e-9:
-        lab = (("−" if y < 0 else "+" if y > 0 else "") + f"{abs(y):g}") if signed else f"{y:g}"
+        lab = (("−" if y < 0 else "+" if y > 0 else "") + f"{abs(y):g}") if signed else ("0" if y == 0 else f"{y:g}".replace("-", "−"))
         s.append(f'<line x1="{L}" x2="{R}" y1="{Y(y):.1f}" y2="{Y(y):.1f}" stroke="currentColor" opacity="{0.35 if y == 0 else 0.08}"/><text x="{L - 6}" y="{Y(y) + 4:.1f}" text-anchor="end" class="muted">{lab}</text>')
         y += ystep
     x = np.ceil(xr[0] / xstep) * xstep

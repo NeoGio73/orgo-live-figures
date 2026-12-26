@@ -238,6 +238,8 @@
 ]
 }
 ],
+"chiral_conf": true,
+"mirror_rms": 1.553,
 "mmff_kJ": 34.21633975166783,
 "kind_after_opt": "chairs"
 }
