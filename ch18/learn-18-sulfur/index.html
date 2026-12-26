@@ -1006,7 +1006,7 @@ window.LFurl = function (params) {
   function checkBlock(c) {
     var box = el("div", "check"); box.appendChild(el("div", "q", c.q));
     var fb = el("div", "fb");
-    c.options.forEach(function (o) {
+    shufIdx(c.options.length).map(function (j) { return c.options[j]; }).forEach(function (o) {
       var b = el("button", "opt", o.t);
       b.addEventListener("click", function () {
         each(box.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
@@ -1203,18 +1203,25 @@ window.LFurl = function (params) {
 
   // ================= quiz =================
   var answered = {};
+  function shufIdx(n) {   // option order is shuffled at every load, so the right answer is not always first
+    var a = [], i, r, t;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { r = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[r]; a[r] = t; }
+    return a;
+  }
   function renderQuiz() {
     var host = $("quiz"); host.innerHTML = ""; answered = {};
     L.quiz.forEach(function (q, i) {
       var c = el("div", "qcard"); c.appendChild(el("div", "qq", '<span class="n">' + (i + 1) + ".</span>" + q.q));
       var fb = el("div", "fb");
-      q.options.forEach(function (o, j) {
-        var b = el("button", "opt", o);
+      var btn = {};
+      shufIdx(q.options.length).forEach(function (j) {
+        var o = q.options[j], b = el("button", "opt", o); btn[j] = b;
         b.addEventListener("click", function () {
           if (answered[i] != null) return;
           answered[i] = j === q.a;
           b.classList.add(j === q.a ? "right" : "wrong");
-          if (j !== q.a) c.querySelectorAll(".opt")[q.a].classList.add("right");
+          if (j !== q.a) btn[q.a].classList.add("right");
           var part = L.parts.filter(function (p) { return p.id === q.part; })[0], pi = L.parts.indexOf(part) + 1;
           fb.className = "fb " + (j === q.a ? "ok" : "no");
           fb.innerHTML = "<b>" + (j === q.a ? "Correct. " : "Not this time. ") + "</b>" + q.why + " ";
