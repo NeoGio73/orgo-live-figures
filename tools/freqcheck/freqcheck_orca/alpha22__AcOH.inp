@@ -1,0 +1,14 @@
+# frequency check of alpha22_data/AcOH.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -1.418800    -0.219800    -0.000000
+  C      0.081800    -0.063800     0.000000
+  O      0.893400    -0.961600    -0.000000
+  O      0.443600     1.245200    -0.000000
+  H     -1.674700    -1.279500     0.000100
+  H     -1.846500     0.268300     0.882000
+  H     -1.846400     0.268200    -0.882100
+  H      1.419600     1.253000     0.000100
+*

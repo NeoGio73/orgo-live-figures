@@ -1,0 +1,9 @@
+# frequency check of alk8_data/dichlorocarbene.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -0.000000     0.675000     0.000000
+  Cl    -1.428800    -0.337500    -0.000000
+  Cl     1.428900    -0.337500    -0.000000
+*

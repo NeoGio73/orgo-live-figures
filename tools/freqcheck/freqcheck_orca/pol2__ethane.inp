@@ -1,0 +1,14 @@
+# frequency check of pol2_data/ethane.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -0.765500     0.000000     0.000000
+  C      0.765500    -0.000000    -0.000000
+  H     -1.164400     0.088900    -1.017100
+  H     -1.164400    -0.925300     0.431600
+  H     -1.164400     0.836400     0.585500
+  H      1.164400     0.925300    -0.431600
+  H      1.164400    -0.836400    -0.585500
+  H      1.164400    -0.088900     1.017100
+*

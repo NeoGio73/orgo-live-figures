@@ -1,0 +1,12 @@
+# frequency check of pol2_data/methanethiol.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -0.917800    -0.000000    -0.000000
+  S      0.917800     0.000000     0.000000
+  H     -1.317500     0.855500     0.549200
+  H     -1.222600     0.082000    -1.046000
+  H     -1.317400    -0.930700     0.409100
+  H      1.081400    -0.104700     1.336400
+*

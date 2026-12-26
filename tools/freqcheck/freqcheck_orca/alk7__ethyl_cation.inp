@@ -1,0 +1,13 @@
+# frequency check of alk7_data/ethyl_cation.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 1 1
+  C     -0.691500    -0.000000     0.000000
+  C      0.691500     0.000000    -0.000000
+  H     -1.249700     0.856800    -0.378000
+  H     -1.249800    -0.866400     0.355300
+  H     -0.001600     0.440100     1.034200
+  H      1.249400     0.857700    -0.376600
+  H      1.249200    -0.866100     0.357100
+*

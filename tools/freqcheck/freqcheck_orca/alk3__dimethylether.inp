@@ -1,0 +1,15 @@
+# frequency check of alk3_data/dimethylether.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -1.170700    -0.261400    -0.000000
+  O     -0.000000     0.522800    -0.000000
+  C      1.170700    -0.261400     0.000000
+  H     -2.021700     0.425000    -0.000000
+  H     -1.232300    -0.906100     0.892900
+  H     -1.232300    -0.906100    -0.892900
+  H      1.232300    -0.906000    -0.892900
+  H      1.232300    -0.906100     0.892800
+  H      2.021700     0.425000     0.000100
+*

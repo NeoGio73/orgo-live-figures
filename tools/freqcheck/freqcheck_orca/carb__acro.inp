@@ -1,0 +1,14 @@
+# frequency check of carb_data/acro.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C      1.800500    -0.167300     0.000200
+  C      0.601200     0.426600    -0.000200
+  C     -0.641900    -0.368200    -0.000200
+  O     -1.759700     0.108800     0.000200
+  H      1.890000    -1.252300     0.000300
+  H      2.728700     0.396200     0.000400
+  H      0.486000     1.508100    -0.000300
+  H     -0.485900    -1.471100    -0.000600
+*

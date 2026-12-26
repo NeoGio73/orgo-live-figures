@@ -1,0 +1,10 @@
+# frequency check of pol2_data/carbonate.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz -2 1
+  O     -0.197500    -1.298200    -0.000000
+  C     -0.000000     0.000000     0.000100
+  O     -1.025600     0.820100    -0.000000
+  O      1.223100     0.478100    -0.000000
+*

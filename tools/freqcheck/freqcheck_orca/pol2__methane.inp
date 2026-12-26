@@ -1,0 +1,11 @@
+# frequency check of pol2_data/methane.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C      0.000000     0.000000     0.000000
+  H      0.841200    -0.698200     0.018900
+  H      0.322800     0.947700    -0.439400
+  H     -0.353200     0.172900     1.020200
+  H     -0.810800    -0.422400    -0.599700
+*

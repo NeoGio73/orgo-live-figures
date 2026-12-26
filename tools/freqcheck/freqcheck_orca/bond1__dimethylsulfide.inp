@@ -1,0 +1,15 @@
+# frequency check of bond1_data/dimethylsulfide.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C      1.393900     0.393100    -0.000000
+  S      0.000000    -0.786100     0.000000
+  C     -1.393900     0.393100    -0.000000
+  H      1.380700     1.023800    -0.894700
+  H      1.380400     1.024100     0.894500
+  H      2.314200    -0.197100     0.000200
+  H     -2.314200    -0.197100    -0.000300
+  H     -1.380700     1.023800     0.894700
+  H     -1.380400     1.024100    -0.894400
+*

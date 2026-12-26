@@ -1,0 +1,14 @@
+# frequency check of acid_data/EtOH_base.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz -1 1
+  C      1.273800    -0.225500     0.000000
+  C     -0.103900     0.516800    -0.000000
+  O     -1.170000    -0.291400     0.000000
+  H      2.127200     0.481700     0.000500
+  H      1.347800    -0.871700     0.887600
+  H      1.348300    -0.871000    -0.888100
+  H     -0.044400     1.221600     0.894000
+  H     -0.044300     1.221700    -0.893900
+*

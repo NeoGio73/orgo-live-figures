@@ -1,0 +1,15 @@
+# frequency check of ring4_data/cyclopropane.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -0.591700    -0.639400    -0.000000
+  C     -0.257900     0.832100     0.000000
+  C      0.849600    -0.192700     0.000000
+  H     -0.994000    -1.074200    -0.911100
+  H     -0.994000    -1.074200     0.911100
+  H     -0.433300     1.397900     0.911100
+  H     -0.433300     1.397900    -0.911100
+  H      1.427300    -0.323700     0.911100
+  H      1.427300    -0.323700    -0.911100
+*

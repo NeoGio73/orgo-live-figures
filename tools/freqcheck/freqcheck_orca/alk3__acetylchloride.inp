@@ -1,0 +1,13 @@
+# frequency check of alk3_data/acetylchloride.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C      0.994400    -1.113300    -0.000000
+  C      0.146200     0.128600     0.000000
+  Cl    -1.643800    -0.276100    -0.000000
+  O      0.503200     1.260800    -0.000000
+  H      2.048200    -0.826400     0.000500
+  H      0.764600    -1.717500    -0.883100
+  H      0.764000    -1.718300     0.882400
+*

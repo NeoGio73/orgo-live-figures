@@ -1,0 +1,13 @@
+# frequency check of eth_data/EO.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C      0.734800    -0.408500    -0.000000
+  C     -0.734600    -0.408800    -0.000000
+  O     -0.000100     0.817300     0.000000
+  H      1.274900    -0.631500     0.920700
+  H      1.275000    -0.631500    -0.920600
+  H     -1.274700    -0.631800     0.920700
+  H     -1.274800    -0.631900    -0.920600
+*

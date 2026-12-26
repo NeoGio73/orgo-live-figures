@@ -1,0 +1,11 @@
+# frequency check of pol2_data/methyllithium.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  Li     0.988700     0.000000     0.000000
+  C     -0.988700    -0.000000    -0.000000
+  H     -1.409700     0.140200     1.008200
+  H     -1.409600    -0.943200    -0.382700
+  H     -1.409600     0.803000    -0.625500
+*
