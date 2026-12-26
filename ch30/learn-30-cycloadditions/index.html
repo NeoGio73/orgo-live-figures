@@ -1288,7 +1288,7 @@ window.LFurl = function (params) {
         each(box.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
         b.classList.add(o.ok ? "right" : "wrong");
         fb.className = "fb " + (o.ok ? "ok" : "no");
-        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + o.fb;
+        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + String(o.fb).replace(/^\s*(Right|Not quite|Yes|No|Correct|Exactly|Wrong)[.!]\s+/, "");   // the verdict is shown once
       });
       box.appendChild(b);
     });
@@ -1374,7 +1374,7 @@ window.LFurl = function (params) {
 
   // ================= slides =================
   var si = 0;
-  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–]/g, "").replace(/^the/, ""); }
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–−]/g, "").replace(/^the/, ""); }
   function renderSlide() {
     var sl = L.slides[si];
     var body = sl.body.replace(/\{\{([^}]+)\}\}/g, function (m, a) { return '<input class="blank" aria-label="blank" data-ans="' + a.replace(/"/g, "&quot;") + '">'; });
