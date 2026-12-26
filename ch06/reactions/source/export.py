@@ -13,8 +13,10 @@ _c = open(os.path.join(HERE, "compute.py")).read(); exec(_c[_c.index("BDE = ["):
 
 IN = os.environ.get("REACT6_OUT", os.path.join(HERE, "react6_data"))
 M = load_dir(IN)
+import symnum
+SIGMA = symnum.load_table(HERE)   # rotational symmetry numbers: PySCF's thermo() used 1 for most nonlinear molecules
 def S(k):
-    p = os.path.join(IN, f"sp_{k}.json"); return json.load(open(p)) if os.path.exists(p) else None
+    p = os.path.join(IN, f"sp_{k}.json"); return symnum.fix(json.load(open(p)), k, SIGMA) if os.path.exists(p) else None
 views, mols = [], {}
 TEAL, ORANGE, GREY, PURPLE = "#2a7f84", "#c0611a", "#888", "#7a5aa6"
 R_kJ, T0 = 8.314462618e-3, 298.15

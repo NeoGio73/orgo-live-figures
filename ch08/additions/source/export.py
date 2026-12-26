@@ -11,15 +11,22 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from figexport import *  # noqa: F401,F403
 
 IN = os.environ.get("ALK8_OUT", os.path.join(HERE, "alk8_data"))
+import symnum
+SIGMA = symnum.load_table(HERE)   # rotational symmetry numbers: PySCF's thermo() used 1 for most nonlinear molecules
 def S(k):
     p = os.path.join(IN, f"sp_{k}.json")
     if not os.path.exists(p): return None
-    d = json.load(open(p)); return None if "failed" in d else d
+    d = json.load(open(p)); return None if "failed" in d else symnum.fix(d, k, SIGMA)
 views, mols = [], {}
 TEAL, ORANGE, GREY, PURPLE, BLUE = "#2a7f84", "#c0611a", "#888", "#7a5aa6", "#2f6db0"
 R_kJ, T0 = 8.314462618e-3, 298.15
 def H(d): return d["e_wb97mv"] + d["h_corr"]
 def G(d): return d["e_wb97mv"] + d["g_corr"]
+def kfmt(k, svg=False):   # an equilibrium constant: 0.052, 41, or 1.6 × 10³ (×10<sup>3</sup> in HTML)
+    if 0.01 <= k < 1000: return f"{k:.2g}"
+    e = int(np.floor(np.log10(k))); man = f"{k / 10 ** e:.1f}"
+    sup = str(e).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")) if svg else None
+    return f"{man} × 10{sup}" if svg else f"{man} × 10<sup>{str(e).replace('-', '−')}</sup>"
 def m(x, nd=0): return f"{x:.{nd}f}".replace("-", "−")
 def rx(left, right, f=H):
     a = [S(k) for k, _ in left]; b = [S(k) for k, _ in right]
@@ -69,12 +76,12 @@ if dH is not None:
     K = lambda t: np.exp(-(dH - (t + 273.15) * dS) / (R_kJ * (t + 273.15)))
     svg = curves([{"xs": list(ts), "ys": dGt, "color": TEAL, "label": "ΔG° = ΔH° − TΔS° for ethylene + H₂O → ethanol (gases)"}],
                  "temperature, °C", "ΔG°, kJ/mol", (25, 300), (np.floor(min(dGt) / 10) * 10, np.ceil(max(dGt) / 10) * 10 + 10), xstep=25, ystep=10,
-                 notes=[[250, dH - 523.15 * dS, f"250 °C: K ≈ {K(250):.2g}", "middle"], [Tc - 273.15, 0, f"ΔG° = 0 near {Tc - 273.15:.0f} °C", "start"]])
+                 notes=[[250, dH - 523.15 * dS, f"250 °C: K ≈ {kfmt(K(250), svg=True)}", "middle"], [Tc - 273.15, 0, f"ΔG° = 0 near {Tc - 273.15:.0f} °C", "start"]])
     EXP_H = -234.0 - 52.4 + 241.83          # NIST WebBook: ethanol(g) −234 ± 2, ethylene(g) 52.4 ± 0.5; CODATA: water(g) −241.83 kJ/mol
     txt = (f"Section 8.4, computed: ethylene + water → ethanol, all as gases. The addition releases heat: the calculation gives ΔH° = {m(dH, 1)} kJ/mol, "
            f"more than measured heats of formation give ({m(EXP_H, 1)} kJ/mol), an overshoot of about {abs(dH - EXP_H):.0f} kJ/mol, larger than this method's errors for the hydrogenations of Chapter 7, so read the numbers below as approximate. "
            f"What matters is the shape. Two molecules become one, so ΔS° is negative ({m(dS * 1000)} J/(K·mol) computed) and the −TΔS° term grows with temperature: "
-           f"ΔG° is negative at room temperature ({m(dG, 1)} kJ/mol computed, K ≈ {K(25):.2g}), crosses zero near {Tc - 273.15:.0f} °C, and is clearly positive at the 250 °C of the industrial process ({m(dH - 523.15 * dS, 1)} kJ/mol, K ≈ {K(250):.2g}). "
+           f"ΔG° is negative at room temperature ({m(dG, 1)} kJ/mol computed, K ≈ {kfmt(K(25))}), crosses zero near {Tc - 273.15:.0f} °C, and is clearly positive at the 250 °C of the industrial process ({m(dH - 523.15 * dS, 1)} kJ/mol, K ≈ {kfmt(K(250))}). "
            "At 250 °C and 1 bar, most of the ethylene would stay unreacted at equilibrium. "
            "So why run hot? Because the reaction is far too slow at low temperature, even with an acid catalyst. Industry trades a less favorable equilibrium for a usable rate, pushes the equilibrium back toward ethanol with high pressure (two moles of gas become one), and recycles the unreacted ethylene. "
            "It is the same balance as Chapter 7's cracking, in the opposite direction: entropy favors the side with more molecules, more so as the temperature rises. "

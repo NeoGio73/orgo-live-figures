@@ -1,0 +1,97 @@
+{
+ "_note": "sigma PySCF's thermo() used for each stored G (found from the stored entropy against a sigma = 1 rebuild from the stored geometry and frequencies) and the true rotational symmetry number (tools/symnum.py). Written Dec 26, 2026.",
+ "BH3": {
+  "used": 1,
+  "true": 6
+ },
+ "Br2": {
+  "used": 2,
+  "true": 2
+ },
+ "Cl2": {
+  "used": 2,
+  "true": 2
+ },
+ "O2": {
+  "used": 2,
+  "true": 2
+ },
+ "brom_ethylene": {
+  "used": 1,
+  "true": 2
+ },
+ "brom_isobutene": {
+  "used": 1,
+  "true": 1
+ },
+ "brom_propene": {
+  "used": 1,
+  "true": 1
+ },
+ "dibromoethane": {
+  "used": 1,
+  "true": 2
+ },
+ "dichloroethane": {
+  "used": 1,
+  "true": 2
+ },
+ "ethanol": {
+  "used": 1,
+  "true": 1
+ },
+ "ethylene_glycol": {
+  "used": 1,
+  "true": 1
+ },
+ "hexane": {
+  "used": 1,
+  "true": 2
+ },
+ "oxirane": {
+  "used": 1,
+  "true": 2
+ },
+ "ts_hb_anti": {
+  "used": 1,
+  "true": 1
+ },
+ "ts_hb_mark": {
+  "used": 1,
+  "true": 1
+ },
+ "water": {
+  "used": 1,
+  "true": 2
+ },
+ "H2": {
+  "used": 2,
+  "true": 2,
+  "how": "copied from Chapter 7 without frequencies; PySCF's pattern (2 for D\u221eh, else 1) assumed"
+ },
+ "butane": {
+  "used": 1,
+  "true": 2,
+  "how": "copied from Chapter 7 without frequencies; PySCF's pattern (2 for D\u221eh, else 1) assumed"
+ },
+ "ethane": {
+  "used": 1,
+  "true": 6,
+  "how": "copied from Chapter 7 without frequencies; PySCF's pattern (2 for D\u221eh, else 1) assumed"
+ },
+ "ethylene": {
+  "used": 1,
+  "true": 4,
+  "how": "copied from Chapter 7 without frequencies; PySCF's pattern (2 for D\u221eh, else 1) assumed"
+ },
+ "isobutene": {
+  "used": 1,
+  "true": 2,
+  "how": "copied from Chapter 7 without frequencies; PySCF's pattern (2 for D\u221eh, else 1) assumed"
+ },
+ "propene": {
+  "used": 1,
+  "true": 1,
+  "how": "copied from Chapter 7 without frequencies; PySCF's pattern (2 for D\u221eh, else 1) assumed"
+ }
+}

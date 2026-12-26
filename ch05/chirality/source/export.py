@@ -13,8 +13,15 @@ from figexport import *  # noqa: F401,F403
 
 IN = os.environ.get("CHIR5_OUT", os.path.join(HERE, "chir5_data"))
 M = load_dir(IN)
+import symnum
+SIGMA = symnum.load_table(HERE)   # symmetry numbers PySCF used; the inversion rates count each path once, so sigma = 1 at both ends
 def J(name):
-    p = os.path.join(IN, name + ".json"); return json.load(open(p)) if os.path.exists(p) else None
+    p = os.path.join(IN, name + ".json")
+    if not os.path.exists(p): return None
+    d = json.load(open(p))
+    for part in ("min", "ts"):
+        if isinstance(d.get(part), dict): symnum.fix(d[part], f"{name}:{part}", SIGMA, to="one")
+    return d
 views, mols = [], {}
 def X(d): return np.array([a["xyz"] for a in d["atoms"]])
 def els(d): return [a["el"] for a in d["atoms"]]
