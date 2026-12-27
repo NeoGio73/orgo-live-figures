@@ -595,6 +595,7 @@ footer.ly-credit a { color: var(--accent); }
         s += '<line x1="190" y1="110" x2="520" y2="110" style="stroke:var(--muted);stroke-dasharray:2 3"/><line x1="60" y1="240" x2="520" y2="240" style="stroke:var(--muted);stroke-dasharray:2 3"/><line x1="190" y1="70" x2="600" y2="70" style="stroke:var(--muted);stroke-dasharray:2 3"/><line x1="60" y1="170" x2="600" y2="170" style="stroke:var(--muted);stroke-dasharray:2 3"/>';
         s += '<line x1="520" y1="110" x2="520" y2="240" style="stroke:var(--bad,#c0392b);stroke-width:2"/><line x1="600" y1="70" x2="600" y2="170" style="stroke:var(--accent);stroke-width:2"/>';
         s += txt(514, 180, "ΔG‡ benzene", "var(--bad,#c0392b)", "end") + txt(606, 124, "ΔG‡", "var(--accent)", "start") + txt(606, 140, "alkene", "var(--accent)", "start");
+        say.innerHTML = "Both start with an electrophile adding to a π bond. Benzene starts lower, because of its aromatic stabilization, and its carbocation is less stable than an alkene's, so its activation energy is larger: benzene reacts more slowly, and needs a catalyst.";
       } else {
         s += curve([[60, 200], [170, 70], [270, 130], [360, 105], [470, 230]], "var(--accent)") + txt(470, 250, "substitution product (aromatic) + HBr", "var(--accent)");
         s += curve([[270, 130], [380, 85], [500, 175]], "var(--bad,#c0392b)", true) + txt(560, 170, "addition product", "var(--bad,#c0392b)") + txt(560, 186, "(not aromatic)", "var(--bad,#c0392b)");
@@ -660,8 +661,8 @@ footer.ly-credit a { color: var(--accent); }
       var e = F.table[ss.value + "|" + rs.value], sub = F.substrates[ss.value], rea = F.reagents[rs.value];
       row.innerHTML = ""; row.appendChild(svgMol(sub.svg, 0.85, sub.name)); row.appendChild(el("span", "arrowtxt", "+")); row.appendChild(svgMol(rea.svg, 0.85, rea.name)); row.appendChild(el("span", "arrowtxt", "AlCl₃ →"));
       if (e.out === "none") { row.appendChild(el("span", "arrowtxt", "✗")); say.innerHTML = '<p class="out">' + WHY[e.why] + "</p>"; return; }
-      row.appendChild(svgMol(e.main.svg, 0.85, e.kind === "hydride" ? "major, about 2 parts" : ""));
-      if (e.minor) { row.appendChild(el("span", "arrowtxt", "+")); row.appendChild(svgMol(e.minor.svg, 0.85, "minor, about 1 part")); }
+      row.appendChild(svgMol(e.main.svg, 0.85, (e.kind === "hydride" && ss.value === "benzene") ? "major, about 2 parts (benzene, 0 °C)" : e.kind === "hydride" ? "major" : ""));
+      if (e.minor) { row.appendChild(el("span", "arrowtxt", "+")); row.appendChild(svgMol(e.minor.svg, 0.85, ss.value === "benzene" ? "minor, about 1 part" : "minor")); }
       var t = {
         alkyl: "Alkylation. AlCl₃ helps the alkyl chloride ionize to a carbocation, R" + fcSpan("(+)") + ", which the ring attacks; loss of H" + fcSpan("(+)") + " completes the reaction. Because the product (an alkylbenzene) is more reactive than the starting ring, some polyalkylation is likely unless the aromatic compound is used in large excess.",
         poly: "Alkylation with polyalkylation. Once one alkyl group is on the ring, the ring is more reactive, so a second substitution is easy." + (e.poly ? " With 1 equivalent of 2-chloro-2-methylpropane, the main product is actually p-di-tert-butylbenzene; a high yield of tert-butylbenzene needs a large excess of benzene." : ""),

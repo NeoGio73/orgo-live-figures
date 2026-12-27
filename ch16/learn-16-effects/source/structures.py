@@ -1,6 +1,6 @@
 """Structures and data for the Chapter 16 page on Sections 16.4–16.5 (RDKit).
 
-1. The monosubstituted benzenes of the textbook's Table 16.2 (orientation of
+1. The monosubstituted benzenes of the textbook's Table 16.1 (orientation of
    nitration), with the table's ortho/meta/para percentages.
 2. The compounds of the two worked examples.
 3. If ../../directing-effects/source/dir_summary.json exists (written by that
@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
 from common16 import entry
 
-# Table 16.2 (textbook): Y, SMILES of C6H5Y, label, class, ortho, meta, para (%)
+# Table 16.1 (textbook): Y, SMILES of C6H5Y, label, class, ortho, meta, para (%)
 T162 = [
     ("NMe3", None, "–N(CH₃)₃⁺", "m", 2, 87, 11),
     ("NO2", "[Nh]c1ccccc1", "–NO₂", "m", 7, 91, 2),
@@ -55,4 +55,4 @@ if os.path.exists(summ):
     OUT["computed"] = json.load(open(summ))
     print("computed energies included")
 json.dump(OUT, open(os.path.join(HERE, "structures.json"), "w"), ensure_ascii=False)
-print(len(OUT["t162"]), "Table 16.2 rows")
+print(len(OUT["t162"]), "Table 16.1 rows")

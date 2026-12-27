@@ -14,7 +14,7 @@ three ions (the ions are positive all over); the Figure 16.13 view uses one
 symmetric scale for its four neutral molecules (2nd-98th percentile).
 Run: DIR_OUT=/path/to/dir_data python3 export.py
 """
-import base64, json, os
+import base64, json, math, os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,7 +29,7 @@ PARENT = {"H": "benzene", "CH3": "toluene", "OH": "phenol", "Cl": "chlorobenzene
 SITE = {"o": "ortho", "m": "meta", "p": "para"}
 META = ("CHO", "CN", "COOH", "NO2")
 NITRATION = {"CH3": (63, 3, 34), "OH": (50, 0, 50), "Cl": (35, 1, 64), "Br": (43, 1, 56), "CHO": (19, 72, 9),
-        "CN": (17, 81, 2), "COOH": (22, 76, 2), "NO2": (7, 91, 2)}   # Table 16.2, nitration: % ortho, meta, para
+        "CN": (17, 81, 2), "COOH": (22, 76, 2), "NO2": (7, 91, 2)}   # Table 16.1, nitration: % ortho, meta, para
 M = {}
 
 
@@ -169,7 +169,7 @@ def main():
         print("over the para carbon: benzene", round(pH), "phenol", round(pOH))
         views.append({"id": "maps", "tab": "Figure 16.13", "sub": "charge maps", "mols": maps, "kind": "neutral",
                       "title": "Benzaldehyde, chlorobenzene, benzene and phenol",
-                      "text": f"One color scale for all four. Over the center of the ring the computed potential is benzene {kj(face['H'])}, phenol {kj(face['OH'])}, chlorobenzene {kj(face['Cl'])} and benzaldehyde {kj(face['CHO'])}: –Cl and –CHO clearly make the faces of the ring less electron-rich, as Figure 16.13 shows. Phenol's ring comes out about the same as benzene's at the center. It is more negative than benzene's over the para carbon ({kj(pOH)} against {kj(pH)}), but near the ortho carbons the positive end of the O–H makes the potential less negative. A charge map shows the potential around the molecule, which is not quite the same as the extra electron density that –OH donates into the ring by resonance."})
+                      "text": f"One color scale for all four. Over the center of the ring the computed potential is benzene {kj(face['H'])}, phenol {kj(face['OH'])}, chlorobenzene {kj(face['Cl'])} and benzaldehyde {kj(face['CHO'])}: –Cl and –CHO clearly make the faces of the ring less electron-rich, as Figure 16.13 shows. Phenol's ring comes out about the same as benzene's at the center. It is more negative than benzene's over the para carbon ({kj(pOH)} against {kj(pH)}), but near the ortho carbon on the O–H side the positive end of the O–H makes the potential less negative; the other ortho carbon is as electron-rich as the para carbon. A charge map shows the potential around the molecule, which is not quite the same as the extra electron density that –OH donates into the ring by resonance."})
     for y in have:
         g = groups[y]
         e = g["dE"]; ranked = sorted("omp", key=lambda s: e[s]); best = ranked[0]
@@ -177,17 +177,23 @@ def main():
             low = f"<b>{SITE[ranked[0]]}</b> and <b>{SITE[ranked[1]]}</b> come out about equal, and {SITE[ranked[2]]} is the hardest"
         else:
             low = f"the lowest is <b>{SITE[best]}</b>"
-        if all(v > 0 for v in e.values()): overall = " All three sites are harder to attack than benzene's: the ring is deactivated."
+        if all(v > 0 for v in e.values()): overall = " In the water model all three sites are harder to attack than benzene's: the ring is deactivated."
         elif all(v < 0 for v in e.values()): overall = " All three sites are easier to attack than benzene's: the ring is activated."
         else: overall = ""
-        extra = ""
-        if best == "p" and NITRATION[y][0] > NITRATION[y][2]: extra = " There are two ortho positions for each para one."
+        RT = 8.314462618e-3 * 298.15
+        w = {"o": 2 * math.exp(-e["o"] / RT), "m": 2 * math.exp(-e["m"] / RT), "p": math.exp(-e["p"] / RT)}   # two ortho, two meta, one para site
+        tot = sum(w.values()); pr = {s_: 100 * w[s_] / tot for s_ in w}
+        exp_ = dict(zip("omp", NITRATION[y])); main_m = max(pr, key=pr.get); main_x = max(exp_, key=exp_.get)
+        pc = lambda x: f"{x:.0f}%" if x >= 1 else "under 1%"
+        extra = (f" As a rough Boltzmann estimate (two ortho, two meta and one para site, electronic energies only), these numbers predict {pc(pr['o'])} ortho, {pc(pr['m'])} meta and {pc(pr['p'])} para"
+                 + (f": the same main site as experiment." if main_m == main_x and sorted(exp_.values())[-1] > sorted(exp_.values())[-2] else
+                    f": the model doesn't reproduce the experiment's even ortho/para split here, so read it for the activating or deactivating effect and the ortho/para preference rather than the exact ratio." if sorted(exp_.values())[-1] == sorted(exp_.values())[-2] else
+                    f": the model doesn't reproduce the experimental preference for {SITE[main_x]} here, so read it for the activating or deactivating effect rather than the exact ratio."))
         if y in META:
-            extra = (" Ortho is close behind meta and para is far behind, and Table 16.2 also shows a good deal of ortho product but very little para; P. R. Rablen (<i>J. Org. Chem.</i> 2025) calls such groups ortho, meta directors with a preference for meta."
-                     if ranked[2] == "p" else "")
+            extra += " Table 16.1 also shows some ortho product but very little para; P. R. Rablen (<i>J. Org. Chem.</i> 2025) argues that such groups are better called ortho, meta directors with a preference for meta."
         views.append({"id": y, "tab": g["label"], "sub": g["parent"], "mols": [y + "_o", y + "_m", y + "_p"], "kind": "ions", "y": y,
                       "title": f"Arenium ions of {g['parent']}",
-                      "text": f"H⁺ adds ortho, meta or para to {g['label']}. In water, compared with benzene, the energy of each ion is {kj(e['o'])} (ortho), {kj(e['m'])} (meta) and {kj(e['p'])} (para): {low}.{overall} Nitration of {g['parent']} gives {NITRATION[y][0]}% ortho, {NITRATION[y][1]}% meta and {NITRATION[y][2]}% para (Table 16.2).{extra}"})
+                      "text": f"H⁺ adds ortho, meta or para to {g['label']}. In the water model, compared with benzene, the energy of each ion is {kj(e['o'])} (ortho), {kj(e['m'])} (meta) and {kj(e['p'])} (para): {low}.{overall} Nitration of {g['parent']} gives {NITRATION[y][0]}% ortho, {NITRATION[y][1]}% meta and {NITRATION[y][2]}% para (Table 16.1).{extra}"})
     names = {"H": "benzene", "H_p": "benzenium ion (C₆H₇⁺)"}
     for k in maps: names[k] = PARENT[k]
     for y in have:
@@ -211,7 +217,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
     index = {"title": "Arenium ions, computed", "where": "Live figure for Section 16.4 and Figures 16.13–16.17",
-             "caption": "<b>Live figure.</b> Computed arenium ions for eight substituents of Table 16.2, with H⁺ standing in for the electrophile, and the charge maps of Figure 16.13. Pick a substituent, then ortho, meta or para.",
+             "caption": "<b>Live figure.</b> Computed arenium ions for eight substituents of Table 16.1, with H⁺ standing in for the electrophile, and the charge maps of Figure 16.13. Pick a substituent, then ortho, meta or para.",
              "credit": "An original companion figure for Section 16.4 of " + BOOK,
              "groups": groups, "views": views, "method": M["H"]["method"]}
     with open(os.path.join(OUT, "index.js"), "w") as f:

@@ -6,7 +6,7 @@ Protonation stands in for the electrophile here: E+ = H+, so each arenium ion
 is the substituted benzene with one ring carbon made sp3 (CH2).
 
 For benzene and for C6H5-Y with Y = CH3, OH, Cl, Br, CHO, CN, COOH, NO2
-(the substituents of the textbook's Table 16.2):
+(the substituents of the textbook's Table 16.1):
   1. Starting geometries from RDKit (ETKDG, MMFF where it has parameters).
      For Y with a rotatable bond (OH, CHO, COOH), the two rotamers about the
      ring-Y bond are both started, and the lower-energy one is kept.
