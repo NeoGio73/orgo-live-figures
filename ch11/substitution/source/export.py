@@ -27,6 +27,8 @@ for f in sorted(os.listdir(TSIN)):
         TS[d["key"]] = d
 C_A, C_B, C_C = "#167a78", "#c0611a", "#7a5bb5"
 RT = 8.314462618e-3 * 298.15
+def sci_html(x):   # 5 × 10<sup>4</sup>
+    e = int(math.floor(math.log10(x))); return f"{x / 10 ** e:.0f} × 10<sup>{e}</sup>"
 def E(k, w=True): return M[k]["energy_water_hartree" if w else "energy_hartree"]
 COV = {"H": 0.31, "C": 0.76, "O": 0.66, "Cl": 1.02, "Br": 1.20}
 
@@ -76,7 +78,7 @@ if all(k in M for k in P3):
            + "The red of the incoming hydroxide fades as the red of the leaving bromide grows.")
     views.append({"id": "ts", "kind": "3d", "tab": "Figure 11.5", "sub": "charge at the TS", "mols": P3, "colors": col, "scale": sc,
                   "title": "The negative charge is shared at the transition state", "text": txt,
-                  "table": {"caption": "B3LYP/def2-SVPD single points on frames of the M06-2X path (frame 0, the transition state, the last frame); IAO charges with H atoms included",
+                  "table": {"caption": "B3LYP/def2-SVPD single points (gas phase) on frames of the M06-2X path (frame 0, the transition state, the last frame); IAO charges with H atoms included, in units of e",
                             "head": ["Frame", "OH", "CH₃", "Br"], "rows": [[NM[k], sgn(Q[k]["O"]), sgn(Q[k]["CH3"]), sgn(Q[k]["Br"])] for k in P3]}})
     mols["ts"] = {k: mol_entry(M[k], NM[k]) for k in P3}
 
@@ -107,22 +109,22 @@ if SUBN:
            + ("That is the textbook's order exactly: methyl > primary > secondary > neopentyl > tertiary in rate (Section 11.3). "
               if same else
               ("In the gas phase the order is the textbook's exactly: methyl > primary > secondary > neopentyl > tertiary in rate (Section 11.3). "
-               + ("In water, neopentyl and tert-butyl swap places. The tert-butyl transition state is nearly a carbocation between two chloride ions: with long C–Cl bonds, its two chlorines together carry a charge of "
+               + ("In water, neopentyl and tert-butyl swap places. The tert-butyl transition state is carbocation-like, its carbon framework between two chloride ions: with long C–Cl bonds, its two chlorines together carry a charge of "
                 + f"{sum(TS['tbu']['iao_charges'][j] for j in (TS['tbu']['cl_in'], TS['tbu']['cl_out'])):.2f} e (IAO charges), against ".replace("-", "−")
                 + f"{sum(TS['neo']['iao_charges'][j] for j in (TS['neo']['cl_in'], TS['neo']['cl_out'])):.2f} e in neopentyl's,".replace("-", "−") + " and water stabilizes concentrated charge most. "
                 "Real tertiary halides take the S<sub>N</sub>1 or E2 route instead (Sections 11.4 and 11.8). "
                 if "iao_charges" in TS["tbu"] and "iao_charges" in TS["neo"] else "In water, neopentyl and tert-butyl swap places. ")
                if gsame and "neo" in bar and "tbu" in bar else
                "The textbook's order is methyl > primary > secondary > neopentyl > tertiary; the computed order differs in places. "))
-           + (f"In the gas phase the methyl transition state even lies {kj(-bar['me'][1]).lstrip('+')} below the separated ion and molecule: with no solvent to give up, the chloride is held by the C–Cl dipole all the way in. "
+           + (f"In the gas phase the methyl transition state even lies {kj(-bar['me'][1]).lstrip('+')} below the separated ion and molecule at this level: the chloride is held by the C–Cl dipole all the way in. B3LYP is known to put S<sub>N</sub>2 barriers too low, and higher-level calculations put this one slightly above the separated pair, so read the absolute barriers as low and compare their order. "
               if "me" in bar and bar["me"][1] < 0 else "")
            + f"The barrier grows by {r0(bar[order[-1]][0] - bar[order[0]][0])} kJ/mol from {NM[order[0]]} to {NM[order[-1]]}. "
            + f"The groups also push the chlorines away: the C–Cl distance at the transition state is {rpm('me')} for methyl"
            + (f" and {rpm('tbu')} for tert-butyl" if "tbu" in bar else "") + ". "
-           "Electronic energies only: the entropy of bringing two particles together adds the same amount to each barrier, so the order is what to compare.")
+           "Electronic energies only: the entropy of bringing two particles together adds roughly the same amount to each barrier, so the order is what to compare.")
     views.append({"id": "steric", "kind": "3d" if ts_ok == [s[0] for s in SUBN] else "plot", "tab": "Section 11.3", "sub": "steric hindrance",
                   "mols": [s[0] for s in SUBN], "title": "Crowding the backside raises the barrier", "text": txt,
-                  "table": {"caption": ("B3LYP/6-31+G* in ORCA; each transition state a true saddle point (one imaginary frequency), gas-phase geometries, water by CPCM single points; reactants at the same level"
+                  "table": {"caption": ("B3LYP/6-31+G* in ORCA; each transition state a true saddle point (one imaginary frequency), gas-phase geometries, water by CPCM single points; reactants at the same level. Where the two C–Cl distances differ slightly, the search settled on a less symmetric saddle point, with a methyl hydrogen turned toward one chlorine; the energy effect is small"
                                         if all("imag_cm" in TS[k] for k in order) else
                                         "B3LYP/6-31+G*; transition states with both C–Cl bonds held equal (the identity reaction's symmetric saddle point), gas-phase geometries, water by IEF-PCM"),
                             "head": ["Substrate", "Barrier, water", "Barrier, gas", "C–Cl at the TS"] + (["Imaginary frequency"] if all("imag_cm" in TS[k] for k in order) else []),
@@ -181,8 +183,9 @@ if CAT:
                             (f"{r0(-x)} kJ/mol easier to form than the secondary isopropyl cation" + (", between secondary and tertiary" if "tBu+" in het and het[k] > het["tBu+"] else "")) if x < 0 else
                             f"{r0(x)} kJ/mol harder to form than the secondary isopropyl cation")
                          + f" ({kj(x)})." for k, x in res_vs_2.items()) + " "
+              + ("So this calculation puts benzyl nearer tertiary than the book's rule of thumb does; the rule is a rough guide, and the benzene ring spreads the charge over more atoms than an allyl group can. " if "Bn+" in res_vs_2 and res_vs_2["Bn+"] < -15 else "")
               if len(res_vs_2) == 2 and not np.isnan(list(res_vs_2.values())[0]) else "")
-           + (f"In the allyl cation the two end carbons carry {sgn(al[0])} and {sgn(al[1])} (IAO charges with their H atoms): the positive charge is shared by both ends, as the two resonance forms of Figure 11.13 say. " if len(al) >= 2 else "")
+           + (f"In the allyl cation the two end carbons carry {sgn(al[0])} and {sgn(al[1])} (IAO charges with their H atoms, in units of e): the positive charge is shared by both ends, as the two resonance forms of Figure 11.13 say. " if len(al) >= 2 else "")
            + (f"One caution: the ethyl cation did not stay a simple CH₃–CH₂⁺. A hydrogen moved to bridge the two carbons ({bridge * 100:.0f} pm from each), a known feature of this smallest primary cation, which shares the charge that way; so its number is, if anything, an underestimate of what a plain primary carbocation costs. "
               if bridge else "")
            + "Electronic energies in water as a continuous medium: real solvent molecules also hydrogen-bond to the chloride and orient around the cation (Figure 11.15).")
@@ -198,7 +201,7 @@ if CAT:
 # ---------------------------------------------------------------- view: Section 11.7, Zaitsev's rule
 ZA = [("2-butene vs 1-butene", "1-butene", [("t-2-butene", "trans-2-butene"), ("c-2-butene", "cis-2-butene")], "81% 2-butene, 19% 1-butene"),
       ("2-methyl-2-butene vs 2-methyl-1-butene", "2M1B", [("2M2B", "2-methyl-2-butene")], "70% : 30%"),
-      ("1-methylcyclohexene vs methylenecyclohexane", "MCH", [("1MCH", "1-methylcyclohexene")], "major : minor (Worked Example 11.4)")]
+      ("1-methylcyclohexene vs methylenecyclohexane", "MCH", [("1MCH", "1-methylcyclohexene")], "major : minor (Worked Example 11.3)")]
 ZA = [z for z in ZA if z[1] in M and all(k in M for k, _ in z[2])]
 if ZA:
     rows, trows, ok = [], [], True
@@ -215,23 +218,24 @@ if ZA:
     txt = ("Zaitsev's rule says the major alkene is the more substituted one, which is usually the more stable one. Computed energies of each more substituted alkene relative to the less substituted alkene it competes with: "
            + "; ".join(f"{r[1]} {r[2]}" for r in trows) + ". "
            + ("Every more substituted alkene is lower in energy, in line with the textbook's product ratios. " if ok else "Not every more substituted alkene comes out lower in energy. ")
-           + "A caution: these are the products' energies, not the transition states that decide the ratios. Zaitsev's rule works because the transition state already has some double-bond character, so what stabilizes the alkene also stabilizes the path to it.")
+           + "A caution: these are the products' energies, not the transition states that decide the ratios. Zaitsev's rule is usually explained by the transition state already having some double-bond character, so what stabilizes the alkene also stabilizes the path to it.")
     views.append({"id": "zaitsev", "kind": "plot", "tab": "Section 11.7", "sub": "Zaitsev's rule", "title": "The more substituted alkene is more stable", "text": txt,
-                  "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* geometries (gas phase), electronic energies; product ratios from Section 11.7 and Worked Example 11.4",
+                  "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* geometries (gas phase), electronic energies; product ratios from Section 11.7 and Worked Example 11.3",
                             "head": ["Comparison", "More substituted alkene", "ΔE", "Textbook products"], "rows": trows},
                   "variants": [{"label": "Gas phase", "svg": svg}]})
 
 # ---------------------------------------------------------------- view: Section 11.8, the deuterium isotope effect
 if KIE:
-    s = KIE["scale"]; nH = np.mean(KIE["H"]["stretch_cm1"]) * s; nD = np.mean(KIE["D"]["stretch_cm1"]) * s
+    s = 0.9806   # Scott–Radom factor for zero-point energies at B3LYP/6-31G* (KIE["scale"], 0.9614, is the one for band positions)
+    nH = np.mean(KIE["H"]["stretch_cm1"]) * s; nD = np.mean(KIE["D"]["stretch_cm1"]) * s
     zH, zD = 0.5 * nH * 0.0119627, 0.5 * nD * 0.0119627     # one stretch's zero-point energy, kJ/mol
     dz = zH - zD; kie = math.exp(dz / RT)
     print("kie", round(nH), round(nD), round(dz, 2), round(kie, 2))
     rows = [("C–H stretch", zH, C_B, f"{zH:.1f} kJ/mol"), ("C–D stretch", zD, C_A, f"{zD:.1f} kJ/mol")]
-    svg = hbars(rows, "zero-point energy of one stretching vibration, kJ/mol", (0, np.ceil(zH / 5 + 1) * 5), xstep=5, L=130, rowh=40)
-    txt = ("Why is a C–D bond harder to break than a C–H bond? Not because the bonds differ (the electrons see the same nucleus) but because of zero-point energy: even at absolute zero a bond vibrates, "
+    svg = hbars(rows, "zero-point energy of one stretching vibration, kJ/mol", (0, np.ceil(zH / 5 + 1) * 5), xstep=5, L=130, rowh=40, signed=False)
+    txt = ("Why is a C–D bond harder to break than a C–H bond? Not because the bonds differ (the two nuclei have the same charge, so the electrons see the same potential-energy curve) but because of zero-point energy: even at absolute zero a bond vibrates, "
            "and its lowest level sits ½hν above the bottom of the well. Deuterium, twice as heavy, vibrates more slowly. "
-           f"Computed for the benzylic CH₂ of 1-bromo-2-phenylethane: C–H stretches average {nH:.0f} cm⁻¹, C–D stretches {nD:.0f} cm⁻¹ (scaled by {s}). "
+           f"Computed for the benzylic CH₂ of 1-bromo-2-phenylethane: C–H stretches average {nH:.0f} cm⁻¹, C–D stretches {nD:.0f} cm⁻¹ (scaled by {s}, the factor for zero-point energies at this level). "
            f"One stretch's zero-point energy is then {zH:.1f} kJ/mol for C–H and {zD:.1f} kJ/mol for C–D: the C–H bond starts {dz:.1f} kJ/mol higher, closer to breaking. "
            + ("That matches the textbook's “about 5 kJ/mol”. " if 3.5 < dz < 6.5 else "")
            + f"If all of that difference is lost at the transition state, the C–H compound reacts e<sup>{dz:.1f}/RT</sup> ≈ {kie:.1f} times faster at 25 °C; "
@@ -266,11 +270,12 @@ if CH:
            + "; ".join(f"{n} {kj(v)}" for n, v in diff.items()) + ". "
            + (f"Neomenthyl chloride is already in the right chair (chlorine axial, methyl and isopropyl equatorial), but menthyl chloride must first flip to the chair with all three groups axial, which costs {kj(diff['menthyl chloride']).lstrip('+')}. "
               if "menthyl chloride" in diff and diff["menthyl chloride"] > 0 and "neomenthyl chloride" in diff and diff["neomenthyl chloride"] < 0 else "")
-           + (f"For chlorocyclohexane alone the textbook gives 2.0 kJ/mol (Table 4.1); this gas-phase calculation gives {kj(diff['chlorocyclohexane']).lstrip('+')}, so read the numbers for their size and sign rather than to the last kJ. "
+           + (f"For chlorocyclohexane alone Table 4.1 gives 2 × 1.0 kJ/mol (two 1,3-diaxial interactions); this gas-phase calculation gives {kj(diff['chlorocyclohexane']).lstrip('+')}, so read the numbers for their size and sign rather than to the last kJ. "
               if "chlorocyclohexane" in diff else "")
            + f"For comparison, the 200-fold rate difference of Section 11.9 corresponds to RT ln 200 = {rate:.0f} kJ/mol in the barrier at 25 °C. "
-           + ("The ring flip alone accounts for more than that; the two eliminations also lead to different alkenes, through different transition states. "
-              if "menthyl chloride" in diff and diff["menthyl chloride"] - min(0, diff.get("neomenthyl chloride", 0)) > rate else
+           + (f"The ring flip alone costs more than that, far more: by itself it would predict a rate ratio near {sci_html(math.exp((diff['menthyl chloride'] - max(0, diff.get('neomenthyl chloride', 0))) / RT))}, not 200. "
+              + "Two things close the gap: gas-phase electronic energies probably overstate the cost of the crowded triaxial chair, and once there, menthyl chloride's elimination may be easier than neomenthyl's (the two lead to different alkenes, through different transition states, not computed here). "
+              if "menthyl chloride" in diff and diff["menthyl chloride"] - max(0, diff.get("neomenthyl chloride", 0)) > rate else
               "The ring flip accounts for part of that; the two eliminations also lead to different alkenes, through different transition states. "))
     views.append({"id": "chairs", "kind": "3d", "tab": "Figures 11.20–11.21", "sub": "axial chlorine", "mols": keys,
                   "title": "The chlorine must be axial for E2", "text": txt,
@@ -278,18 +283,18 @@ if CH:
                             "head": ["Compound", "Cl axial − Cl equatorial", "Other ring groups when Cl is axial", "… when Cl is equatorial", "Still a chair, same kind"], "rows": rows}})
 
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
-how = ("<p>Molecules were built from SMILES with RDKit (the lowest of 12 MMFF conformers; for the menthyl chlorides, the lowest chair of each kind among 60) and optimized at B3LYP/6-31G* in PySCF (density fitting; geomeTRIC) unless marked ORCA below, "
+how = ("<p>Molecules were built from SMILES with RDKit (the lowest of 12 MMFF conformers; for the three chlorocyclohexanes, the lowest chair of each kind among 60) and optimized at B3LYP/6-31G* in PySCF (density fitting; geomeTRIC) unless marked ORCA below, "
        "in water (IEF-PCM) for the alkyl chlorides, chloride ion and carbocations of the S<sub>N</sub>1 view, in the gas phase otherwise. Energies are B3LYP/6-31+G* single points at those geometries, gas phase and water; "
        "the charge maps are the electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface, and charges are intrinsic atomic orbital (IAO) charges. "
-       "Chlorides rather than bromides throughout, except in the S<sub>N</sub>2 path frames: PySCF's 6-31+G* basis has no bromine.</p>"
+       "Chlorides rather than bromides throughout, except in the S<sub>N</sub>2 path frames and the isotope-effect molecule (B3LYP/6-31G*, which does have bromine): PySCF's 6-31+G* basis has no bromine.</p>"
        "<p><b>S<sub>N</sub>2 barriers and menthyl chairs (ORCA).</b> These were run in ORCA 6.1.1 on the author's computer, B3LYP with RIJCOSX (def2/J). "
        "For Cl⁻ + R–Cl, each transition state was started from a structure with both C–Cl distances equal and optimized as a saddle point (OptTS, exact Hessian recalculated every 10 steps); "
        "each has one imaginary frequency, the Cl···C···Cl stretch. The chloride ion and the five alkyl chlorides were optimized at the same level (6-31+G*, gas phase, no imaginary frequencies), "
        "and every structure got a water single point (CPCM). Barriers are from the separated ion and molecule, electronic energies only. "
        "The six chairs were optimized at B3LYP/6-31G* and given B3LYP/6-31+G* single points; all stayed chairs of their starting kind. "
        "The transition-state charge maps are PySCF B3LYP/6-31+G* densities at the ORCA geometries.</p>"
-       "<p><b>Transition-state charge.</b> Three frames of the hydroxide + bromomethane path (from the author's Computed Mechanism Animations project, M06-2X-D3(0)/ma-def2-SVP in SMD water) with B3LYP/def2-SVPD single points.</p>"
-       "<p><b>Isotope effect.</b> B3LYP/6-31G* analytic Hessian of 1-bromo-2-phenylethane; the same Hessian with mass 2.0141 u on the two benzylic hydrogens gives the C–D frequencies; frequencies scaled by 0.9614, as in Chapters 12 and 21. "
+       "<p><b>Transition-state charge.</b> Three frames of the hydroxide + bromomethane path (from the author's Computed Mechanism Animations project, M06-2X-D3(0)/ma-def2-SVP in SMD water) with B3LYP/def2-SVPD single points in the gas phase (so the charges and maps are gas-phase densities at the solution geometries).</p>"
+       "<p><b>Isotope effect.</b> B3LYP/6-31G* analytic Hessian of 1-bromo-2-phenylethane; the same Hessian with mass 2.0141 u on the two benzylic hydrogens gives the C–D frequencies; frequencies scaled by 0.9806, the Scott–Radom factor for zero-point energies at this level (Chapters 12 and 21 use 0.9614, the factor for band positions). "
        "The estimate k<sub>H</sub>/k<sub>D</sub> = exp(Δ(½hν)/RT) assumes one stretch's zero-point energy is lost entirely at the transition state.</p>"
        "<p>All energies are electronic: no zero-point, thermal or entropy terms except in the isotope-effect view.</p>")
 index = {"title": "Substitution and elimination, computed", "where": "Live figure for Sections 11.3, 11.5, 11.7, 11.8 and 11.9 and Figures 11.5, 11.13, 11.20 and 11.21",

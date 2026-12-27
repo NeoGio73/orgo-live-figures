@@ -134,7 +134,7 @@ HOW = ("<p>Both paths come from the <a href=\"https://github.com/NeoGio73/mechan
        "corrections at 298 K and 1 M, counting rotational symmetry numbers; the measured values are from the project's reaction cards. "
        "Shown here: about 70–80 frames of each path, evenly spaced in how far the atoms move, always including the transition state. "
        "A bond is drawn when two atoms are within 1.15 times the sum of their covalent radii; a bond the reaction makes or breaks is drawn thin and orange while it is longer.</p>"
-       "<p>What this is not: the minimum-energy path, not a movie of one molecule. There is no temperature, no vibration, and no solvent molecules: "
+       "<p>What this is: the minimum-energy path, not a movie of one molecule. There is no temperature, no vibration, and no solvent molecules: "
        "the solvent is a continuum, so the hydrogen bonds to hydroxide, ethoxide and the leaving bromide are missing.</p>")
 
 data = {"id": "ch11-paths", "title": "Substitution and elimination paths, computed", "where": "Live figure for Figures 11.4, 11.5, 11.18 and 11.19",

@@ -139,7 +139,7 @@
    "short": "Sterics",
    "title": "Steric effects in the S<sub>N</sub>2 reaction",
    "text": {
-    "book": "<p>Some S<sub>N</sub>2 reactions are fast and some are slow. A reaction's rate is set by Δ<i>G</i>‡, the gap between the reactants and the transition state: raising the reactants or lowering the transition state speeds the reaction, and the reverse slows it (Figure 11.6).</p><p>Because the nucleophile must reach the backside of the carbon, bulky groups on that carbon block it and raise the transition state (Figure 11.7). Methyl halides react fastest, then primary halides such as ethyl and propyl; branching at the reacting carbon, as in isopropyl (2°) halides, slows the reaction greatly, and <i>tert</i>-butyl (3°) halides don't react by S<sub>N</sub>2 at all. Even branching one carbon away, in neopentyl (2,2-dimethylpropyl) halides, nearly stops it. The reactivity order is methyl > primary > secondary > neopentyl > tertiary. Vinylic and aryl halides don't react either: the nucleophile would have to approach in the plane of the double bond or ring and push through the molecule.</p>",
+    "book": "<p>Some S<sub>N</sub>2 reactions are fast and some are slow. A reaction's rate is set by Δ<i>G</i>‡, the gap between the reactants and the transition state: raising the reactants or lowering the transition state speeds the reaction, and the reverse slows it (Figure 11.6).</p><p>Because the nucleophile must reach the backside of the carbon, bulky groups on that carbon block it and raise the transition state (Figure 11.7). Methyl halides react fastest, then primary halides such as ethyl and propyl; branching at the reacting carbon, as in isopropyl (2°) halides, slows the reaction greatly, and <i>tert</i>-butyl (3°) halides don't react by S<sub>N</sub>2 at all. Even branching one carbon away, in neopentyl (2,2-dimethylpropyl) halides, greatly hinders it. The reactivity order is methyl > primary > secondary > neopentyl > tertiary. Vinylic and aryl halides don't react either: the nucleophile would have to approach in the plane of the double bond or ring and push through the molecule.</p>",
     "plain": "<p><b>Rate depends on Δ<i>G</i>‡.</b></p><p><b>Bulk blocks the backside.</b> Methyl > 1° > 2° > neopentyl > 3° (no reaction).</p><p><b>Vinylic and aryl halides:</b> no S<sub>N</sub>2.</p>"
    },
    "examples": {
@@ -191,7 +191,7 @@
     "music": "A polar aprotic solvent is a quiet room: the singer's voice (the anion) carries.",
     "food": "Salt dissolves in water because water surrounds both ions; in DMSO only the cation is wrapped.",
     "gaming": "Table 11.1 is a tier list of nucleophiles: HS⁻ and cyanide top tier, water at the bottom.",
-    "health": "DMSO is used to carry drugs through skin: it dissolves salts without hydrogen-bonding to anions.",
+    "health": "DMSO is used to carry drugs through skin. As a solvent, it dissolves salts without hydrogen-bonding to their anions.",
     "racing": "A protic solvent is a muddy track that slows the nucleophile; an aprotic one is dry pavement."
    },
    "visual": [
@@ -210,7 +210,7 @@
     }
    ],
    "check": {
-    "q": "Why do alcohols need to be converted to tosylates before an S<sub>N</sub>2 reaction?",
+    "q": "Why do alcohols need to be converted to a tosylate or alkyl halide before an S<sub>N</sub>2 reaction?",
     "options": [
      {
       "t": "HO⁻ is a poor leaving group",
@@ -220,7 +220,7 @@
      {
       "t": "alcohols are too hindered",
       "ok": false,
-      "fb": "Not quite. Not the reason."
+      "fb": "Not quite. A primary alcohol is no more hindered than its tosylate; the problem is the leaving group."
      },
      {
       "t": "tosylates are better nucleophiles",

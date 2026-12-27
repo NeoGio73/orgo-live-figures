@@ -172,7 +172,7 @@ def curves(series, xlab, ylab, xr, yr, xstep=60, ystep=5, notes=None, W=640, H=4
     return f'<svg viewBox="0 0 {W} {H}" role="img" style="color:var(--ink)">' + "".join(s) + "</svg>"
 
 
-def hbars(rows, xlab, xr, W=640, rowh=40, note=None, L=210, xstep=None):
+def hbars(rows, xlab, xr, W=640, rowh=40, note=None, L=210, xstep=None, signed=True):
     """rows: [(label, value, color, value_text)] drawn as horizontal bars from 0."""
     R, T = 600, 16
     H = T + rowh * len(rows) + 46
@@ -181,7 +181,7 @@ def hbars(rows, xlab, xr, W=640, rowh=40, note=None, L=210, xstep=None):
     xstep = xstep or 20
     x = np.ceil(xr[0] / xstep) * xstep
     while x <= xr[1] + 1e-9:
-        lab = ("−" if x < 0 else "+" if x > 0 else "") + f"{abs(x):g}"
+        lab = (("−" if x < 0 else "+" if x > 0 else "") + f"{abs(x):g}") if signed else tk(x)
         s.append(f'<line x1="{X(x):.1f}" x2="{X(x):.1f}" y1="{T - 6}" y2="{T + rowh * len(rows)}" stroke="currentColor" opacity="{0.45 if x == 0 else 0.08}"/><text x="{X(x):.1f}" y="{T + rowh * len(rows) + 16}" text-anchor="middle" class="muted">{lab}</text>')
         x += xstep
     for i, (lab, v, col, vt) in enumerate(rows):

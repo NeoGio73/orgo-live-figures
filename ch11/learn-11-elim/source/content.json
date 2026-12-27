@@ -49,7 +49,7 @@
     "music": "A chord resolves to the most stable note: the more substituted alkene.",
     "food": "Many fragrant terpenes are trisubstituted alkenes, the kind Zaitsev's rule favors.",
     "gaming": "Two exits from the room: most players take the one that leads to the safer spot.",
-    "health": "Elimination steps in metabolism make the double bonds of fatty acids (Section 11.11).",
+    "health": "An E1cB dehydration is one step of fatty-acid biosynthesis (Section 11.11); the C=C it makes is then reduced.",
     "racing": "The more stable line through a corner is the one most drivers take."
    },
    "visual": [
@@ -91,7 +91,7 @@
    "examples": {
     "sports": "A give-and-go in one motion: the pass, the cut and the shot happen together.",
     "music": "Two notes resolving at the same instant into one chord.",
-    "food": "Heavy water (D₂O) tastes almost the same, but reactions that break O–D or C–D bonds run slower.",
+    "food": "Heavy water (D₂O) tastes faintly sweet to many people, and reactions that break O–D or C–D bonds run slower.",
     "gaming": "A combo that only lands when both characters line up on opposite sides.",
     "health": "Deuterated drugs (such as deutetrabenazine) use the isotope effect to slow their breakdown in the body.",
     "racing": "A slipstream pass only works when the cars are lined up, nose to tail."
@@ -140,7 +140,7 @@
    "short": "Stereo",
    "title": "E2 stereochemistry and cyclohexane rings",
    "text": {
-    "book": "<p>The anti periplanar requirement controls the stereochemistry of the alkene. <i>meso</i>-1,2-Dibromo-1,2-diphenylethane gives only (<i>E</i>)-1-bromo-1,2-diphenylethylene; the <i>Z</i> alkene would need syn periplanar geometry. Worked Example 11.5: line up H and Br anti in (1<i>S</i>,2<i>S</i>)-1,2-dibromo-1,2-diphenylethane, remove them, and keep everything else in place: the product is the <i>Z</i> alkene.</p><p>In a cyclohexane ring, anti periplanar means <b>trans-diaxial</b>: the H and the leaving group must both be axial (Figure 11.20). If either is equatorial, E2 can't happen, and this overrides Zaitsev's rule. Neomenthyl chloride reacts with ethoxide 200 times faster than menthyl chloride. In neomenthyl chloride's stable chair, the methyl and isopropyl groups are equatorial and the chlorine is axial: perfect for E2, and it gives the Zaitsev product, 1-menthene. In menthyl chloride all three groups are equatorial; it must ring-flip to the high-energy chair with all three axial, and then only one hydrogen is trans-diaxial to the chlorine, so it gives the non-Zaitsev product, 2-menthene (Figure 11.21).</p>",
+    "book": "<p>The anti periplanar requirement controls the stereochemistry of the alkene. <i>meso</i>-1,2-Dibromo-1,2-diphenylethane gives only (<i>E</i>)-1-bromo-1,2-diphenylethylene; the <i>Z</i> alkene would need syn periplanar geometry. Worked Example 11.5: line up H and Br anti in (1<i>S</i>,2<i>S</i>)-1,2-dibromo-1,2-diphenylethane, remove them, and keep everything else in place: the product is the <i>Z</i> alkene.</p><p>In a cyclohexane ring, anti periplanar means <b>trans-diaxial</b>: the H and the leaving group must both be axial (Figure 11.20). If either is equatorial, E2 can't happen, and this overrides Zaitsev's rule. Neomenthyl chloride reacts with ethoxide 200 times faster than menthyl chloride. In neomenthyl chloride's stable chair, the methyl and isopropyl groups are equatorial and the chlorine is axial: perfect for E2, and it gives the Zaitsev product, 1-menthene (the same alkene the book calls 3-menthene in Section 11.10). In menthyl chloride all three groups are equatorial; it must ring-flip to the high-energy chair with all three axial, and then only one hydrogen is trans-diaxial to the chlorine, so it gives the non-Zaitsev product, 2-menthene (Figure 11.21).</p>",
     "plain": "<p><b>Anti periplanar → specific alkene:</b> <i>meso</i> dibromide → <i>E</i>; (1<i>S</i>,2<i>S</i>) → <i>Z</i>.</p><p><b>Cyclohexane:</b> H and X both axial (trans-diaxial).</p><p><b>Menthyl vs neomenthyl:</b> 200× slower for menthyl (it must flip to an all-axial chair) and the non-Zaitsev product.</p>"
    },
    "examples": {
@@ -185,7 +185,7 @@
    "title": "The E1 and E1cB reactions; biological eliminations",
    "text": {
     "book": "<p>The <b>E1 reaction</b> is the elimination partner of S<sub>N</sub>1: the same slow dissociation to a carbocation, then loss of H⁺ from the neighboring carbon (Figure 11.22). E1 and S<sub>N</sub>1 usually happen together with a nonbasic nucleophile in a protic solvent: 2-chloro-2-methylpropane in 80% aqueous ethanol at 65 °C gives 64% 2-methyl-2-propanol (S<sub>N</sub>1) and 36% 2-methylpropene (E1). E1 reactions are first order, show no deuterium isotope effect (the C–H bond breaks after the slow step), and have no geometric requirement, so they give the Zaitsev product: menthyl chloride under E1 conditions gives 68% 3-menthene and 32% 2-menthene, but under E2 conditions only 2-menthene (Figure 11.23).</p><p>The <b>E1cB reaction</b> goes the other way round: base removes a proton first, in the slow step, giving a carbanion that then expels the leaving group. It's common when the leaving group is poor, such as –OH, and sits two carbons from a carbonyl group (HO–C–C–C=O), because the carbonyl makes the α hydrogen acidic and stabilizes the anion by resonance. Living things use all three eliminations, but especially E1cB: in fatty-acid biosynthesis a 3-hydroxybutyryl thioester loses water to give the crotonyl thioester, with a histidine in the enzyme as the base.</p>",
-    "plain": "<p><b>E1:</b> carbocation first; first order; no isotope effect; Zaitsev product; competes with S<sub>N</sub>1 (64:36).</p><p><b>E1cB:</b> carbanion first; poor leaving group (–OH) two carbons from C=O.</p><p><b>Biology:</b> mostly E1cB, e.g., 3-hydroxybutyryl thioester → crotonyl thioester.</p>"
+    "plain": "<p><b>E1:</b> carbocation first; first order; no isotope effect; Zaitsev product; competes with S<sub>N</sub>1 (64:36).</p><p><b>E1cB:</b> carbanion first; poor leaving group (–OH) two carbons from C=O.</p><p><b>Biology:</b> all three occur; E1cB is especially common, e.g., 3-hydroxybutyryl thioester → crotonyl thioester.</p>"
    },
    "examples": {
     "sports": "E1: the defender falls first, then the striker chooses the best shot (Zaitsev).",
@@ -212,7 +212,7 @@
      {
       "t": "there is no C–H bond",
       "ok": false,
-      "fb": "Not quite. There is."
+      "fb": "Not quite. There is one: a C–H next to the cation is lost in the fast second step."
      },
      {
       "t": "they are second order",
@@ -379,13 +379,13 @@
   {
    "q": "Menthyl chloride under E1 conditions gives mostly:",
    "options": [
-    "3-menthene (68%)",
-    "2-menthene (100%)",
-    "1-menthene",
+    "3-menthene",
+    "2-menthene only",
+    "menthane",
     "menthol"
    ],
    "a": 0,
-   "why": "Figure 11.23.",
+   "why": "Figure 11.23: about 68% 3-menthene (the alkene Section 11.9 calls 1-menthene).",
    "part": "p4"
   },
   {
@@ -429,7 +429,7 @@
   },
   {
    "title": "E1cB",
-   "body": "{{Carbanion|anion}} first; –OH next to C=O.",
+   "body": "{{Carbanion|anion}} first; –OH two carbons from C=O.",
    "say": "Common in cells."
   }
  ],

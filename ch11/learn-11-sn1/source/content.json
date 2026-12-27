@@ -74,7 +74,7 @@
      {
       "t": "stops the reaction",
       "ok": false,
-      "fb": "Not quite. No."
+      "fb": "Not quite. Water is the nucleophile here; more of it can't stop the reaction, and it doesn't enter the slow step."
      }
     ]
    }
@@ -90,7 +90,7 @@
    "examples": {
     "sports": "A team that shares the load (resonance) holds up better than one star alone.",
     "music": "A chord spread over several strings sounds fuller than one string forced hard.",
-    "food": "Cinnamaldehyde and many spice molecules contain benzylic carbons next to aromatic rings.",
+    "food": "Eugenol (cloves) and safrole carry a CH₂ that is both allylic and benzylic: just the kind of carbon that gives a stabilized cation.",
     "gaming": "Spreading damage across a party keeps everyone alive: a positive charge spread over a π system.",
     "health": "Allylic diphosphates are the starting point of steroid and terpene biosynthesis.",
     "racing": "Three methyl groups are three wingmen holding the cation steady (tertiary)."
@@ -156,7 +156,7 @@
      {
       "t": "all three acids are equally strong",
       "ok": false,
-      "fb": "Not quite. Not the reason."
+      "fb": "Not quite. They aren't, but it wouldn't matter: the halide comes in after the slow step."
      },
      {
       "t": "the alcohol reacts by S<sub>N</sub>2",
