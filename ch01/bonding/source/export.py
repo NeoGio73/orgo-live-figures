@@ -88,16 +88,16 @@ if have:
     ratio = cc[1][best] / cc[0][best]
     txt = (f"Table 1.2, computed: the bond lengths and bond strengths of methane, ethane, ethylene and acetylene, calculated from scratch. "
            f"A bond's strength is the energy needed to pull the molecule apart into the two pieces that bond leaves (gas phase, 25 °C), computed here two ways: by CCSD(T), a high-level wave-function method (filled circles), and by the much cheaper B3LYP (open circles). "
-           f"CCSD(T) gives {r0(cc[0][best])}, {r0(cc[1][best])} and {r0(cc[2][best])} kJ/mol for the C–C, C=C and C≡C bonds against the textbook's 377, 728 and 965, with lengths {cc[0]['L']:.1f}, {cc[1]['L']:.1f} and {cc[2]['L']:.1f} pm against 153, 134 and 120. "
-           + (f"The double bond is {ratio:.2f} times as strong as the single bond, less than twice: the sideways π overlap adds less than the head-on σ overlap. " if ratio < 2 else
+           f"CCSD(T) gives {r0(cc[0][best])}, {r0(cc[1][best])} and {r0(cc[2][best])} kJ/mol for the C–C, C=C and C≡C bonds against the textbook's 377, 728 and 965 kJ/mol, with lengths {cc[0]['L']:.1f}, {cc[1]['L']:.1f} and {cc[2]['L']:.1f} pm against 153, 134 and 120 pm. "
+           + (f"By CCSD(T) the double bond is {ratio:.2f} times as strong as the single bond (B3LYP: {cc[1]['Db'] / cc[0]['Db']:.2f}; textbook 1.93). The textbook explains 'less than twice' by the sideways π overlap being weaker than the head-on σ overlap; this calculation doesn't test that, since the two bonds break into different pieces (two CH₂ against two CH₃). " if ratio < 2 else
               f"The double bond comes out {ratio:.2f} times as strong as the single bond (textbook 1.93). ")
            + f"The C–H bonds {'follow the same order as Table 1.2' if order_ok else 'come out'}: ethane {r0(ch[0][best])}, methane {r0(ch[1][best])}, ethylene {r0(ch[2][best])} and acetylene {r0(ch[3][best])} kJ/mol, "
-           f"strongest and shortest ({ch[3]['L']:.1f} pm) where the carbon's hybrid has the most s character. "
-           f"Both methods land within {max(abs(r[k] - r['Dt']) / r['Dt'] for r in R for k in (best, 'Db')) * 100:.0f}% of every textbook value (CCSD(T) within {r0(max(abs(x) for x in dev))} kJ/mol, B3LYP within {r0(max(abs(x) for x in devb))}), and both come out a little low; points on the dashed line would agree exactly. "
-           f"CCSD(T)'s shortfall grows from the single to the triple bond ({r0(cc[0]['Dt'] - cc[0][best])}, {r0(cc[1]['Dt'] - cc[1][best])} and {r0(cc[2]['Dt'] - cc[2][best])} kJ/mol), the usual sign of a basis set too small to capture all the electron correlation of a multiple bond.")
+           f"strongest and shortest ({ch[3]['L']:.1f} pm), where, in the textbook's explanation, the carbon's hybrid has the most s character. "
+           f"Both methods land within {max(abs(r[k] - r['Dt']) / r['Dt'] for r in R for k in (best, 'Db')) * 100:.1f}% of every textbook value (CCSD(T) within {r0(max(abs(x) for x in dev))} kJ/mol, B3LYP within {r0(max(abs(x) for x in devb))} kJ/mol), and both come out a little low; points on the dashed line would agree exactly. "
+           f"CCSD(T)'s shortfall grows from the single to the triple bond ({r0(cc[0]['Dt'] - cc[0][best])}, {r0(cc[1]['Dt'] - cc[1][best])} and {r0(cc[2]['Dt'] - cc[2][best])} kJ/mol), probably mostly because the cc-pVTZ basis set typically underbinds multiple bonds; no larger basis set was tried, and the frozen core and B3LYP geometries play a part too.")
     views.append({"id": "bonds", "kind": "plot", "tab": "Table 1.2", "sub": "bond lengths and strengths", "title": "Table 1.2, recomputed", "text": txt,
                   "variants": [{"label": "Bond strength", "svg": svgD}, {"label": "Bond length", "svg": svgL}],
-                  "table": {"caption": "Bond strengths are bond dissociation enthalpies at 298 K in the gas phase: electronic energies (CCSD(T)/cc-pVTZ, frozen core, or B3LYP/def2-TZVP) at B3LYP/6-31G* geometries, plus zero-point and thermal energies from B3LYP/6-31G* harmonic frequencies (scaled by 0.9806). The pieces are relaxed (CH₂ triplet, CH doublet); C₂H's bend, which B3LYP/6-31G* finds flat (zero frequency), adds no vibrational energy. C–H lengths are averages. Textbook: Table 1.2 and Sections 1.6–1.9.",
+                  "table": {"caption": "Bond strengths are bond dissociation enthalpies at 298 K in the gas phase: electronic energies (CCSD(T)/cc-pVTZ, frozen core, or B3LYP/def2-TZVP) at B3LYP/6-31G* geometries, plus zero-point and thermal energies from B3LYP/6-31G* harmonic frequencies (scaled by 0.9806). The pieces are relaxed (CH₂ triplet, CH doublet); C₂H was kept linear, where B3LYP/6-31G* finds its bend imaginary (197i cm⁻¹, a saddle point), so its bend's zero-point and thermal energy (about 6 kJ/mol) is left out, and acetylene's C–H strength comes out about that much too low. C–H lengths are averages. Textbook: Table 1.2 and Sections 1.6–1.9.",
                             "head": ["Bond", "Length, computed", "Textbook"] + (["Strength, CCSD(T)"] if CC else []) + ["B3LYP", "Textbook"], "rows": rows}})
 
 # ---------------------------------------------------------------- orbitals
@@ -122,7 +122,7 @@ if all(k in M for k, _ in IBO):
            f"Turn ethylene to look along the C=C axis: the σ bond fills the axis, the π bond leaves it empty. Acetylene's second π bond, not shown, is the same shape turned 90°.")
     views.append({"id": "hybrids", "kind": "3d", "tab": "Sections 1.6–1.9", "sub": "hybrid bond orbitals", "mols": keys, "colors": {k: [0.0, PHASE] for k in keys},
                   "scale": SCALE_MO, "mapLabel": "Show the orbital lobes", "title": "Hybrid orbitals, computed", "text": txt,
-                  "table": {"caption": "Intrinsic bond orbitals (Knizia 2013) from B3LYP/6-31G* at B3LYP/6-31G* geometries, isosurfaces at ±0.06 e<sup>1/2</sup>/bohr<sup>3/2</sup>. s character: the 2s share of the orbital's population on carbon, from intrinsic atomic orbitals; sp<sup>n</sup> with n = (p share)/(s share).",
+                  "table": {"caption": "Intrinsic bond orbitals (Knizia 2013) from B3LYP/6-31G* at B3LYP/6-31G* geometries, isosurfaces at ±0.06 bohr<sup>−3/2</sup>. s character: the 2s share of the orbital's population on carbon, from intrinsic atomic orbitals; sp<sup>n</sup> with n = (p share)/(s share). A population share need not equal the ideal hybrid exactly: methane's C–H comes out sp<sup>3.3</sup> though methane is sp³ by symmetry. The 3D views draw every bond as one stick, whatever its order.",
                             "head": ["Molecule", "Bond orbital", "s character on carbon", "Computed hybrid", "Ideal"], "rows": rows}})
     SHORT = {"ibo_CH4_CH": "methane C–H σ", "ibo_C2H6_CC": "ethane C–C σ", "ibo_C2H4_sigma": "ethylene C=C σ", "ibo_C2H4_pi": "ethylene C=C π", "ibo_C2H2_sigma": "acetylene C≡C σ", "ibo_C2H2_pi1": "acetylene C≡C π"}
     mols["hybrids"] = {k: orb(M[k], SHORT[k]) for k, n in IBO}
@@ -140,7 +140,7 @@ if all(k in M for k, _ in MO):
            f"The π MO is the same shape as the localized π bond in Sections 1.6–1.9: in a molecule with only one π bond, the two pictures agree.")
     views.append({"id": "mo", "kind": "3d", "tab": "Section 1.11", "sub": "molecular orbitals", "mols": keys, "colors": {k: [0.0, PHASE] for k in keys},
                   "scale": SCALE_MO, "mapLabel": "Show the orbital lobes", "title": "Bonding and antibonding molecular orbitals", "text": txt,
-                  "table": {"caption": "B3LYP/6-31G* Kohn–Sham orbital energies (an empty orbital's energy is only a rough guide) at B3LYP/6-31G* geometries; isosurfaces at ±0.06 e<sup>1/2</sup>/bohr<sup>3/2</sup>.",
+                  "table": {"caption": "B3LYP/6-31G* Kohn–Sham orbital energies (an empty orbital's energy is only a rough guide) at B3LYP/6-31G* geometries; isosurfaces at ±0.06 bohr<sup>−3/2</sup>.",
                             "head": ["Orbital", "Energy", "Ground state", "Nodes between the nuclei"], "rows": rows}})
     mols["mo"] = {k: orb(M[k], n.replace(":", "").replace(" bonding MO", "").replace(" antibonding MO", "")) for k, n in MO}
 
@@ -163,7 +163,7 @@ if all(k in M for k, _ in HET):
             ["methylamine", "H–N–H", f1(A["MA_HNH"][0]), "107.1°"], ["methylamine", "C–N–H", f1(A["MA_CNH"][0]), "110.3°"],
             ["methanol", "C–O–H", f1(A["MeOH"][0]), "108.5°"], ["methanethiol", "C–S–H", f1(A["MeSH"][0]), "96.5°"],
             ["dimethyl sulfide", "C–S–C", f1(A["DMS"][0]), "99.1°"],
-            ["methyl phosphate", "O–P–O, unesterified oxygens", f"{PO['tt'][0]:.1f}–{PO['tt'][1]:.1f}°", "typically 110–112°"],
+            ["methyl phosphate", "O–P–O, unesterified oxygens", f"{PO['tt'][0]:.1f}–{PO['tt'][1]:.1f}°", "typically 110–112° (all O–P–O)"],
             ["methyl phosphate", "O–P–O, to the ester oxygen", f"{PO['te'][0]:.1f}–{PO['te'][1]:.1f}°", ""]]
     keys = [k for k, _ in HET]
     small = keys[:-1]
@@ -175,8 +175,8 @@ if all(k in M for k, _ in HET):
            f"The angles at nitrogen and oxygen stay close to tetrahedral: {f1(A['MA_HNH'][0])} (H–N–H) and {f1(A['MA_CNH'][0])} (C–N–H) in methylamine against the measured 107.1° and 110.3°, {f1(A['MeOH'][0])} (C–O–H) in methanol against 108.5°, "
            f"and {f1(A['NH3'][0])} and {f1(A['H2O'][0])} in ammonia and water. Nitrogen and oxygen are sp³; the hybrids that don't bond hold lone pairs, which show as the red (electron-rich) regions of the charge maps. "
            f"Sulfur is different: {f1(A['MeSH'][0])} in methanethiol and {f1(A['DMS'][0])} in dimethyl sulfide (measured 96.5° and 99.1°), well below tetrahedral, as the textbook's figure shows. "
-           f"Phosphorus in methyl phosphate (optimized in water, as the dianion) is sp³, bonded to four oxygens: its six O–P–O angles average {A['OPO'][0]:.1f}°, the three between the unesterified oxygens {PO['tt'][0]:.1f}–{PO['tt'][1]:.1f}° and the three to the ester oxygen {PO['te'][0]:.1f}–{PO['te'][1]:.1f}° (the textbook: typically 110–112°). "
-           f"The atoms' partial charges follow electronegativity: nitrogen {sgn(qN)} e in methylamine, oxygen {sgn(qO)} e in methanol, sulfur only {sgn(qS)} e in methanethiol.")
+           f"Phosphorus in methyl phosphate (optimized in water, as the dianion) is sp³, bonded to four oxygens: its six O–P–O angles average {A['OPO'][0]:.1f}°, the three between the unesterified oxygens {PO['tt'][0]:.1f}–{PO['tt'][1]:.1f}° and the three to the ester oxygen {PO['te'][0]:.1f}–{PO['te'][1]:.1f}°. The textbook gives typically 110–112°: none of the six computed angles falls in that range, though their average comes close. "
+           f"Nitrogen ({sgn(qN)} e in methylamine) and oxygen ({sgn(qO)} e in methanol) both carry large negative partial charges; sulfur, about as electronegative as carbon, carries almost none ({sgn(qS)} e in methanethiol).")
     views.append({"id": "hetero", "kind": "3d", "tab": "Section 1.10", "sub": "N, O, S and P", "mols": keys, "colors": col, "scale": sc,
                   "title": "Hybridization of nitrogen, oxygen, phosphorus and sulfur", "text": txt,
                   "table": {"caption": "B3LYP/6-31G* geometries (methyl phosphate in implicit water), gas phase otherwise; angles averaged over equivalent pairs; methyl phosphate's as ranges. Charge maps: B3LYP/6-31+G* electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface. Measured: Section 1.10.",
@@ -189,9 +189,9 @@ ORDER = ["bonds", "hybrids", "mo", "hetero"]
 views.sort(key=lambda v: ORDER.index(v["id"]))
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
 how = ("<p>Methane, ethane, ethylene, acetylene, H₂ and the fragments their bonds break into (H, CH₃, C₂H₅, C₂H₃, C₂H, triplet CH₂, CH): (U)B3LYP/6-31G* geometry optimization in PySCF with geomeTRIC and analytic harmonic frequencies (scaled by 0.9806) for the zero-point and thermal energies, "
-       "then single points by CCSD(T)/cc-pVTZ (frozen core; ROHF orbitals for the open-shell pieces) and by (U)B3LYP/def2-TZVP. Bond strengths are bond dissociation enthalpies at 298 K in the gas phase, the quantity Table 1.2 lists.</p>"
+       "then single points by CCSD(T)/cc-pVTZ (frozen core; ROHF orbitals for the open-shell pieces) and by (U)B3LYP/def2-TZVP. Bond strengths are bond dissociation enthalpies at 298 K in the gas phase, which is what Table 1.2's values match (the book doesn't say). Every DFT step used density fitting (def2-universal-jkfit).</p>"
        "<p>Bond orbitals: intrinsic bond orbitals (G. Knizia, <i>J. Chem. Theory Comput.</i> 2013, 9, 4834) of the B3LYP/6-31G* wave function, localized without any assumption about hybridization; s character from their populations on carbon's intrinsic atomic orbitals. "
-       "Molecular orbitals: the canonical Kohn–Sham orbitals. Both are drawn as isosurfaces at ±0.06 e<sup>1/2</sup>/bohr<sup>3/2</sup>, the color giving the sign.</p>"
+       "Molecular orbitals: the canonical Kohn–Sham orbitals. Both are drawn as isosurfaces at ±0.06 bohr<sup>−3/2</sup>, the color giving the sign.</p>"
        "<p>Section 1.10 molecules: lowest of 12 RDKit conformers, B3LYP/6-31G* optimization (methyl phosphate in implicit water, as the dianion), then B3LYP/6-31+G* for IAO partial charges and the electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface (the charge maps).</p>")
 index = {"title": "Structure and bonding, computed", "where": "Live figure for Sections 1.5–1.11",
          "caption": "<b>Live figure.</b> Table 1.2 recalculated from scratch, the hybrid bond orbitals of methane, ethane, ethylene and acetylene, bonding and antibonding molecular orbitals, and the bond angles and charge maps of N, O, S and P compounds.",

@@ -41,7 +41,7 @@
    "short": "Organic chemistry",
    "title": "What organic chemistry is, and the nucleus",
    "text": {
-    "book": "<p>Every living organism is made of organic chemicals: the proteins of hair, skin and muscle, DNA, food and medicines. The term <i>organic chemistry</i> dates to the mid-1700s, when it meant the chemistry of substances from living organisms, which seemed different from the minerals of \"inorganic\" chemistry. By the mid-1800s it was clear there was no fundamental difference; the only distinguishing feature of organic compounds is that all contain carbon. <b>Organic chemistry</b> is the study of carbon compounds. Carbon is special because, as a group 4A element, it shares four valence electrons to form four strong covalent bonds, and carbon atoms bond to one another in long chains and rings, from methane, with one carbon, to DNA, with more than 100 million. Of the more than 197 million known compounds, almost all contain carbon.</p><p>An atom has a dense, positively charged nucleus of protons and neutrons, about 10<sup>−14</sup> to 10<sup>−15</sup> m across but holding essentially all the mass, surrounded by electrons about 10<sup>−10</sup> m away. A typical atom is about 200 pm (2 × 10<sup>−10</sup> m) across; a thin pencil line is about 3 million carbon atoms wide. The <b>atomic number (<i>Z</i>)</b> counts the protons (and, in a neutral atom, the electrons); the <b>mass number (<i>A</i>)</b> counts protons plus neutrons. Atoms with the same <i>Z</i> but different <i>A</i> are <b>isotopes</b>: carbon-12 (98.89%), carbon-13 (1.11%) and a trace of carbon-14. The <b>atomic weight</b>, the weighted average of the isotopes, is 12.011 u for carbon.</p>",
+    "book": "<p>Every living organism is made of organic chemicals, such as the proteins of hair, skin and muscle and the DNA that controls heredity; so are the foods that nourish us and the medicines that heal us. The term <i>organic chemistry</i> dates to the mid-1700s, when it meant the chemistry of substances from living organisms, which seemed different from the minerals of \"inorganic\" chemistry. By the mid-1800s it was clear there was no fundamental difference; the only distinguishing feature of organic compounds is that all contain carbon. <b>Organic chemistry</b> is the study of carbon compounds. Carbon is special because, as a group 4A element, it shares four valence electrons to form four strong covalent bonds, and carbon atoms bond to one another in long chains and rings, from methane, with one carbon, to DNA, with more than 100 million. Of the more than 197 million known compounds, almost all contain carbon.</p><p>An atom has a dense, positively charged nucleus of protons and neutrons, about 10<sup>−14</sup> to 10<sup>−15</sup> m across but holding essentially all the mass, surrounded by electrons about 10<sup>−10</sup> m away. A typical atom is about 200 pm (2 × 10<sup>−10</sup> m) across; a thin pencil line is about 3 million carbon atoms wide. The <b>atomic number (<i>Z</i>)</b> counts the protons (and, in a neutral atom, the electrons); the <b>mass number (<i>A</i>)</b> counts protons plus neutrons. Atoms with the same <i>Z</i> but different <i>A</i> are <b>isotopes</b>: carbon-12 (98.89%), carbon-13 (1.11%) and a trace of carbon-14. The <b>atomic weight</b>, the weighted average of the isotopes, is 12.011 u for carbon.</p>",
     "plain": "<p><b>Organic chemistry</b> = chemistry of carbon compounds. Carbon forms four strong bonds and chains and rings.</p><p><b>Atom:</b> tiny nucleus (protons + neutrons, nearly all the mass) and electrons around it; about 200 pm across.</p><p><b>Z</b> = protons; <b>A</b> = protons + neutrons; <b>isotopes</b>: same Z, different A (¹²C 98.89%, ¹³C 1.11%).</p>"
    },
    "examples": {
@@ -49,7 +49,7 @@
     "music": "Guitar strings, drumheads and vinyl records are all made of organic polymers.",
     "food": "Everything you eat is organic in the chemist's sense: complex mixtures of carbon compounds.",
     "gaming": "Carbon is the ultimate builder block: four connection points and it can link to itself endlessly.",
-    "health": "Carbon-13, 1.11% of all carbon, is what NMR scanners and breath tests for stomach bacteria detect.",
+    "health": "Carbon-13, 1.11% of all carbon, is the carbon that ¹³C NMR spectrometers detect; breath tests for stomach bacteria use urea enriched in it.",
     "racing": "Gasoline, tires and carbon-fiber bodywork are all organic chemistry."
    },
    "visual": [
@@ -99,7 +99,7 @@
     {
      "type": "figure",
      "view": "mo",
-     "caption": "Computed: orbitals have signs. The red and blue lobes are the + and − parts of the wave function (more in Section 1.11)."
+     "caption": "Computed: orbitals have signs. Red and blue are the wave function's two signs; which one is + is arbitrary (more in Section 1.11)."
     }
    ],
    "check": {
@@ -134,7 +134,7 @@
    "examples": {
     "sports": "A covalent bond is a two-person carry: both atoms hold the shared pair.",
     "music": "Lone pairs are like instruments that aren't in the melody but still shape the sound of the band.",
-    "food": "Table salt is held together by ionic bonds; sugar by covalent bonds, which is why sugar melts at a much lower temperature.",
+    "food": "Table salt is a lattice of ions held by strong ionic attractions; sugar is made of separate covalent molecules held to one another only weakly, so sugar melts at a much lower temperature.",
     "gaming": "Each atom has a fixed number of bond slots: H 1, O 2, N 3, C 4.",
     "health": "The lone pair on nitrogen is what lets many drugs bind to their targets.",
     "racing": "Making bonds releases energy, which is why burning fuel, which makes strong C=O and O–H bonds, powers an engine."
@@ -185,9 +185,9 @@
    "examples": {
     "sports": "Bond length is like the ideal spacing between partners in a pairs routine: too close and they collide, too far and they lose hold.",
     "music": "A σ bond is like two notes in unison: the overlap is head-on along one line.",
-    "food": "1 kcal = 4.184 kJ, the same calorie (as kilocalorie) printed on food labels.",
+    "food": "1 kcal = 4.184 kJ; the Calorie on food labels is a kilocalorie.",
     "gaming": "Bond strength is the hit points of the bond: 436 kJ/mol to break H₂.",
-    "health": "Hydrogen gas, H₂, is held by one of the strongest single bonds, 436 kJ/mol.",
+    "health": "Hydrogen gas, H₂, is held by a single bond of 436 kJ/mol.",
     "racing": "A bond's energy curve is like a suspension spring: it settles at the length where energy is lowest."
    },
    "visual": [

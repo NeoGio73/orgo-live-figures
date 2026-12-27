@@ -458,6 +458,8 @@ var LiveFigure = (function () {
     vars.hidden = true; $("settext").innerHTML = v.text;
     $("mapbox").hidden = !v.scale;   // a structure-only view (no surfaces) has no charge map
     $("showmaplabel").textContent = v.mapLabel || "Show the charge map";   // e.g. orbital views show orbital lobes
+    if (v.mapOff) { state.map = false; state.autoOff = true; $("showmap").checked = false; }   // a view about shape opens with the map hidden
+    else if (state.autoOff) { state.map = true; state.autoOff = false; $("showmap").checked = true; }
     if (v.scale) { $("scale-neg").textContent = v.scale.neg; $("scale-pos").textContent = v.scale.pos; $("scalenote").textContent = v.scale.note || ""; }
     fillTable(v.table);
   }

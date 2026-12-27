@@ -45,7 +45,7 @@
     "plain": "<p><b>sp³:</b> one s + three p → four equal hybrids, tetrahedral, 109.5° (Pauling).</p><p>One lobe is big, so <b>overlap is better and bonds are stronger</b>.</p><p><b>Methane:</b> C–H 109 pm, 439 kJ/mol. <b>Ethane:</b> C–C σ (sp³–sp³) 153 pm, 377 kJ/mol; C–H 421 kJ/mol.</p>"
    },
    "examples": {
-    "sports": "A tetrahedron is the shape of a jack in the playground game of jacks: four arms as far apart as they can get.",
+    "sports": "A caltrop, the four-spiked metal star that always lands with one spike pointing up, is a tetrahedron: four arms as far apart as they can get.",
     "music": "Hybridization is a chord: s and p notes blended into four equal new tones.",
     "food": "Methane, CH₄, is natural gas, the fuel in many kitchen stoves.",
     "gaming": "sp³ is the balanced build: four equal slots pointing in every direction.",
@@ -86,14 +86,14 @@
    "title": "sp² hybrid orbitals: ethylene",
    "text": {
     "book": "<p>Carbon can also form <i>double bonds</i>, sharing two electron pairs, and <i>triple bonds</i>, sharing three. Ethylene, H<sub>2</sub>C=CH<sub>2</sub>, has a double bond. Imagine the 2<i>s</i> orbital combining with only <i>two</i> of the three 2<i>p</i> orbitals: three <b><i>sp</i><sup>2</sup> hybrid orbitals</b> result, in a plane at 120° to one another, and one 2<i>p</i> orbital remains, perpendicular to that plane.</p><p>When two <i>sp</i><sup>2</sup> carbons approach, they form a strong σ bond by <i>sp</i><sup>2</sup>–<i>sp</i><sup>2</sup> head-on overlap, and at the same time their unhybridized <i>p</i> orbitals overlap sideways to form a <b>pi (π) bond</b>. Together, a σ bond and a π bond share four electrons: a double bond. The σ electrons sit between the nuclei; the π electrons above and below the line between them. Four hydrogens bond to the remaining <i>sp</i><sup>2</sup> orbitals, so ethylene is planar, with H–C–H 117.4° and H–C–C 121.3°; each C–H bond is 108.7 pm and 464 kJ/mol.</p><p>The double bond is shorter and stronger than ethane's single bond, 134 pm and 728 kJ/mol (174 kcal/mol) against 153 pm and 377 kJ/mol, but less than twice as strong, because the sideways π overlap isn't as great as the head-on σ overlap. Formaldehyde, CH<sub>2</sub>O, has a C=O double bond, and its carbon is likewise <i>sp</i><sup>2</sup>.</p>",
-    "plain": "<p><b>sp²:</b> s + two p → three hybrids at 120° in a plane; one p left over, perpendicular.</p><p><b>C=C</b> = σ (sp²–sp², head-on) + <b>π</b> (p–p, sideways; above and below the axis).</p><p>Ethylene is planar; C=C 134 pm, 728 kJ/mol (less than 2 × 377).</p>"
+    "plain": "<p><b>sp²:</b> s + two p → three hybrids at 120° in a plane; one p left over, perpendicular.</p><p><b>C=C</b> = σ (sp²–sp², head-on) + <b>π</b> (p–p, sideways; above and below the axis).</p><p>Ethylene is planar; C=C 134 pm, 728 kJ/mol (less than 2 × 377 kJ/mol).</p>"
    },
    "examples": {
     "sports": "A π bond is like two hands clasped above and below a bar, gripping from the sides.",
     "music": "The flat sp² plane is like a turntable platter, with the leftover p orbital as the spindle.",
     "food": "Ethylene gas ripens fruit; bananas release it, which is why they speed up other fruit in a bag.",
     "gaming": "sp² is the flat build: three slots in a plane, one spare p orbital for a π bond.",
-    "health": "The flatness of C=C double bonds is why trans fats pack differently from cis fats in cell membranes.",
+    "health": "A C=C double bond doesn't rotate, so its geometry is fixed: a cis double bond puts a kink in a fat's chain and a trans one leaves it nearly straight, which is why trans fats pack differently from cis fats.",
     "racing": "Ethylene is the building block of polyethylene, used in fuel tanks and tubing."
    },
    "visual": [
@@ -129,16 +129,16 @@
    "short": "sp",
    "title": "sp hybrid orbitals: acetylene, and comparing the bonds",
    "text": {
-    "book": "<p>For a triple bond, as in acetylene, H–C≡C–H, a third kind of hybrid is needed: the 2<i>s</i> orbital combines with only one <i>p</i> orbital, giving two <b><i>sp</i> hybrid orbitals</b> 180° apart and leaving two <i>p</i> orbitals, perpendicular to each other and to the <i>sp</i> axis. Two <i>sp</i> carbons form an <i>sp</i>–<i>sp</i> σ bond head-on, while their <i>p</i><sub>z</sub> orbitals and their <i>p</i><sub>y</sub> orbitals form two π bonds sideways: six shared electrons, a triple bond. The remaining <i>sp</i> hybrids bond to hydrogens.</p><p>Acetylene is linear, with H–C–C angles of 180°. Its C–H bonds are 106 pm and 558 kJ/mol (133 kcal/mol). Its C≡C bond, 120 pm and about 965 kJ/mol (231 kcal/mol), is the shortest and strongest of any carbon–carbon bond. Table 1.2 compares <i>sp</i>, <i>sp</i><sup>2</sup> and <i>sp</i><sup>3</sup> carbon: C–C 153, 134 and 120 pm, and 377, 728 and 965 kJ/mol; C–H 109, 109 and 106 pm, and 421–439, 464 and 558 kJ/mol.</p>",
+    "book": "<p>For a triple bond, as in acetylene, H–C≡C–H, a third kind of hybrid is needed: the 2<i>s</i> orbital combines with only one <i>p</i> orbital, giving two <b><i>sp</i> hybrid orbitals</b> 180° apart and leaving two <i>p</i> orbitals, perpendicular to each other and to the <i>sp</i> axis. Two <i>sp</i> carbons form an <i>sp</i>–<i>sp</i> σ bond head-on, while their <i>p</i><sub>z</sub> orbitals and their <i>p</i><sub>y</sub> orbitals form two π bonds sideways: six shared electrons, a triple bond. The remaining <i>sp</i> hybrids bond to hydrogens.</p><p>Acetylene is linear, with H–C–C angles of 180°. Its C–H bonds are 106 pm and 558 kJ/mol (133 kcal/mol). Its C≡C bond, 120 pm and about 965 kJ/mol (231 kcal/mol), is the shortest and strongest of any carbon–carbon bond. Table 1.2 compares <i>sp</i><sup>3</sup>, <i>sp</i><sup>2</sup> and <i>sp</i> carbon: C–C 153, 134 and 120 pm, and 377, 728 and 965 kJ/mol; C–H 109, 109 and 106 pm, and 421–439, 464 and 558 kJ/mol.</p>",
     "plain": "<p><b>sp:</b> s + one p → two hybrids at 180°; two p orbitals left.</p><p><b>C≡C</b> = one σ + two π: 120 pm, 965 kJ/mol, the shortest and strongest. Acetylene is linear.</p><p><b>Table 1.2:</b> sp³ → sp² → sp: C–C shorter and stronger; C–H stronger.</p>"
    },
    "examples": {
     "sports": "A triple bond is a three-strand rope: one core strand (σ) and two side strands (π).",
-    "music": "sp is the straight line of a tuning fork's prongs: 180° apart.",
-    "food": "Acetylene is too reactive to eat, but its triple bond shows up in some natural products in fungi and plants.",
+    "music": "sp is a straight line, 180°: like a conductor's baton held at its middle, the two hybrids point in opposite directions.",
+    "food": "Acetylene itself is a fuel gas, but the C≡C triple bond shows up in some natural products in fungi and plants.",
     "gaming": "sp is the glass-cannon build: two slots, straight line, but the strongest C–C link in the game.",
     "health": "Several drugs, such as some birth control pills, contain a C≡C triple bond.",
-    "racing": "Oxyacetylene torches cut steel because burning acetylene releases so much energy."
+    "racing": "Oxyacetylene torches cut steel: the very hot acetylene flame preheats the metal, and a jet of oxygen then burns through the iron."
    },
    "visual": [
     {

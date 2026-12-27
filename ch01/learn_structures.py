@@ -9,12 +9,14 @@ Run: python3 learn_structures.py
 import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+from rdkit import Chem
 from molsvg import entry
 
 _c = {}
 def M(smi, name, hl=None):
     k = ("m", smi, name, tuple(hl or ()))
-    if k not in _c: _c[k] = entry(smi, name, hl=hl)
+    tiny = (Chem.MolFromSmiles(smi) or Chem.MolFromSmiles("CCC")).GetNumAtoms() <= 2   # CH4, NH3, H2O, CH3OH...: draw every H, as a line-bond structure
+    if k not in _c: _c[k] = entry(smi, name, hl=hl, all_h=tiny)
     return _c[k]
 PLUS = "+"
 
@@ -22,9 +24,9 @@ PLUS = "+"
 P1 = {"steps": {}, "names": {}, "bars": {}, "bank": {}}
 P1["steps"]["config"] = {"title": "Ground-state electron configurations (Section 1.3)", "note": "Aufbau: 1s → 2s → 2p → 3s → 3p → 4s → 3d. Pauli: two electrons per orbital, opposite spins. Hund: one electron in each equal-energy orbital before pairing.", "steps": [
     {"d": ["H (Z = 1): 1s¹"], "t": "<b>Hydrogen.</b> One electron, in the lowest-energy orbital."},
-    {"d": ["C (Z = 6): 1s² 2s² 2pₓ¹ 2p_y¹"], "t": "<b>Carbon.</b> The two 2p electrons go into different 2p orbitals with parallel spins (Hund's rule). Four valence electrons."},
+    {"d": ["C (Z = 6): 1s² 2s² 2p², one electron in each of two 2p orbitals"], "t": "<b>Carbon.</b> The two 2p electrons go into different 2p orbitals with parallel spins (Hund's rule). Four valence electrons."},
     {"d": ["N (Z = 7): 1s² 2s² 2p³ · O (Z = 8): 1s² 2s² 2p⁴"], "t": "<b>Nitrogen and oxygen.</b> Five and six valence electrons."},
-    {"d": ["P (Z = 15): 1s² 2s² 2p⁶ 3s² 3pₓ¹ 3p_y¹ 3p_z¹"], "t": "<b>Phosphorus.</b> A full second shell, then five valence electrons in the third shell, like nitrogen above it."}]}
+    {"d": ["P (Z = 15): 1s² 2s² 2p⁶ 3s² 3p³, one electron in each 3p orbital"], "t": "<b>Phosphorus.</b> A full second shell, then five valence electrons in the third shell, like nitrogen above it."}]}
 P1["steps"]["lewis"] = {"title": "Covalent bonds and lone pairs (Section 1.4)", "note": "Line-bond structures; lone pairs aren't drawn here, so the captions count them.", "steps": [
     {"d": [M("C", "methane, CH₄")], "t": "<b>Carbon</b> has four valence electrons and needs four more: four bonds, no lone pairs."},
     {"d": [M("N", "ammonia, NH₃")], "t": "<b>Nitrogen</b>: five valence electrons, three bonds and one lone pair."},
@@ -53,7 +55,7 @@ P1["bank"]["atoms"] = [
     ["A node is a region of:", ["zero electron density", "highest electron density", "positive charge", "nuclear mass"], 0, "Section 1.2."],
     ["Two electrons in one orbital must have opposite spins: the", ["Pauli exclusion principle", "Aufbau principle", "Hund's rule", "octet rule"], 0, "Section 1.3."],
     ["Carbon's ground-state configuration is:", ["1s² 2s² 2p²", "1s² 2s² 2p⁴", "1s² 2s¹ 2p³", "1s² 2p⁴"], 0, "Section 1.3."],
-    ["Who proposed in 1874 that carbon's four bonds point to the corners of a tetrahedron?", ["van't Hoff (and Le Bel)", "Kekulé", "Lewis", "Pauling"], 0, "Section 1.4."],
+    ["Who proposed in 1874 that carbon's four bonds point to the corners of a tetrahedron?", ["van't Hoff", "Kekulé", "Lewis", "Pauling"], 0, "Section 1.4: van't Hoff and Le Bel both proposed specific directions for the bonds; van't Hoff suggested the regular tetrahedron."],
     ["A covalent bond is a shared:", ["pair of electrons", "pair of protons", "single electron", "ion pair"], 0, "Lewis, 1916."],
     ["How many lone pairs does the nitrogen of NH₃ have?", ["1", "0", "2", "3"], 0, "Section 1.4."],
     ["The H–H bond strength is:", ["436 kJ/mol", "74 kJ/mol", "104 kJ/mol", "963 kJ/mol"], 0, "Section 1.5."],
@@ -94,7 +96,7 @@ P2["bank"]["hybrid"] = [
 
 # ================================================================ page 3: 1.10-1.12 + Chemistry Matters
 P3 = {"steps": {}, "names": {}, "bars": {}, "bank": {}}
-P3["steps"]["hetero"] = {"title": "Hybridization of N, O, P and S (Section 1.10)", "note": "Measured angles from the textbook; the live figure computes them. Lone pairs counted in the captions.", "steps": [
+P3["steps"]["hetero"] = {"title": "Hybridization of N, O, P and S (Section 1.10)", "note": "Measured angles from the textbook; the live figure computes them. Lone pairs aren't drawn: N has one, O and each S two.", "steps": [
     {"d": [M("CN", "methylamine")], "t": "<b>Nitrogen, sp³.</b> H–N–H 107.1° and C–N–H 110.3°, near tetrahedral. Three hybrids bond; the fourth holds the lone pair, which takes as much room as a bond and drives the chemistry of amines. (Methylamine gives rotting fish its odor.)"},
     {"d": [M("CO", "methanol")], "t": "<b>Oxygen, sp³.</b> C–O–H 108.5°. Two hybrids bond, two hold lone pairs."},
     {"d": [M("COP(=O)([O-])[O-]", "methyl phosphate")], "t": "<b>Phosphorus, sp³.</b> In organophosphates P bonds to four oxygens; O–P–O angles 110–112°. Phosphorus can expand its octet and often forms five bonds."},
@@ -119,7 +121,7 @@ P3["bank"]["struct"] = [
     ["Methylamine's H–N–H angle is about:", ["107°", "120°", "180°", "90°"], 0, "107.1°."],
     ["The nitrogen of methylamine is:", ["sp³", "sp²", "sp", "unhybridized"], 0, "Section 1.10."],
     ["How many lone pairs does the oxygen of methanol have?", ["2", "1", "0", "3"], 0, "Section 1.10."],
-    ["Phosphorus often forms how many covalent bonds?", ["5", "3", "4 always", "2"], 0, "Expanded octet."],
+    ["Because it can expand its octet, phosphorus often forms how many covalent bonds?", ["5", "6", "4 always", "2"], 0, "Section 1.4: phosphorus often forms five covalent bonds (it forms three in PH₃)."],
     ["The C–S–C angle in dimethyl sulfide is about:", ["99°", "109.5°", "120°", "180°"], 0, "99.1°."],
     ["In MO theory, H₂'s two 1s orbitals combine to give:", ["a bonding and an antibonding MO", "two bonding MOs", "an sp hybrid", "a π bond"], 0, "Section 1.11."],
     ["An antibonding MO has:", ["a node between the nuclei", "electrons between the nuclei", "lower energy", "no sign changes"], 0, "Section 1.11."],

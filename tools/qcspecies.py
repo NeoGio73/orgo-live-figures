@@ -120,16 +120,17 @@ def run(key, smi, out, opt_water=False, surface=True, extra=None):
     xyz = orient(xyz0, heavy)
     mol = gto.M(atom=list(zip(sym, xyz)), basis=SP_BASIS, charge=charge, unit="Ang", verbose=0)
     mf = rks(mol); e = mf.kernel(); assert mf.converged, key
-    dm = mf.make_rdm1()
-    q = iao_charges(mol, mf)
     mw = water(rks(mol)); ew = mw.kernel(); assert mw.converged, key + " water"
+    src = mw if opt_water else mf   # a molecule optimized in water gets its charges and surface potential from the water density too
+    dm = src.make_rdm1()
+    q = iao_charges(mol, src)
     bonds = []
     for i in range(mol.natm):
         for j in range(i + 1, mol.natm):
             r = np.linalg.norm(xyz[i] - xyz[j])
             if r < bond_cut(sym[i], sym[j]): bonds.append([i, j, round(float(r), 4)])
     res = {"key": key, "smiles": smi, "charge": charge,
-           "method": METHOD + ("; geometry optimized in water" if opt_water else "; gas-phase geometry"),
+           "method": METHOD + ("; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density" if opt_water else "; gas-phase geometry"),
            "energy_hartree": float(e), "energy_water_hartree": float(ew),
            "atoms": [{"el": s, "xyz": [round(float(v), 4) for v in c]} for s, c in zip(sym, xyz)],
            "bonds": bonds, "iao_charges": [round(float(v), 3) for v in q]}
@@ -153,3 +154,38 @@ def run(key, smi, out, opt_water=False, surface=True, extra=None):
     json.dump(res, open(path, "w"))
     print(key, round(e, 6), round(ew, 6), res["seconds"], "s", flush=True)
     return res
+
+
+def water_props(path, backup_dir):
+    """Recompute the IAO charges and the potential surface of an existing record whose geometry was optimized in water
+    from the water (IEF-PCM) density at that geometry (earlier runs used the gas-phase density). The record keeps its
+    gas-phase values as iao_charges_gas and esp_min/max_gas; the original file is copied to backup_dir first."""
+    import shutil
+    d = json.load(open(path)); os.makedirs(backup_dir, exist_ok=True)
+    bk = os.path.join(backup_dir, os.path.basename(path))
+    if not os.path.exists(bk): shutil.copy(path, bk)
+    if "from the water (IEF-PCM) density" in d["method"]: print("done already", path); return d
+    t0 = time.time(); sym = [a["el"] for a in d["atoms"]]; xyz = np.array([a["xyz"] for a in d["atoms"]])
+    mol = gto.M(atom=list(zip(sym, xyz)), basis=SP_BASIS, charge=d["charge"], unit="Ang", verbose=0)
+    mw = water(rks(mol)); ew = mw.kernel(); assert mw.converged, path
+    dm = mw.make_rdm1()
+    d["iao_charges_gas"] = d["iao_charges"]; d["iao_charges"] = [round(float(v), 3) for v in iao_charges(mol, mw)]
+    if "esp" in d:
+        lo_, hi_ = xyz.min(0) - PAD, xyz.max(0) + PAD
+        n = [int(np.ceil((hi_[i] - lo_[i]) / STEP)) + 1 for i in range(3)]
+        ax = [lo_[i] + STEP * np.arange(n[i]) for i in range(3)]
+        G = np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3) / BOHR
+        rho = np.zeros(len(G))
+        for i0 in range(0, len(G), 30000):
+            ao = mol.eval_gto("GTOval", G[i0:i0 + 30000])
+            rho[i0:i0 + 30000] = np.einsum("gi,ij,gj->g", ao, dm, ao, optimize=True)
+        v, f, _n, _ = measure.marching_cubes(rho.reshape(n), level=ISO, spacing=(STEP,) * 3)
+        v = v + lo_; esp = esp_at(mol, dm, v / BOHR)
+        d["esp_min_gas"], d["esp_max_gas"] = d["esp_min_au"], d["esp_max_au"]
+        d.update({"verts": b64(v.astype(np.float32)), "faces": b64(f.astype(np.uint32)), "esp": b64(esp.astype(np.float32)),
+                  "esp_min_au": float(esp.min()), "esp_max_au": float(esp.max())})
+    d["energy_water_check_hartree"] = float(ew)
+    d["method"] += "; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)"
+    d["seconds_water_props"] = round(time.time() - t0)
+    json.dump(d, open(path, "w")); print(os.path.basename(path), d["seconds_water_props"], "s", flush=True)
+    return d

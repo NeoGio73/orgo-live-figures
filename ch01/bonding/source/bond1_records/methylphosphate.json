@@ -2,7 +2,7 @@
 "key": "methylphosphate",
 "smiles": "COP(=O)([O-])[O-]",
 "charge": -2,
-"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water",
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
 "energy_hartree": -682.200489261274,
 "energy_water_hartree": -682.5616702808975,
 "atoms": [
@@ -122,6 +122,20 @@
 ]
 ],
 "iao_charges": [
+-0.186,
+-0.698,
+1.911,
+-1.131,
+-1.129,
+-1.129,
+0.114,
+0.134,
+0.114
+],
+"esp_min_au": -0.4238133098940047,
+"esp_max_au": -0.17558863820580584,
+"seconds": 271,
+"iao_charges_gas": [
 -0.171,
 -0.673,
 1.92,
@@ -132,7 +146,8 @@
 0.07,
 0.098
 ],
-"esp_min_au": -0.4054962163846536,
-"esp_max_au": -0.2052469518674096,
-"seconds": 271
+"esp_min_gas": -0.4054962163846536,
+"esp_max_gas": -0.2052469518674096,
+"energy_water_check_hartree": -682.5616703421268,
+"seconds_water_props": 21
 }
