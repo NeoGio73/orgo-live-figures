@@ -9,7 +9,7 @@
   {"id": "p1", "short": "Inductive effects", "title": "Substituent effects on acidity",
    "text": {
     "book": "<p>Carboxylic acids differ widely in acidity: trifluoroacetic acid (<i>K</i><sub>a</sub> = 0.59) is 33,000 times as strong as acetic acid (<i>K</i><sub>a</sub> = 1.75 × 10<sup>−5</sup>). Because dissociation is an equilibrium, anything that stabilizes the carboxylate anion relative to the acid increases acidity. Three electron-withdrawing fluorines delocalize the negative charge of trifluoroacetate and stabilize it; glycolic acid (HOCH<sub>2</sub>CO<sub>2</sub>H, p<i>K</i><sub>a</sub> 3.83) is stronger than acetic acid for the same reason, the electron-withdrawing effect of its electronegative oxygen.</p><p>Inductive effects operate through σ bonds and depend on distance, so they fade as the substituent moves away from the carboxyl group: 2-chlorobutanoic acid has p<i>K</i><sub>a</sub> 2.86, 3-chlorobutanoic acid 4.05, and 4-chlorobutanoic acid 4.52, similar to butanoic acid itself.</p>",
-    "plain": "<p><b>Rule:</b> whatever stabilizes the carboxylate makes the acid stronger.</p><p><b>Electron-withdrawing groups</b> (F, Cl, O) near the CO₂H pull charge away from the anion and lower the pKa: CF₃CO₂H is 33,000× stronger than acetic acid.</p><p><b>Distance matters:</b> Cl at C2 (pKa 2.86) ≫ C3 (4.05) &gt; C4 (4.52).</p>"},
+    "plain": "<p><b>Rule:</b> whatever stabilizes the carboxylate makes the acid stronger.</p><p><b>Electron-withdrawing groups</b> (F, Cl, O) near the CO₂H pull charge away from the anion and lower the pKa: CF₃CO₂H is 33,000× stronger than acetic acid.</p><p><b>Distance matters:</b> the effect fades with distance: Cl at C2 gives pKa 2.86, at C3 4.05, at C4 4.52.</p>"},
    "examples": {
     "sports": "Inductive effects are like a team's influence on a player: strongest next to them, faded by the far end of the field.",
     "music": "A substituent's pull dies away with distance, like a note decaying across a hall.",
@@ -17,7 +17,7 @@
     "gaming": "Three fluorines stack a big debuff on the anion's charge: pKa from 4.76 down to 0.23.",
     "health": "Trifluoroacetic acid is strong enough to be used routinely to remove protecting groups in peptide synthesis.",
     "racing": "Each carbon between the chlorine and the CO₂H costs it influence: like losing time per lap."},
-   "visual": [{"type": "bars", "id": "chloro"}, {"type": "figure", "view": "scale", "caption": "Computed (B3LYP/6-31+G* at B3LYP/6-31G* geometries, water as a continuous medium): the energy to remove H⁺ from each acid of Tables 20.3 and 20.4, plotted against the measured pKa."}],
+   "visual": [{"type": "bars", "id": "chloro"}, {"type": "figure", "view": "scale", "caption": "Computed (B3LYP/6-31+G* at B3LYP/6-31G* geometries, water as a continuous medium): the energy to remove H⁺ from most of the acids of Tables 20.3 and 20.4, plotted against the measured pKa."}],
    "check": {"q": "Which is the strongest acid?", "options": [{"t": "2-chlorobutanoic acid", "ok": true, "fb": "Right. pKa 2.86: the chlorine is closest."}, {"t": "3-chlorobutanoic acid", "ok": false, "fb": "Not quite. pKa 4.05."}, {"t": "4-chlorobutanoic acid", "ok": false, "fb": "Not quite. pKa 4.52, close to butanoic acid."}]}},
   {"id": "p2", "short": "Benzoic acids", "title": "Substituted benzoic acids, and predicting ring reactivity",
    "text": {

@@ -168,17 +168,20 @@ if os.path.exists(os.path.join(IN, "cyclohexane_ts.json")):
     ring = [i for i, e in enumerate(els) if e == "C"]
     tors = []
     for f in frames:
-        X = np.array(f); tors.append(f"{dihed(X[ring[0]], X[ring[1]], X[ring[2]], X[ring[3]]):.0f}°")
+        X = np.array(f); tors.append(f"{dihed(X[ring[0]], X[ring[1]], X[ring[2]], X[ring[3]]):.0f}°".replace("-", "−"))
     cen = [0, 0, 0]
     tb = Erel[-1]
+    _rs = os.path.join(ROOT, "ch13", "ring-flip", "source", "records", "summary.json")
+    tbz = json.load(open(_rs))["twistboat_E_zpe"] if os.path.exists(_rs) else None
     gbar = (d["G_tz"] - ch["G_tz"]) * HART
     rate = 1.380649e-23 * 298.15 / 6.62607e-34 * math.exp(-gbar * 1000 / (8.314 * 298.15))
     sup = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
-    sci_rate = "10" + str(round(math.log10(rate))).translate(sup)
+    _e = math.floor(math.log10(rate)); _m = round(rate / 10 ** _e)
+    sci_rate = (f"{_m} × " if _m > 1 else "") + "10" + str(_e).translate(sup)
     write(os.path.join(ROOT, "ch13", "ring-flip", "path_data.js"), {"id": "ring-flip", "ms": 140,
         "title": "The cyclohexane ring flip, computed", "where": "Live figure for Section 13.2: why cyclohexane shows one ¹H NMR peak at room temperature and two at −90 °C",
-        "caption": "<b>Live figure.</b> The first half of a cyclohexane ring flip, computed: from the chair over the half-chair transition state to the twist-boat. From the twist-boat the ring goes on through the mirror-image path to the other chair, in which every axial hydrogen has become equatorial.",
-        "how": "<p>Geometries at B3LYP/6-31G* in PySCF with the geomeTRIC optimizer. The transition state was found by a transition-state search started from a ring with four adjacent carbons held in one plane, with the analytic Hessian supplied; it has one imaginary frequency. The path is two downhill optimizations started a little to either side of it along that vibration (not a true intrinsic reaction coordinate, so the steps are uneven); each frame's energy is a B3LYP/6-31G* single point. The barrier uses B3LYP/def2-TZVP energies with 6-31G* zero-point and thermal corrections.</p>",
+        "caption": "<b>Live figure.</b> The first half of a cyclohexane ring flip, computed: from the chair over the half-chair transition state to the twist-boat. From the twist-boat the ring goes on to the other chair over a second, equivalent half-chair: the same path run in reverse, in a copy of the ring turned in space. In the new chair every axial hydrogen has become equatorial.",
+        "how": "<p>Geometries at B3LYP/6-31G* in PySCF with the geomeTRIC optimizer. The transition state was found by a transition-state search started from a ring with four adjacent carbons held in one plane, with the analytic Hessian supplied; it has one imaginary frequency. The path is two downhill optimizations started a little to either side of it along that vibration (not a true intrinsic reaction coordinate, so the steps are uneven); each frame's energy is a B3LYP/6-31G* single point. The barrier uses B3LYP/def2-TZVP energies with 6-31G* zero-point and thermal corrections, from frequency calculations on the chair, the transition state and the twist-boat (one imaginary frequency for the transition state, none for the two minima); their records are in source/records.</p>",
         "credit": "An original companion figure for Section 13.2 of " + CREDIT,
         "paths": [{"id": "flip", "tab": "Ring flip", "sub": "chair → twist-boat", "title": "Chair → half-chair → twist-boat",
                    "frames": fmt_frames(els, frames), "energies": [round(x, 1) for x in Erel], "start": 0, "center": cen, "view": 11,
@@ -186,6 +189,6 @@ if os.path.exists(os.path.join(IN, "cyclohexane_ts.json")):
                    "watch": {"type": "value", "values": tors, "label": "Ring torsion C1–C2–C3–C4", "sub": "about ±55° in a chair"},
                    "stages": [{"from": 0, "to": 0, "text": "The chair: every C–C bond staggered, no strain."},
                               {"from": 1, "to": its - 1, "text": "One end of the ring folds upward; the C–C bonds start to eclipse."},
-                              {"from": its, "to": its, "text": "The half-chair transition state: four carbons in one plane, several bonds eclipsed. This is the top of the barrier."},
-                              {"from": its + 1, "to": len(frames) - 1, "text": f"Downhill to the twist-boat, a shallow minimum {tb:.0f} kJ/mol above the chair. From here the ring continues to the other chair."}],
-                   "text": f"Computed barrier: <b>{ebar:.0f} kJ/mol</b> (energy with zero-point energy; enthalpy {hbar:.0f} kJ/mol at 25 °C), against the textbook's 45 kJ/mol. With the computed free energy of activation, {gbar:.0f} kJ/mol, the Eyring equation gives about {sci_rate} flips per second at 25 °C: far too fast for NMR to tell axial from equatorial hydrogens, so the spectrum shows one averaged peak; at −90 °C the flip slows enough to see two. Imaginary frequency of the transition state: {abs(d['imaginary'][0]):.0f}i cm⁻¹."}]})
+                              {"from": its, "to": its, "text": "The half-chair transition state: four carbons nearly in one plane, several bonds eclipsed. This is the top of the barrier."},
+                              {"from": its + 1, "to": len(frames) - 1, "text": f"Downhill to the twist-boat, a shallow minimum {tb:.0f} kJ/mol above the chair on the plotted curve" + (f" ({tbz:.0f} kJ/mol at def2-TZVP with zero-point energy)" if tbz is not None else "") + f". From here the ring continues to the other chair."}],
+                   "text": f"Computed barrier: <b>{ebar:.0f} kJ/mol</b> (B3LYP/def2-TZVP energy with zero-point energy; enthalpy {hbar:.0f} kJ/mol at 25 °C), against the textbook's 45 kJ/mol. The plotted curve and its {max(Erel):.0f} kJ/mol peak are B3LYP/6-31G* electronic energies. With the computed free energy of activation, {gbar:.0f} kJ/mol, the Eyring equation gives about {sci_rate} crossings per second from a chair to the twist-boat at 25 °C: far too fast for NMR to tell axial from equatorial hydrogens, so the spectrum shows one averaged peak; at −90 °C the flip slows enough to see two. Imaginary frequency of the transition state: {abs(d['imaginary'][0]):.0f}i cm⁻¹."}]})

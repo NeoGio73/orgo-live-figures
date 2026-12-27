@@ -47,7 +47,7 @@ P1["hhAcids"] = [["acetic acid", 4.76, "acetic acid", "acetate"], ["formic acid"
 P1["bank"]["acid"] = [
     ["The C–C=O and O=C–O bond angles of a carboxylic acid are about:", ["120°", "109.5°", "180°", "90°"], 0, "The carboxyl carbon is sp²."],
     ["Acetic acid boils at 117.9 °C and ethanol at 78.3 °C because acetic acid:", ["forms hydrogen-bonded dimers", "is heavier only", "is ionic", "has no hydrogen bonds"], 0, "Two hydrogen bonds per dimer."],
-    ["A Ka near 10⁻⁵ means that in a 0.1 M solution about this much is dissociated:", ["0.1%", "100%", "50%", "10%"], 0, "Section 20.2."],
+    ["A Ka near 10⁻⁵ means that in a 0.1 M solution about this much is dissociated:", ["1%", "100%", "50%", "10%"], 0, "x = √(Ka × C) = √(10⁻⁵ × 0.1) = 10⁻³ M, 1% of 0.1 M (the textbook's 0.1% is a slip)."],
     ["Acetic acid is a stronger acid than ethanol by a factor of about:", ["10¹¹", "10", "10³", "10²⁰"], 0, "Ka about 10⁻⁵ against about 10⁻¹⁶."],
     ["In sodium formate both C–O bonds are:", ["127 pm", "120 pm and 134 pm", "134 pm", "110 pm"], 0, "Midway between C=O (120 pm) and C–O (134 pm) of formic acid."],
     ["Why are carboxylic acids much more acidic than alcohols?", ["the carboxylate charge is shared by two oxygens", "carboxylic acids have more hydrogens", "the O–H bond is longer", "alkoxides are aromatic"], 0, "Resonance stabilization of the anion."],
@@ -57,7 +57,7 @@ P1["bank"]["acid"] = [
 
 # ================================================================ page 2: 20.4-20.5
 P2 = {"rx": {}, "plan": {}, "bars": {}, "bank": {}}
-P2["bars"]["chloro"] = {"title": "Inductive effects fade with distance: chlorobutanoic acids", "unit": "", "keyA": "pKa", "keyB": "pKa of butanoic acid, for comparison",
+P2["bars"]["chloro"] = {"title": "Inductive effects fade with distance: chlorobutanoic acids", "unit": "", "keyA": "pKa", "keyB": "",
     "rows": [["2-chlorobutanoic acid", 2.86, "", 0], ["3-chlorobutanoic acid", 4.05, "", 0], ["4-chlorobutanoic acid", 4.52, "", 0]],
     "text": "The electron-withdrawing chlorine stabilizes the carboxylate most when it is closest: pKa 2.86 at C2, 4.05 at C3, and 4.52 at C4, already similar to butanoic acid itself. Inductive effects act through σ bonds and fall off with distance.",
     "note": "pKa values from Section 20.4. The textbook gives no value for butanoic acid, so no comparison bar is drawn."}
@@ -70,7 +70,7 @@ P2["rx"]["prep"] = {"title": "Four ways to a carboxylic acid", "q": "What forms 
     case("a substituted alkylbenzene + KMnO₄", [M("Cc1ccc(cc1)[Nh]", "p-nitrotoluene")], "KMnO₄, H₂O, heat", [M("OC(=O)c1ccc(cc1)[Nh]", "p-nitrobenzoic acid")], "Primary and secondary alkyl side chains are oxidized to –CO₂H; tertiary ones are not affected.", alt=["p-nitrobenzaldehyde"], drill="p-nitrotoluene"),
     case("a primary alcohol + KMnO₄", [M("CCCCCO", "1-pentanol")], "KMnO₄", [M("CCCCC(=O)O", "pentanoic acid")], "Primary alcohols and aldehydes are oxidized to acids (Sections 17.7 and 19.3). Example chosen to show the rule.", alt=["pentanal"], drill="1-pentanol"),
     case("ibuprofen from its chloride", [alkB], "1. NaCN  2. NaOH, H₂O  3. H₃O⁺", [M("CC(C)Cc1ccc(C(C)C(=O)O)cc1", "ibuprofen")], "Cyanide displaces chloride (S<sub>N</sub>2), and hydrolysis turns the nitrile into a carboxylic acid: one carbon longer than the halide. A commercial route to ibuprofen.", alt=["an alcohol"], drill="1-(1-chloroethyl)-4-isobutylbenzene"),
-    case("phenylmagnesium bromide + CO₂", [M("Br[Mg]c1ccccc1", "phenylmagnesium bromide")], "1. CO₂, ether  2. H₃O⁺", [M("OC(=O)c1ccccc1", "benzoic acid")], "Carboxylation: the Grignard reagent adds to a C=O of CO₂, and acid protonates the carboxylate.", alt=["benzaldehyde"]),
+    case("phenylmagnesium bromide + CO₂", [M("Br[Mg]c1ccccc1", "phenylmagnesium bromide")], "1. CO₂, ether  2. H₃O⁺", [M("OC(=O)c1ccccc1", "benzoic acid")], "Carboxylation: the Grignard reagent adds to a C=O of CO₂, and acid protonates the carboxylate.", alt=["benzaldehyde"], drill="phenylmagnesium bromide"),
     case("benzyl bromide, by cyanide", [M("BrCc1ccccc1", "benzyl bromide")], "1. NaCN  2. H₃O⁺, heat", [M("OC(=O)Cc1ccccc1", "phenylacetic acid")], "S<sub>N</sub>2 then nitrile hydrolysis (Worked Example 20.2).", alt=["benzoic acid"]),
     case("benzyl bromide, by Grignard", [M("BrCc1ccccc1", "benzyl bromide")], "1. Mg  2. CO₂  3. H₃O⁺", [M("OC(=O)Cc1ccccc1", "phenylacetic acid")], "Grignard then carboxylation: the other route of Worked Example 20.2.", alt=["toluene"])]}
 P2["plan"]["make"] = {"title": "Alkyl halide to acid: cyanide or Grignard?", "q": "Which route makes", "intro": "Both add one carbon. Cyanide displacement is S<sub>N</sub>2 (primary or some secondary halides only); a Grignard reagent can't be made if the molecule has acidic hydrogens or reactive groups.",
@@ -82,7 +82,7 @@ P2["plan"]["make"] = {"title": "Alkyl halide to acid: cyanide or Grignard?", "q"
         {"label": "tert-butyl bromide → Grignard → acid", "react": [M("CC(C)(C)Br", "2-bromo-2-methylpropane")], "cond": "1. Mg  2. CO₂  3. H₃O⁺", "prods": [M("CC(C)(C)C(=O)O", "2,2-dimethylpropanoic acid")], "ok": True, "why": "Grignard formation doesn't care that the carbon is tertiary."},
         {"label": "tert-butyl bromide → nitrile → acid", "react": [M("CC(C)(C)Br", "2-bromo-2-methylpropane")], "cond": "1. NaCN  2. H₃O⁺", "prods": [M("C=C(C)C", "2-methylpropene")], "ok": False, "why": "A tertiary halide can't undergo S<sub>N</sub>2; cyanide acts as a base and gives the alkene."}]},
     {"label": "5-hydroxypentanoic acid", "mol": M("OCCCCC(=O)O", "5-hydroxypentanoic acid"), "routes": [
-        {"label": "4-bromo-1-butanol → nitrile → acid", "react": [M("OCCCCBr", "4-bromo-1-butanol")], "cond": "1. NaCN  2. H₃O⁺, heat", "prods": [M("OCCCCC(=O)O", "5-hydroxypentanoic acid")], "ok": True, "why": "S<sub>N</sub>2 at a primary carbon; the –OH doesn't interfere."},
+        {"label": "4-bromo-1-butanol → nitrile → acid", "react": [M("OCCCCBr", "4-bromo-1-butanol")], "cond": "1. NaCN  2. H₃O⁺, heat", "prods": [M("OCCCCC(=O)O", "5-hydroxypentanoic acid")], "ok": True, "why": "S<sub>N</sub>2 at a primary carbon; the –OH doesn't destroy the reagent (in practice the ring-closed ether and lactone are side products to watch)."},
         {"label": "4-bromo-1-butanol → Grignard → acid", "react": [M("OCCCCBr", "4-bromo-1-butanol")], "cond": "1. Mg  2. CO₂  3. H₃O⁺", "prods": ["fails"], "ok": False, "why": "The –OH hydrogen is acidic: it would destroy the Grignard reagent as soon as it formed."}]}]}
 P2["bank"]["eff"] = [
     ["Trifluoroacetic acid is stronger than acetic acid by a factor of about:", ["33,000", "3", "300", "3 million"], 0, "Ka 0.59 against 1.75 × 10⁻⁵."],
@@ -97,12 +97,12 @@ P2["bank"]["eff"] = [
 P3 = {"rx": {}, "plan": {}, "steps": {}, "ir": {}, "nmr": {}, "bank": {}}
 PhCN = M("N#Cc1ccccc1", "benzonitrile")
 P3["rx"]["nit"] = {"title": "Making and using nitriles", "q": "What forms from", "note": "Reactions and yields from Section 20.7 and Worked Example 20.3. The nitrile hydrolysis is drawn for benzonitrile; the textbook gives it as a general reaction.", "cases": [
-    case("2-ethylhexanamide + SOCl₂", [M("CCCCC(CC)C(N)=O", "2-ethylhexanamide")], "SOCl₂, benzene, 80 °C", [M("CCCCC(CC)C#N", "2-ethylhexanenitrile"), PLUS, "SO₂ + 2 HCl"], "Dehydration of a primary amide (94%). More general than S<sub>N</sub>2 with cyanide, because steric hindrance doesn't limit it.", alt=["2-ethylhexanoic acid"]),
-    case("benzonitrile + aqueous base, then acid", [PhCN], "1. NaOH, H₂O, heat  2. H₃O⁺", [M("OC(=O)c1ccccc1", "benzoic acid"), PLUS, "NH₃"], "Hydrolysis goes through the amide to the carboxylic acid.", alt=["benzylamine"]),
-    case("benzonitrile + LiAlH₄", [PhCN], "1. LiAlH₄  2. H₂O", [M("NCc1ccccc1", "benzylamine")], "Two hydride additions (an imine anion, then a dianion, both held by aluminum) and protonation give a primary amine.", alt=["benzaldehyde"]),
+    case("2-ethylhexanamide + SOCl₂", [M("CCCCC(CC)C(N)=O", "2-ethylhexanamide")], "SOCl₂, benzene, 80 °C", [M("CCCCC(CC)C#N", "2-ethylhexanenitrile"), PLUS, "SO₂ + 2 HCl"], "Dehydration of a primary amide (94%). More general than S<sub>N</sub>2 with cyanide, because steric hindrance doesn't limit it.", alt=["2-ethylhexanoic acid"], drill="2-ethylhexanamide"),
+    case("benzonitrile + aqueous base, then acid", [PhCN], "1. NaOH, H₂O, heat  2. H₃O⁺", [M("OC(=O)c1ccccc1", "benzoic acid"), PLUS, "NH₃"], "Hydrolysis goes through the amide to the carboxylic acid.", alt=["benzylamine"], drill="benzonitrile"),
+    case("benzonitrile + LiAlH₄", [PhCN], "1. LiAlH₄  2. H₂O", [M("NCc1ccccc1", "benzylamine")], "Two hydride additions (an imine anion, then a dianion, both held by aluminum) and protonation give a primary amine.", alt=["benzaldehyde"], drill="benzonitrile"),
     case("benzonitrile + ethylmagnesium bromide", [PhCN], "1. CH₃CH₂MgBr, ether  2. H₃O⁺", [M("CCC(=O)c1ccccc1", "propiophenone")], "One addition of the carbanion gives an imine anion; hydrolysis (the reverse of imine formation) gives a ketone.", alt=["1-phenyl-1-propanol"]),
-    case("propionitrile + isopropylmagnesium bromide", [M("CCC#N", "propionitrile")], "1. (CH₃)₂CHMgBr  2. H₃O⁺", [M("CCC(=O)C(C)C", "2-methyl-3-pentanone")], "The nitrile carbon becomes the C=O carbon (Worked Example 20.3).", alt=["2-methyl-3-pentanol"]),
-    case("isobutyronitrile + ethylmagnesium bromide", [M("CC(C)C#N", "isobutyronitrile")], "1. CH₃CH₂MgBr  2. H₃O⁺", [M("CCC(=O)C(C)C", "2-methyl-3-pentanone")], "The other way round to the same ketone (Worked Example 20.3).", alt=["3-methyl-2-butanone"])]}
+    case("propionitrile + isopropylmagnesium bromide", [M("CCC#N", "propionitrile")], "1. (CH₃)₂CHMgBr  2. H₃O⁺", [M("CCC(=O)C(C)C", "2-methyl-3-pentanone")], "The nitrile carbon becomes the C=O carbon (Worked Example 20.3).", alt=["2-methyl-3-pentanol"], drill="propionitrile"),
+    case("isobutyronitrile + ethylmagnesium bromide", [M("CC(C)C#N", "isobutyronitrile")], "1. CH₃CH₂MgBr  2. H₃O⁺", [M("CCC(=O)C(C)C", "2-methyl-3-pentanone")], "The other way round to the same ketone (Worked Example 20.3).", alt=["3-methyl-2-butanone"], drill="isobutyronitrile")]}
 P3["steps"]["hyd"] = {"title": "Figure 20.5, step by step: basic hydrolysis of a nitrile", "note": "Drawn for benzonitrile; formal charges circled. The amide's own hydrolysis is covered in Section 21.7.", "steps": []}
 P3["steps"]["hyd"]["steps"] = [
     {"d": [PhCN, "+ OH⁻ →", M("OC(=[N-])c1ccccc1", "imine anion")], "t": "<b>1. Nucleophilic addition.</b> Hydroxide adds to the polar C≡N carbon, much as it adds to a C=O; the nitrogen takes the negative charge."},
@@ -113,7 +113,7 @@ P3["plan"]["ketone"] = {"title": "Plan a ketone from a nitrile", "q": "Which rou
     {"label": "2-methyl-3-pentanone", "mol": M("CCC(=O)C(C)C", "2-methyl-3-pentanone"), "routes": [
         {"label": "propionitrile + isopropylmagnesium bromide", "react": [M("CCC#N", "propionitrile")], "cond": "1. (CH₃)₂CHMgBr  2. H₃O⁺", "prods": [M("CCC(=O)C(C)C", "2-methyl-3-pentanone")], "ok": True, "why": "The ethyl group comes from the nitrile, the isopropyl from the Grignard reagent."},
         {"label": "isobutyronitrile + ethylmagnesium bromide", "react": [M("CC(C)C#N", "isobutyronitrile")], "cond": "1. CH₃CH₂MgBr  2. H₃O⁺", "prods": [M("CCC(=O)C(C)C", "2-methyl-3-pentanone")], "ok": True, "why": "The groups swapped: also works."},
-        {"label": "propanoic acid + isopropylmagnesium bromide", "react": [M("CCC(=O)O", "propanoic acid")], "cond": "1. (CH₃)₂CHMgBr  2. H₃O⁺", "prods": [M("CCC(=O)[O-]", "propanoate"), PLUS, M("CC(C)", "propane")], "ok": False, "why": "The Grignard reagent is a strong base: it just removes the acid's O–H proton."}]}]}
+        {"label": "propanoic acid + isopropylmagnesium bromide", "react": [M("CCC(=O)O", "propanoic acid")], "cond": "(CH₃)₂CHMgBr", "prods": [M("CCC(=O)[O-]", "propanoate"), PLUS, M("CC(C)", "propane")], "ok": False, "why": "The Grignard reagent is a strong base: it just removes the acid's O–H proton."}]}]}
 P3["ir"]["acid"] = {"title": "IR: carboxylic acids and nitriles", "note": "Band positions from Section 20.8, drawn schematically; C–H bands are typical values. Not measured spectra.", "spectra": [
     {"label": "butanoic acid (dimer)", "bands": [[3000, 700, 0.55, "O–H, 2500–3300"], [2960, 40, 0.3, ""], [1710, 40, 0.95, "C=O 1710"], [1280, 40, 0.5, ""], [940, 60, 0.35, ""]],
      "text": "A very broad O–H absorption over 2500–3300 cm⁻¹ and a C=O near 1710 cm⁻¹ for the usual hydrogen-bonded dimer. A free (monomeric) carboxyl absorbs at 1760 cm⁻¹."},
