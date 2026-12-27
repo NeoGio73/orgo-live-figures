@@ -194,23 +194,33 @@ assert Chem.MolToSmiles(Chem.MolFromSmiles(out["pairs"]["butadiene+butenone"]["s
 
 # ---- 2. s-cis / s-trans dihedral scans ----
 def scan(smi, name, key):
+    """MMFF relaxed scan of the C=C-C=C dihedral, 0 to 180 degrees. A single sweep that starts each angle from the last
+    geometry can stay stuck in a strained shape and then snap (the review found an 18 kJ/mol drop between neighbors for
+    the Z,Z diene), so each angle takes the lowest energy of a forward sweep, a backward sweep and 6 fresh embeddings."""
     m = Chem.AddHs(Chem.MolFromSmiles(smi))
     p = AllChem.ETKDGv3(); p.randomSeed = 11
     AllChem.EmbedMolecule(m, p); AllChem.MMFFOptimizeMolecule(m)
     patt = Chem.MolFromSmarts("[CX3]=[CX3]-[CX3]=[CX3]")
     ids = m.GetSubstructMatch(patt)
     props = AllChem.MMFFGetMoleculeProperties(m)
-    rows = []
-    for ang in range(0, 181, 10):
-        conf = m.GetConformer()
-        rdMolTransforms.SetDihedralDeg(conf, *ids, float(ang))
-        ff = AllChem.MMFFGetMoleculeForceField(m, props)
-        ff.MMFFAddTorsionConstraint(*ids, False, float(ang), float(ang), 1e5)
+    angles = list(range(0, 181, 10))
+    def relax(mol, ang):
+        conf = mol.GetConformer(); rdMolTransforms.SetDihedralDeg(conf, *ids, float(ang))
+        ff = AllChem.MMFFGetMoleculeForceField(mol, props); ff.MMFFAddTorsionConstraint(*ids, False, float(ang), float(ang), 1e5)
         ff.Minimize(maxIts=5000)
-        e = ff.CalcEnergy()
-        ff2 = AllChem.MMFFGetMoleculeForceField(m, props); e = ff2.CalcEnergy()
-        X = m.GetConformer().GetPositions()
-        heavy = [a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() == "C"]
+        return AllChem.MMFFGetMoleculeForceField(mol, props).CalcEnergy(), mol.GetConformer().GetPositions().copy()
+    best = {}
+    def keep(ang, e, X):
+        if ang not in best or e < best[ang][0]: best[ang] = (e, X)
+    for order in (angles, angles[::-1]):   # the two sweeps
+        mm = Chem.Mol(m)
+        for ang in order: keep(ang, *relax(mm, ang))
+    for seed in range(6):                    # fresh starting shapes at every angle
+        mm = Chem.Mol(m); q = AllChem.ETKDGv3(); q.randomSeed = 100 + seed; AllChem.EmbedMolecule(mm, q); AllChem.MMFFOptimizeMolecule(mm)
+        for ang in angles: keep(ang, *relax(Chem.Mol(mm), ang))
+    rows = []
+    for ang in angles:
+        e, X = best[ang]
         rows.append({"deg": ang, "kcal": e, "d14": float(np.linalg.norm(X[ids[0]] - X[ids[3]])),
                      "xyz": [[a.GetSymbol()] + [round(float(v), 3) for v in X[a.GetIdx()]] for a in m.GetAtoms()]})
     emin = min(r["kcal"] for r in rows)
@@ -218,7 +228,8 @@ def scan(smi, name, key):
         r["kJ"] = round((r["kcal"] - emin) * 4.184, 2); del r["kcal"]
     bonds = [[b.GetBeginAtomIdx(), b.GetEndAtomIdx(), b.GetBondTypeAsDouble()] for b in m.GetBonds()]
     out["scan"][key] = {"name": name, "ids": list(ids), "bonds": bonds, "rows": rows}
-    print(f"scan {key}: s-cis (0 deg) {rows[0]['kJ']:.1f} kJ/mol, d14 {rows[0]['d14']:.2f} A; s-trans {rows[-1]['kJ']:.1f} kJ/mol, d14 {rows[-1]['d14']:.2f} A")
+    jumps = max(abs(a["kJ"] - b["kJ"]) for a, b in zip(rows, rows[1:]))
+    print(f"scan {key}: s-cis (0 deg) {rows[0]['kJ']:.1f} kJ/mol, d14 {rows[0]['d14']:.2f} A; s-trans {rows[-1]['kJ']:.1f} kJ/mol; top {max(r['kJ'] for r in rows):.1f} kJ/mol at {max(rows, key=lambda r: r['kJ'])['deg']} deg; largest step {jumps:.1f} kJ/mol")
 
 
 scan("C=CC=C", "1,3-butadiene", "butadiene")

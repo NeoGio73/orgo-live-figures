@@ -163,9 +163,10 @@
       s += '<text x="' + X(0) + '" y="' + (Y(0) + 30) + '" text-anchor="middle" class="sub">s-cis</text><text x="' + X(180) + '" y="' + (Y(0) + 30) + '" text-anchor="end" class="sub">s-trans</text>';
       s += '<text class="ttl" x="12" y="' + (Hh / 2 - 20) + '" text-anchor="middle" transform="rotate(-90 12 ' + (Hh / 2 - 20) + ')">kJ/mol</text>';
       plot.innerHTML = '<svg class="ir" viewBox="0 0 ' + W + " " + Hh + '" style="width:300px;max-width:100%" role="img" aria-label="Energy versus dihedral angle">' + s + "</svg>";
+      var rows = S.scan[sel.value].rows, top = rows.reduce(function (x, y) { return y.kJ > x.kJ ? y : x; });
       say.innerHTML = "<b>C1···C4 distance: " + (r.d14 * 100).toFixed(0) + " pm</b> (" + r.d14.toFixed(2) + " Å). Energy above the s-trans form: <b>" + r.kJ.toFixed(1) + " kJ/mol</b>. " +
-        (r.deg <= 40 ? "Near s-cis: the ends of the diene face the same way, close enough to bond to a dienophile together." : r.deg >= 140 ? "Near s-trans: the ends point away from each other and cannot both reach a dienophile." : "In between: the p orbitals of C2 and C3 are twisted out of line, so conjugation is lost; this is the top of the barrier.") +
-        (sel.value === "zz" ? " In (2Z,4Z)-2,4-hexadiene the two inside methyl groups run into each other near s-cis, so the s-cis region is much higher than for 1,3-butadiene." : "");
+        (r.deg <= 40 ? "Near s-cis: the ends of the diene face the same way, close enough to bond to a dienophile together." : r.deg >= 140 ? "Near s-trans: the ends point away from each other and cannot both reach a dienophile." : "In between: the p orbitals of C2 and C3 are twisted out of line, so conjugation is lost. On this curve the top of the barrier is at " + top.deg + "°, " + top.kJ.toFixed(1) + " kJ/mol.") +
+        (sel.value === "zz" ? " In (2Z,4Z)-2,4-hexadiene the two inside methyl groups run into each other near s-cis, so its s-cis form is higher than butadiene's: " + rows[0].kJ.toFixed(1) + " against " + S.scan.butadiene.rows[0].kJ.toFixed(1) + " kJ/mol on these curves." : "");
       note.textContent = "Computed for this page with the MMFF force field (RDKit): the dihedral was held at each value while the rest of the molecule relaxed. Force-field energies are estimates, good for comparing these dienes with each other. The grey curves are the other dienes.";
     }
     sel.addEventListener("change", go); sl.addEventListener("input", go);

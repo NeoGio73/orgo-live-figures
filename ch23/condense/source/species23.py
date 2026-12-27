@@ -17,7 +17,7 @@ SPECIES = {
     # Section 23.6, Figure 23.4: intramolecular aldol, ring size
     "hexd":      ("CC(=O)CCC(C)=O", "2,5-hexanedione", False),
     "mcpone":    ("CC1=CC(=O)CC1", "3-methyl-2-cyclopentenone", False),
-    "cpe":       ("CC(=O)C1C=C1C", "(2-methylcyclopropenyl)ethanone", False),
+    "cpe":       ("CC(=O)C1=C(C)C1", "1-(2-methylcycloprop-1-en-1-yl)ethanone", False),   # the ring C=C conjugated with the C=O (review, Dec 2026)
     "heptd":     ("CC(=O)CCCC(C)=O", "2,6-heptanedione", False),
     "mchone":    ("CC1=CC(=O)CCC1", "3-methyl-2-cyclohexenone", False),
     "cbe":       ("CC(=O)C1=C(C)CC1", "1-(2-methylcyclobutenyl)ethanone", False),
