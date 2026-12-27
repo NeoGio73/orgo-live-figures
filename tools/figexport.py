@@ -22,6 +22,7 @@ def load_dir(d):
     for f in sorted(os.listdir(d)):
         if not f.endswith(".json"): continue
         x = json.load(open(os.path.join(d, f)))
+        if "key" not in x: continue   # side files such as a check's summary
         if "verts" in x:
             x["_v"] = unpack(x["verts"], "<f4").reshape(-1, 3); x["_f"] = unpack(x["faces"], "<u4").reshape(-1, 3); x["_e"] = unpack(x["esp"], "<f4")
         M[x["key"]] = x

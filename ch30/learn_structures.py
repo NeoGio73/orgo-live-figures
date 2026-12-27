@@ -76,7 +76,7 @@ APE, DIENONE, OAP = "C=CCOc1ccccc1", "C=CCC1C=CC=CC1=O", "C=CCc1ccccc1O"
 APE14, OAP14 = "C=C[14CH2]Oc1ccccc1", "[14CH2]=CCc1ccccc1O"
 AVE, PENTENAL, HEXADIENE = "C=CCOC=C", "C=CCCC=O", "C=CCCC=C"
 HDOL, HDO_K, ENOLATE, ENOL, HEXENAL = "C=CC(O)CC=C", "C=CC([O-])CC=C", stereo("[O-][]C=C[]CCC=C", [], ["E"]), stereo("O[]C=C[]CCC=C", [], ["E"]), "O=CCCCC=C"
-CHORISMATE = stereo("[O-]C(=O)C1=C[C{}H](O)[C{}H](OC(=C)C(=O)[O-])C=C1", ["R", "R"])
+CHORISMATE = stereo("[O-]C(=O)C1=C[C{}H](OC(=C)C(=O)[O-])[C{}H](O)C=C1", ["R", "R"])   # the ether carbon is allylic to the C1=C2 bearing the carboxylate, so the [3,3] shift gives prephenate (checked with an RDKit [3,3] transform, Dec 2026)
 PREPHENATE = "[O-]C(=O)C(=O)CC1(C(=O)[O-])C=CC(O)C=C1"
 PHPYR, PHE = "[O-]C(=O)C(=O)Cc1ccccc1", stereo("[NH3+][C{}H](Cc1ccccc1)C(=O)[O-]", ["S"])
 DHC = "CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2C3=CC=C4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C"            # ChEMBL CHEMBL1797131
@@ -133,8 +133,8 @@ P2["steps"]["cyclo"] = {"title": "Cycloadditions (Sections 30.5 and 30.6)", "not
 P2["rx"]["cyclo"] = {"title": "Cycloadditions: what forms?", "q": "What forms from", "note": "Sections 30.5 and 30.6.", "cases": [
     case("butadiene + diethyl maleate", [M(BUTADIENE, "1,3-butadiene"), PLUS, M(MALEATE, "diethyl maleate")], "room temperature", [M(DA_CIS, "cis-diester")], "Suprafacial and stereospecific: cis stays cis.", alt=["trans-diester"]),
     case("butadiene + diethyl fumarate", [M(BUTADIENE, "1,3-butadiene"), PLUS, M(FUMARATE, "diethyl fumarate")], "room temperature", [M(DA_TRANS, "trans-diester")], "Trans stays trans.", alt=["cis-diester"]),
-    case("two alkenes, heat", [M("C=C", "ethylene"), PLUS, M("C=C", "ethylene")], "heat", ["no reaction"], "Thermal [2 + 2] would have to be antarafacial.", alt=["cyclobutane"], drill="ethylene + ethylene"),
-    case("two alkenes, light", [M("C=C", "ethylene"), PLUS, M("C=C", "ethylene")], "hν", [M("C1CCC1", "cyclobutane")], "Photochemical [2 + 2] is suprafacial.", alt=["no reaction"], drill="ethylene + ethylene"),
+    case("two alkenes, heat", [M("C=C", "an alkene"), PLUS, M("C=C", "an alkene")], "heat", ["no reaction"], "Thermal [2 + 2] would have to be antarafacial.", alt=["cyclobutane"], drill="two alkenes (drawn as ethylene)"),
+    case("two alkenes, light", [M("C=C", "an alkene"), PLUS, M("C=C", "an alkene")], "hν", [M("C1CCC1", "cyclobutane")], "Photochemical [2 + 2] is suprafacial. (Ethylene itself barely absorbs usable UV; it stands in for an alkene that does.)", alt=["no reaction"], drill="two alkenes (drawn as ethylene)"),
     case("2-cyclohexenone + 2-methylpropene", [M(ENONE, "2-cyclohexenone"), PLUS, M(ISOBUTENE, "2-methylpropene")], "hν", [M(PHOTO, "7,7-dimethylbicyclo[4.2.0]octan-2-one")], "A fused cyclobutane, 40%.", alt=["a Diels–Alder adduct"])]}
 P2["bank"]["cyclo"] = [
     ["A cycloaddition joins two unsaturated molecules to give:", ["a cyclic product", "two radicals", "an acyclic dimer", "a carbocation"], 0, "Section 30.5."],
@@ -142,7 +142,7 @@ P2["bank"]["cyclo"] = [
     ["Butadiene + diethyl maleate gives the diester:", ["cis only", "trans only", "as a cis/trans mixture", "no product"], 0, "Stereospecific."],
     ["A thermal [2 + 2] cycloaddition of two alkenes:", ["is not observed", "goes easily", "needs a catalyst only", "gives cyclohexene"], 0, "Antarafacial is too strained."],
     ["Suprafacial means bonding on:", ["the same face of each component", "opposite faces of both", "the same face of one and opposite faces of the other", "no face"], 0, "Section 30.5."],
-    ["An antarafacial cycloaddition needs:", ["a twist in one π system", "light", "a metal", "a radical"], 0, "Figure 30.8."],
+    ["An antarafacial cycloaddition needs:", ["a twist in one π system", "light", "a metal", "a radical"], 0, "Figure 30.9."],
     ["Frontier orbital theory pairs the:", ["HOMO of one reactant with the LUMO of the other", "two HOMOs", "two LUMOs", "σ orbitals"], 0, "Section 30.6."],
     ["Thermal reactions with an odd number of electron pairs are:", ["suprafacial", "antarafacial", "conrotatory", "forbidden"], 0, "Table 30.2."],
     ["Light lets two alkenes react because the excited-state HOMO is:", ["ψ₂*", "ψ₁", "σ*", "the LUMO of the other"], 0, "Section 30.6."],
@@ -161,14 +161,14 @@ P3["steps"]["claisen"] = {"title": "Claisen and Cope rearrangements (Figures 30.
     {"d": [M(HDOL, "1,5-hexadien-3-ol"), "KH →", M(HDO_K, "alkoxide"), "Cope →", M(ENOLATE, "enolate"), "H₃O⁺ →", M(ENOL, "enol"), "→", M(HEXENAL, "5-hexenal")], "t": "<b>5. Oxy-Cope.</b> The alkoxide speeds the rearrangement; protonation gives an enol, which tautomerizes to the aldehyde."}]}
 P3["steps"]["bio"] = {"title": "Pericyclic reactions in living things", "note": "Chorismate (3R,4R) and L-phenylalanine checked with RDKit; prephenate drawn without its ring stereochemistry. Vitamin D structures from ChEMBL; previtamin D₃'s 6Z bond and its centers checked against cholecalciferol.", "steps": [
     {"d": [M(CHORISMATE, "chorismate"), "Claisen →", M(PREPHENATE, "prephenate"), "− CO₂, − H₂O →", M(PHPYR, "phenylpyruvate"), "reductive amination →", M(PHE, "phenylalanine")], "t": "<b>1. Phenylalanine in bacteria (Figure 30.16).</b> The key step is a Claisen rearrangement of chorismate's allyl vinyl ether unit; reductive amination is the reverse of transamination (Section 29.9)."},
-    {"d": [M(DHC, "7-dehydrocholesterol"), "UVB, 295–300 nm →", M(PRE, "previtamin D₃"), "[1,7] H, heat →", M(D3, "cholecalciferol (vitamin D₃)")], "t": "<b>2. Vitamin D (Chemistry Matters).</b> Light opens ring B of a cyclohexadiene, an electrocyclic reaction, to a hexatriene; a thermal [1,7] H shift then gives the vitamin in the skin."},
-    {"d": [M(ERGOSTEROL, "ergosterol"), "UVB, then [1,7] H →", M(D2, "ergocalciferol (vitamin D₂)")], "t": "<b>3.</b> The same two steps from ergosterol, found in some vegetables, give vitamin D₂. The liver and kidney later add two –OH groups to make the active forms."}]}
+    {"d": [M(DHC, "7-dehydrocholesterol"), "UVB, 295–300 nm →", M(PRE, "previtamin D₃"), "[1,7] H, heat →", M(D3, "cholecalciferol (vitamin D₃)")], "t": "<b>2. Vitamin D (Chemistry Matters).</b> Light opens ring B, a cyclohexadiene, to a hexatriene (an electrocyclic ring-opening); a thermal [1,7] H shift then gives the vitamin in the skin."},
+    {"d": [M(ERGOSTEROL, "ergosterol"), "UVB, then [1,7] H →", M(D2, "ergocalciferol (vitamin D₂)")], "t": "<b>3.</b> The same two steps from ergosterol, a sterol of fungi such as mushrooms, give vitamin D₂ (ergocalciferol, which the textbook says comes from some vegetables). The liver and kidney later add two –OH groups to make the active forms."}]}
 P3["rx"]["sig"] = {"title": "Sigmatropic rearrangements: what forms?", "q": "What forms from", "note": "Sections 30.7 and 30.8.", "cases": [
     case("allyl phenyl ether, heat", [M(APE, "allyl phenyl ether")], "heat (Claisen)", [M(OAP, "o-allylphenol")], "Through 6-allyl-2,4-cyclohexadienone.", alt=["p-allylphenol"]),
     case("allyl vinyl ether, heat", [M(AVE, "allyl vinyl ether")], "heat (Claisen)", [M(PENTENAL, "4-pentenal")], "A γ,δ-unsaturated aldehyde.", alt=["2-pentenal"]),
     case("1,5-hexadien-3-ol, KH then H₃O⁺", [M(HDOL, "1,5-hexadien-3-ol")], "KH; then H₃O⁺ (oxy-Cope)", [M(HEXENAL, "5-hexenal")], "Cope of the alkoxide, then enol → aldehyde.", alt=["1,5-hexadien-3-one"]),
     case("5-methyl-1,3-cyclopentadiene, room temperature", [M(MECP5, "5-methyl-1,3-cyclopentadiene")], "25 °C", [M(MECP1, "1-methyl-1,3-cyclopentadiene"), PLUS, M(MECP2, "2-methyl-1,3-cyclopentadiene")], "Suprafacial [1,5] H shifts.", alt=["methylenecyclopentane"]),
-    case("chorismate (enzyme)", [M(CHORISMATE, "chorismate")], "chorismate mutase", [M(PREPHENATE, "prephenate")], "A biological Claisen rearrangement.", alt=["phenylalanine directly"]),
+    case("chorismate (enzyme)", [M(CHORISMATE, "chorismate")], "chorismate mutase", [M(PREPHENATE, "prephenate")], "A biological Claisen rearrangement.", alt=["phenylalanine directly"], drill="chorismate"),
     case("7-dehydrocholesterol in sunlit skin", [M(DHC, "7-dehydrocholesterol")], "UVB, then warmth", [M(D3, "cholecalciferol")], "Electrocyclic opening, then [1,7] H shift.", alt=["cholesterol"])]}
 P3["bank"]["sig"] = [
     ["In a sigmatropic rearrangement, a σ-bonded group:", ["migrates across a π system", "adds to an alkene", "is eliminated", "is oxidized"], 0, "Section 30.7."],

@@ -28,8 +28,9 @@ for k, x_el in (("thio", "S"), ("thio_en", "S"), ("ester", "O"), ("ester_en", "O
     mf2 = solvent.PCM(mf2); mf2.with_solvent.method = "IEF-PCM"; mf2.with_solvent.eps = 78.3553
     e = mf2.kernel()
     X = m2.atom_coords(unit="Ang"); c, s = acyl_x(d, x_el)
-    res[k] = {"energy_water_hartree": float(e), "C_X_A": float(np.linalg.norm(X[c] - X[s])),
-              "C_X_b3lyp_A": float(np.linalg.norm(np.array(d["atoms"][c]["xyz"]) - np.array(d["atoms"][s]["xyz"])))}
+    res[k] = {"energy_water_hartree": float(e)}
+    if x_el == "S":   # the C(acyl)–S distance (for the esters this finder would pick a C–O bond, so they get energies only)
+        res[k].update({"C_X_A": float(np.linalg.norm(X[c] - X[s])), "C_X_b3lyp_A": float(np.linalg.norm(np.array(d["atoms"][c]["xyz"]) - np.array(d["atoms"][s]["xyz"])))})
     print(k, res[k], flush=True)
 dd = ((res["thio_en"]["energy_water_hartree"] - res["thio"]["energy_water_hartree"]) - (res["ester_en"]["energy_water_hartree"] - res["ester"]["energy_water_hartree"])) * HART
 res["thio_minus_ester_kJ"] = dd; res["method"] = "M06-2X/6-31+G* (density fitting), geometry optimized in water (IEF-PCM, eps 78.3553), from the B3LYP/6-31G* structures"

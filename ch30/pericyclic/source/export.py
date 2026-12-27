@@ -54,7 +54,7 @@ for key, fig, tab in (("butadiene", "Figure 30.2", "1,3-butadiene"), ("hexatrien
                "Light promotes an electron from ψ₂ to ψ₃*, which becomes the HOMO of the excited state, and its end lobes on the same face match: disrotatory, the photochemical reaction (Table 30.1).")
         rows = [[L[k], ev(E[k]), "filled" if k < nocc else "empty", str(k)] for k in range(n)]
     else:
-        txt = ("Figure 30.3, computed: the six π molecular orbitals of (E)-1,3,5-hexatriene (B3LYP/6-31G*), from ψ₁ (no nodes) to ψ₆* (five). In the ground state the three bonding orbitals are filled. "
+        txt = ("Figure 30.3, computed: the six π molecular orbitals of (E)-1,3,5-hexatriene (B3LYP/6-31G*; only the (Z) isomer can actually close to a ring, but its end lobes have the same phases), from ψ₁ (no nodes) to ψ₆* (five). In the ground state the three bonding orbitals are filled. "
                "Now the HOMO, ψ₃, has matching end lobes on the same face, the reverse of butadiene's: thermal ring closure of a triene is disrotatory. "
                "In the excited state ψ₄* is the HOMO, with opposite end lobes: photochemical closure is conrotatory. Three electron pairs against two: odd and even give opposite rules.")
         rows = [[L[k], ev(E[k]), "filled" if k < nocc else "empty", str(k)] for k in range(n)]
@@ -86,20 +86,21 @@ if all(k in T for k in ["cb_conrot", "dmcb_conrot", "cope_chair", "cope_boat", "
         X = np.array([a["xyz"] for a in T[k]["atoms"]]); return float(np.linalg.norm(X[i] - X[j])) * 100
     B = {ts: {"dH": Hh(ts) - Hh(r), "dG": Gg(ts) - Gg(r), "rH": Hh(p) - Hh(r), "rG": Gg(p) - Gg(r), "imag": T[ts]["imag_cm"][0]} for ts, r, p, _ in REACT}
     sc, scn = shared_scale(T, ["cyclobutene", "cb_conrot", "butadiene"])
-    SHAPE = {"neg": scn["neg"], "pos": scn["pos"], "note": "These views are about shape, so they open with the map hidden; switch it on to see the charge distribution (one shared color scale per view)."}
+    def SHAPEof(s_): return {"neg": s_["neg"], "pos": s_["pos"], "note": "These views are about shape, so they open with the map hidden; switch it on to see the charge distribution (one shared color scale per view)."}
+    SHAPE = SHAPEof(scn)
     def tsrow(lab, ts):
-        b = B[ts]; return [lab, m(b["dH"]), m(b["dG"]), m(b["rH"]), f"{b['imag']:.0f}i"]
-    HEAD = ["Reaction", "ΔH‡, kJ/mol", "ΔG‡, kJ/mol", "ΔH (overall), kJ/mol", "Imaginary frequency of the transition state"]
+        b = B[ts]; return [lab, m(b["dH"]), m(b["dG"]), m(b["rH"]), f"{b['imag']:.0f}i cm⁻¹"]
+    HEAD = ["Reaction", "ΔH‡, kJ/mol", "ΔG‡, kJ/mol", "ΔH (overall), kJ/mol", "Imaginary frequency of the transition state, cm⁻¹"]
     CAP = ("Gas phase, 298.15 K, 1 atm. Geometries and frequencies at B3LYP-D3(BJ)/6-31G* (ORCA 6.1.1: Opt or OptTS, then analytic Freq; each transition state has exactly one imaginary frequency, "
-           "and an IRC from it reaches the reactant and product); energies at B3LYP-D3(BJ)/def2-TZVP with the 6-31G* thermal corrections.")
+           "and an IRC from it connects the reactant and product, though some IRC runs stopped at their 80-step limit short of the minimum); energies at B3LYP-D3(BJ)/def2-TZVP with the 6-31G* thermal corrections (ΔG‡ with ORCA's quasi-RRHO entropy; RIJCOSX throughout).")
     # 30.3: cyclobutene opening
     b = B["cb_conrot"]; d = dist("cb_conrot", 2, 3)
     Xc = np.array([a["xyz"] for a in T["cyclobutene"]["atoms"]]); d0 = max(r for i, j, r in T["cyclobutene"]["bonds"] if T["cyclobutene"]["atoms"][i]["el"] == T["cyclobutene"]["atoms"][j]["el"] == "C") * 100
     txt = ("Section 30.3, computed: cyclobutene opening to 1,3-butadiene, with the transition state between them. Turn the middle structure and look at the two CH₂ ends: "
-           "both have twisted the same way, like two gears turning together. That is conrotatory motion, the path the HOMO of butadiene (ψ₂ in Figure 30.2) allows for the thermal reaction. "
+           "both have twisted the same way, like two wheels on one axle. That is conrotatory motion, the path the HOMO of butadiene (ψ₂ in Figure 30.2) allows for the thermal reaction. "
            f"In the transition state the breaking C–C bond is stretched to {d:.0f} pm (from {d0:.0f} pm in cyclobutene), and its one imaginary vibration, {b['imag']:.0f}i cm⁻¹, is that twisting, ring-opening motion. "
-           f"The barrier comes out at {m(b['dH'])} kJ/mol in enthalpy; the measured activation energy is 136 kJ/mol (32.5 kcal/mol), close to it. "
-           f"The opening releases {m(-b['rH'])} kJ/mol (to s-trans-butadiene), because it relieves the strain of the four-membered ring. "
+           f"The barrier comes out at {m(b['dH'])} kJ/mol in enthalpy; the measured activation energy is 136 kJ/mol (32.5 kcal/mol), which corresponds to an activation enthalpy of about 134 kJ/mol (Ea − RT), close to it. "
+           f"The opening releases {m(-b['rH'])} kJ/mol (to s-trans-butadiene), because it relieves the strain of the four-membered ring (this method overstates it: gas-phase heats of formation give roughly 47 kJ/mol). "
            "That is why the book says the diene-to-cyclobutene closure is seen only in reverse: the equilibrium lies far on the diene side, so heating a cyclobutene opens it, and heating butadiene does not close it.")
     views.append({"id": "conrot", "kind": "3d", "tab": "Section 30.3", "sub": "cyclobutene opening", "mols": ["cyclobutene", "cb_conrot", "butadiene"], "colors": sc, "scale": SHAPE, "mapOff": True,
                   "title": "Cyclobutene opens conrotatory", "text": txt,
@@ -107,27 +108,27 @@ if all(k in T for k in ["cb_conrot", "dmcb_conrot", "cope_chair", "cope_boat", "
     mols["conrot"] = {"cyclobutene": mol_entry(T["cyclobutene"], "cyclobutene"), "cb_conrot": mol_entry(T["cb_conrot"], "transition state (conrotatory)"), "butadiene": mol_entry(T["butadiene"], "1,3-butadiene (s-trans)")}
     # 30.3: cis-3,4-dimethylcyclobutene
     b = B["dmcb_conrot"]; d = dist("dmcb_conrot", 1, 4)
-    sc2, _ = shared_scale(T, ["dmcb", "dmcb_conrot", "ez_hexadiene"])
+    sc2, sc2n = shared_scale(T, ["dmcb", "dmcb_conrot", "ez_hexadiene"])
     txt = ("Section 30.3, computed: the book's test case, cis-3,4-dimethylcyclobutene. Both methyls start on the same face of the ring. "
            "In the conrotatory transition state the two ring carbons turn the same way, so one methyl swings outward, away from the ring, and the other swings inward, toward the other end. "
            "Followed downhill (an IRC calculation from the transition state), the path ends at (2E,4Z)-2,4-hexadiene: the outward methyl becomes E, the inward one Z, just as the book's figure of the thermal ring openings shows. "
            "A disrotatory opening would have turned both methyls outward and given (2E,4E); that path is not followed when the reaction is run by heating. "
            f"The breaking bond is {d:.0f} pm long in the transition state, and the barrier is {m(b['dH'])} kJ/mol, about the same as for cyclobutene itself; the opening releases {m(-b['rH'])} kJ/mol.")
-    views.append({"id": "dmcb", "kind": "3d", "tab": "Section 30.3", "sub": "cis-3,4-dimethylcyclobutene", "mols": ["dmcb", "dmcb_conrot", "ez_hexadiene"], "colors": sc2, "scale": SHAPE, "mapOff": True,
+    views.append({"id": "dmcb", "kind": "3d", "tab": "Section 30.3", "sub": "cis-3,4-dimethylcyclobutene", "mols": ["dmcb", "dmcb_conrot", "ez_hexadiene"], "colors": sc2, "scale": SHAPEof(sc2n), "mapOff": True,
                   "title": "One methyl out, one in: (2E,4Z)", "text": txt,
                   "table": {"caption": CAP, "head": HEAD, "rows": [tsrow("cis-3,4-dimethylcyclobutene → (2E,4Z)-2,4-hexadiene", "dmcb_conrot")]}})
     mols["dmcb"] = {"dmcb": mol_entry(T["dmcb"], "cis-3,4-dimethylcyclobutene"), "dmcb_conrot": mol_entry(T["dmcb_conrot"], "transition state (conrotatory)"), "ez_hexadiene": mol_entry(T["ez_hexadiene"], "(2E,4Z)-2,4-hexadiene")}
     # 30.8: Cope
     bc, bb = B["cope_chair"], B["cope_boat"]
-    sc3, _ = shared_scale(T, ["hexadiene", "cope_chair", "cope_boat"])
+    sc3, sc3n = shared_scale(T, ["hexadiene", "cope_chair", "cope_boat"])
     txt = ("Section 30.8, computed: the Cope rearrangement of 1,5-hexadiene into itself, through the six-membered cyclic transition state the book describes. "
            "It can go two ways. In the chair transition state the six carbons sit like a cyclohexane chair; in the boat, like a cyclohexane boat. "
            f"In both, one C–C σ bond is breaking while a new one forms at the other end, each {dist('cope_chair', 2, 10):.0f} pm long in the chair ({dist('cope_boat', 2, 10):.0f} pm in the boat): "
            "the two bonds change at the same time, a single concerted step. "
-           f"The chair lies lower: its barrier is {m(bc['dH'])} kJ/mol against {m(bb['dH'])} kJ/mol for the boat, {m(bb['dH'] - bc['dH'])} kJ/mol apart, for the same reason a cyclohexane chair beats a boat (Chapter 4): fewer eclipsed, crowded hydrogens. "
+           f"The chair lies lower: its barrier is {m(bc['dH'])} kJ/mol against {m(bb['dH'])} kJ/mol for the boat, {int(m(bb['dH'])) - int(m(bc['dH']))} kJ/mol apart. Fewer eclipsed, crowded hydrogens, as in a cyclohexane chair (Chapter 4), are part of the usual explanation; an orbital interaction between the two allyl halves in the boat is another, and the calculation doesn't separate them. "
            "Measured values are 140 kJ/mol for the chair and 187 kJ/mol for the boat (33.5 and 44.7 kcal/mol). This method gets the order right and the chair close, but places the boat too low. "
            "The overall reaction energy is zero, since the product is the same molecule.")
-    views.append({"id": "cope", "kind": "3d", "tab": "Section 30.8", "sub": "Cope: chair and boat", "mols": ["hexadiene", "cope_chair", "cope_boat"], "colors": sc3, "scale": SHAPE, "mapOff": True,
+    views.append({"id": "cope", "kind": "3d", "tab": "Section 30.8", "sub": "Cope: chair and boat", "mols": ["hexadiene", "cope_chair", "cope_boat"], "colors": sc3, "scale": SHAPEof(sc3n), "mapOff": True,
                   "title": "The Cope rearrangement: chair or boat?", "text": txt,
                   "table": {"caption": CAP + " Measured ΔH‡: 33.5 ± 0.5 kcal/mol (chair) and 44.7 ± 2.0 kcal/mol (boat; M. J. Goldstein and M. S. Benzon, J. Am. Chem. Soc. 1972, 94, 7147), as compiled in PubMed Central article PMC2837782.",
                             "head": HEAD, "rows": [tsrow("1,5-hexadiene, chair transition state", "cope_chair"), tsrow("1,5-hexadiene, boat transition state", "cope_boat")]}})
@@ -142,10 +143,10 @@ if all(k in T for k in ["cb_conrot", "dmcb_conrot", "cope_chair", "cope_boat", "
     txt = ("Section 30.8, computed: the Claisen rearrangement of allyl vinyl ether to 4-pentenal, the simplest case of the reaction the book draws. "
            "The transition state is again a six-membered chair, but this time it is lopsided: "
            f"the C–O bond that is breaking has stretched to {co:.0f} pm, while the C–C bond that is forming is still {cc:.0f} pm long. "
-           "Bond breaking runs ahead of bond making, though both happen in one step. "
-           f"Switch on the map: the allyl part of the transition state carries {sgn(allyl)} of charge and the oxygen end the balance, so the transition state is slightly polar, like an allyl cation beside an enolate. "
-           "That fits the observation that polar solvents speed the reaction up. "
-           f"The barrier is {m(bl['dH'])} kJ/mol, lower than the Cope's, and the reaction releases {m(-bl['rH'])} kJ/mol, because it trades a C=C π bond for a stronger C=O π bond. "
+           "Bond breaking runs ahead of bond making: the two happen simultaneously in the sense the textbook means, one concerted step, but not to the same extent. "
+           f"Switch on the map: the allyl part of the transition state carries {sgn(allyl)} e of charge and the oxygen end the balance, so the transition state is slightly polar, like an allyl cation beside an enolate. "
+           "Polar solvents are known to speed the reaction up (in water mostly by hydrogen bonding to the oxygen), which fits. "
+           f"The barrier is {m(bl['dH'])} kJ/mol, lower than the Cope's (the textbook gives no measured value to compare), and the reaction releases {m(-bl['rH'])} kJ/mol, because it trades a C=C π bond for a stronger C=O π bond. "
            "That is what makes the Claisen rearrangement run one way only.")
     views.append({"id": "claisen", "kind": "3d", "tab": "Section 30.8", "sub": "Claisen", "mols": ["ave", "claisen", "pentenal"], "colors": sc4, "scale": sc4n,
                   "title": "The Claisen rearrangement: a lopsided chair", "text": txt,
@@ -171,7 +172,7 @@ if all(k in T for k in ["cb_conrot", "dmcb_conrot", "cope_chair", "cope_boat", "
            "Each is a single hill with no valley partway, the mark of a concerted pericyclic reaction: no intermediate is formed. "
            "Both cyclobutene openings and the Claisen run downhill overall, ending well below where they started; the two Cope curves end where they started, because the product is the same molecule as the reactant. "
            "The boat Cope curve stands well above the chair one, the chair-versus-boat difference of the Cope view. "
-           "Two cautions when reading heights. The IRC stops at the first valley it reaches, which is often a less stable conformer (a twisted rather than an extended chain), so several curves start and end above zero. "
+           "Two cautions when reading heights. Each IRC was stopped at the first valley it reached or after 80 steps (the Claisen run in both directions and one cyclobutene direction hit that limit, still going downhill), so its ends are partly relaxed geometries of the reactant and product, often less stable conformers, and several curves start and end above zero. "
            f"And the path energies are 6-31G* electronic energies, which put each top {m(min(gaps))} to {m(max(gaps))} kJ/mol above the barriers in the table, worked out with the larger basis set and with thermal energy included.")
     views.append({"id": "paths", "kind": "plot", "tab": "Sections 30.3 and 30.8", "sub": "five reaction paths", "title": "Five pericyclic reactions, start to finish", "text": txt,
                   "variants": [{"label": "Energy along each path", "svg": svg}],
@@ -184,8 +185,8 @@ views.sort(key=lambda v: ORDER.index(v["id"]))
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
 how = ("<p>The π molecular orbitals come from the Chapter 14 live figure's calculation: B3LYP/6-31G* geometries and Kohn–Sham orbitals in PySCF, the π orbitals picked as those at least 95% made of out-of-plane functions, "
        "drawn as isosurfaces at ±0.05 e<sup>1/2</sup>/bohr<sup>3/2</sup>.</p>"
-       "<p>The transition states were computed in ORCA 6.1.1 on the author's computer: B3LYP-D3(BJ)/6-31G* optimizations (OptTS for the transition states, from guesses built in RDKit and xTB) and analytic frequencies, "
-       "an IRC from each transition state to confirm the reactant and product it connects, and B3LYP-D3(BJ)/def2-TZVP single-point energies. Charge maps and charges at those geometries in PySCF (B3LYP/6-31+G*), as in the book's other live figures.</p>")
+       "<p>The transition states were computed in ORCA 6.1.1 on the author's computer: B3LYP-D3(BJ)/6-31G* optimizations with RIJCOSX (OptTS for the transition states, from hand-built guesses refined by constrained GFN2-xTB; minima from RDKit MMFF conformers) and analytic frequencies, with ORCA's quasi-RRHO entropy for ΔG‡, "
+       "an IRC from each transition state to confirm the reactant and product it connects (80 steps at most), and B3LYP-D3(BJ)/def2-TZVP single-point energies. Charge maps and charges at those geometries in PySCF (B3LYP/6-31+G*), as in the book's other live figures.</p>")
 index = {"title": "Pericyclic reactions, computed", "where": "Live figure for Sections 30.1–30.8",
          "caption": "<b>Live figure.</b> The π molecular orbitals of butadiene and hexatriene, whose end lobes decide conrotatory or disrotatory, and the computed transition states of a cyclobutene opening, the Cope rearrangement (chair and boat) and the Claisen rearrangement.",
          "credit": "An original companion figure for Chapter 30 of " + BOOK, "how": how, "views": views}

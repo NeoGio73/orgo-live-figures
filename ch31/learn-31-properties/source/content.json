@@ -45,12 +45,12 @@
     "plain": "<p>Same chemistry as small molecules; the difference is <b>physical properties</b>.</p><p><b>Crystallites:</b> chains packed by van der Waals forces (linear PE). Bulky groups (PMMA) → amorphous.</p><p><b>T<sub>m</sub>:</b> crystallites melt. <b>T<sub>g</sub>:</b> a hard amorphous polymer softens.</p>"
    },
    "examples": {
-    "sports": "The clear “glass” around many hockey rinks is acrylic, amorphous PMMA: hard at room temperature, though it would soften above its Tg.",
+    "sports": "The clear “glass” around many hockey rinks is acrylic, amorphous PMMA: hard at room temperature, though it would soften above its T<sub>g</sub>.",
     "music": "Vinyl records are PVC; warping in a hot car is the polymer softening near its glass transition.",
     "food": "A plastic container that sags in the dishwasher has passed its glass transition temperature.",
     "gaming": "Crystallites are tightly packed squads; amorphous regions are a crowd milling around.",
     "health": "Hard contact lenses were originally PMMA, an amorphous, glassy polymer.",
-    "racing": "Tire rubber grips because its Tg lies far below road temperature; in deep cold, rubber stiffens as it nears its Tg."
+    "racing": "Tire rubber stays elastic because its T<sub>g</sub> lies below road temperature (its grip comes mostly from energy lost as the rubber flexes); in deep cold, rubber stiffens as it nears its T<sub>g</sub>."
    },
    "visual": [
     {
@@ -95,12 +95,7 @@
     "health": "Phthalate plasticizers are why PVC medical tubing is flexible, and why alternatives are advised for infants.",
     "racing": "Tire rubber is vulcanized: a little cross-linking keeps it elastic without letting the chains slide."
    },
-   "visual": [
-    {
-     "type": "names",
-     "id": "codes"
-    }
-   ],
+   "visual": [],
    "check": {
     "q": "Natural rubber is elastic but gutta-percha isn't because:",
     "options": [
@@ -149,6 +144,10 @@
       "props"
      ],
      "title": "Practice: polymer structure and properties"
+    },
+    {
+     "type": "names",
+     "id": "codes"
     }
    ],
    "check": {
@@ -307,7 +306,7 @@
    "say": "Linear polyethylene."
   },
   {
-   "title": "Tm and Tg",
+   "title": "T<sub>m</sub> and T<sub>g</sub>",
    "body": "Crystallites melt; glass {{softens}}.",
    "say": "PMMA is amorphous."
   },
@@ -371,7 +370,7 @@
       "part": "p1"
      },
      {
-      "label": "Tm, Tg",
+      "label": "T<sub>m</sub>, T<sub>g</sub>",
       "part": "p1"
      }
     ]

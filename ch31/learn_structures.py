@@ -111,7 +111,7 @@ P1["names"]["copoly"] = {"title": "Name that copolymer (Table 31.1)", "note": "S
     {"mol": M(VITON, ""), "name": "Viton", "why": "Hexafluoropropene + vinylidene fluoride: gaskets, seals."},
     {"mol": M(NBR, ""), "name": "nitrile rubber", "why": "Acrylonitrile + 1,3-butadiene: adhesives, hoses."},
     {"mol": M(BUTYL, ""), "name": "butyl rubber", "why": "Isobutylene + isoprene: inner tubes."},
-    {"mol": M(ABS, ""), "name": "ABS", "why": "Acrylonitrile + butadiene + styrene: pipes, high-impact uses."}]}
+    {"mol": M(ABS, ""), "name": "ABS", "why": "Acrylonitrile + butadiene + styrene: pipes, high-impact uses. Commercial ABS is mostly styrene–acrylonitrile chains grafted onto polybutadiene, not one random chain."}]}
 P1["rx"]["init"] = {"title": "Which polymerization, which polymer?", "q": "What forms from", "note": "Sections 31.1 and 31.2.", "cases": [
     case("ethylene, radical initiator", [M("C=C", "ethylene")], "benzoyl peroxide, heat", [M(PE, "polyethylene")], "Radical chain growth; works with almost any vinyl monomer.", alt=["polypropylene"]),
     case("2-methylpropene, acid", [M("CC(C)=C", "2-methylpropene")], "BF₃, H₂O, −80 °C", [M(PIB, "polyisobutylene")], "Cationic: two methyls stabilize the tert-butyl-type cation.", alt=["polystyrene"]),
@@ -119,7 +119,7 @@ P1["rx"]["init"] = {"title": "Which polymerization, which polymer?", "q": "What 
     case("acrylonitrile, base", [M("C=CC#N", "acrylonitrile")], "anionic initiator", [M(PAN, "polyacrylonitrile")], "The nitrile stabilizes the carbanion.", alt=["polyisobutylene"]),
     case("methyl methacrylate, base", [M("C=C(C)C(=O)OC", "methyl methacrylate")], "anionic initiator", [M(PMMA, "poly(methyl methacrylate)")], "Plexiglas; the ester stabilizes the anion.", alt=["polyacrylonitrile"]),
     case("methyl α-cyanoacrylate on skin", [M("C=C(C#N)C(=O)OC", "methyl α-cyanoacrylate")], "trace water or base", [M(GLUE, "poly(methyl α-cyanoacrylate)")], "Super glue: two electron-withdrawing groups.", alt=["no reaction"]),
-    case("propylene, Ziegler–Natta", [M("CC=C", "propylene")], "(CH₃CH₂)₃Al + TiCl₄", [M(PP_ISO, "isotactic polypropylene")], "Linear and stereoregular.", alt=["atactic, branched polypropylene"]),
+    case("propylene, Ziegler–Natta", [M("CC=C", "propylene")], "(CH₃CH₂)₃Al + TiCl₄", [M(PP_ISO, "linear, stereoregular polypropylene (drawn isotactic)")], "Linear and stereoregular; depending on the catalyst system, Ziegler–Natta catalysts give isotactic, syndiotactic or atactic forms.", alt=["atactic, branched polypropylene"]),
     case("vinyl chloride + vinylidene chloride", [M("C=CCl", "vinyl chloride"), PLUS, M("C=C(Cl)Cl", "vinylidene chloride")], "1 : 4", [M(SARAN, "Saran")], "A copolymer.", alt=["poly(vinyl chloride)"])]}
 P1["bank"]["chain"] = [
     ["Chain-growth polymers are made from:", ["vinyl monomers, by chain reaction", "diacids and diamines", "amino acids only", "diols and diisocyanates"], 0, "Section 31.1."],
@@ -145,13 +145,13 @@ P2["steps"]["step"] = {"title": "Step-growth polymers (Section 31.4)", "note": "
 ]}
 P2["steps"]["urethane"] = {"title": "Polyurethanes (Section 31.4)", "note": "R = the rest of a molecule; polymers drawn as segments, a wavy bond meaning the chain continues.", "steps": [
     {"d": [M(CARBONATE, "carbonate"), M(URETHANE, "urethane"), M(UREA, "urea")], "t": "<b>1.</b> A urethane is halfway between a carbonate and a urea: one –OR and one –NR₂ on the carbonyl."},
-    {"d": ["HO–(polymer)–OH +", M(TDI, "toluene-2,4-diisocyanate"), "→", M(PU, "a polyurethane")], "t": "<b>2. Polyurethanes.</b> An alcohol adds to the isocyanate's C=N; the diol is usually a short polymer (MW ≈ 1000) with –OH ends. Lightly cross-linked, it's spandex."},
+    {"d": ["HO–(polymer)–OH +", M(TDI, "toluene-2,4-diisocyanate"), "→", M(PU, "a polyurethane")], "t": "<b>2. Polyurethanes.</b> An alcohol adds to the isocyanate's C=N; the diol is usually a short polymer (MW ≈ 1000 amu) with –OH ends. Lightly cross-linked, it's spandex."},
     {"d": [M("[Ra]N=C=O", "an isocyanate"), "H₂O →", M("[Ra]NC(=O)O", "a carbamic acid"), "→", M("[Ra]N", "an amine"), "+ CO₂ (bubbles)"], "t": "<b>3. Foam.</b> A little water makes carbamic acid, which loses CO₂; with a polyalcohol the foam is rigid and highly cross-linked, for insulation and ice chests."}]}
 MET = "[Qm]=C[Ra]"
-P2["steps"]["metathesis"] = {"title": "Olefin metathesis (Figure 31.3)", "note": "Ru = the catalyst's metal, other ligands left off; R, R' = substituents.", "steps": [
+P2["steps"]["metathesis"] = {"title": "Olefin metathesis (Figure 31.3), ROMP, ADMET and RCM", "note": "Ru = the catalyst's metal, other ligands left off; R, R' = substituents. The last three panels follow the ROMP, ADMET and RCM schemes of Sections 31.5 and 31.6.", "steps": [
     {"d": [M("[Ra]C=C[Ra]", "R–CH=CH–R"), PLUS, M("[Rb]C=C[Rb]", "R'–CH=CH–R'"), "catalyst ⇌", M("[Ra]C=C[Rb]", "2 R–CH=CH–R'")], "t": "<b>The idea:</b> two alkenes exchange the substituents on their double bonds (Chauvin, Grubbs and Schrock, Nobel Prize 2005)."},
-    {"d": [M(MET, "catalyst, Ru=CH–R"), PLUS, M("C=C[Rb]", "an alkene"), "⇌", M("[Qm]1C([Ra])C([Rb])C1", "metallacycle")], "t": "<b>1–2.</b> The Ru=C bond and the alkene form a four-membered metallacycle, which opens the other way."},
-    {"d": [M("[Qm]1C([Ra])C([Rb])C1", "metallacycle"), "⇌", M("[Qm]=C", "new catalyst, Ru=CH₂"), PLUS, M("[Ra]C=C[Rb]", "new alkene")], "t": "<b>3–6.</b> The new Ru=C reacts with the next alkene in the same way; ring-forming and ring-opening steps repeat."},
+    {"d": [M(MET, "catalyst, Ru=CH–R"), PLUS, M("C=C[Rb]", "an alkene"), "⇌", M("[Qm]1C([Ra])C([Rb])C1", "metallacycle")], "t": "<b>1.</b> The Ru=C bond and the alkene form a four-membered metallacycle."},
+    {"d": [M("[Qm]1C([Ra])C([Rb])C1", "metallacycle"), "⇌", M("[Qm]=C", "new catalyst, Ru=CH₂"), PLUS, M("[Ra]C=C[Rb]", "new alkene")], "t": "<b>2.</b> The metallacycle opens the other way, giving a new Ru=C and the exchanged alkene. In steps 3–6 the new Ru=C reacts with the next alkene in the same way, ring-forming and ring-opening steps repeating."},
     {"d": [M("C1=CCCC1", "cyclopentene"), "Grubbs catalyst →", M("[Qe]C=CCCCC=CCCC[Qe]", "polypentenamer")], "t": "<b>ROMP.</b> Ring strain drives the ring-opening; the polymer keeps a double bond every five carbons, ready for further reactions."},
     {"d": [M("C=CCCCCCC=C", "1,8-nonadiene"), "catalyst →", M("[Qe]C=CCCCCCC=CCCCCC[Qe]", "the polymer"), "+ ethylene ↑"], "t": "<b>ADMET.</b> Escaping ethylene gas drives the equilibrium; molecular weights up to 80,000 amu."},
     {"d": [M("C=CCN(CC=C)C(=O)OC(C)(C)C", "a diallylamine carbamate"), "Ru(II), 0.05 mol %, neat →", M("C1=CCN(C1)C(=O)OC(C)(C)C", "a 2,5-dihydropyrrole"), "+ ethylene"], "t": "<b>RCM (Section 31.6).</b> Intramolecular metathesis closes rings; Ru(II) catalysts make rings of up to 30 atoms."}]}
@@ -159,10 +159,10 @@ P2["rx"]["step"] = {"title": "Step growth and metathesis: what forms?", "q": "Wh
     case("adipic acid + hexamethylenediamine", [M(ADIPIC, "adipic acid"), PLUS, M(HMDA, "hexamethylenediamine")], "heat", [M(NYLON66, "nylon 66")], "A polyamide, water lost.", alt=["nylon 6"]),
     case("caprolactam", [M(CAPRO, "caprolactam")], "a little water, heat", [M(NYLON6, "nylon 6")], "Ring-opening, one monomer.", alt=["nylon 66"]),
     case("diphenyl carbonate + bisphenol A", [M(DPC, "diphenyl carbonate"), PLUS, M(BPA, "bisphenol A")], "300 °C", [M(LEXAN, "Lexan")], "A polycarbonate; phenol is lost.", alt=["a polyurethane"]),
-    case("a diol + toluene-2,4-diisocyanate", ["HO–(polymer)–OH", PLUS, M(TDI, "toluene-2,4-diisocyanate")], "", [M(PU, "a polyurethane")], "Alcohol + isocyanate → urethane.", alt=["a polycarbonate"], class_answer=True),
+    case("a diol + toluene-2,4-diisocyanate", ["HO–(polymer)–OH", PLUS, M(TDI, "toluene-2,4-diisocyanate")], "mix (no by-product)", [M(PU, "a polyurethane")], "Alcohol + isocyanate → urethane.", alt=["a polycarbonate"], class_answer=True),
     case("cyclopentene, Grubbs catalyst", [M("C1=CCCC1", "cyclopentene")], "Grubbs catalyst (ROMP)", [M("[Qe]C=CCCCC=CCCC[Qe]", "polypentenamer")], "Ring strain drives ring-opening.", alt=["polyethylene"]),
-    case("1,8-nonadiene, metathesis catalyst", [M("C=CCCCCCC=C", "1,8-nonadiene")], "catalyst (ADMET)", [M("[Qe]C=CCCCCCC=CCCCCC[Qe]", "an unsaturated polymer"), "+ ethylene"], "Ethylene escapes.", alt=["cyclooctene"], class_answer=True),
-    case("norbornene, Grubbs catalyst", [M("C1=CC2CCC1C2", "norbornene")], "Grubbs catalyst (ROMP)", [M("[Qe]C=CC1CCC(C=C[Qe])C1", "Norsorex")], "A strained bicyclic alkene opens; used as a sealing material.", alt=["polypentenamer"])]}
+    case("1,8-nonadiene, metathesis catalyst", [M("C=CCCCCCC=C", "1,8-nonadiene")], "catalyst (ADMET)", [M("[Qe]C=CCCCCCC=CCCCCC[Qe]", "the ADMET polymer of 1,8-nonadiene"), "+ ethylene"], "Ethylene escapes; the polymer keeps a C=C every seven carbons.", alt=["cyclooctene"], class_answer=True),
+    case("norbornene, metathesis catalyst", [M("C1=CC2CCC1C2", "norbornene")], "metathesis catalyst (ROMP)", [M("[Qe]C=CC1CCC(C=C[Qe])C1", "Norsorex (polynorbornene)")], "A strained bicyclic alkene opens; used as a sealing material.", alt=["polypentenamer"])]}
 P2["bank"]["step"] = [
     ["In step-growth polymers, each bond forms:", ["independently, step by step", "by a chain reaction", "only at a radical end", "photochemically"], 0, "Section 31.4."],
     ["Nylon 66 is made from adipic acid and:", ["hexamethylenediamine", "caprolactam", "ethylene glycol", "phosgene"], 0, "Six carbons each."],
@@ -200,13 +200,13 @@ P3["names"]["codes"] = {"title": "Name that recycling code (Table 31.2)", "note"
     {"mol": M(PS, ""), "name": "6 — PS", "why": "Polystyrene: molded articles."}]}
 P3["bank"]["props"] = [
     ["Polymers differ from small molecules mainly in their:", ["physical properties", "chemical reactions", "functional groups", "bond types"], 0, "Section 31.7."],
-    ["Highly ordered regions in a polymer are called:", ["crystallites", "monomers", "plasticizers", "domains of Tg"], 0, "Figure 31.4."],
-    ["An amorphous polymer softens at its:", ["glass transition temperature, Tg", "melt transition temperature, Tm", "boiling point", "flash point"], 0, "Section 31.7."],
+    ["Highly ordered regions in a polymer are called:", ["crystallites", "monomers", "plasticizers", "domains of T<sub>g</sub>"], 0, "Figure 31.4."],
+    ["An amorphous polymer softens at its:", ["glass transition temperature, T<sub>g</sub>", "melt transition temperature, T<sub>m</sub>", "boiling point", "flash point"], 0, "Section 31.7."],
     ["Poly(methyl methacrylate) is noncrystalline because:", ["its chains can't pack regularly", "it is cross-linked", "it has no van der Waals forces", "it is a copolymer"], 0, "Bulky groups."],
-    ["Thermoplastics have:", ["a high Tg and little cross-linking", "heavy cross-linking", "a low Tg and cross-links", "no chains"], 0, "Moldable when hot."],
+    ["Thermoplastics have:", ["a high T<sub>g</sub> and little cross-linking", "heavy cross-linking", "a low T<sub>g</sub> and cross-links", "no chains"], 0, "Moldable when hot."],
     ["A plasticizer is added to:", ["keep a thermoplastic from being brittle", "cross-link it", "color it", "make it crystalline"], 0, "Small lubricating molecules."],
     ["Drawing a fiber:", ["orients the crystallites along the fiber", "destroys crystallinity", "cross-links it", "adds plasticizer"], 0, "Figure 31.5."],
-    ["Elastomers need:", ["a low Tg, a little cross-linking and irregular chains", "high crystallinity", "a high Tg", "heavy cross-linking"], 0, "Section 31.7."],
+    ["Elastomers need:", ["a low T<sub>g</sub>, a little cross-linking and irregular chains", "high crystallinity", "a high T<sub>g</sub>", "heavy cross-linking"], 0, "Section 31.7."],
     ["Natural rubber is elastic because of its:", ["cis double bonds", "trans double bonds", "aromatic rings", "ester links"], 0, "Figure 31.7."],
     ["Bakelite is made from phenol and:", ["formaldehyde", "ethylene", "styrene", "urea only"], 0, "A thermosetting resin."],
     ["Recycling code 1 is:", ["PET", "HDPE", "PVC", "PS"], 0, "Table 31.2."],

@@ -96,7 +96,7 @@
    "examples": {
     "sports": "Conrotatory is two divers twisting the same way; disrotatory is a synchronized pair turning as mirror images.",
     "music": "Disrotatory ends move like a conductor's two hands opening outward together; conrotatory like two hands turning a steering wheel.",
-    "food": "Twisting the two halves of a sandwich cookie in the same direction is conrotatory; opening a book is closer to disrotatory.",
+    "food": "Two ends turning the same way, like both hands turning a key clockwise, is conrotatory; opening a book, the two covers swinging opposite ways, is closer to disrotatory.",
     "gaming": "Rotate both end pieces the same way or opposite ways: only one move fits each puzzle, and the HOMO tells you which.",
     "health": "The same stereochemical rules decide which vitamin D isomer forms in skin.",
     "racing": "Conrotatory is both front wheels turning together; disrotatory would be them splaying apart."
@@ -196,7 +196,7 @@
     "food": "Some vitamins break down in sunlight by photochemical reactions, one reason milk is sold in opaque cartons.",
     "gaming": "Light is the toggle switch: hit it, and every con becomes dis.",
     "health": "UVB light, not heat, opens the ring of 7-dehydrocholesterol in skin.",
-    "racing": "Thermal and photochemical paths are two different tracks to the same finish line, run in opposite directions."
+    "racing": "Thermal and photochemical paths are two different racing lines from the same start, and they finish in different places: cis or trans."
    },
    "visual": [
     {
