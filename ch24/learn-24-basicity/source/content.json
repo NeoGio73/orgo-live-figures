@@ -96,14 +96,14 @@
     "music": "An umbrella flipping inside out and back: the nitrogen passes through a flat form, like a drumhead snapping from one curve to the other.",
     "food": "Fish smell is mostly trimethylamine. A squeeze of lemon helps because the acid turns the amine into an odorless ammonium salt (Section 24.3).",
     "gaming": "Two mirror-image skins that swap faster than any frame rate: the game can't render, or resolve, just one of them.",
-    "health": "Many drugs are amines. A drug whose only stereocenter is an amine nitrogen can't be sold as a single enantiomer, because inversion scrambles it.",
+    "health": "Many drugs are amines. A simple amine whose only stereocenter is its nitrogen can't be sold as a single enantiomer, because inversion scrambles it (quaternary ammonium nitrogens are another matter).",
     "racing": "Inversion is a quick lap over a low hill: at about 25 kJ/mol, it happens constantly at room temperature."
    },
    "visual": [
     {
      "type": "figure",
      "view": "inversion",
-     "caption": "Computed: pyramidal inversion. The pyramidal amine and the planar transition state it passes through, and the barrier, for ammonia, methylamine, trimethylamine and aniline."
+     "caption": "Computed: pyramidal inversion. The pyramidal amine and the planar transition state it passes through, drawn for trimethylamine and aniline, with the barriers for ammonia and methylamine as well."
     },
     {
      "type": "bars",
@@ -136,7 +136,7 @@
    "short": "Basicity",
    "title": "Basicity of amines",
    "text": {
-    "book": "<p>The chemistry of amines is dominated by the lone pair of electrons on nitrogen, which makes amines both basic and nucleophilic. They react with acids to form acid–base salts, and with electrophiles in many polar reactions. Amines are much stronger bases than their oxygen analogs, alcohols and ethers; the electrostatic potential map of trimethylamine shows the electron-rich region at the lone pair.</p><p>As with carboxylic acids, it's convenient to discuss amine basicity through the acidity of the corresponding ammonium ion, R<sub>3</sub>NH<sup>+</sup>: <b>a larger pK<sub>a</sub> for the ammonium ion means a stronger base</b>. Table 24.1 shows that most simple alkylamines are similar in basicity, with ammonium-ion pK<sub>a</sub> values in the narrow range 10 to 11 (methylamine 10.64, triethylamine 10.76, pyrrolidine 11.27), whatever their substitution. Arylamines and heterocyclic amines are considerably less basic: aniline 4.63, pyridine 5.25, pyrimidine 1.3, pyrrole 0.4. Imidazole, at 6.95, is the most basic of the aromatic heterocycles in the table.</p><p>In contrast to amines, <b>amides</b> (RCONH<sub>2</sub>) are nonbasic. They don't undergo substantial protonation by aqueous acids, and they are poor nucleophiles, because the nitrogen lone pair is delocalized by orbital overlap with the carbonyl group; protonation would destroy that stabilization. The electrostatic potential maps of methylamine and acetamide show the difference: the nitrogen of methylamine is electron-rich, that of acetamide much less so.</p><p>Basicity is put to practical use in separating an amine from neutral compounds (Figure 24.4): the mixture is dissolved in an organic solvent and extracted with aqueous acid, which takes the amine into the water layer as its ammonium salt; adding base to the water layer then regenerates the free amine. Primary and secondary amines are also very weak acids, because their N–H proton can be removed by a sufficiently strong base: diisopropylamine and butyllithium give lithium diisopropylamide (LDA), the strong base used to make enolates (Chapter 22). Such strong bases are a laboratory tool, not part of biological chemistry.</p>",
+    "book": "<p>The chemistry of amines is dominated by the lone pair of electrons on nitrogen, which makes amines both basic and nucleophilic. They react with acids to form acid–base salts, and with electrophiles in many polar reactions. Amines are much stronger bases than their oxygen analogs, alcohols and ethers; the electrostatic potential map of trimethylamine shows the electron-rich region at the lone pair.</p><p>Amine basicity can be measured by a basicity constant, K<sub>b</sub>, defined just as K<sub>a</sub> is for carboxylic acids; since K<sub>a</sub>·K<sub>b</sub> = K<sub>w</sub> (pK<sub>a</sub> + pK<sub>b</sub> = 14), it's convenient to discuss amine basicity through the acidity of the corresponding ammonium ion, R<sub>3</sub>NH<sup>+</sup>: <b>a larger pK<sub>a</sub> for the ammonium ion means a stronger base</b>. Table 24.1 shows that most simple alkylamines are similar in basicity, with ammonium-ion pK<sub>a</sub> values in the narrow range 10 to 11 (methylamine 10.64, triethylamine 10.76, pyrrolidine 11.27), whatever their substitution. Arylamines and heterocyclic amines are considerably less basic: aniline 4.63, pyridine 5.25, pyrimidine 1.3, pyrrole 0.4. Imidazole, at 6.95, is the most basic of the aromatic heterocycles in the table.</p><p>In contrast to amines, <b>amides</b> (RCONH<sub>2</sub>) are nonbasic. They don't undergo substantial protonation by aqueous acids, and they are poor nucleophiles, because the nitrogen lone pair is delocalized by orbital overlap with the carbonyl group; protonation would destroy that stabilization. The electrostatic potential maps of methylamine and acetamide show the difference: the nitrogen of methylamine is electron-rich, that of acetamide much less so.</p><p>Basicity is put to practical use in separating an amine from neutral compounds (Figure 24.4): the mixture is dissolved in an organic solvent and extracted with aqueous acid, which takes the amine into the water layer as its ammonium salt; adding base to the water layer then regenerates the free amine. Primary and secondary amines are also very weak acids, because their N–H proton can be removed by a sufficiently strong base: diisopropylamine and butyllithium give lithium diisopropylamide (LDA), the strong base used to make enolates (Chapter 22). Such strong bases are a laboratory tool, not part of biological chemistry.</p>",
     "plain": "<p><b>Lone pair on N</b> → amines are bases and nucleophiles, much stronger bases than alcohols or ethers.</p><p><b>Rule:</b> higher pK<sub>a</sub> of the ammonium ion = stronger base. Alkylamines: 10–11. Aniline 4.63, pyridine 5.25, pyrimidine 1.3, pyrrole 0.4, imidazole 6.95.</p><p><b>Amides aren't basic:</b> the N lone pair is shared with the C=O.</p><p><b>Separate an amine:</b> extract with aqueous HCl (it goes into water as a salt), then add NaOH to get it back.</p><p><b>As acids:</b> only with a very strong base (BuLi → LDA).</p>"
    },
    "examples": {
@@ -212,7 +212,7 @@
     {
      "type": "figure",
      "view": "aryl",
-     "caption": "Computed, Figure 24.5: aniline and methylamine, and their ammonium ions, as potential maps, with the energy of each protonation."
+     "caption": "Computed, Figure 24.5: aniline and methylamine as potential maps, with the energy of protonating each (the ammonium ions appear in the text and table)."
     },
     {
      "type": "bars",
@@ -315,7 +315,7 @@
    "options": [
     "N,N-dimethylpropylamine",
     "trimethylpropylamine",
-    "dimethylaminopropane",
+    "N-methylbutylamine",
     "N-propyldimethylamine"
    ],
    "a": 0,
@@ -471,7 +471,7 @@
  "dialogue": [
   {
    "who": "S",
-   "text": "Why isn't 2-propylamine a secondary amine? The nitrogen is on a secondary carbon."
+   "text": "Why isn't isopropylamine a secondary amine? The nitrogen is on a secondary carbon."
   },
   {
    "who": "T",

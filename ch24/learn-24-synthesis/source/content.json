@@ -84,7 +84,7 @@
    "short": "Reductive amination",
    "title": "Reductive amination and the Hofmann and Curtius rearrangements",
    "text": {
-    "book": "<p>Amines can be made in a single step by treating an aldehyde or ketone with ammonia or an amine in the presence of a reducing agent, a process called <b>reductive amination</b>. The carbonyl compound and the amine first form an imine (Section 19.8), and the imine is reduced (Figure 24.6). Ammonia gives a primary amine, a primary amine a secondary one, and a secondary amine a tertiary one. Hydrogen over nickel is used commercially; in the laboratory, the reducing agent is usually NaBH<sub>4</sub> or NaBH(OAc)<sub>3</sub>. Reductive amination happens in biological pathways too: in proline biosynthesis, glutamate 5-semialdehyde forms an internal imine that NADH reduces.</p><p>To plan a reductive amination (Worked Example 24.1), look at the amine's nitrogen: one of its groups must have come from the carbonyl compound and the rest from the amine. N-Methyl-2-phenylethylamine could come from phenylacetaldehyde and methylamine or from formaldehyde and 2-phenylethylamine; the first combination is simpler, using excess methylamine and NaBH<sub>4</sub>.</p><p>Carboxylic acid derivatives can be converted into primary amines with loss of one carbon atom by the <b>Hofmann rearrangement</b> and the <b>Curtius rearrangement</b>. In the Hofmann rearrangement, a primary amide is treated with Br<sub>2</sub> and base; the N-bromoamide rearranges to an isocyanate, which adds water and loses CO<sub>2</sub> (Figure 24.7). In the Curtius rearrangement, an acid chloride reacts with azide ion to give an acyl azide, which on heating loses N<sub>2</sub> and rearranges to an isocyanate, and then to the amine; the antidepressant tranylcypromine is made this way. Worked Example 24.2 makes <i>o</i>-methylbenzylamine from <i>o</i>-methylphenylacetic acid by either route.</p>",
+    "book": "<p>Amines can be made in a single step by treating an aldehyde or ketone with ammonia or an amine in the presence of a reducing agent, a process called <b>reductive amination</b>. The carbonyl compound and the amine first form an imine (Section 19.8), and the imine is reduced (Figure 24.6). Ammonia gives a primary amine, a primary amine a secondary one, and a secondary amine a tertiary one. Hydrogen over nickel is used commercially; in the laboratory, the reducing agent is usually NaBH<sub>4</sub> or NaBH(OAc)<sub>3</sub>. Reductive amination happens in biological pathways too: in proline biosynthesis, glutamate 5-semialdehyde forms an internal imine that NADH reduces.</p><p>To plan a reductive amination (Worked Example 24.1), look at the amine's nitrogen: one of its groups must have come from the carbonyl compound and the rest from the amine. N-Methyl-2-phenylethylamine could come from phenylacetaldehyde and methylamine or from formaldehyde and 2-phenylethylamine; the first combination is simpler, using excess methylamine and NaBH<sub>4</sub>.</p><p>Carboxylic acid derivatives can be converted into primary amines with loss of one carbon atom by the <b>Hofmann rearrangement</b> and the <b>Curtius rearrangement</b>. In the Hofmann rearrangement, a primary amide is treated with Br<sub>2</sub> and base; the N-bromoamide loses its second N–H proton and the anion rearranges to an isocyanate, which adds water and loses CO<sub>2</sub> (Figure 24.7). In the Curtius rearrangement, an acid chloride reacts with azide ion to give an acyl azide, which on heating loses N<sub>2</sub> and rearranges to an isocyanate, and then to the amine; the antidepressant tranylcypromine is made this way. Worked Example 24.2 makes <i>o</i>-methylbenzylamine from <i>o</i>-methylphenylacetic acid by either route.</p>",
     "plain": "<p><b>Reductive amination:</b> C=O + amine → imine → reduce (NaBH₄, NaBH(OAc)₃ or H₂/Ni). One pot. NH₃ → 1°, 1° → 2°, 2° → 3°.</p><p><b>Plan it:</b> one group on N came from the C=O; pick the simpler pair (phenylacetaldehyde + methylamine).</p><p><b>Hofmann (amide + Br₂, NaOH) and Curtius (acid chloride + NaN₃, heat):</b> isocyanate → amine with one carbon fewer (lost as CO₂).</p>"
    },
    "examples": {
@@ -185,7 +185,7 @@
    "examples": {
     "sports": "The amino group is a coach who can't stop calling plays: three bromines go in. Acetylation calms it down to one.",
     "music": "A diazonium ion is a placeholder note that can be swapped for Cl, Br, I, CN, OH or H: one riff, many endings.",
-    "food": "Azo compounds were the first synthetic food colors; p-(dimethylamino)azobenzene once colored margarine.",
+    "food": "p-(Dimethylamino)azobenzene, an azo dye, was once used to color margarine.",
     "gaming": "Use –NH₂ as a temporary buff to steer bromines where you want, then delete it with H₃PO₂.",
     "health": "The sulfa drugs, the first widely used synthetic antibacterials, come from acetanilide by chlorosulfonation.",
     "racing": "The amino group is a pace car: it sets the order of the field, then pulls off the track (H₃PO₂) before the finish."
@@ -290,7 +290,7 @@
    "part": "p2"
   },
   {
-   "q": "Tertiary amines react with acid chlorides to give:",
+   "q": "Can a tertiary amine be acylated to an amide?",
    "options": [
     "no amide",
     "an amide",
@@ -452,7 +452,7 @@
     ]
    },
    {
-    "label": "One-carbon tricks",
+    "label": "C=O and C–N routes",
     "part": "p2",
     "children": [
      {

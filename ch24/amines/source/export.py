@@ -49,17 +49,17 @@ for k, n_ in INV:
     print("inversion", k, {a: round(b, 1) for a, b in inv[k].items() if a != "name"})
 if inv:
     tm = inv.get("NMe3"); an = inv.get("aniline")
-    txt = ("Figure 24.2, computed. The amine's nitrogen passes through a planar transition state as it turns inside out. Here each amine was optimized twice: once freely (pyramidal), and once with the nitrogen and its three neighbors held in one plane, which is the inversion transition state. "
+    txt = ("Figure 24.2, computed. The amine's nitrogen passes through a planar transition state as it turns inside out. Here each amine was optimized twice: once freely (pyramidal), and once with the nitrogen and its three neighbors held in one plane, which stands in for the inversion transition state (a constrained structure; it was not checked by frequencies). "
            "Barrier (gas phase, electronic energy): " + ", ".join(f"{v['name']} {kj(v['bar']).lstrip('+')}" for v in inv.values()) + ". "
            + (f"The textbook's value is about 25 kJ/mol. Trimethylamine comes out at {kj(tm['bar']).lstrip('+')}: the same order of magnitude, low enough that inversion happens millions of times a second at room temperature, so an amine with three different groups on nitrogen can't be kept as one enantiomer. " if tm else "")
-           + (f"Aniline is the outlier. Its nitrogen is already nearly flat (the three angles around it sum to {an['sum0']:.0f}°, against 360° for planar and {inv['MeNH2']['sum0']:.0f}° in methylamine), because its lone pair overlaps with the ring, so it has almost nothing to invert: the barrier is only {kj(an['bar']).lstrip('+')}. That same overlap is why aniline is a weak base (Section 24.4). " if an and "MeNH2" in inv else ""))
+           + (f"Aniline is the outlier. Its nitrogen is already much flatter (the three angles around it sum to {an['sum0']:.0f}°, against 360° for planar and {inv['MeNH2']['sum0']:.0f}° in methylamine), because its lone pair overlaps with the ring, so it has almost nothing to invert: the barrier is only {kj(an['bar']).lstrip('+')}. That same overlap is why aniline is a weak base (Section 24.4). " if an and "MeNH2" in inv else ""))
     keys = [k for k, _ in INV if k in ("NMe3", "aniline")]
     mk = []
     for k in keys:
         for kk, lab in ((k, f"{inv[k]['name']}"), (k + "_pl", "planar TS")):
             mk.append(kk); NAMES[kk] = lab
     views.append({"id": "inversion", "kind": "3d", "tab": "Figure 24.2", "sub": "pyramidal inversion", "mols": mk, "title": "Turning an amine inside out", "text": txt,
-                  "table": {"caption": "B3LYP/6-31+G* electronic energies at B3LYP/6-31G* geometries; the transition state is the optimized structure with the nitrogen held planar. Sum of the three angles at N: 360° is flat, 328.5° is ideal sp³.",
+                  "table": {"caption": "B3LYP/6-31+G* electronic energies at B3LYP/6-31G* geometries; the transition state is the optimized structure with the nitrogen held planar. Sum of the three angles at N: 360° is flat, 328.4° is ideal sp³.",
                             "head": ["Amine", "Inversion barrier (gas)", "Barrier in water", "Sum of angles at N, minimum", "Sum at the transition state"],
                             "rows": [[v["name"], kj(v["bar"]), kj(v["barw"]), f"{v['sum0']:.1f}°", f"{v['sum1']:.1f}°"] for v in inv.values()]}})
     mols["inversion"] = {k: plain_entry(M[k], NAMES[k]) for k in mk}
@@ -72,7 +72,7 @@ col, sc = shared_scale(M, LP)
 for k in LP: NAMES[k] = nm(k)
 views.append({"id": "lonepair", "kind": "3d", "tab": "Section 24.3", "sub": "amine vs amide", "mols": LP, "colors": col, "scale": sc, "title": "Where is nitrogen's lone pair?",
               "text": ("The electrostatic potential on each molecule's surface, on one color scale. In trimethylamine and methylamine, the red cap beyond the nitrogen is the lone pair, the electron-rich site that makes amines basic and nucleophilic: "
-                       + f"the potential there averages {kj(lp['NMe3']['pot'])} in trimethylamine and {kj(lp['MeNH2']['pot'])} in methylamine. "
+                       + f"the potential there averages {kj(lp['NMe3']['pot'])} in trimethylamine and {kj(lp['MeNH2']['pot'])} in methylamine. A deeper cap does not mean a stronger base, though: trimethylamine is the stronger base in the gas phase (Table 24.1 view), because its methyl groups also stabilize the ammonium ion. "
                        + f"Acetamide's nitrogen is flat (angles summing to {lp['AcNH2']['sum']:.0f}°, against {lp['MeNH2']['sum']:.0f}° in methylamine), and over its faces the potential is only {kj(lp['AcNH2']['pot'])}: "
                        + "the lone pair has been pulled into the carbonyl group, and the electron-rich region has moved to the oxygen. That is why amides are not basic. "
                        + f"The IAO charge on nitrogen tells part of the same story: {sgn(lp['MeNH2']['q'])} in methylamine and {sgn(lp['AcNH2']['q'])} in acetamide, whose nitrogen loses lone-pair density to the C=O but keeps a large charge from its bonds."),
@@ -112,10 +112,10 @@ alk_w = [B[k]["dw"] for k in ALK if k in B]; alk_g = [B[k]["dg"] for k in ALK if
 order_g = sorted([k for k in ("NH3", "MeNH2", "Et2NH", "Et3N") if k in B], key=lambda k: B[k]["dg"])
 txt_b = ("Table 24.1, computed. For each base, the energy of adding a proton (ΔE = E(ammonium ion) − E(amine), in water), relative to ammonia, against the measured pK<sub>a</sub>. More negative means the base takes the proton more eagerly. "
          f"The trend follows the textbook: the alkylamines cluster together, {min(alk_w):+.0f} to {max(alk_w):+.0f} kJ/mol from ammonia, while aniline ({kj(B['aniline']['dw'])}), pyridine ({kj(B['pyridine']['dw'])}), pyrimidine ({kj(B['pyrimidine']['dw'])}) and pyrrole ({kj(B['pyrrole']['dw'])}) are all much worse at holding a proton. ".replace("+-", "−").replace("-", "−")
-         + f"The least-squares line has a slope of {abs(s1):.1f} kJ/mol per pK<sub>a</sub> unit; a perfect model would give {RT10:.1f} (RT ln 10). A continuum solvent model is known to describe charged ions roughly, so read the order and the spread rather than the slope. "
-         + "Pyrrole's conjugate acid is computed as the one protonated on C2, the most stable of the three (Section 24.9 and the electrophile view): protonating pyrrole's nitrogen would destroy its aromatic sextet.")
+         + f"The least-squares line has a slope of {abs(s1):.1f} kJ/mol per pK<sub>a</sub> unit; a perfect model would give {RT10:.1f} kJ/mol per unit (RT ln 10). A continuum solvent model is known to describe charged ions roughly, so read the order and the spread rather than the slope. "
+         + "Pyrrole's conjugate acid is computed as the one protonated on C2, the most stable of the three (Section 24.9 and the electrophile view). Every protonated form of pyrrole loses the aromatic sextet; protonation on carbon gives a cation whose charge is shared by resonance (an iminium ion), protonation on nitrogen one where it is not.")
 txt_bg = ("Without solvent the picture changes: " + " < ".join(f"{B[k]['name']} ({kj(B[k]['dg'])})" for k in reversed(order_g)) + " in eagerness to take a proton. "
-          + "In the gas phase each added alkyl group makes the amine a stronger base, because the alkyl groups spread out the ammonium ion's positive charge. In water that advantage is largely cancelled, because ions with more N–H hydrogens are better stabilized by hydrogen bonds to water, which is why the textbook's alkylamines all sit at pK<sub>a</sub> 10 to 11.")
+          + "In the gas phase each added alkyl group makes the amine a stronger base, because the alkyl groups spread out the ammonium ion's positive charge. In water that advantage is largely cancelled; this is usually explained by hydrogen bonding between water and the N–H hydrogens, which ions with more of them enjoy more, and it is why most simple alkylamines sit at pK<sub>a</sub> 10 to 11. The continuum water model has no hydrogen bonds, and inside the alkylamine cluster its order doesn't match Table 24.1 (it still ranks triethylamine as the strongest base).")
 views.append({"id": "basicity", "kind": "plot", "tab": "Table 24.1", "sub": "basicity", "title": "Which bases hold a proton best?", "text": txt_b,
               "table": {"caption": "ΔE = E(BH⁺) − E(B), relative to ammonia; electronic energies, B3LYP/6-31+G* at B3LYP/6-31G* geometries, water by IEF-PCM. Pyrrole: protonated at C2.",
                         "head": ["Base", "pKa (Table 24.1)", "ΔE in water", "ΔE gas phase"],
@@ -132,12 +132,13 @@ for k in ("anilineH", "MeNH3"):
     d = M[k]; n = nitrogens(d)[0]; c = [j for j in nbrs(d, n) if d["atoms"][j]["el"] == "C"][0]; ar[k] = {"q": d["iao_charges"][n], "cn": bond(d, n, c)}
 print("aryl", {k: {a: round(b, 3) for a, b in v.items()} for k, v in ar.items()})
 dd = B["aniline"]["w"] - B["MeNH2"]["w"]
+ddg = B["aniline"]["g"] - B["MeNH2"]["g"]
 col, sc = shared_scale(M, AR)
 views.append({"id": "aryl", "kind": "3d", "tab": "Figure 24.5", "sub": "aniline vs methylamine", "mols": AR, "colors": col, "scale": sc, "title": "Aniline's lone pair is shared with the ring",
-              "text": (f"Aniline and methylamine on one color scale. Methylamine's lone pair is a concentrated red cap ({kj(ar['MeNH2']['pot'])} at the lone pair); aniline's is weaker ({kj(ar['aniline']['pot'])}), and the ring's faces are red too: the lone pair has spread into the π system. "
+              "text": (f"Aniline and methylamine on one color scale. Methylamine's lone pair is a concentrated red cap ({kj(ar['MeNH2']['pot'])} at the lone pair); aniline's is weaker ({kj(ar['aniline']['pot'])}): the lone pair has spread into the π system. "
                        + f"The geometry shows it as well. Aniline's nitrogen is flatter (angles summing to {ar['aniline']['sum']:.0f}°, against {ar['MeNH2']['sum']:.0f}° in methylamine), and its C–N bond is shorter ({ar['aniline']['cn'] * 100:.0f} pm against {ar['MeNH2']['cn'] * 100:.0f} pm), partly double from the resonance forms that put the lone pair on the ring. "
-                       + f"In the anilinium ion the lone pair is gone, and the C–N bond lengthens to {ar['anilineH']['cn'] * 100:.0f} pm: the resonance stabilization is lost on protonation. "
-                       + f"That is Figure 24.5 in numbers. Adding a proton to aniline is {kj(dd).lstrip('+')} less favorable than adding one to methylamine (in water), the computed counterpart of the measured difference of {10.64 - 4.63:.2f} pK<sub>a</sub> units ({(10.64 - 4.63) * RT10:.0f} kJ/mol). The calculation overstates the gap, as the slope of the Table 24.1 plot also shows, but gets the direction and the cause."),
+                       + f"In the anilinium ion the lone pair is gone, and the C–N bond lengthens to {ar['anilineH']['cn'] * 100:.0f} pm, by {(ar['anilineH']['cn'] - ar['aniline']['cn']) * 100:.0f} pm, against {(ar['MeNH3']['cn'] - ar['MeNH2']['cn']) * 100:.0f} pm when methylamine is protonated: the extra lengthening is the resonance stabilization lost on protonation. "
+                       + f"That is Figure 24.5 in numbers. Adding a proton to aniline is {kj(dd).lstrip('+')} less favorable than adding one to methylamine (in water), the computed counterpart of the measured difference of {10.64 - 4.63:.2f} pK<sub>a</sub> units ({(10.64 - 4.63) * RT10:.0f} kJ/mol). In water the calculation overstates the gap, as the slope of the Table 24.1 plot also shows (in the gas phase it gives {kj(ddg).lstrip('+')}), but it gets the direction, consistent with the textbook's resonance explanation."),
               "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* geometries; lone-pair potential as in the amine-vs-amide view",
                         "head": ["", "Potential at the N lone pair", "IAO charge on N", "Sum of angles at N", "C–N bond"],
                         "rows": [[nm(k), kj(ar[k]["pot"]), sgn(ar[k]["q"]), f"{ar[k]['sum']:.1f}°", f"{ar[k]['cn'] * 100:.0f} pm"] for k in AR]
@@ -173,7 +174,7 @@ views.append({"id": "anilines", "kind": "plot", "tab": "Table 24.2", "sub": "sub
                        + ", ".join(calc_order) + ". "
                        + f"Electron-donating groups push electron density toward the nitrogen and make protonation easier; electron-withdrawing groups pull it away. "
                        + f"p-Nitroaniline is the extreme: its protonation is {kj(A2['pNO2']['dw']).lstrip('+')} less favorable than aniline's, because the nitro group draws the lone pair into the ring even more strongly (an extra resonance form puts it on the nitro oxygens). "
-                       + f"The line's slope is {abs(s2):.1f} kJ/mol per pK<sub>a</sub> unit (R² = {r22:.2f}), against {RT10:.1f} for a perfect model. p-Bromoaniline (3.86) is left out: the basis set used here has no bromine."),
+                       + f"The line's slope is {abs(s2):.1f} kJ/mol per pK<sub>a</sub> unit (R² = {r22:.2f}), against {RT10:.1f} kJ/mol for a perfect model. p-Bromoaniline (pK<sub>a</sub> 3.86) is left out: the basis set used here has no bromine."),
               "table": {"caption": "ΔE = E(anilinium) − E(aniline), relative to aniline itself; electronic energies, B3LYP/6-31+G* at B3LYP/6-31G* geometries",
                         "head": ["Y", "pKa (Table 24.2)", "ΔE in water", "ΔE gas phase"],
                         "rows": [[A2[k]["y"], pk(A2[k]["pKa"]), kj(A2[k]["dw"]), kj(A2[k]["dg"])] for k in k2]},
@@ -198,8 +199,8 @@ def nd(k, nh): return [o for o in het[k] if o["nh"] == nh]
 views.append({"id": "hetero", "kind": "3d", "tab": "Section 24.9", "sub": "which N is basic?", "mols": HET, "colors": col, "scale": sc, "title": "Pyrrole-like and pyridine-like nitrogens",
               "text": ("Four aromatic heterocycles on one color scale. Look just outside each nitrogen, in the plane of the ring. "
                        + f"A pyridine-like nitrogen keeps its lone pair in an sp² orbital in that plane, outside the π system, and the potential there is strongly negative: {kj(nd('pyridine', False)[0]['pot'])} in pyridine and {kj(nd('imidazole', False)[0]['pot'])} at imidazole's basic nitrogen. "
-                       + f"A pyrrole-like N–H nitrogen has given its lone pair to the aromatic sextet; in the plane, beyond its hydrogen, the potential is positive ({kj(nd('pyrrole', True)[0]['pot'])} in pyrrole). There is no lone pair there for a proton to take. "
-                       + f"Pyrimidine's nitrogens ({kj(nd('pyrimidine', False)[0]['pot'])}) are less negative than pyridine's: each nitrogen pulls electron density from the other, the inductive effect that lowers its pK<sub>a</sub> to 1.3. "
+                       + f"A pyrrole-like N–H nitrogen has given its lone pair to the aromatic sextet; its lone pair is in the p orbital, above and below the ring, not in the plane, where the potential beyond its hydrogen is positive ({kj(nd('pyrrole', True)[0]['pot'])} in pyrrole). There is no in-plane lone pair for a proton to take. "
+                       + f"Pyrimidine's nitrogens ({kj(nd('pyrimidine', False)[0]['pot'])}) are less negative than pyridine's: each nitrogen pulls electron density from the other, the inductive effect that lowers its pK<sub>a</sub> to 1.3 (the IAO charges on the two nitrogens don't show this; the potential, what a proton meets, does). "
                        + "The red over pyrrole's ring faces is the other half of the story: the nitrogen's lone pair makes pyrrole's carbons electron-rich, and so very reactive toward electrophiles."),
               "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* geometries. In-plane potential: mean surface potential within 1.9 Å of the point 1.6 Å out from N, along the bisector of its two ring bonds.",
                         "head": ["Molecule", "Nitrogen", "In-plane potential beyond N", "IAO charge on N", "pKa (Table 24.1)"],
@@ -217,7 +218,7 @@ best_pyd = min(pd, key=pd.get)
 views.append({"id": "eas", "kind": "plot", "tab": "Figure 24.8", "sub": "where electrophiles attack", "title": "Where do pyrrole and pyridine take an electrophile?",
               "text": ("A proton is the simplest electrophile. Adding H⁺ to each position gives the σ complex, the cationic intermediate of electrophilic substitution, and the more stable intermediate marks the favored position. "
                        + f"For pyrrole, H⁺ at C3 gives an intermediate {kj(pr['pyrroleC3H']).lstrip('+')} less stable than H⁺ at C2, as Figure 24.8 predicts from resonance: three forms for C2 attack, two for C3. "
-                       + f"Adding H⁺ to the nitrogen is worse still ({kj(pr['pyrroleNH']).lstrip('+')}), because it takes the lone pair out of the aromatic sextet. That is also why pyrrole is so weakly basic: when it does take a proton, it takes it on carbon, at C2."),
+                       + f"Adding H⁺ to the nitrogen is worse still ({kj(pr['pyrroleNH']).lstrip('+')}), because the positive charge then sits on nitrogen with no resonance to share it (every protonated form loses the aromatic sextet, but protonation on carbon gives a resonance-stabilized iminium ion). That is also why pyrrole is so weakly basic: when it does take a proton, it takes it on carbon, at C2."),
               "table": {"caption": "Electronic energies in water (IEF-PCM), B3LYP/6-31+G* at B3LYP/6-31G* geometries; each set relative to its most stable member",
                         "head": ["Ring", "Where H⁺ adds", "Relative energy"],
                         "rows": [["pyrrole", l, kj(pr[k])] for k, l in PYR] + [["pyridine (N not protonated)", l, kj(pd[k])] for k, l in PYD]},
@@ -225,8 +226,8 @@ views.append({"id": "eas", "kind": "plot", "tab": "Figure 24.8", "sub": "where e
                            {"label": "Pyridine", "svg": svg_pd,
                             "text": (f"For pyridine (nitrogen not protonated), the most stable σ complex is the one from attack at {dict(PYD)[best_pyd].replace('H⁺ at ', '')}"
                                      + (f": {kj(pd['pyC2']).lstrip('+')} below attack at C2 and {kj(pd['pyC4']).lstrip('+')} below attack at C4. " if best_pyd == "pyC3" else ". ")
-                                     + ("The textbook leaves the reason as a problem for the student: attack at C2 or C4 gives an intermediate with one resonance form that puts the positive charge on the electronegative, electron-poor nitrogen, which has only six electrons there; attack at C3 never does. " if best_pyd == "pyC3" else "")
-                                     + "The whole ring is still deactivated: in real conditions the basic nitrogen is protonated or complexed, putting a positive charge on the ring, so bromination needs 300 °C.")}]})
+                                     + ("The textbook's text gives no reason for the position. The usual one: attack at C2 or C4 gives an intermediate with one resonance form that puts the positive charge on the electronegative, electron-poor nitrogen, which has only six electrons there; attack at C3 never does. " if best_pyd == "pyC3" else "")
+                                     + "The whole ring is still deactivated: the electronegative nitrogen withdraws electron density inductively, and in real conditions the basic nitrogen is also protonated or complexed, putting a positive charge on the ring, so bromination needs 300 °C.")}]})
 
 # ---------------------------------------------------------------- Section 24.7: Hofmann vs Zaitsev
 if "1-pentene" in M and "E2-pentene" in M:
@@ -234,9 +235,9 @@ if "1-pentene" in M and "E2-pentene" in M:
     print("hofmann 1-pentene vs E-2-pentene", round(dz, 1))
     svgH = hbars([("(E)-2-pentene (Zaitsev)", 0.0, C_A, "0"), ("1-pentene (Hofmann, major)", dz, C_B, kj(dz))], "energy relative to (E)-2-pentene, gas phase, kJ/mol", (0, np.ceil((dz + 15) / 5) * 5), xstep=5, L=200, rowh=44)
     views.append({"id": "hofmann", "kind": "plot", "tab": "Section 24.7", "sub": "Hofmann vs Zaitsev", "title": "The Hofmann product is the less stable alkene",
-                  "text": (f"The two alkenes that (1-methylbutyl)trimethylammonium hydroxide could give. 1-Pentene, the major Hofmann product, is {kj(dz).lstrip('+')} less stable than (E)-2-pentene, the product Zaitsev's rule would predict. "
+                  "text": (f"Two of the alkenes that (1-methylbutyl)trimethylammonium hydroxide could give ((Z)-2-pentene is the third). 1-Pentene, the major Hofmann product, is {kj(dz).lstrip('+')} less stable than (E)-2-pentene, the product Zaitsev's rule would predict. "
                            + "So the Hofmann elimination does not give the more stable alkene: the product is decided at the E2 transition state, not by the stability of the product. "
-                           + "The bulky trimethylammonium leaving group crowds the inner β hydrogens, and hydroxide removes a proton from the most accessible position, the CH₃ at the end of the chain."),
+                           + "The textbook's explanation, probably steric: the bulky trimethylammonium leaving group crowds the inner β hydrogens, and hydroxide removes a proton from the most accessible position, the CH₃ at the end of the chain. No transition state was computed here to test that."),
                   "table": {"caption": "B3LYP/6-31+G* electronic energies at B3LYP/6-31G* geometries, gas phase", "head": ["Alkene", "Energy relative to (E)-2-pentene"], "rows": [["(E)-2-pentene", kj(0)], ["1-pentene", kj(dz)]]},
                   "variants": [{"label": "Gas phase", "svg": svgH}]})
 
