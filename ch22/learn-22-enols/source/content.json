@@ -177,12 +177,12 @@
      {
       "t": "to make Br⁺",
       "ok": false,
-      "fb": "Not quite. Not quite. Br₂ is the electrophile."
+      "fb": "Not quite. Br₂ itself is the electrophile."
      },
      {
       "t": "to remove water",
       "ok": false,
-      "fb": "Not quite. Not quite."
+      "fb": "Not quite. PBr₃ turns the acid into an acid bromide, which enolizes enough to react; it isn't a drying agent."
      }
     ]
    }

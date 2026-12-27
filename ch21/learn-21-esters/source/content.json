@@ -135,12 +135,12 @@
      {
       "t": "CH₃CH₂OH + CH₃NH₂",
       "ok": false,
-      "fb": "Not quite. Not quite. The nitrogen stays."
+      "fb": "Not quite. The nitrogen stays."
      },
      {
       "t": "CH₃CHO",
       "ok": false,
-      "fb": "Not quite. Not quite. That's no amine."
+      "fb": "Not quite. That's no amine."
      }
     ]
    }
@@ -260,7 +260,7 @@
    "options": [
     "N-phenylacetamide",
     "N-phenylformamide",
-    "acetanilide oxide",
+    "N-ethylbenzamide",
     "aniline"
    ],
    "a": 0,

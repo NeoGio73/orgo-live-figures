@@ -76,12 +76,14 @@ P1["plan"]["conv"] = {"title": "Downhill only: which conversion works?", "q": "W
     "note": "The rule is from Section 21.2; the specific reactions are from Sections 21.4–21.6 (benzoyl chloride with alcohols, methyl benzoate with ammonia). The ✗ routes were added here to show the rule.", "targets": [
     {"label": "methyl benzoate (an ester)", "mol": M("COC(=O)c1ccccc1", "methyl benzoate"), "routes": [
         {"label": "benzoyl chloride + methanol", "react": [PhCOCl], "cond": "CH₃OH, pyridine", "prods": [M("COC(=O)c1ccccc1", "methyl benzoate")], "ok": True, "why": "Acid chloride → ester: downhill. The most common way to make esters in the lab."},
-        {"label": "benzamide + methanol", "react": [M("NC(=O)c1ccccc1", "benzamide")], "cond": "CH₃OH", "prods": ["no reaction"], "ok": False, "why": "Amides are the least reactive derivatives; an amide can't be converted directly into an ester."}]},
+        {"label": "benzamide + methanol", "react": [M("NC(=O)c1ccccc1", "benzamide")], "cond": "CH₃OH", "prods": ["no reaction"], "ok": False, "why": "Amides are the least reactive derivatives; an amide can't be converted directly into an ester."},
+        {"label": "sodium benzoate + methanol", "react": [M("[O-]C(=O)c1ccccc1.[Na+]", "sodium benzoate")], "cond": "CH₃OH", "prods": ["no reaction"], "ok": False, "why": "A carboxylate is even less reactive than an amide: its negative charge turns nucleophiles away."}]},
     {"label": "benzamide (an amide)", "mol": M("NC(=O)c1ccccc1", "benzamide"), "routes": [
         {"label": "methyl benzoate + ammonia", "react": [M("COC(=O)c1ccccc1", "methyl benzoate")], "cond": "NH₃, ether", "prods": [M("NC(=O)c1ccccc1", "benzamide"), PLUS, M("CO", "methanol")], "ok": True, "why": "Ester → amide: downhill (Section 21.6), though starting from the acid chloride is usually easier."},
         {"label": "benzoyl chloride + ammonia", "react": [PhCOCl], "cond": "2 NH₃", "prods": [M("NC(=O)c1ccccc1", "benzamide"), PLUS, "NH₄Cl"], "ok": True, "why": "Acid chloride → amide: the usual lab method."}]},
     {"label": "benzoyl chloride (an acid chloride)", "mol": PhCOCl, "routes": [
         {"label": "methyl benzoate + HCl", "react": [M("COC(=O)c1ccccc1", "methyl benzoate")], "cond": "HCl", "prods": ["no acid chloride"], "ok": False, "why": "Uphill: an ester can't be turned into the more reactive acid chloride. Acid chlorides are made from carboxylic acids with SOCl₂ (Section 21.3)."},
+        {"label": "benzamide + HCl", "react": [M("NC(=O)c1ccccc1", "benzamide")], "cond": "HCl", "prods": ["no acid chloride"], "ok": False, "why": "Uphill: the amide, the least reactive derivative, can't become the most reactive one. With water and heat, acid only hydrolyzes it to benzoic acid."},
         {"label": "benzoic acid + SOCl₂", "react": [M("OC(=O)c1ccccc1", "benzoic acid")], "cond": "SOCl₂", "prods": [PhCOCl, PLUS, "SO₂ + HCl"], "ok": True, "why": "Thionyl chloride turns –OH into a much better leaving group (a chlorosulfite)."}]}]}
 
 P1["rx"]["pred"] = {"title": "Predict the product: swap the nucleophile for the leaving group", "q": "What forms from", "note": "The first case is Worked Example 21.1; the others are reactions of Sections 21.4–21.6, listed here as practice in spotting the leaving group.", "cases": [
@@ -104,7 +106,7 @@ P1["bank"]["nas"] = [
 P2 = {"rx": {}, "steps": {}, "plan": {}, "bank": {}}
 P2["rx"]["acid"] = {"title": "From carboxylic acids", "q": "What forms from", "note": "Reactions and yields from Section 21.3. The DCC case is drawn for benzoic acid and methylamine to show the method; the textbook shows it with amino acids.", "cases": [
     case("2,4,6-trimethylbenzoic acid + SOCl₂", [M("Cc1cc(C)c(C(=O)O)c(C)c1", "2,4,6-trimethylbenzoic acid")], "SOCl₂, CHCl₃", [M("Cc1cc(C)c(C(=O)Cl)c(C)c1", "2,4,6-trimethylbenzoyl chloride"), PLUS, "SO₂ + HCl"], "Thionyl chloride turns –OH into a chlorosulfite, a good leaving group; chloride then substitutes (90%).", alt=["2,4,6-trimethylbenzyl chloride"]),
-    case("acetic acid, heated", [M("CC(=O)O", "acetic acid"), "(2 equiv)"], "800 °C", [Ac2O, PLUS, "H₂O"], "Loss of one water from two acids. The high temperature limits this route to acetic anhydride.", alt=["ethyl acetate"]),
+    case("acetic acid, heated", [M("CC(=O)O", "acetic acid"), "(2 equiv)"], "800 °C", [Ac2O, PLUS, "H₂O"], "Loss of one water from two acids. The high temperature limits this route to acetic anhydride.", alt=["ethyl acetate"], drill="acetic acid (2 equivalents)"),
     case("sodium butanoate + iodomethane", [M("CCCC(=O)[O-]", "butanoate"), PLUS, M("CI", "iodomethane")], "S<sub>N</sub>2", [M("CCCC(=O)OC", "methyl butanoate"), PLUS, "NaI"], "Not an acyl substitution: the carboxylate is the nucleophile in an S<sub>N</sub>2 reaction (97%).", alt=["butanal"]),
     case("benzoic acid + ethanol (Fischer)", [M("OC(=O)c1ccccc1", "benzoic acid"), PLUS, M("CCO", "ethanol")], "HCl catalyst", [M("CCOC(=O)c1ccccc1", "ethyl benzoate"), PLUS, "H₂O"], "Fischer esterification (91%): acid-catalyzed, all steps reversible, driven by excess alcohol.", alt=["diethyl ether"]),
     case("benzoic acid + methylamine, with DCC", [M("OC(=O)c1ccccc1", "benzoic acid"), PLUS, M("CN", "methylamine")], "DCC", [M("CNC(=O)c1ccccc1", "N-methylbenzamide")], "The carbodiimide activates the acid; without it the amine would only make a carboxylate salt.", alt=["methyl benzoate"]),
@@ -122,7 +124,8 @@ P2["plan"]["ester"] = {"title": "Plan an ester or an amide", "q": "Which route m
     {"label": "propyl o-bromobenzoate", "mol": M("CCCOC(=O)c1ccccc1Br", "propyl o-bromobenzoate"), "routes": [
         {"label": "o-bromobenzoic acid + 1-propanol, HCl", "react": [M("OC(=O)c1ccccc1Br", "o-bromobenzoic acid"), PLUS, M("CCCO", "1-propanol")], "cond": "HCl catalyst", "prods": [M("CCCOC(=O)c1ccccc1Br", "propyl o-bromobenzoate"), PLUS, "H₂O"], "ok": True, "why": "Fischer esterification: the acyl part from the acid, the –OR part from the alcohol."},
         {"label": "o-bromobenzoyl chloride + 1-propanol", "react": [M("O=C(Cl)c1ccccc1Br", "o-bromobenzoyl chloride"), PLUS, M("CCCO", "1-propanol")], "cond": "pyridine", "prods": [M("CCCOC(=O)c1ccccc1Br", "propyl o-bromobenzoate")], "ok": True, "why": "Alcoholysis of the acid chloride also works."},
-        {"label": "o-bromobenzoic acid + 2-propanol, HCl", "react": [M("OC(=O)c1ccccc1Br", "o-bromobenzoic acid"), PLUS, M("CC(C)O", "2-propanol")], "cond": "HCl catalyst", "prods": [M("CC(C)OC(=O)c1ccccc1Br", "isopropyl o-bromobenzoate")], "ok": False, "why": "The wrong alcohol: this gives the isopropyl ester, not the propyl ester."}]},
+        {"label": "o-bromobenzoic acid + 2-propanol, HCl", "react": [M("OC(=O)c1ccccc1Br", "o-bromobenzoic acid"), PLUS, M("CC(C)O", "2-propanol")], "cond": "HCl catalyst", "prods": [M("CC(C)OC(=O)c1ccccc1Br", "isopropyl o-bromobenzoate")], "ok": False, "why": "The wrong alcohol: this gives the isopropyl ester, not the propyl ester."},
+        {"label": "propyl benzoate + Br₂, FeBr₃", "react": [M("CCCOC(=O)c1ccccc1", "propyl benzoate")], "cond": "Br₂, FeBr₃", "prods": [M("CCCOC(=O)c1cccc(Br)c1", "propyl m-bromobenzoate")], "ok": False, "why": "The ester group is a meta director (Section 16.4): bromination puts Br meta, not ortho."}]},
     {"label": "N-methylpropanamide", "mol": M("CCC(=O)NC", "N-methylpropanamide"), "routes": [
         {"label": "propanoyl chloride + 2 CH₃NH₂", "react": [M("CCC(=O)Cl", "propanoyl chloride"), PLUS, M("CN", "methylamine"), "(2 equiv)"], "cond": "", "prods": [M("CCC(=O)NC", "N-methylpropanamide"), PLUS, "CH₃NH₃⁺ Cl⁻"], "ok": True, "why": "One equivalent of amine reacts, the second takes up the HCl."},
         {"label": "propanoic acid + CH₃NH₂", "react": [M("CCC(=O)O", "propanoic acid"), PLUS, M("CN", "methylamine")], "cond": "", "prods": [M("CCC(=O)[O-]", "propanoate"), PLUS, "CH₃NH₃⁺"], "ok": False, "why": "The amine is a base: it makes the unreactive carboxylate salt. An activator such as DCC is needed."},
@@ -167,7 +170,7 @@ P3["rx"]["ester"] = {"title": "Reactions of esters", "q": "What forms from", "no
 P3["steps"]["sapon"] = {"title": "Saponification, step by step (Figure 21.8)", "note": "Drawn for ethyl propanoate (Section 21.6); formal charges circled.", "steps": [
     {"d": [M("CCC(=O)OCC", "ethyl propanoate"), "+ OH⁻ →", M("CCC([O-])(O)OCC", "tetrahedral intermediate")], "t": "<b>1. Addition.</b> Hydroxide adds to the ester carbonyl to give a tetrahedral alkoxide intermediate."},
     {"d": [M("CCC([O-])(O)OCC", "tetrahedral intermediate"), "→", M("CCC(=O)O", "propanoic acid"), "+", M("CC[O-]", "ethoxide")], "t": "<b>2. Elimination.</b> The C=O re-forms and ethoxide ion leaves."},
-    {"d": [M("CCC(=O)O", "propanoic acid"), "+", M("CC[O-]", "ethoxide"), "→", M("CCC(=O)[O-]", "propanoate"), "+", M("CCO", "ethanol")], "t": "<b>3. Acid–base.</b> The acid is deprotonated at once. This final step pulls the whole reaction to completion, which is why basic hydrolysis needs a full equivalent of base."},
+    {"d": [M("CCC(=O)O", "propanoic acid"), "+", M("CC[O-]", "ethoxide"), "→", M("CCC(=O)[O-]", "propanoate"), "+", M("CCO", "ethanol")], "t": "<b>3. Acid–base.</b> The acid is deprotonated at once. This final step pulls the whole reaction to completion (and uses up the base, so a full equivalent is needed)."},
     {"d": [M("CCC(=O)[O-]", "propanoate"), "+ H₃O⁺ →", M("CCC(=O)O", "propanoic acid")], "t": "<b>4. Acidification</b>, in a separate step after saponification, gives the carboxylic acid."}]}
 
 P3["rx"]["amide"] = {"title": "Reactions of amides", "q": "What forms from", "note": "Reduction from Section 21.7 (95%); the hydrolyses are drawn for benzamide to show the general reactions the textbook gives.", "cases": [
@@ -176,10 +179,11 @@ P3["rx"]["amide"] = {"title": "Reactions of amides", "q": "What forms from", "no
     case("N-methyldodecanamide + LiAlH₄", [M("CCCCCCCCCCCC(=O)NC", "N-methyldodecanamide")], "1. LiAlH₄, ether  2. H₂O", [M("CCCCCCCCCCCCNC", "dodecylmethylamine")], "C=O becomes CH₂: the oxygen leaves (as an aluminate), giving an iminium ion that is reduced again. Only amides do this.", alt=["1-dodecanol"])]}
 
 P3["plan"]["amine"] = {"title": "An amine from an amide", "q": "Which route makes", "intro": "Look for a CH₂ next to the nitrogen and replace it with C=O: that's the amide to reduce.",
-    "note": "Worked Example 21.4. The ✗ route was added here to show the carbon count.", "targets": [
+    "note": "Worked Example 21.4. The ✗ routes were added here to show the carbon count and where the C=O sits.", "targets": [
     {"label": "N-ethylaniline", "mol": M("CCNc1ccccc1", "N-ethylaniline"), "routes": [
         {"label": "N-phenylacetamide + LiAlH₄", "react": [M("CC(=O)Nc1ccccc1", "N-phenylacetamide")], "cond": "1. LiAlH₄, ether  2. H₂O", "prods": [M("CCNc1ccccc1", "N-ethylaniline")], "ok": True, "why": "The CH₂ next to nitrogen was the C=O."},
-        {"label": "N-phenylformamide + LiAlH₄", "react": [M("O=CNc1ccccc1", "N-phenylformamide")], "cond": "1. LiAlH₄, ether  2. H₂O", "prods": [M("CNc1ccccc1", "N-methylaniline")], "ok": False, "why": "One carbon short: this gives N-methylaniline."}]}]}
+        {"label": "N-phenylformamide + LiAlH₄", "react": [M("O=CNc1ccccc1", "N-phenylformamide")], "cond": "1. LiAlH₄, ether  2. H₂O", "prods": [M("CNc1ccccc1", "N-methylaniline")], "ok": False, "why": "One carbon short: this gives N-methylaniline."},
+        {"label": "N-ethylbenzamide + LiAlH₄", "react": [M("CCNC(=O)c1ccccc1", "N-ethylbenzamide")], "cond": "1. LiAlH₄, ether  2. H₂O", "prods": [M("CCNCc1ccccc1", "N-ethylbenzylamine")], "ok": False, "why": "The C=O was on the ring side: reducing it gives N-ethylbenzylamine, with a CH₂ between the ring and nitrogen."}]}]}
 
 P3["bank"]["ea"] = [
     ["Ester hydrolysis in base is called:", ["saponification", "esterification", "transesterification", "aminolysis"], 0, "From <i>sapo</i>, soap."],
@@ -210,12 +214,12 @@ P4["ir"]["deriv"] = {"title": "IR: carbonyl bands of acid derivatives", "note": 
     {"label": "acetic anhydride", "bands": [[2950, 40, 0.25, ""], [1820, 25, 0.8, "1820"], [1760, 25, 0.95, "1760"], [1120, 50, 0.7, ""]],
      "text": "Anhydrides show a pair of carbonyl bands, at 1820 and 1760 cm⁻¹."},
     {"label": "ethyl acetate", "bands": [[2980, 50, 0.35, ""], [1735, 30, 0.95, "C=O 1735"], [1240, 50, 0.8, "C–O"], [1050, 40, 0.5, ""]],
-     "text": "Esters absorb at 1735 cm⁻¹, a little higher than aldehydes (1730) or ketones (1715)."},
+     "text": "Esters absorb at 1735 cm⁻¹, a little higher than aldehydes (1730 cm⁻¹) or ketones (1715 cm⁻¹)."},
     {"label": "acetamide", "bands": [[3350, 120, 0.55, "N–H"], [3180, 100, 0.5, ""], [1690, 35, 0.95, "C=O 1690"], [1600, 30, 0.6, ""]],
      "text": "Amides absorb at the low end: nitrogen's lone pair delocalizes into the C=O (resonance), lengthening the bond. N,N-Dimethylacetamide is at 1650 cm⁻¹."}]}
 P4["nmr"]["etoac"] = {"title": "¹H NMR of ethyl acetate", "note": "Shifts from Figure 21.11, drawn schematically; areas are the proton counts.", "spectra": [
     {"label": "ethyl acetate", "max": 5, "mol": M("CCOC(C)=O", "ethyl acetate"), "signals": [[4.10, 4, 2, "–OCH₂–, q (2H)"], [2.01, 1, 3, "CH₃C=O, s (3H)"], [1.23, 3, 3, "–CH₃, t (3H)"]],
-     "text": "Hydrogens on the carbon next to a C=O absorb near 2 δ (the acetyl CH₃ at 2.01). The –OCH₂– protons are further deshielded by the neighboring oxygen (4.10)."}]}
+     "text": "Hydrogens on the carbon next to a C=O absorb near 2 δ (the acetyl CH₃ at 2.01 δ). The –OCH₂– protons are further deshielded by the neighboring oxygen (4.10 δ)."}]}
 P4["bars"]["c13"] = {"title": "¹³C NMR: where carbonyl carbons absorb", "unit": "δ", "keyA": "carbonyl carbon", "keyB": "",
     "rows": [[n, v, "", 0] for n, v in [("acetone", 205.6), ("acetaldehyde", 201.0), ("acetic acid", 177.3), ("acetamide", 172.6), ("ethyl acetate", 170.7), ("acetyl chloride", 170.3), ("acetic anhydride", 166.9)]],
     "text": "Aldehydes and ketones absorb near 200 δ; acid derivatives all fall in 160–180 δ, too close together to tell them apart reliably.",
@@ -223,17 +227,17 @@ P4["bars"]["c13"] = {"title": "¹³C NMR: where carbonyl carbons absorb", "unit"
 P4["steps"]["lactam"] = {"title": "β-Lactam antibiotics", "note": "Structures from Chemistry Matters; the four-membered β-lactam ring is highlighted. Configurations checked with RDKit: penicillin G is (2S,5R,6R).", "steps": [
     {"d": [M(PENG, "benzylpenicillin (penicillin G)", hl=ring4(PENG))], "t": "<b>Penicillin G.</b> A four-membered lactam (cyclic amide) fused to a five-membered sulfur ring, with an acylamino side chain (RCONH–) next to the lactam carbonyl. Changing that side chain gives hundreds of analogs."},
     {"d": [M(AMP, "ampicillin", hl=ring4(AMP))], "t": "<b>Ampicillin</b> has an α-aminophenylacetamido side chain, PhCH(NH₂)CONH–."},
-    {"d": [M(CEPH, "cephalexin", hl=ring4(CEPH))], "t": "<b>Cephalexin</b> (Keflex), a cephalosporin: the β-lactam is fused to an unsaturated six-membered sulfur ring. Cephalosporins are generally more active, especially against resistant bacteria."},
+    {"d": [M(CEPH, "cephalexin", hl=ring4(CEPH))], "t": "<b>Cephalexin</b> (Keflex), a cephalosporin: the β-lactam is fused to an unsaturated six-membered sulfur ring. Cephalosporins generally have much greater antibacterial activity than penicillins, especially against resistant bacteria."},
     {"d": ["β-lactam + transpeptidase–OH", "→", "ring-opened acyl–enzyme (inactive)"], "t": "<b>How they work.</b> The strained β-lactam acylates the transpeptidase enzyme that builds and repairs bacterial cell walls: a nucleophilic acyl substitution. With the wall weakened, the cell ruptures."}]}
 P4["bank"]["more"] = [
     ["The most common thioesters in nature are:", ["acyl CoA's", "acyl phosphates", "lactones", "nylons"], 0, "Such as acetyl CoA."],
     ["N-Acetylglucosamine is made from glucosamine and acetyl CoA by:", ["aminolysis of a thioester", "ester hydrolysis", "a Grignard reaction", "reduction"], 0, "Section 21.8."],
     ["Nylon 66 is made from:", ["adipic acid and hexamethylenediamine", "ethylene glycol and terephthalic acid", "ethylene", "lactic acid"], 0, "Six carbons each."],
-    ["Nylons and polyesters are:", ["step-growth polymers", "chain-growth polymers", "addition polymers of alkenes", "proteins"], 0, "Bonds form between difunctional monomers."],
-    ["An acid anhydride shows how many C=O IR bands?", ["two (1820 and 1760 cm⁻¹)", "one at 1810", "one at 1690", "none"], 0, "Section 21.10."],
-    ["Which absorbs at the lowest C=O wavenumber?", ["N,N-dimethylacetamide (1650)", "acetyl chloride (1810)", "ethyl acetate (1735)", "acetone (1715)"], 0, "Amide resonance lengthens the C=O."],
+    ["Nylons and polyesters are:", ["step-growth polymers", "chain-growth polymers", "addition polymers of alkenes", "natural rubbers"], 0, "Bonds form between difunctional monomers."],
+    ["An acid anhydride shows how many C=O IR bands?", ["two (1820 and 1760 cm⁻¹)", "one at 1810 cm⁻¹", "one at 1690 cm⁻¹", "none"], 0, "Section 21.10."],
+    ["Which absorbs at the lowest C=O wavenumber?", ["N,N-dimethylacetamide (1650 cm⁻¹)", "acetyl chloride (1810 cm⁻¹)", "ethyl acetate (1735 cm⁻¹)", "acetone (1715 cm⁻¹)"], 0, "Amide resonance lengthens the C=O."],
     ["The carbonyl carbons of acid derivatives absorb in ¹³C NMR at:", ["160–180 δ", "near 200 δ", "50–80 δ", "100–150 δ"], 0, "Aldehydes and ketones: near 200."],
-    ["Penicillin was isolated as a pure substance in 1939 by:", ["Florey and Chain", "Fleming", "Pasteur", "Carothers"], 0, "Fleming, Florey and Chain shared the 1945 Nobel Prize."],
+    ["Penicillin was isolated in 1939 by:", ["Florey and Chain", "Fleming", "Pasteur", "Carothers"], 0, "Fleming, Florey and Chain shared the 1945 Nobel Prize."],
     ["β-Lactam antibiotics kill bacteria by:", ["acylating the transpeptidase that builds cell walls", "dissolving DNA", "blocking photosynthesis", "oxidizing membranes"], 0, "Chemistry Matters."]]
 
 for name, data in (("learn-21-basics", P1), ("learn-21-acids", P2), ("learn-21-esters", P3), ("learn-21-more", P4)):

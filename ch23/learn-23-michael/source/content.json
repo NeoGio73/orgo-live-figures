@@ -83,7 +83,7 @@
      {
       "t": "α carbon",
       "ok": false,
-      "fb": "Not quite. Not quite."
+      "fb": "Not quite. The nucleophile adds at the acceptor's β carbon, the far end of the C=C."
      }
     ]
    }
@@ -99,7 +99,7 @@
    "examples": {
     "sports": "The Robinson annulation is a two-play combination that scores a whole new ring.",
     "music": "Michael, then aldol: two familiar movements combined into one piece.",
-    "food": "Enamine chemistry happens in the browning reactions of cooking, between amines and carbonyls.",
+    "food": "Amines and carbonyls also react with each other in the browning of cooked food, though mainly through imines rather than enamines.",
     "gaming": "Enamines are a neutral, easy-to-handle version of the enolate: same moves, less risk.",
     "health": "The Robinson annulation was a key step in a synthesis of the hormone estrone.",
     "racing": "An enamine is the reliable street version of the high-strung enolate race engine."
@@ -126,12 +126,12 @@
      {
       "t": "two Claisen condensations",
       "ok": false,
-      "fb": "Not quite. Not quite."
+      "fb": "Not quite. No ester is involved: it's a Michael reaction followed by an intramolecular aldol condensation."
      },
      {
       "t": "a Diels–Alder reaction",
       "ok": false,
-      "fb": "Not quite. Not quite."
+      "fb": "Not quite. That also makes a six-membered ring, but in one step from a diene; a Robinson annulation is a Michael reaction, then an aldol condensation."
      }
     ]
    }
@@ -141,15 +141,15 @@
    "short": "Biological",
    "title": "Biological carbonyl condensations, and a prologue to metabolism",
    "text": {
-    "book": "<p>Aldol reactions are especially common in carbohydrate metabolism, catalyzed by <b>aldolases</b>. Type I aldolases, in animals and higher plants, work through an enamine; type II, in fungi and bacteria, use a metal ion (usually Zn<sup>2+</sup>) as a Lewis acid and work through an enolate. In glucose biosynthesis, dihydroxyacetone phosphate and glyceraldehyde 3-phosphate give fructose 1,6-bisphosphate. These are mixed aldol reactions, which would give mixtures in the laboratory but are selective in living systems because of the enzyme.</p><p>Claisen condensations occur in many pathways too. In fatty-acid biosynthesis, decarboxylation of malonyl ACP gives an enolate that adds to an acyl group bonded through a thioester to a synthase enzyme; the tetrahedral intermediate expels the synthase, giving acetoacetyl ACP (ACP, acyl carrier protein). Butyryl synthase and malonyl ACP likewise give 3-ketohexanoyl ACP.</p><p><b>Biochemistry is carbonyl chemistry.</b> Almost all metabolic pathways use the four fundamental carbonyl reactions: nucleophilic addition, nucleophilic acyl substitution, α substitution and carbonyl condensation. In glycolysis, glucose opens from its cyclic hemiacetal to its open-chain aldehyde, tautomerizes through an enol to fructose, and fructose, a β-hydroxy ketone, is cleaved by a retro-aldol reaction into two three-carbon molecules, one ketone and one aldehyde; further carbonyl reactions lead to pyruvate.</p>",
-    "plain": "<p><b>Aldolases:</b> type I (enamine, animals), type II (Zn²⁺, enolate; fungi, bacteria). DHAP + G3P → fructose 1,6-bisphosphate.</p><p><b>Claisen in fat synthesis:</b> malonyl ACP → acetoacetyl ACP + CO₂.</p><p><b>Glycolysis:</b> fructose is split by a retro-aldol.</p><p>Biochemistry is carbonyl chemistry.</p>"
+    "book": "<p>Aldol reactions are especially common in carbohydrate metabolism, catalyzed by <b>aldolases</b>. Type I aldolases, found primarily in animals and higher plants, work through an enamine; type II, found primarily in fungi and bacteria, use a metal ion (usually Zn<sup>2+</sup>) as a Lewis acid and work through an enolate. In glucose biosynthesis, dihydroxyacetone phosphate and glyceraldehyde 3-phosphate give fructose 1,6-bisphosphate. These are mixed aldol reactions, which would give mixtures in the laboratory but are selective in living systems because of the enzyme.</p><p>Claisen condensations occur in many pathways too. In fatty-acid biosynthesis, decarboxylation of malonyl ACP gives an enolate that adds to an acyl group bonded through a thioester to a synthase enzyme; the tetrahedral intermediate expels the synthase, giving acetoacetyl ACP (ACP, acyl carrier protein). Butyryl synthase and malonyl ACP likewise give 3-ketohexanoyl ACP.</p><p><b>Biochemistry is carbonyl chemistry.</b> Almost all metabolic pathways use the four fundamental carbonyl reactions: nucleophilic addition, nucleophilic acyl substitution, α substitution and carbonyl condensation. In glycolysis, glucose opens from its cyclic hemiacetal to its open-chain aldehyde, tautomerizes through an enol to fructose, and fructose, a β-hydroxy ketone, is cleaved by a retro-aldol reaction into two three-carbon molecules, one ketone and one aldehyde; further carbonyl reactions lead to pyruvate.</p>",
+    "plain": "<p><b>Aldolases:</b> type I (enamine; mainly animals and plants), type II (Zn²⁺, enolate; mainly fungi and bacteria). DHAP + G3P → fructose 1,6-bisphosphate.</p><p><b>Claisen in fat synthesis:</b> malonyl ACP → acetoacetyl ACP + CO₂.</p><p><b>Glycolysis:</b> fructose is split by a retro-aldol.</p><p>Biochemistry is carbonyl chemistry.</p>"
    },
    "examples": {
     "sports": "Every sprint burns glucose through glycolysis, including a retro-aldol step.",
     "music": "Metabolism is a symphony written with four carbonyl reactions.",
     "food": "Fats you eat and fats you make: the second kind are built by Claisen condensations.",
     "gaming": "Enzymes are the referees that make a messy mixed aldol come out clean.",
-    "health": "Aldolase deficiencies and fatty-acid synthesis are both active areas of medical research.",
+    "health": "Fatty-acid synthesis, built on Claisen condensations, is a target of some anticancer and antibacterial drug research.",
     "racing": "Glycolysis is the cell's quick-start fuel system."
    },
    "visual": [

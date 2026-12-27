@@ -48,8 +48,8 @@
     "sports": "Fischer esterification is a tug-of-war at K ≈ 1: whichever side has more players (alcohol or water) wins.",
     "music": "DCC is the session player that makes the amide band possible: it's left over (as a urea) when the track is done.",
     "food": "Fruit flavors such as ethyl esters are made in industry by Fischer-type esterification.",
-    "gaming": "A pre-buff: activate the acid (SOCl₂, H⁺, DCC or ATP) before it can attack.",
-    "health": "The DCC method makes small peptides, the building blocks of many drugs.",
+    "gaming": "A pre-buff: activate the acid (SOCl₂, H⁺, DCC or ATP) before it can be attacked.",
+    "health": "The DCC method joins amino acids into small peptides, and some drugs are peptides.",
     "racing": "Borane is a precision tool: it reduces the –CO₂H and leaves the nitro group alone."
    },
    "visual": [
@@ -370,7 +370,7 @@
   },
   {
    "who": "T",
-   "text": "A Grignard reagent won't stop: the ketone it makes reacts faster than the acid chloride. A Gilman reagent, lithium diorganocopper, stops at the ketone, and it only reacts with acid chlorides."
+   "text": "A Grignard reagent won't stop: the ketone it makes reacts with the Grignard reagent too fast to be isolated. A Gilman reagent, lithium diorganocopper, stops at the ketone, and it only reacts with acid chlorides."
   }
  ],
  "mindmap": {

@@ -41,7 +41,7 @@
    "short": "Malonic ester",
    "title": "Enolate alkylation and the malonic ester synthesis",
    "text": {
-    "book": "<p>The most useful reaction of enolate ions is <b>alkylation</b> by an alkyl halide, which forms a new C–C bond and joins two smaller pieces. It is an S<sub>N</sub>2 reaction, with all of S<sub>N</sub>2's limits: the leaving group can be chloride, bromide, iodide or tosylate; the alkyl group should be methyl or primary, preferably allylic or benzylic; secondary halides react poorly, tertiary halides not at all (E2 elimination wins), and vinylic and aryl halides are unreactive because backside approach is blocked.</p><p>The <b>malonic ester synthesis</b> turns an alkyl halide into a carboxylic acid two carbons longer, RX → RCH<sub>2</sub>CO<sub>2</sub>H. Diethyl malonate (p<i>K</i><sub>a</sub> 13) is deprotonated by sodium ethoxide in ethanol, and the enolate is alkylated; with one α hydrogen left, a second alkylation is possible. Heating with aqueous HCl hydrolyzes both esters, and the malonic acid loses CO<sub>2</sub>. <b>Decarboxylation</b> is not a general reaction of acids: only substituted malonic acids and β-keto acids, with a second carbonyl two atoms from the –CO<sub>2</sub>H, lose CO<sub>2</sub> on heating, by a cyclic mechanism that first gives an enol. 1-Bromobutane gives hexanoic acid (and, with a second alkylation by CH<sub>3</sub>I, 2-methylhexanoic acid), and 1,4-dibromobutane with two equivalents of base gives cyclopentanecarboxylic acid, the second alkylation closing a ring. Three- to six-membered rings can be made, in falling yields. Heptanoic acid comes from 1-bromopentane (Worked Example 22.2).</p>",
+    "book": "<p>The most useful reaction of enolate ions is <b>alkylation</b> by an alkyl halide, which forms a new C–C bond and joins two smaller pieces. It is an S<sub>N</sub>2 reaction, with all of S<sub>N</sub>2's limits: the leaving group can be chloride, bromide, iodide or tosylate; the alkyl group should be methyl or primary, preferably allylic or benzylic; secondary halides react poorly, tertiary halides not at all (E2 elimination wins), and vinylic and aryl halides are unreactive because backside approach is blocked.</p><p>The <b>malonic ester synthesis</b> turns an alkyl halide into a carboxylic acid two carbons longer, RX → RCH<sub>2</sub>CO<sub>2</sub>H. Diethyl malonate (p<i>K</i><sub>a</sub> 13) is deprotonated by sodium ethoxide in ethanol, and the enolate is alkylated; with one α hydrogen left, a second alkylation is possible. Heating with aqueous HCl hydrolyzes both esters, and the malonic acid loses CO<sub>2</sub>. <b>Decarboxylation</b> is not a general reaction of acids: only substituted malonic acids and β-keto acids, with a second carbonyl two atoms from the –CO<sub>2</sub>H, lose CO<sub>2</sub> on heating, by a cyclic mechanism that first gives an enol. 1-Bromobutane gives hexanoic acid (and, with a second alkylation by CH<sub>3</sub>I, 2-methylhexanoic acid), and 1,4-dibromobutane with two equivalents of base gives cyclopentanecarboxylic acid, the second alkylation closing a ring. Three- to six-membered rings can be made; yields fall as the ring gets larger. Heptanoic acid comes from 1-bromopentane (Worked Example 22.2).</p>",
     "plain": "<p><b>Enolate + R–X (S<sub>N</sub>2):</b> new C–C bond. R = methyl, 1°, allylic, benzylic. Not 3° (E2), not vinyl or aryl.</p><p><b>Malonic ester synthesis:</b> RX → RCH₂CO₂H (+2 C).</p><ol><li>NaOEt, then RX (repeat for a second R)</li><li>H₃O⁺, heat: hydrolysis, then −CO₂</li></ol><p>Only malonic and β-keto acids decarboxylate.</p>"
    },
    "examples": {
@@ -163,12 +163,12 @@
      {
       "t": "ammonia",
       "ok": false,
-      "fb": "Not quite. Not quite. Urea supplies both nitrogens."
+      "fb": "Not quite. Urea supplies both nitrogens."
      },
      {
       "t": "ethanol",
       "ok": false,
-      "fb": "Not quite. Not quite."
+      "fb": "Not quite. Ethanol is what the ester groups lose as the ring closes, not a reactant."
      }
     ]
    }

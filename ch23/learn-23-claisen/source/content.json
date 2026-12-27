@@ -49,7 +49,7 @@
     "music": "One partner who can only play harmony (benzaldehyde) makes the duet clean.",
     "food": "Benzaldehyde (almond flavor) is a classic acceptor in mixed aldol reactions.",
     "gaming": "Ring closure is a respawn that always picks the most stable spawn point: five or six, never three.",
-    "health": "Many drugs contain cyclopentenone or cyclohexenone rings made by intramolecular aldols.",
+    "health": "Intramolecular aldols and Robinson annulations are classic ways to build the cyclohexenone rings of steroids.",
     "racing": "A five-membered ring is a smooth corner; a three-membered ring is a hairpin with no room."
    },
    "visual": [
@@ -300,7 +300,7 @@
    "part": "p3"
   },
   {
-   "q": "Ethyl 2-oxocyclohexanecarboxylate + allyl bromide, then H₃O⁺ and heat, gives:",
+   "q": "Ethyl 2-oxocyclohexanecarboxylate + NaOEt and allyl bromide, then H₃O⁺ and heat, gives:",
    "options": [
     "2-allylcyclohexanone",
     "allylcyclohexane",

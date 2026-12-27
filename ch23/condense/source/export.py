@@ -47,11 +47,11 @@ txt1 = ("The energy of the aldol step itself, two molecules joining into one β-
 uphill = all(deh[k][0] > 0 for k in deh)
 txt1b = ("The second step, loss of water from the aldol to give the conjugated enone, in water: "
          + ", ".join(f"{NAME1[k]} {kj(deh[k][0])}" for k in deh) + "; the two steps together: " + ", ".join(f"{NAME1[k]} {kj(add[k][0] + deh[k][0])}" for k in deh) + ". "
-         + ("By electronic energy alone, the dehydration is uphill for every one of them. What drives it is what these numbers leave out: one molecule becomes two, the enone and a water molecule, a gain in entropy that grows with temperature, which is why aldol condensations are warmed. "
+         + ("By electronic energy alone, the dehydration is uphill for every one of them. What drives it is probably largely what these numbers leave out: one molecule becomes two, the enone and a water molecule, a gain in entropy that grows with temperature, and the zero-point and thermal terms, which also tend to favor freeing a water molecule (no free energies were computed here). The textbook says only that the reaction is heated. "
             "Removing the water as it forms pulls the reaction further, by Le Châtelier's principle. That is how cyclohexanone, with only 22% aldol at equilibrium, can give 92% of the enone. "
             if uphill else
             "Where the dehydration is downhill it adds to the drive; it also makes two molecules from one, a gain in entropy that these electronic energies leave out. ")
-         + "Conjugation helps too: the C=C ends up next to the C=O, the most stable place for it (Figure 23.3).")
+         + "The textbook adds that conjugation helps: the C=C ends up next to the C=O, the most stable place for it (Figure 23.3); no unconjugated isomer was computed here to test that.")
 vA = {"id": "aldol", "kind": "plot", "tab": "Sections 23.1 and 23.3", "sub": "aldol and dehydration", "title": "Does the aldol step favor the product?", "text": txt1,
       "table": {"caption": "ΔE: aldol step E(aldol) − 2E(carbonyl); dehydration E(enone) + E(H₂O) − E(aldol). Electronic energies, B3LYP/6-31+G* at B3LYP/6-31G* geometries.",
                 "head": ["Compound", "Aldol step, water", "Aldol step, gas", "Dehydration, water", "Both, water", "Textbook"],
@@ -75,13 +75,14 @@ svg2 = hbars(rows2, "computed ΔE of ring closure + dehydration, in water, kJ/mo
 txt2 = ((("Figure 23.4, computed. From 2,5-hexanedione, closing the five-membered ring and losing water (path a) comes out " + kj(rr["hexd"]["good"])
          + f"; closing the three-membered ring (path b) comes out {kj(rr['hexd']['bad'])}. The cyclopentenone is {kj(rr['hexd']['bad'] - rr['hexd']['good']).lstrip('+')} more stable than the cyclopropene, which carries the strain of a three-membered ring with a double bond in it. ") if "hexd" in rr else "")
         + ((f"From 2,6-heptanedione, the cyclohexenone ({kj(rr['heptd']['good'])}) beats the acylcyclobutene ({kj(rr['heptd']['bad'])}) by {kj(rr['heptd']['bad'] - rr['heptd']['good']).lstrip('+')}. ") if "heptd" in rr else "")
-        + "Since every step of an intramolecular aldol is reversible, the reaction settles on the far more stable, strain-free ring, as the textbook says. The two products from one diketone are isomers, so their difference needs no entropy correction.")
+        + "Since every step of an intramolecular aldol is reversible, the reaction settles on the far more stable, relatively strain-free ring, as the textbook says. The two products from one diketone are isomers, so the entropy correction to their difference is small. Even the favored ring closures come out uphill by electronic energy; as in the aldol view, the water molecule set free, an entropy gain these numbers leave out, helps pull them forward.")
 vR = {"id": "ring", "kind": "plot", "tab": "Section 23.6", "sub": "which ring?", "title": "Why the five-membered ring wins", "text": txt2,
       "table": {"caption": "ΔE = E(ring product) + E(H₂O) − E(diketone); electronic energies", "head": ["Diketone", "Product", "ΔE in water", "ΔE gas phase"],
                 "rows": [[dn, n, kj(rr[d0][s]), kj(rr[d0][s + "g"])] for d0, dn, good, gn, bad, bn in RING for n, s in ((gn, "good"), (bn, "bad"))]},
       "variants": [{"label": "In water", "svg": svg2}]}
 
 # ---------------------------------------------------------------- view 3: Claisen driving force
+RT10 = 8.314462618e-3 * 298.15 * 2.302585093
 c1w, c1g = dE(["EAA", "EtOH"], ["EtOAc", "EtOAc"]), dE(["EAA", "EtOH"], ["EtOAc", "EtOAc"], False)
 c2w, c2g = dE(["EAA_base", "EtOH"], ["EAA", "EtOH_base"]), dE(["EAA_base", "EtOH"], ["EAA", "EtOH_base"], False)
 print("claisen", round(c1w, 1), round(c2w, 1), round(c1g, 1), round(c2g, 1))
@@ -91,8 +92,8 @@ def cbars(a, b, lab):
     return hbars(rows, lab, (np.floor((min(0, min(v)) - 10) / 20) * 20, np.ceil((max(0, max(v)) + 30) / 20) * 20), xstep=40, L=330, rowh=40)
 txt3 = (f"The Claisen condensation of ethyl acetate in two stages, in water. The condensation itself, two esters giving the β-keto ester and ethanol, comes out at {kj(c1w)}: "
         + ("not favorable on its own. " if c1w > 0 else "only modestly favorable. ")
-        + f"Then ethoxide removes the doubly activated hydrogen of the product (ethyl acetoacetate, pK<sub>a</sub> 11; ethanol, 16): {kj(c2w)}. Together, {kj(c1w + c2w)}. "
-        + "That second step is the textbook's driving force: it pulls the whole equilibrium to the product side, and it uses up the base, which is why a full equivalent is needed. "
+        + f"Then ethoxide removes the doubly activated hydrogen of the product: {kj(c2w)} in the calculation. The pK<sub>a</sub> values (ethyl acetoacetate 11, Table 22.1; ethanol 16, Section 22.5) put this step at about {kj(-5 * RT10)}, so the solvent model overstates it, as it does for small anions such as ethoxide; the calculated total, {kj(c1w + c2w)}, is therefore no proof that the equilibrium is pulled over. "
+        + "The textbook names that second step as the driving force: it pulls the whole equilibrium to the product side, and it uses up the base, which is why a full equivalent is needed. "
         + "Both stages turn two molecules into two, so entropy changes little.")
 vC = {"id": "claisen", "kind": "plot", "tab": "Section 23.7", "sub": "the driving force", "title": "What drives a Claisen condensation?", "text": txt3,
       "table": {"caption": "Electronic energies, B3LYP/6-31+G* at B3LYP/6-31G* geometries; ethyl acetate, ethyl acetoacetate, its enolate, ethanol and ethoxide are the Chapter 20 and 22 calculations",
@@ -121,11 +122,11 @@ col4, sc4 = shared_scale(M, ["MVK"])
 vM = {"id": "michael", "kind": "3d", "tab": "Section 23.10", "sub": "a Michael acceptor", "mols": ["MVK"], "colors": col4, "scale": sc4, "title": "3-Buten-2-one, the Michael acceptor",
       "text": (f"Where does a nucleophile add to 3-buten-2-one? Its lowest unoccupied orbital, the one an incoming nucleophile fills, lies at {ev(lu['energy_eV'])} eV and is spread over the whole conjugated system: "
                f"{sh('MVK', b_) * 100:.0f}% on the β carbon (the CH₂ end), {sh('MVK', a_) * 100:.0f}% on the α carbon, {sh('MVK', c_) * 100:.0f}% on the carbonyl carbon and {sh('MVK', o_) * 100:.0f}% on oxygen. "
-               + ("The β carbon carries the largest share, so conjugation has carried the carbonyl's electron-poor character out to the far end of the C=C: the β carbon is where a soft, stabilized nucleophile such as a β-dicarbonyl enolate adds. "
+               + ("The β carbon carries the largest share: an incoming nucleophile's electrons can go to the far end of the C=C, which is where a stabilized nucleophile such as a β-dicarbonyl enolate adds (Section 23.10). "
                   if sh("MVK", b_) >= max(sh("MVK", a_), sh("MVK", c_)) else
-                  "The β carbon and the carbonyl carbon both carry large shares: both are electrophilic sites, and stabilized enolates, which are soft nucleophiles, add at the β carbon. ")
-               + f"The potential map tells a related story more weakly: over the faces of the β carbon it is {kj(mface['beta'])}, and over the carbonyl carbon {kj(mface['carbonyl'])}."),
-      "table": {"caption": "B3LYP/6-31+G* at the B3LYP/6-31G* geometry; orbital shares by projection onto intrinsic atomic orbitals", "head": ["Atom", "Share of the LUMO", "Charge (IAO)", "Potential over the faces"],
+                  "The β carbon and the carbonyl carbon both carry large shares: both are electrophilic sites, and stabilized enolates add at the β carbon (Section 23.10). ")
+               + f"The potential map points the same way, even more clearly: over the faces of the β carbon it is {kj(mface['beta'])}, and over the carbonyl carbon {kj(mface['carbonyl'])}. The partial charges alone don't show it (the carbonyl carbon is the most positive atom), which is why the orbital and the potential are the better guides. Orbitals, charges and the map come from the gas-phase density."),
+      "table": {"caption": "B3LYP/6-31+G* at the B3LYP/6-31G* geometry; orbital shares by projection onto intrinsic atomic orbitals", "head": ["Atom", "Share of the LUMO", "Charge (IAO, e; CH₂ and CH with their H)", "Potential over the faces"],
                 "rows": [["β carbon (CH₂)", f"{sh('MVK', b_) * 100:.0f}%", sgn(withH(mv, b_)), kj(mface["beta"])], ["α carbon (CH)", f"{sh('MVK', a_) * 100:.0f}%", sgn(withH(mv, a_)), "—"],
                          ["carbonyl carbon", f"{sh('MVK', c_) * 100:.0f}%", sgn(mv["iao_charges"][c_]), kj(mface["carbonyl"])], ["oxygen", f"{sh('MVK', o_) * 100:.0f}%", sgn(mv["iao_charges"][o_]), "—"]]}}
 dk = ["enamine", "MeCHO_enol", "propene"]
@@ -138,15 +139,15 @@ for k in dk:
 print("donors", {k: {a: round(b, 3) for a, b in v.items()} for k, v in dd.items()})
 order_e = sorted(dk, key=lambda k: -dd[k]["e"])
 vN = {"id": "enamine", "kind": "3d", "tab": "Section 23.11", "sub": "enamine vs enol", "mols": dk, "colors": col5, "scale": sc5, "title": "An enamine, an enol and an alkene",
-      "text": ("Section 23.11 says an enamine is electronically like an enolate: the nitrogen lone pair pushes electron density onto the α carbon. Here it is beside the Chapter 22 enol and propene. "
+      "text": ("Section 23.11 says an enamine is electronically like an enolate: the nitrogen lone pair pushes electron density onto the α carbon. Here it is beside the neutral Chapter 22 enol and propene (an enolate, being an anion, isn't comparable on this scale). "
                f"Highest occupied orbital, the electrons a nucleophile gives up: {', '.join(NM5[k] + ' ' + ev(dd[k]['e']) + ' eV' for k in order_e)}. "
-               + ("The enamine's is highest, so it is the best electron donor of the three, nitrogen being a better lone-pair donor than oxygen. " if order_e[0] == "enamine" else "")
-               + f"Its HOMO is pushed toward the CH₂ end too: {dd['enamine']['s1'] * 100:.0f}% on the CH₂ carbon and {dd['enamine']['s2'] * 100:.0f}% on the other C=C carbon, against {dd['propene']['s1'] * 100:.0f}% and {dd['propene']['s2'] * 100:.0f}% in propene. "
-               + f"The CH₂ group carries {sgn(dd['enamine']['q'])} in the enamine, {sgn(dd['MeCHO_enol']['q'])} in the enol and {sgn(dd['propene']['q'])} in propene (IAO charges, H included). "
-               + (f"Over the faces of the CH₂ carbon the potential is {kj(dd['enamine']['face'])} in the enamine, against {kj(dd['propene']['face'])} in propene: the red shift toward the α position that the textbook's map shows. "
+               + ("The enamine's is highest, so it is the best electron donor of the three, consistent with the usual explanation that nitrogen donates its lone pair more readily than oxygen. " if order_e[0] == "enamine" else "")
+               + f"Its HOMO has {dd['enamine']['s1'] * 100:.0f}% on the CH₂ carbon and only {dd['enamine']['s2'] * 100:.0f}% on the other C=C carbon (against {dd['propene']['s1'] * 100:.0f}% and {dd['propene']['s2'] * 100:.0f}% in propene); much of the rest is on nitrogen, so of the two C=C carbons the CH₂ end is the one that reacts. "
+               + f"The CH₂ group carries {sgn(dd['enamine']['q'])} e in the enamine, {sgn(dd['MeCHO_enol']['q'])} e in the enol and {sgn(dd['propene']['q'])} e in propene (IAO charges, H included). "
+               + (f"Over the faces of the CH₂ carbon the potential is {kj(dd['enamine']['face'])} in the enamine, against {kj(dd['propene']['face'])} in propene: the red shift toward the α position that the textbook's map shows. " + (f"(The enol's is {kj(dd['MeCHO_enol']['face'])}, less negative than propene's, because its own O–H hydrogen sits near that carbon; see Chapter 22.)" if dd['MeCHO_enol']['face'] > dd['propene']['face'] else "")
                   if dd["enamine"]["face"] < dd["propene"]["face"] else
                   f"Over the faces of the CH₂ carbon the potential is {kj(dd['enamine']['face'])} in the enamine and {kj(dd['propene']['face'])} in propene.")),
-      "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* geometries; ethenol and propene are the Chapter 22 calculations", "head": ["Molecule", "HOMO energy", "HOMO on CH₂ C / other C=C carbon", "Charge on CH₂ (with H)", "Potential over the CH₂ carbon"],
+      "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* geometries; ethenol and propene are the Chapter 22 calculations", "head": ["Molecule", "HOMO energy", "HOMO on CH₂ C / other C=C carbon", "Charge on CH₂ (with H), e", "Potential over the CH₂ carbon"],
                 "rows": [[NM5[k], f"{ev(dd[k]['e'])} eV", f"{dd[k]['s1'] * 100:.0f}% / {dd[k]['s2'] * 100:.0f}%", sgn(dd[k]["q"]), kj(dd[k]["face"])] for k in dk]}}
 
 views = [vA, vR, vC, vM, vN]
@@ -154,8 +155,8 @@ NAMES = {"MVK": "3-buten-2-one", **NM5}
 mols = {v["id"]: {k: mol_entry(M[k], NAMES[k]) for k in v["mols"]} for v in views if v["kind"] == "3d"}
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
 how = ("<p>Each molecule was built from SMILES with RDKit (the lowest of 12 MMFF conformers) and optimized at B3LYP/6-31G* in PySCF (density fitting; geomeTRIC) in the gas phase. At each geometry, B3LYP/6-31+G* gave the gas-phase energy, the energy in water (IEF-PCM, ε = 78.4), "
-       "intrinsic atomic orbital (IAO) partial charges and, where shown, the electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface. Acetaldehyde, acetone, cyclohexanone, water, ethyl acetate, ethyl acetoacetate and its enolate, ethanol, ethoxide, ethenol and propene are the same calculations as in Chapters 19–22. "
-       "The phenylacetaldehyde aldol has two stereocenters; one diastereomer, (2S*,3S*), was computed.</p>"
+       "intrinsic atomic orbital (IAO) partial charges and, where shown, the electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface (charges, potentials and orbitals all from the gas-phase density). Acetaldehyde, acetone, cyclohexanone, water, ethyl acetate, ethyl acetoacetate and its enolate, ethanol, ethoxide, ethenol and propene are the same calculations as in Chapters 19–22. "
+       "The phenylacetaldehyde aldol has two stereocenters; one diastereomer, (2S*,3S*), was computed. For the floppier aldols, 12 MMFF conformers may miss the lowest one.</p>"
        "<p>Reaction energies are differences of electronic energies, with no zero-point, thermal or entropy terms. Water, the solvent model used throughout, stands in for the ethanol of the textbook's reactions. "
        "orbitals.py gives the energy of the highest occupied orbital (the donors) or the lowest unoccupied orbital (3-buten-2-one) and its share on each heavy atom, from its projection onto the IAOs. "
        "“Potential over the faces” is the mean surface potential within 1.9 Å of the two points 1.6 Å above and below the carbon, as in Chapters 19–22.</p>")
