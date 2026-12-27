@@ -59,7 +59,7 @@ def xtb(sym, xyz, tag, constrain=()):
 def chain(tags):
     """CH3-[CH2-CH(CH3)]n-H; tags[i] is '@' or '@@' for unit i. With the same writing for every unit, equal tags
     are the same configuration along the chain (isotactic), alternating tags syndiotactic."""
-    smi = "C" + "".join(f"C[C{t}H](C)" for t in tags)
+    smi = "C" + "".join(f"C[C{t}H](C)" for t in tags[:-1]) + "CC(C)"   # the last CH carries the end H (CH3-...-H): no radical, and no stereocenter at the end (review, Dec 2026)
     m = Chem.AddHs(Chem.MolFromSmiles(smi)); AllChem.EmbedMolecule(m, randomSeed=3); AllChem.MMFFOptimizeMolecule(m)
     bb = [0]
     for i in range(len(tags)): bb += [1 + 3 * i, 2 + 3 * i]   # backbone heavy-atom indices in SMILES order
@@ -110,6 +110,11 @@ def run_chains():
         if key == "syndio":
             xs, es = xtb(sym, x0, "syn_free")
             rec("syndio_free", "syndiotactic polypropylene, relaxed from the zigzag", m, xs, es, smiles=smi, backbone=bb, note="free")
+            best = None
+            for g in (60.0, -60.0):   # the T2G2 helix of crystalline syndiotactic polypropylene
+                xt, et = xtb(sym, set_backbone(m, bb, [180.0, 180.0, g, g]), f"syn_tg{int(g)}")
+                if best is None or et < best[1]: best = (xt, et, g)
+            rec("syndio_t2g2", "syndiotactic polypropylene, relaxed from a TTGG (T2G2 helix) start", m, best[0], best[1], smiles=smi, backbone=bb, gauche=best[2], note="t2g2")
 
 
 if __name__ == "__main__":

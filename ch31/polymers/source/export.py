@@ -46,8 +46,8 @@ if all(k in M for p in PAIRS for k in p[:2]):
     txt = (f"Section 31.1, computed: the cations that protonation of ethylene, propene and 2-methylpropene gives, on one color scale. "
            f"The proton affinity, how much energy is released when the alkene takes a proton, grows with each methyl on the double bond: "
            f"{r0(pa['ethylene'])}, {r0(pa['propene'])} and {r0(pa['isobutylene'])} kJ/mol computed, against 680.5, 751.6 and 802.1 kJ/mol measured. "
-           f"The computed values run {r0(min(pa[a] - MEAS[a] for a in MEAS))}–{r0(max(pa[a] - MEAS[a] for a in MEAS))} kJ/mol high, partly because the zero-point vibration of the new C–H bond isn't included, but the steps are close: the first methyl adds {r0(d1)} kJ/mol (measured 71), the second {r0(d2)} (measured 51). "
-           f"On the charge maps the smallest ion is the most positive all over: the ethyl cation's surface stays between +{r0(M['ethyl_cat']['esp_min_au'] * HART)} and +{r0(M['ethyl_cat']['esp_max_au'] * HART)} kJ/mol, "
+           f"The computed values run {r0(min(pa[a] - MEAS[a] for a in MEAS))}–{r0(max(pa[a] - MEAS[a] for a in MEAS))} kJ/mol high, partly because zero-point and thermal energies aren't included. The second methyl's step is close, {r0(d2)} kJ/mol against 50.5 kJ/mol measured; the first, {r0(d1)} kJ/mol against 71.1 kJ/mol, is {r0(d1 - 71.1)} kJ/mol too large. "
+           f"On the charge maps the smallest ion is the most positive overall: the ethyl cation's surface stays between +{r0(M['ethyl_cat']['esp_min_au'] * HART)} and +{r0(M['ethyl_cat']['esp_max_au'] * HART)} kJ/mol, "
            f"while the tert-butyl cation's runs from +{r0(M['tbu_cat']['esp_min_au'] * HART)} to +{r0(M['tbu_cat']['esp_max_au'] * HART)}, its methyl groups (red on this scale) taking up much of the charge and only the region over the central carbon staying blue. "
            f"Electron donation from the methyls (hyperconjugation and induction) stabilizes the cation, which is why 2-methylpropene, whose chain-carrying cation is tertiary, polymerizes rapidly under cationic conditions and ethylene doesn't. "
            f"One surprise: at this level the ethyl cation isn't a classical CH<sub>3</sub>CH<sub>2</sub><sup>+</sup> but a bridged ion, one hydrogen shared between the two carbons (C–H {np.linalg.norm(np.array(M['ethyl_cat']['atoms'][0]['xyz']) - np.array(M['ethyl_cat']['atoms'][4]['xyz'])):.2f} Å to each), a sign of how poorly a primary cation is stabilized.")
@@ -69,8 +69,8 @@ if all(k in M for k, _ in MON):
     ev = lambda x: f"{x:.2f}".replace("-", "−")
     q0s = {k: f"{v:+.2f}".replace("-", "−") for k, v in q0.items()}
     txt = (f"Section 31.1, computed: four vinyl monomers on one color scale, with their LUMO energies. In anionic polymerization a nucleophile, and then the growing carbanion, adds to the CH<sub>2</sub> end of the double bond, a conjugate addition into the monomer's LUMO. "
-           f"Each electron-withdrawing group lowers the LUMO: ethylene {ev(L['ethylene'])} eV, methyl acrylate {ev(L['acrylate'])}, acrylonitrile {ev(L['acrylonitrile'])}, and methyl α-cyanoacrylate, with both a nitrile and an ester on the same carbon, {ev(L['cyanoacrylate'])} eV, the lowest by far. "
-           f"Its CH<sub>2</sub> carbon also carries the least negative charge of the four ({q0s['cyanoacrylate']} e, against {q0s['ethylene']} e in ethylene). With an orbital that low, even weak nucleophiles such as traces of water on skin or glass start the chain, which is why super glue sets on contact.")
+           f"Each electron-withdrawing group lowers the LUMO: ethylene {ev(L['ethylene'])} eV, methyl acrylate {ev(L['acrylate'])} eV, acrylonitrile {ev(L['acrylonitrile'])} eV, and methyl α-cyanoacrylate, with both a nitrile and an ester on the same carbon, {ev(L['cyanoacrylate'])} eV, the lowest by far. "
+           f"Its CH<sub>2</sub> carbon also carries the least negative charge of the four ({q0s['cyanoacrylate']} e, against {q0s['ethylene']} e in ethylene). That is consistent with the textbook's point that its two electron-withdrawing groups make anionic addition particularly easy, so that even weak nucleophiles such as traces of water on skin or glass start the chain and super glue sets on contact (an orbital energy is only an indicator: no addition energies were computed).")
     views.append({"id": "monomers", "kind": "3d", "tab": "Section 31.1", "sub": "anionic polymerization", "mols": keys, "colors": col, "scale": sc,
                   "title": "Why super glue is so reactive", "text": txt,
                   "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* geometries, gas phase. LUMO: Kohn–Sham orbital energy. IAO charge on the CH<sub>2</sub> carbon, where the nucleophile adds.",
@@ -81,10 +81,9 @@ if all(k in M for k, _ in MON):
 H = lambda k: M[k]["xtb_hartree"]
 n = M["iso_zigzag"]["units"]
 per = lambda a, b: (H(a) - H(b)) * HART / n
-def rise(d):   # axial distance spanned by 3 monomer units (6 backbone bonds), averaged over the middle of the chain
-    X = np.array([a["xyz"] for a in d["atoms"]])[d["backbone"]]
-    ax = X[-3] - X[2]; ax /= np.linalg.norm(ax)
-    return float(np.mean([abs((X[k + 6] - X[k]) @ ax) for k in range(4, len(X) - 10)]))
+def rise(d):   # the local repeat of 3 monomer units: distance between backbone atoms 6 bonds apart, averaged over the middle of the chain
+    X = np.array([a["xyz"] for a in d["atoms"]])[d["backbone"]]   # (a projection on the end-to-end axis shrinks for a curved chain)
+    return float(np.mean([np.linalg.norm(X[k + 6] - X[k]) for k in range(4, len(X) - 10)]))
 def e2e(d):
     X = np.array([a["xyz"] for a in d["atoms"]])[d["backbone"]]; return float(np.linalg.norm(X[-1] - X[0]))
 def dihedrals(d):
@@ -102,8 +101,8 @@ views.append({"id": "tacticity", "kind": "3d", "tab": "Figure 31.2", "sub": "tac
                        f"Holding the zigzag costs the isotactic chain far more: {r0(per('iso_zigzag', 'syndio_zigzag'))} kJ/mol per monomer unit above the syndiotactic zigzag, because its methyls, all on one side, sit only two carbons apart and crowd each other. "
                        f"Held flat, the only relief left is to bend: its zigzag curves into an arc, {e2e(M['iso_zigzag']):.1f} Å end to end against {e2e(M['syndio_zigzag']):.1f} Å for the straight syndiotactic chain. The atactic chain is straight where its methyls alternate and curves where several in a row happen to lie on one side. The next view shows what the isotactic chain does when it is free."),
               "table": {"caption": "GFN2-xTB energies per monomer unit, relative to the syndiotactic zigzag; backbone dihedrals held at 180°.",
-                        "head": ["Chain", "Methyls (side of the backbone plane, + or −)", "Energy per unit"],
-                        "rows": [[t, " ".join("+" if s > 0 else "−" for s in M[k]["sides"][:-1]), f"{per(k, 'syndio_zigzag'):+.1f} kJ/mol".replace("-", "−")] for t, k in (("isotactic", "iso_zigzag"), ("syndiotactic", "syndio_zigzag"), ("atactic", "atactic_zigzag"))]}})
+                        "head": ["Chain", "Methyls (side of the backbone plane, + or −; the end unit has no stereocenter)", "Energy per unit"],
+                        "rows": [[t, " ".join("+" if s > 0 else "−" for s in M[k]["sides"][:-1]), f"{per(k, 'syndio_zigzag'):+.1f} kJ/mol".replace("-", "−")] for t, k in (("isotactic", "iso_zigzag"), ("syndiotactic", "syndio_zigzag"), ("atactic (one random sequence)", "atactic_zigzag"))]}})
 mols["tacticity"] = {"iso_zigzag": struct(M["iso_zigzag"], "isotactic"), "syndio_zigzag": struct(M["syndio_zigzag"], "syndiotactic"), "atactic_zigzag": struct(M["atactic_zigzag"], "atactic")}
 dh = dihedrals(M["iso_helix"]); mid = dh[2:-2]
 tr = [abs(x) for x in mid if abs(x) > 120]; ga = [x for x in mid if abs(x) < 120]
@@ -111,24 +110,25 @@ rz = rise(M["iso_helix"])
 views.append({"id": "helix", "kind": "3d", "tab": "Section 31.2", "sub": "isotactic helix", "mols": ["iso_zigzag", "iso_helix"],
               "title": "Why isotactic polypropylene is a helix",
               "text": (f"Section 31.2, computed: the isotactic chain held as a planar zigzag (left) and the same chain set free from a trans–gauche start (right), GFN2-xTB. "
-                       f"Released, it coils into a helix whose backbone dihedrals alternate trans (about {r0(np.mean(tr))}°) and gauche (about {r0(abs(np.mean(ga)))}°), three monomer units per turn, "
+                       f"Released, it coils into a helix whose backbone dihedrals alternate trans (about {r0(np.mean(tr))}°) and gauche (about {str(r0(np.mean(ga))).replace("-", "−")}°), three monomer units per turn, "
                        f"and it is {r0(per('iso_zigzag', 'iso_helix'))} kJ/mol per unit more stable than the zigzag: the methyls spiral around the axis instead of crowding along one side. "
-                       f"One turn rises {rz:.2f} Å along the axis; X-ray diffraction of crystalline isotactic polypropylene gives a threefold helix repeating every 6.50 ± 0.05 Å (Natta and Corradini, 1960). "
-                       f"The syndiotactic chain, whose methyls alternate, gains only {per('syndio_zigzag', 'syndio_free'):.1f} kJ/mol per unit by relaxing from its zigzag. "
-                       "These regular shapes let tactic chains pack into crystallites (Section 31.7); atactic chains can't."),
+                       f"One turn repeats every {rz:.2f} Å; X-ray diffraction of crystalline isotactic polypropylene gives a threefold helix repeating every 6.50 ± 0.05 Å (Natta and Corradini, 1960). "
+                       f"The syndiotactic chain, whose methyls alternate, gains only {per('syndio_zigzag', 'syndio_free'):.1f} kJ/mol per unit by relaxing from its zigzag" + (f"; started instead as the TTGG (T₂G₂) helix of its crystalline form, it comes out {abs(per('syndio_free', 'syndio_t2g2')):.1f} kJ/mol per unit {'lower' if per('syndio_free', 'syndio_t2g2') > 0 else 'higher'} than the relaxed zigzag. " if "syndio_t2g2" in M else ". ")
+                       + "Regular shapes like these let tactic chains pack into crystallites; atactic chains can't (Section 31.7 discusses crystallites, though not tacticity)."),
               "table": {"caption": "GFN2-xTB, one 12-unit chain in the gas phase; energies per monomer unit. Measured repeat: G. Natta and P. Corradini, <i>Nuovo Cimento Suppl.</i> 1960, 15, 40.",
-                        "head": ["Chain", "Energy per unit (vs. isotactic helix)", "Axial rise per three units"],
+                        "head": ["Chain", "Energy per unit (vs. isotactic helix)", "Repeat of three units"],
                         "rows": [["isotactic, planar zigzag (held)", f"+{per('iso_zigzag', 'iso_helix'):.1f} kJ/mol", f"{rise(M['iso_zigzag']):.2f} Å"],
-                                 ["isotactic, relaxed (helix)", "0", f"{rz:.2f} Å (measured 6.50 Å)"],
-                                 ["syndiotactic, relaxed", f"{per('syndio_free', 'iso_helix'):+.1f} kJ/mol".replace("-", "−"), "—"]]}})
+                                 ["isotactic, relaxed (helix)", "0 kJ/mol", f"{rz:.2f} Å (measured 6.50 Å)"],
+                                 ["syndiotactic, relaxed from the zigzag", f"{per('syndio_free', 'iso_helix'):+.1f} kJ/mol".replace("-", "−"), f"{rise(M['syndio_free']):.2f} Å"]]
+                                 + ([["syndiotactic, relaxed from TTGG", f"{per('syndio_t2g2', 'iso_helix'):+.1f} kJ/mol".replace("-", "−"), f"{rise(M['syndio_t2g2']):.2f} Å"]] if "syndio_t2g2" in M else [])}})
 mols["helix"] = {"iso_zigzag": struct(M["iso_zigzag"], "isotactic, held as a zigzag"), "iso_helix": struct(M["iso_helix"], "isotactic, relaxed: a 3₁ helix")}
 
 ORDER = ["cations", "monomers", "tacticity", "helix"]
 views.sort(key=lambda v: ORDER.index(v["id"]))
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
-how = ("<p>Ethylene, propene, 2-methylpropene, their carbocations, methyl acrylate, acrylonitrile and methyl α-cyanoacrylate: lowest of 12 RDKit conformers, then B3LYP/6-31G* geometry optimization in PySCF with geomeTRIC, "
+how = ("<p>Ethylene, propene, 2-methylpropene, their carbocations, methyl acrylate, acrylonitrile and methyl α-cyanoacrylate: lowest of 12 RDKit conformers, then B3LYP/6-31G* geometry optimization in PySCF (density fitting) with geomeTRIC, "
        "and B3LYP/6-31+G* single points: energies, Kohn–Sham orbital energies, IAO partial charges and the electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface (the charge maps). Gas phase; electronic energies only.</p>"
-       f"<p>Polypropylene: CH<sub>3</sub>–[CH<sub>2</sub>–CH(CH<sub>3</sub>)]<sub>{n}</sub>–H chains built in RDKit with the chosen tacticity, set to a planar zigzag, and optimized with GFN2-xTB with every backbone dihedral held at 180°; the isotactic chain was also optimized freely from trans–gauche starts (both gauche signs, lower kept), and the syndiotactic chain freely from its zigzag.</p>")
+       f"<p>Polypropylene: CH<sub>3</sub>–[CH<sub>2</sub>–CH(CH<sub>3</sub>)]<sub>{n}</sub>–H chains built in RDKit with the chosen tacticity, set to a planar zigzag, and optimized with GFN2-xTB with every backbone dihedral held at 180°; the isotactic chain was also optimized freely from trans–gauche starts (both gauche signs, lower kept), and the syndiotactic chain freely from its zigzag and from TTGG starts (both gauche signs, lower kept). The end unit carries the chain's terminal H, so it has no stereocenter.</p>")
 index = {"title": "Polymers, computed", "where": "Live figure for Sections 31.1 and 31.2",
          "caption": "<b>Live figure.</b> Why electron donors suit cationic polymerization and electron acceptors anionic, why super glue sets so fast, and the shapes of isotactic, syndiotactic and atactic polypropylene.",
          "credit": "An original companion figure for Chapter 31 of " + BOOK, "how": how, "views": views}
