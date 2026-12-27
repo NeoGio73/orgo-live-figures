@@ -1,5 +1,10 @@
 """Nucleic acids, computed (Sections 28.1, 28.2 and 28.7).
 
+NOTE (Dec 2026): the published numbers come from the ORCA route instead: orca_starts.py and make_orca.py write
+the inputs (B3LYP-D3(BJ)/6-31G* optimizations with RIJCOSX, then 6-31+G* gas and CPCM water single points), and
+counterpoise.py reads the outputs and adds the PySCF counterpoise corrections and the base_A/base_B fields that
+export.py needs. This script is the earlier all-PySCF route, kept for reference; rerunning it gives different data.
+
 Three calculations, all into NUC28_OUT/<key>.json:
   * Watson-Crick base pairs G.C and A.T (Figure 28.3). Each pair starts from the measured B-DNA crystal
     structure 1BNA (Drew et al., 1981; base pairs G4.C21 and A5.T20): the base atoms and C1' of each

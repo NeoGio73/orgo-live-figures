@@ -73,7 +73,7 @@
      {
       "t": "1 and 8",
       "ok": false,
-      "fb": "Not quite. Those make and use oxaloacetate."
+      "fb": "Not quite. Those use and remake oxaloacetate."
      },
      {
       "t": "5 and 6",
@@ -89,7 +89,7 @@
    "title": "Gluconeogenesis: making glucose",
    "text": {
     "book": "<p>When food is plentiful glucose is the main fuel, but in fasting or prolonged exercise glucose stores run low. Most tissues then burn fats for acetyl CoA, but the brain depends almost entirely on glucose supplied continuously in the blood, and even a brief failure can cause irreversible damage, so a pathway for making glucose is crucial. Higher organisms can't make glucose from acetyl CoA; they use the three-carbon precursors lactate, glycerol or alanine, all readily converted into pyruvate. Pyruvate is the starting point of <b>gluconeogenesis</b>, an 11-step pathway (Figures 29.15 and 29.16) that is not the reverse of glycolysis: as with fatty acids, the two directions differ in details so that both are favorable.</p><p><b>Step 1:</b> pyruvate carboxylase carboxylates pyruvate to oxaloacetate with ATP, bicarbonate and biotin, as in the carboxylation of acetyl CoA. <b>Step 2:</b> PEP carboxykinase decarboxylates oxaloacetate, a β-keto acid, by the retro-aldol-type mechanism of citric acid cycle step 3, while GTP phosphorylates the pyruvate enolate, giving phosphoenolpyruvate. <b>Steps 3–4:</b> conjugate addition of water gives 2-phosphoglycerate, and phosphorylation of C3 and dephosphorylation of C2 give 3-phosphoglycerate, the reverse of glycolysis steps 9 and 8, which have equilibrium constants near 1. <b>Steps 5–7:</b> ATP makes the acyl phosphate 1,3-bisphosphoglycerate, which binds to glyceraldehyde 3-phosphate dehydrogenase as a cysteine thioester; NADH/H<sup>+</sup> reduces the thioester to the aldehyde, and tautomerization gives dihydroxyacetone phosphate, all reversals of glycolysis steps 7, 6 and 5. <b>Step 8:</b> DHAP and GAP join by an aldol reaction to fructose 1,6-bisphosphate, through the lysine iminium ion and enamine of a class I aldolase.</p><p><b>Steps 9–10:</b> the C1 phosphate of fructose 1,6-bisphosphate is removed by direct hydrolysis (fructose 1,6-bisphosphatase), because the reverse of glycolysis step 3, transferring the phosphate to ADP, would be unfavorable: ATP is too high in energy. Tautomerization then gives glucose 6-phosphate. <b>Step 11:</b> a second phosphatase hydrolyzes glucose 6-phosphate to glucose for the same reason, but by a different mechanism: in step 9 water attacks phosphorus, while in step 11 a histidine of the enzyme attacks, giving a phosphoryl enzyme that then reacts with water. Overall: 2 pyruvate + 4 ATP + 2 GTP + 2 NADH/H<sup>+</sup> + 4 H<sub>2</sub>O → glucose + 4 ADP + 2 GDP + 6 P<sub>i</sub> + 2 NAD<sup>+</sup>.</p>",
-    "plain": "<p><b>Why:</b> the brain needs glucose. <b>From:</b> lactate, alanine, glycerol → pyruvate (not acetyl CoA).</p><p><b>Different from glycolysis:</b> 1–2 pyruvate → oxaloacetate (biotin) → PEP (GTP); 9 and 11 phosphatases (hydrolysis). <b>The rest</b> (3–8, 10) reverse glycolysis steps with K ≈ 1.</p>"
+    "plain": "<p><b>Why:</b> the brain needs glucose. <b>From:</b> lactate, alanine, glycerol → pyruvate (not acetyl CoA).</p><p><b>Different from glycolysis:</b> 1–2 pyruvate → oxaloacetate (biotin) → PEP (GTP); 9 and 11 phosphatases (hydrolysis). <b>The rest</b> (3–8, 10) reverse glycolysis steps (those of 3–7 have K ≈ 1).</p>"
    },
    "examples": {
     "sports": "After a hard race, the liver turns muscle lactate back into glucose by gluconeogenesis (the Cori cycle).",
@@ -178,7 +178,7 @@
     "plain": "<p><b>Conclusion:</b> biological mechanisms = laboratory mechanisms.</p><p><b>Statins:</b> block HMG-CoA reductase (HMG-CoA → mevalonate), the rate-limiting step of cholesterol synthesis (75% of blood cholesterol is made, ~1 g/day). Atorvastatin, simvastatin, rosuvastatin, pravastatin, lovastatin. U.S. coronary deaths −33% in 10 years after 1994.</p>"
    },
    "examples": {
-    "sports": "Regular exercise raises HDL and helps lower LDL, working alongside or instead of statins for many people.",
+    "sports": "Regular exercise raises HDL and helps lower LDL, working alongside statins.",
     "music": "Statins silence one instrument, HMG-CoA reductase, and the whole cholesterol orchestra goes quiet.",
     "food": "Red yeast rice contains monacolin K, which is chemically the same as lovastatin.",
     "gaming": "Statins were found by a clever screen: add mevalonate back and see whether cholesterol production returns.",
@@ -246,12 +246,12 @@
    "q": "Citrate synthase step 1 is a(n):",
    "options": [
     "aldol reaction",
-    "Claisen condensation",
     "Michael addition",
+    "E2 reaction",
     "SN2 reaction"
    ],
    "a": 0,
-   "why": "Section 29.7.",
+   "why": "Section 29.7: an aldol-like addition (some biochemistry texts call it a Claisen condensation).",
    "part": "p1"
   },
   {
@@ -412,11 +412,11 @@
   },
   {
    "who": "S",
-   "text": "Why can't we make glucose from fat?"
+   "text": "Why can't we make glucose from fatty acids?"
   },
   {
    "who": "T",
-   "text": "Fat gives acetyl CoA, and in the cycle both acetyl carbons are, in effect, lost as CO₂ before any can be pulled out as oxaloacetate. So higher organisms start gluconeogenesis from three-carbon pieces: lactate, alanine, glycerol."
+   "text": "Fatty acids give acetyl CoA, and each turn of the cycle takes in two carbons and gives off two as CO₂, so there's no net gain of oxaloacetate to make glucose from. So higher organisms start gluconeogenesis from three-carbon pieces: lactate, alanine, and glycerol, the part of a fat that isn't a fatty acid."
   },
   {
    "who": "S",

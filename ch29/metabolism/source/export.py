@@ -27,19 +27,23 @@ if all(k in M for k in ("tp", "mgtp")):
     def term_O(d): return [i for i, a in enumerate(d["atoms"]) if a["el"] == "O" and sum(1 for j in nbrs(d, i) if d["atoms"][j]["el"] in ("P", "C")) == 1]
     qt = sum(t["iao_charges"][i] for i in term_O(t)); qm = sum(m["iao_charges"][i] for i in term_O(m))
     mg = [i for i, a in enumerate(m["atoms"]) if a["el"] == "Mg"][0]; qmg = m["iao_charges"][mg]
-    X = np.array([a["xyz"] for a in m["atoms"]]); mgo = sorted(float(np.linalg.norm(X[mg] - X[i])) for i, a in enumerate(m["atoms"]) if a["el"] == "O")[:2]
+    X = np.array([a["xyz"] for a in m["atoms"]]); mgo = [r for r in sorted(float(np.linalg.norm(X[mg] - X[i])) for i, a in enumerate(m["atoms"]) if a["el"] == "O") if r < 2.5]   # every bonded oxygen (three here: one β, two γ)
+    def area_mean(d):
+        v, f = d["_v"], d["_f"]; ar = 0.5 * np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1)
+        return float((d["_e"][f].mean(1) * ar).sum() / ar.sum()) * HART
     col, sc = shared_scale(M, ["tp", "mgtp"])
-    def kjm(x): return f"{r0(x * HART)} kJ/mol".replace("-", "−")
-    txt = ("Section 29.1, computed: the triphosphate end of ATP, modeled as methyl triphosphate, CH₃O–PO₂⁻–O–PO₂⁻–O–PO₃²⁻, alone (left) and with a Mg²⁺ ion bound to one oxygen each of the β and γ phosphates (right), both in water. "
-           f"At pH 7 the triphosphate carries four negative charges, and its whole surface is deep red: the potential ranges from {kjm(t['esp_min_au'])} to {kjm(t['esp_max_au'])}, negative everywhere, so a nucleophile has to approach the terminal phosphorus through a strongly repelling field. "
-           f"With Mg²⁺ bound, the complex's charge drops from −4 to −2 and, on the same color scale, much of the surface turns pale or blue (from {kjm(m['esp_min_au'])} to {kjm(m['esp_max_au'])}). "
-           "That is why phosphorylations with ATP need Mg²⁺: the metal neutralizes much of the negative charge that would repel the incoming nucleophile. "
-           "In the enzyme and in water the Mg²⁺ ion also holds water molecules and protein groups, which this small model leaves out.")
+    def kjm(x): v = r0(x * HART); return (f"+{v}" if v > 0 else f"{v}").replace("-", "−") + " kJ/mol"
+    txt = ("Section 29.1, computed: the triphosphate end of ATP, modeled as methyl triphosphate, CH₃O–PO₂⁻–O–PO₂⁻–O–PO₃²⁻, alone (left) and with a Mg²⁺ ion bound to one oxygen of the β phosphate and two of the γ phosphate (right), both in water. "
+           f"At pH 7 the triphosphate carries close to four negative charges, and its whole surface is deep red: the potential ranges from {kjm(t['esp_min_au'])} to {kjm(t['esp_max_au'])}, negative everywhere (this is the molecule's own potential; in water the solvent screens much of it). "
+           f"With Mg²⁺ bound, the complex's charge drops from −4 to −2 and, on the same color scale, the whole surface becomes much less negative: about half as red on average ({r0(area_mean(m))} against {r0(area_mean(t))} kJ/mol, averaged over the surface), with a small blue patch at the exposed face of the Mg (from {kjm(m['esp_min_au'])} to {kjm(m['esp_max_au'])}). "
+           f"The Mg²⁺ keeps most of its own charge ({e(qmg)}): it pairs with the oxygens rather than taking their charge away (their total changes only from {qt:.2f} to {qm:.2f} e). ".replace("-", "−")
+           + "The textbook gives Mg²⁺ two roles, as a Lewis acid that complexes the phosphate oxygens and to neutralize negative charge; this model shows the second, without testing how either speeds the reaction. "
+           "In the enzyme and in water the Mg²⁺ ion also holds water molecules and protein groups, which this small model leaves out; with them, its Mg–O bonds would be longer (about 2.0–2.1 Å) and the blue patch largely covered.")
     views.append({"id": "atp", "kind": "3d", "tab": "Section 29.1", "sub": "ATP and Mg²⁺", "mols": ["tp", "mgtp"], "colors": col, "scale": sc,
                   "title": "ATP's triphosphate, with and without Mg²⁺", "text": txt,
                   "table": {"caption": "GFN2-xTB geometries in water (ALPB); B3LYP/6-31+G* single points in water (IEF-PCM); IAO partial charges. Methyl stands in for adenosine.",
                             "head": ["", "Overall charge", "Surface potential, most negative", "Surface potential, most positive", "Mg"],
-                            "rows": [["triphosphate alone", "−4", kjm(t["esp_min_au"]), kjm(t["esp_max_au"]), ""], ["triphosphate + Mg²⁺", "−2", kjm(m["esp_min_au"]), kjm(m["esp_max_au"]), f"{e(qmg)} (IAO); Mg–O {A(mgo[0])}, {A(mgo[1])} (two oxygens only, no water bound)"]]}})
+                            "rows": [["triphosphate alone", "−4", kjm(t["esp_min_au"]), kjm(t["esp_max_au"]), ""], ["triphosphate + Mg²⁺", "−2", kjm(m["esp_min_au"]), kjm(m["esp_max_au"]), f"{e(qmg)} (IAO); Mg–O " + ", ".join(A(r) for r in mgo) + f" ({len(mgo)} oxygens, no water bound)"]]}})
     mols["atp"] = {"tp": mol_entry(t, "triphosphate (4−)"), "mgtp": mol_entry(m, "with Mg²⁺ (2−)")}
 
 # ---------------------------------------------------------------- Section 29.5, step 4: iminium against ketone
@@ -51,7 +55,7 @@ if all(k in M for k in ("acetone", "iminium")):
     qa, qi = M["acetone"]["iao_charges"][ca], M["iminium"]["iao_charges"][ci]
     txt = ("Section 29.5, step 4, computed: acetone and its N-methyliminium ion, (CH₃)₂C=NH⁺CH₃, a small model of the Schiff base that class I aldolase forms between fructose 1,6-bisphosphate and a lysine of the enzyme. "
            f"An electron acceptor takes electrons into its lowest empty orbital (LUMO). In water, acetone's LUMO lies at {ev(a['lumo_water_ev'])} and the iminium ion's at {ev(i['lumo_water_ev'])}, "
-           f"{a['lumo_water_ev'] - i['lumo_water_ev']:.1f} eV lower, so the iminium ion accepts electrons much more readily. "
+           f"{a['lumo_water_ev'] - i['lumo_water_ev']:.1f} eV lower, a sign that the iminium ion accepts electrons much more readily. "
            f"Perhaps surprisingly, its C=N carbon is not the more positive one ({e(qi)}, against {e(qa)} for acetone's C=O carbon): the positive charge is spread over the N–H and the methyl hydrogens, the blue of its map. "
            "The advantage comes from the ion as a whole. When the C3–C4 bond of fructose 1,6-bisphosphate breaks, its electrons flow toward the C=N, and the product is a neutral enamine instead of a negatively charged enolate: "
            "a cation accepting electrons, not a neutral ketone being made into an anion. Each map uses its own scale, centered on its median potential.")
@@ -71,16 +75,16 @@ if all(k in M for k in ("thz", "thz_ylide", "imz", "imz_ylide")):
     dpk = -gw / 5.708
     def c2(d): return [k for k, x in enumerate(d["atoms"]) if x["el"] == "C" and sum(1 for j in nbrs(d, k) if d["atoms"][j]["el"] in ("N", "S")) == 2][0]
     qt, qi = M["thz_ylide"]["iao_charges"][c2(M["thz_ylide"])], M["imz_ylide"]["iao_charges"][c2(M["imz_ylide"])]
-    txt = ("Section 29.6, computed: 3,4-dimethylthiazolium, the ring of thiamin diphosphate (TPP), and the ylide made by removing its C2–H; beside them, for comparison, 1,3-dimethylimidazolium and its ylide (an N-heterocyclic carbene). "
+    txt = ("Section 29.6, computed: 3,4-dimethylthiazolium, a model of the ring of thiamin diphosphate (TPP), and the ylide made by removing its C2–H; beside them, for comparison, 1,3-dimethylimidazolium and its ylide (an N-heterocyclic carbene). "
            f"Removing the C2 proton leaves a lone pair on C2 ({e(qt)} on the thiazolium ylide's C2), the red lobe on its map: the nucleophile that adds to pyruvate. "
            f"How much more acidic is the thiazolium C–H? For the exchange thiazolium + imidazolium ylide → thiazolium ylide + imidazolium, the calculation gives {kj(gw)} in water, "
-           f"so the thiazolium ion is the stronger acid by about {dpk:.1f} pK units. Measured in water: pK<sub>a</sub> 17–19 for thiazolium ions (18.0 for thiamin itself) and 23.0 for 1,3-dimethylimidazolium, a difference of about 5. "
-           "The usual explanation is that sulfur, larger and more polarizable than nitrogen, with low-lying orbitals that can accept electron density, stabilizes the ylide's lone pair better; either way, the C–H comes off with a moderate base in the enzyme.")
+           f"so the thiazolium ion is the stronger acid by about {dpk:.0f} pK units (one structure each, electronic energies). Measured in water: pK<sub>a</sub> 17–19 for thiazolium ions (18.0 for thiamin itself) and 23.0 for 1,3-dimethylimidazolium, a difference of about 5. "
+           f"The usual explanation is that sulfur, larger and more polarizable than nitrogen, stabilizes the ylide's lone pair better; the computed charges don't show the lone pair draining toward sulfur, though (the thiazolium ylide's C2 keeps more negative charge than the imidazolium ylide's, {e(qt)} against {e(qi)}). In the enzyme, the C–H is removed by a base within the cofactor itself.")
     col = {k: own_relative(M, k) for k in ("thz", "thz_ylide", "imz", "imz_ylide")}
     views.append({"id": "ylide", "kind": "3d", "tab": "Section 29.6", "sub": "the TPP ylide", "mols": ["thz", "thz_ylide", "imz", "imz_ylide"], "colors": col,
                   "scale": {"neg": "more electron-rich", "pos": "more electron-poor", "note": "Each molecule has its own scale, centered on its median potential (two cations and two neutral ylides)."},
                   "title": "The thiamin ylide: why that C–H is acidic", "text": txt,
-                  "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* gas-phase geometries, electronic energies, water by IEF-PCM; ΔpK = −ΔG/(2.303RT), 5.71 kJ/mol per pK unit at 25 °C. "
+                  "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* gas-phase geometries, electronic energies, water by IEF-PCM; ΔpK = −ΔE/(2.303RT), taking ΔE as ΔG, 5.71 kJ/mol per pK unit at 25 °C. "
                                        "Measured: Washabaugh & Jencks, <i>Biochemistry</i> 1988, 27, 5044 (thiazolium ions, thiamin 18.0); Amyes, Diver, Richard, Rivas & Toth, <i>J. Am. Chem. Soc.</i> 2004, 126, 4366 (1,3-dimethylimidazolium, 23.0).",
                             "head": ["", "Computed", "Measured"],
                             "rows": [["thiazolium + imidazolium ylide → thiazolium ylide + imidazolium, water", kj(gw), ""], ["same, gas phase", kj(gg), ""],
@@ -140,7 +144,7 @@ ORDER = ["atp", "iminium", "ylide", "statin"]
 views.sort(key=lambda v: ORDER.index(v["id"]))
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
 how = ("<p>The thiazolium and imidazolium ions and their ylides, acetone and its N-methyliminium ion were optimized at B3LYP/6-31G* with PySCF and geomeTRIC in the gas phase; B3LYP/6-31+G* single points gave energies in the gas phase and in water (IEF-PCM), "
-       "IAO partial charges, orbital energies and the electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface (the charge maps). Methyl triphosphate alone and with Mg²⁺ were optimized with GFN2-xTB in water (ALPB) and computed at B3LYP/6-31+G* in water.</p>"
+       "IAO partial charges, orbital energies and the electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface (the charge maps, from the gas-phase density). Methyl triphosphate alone and with Mg²⁺ were optimized with GFN2-xTB in water (ALPB), each from one RDKit/UFF structure (for the Mg complex, the one with its β and γ oxygens closest), and computed at B3LYP/6-31+G* in water; their charges and maps come from the water (IEF-PCM) density.</p>"
        "<p>The statin complex is not computed: it is the measured crystal structure 1HWK (Protein Data Bank), and the contacts were measured from its coordinates.</p>"
        "<p>All energies are electronic, for one structure each: no zero-point, thermal or entropy terms, and water only as a continuum. Measured values are cited where they are given.</p>")
 index = {"title": "Metabolism, computed", "where": "Live figure for Sections 29.1, 29.5 and 29.6 and the chapter's Chemistry Matters",

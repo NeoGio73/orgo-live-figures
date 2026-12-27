@@ -89,7 +89,7 @@
    "short": "Steps 6–10",
    "title": "Glycolysis, steps 6–10: triose phosphate to pyruvate",
    "text": {
-    "book": "<p><b>Step 6:</b> glyceraldehyde 3-phosphate dehydrogenase oxidizes and phosphorylates GAP to 1,3-bisphosphoglycerate (Figure 29.12). A cysteine –SH adds to the aldehyde to give a <i>hemithioacetal</i>, the sulfur analog of a hemiacetal; NAD<sup>+</sup> oxidizes its –OH to give a thioester; and phosphate ion attacks the thioester to give 1,3-bisphosphoglycerate, a mixed anhydride of a carboxylic acid and phosphoric acid. <b>Step 7:</b> like all anhydrides it is reactive, and with ADP it transfers a phosphate (phosphoglycerate kinase, Mg<sup>2+</sup>) to give ATP and 3-phosphoglycerate. Steps 6 and 7 together oxidize an aldehyde to a carboxylic acid.</p><p><b>Step 8:</b> phosphoglycerate mutase isomerizes 3-phosphoglycerate to 2-phosphoglycerate. In plants the phosphoryl group moves from O3 to a histidine and then to O2; in animals and yeast a phosphohistidine phosphorylates O2 first, giving 2,3-bisphosphoglycerate, and then takes the phosphate from O3. <b>Step 9:</b> like most β-hydroxy carbonyl compounds, 2-phosphoglycerate dehydrates easily by an E1cB mechanism, catalyzed by enolase with two Mg<sup>2+</sup> ions, to phosphoenolpyruvate (PEP). <b>Step 10:</b> pyruvate kinase transfers the phosphoryl group to ADP, giving ATP and enolpyruvate, which tautomerizes to pyruvate; the enzyme needs fructose 1,6-bisphosphate and two Mg<sup>2+</sup> ions, one coordinated to ADP and one making a water molecule acidic enough to protonate the enolate.</p><p>Overall: glucose + 2 NAD<sup>+</sup> + 2 P<sub>i</sub> + 2 ADP → 2 pyruvate + 2 NADH + 2 ATP + 2 H<sub>2</sub>O.</p>",
+    "book": "<p><b>Step 6:</b> glyceraldehyde 3-phosphate dehydrogenase oxidizes and phosphorylates GAP to 1,3-bisphosphoglycerate (Figure 29.12). A cysteine –SH adds to the aldehyde to give a <i>hemithioacetal</i>, the sulfur analog of a hemiacetal; NAD<sup>+</sup> oxidizes its –OH to give a thioester; and phosphate ion attacks the thioester to give 1,3-bisphosphoglycerate, a mixed anhydride of a carboxylic acid and phosphoric acid. <b>Step 7:</b> like all anhydrides it is reactive, and with ADP it transfers a phosphate (phosphoglycerate kinase, Mg<sup>2+</sup>) to give ATP and 3-phosphoglycerate. Steps 6 and 7 together oxidize an aldehyde to a carboxylic acid.</p><p><b>Step 8:</b> phosphoglycerate mutase isomerizes 3-phosphoglycerate to 2-phosphoglycerate. In plants the phosphoryl group moves from O3 to a histidine and then to O2; in animals and yeast a phosphohistidine phosphorylates O2 first, giving 2,3-bisphosphoglycerate, and then takes the phosphate from O3. <b>Step 9:</b> like most β-hydroxy carbonyl compounds, 2-phosphoglycerate dehydrates easily by an E1cB mechanism, catalyzed by enolase with two Mg<sup>2+</sup> ions, to phosphoenolpyruvate (PEP). <b>Step 10:</b> pyruvate kinase transfers the phosphoryl group to ADP, giving ATP and enolpyruvate, which tautomerizes to pyruvate; the enzyme needs fructose 1,6-bisphosphate and two Mg<sup>2+</sup> ions, one coordinated to ADP and one making a water molecule acidic enough to protonate the enolate.</p><p>Overall: glucose + 2 NAD<sup>+</sup> + 2 P<sub>i</sub> + 2 ADP → 2 pyruvate + 2 NADH + 2 ATP + 2 H<sub>2</sub>O + 2 H<sup>+</sup>.</p>",
     "plain": "<p><b>6.</b> GAP + NAD⁺ + Pᵢ → 1,3-BPG (Cys hemithioacetal → thioester → acyl phosphate). <b>7.</b> 1,3-BPG + ADP → 3-PG + ATP. <b>8.</b> 3-PG → 2-PG. <b>9.</b> E1cB → PEP. <b>10.</b> PEP + ADP → pyruvate + ATP.</p><p><b>Net:</b> 2 pyruvate, 2 ATP, 2 NADH per glucose.</p>"
    },
    "examples": {
@@ -184,7 +184,7 @@
    },
    "examples": {
     "sports": "Each acetyl CoA your muscles burn aerobically from glucose passed through this complex.",
-    "music": "Four coenzymes, TPP, lipoamide, CoA and FAD, play one after another, with NAD⁺ closing the piece.",
+    "music": "Five coenzymes, TPP, lipoamide, CoA, FAD and finally NAD⁺, play one after another.",
     "food": "Whole grains, pork and legumes supply thiamin, the vitamin part of TPP.",
     "gaming": "The TPP ylide is a reusable key: it grabs pyruvate, opens the CO₂ lock, passes the acetyl on and comes back unchanged.",
     "health": "Alcohol use disorder often causes thiamin deficiency, which can lead to the neurological Wernicke–Korsakoff syndrome.",
@@ -261,7 +261,7 @@
    "options": [
     "cis enediol",
     "carbocation",
-    "carbanion",
+    "carbanion only",
     "hemiacetal only"
    ],
    "a": 0,

@@ -24,8 +24,8 @@ def bonds_by_distance(atoms):
             cut = 1.25 if "H" in (el[i], el[j]) else 1.95 if "P" in (el[i], el[j]) else 1.80
             if np.linalg.norm(x[i] - x[j]) < cut: out.append([i, j])
     return out
-def median_scale(keys, getter, note, what):
-    allv = np.concatenate([getter(k) for k in keys]); c1, sc, (lo, hi) = range_scale(allv)
+def median_scale(keys, getter, note, what, **lab):
+    allv = np.concatenate([getter(k) for k in keys]); c1, sc, (lo, hi) = range_scale(allv, **lab)
     sc["note"] = re.sub(r"centered on (its|their) median potential", f"from {kj(lo)} to {kj(hi)}, the 2nd to 98th percentile of the potentials", note)
     return {k: c1 for k in keys}, sc
 
@@ -45,14 +45,14 @@ if all(k in M for k in ("gc", "at")):
     hb = lambda d: ", ".join(A(h["d"]) for h in d["hbonds"])
     txt = ("Figure 28.3, computed: the G·C and A·T Watson–Crick pairs, each started from the pair in a measured DNA crystal structure (1BNA), with the sugars replaced by methyl groups, and optimized with B3LYP-D3. "
            f"G·C is held by {len(g['hbonds'])} hydrogen bonds (dashed; N···O and N···N distances {hb(g)}) and A·T by {len(a['hbonds'])} ({hb(a)}). "
-           f"Pulling the pair apart in the gas phase costs {kjs(-g['binding_kj'])} for G·C and {kjs(-a['binding_kj'])} for A·T: three hydrogen bonds hold about {(g['binding_kj'] / a['binding_kj']):.1f} times as tightly as two, because G·C's three line up a C=O, an N–H and an N–H against an N–H, an N and a C=O (left map in the next view), with every neighbor's partial charges helping. "
+           f"Pulling the pair apart in the gas phase costs {kjs(-g['binding_kj'])} for G·C and {kjs(-a['binding_kj'])} for A·T: three hydrogen bonds hold about {(g['binding_kj'] / a['binding_kj']):.1f} times as tightly as two. G·C's three line up a C=O, an N–H and an N–H against an N–H, an N and a C=O (left map in the next view); not every neighboring pair of atoms helps, though (guanine's C=O sits diagonally across from cytosine's ring N, both electron-rich), and the calculation doesn't break the energy down by cause. "
            f"The best calculations (CCSD(T)) give about {r0(REF['gc'][0] * 4.184)} and {r0(REF['at'][0] * 4.184)} kJ/mol. "
-           f"In water the pairs hold much less tightly, {kjs(-g['binding_water_kj'])} and {kjs(-a['binding_water_kj'])} here, because water itself hydrogen bonds to the free bases; in a double helix the stacking of the pairs on one another adds much of the rest of the stability.")
+           f"In water the pairs hold much less tightly, {kjs(-g['binding_water_kj'])} and {kjs(-a['binding_water_kj'])} here (not counterpoise-corrected), because the continuum model of water screens the attraction between the polar bases; in real water, hydrogen bonds to the free bases also compete, and with entropy counted, free bases hardly pair in water at all; in a double helix the stacking of the pairs on one another adds much of the rest of the stability.")
     views.append({"id": "pairs", "kind": "3d", "tab": "Figure 28.3", "sub": "the base pairs", "mols": ["gc", "at"], "title": "The G·C and A·T base pairs", "text": txt,
                   "table": {"caption": "B3LYP-D3(BJ)/6-31+G* at B3LYP-D3(BJ)/6-31G* geometries (ORCA), electronic energies, with sugars replaced by methyl groups; gas phase counterpoise-corrected (PySCF), water by CPCM. "
                                        "CCSD(T): Jurečka & Hobza, <i>J. Am. Chem. Soc.</i> 2003, 125, 15608 (complete-basis-set stabilization energies; for A·T the unmethylated pair). Measured: gas-phase enthalpies of the methylated pairs, Yanson, Teplitsky & Sukhodub, <i>Biopolymers</i> 1979, 18, 1149 "
                                        "(for methylated A·T the most stable gas-phase pair is not Watson–Crick, so that value may not be one).",
-                            "head": ["Pair", "H-bonds", "To separate, gas", "In water", "CCSD(T)", "Measured, gas (enthalpy)"],
+                            "head": ["Pair", "H-bonds", "To separate, gas (counterpoise)", "In water (no counterpoise)", "CCSD(T)", "Measured, gas (enthalpy)"],
                             "rows": [["G·C", str(len(g["hbonds"])), kjs(-g["binding_kj"]), kjs(-g["binding_water_kj"]), f"{r0(REF['gc'][0] * 4.184)} kJ/mol", f"{r0(REF['gc'][1] * 4.184)} kJ/mol"],
                                      ["A·T", str(len(a["hbonds"])), kjs(-a["binding_kj"]), kjs(-a["binding_water_kj"]), f"{r0(REF['at'][0] * 4.184)} kJ/mol", f"{r0(REF['at'][1] * 4.184)} kJ/mol"]]}})
     mols["pairs"] = {"gc": pair_entry(g, "G·C (three H-bonds)"), "at": pair_entry(a, "A·T (two H-bonds)")}
@@ -119,7 +119,7 @@ txt = ("Figure 28.4, measured: a little more than one turn of real B-DNA, the se
 views.append({"id": "helix", "kind": "3d", "tab": "Figure 28.4", "sub": "the double helix", "mols": ["dna"], "title": "The double helix, measured", "text": txt,
               "table": {"caption": "Measured from the crystal structure 1BNA (Drew, Wing, Takano, Broka, Tanaka, Itakura & Dickerson, <i>Proc. Natl. Acad. Sci. USA</i> 1981, 78, 2179; rcsb.org). Axis fitted through the midpoints of the C1′–C1′ lines of the 12 base pairs; rise and twist between neighboring pairs.",
                         "head": ["", "Measured here (1BNA)", "Textbook (Figure 28.4)"],
-                        "rows": [["rise per base pair", A(rise.mean()), "3.4 Å"], ["twist per base pair", f"{tw.mean():.1f}°", "36°"], ["base pairs per turn", f"{360 / tw.mean():.1f}", "10"],
+                        "rows": [["rise per base pair", A(rise.mean()), "3.4 Å (34 Å ÷ 10)"], ["twist per base pair", f"{tw.mean():.1f}°", "36° (360° ÷ 10)"], ["base pairs per turn", f"{360 / tw.mean():.1f}", "10"],
                                  ["length of one turn", f"{pitch:.0f} Å", "34 Å"], ["phosphorus to axis", A(rP.mean(), 1), ""], ["backbone width (outer phosphate O)", f"{2 * rO.mean():.0f} Å", "20 Å"],
                                  ["major groove", f"{major:.0f} Å", "12 Å"], ["minor groove, narrowest", f"{minor:.0f} Å", "6 Å"]]}})
 mols["helix"] = {"dna": {"name": f"5′-{seq}-3′ duplex (1BNA)", "charge": 0, "atoms": hatoms, "bonds": bonds_by_distance(hatoms) + hb_bonds}}
@@ -151,9 +151,16 @@ if all(k in M for k in ("tr_cat", "dmt_cat", "tr_oh", "dmt_oh")):
     def iso(w): return ((M["dmt_cat"][w] - M["dmt_oh"][w]) - (M["tr_cat"][w] - M["tr_oh"][w])) * HART
     ew, eg = iso("energy_water_hartree"), iso("energy_hartree")
     meas = 5.708 * (6.63 - 1.24)   # 2.303RT x (pKR+ difference), 25 °C
-    def central(d): return [i for i, a in enumerate(d["atoms"]) if a["el"] == "C" and sum(1 for x, y, *_ in d["bonds"] if i in (x, y) and d["atoms"][y if x == i else x]["el"] == "C") == 3
-                            and not any(d["atoms"][y if x == i else x]["el"] == "H" for x, y, *_ in d["bonds"] if i in (x, y))
-                            and sum(1 for x, y, *_ in d["bonds"] if i in (x, y)) == 3][0]
+    def central(d):
+        """The trityl carbon: three carbon neighbors, no H, and each neighbor is itself a ring carbon with no H (an ipso
+        carbon); a ring's own ipso carbon fails that test because its other neighbors carry H (review, Dec 2026)."""
+        nb = {i: [] for i in range(len(d["atoms"]))}
+        for x, y, *_ in d["bonds"]: nb[x].append(y); nb[y].append(x)
+        el = [a["el"] for a in d["atoms"]]
+        def bare_c3(i): return el[i] == "C" and len(nb[i]) == 3 and all(el[j] == "C" for j in nb[i])
+        c = [i for i in range(len(el)) if bare_c3(i) and all(bare_c3(j) for j in nb[i])]
+        assert len(c) == 1, c
+        return c[0]
     qc_t, qc_d = M["tr_cat"]["iao_charges"][central(M["tr_cat"])], M["dmt_cat"]["iao_charges"][central(M["dmt_cat"])]
     oq = [M["dmt_cat"]["iao_charges"][i] for i, a in enumerate(M["dmt_cat"]["atoms"]) if a["el"] == "O"]
     oq_oh = [M["dmt_oh"]["iao_charges"][i] for i, a in enumerate(M["dmt_oh"]["atoms"]) if a["el"] == "O" and any(M["dmt_oh"]["atoms"][j]["el"] == "C" and j != i for x, y, *_ in M["dmt_oh"]["bonds"] if i in (x, y) for j in (x, y)) and sum(1 for x, y, *_ in M["dmt_oh"]["bonds"] if i in (x, y) and M["dmt_oh"]["atoms"][y if x == i else x]["el"] == "C") == 2]
@@ -161,10 +168,9 @@ if all(k in M for k in ("tr_cat", "dmt_cat", "tr_oh", "dmt_oh")):
            "Both are flat at the central carbon (its three bond angles add up to 360°), with the rings turned 30–38° out of that plane like the blades of a propeller. "
            f"How much easier do the two methoxy groups make the cation? For the exchange Tr⁺ + DMT–OH → Tr–OH + DMT⁺, the calculation gives {kj(ew)} in water ({kj(eg)} in the gas phase): the DMT cation is that much more stable, relative to its alcohol, than trityl. "
            f"Measured, the DMT cation forms from its alcohol 10<sup>5.4</sup> times more readily (pK<sub>R+</sub> −1.24 against −6.63), worth {r0(meas)} kJ/mol. "
-           f"The oxygen lone pairs push electrons into the rings, and the positive charge spreads out to them: the central carbon carries {sg(qc_t)} e in trityl but {sg(qc_d)} e in DMT, and the two methoxy oxygens are less negative in the cation ({np.mean(oq):.2f} e) than in the alcohol ({np.mean(oq_oh):.2f} e). "
+           f"The oxygen lone pairs push electrons into the rings, and the positive charge spreads out to them: the central carbon carries {sg(qc_t)} e in trityl but only {sg(qc_d)} e in DMT, and the two methoxy oxygens are less negative in the cation ({np.mean(oq):.2f} e) than in the alcohol ({np.mean(oq_oh):.2f} e). "
            "That stability is why DMT ethers come off with mild dichloroacetic acid, by S<sub>N</sub>1, without harming the rest of the chain, and the bright orange DMT cation lets a synthesizer measure each coupling.").replace("(-0.", "(−0.")
-    col, sc = median_scale(["tr_cat", "dmt_cat"], lambda k: M[k]["_e"], "Both cations share this scale, centered on their median potential (both are cations, so the whole surface is positive).", "less positive")
-    sc = {"neg": sc["neg"].replace(", less positive", ", most electron-rich"), "pos": sc["pos"].replace("less, ", "most positive, "), "note": sc["note"]}
+    col, sc = median_scale(["tr_cat", "dmt_cat"], lambda k: M[k]["_e"], "Both cations share this scale, centered on their median potential (both are cations, so the whole surface is positive).", "less positive", rich="less electron-poor", poor="more electron-poor")
     views.append({"id": "dmt", "kind": "3d", "tab": "Section 28.7", "sub": "the DMT cation", "mols": ["tr_cat", "dmt_cat"], "colors": col, "scale": sc,
                   "title": "Why the DMT group comes off so easily", "text": txt,
                   "table": {"caption": "B3LYP-D3(BJ)/6-31+G* at B3LYP-D3(BJ)/6-31G* gas-phase geometries (ORCA), electronic energies, water by CPCM; IAO charges (PySCF, B3LYP/6-31+G*). "
@@ -177,7 +183,7 @@ ORDER = ["backbone", "pairs", "edges", "helix", "dmt"]
 views.sort(key=lambda v: ORDER.index(v["id"]))
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
 how = ("<p>The base pairs were built from the bases of G4·C21 and A5·T20 in the B-DNA crystal structure 1BNA, with each C1′ made a methyl group and hydrogens added with RDKit, pre-optimized with GFN2-xTB, "
-       "and then optimized with B3LYP-D3(BJ)/6-31G* in ORCA 6.1.1, as were each base alone, the trityl and DMT cations and their alcohols (GFN2-xTB starts, lowest of 12 conformers). "
+       "and then optimized with B3LYP-D3(BJ)/6-31G* in ORCA 6.1.1 (RIJCOSX), as were each base alone, the trityl and DMT cations and their alcohols (GFN2-xTB starts, lowest of 12 conformers). "
        "B3LYP-D3(BJ)/6-31+G* single points gave energies in the gas phase and in water (CPCM). The pairs' gas-phase energies are counterpoise-corrected (each base computed with and without its partner's basis functions, B3LYP/6-31+G*, PySCF), "
        "and the charge maps (electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface) and IAO partial charges come from B3LYP/6-31+G* in PySCF at the ORCA geometries. "
        "The dimethyl phosphate anion was optimized at B3LYP/6-31G* and computed at B3LYP/6-31+G* in PySCF.</p>"

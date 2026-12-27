@@ -75,12 +75,12 @@ NUC = [("2′-deoxyadenosine 5′-phosphate (dAMP)", deoxy("A", "P"), "DNA", "ad
        ("adenosine 5′-phosphate (AMP)", ribo("A", "P"), "RNA", "adenine"), ("guanosine 5′-phosphate (GMP)", ribo("G", "P"), "RNA", "guanine"),
        ("cytidine 5′-phosphate (CMP)", ribo("C", "P"), "RNA", "cytosine"), ("uridine 5′-phosphate (UMP)", ribo("U", "P"), "RNA", "uracil")]
 P1["names"]["nucleotides"] = {"title": "Name that nucleotide (Figure 28.2)", "note": "Each drawn as its 5′-phosphate dianion; every sugar β-D, its configuration checked with RDKit. Formal charges circled.", "items": [
-    {"mol": M(s, ""), "name": n, "why": f"{'2′-Deoxyribose' if w == 'DNA' else 'Ribose (2′-OH)'} + {b}: a {w} nucleotide."} for n, s, w, b in NUC]}
+    {"mol": M(s, ""), "name": n, "why": f"{'2′-Deoxyribose' if w == 'DNA' else 'Ribose (2′-OH)'} + {b}: {'an' if w == 'RNA' else 'a'} {w} nucleotide."} for n, s, w, b in NUC]}
 P1["names"]["bases"] = {"title": "Name that base", "note": "Section 28.1.", "items": [
-    {"mol": M(BASE["adenine"], ""), "name": "adenine (A)", "why": "A purine with –NH₂ at C6; in DNA and RNA."},
-    {"mol": M(BASE["guanine"], ""), "name": "guanine (G)", "why": "A purine with C=O at C6 and –NH₂ at C2; in DNA and RNA."},
-    {"mol": M(BASE["cytosine"], ""), "name": "cytosine (C)", "why": "A pyrimidine with –NH₂ at C4; in DNA and RNA."},
-    {"mol": M(BASE["thymine"], ""), "name": "thymine (T)", "why": "A pyrimidine with two C=O and a methyl at C5; DNA only."},
+    {"mol": M(BASE["adenine"], ""), "name": "adenine (A)", "why": "A substituted purine (not purine itself), with –NH₂ at C6; in DNA and RNA."},
+    {"mol": M(BASE["guanine"], ""), "name": "guanine (G)", "why": "A substituted purine, with C=O at C6 and –NH₂ at C2; in DNA and RNA."},
+    {"mol": M(BASE["cytosine"], ""), "name": "cytosine (C)", "why": "A substituted pyrimidine, with –NH₂ at C4; in DNA and RNA."},
+    {"mol": M(BASE["thymine"], ""), "name": "thymine (T)", "why": "A substituted pyrimidine, with two C=O and a methyl at C5; DNA only."},
     {"mol": M(BASE["uracil"], ""), "name": "uracil (U)", "why": "Thymine without the methyl; replaces thymine in RNA."},
     {"mol": M(BASE["purine"], ""), "name": "purine", "why": "The parent of adenine and guanine: a pyrimidine ring fused to an imidazole."},
     {"mol": M(BASE["pyrimidine"], ""), "name": "pyrimidine", "why": "The parent of cytosine, thymine and uracil."}]}
@@ -132,7 +132,7 @@ P2["steps"]["replication"] = {"title": "Replication (Figure 28.5)", "note": "Sec
     {"d": [M(END3, "3′-OH attacks"), "→", M(dimer("T", "A", "P(=O)(O)O", five="DNA"), "one nucleotide longer"), PLUS, M(PPi, "diphosphate")], "t": "<b>3.</b> The 3′-OH attacks the α phosphorus of the nucleoside 5′-triphosphate and diphosphate leaves. The chain grows 5′ → 3′."},
     {"d": ["leading strand: continuous · lagging strand: Okazaki fragments joined by DNA ligase"], "t": "<b>4.</b> Both new strands grow 5′ → 3′, so one is made continuously toward the fork and the other in short Okazaki fragments, later joined by ligases. Each new double helix keeps one old strand: <b>semiconservative</b> replication."}]}
 P2["steps"]["transcription"] = {"title": "Transcription (Figure 28.6)", "note": "Section 28.4.", "steps": [
-    {"d": ["promoter (~40 bp upstream): consensus sequences at −10 and −35"], "t": "<b>1.</b> In bacteria, RNA polymerase binds a promoter sequence upstream (5′) of the start site."},
+    {"d": ["promoter (~40 bp long, upstream): consensus sequences at −10 and −35"], "t": "<b>1.</b> In bacteria, RNA polymerase binds a promoter sequence upstream (5′) of the start site."},
     {"d": ["bubble of ~14 bp; ~12 bp of RNA paired to the template at a time"], "t": "<b>2.</b> Several turns untwist; ribonucleotides pair with the template and are joined 5′ → 3′ as the polymerase moves along."},
     {"d": ["sense (coding) strand 5′-ATG-3′ · antisense (template) strand 3′-TAC-5′ · mRNA 5′-AUG-3′"], "t": "<b>3.</b> Only the <b>antisense</b> strand is copied, so the RNA is the complement of the complement: the same sequence as the <b>sense</b> strand, with U for T."},
     {"d": ["exon · intron · exon → spliceosome → mRNA"], "t": "<b>4.</b> In vertebrates and flowering plants, noncoding <i>introns</i> are cut out and the coding <i>exons</i> joined. Maize triose phosphate isomerase: 8 introns (about 70% of the gene) and 9 exons."}]}
@@ -193,13 +193,13 @@ P3["steps"]["synthesis"] = {"title": "Automated DNA synthesis (Section 28.7)", "
     {"d": [M(DMT_T_SI, "DMT on"), "Cl₂CHCO₂H, CH₂Cl₂ →", M(T_SI, "free 5′-OH"), PLUS, M(DMT_CAT, "DMT cation")], "t": "<b>2.</b> Dichloroacetic acid removes the DMT group by an S<sub>N</sub>1 reaction, fast because the dimethoxytrityl cation is tertiary, benzylic and stabilized by the two methoxy groups."},
     {"d": [M(AMIDITE, "a 3′-phosphoramidite"), PLUS, M(T_SI, "5′-OH on silica"), "tetrazole, CH₃CN →", M(PHOSPHITE, "a phosphite, P(OR)₃")], "t": "<b>3.</b> Coupling: the free 5′-OH attacks the phosphorus of a 3′-phosphoramidite, R₂NP(OR)₂, catalyzed by tetrazole in acetonitrile. One phosphorus oxygen is protected by a β-cyanoethyl group. Better than 99% yield."},
     {"d": [M(PHOSPHITE, "phosphite"), "I₂, H₂O, THF, 2,6-dimethylpyridine →", M(PHOSPHATE, "phosphate")], "t": "<b>4.</b> Iodine oxidizes the phosphite to a phosphate. Deprotection, coupling and oxidation repeat until the chain is complete; synthesizers make chains up to 200 nucleotides."},
-    {"d": [M(PHOSPHATE, "protected, on silica"), "aqueous NH₃ →", M(TPT, "5′-TT-3′, free")], "t": "<b>5.</b> Aqueous ammonia removes every protecting group (the cyanoethyl group, the base amides) and cleaves the ester to the silica at once. (The last DMT is removed with acid.) Electrophoresis purifies the product."}]}
+    {"d": [M(PHOSPHATE, "protected, on silica"), "aqueous NH₃, then acid →", M(TPT, "5′-TT-3′, free")], "t": "<b>5.</b> Aqueous ammonia removes the cyanoethyl group and the base amides and cleaves the ester to the silica at once; acid then removes the last DMT. Electrophoresis purifies the product."}]}
 P3["steps"]["pcr"] = {"title": "The polymerase chain reaction (Figure 28.10)", "note": "Section 28.8.", "steps": [
     {"d": ["95 °C: double strands come apart"], "t": "<b>1. Denature.</b> The target DNA is heated with <i>Taq</i> polymerase, Mg²⁺, the four dNTPs and a large excess of two primers of about 20 bases, one complementary to each end of the target."},
     {"d": ["37–50 °C: primers bind their complementary ends"], "t": "<b>2. Anneal.</b> On cooling, the primers, in large excess, pair with the end of each target strand before the long strands can find each other."},
     {"d": ["72 °C: Taq polymerase extends each primer"], "t": "<b>3. Extend.</b> The heat-stable <i>Taq</i> polymerase (from <i>Thermus aquaticus</i>, a Yellowstone hot-spring bacterium) builds each complementary strand: two copies."},
     {"d": ["2 → 4 → 8 → … 2ⁿ copies"], "t": "<b>4.</b> Each cycle doubles the copies. About 30 cycles take an hour: 2³⁰ ≈ 10⁹ in theory, 10⁶–10⁸ in practice, because no cycle is 100% efficient."}]}
-P3["steps"]["fingerprint"] = {"title": "DNA fingerprinting (Chemistry Matters)", "note": "Section 28.8.", "steps": [
+P3["steps"]["fingerprint"] = {"title": "DNA fingerprinting (Chemistry Matters)", "note": "Chemistry Matters, end of Chapter 28.", "steps": [
     {"d": ["short tandem repeat (STR) loci: noncoding repeats, different in everyone except identical twins"], "t": "<b>1.</b> Human DNA has short, repeating noncoding sequences, STR loci, discovered in 1984."},
     {"d": ["restriction enzymes → PCR → sequence 13 core loci"], "t": "<b>2.</b> Forensic laboratories in the United States use 13 core STR loci; the profiles are kept in the Combined DNA Index System (CODIS)."},
     {"d": ["match: about 82 billion to 1 · paternity: about 100,000 to 1"], "t": "<b>3.</b> A matching profile means the samples come from the same person with a probability of about 82 billion to 1. Y-chromosome DNA traces male lines over generations; DNA patterns also diagnose genetic diseases and identify casualties."}]}

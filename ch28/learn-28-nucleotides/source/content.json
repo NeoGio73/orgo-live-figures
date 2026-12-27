@@ -88,8 +88,8 @@
    "short": "Sugars and bases",
    "title": "The sugars and the five bases",
    "text": {
-    "book": "<p>RNA's sugar is ribose and DNA's is 2′-deoxyribose. In naming and numbering nucleotides, numbers with a prime refer to positions on the sugar and numbers without one to positions on the base, so <i>2′-deoxy</i> means the oxygen is missing from C2′ of ribose.</p><p>DNA contains four amine bases: two substituted purines, <b>A</b> (adenine) and <b>G</b> (guanine), and two substituted pyrimidines, <b>C</b> (cytosine) and <b>T</b> (thymine). Adenine, guanine and cytosine also occur in RNA, but there thymine is replaced by a closely related pyrimidine, <b>U</b> (uracil). Figure 28.2 shows the four deoxyribonucleotides and the four ribonucleotides.</p><p>Although they are chemically similar, DNA and RNA differ enormously in size. DNA molecules contain up to 245 million nucleotides and have molecular weights as high as 75 billion; RNA molecules can be as small as 21 nucleotides, with molecular weights as low as 7000.</p>",
-    "plain": "<p><b>Sugars:</b> ribose (RNA), 2′-deoxyribose (DNA: no O at C2′). Primes (′) = sugar positions.</p><p><b>Purines:</b> A, G. <b>Pyrimidines:</b> C, T (DNA), U (RNA, replaces T).</p><p><b>Size:</b> DNA up to 245 million nucleotides (MW 75 billion); RNA as few as 21 (MW 7000).</p>"
+    "book": "<p>RNA's sugar is ribose and DNA's is 2′-deoxyribose. In naming and numbering nucleotides, numbers with a prime refer to positions on the sugar and numbers without one to positions on the base, so <i>2′-deoxy</i> means the oxygen is missing from C2′ of ribose.</p><p>DNA contains four amine bases: two substituted purines, <b>A</b> (adenine) and <b>G</b> (guanine), and two substituted pyrimidines, <b>C</b> (cytosine) and <b>T</b> (thymine). Adenine, guanine and cytosine also occur in RNA, but there thymine is replaced by a closely related pyrimidine, <b>U</b> (uracil). Figure 28.2 shows the four deoxyribonucleotides and the four ribonucleotides.</p><p>Although they are chemically similar, DNA and RNA differ enormously in size. DNA molecules contain up to 245 million nucleotides and have molecular weights as high as 75 billion g/mol; RNA molecules can be as small as 21 nucleotides, with molecular weights as low as 7000 g/mol.</p>",
+    "plain": "<p><b>Sugars:</b> ribose (RNA), 2′-deoxyribose (DNA: no O at C2′). Primes (′) = sugar positions.</p><p><b>Purines:</b> A, G. <b>Pyrimidines:</b> C, T (DNA), U (RNA, replaces T).</p><p><b>Size:</b> DNA up to 245 million nucleotides (MW 75 billion g/mol); RNA as few as 21 (MW 7000 g/mol).</p>"
    },
    "examples": {
     "sports": "Thymine and uracil differ by one methyl group, a difference as small as a jersey number, but DNA uses one and RNA the other.",
@@ -110,22 +110,22 @@
     }
    ],
    "check": {
-    "q": "Which pair of bases is found in RNA but not both in DNA?",
+    "q": "Which base does RNA use in place of thymine?",
     "options": [
      {
-      "t": "uracil is in RNA; thymine is in DNA",
+      "t": "uracil",
       "ok": true,
       "fb": "Right. Uracil replaces thymine."
      },
      {
-      "t": "adenine and guanine",
+      "t": "adenine",
       "ok": false,
-      "fb": "Not quite. Both are in DNA and RNA."
+      "fb": "Not quite. Adenine is in both DNA and RNA."
      },
      {
-      "t": "cytosine and thymine",
+      "t": "cytosine",
       "ok": false,
-      "fb": "Not quite. Cytosine is in both."
+      "fb": "Not quite. Cytosine is in both DNA and RNA."
      }
     ]
    }
