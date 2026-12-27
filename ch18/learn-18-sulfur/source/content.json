@@ -12,13 +12,13 @@
     "plain": "<p><b>Thiol = R–SH</b>, the sulfur version of an alcohol. Name: <i>-thiol</i> (ethanethiol); as a substituent: <i>mercapto</i>.</p><p><b>Facts to know:</b> more acidic than alcohols (CH₃SH p<i>K</i><sub>a</sub> 10.3), no real hydrogen bonding, terrible smell (skunks, natural-gas warning odor).</p><p><b>Making them:</b> R–X + ⁻SH works, but thiourea then base is cleaner.</p><p><b>Thiol ⇌ disulfide:</b> 2 RSH + I₂ → RSSR; Zn/H⁺ goes back. Proteins and glutathione use this.</p>"},
    "examples": {
     "sports": "Hair is held in shape by disulfide bridges in its protein, which is why a perm works by breaking and re-forming S–S bonds.",
-    "music": "Thiols are the loudest smell in chemistry: a few molecules are enough to notice.",
+    "music": "Thiols are the loudest smell in chemistry: noses pick them up at parts-per-billion levels.",
     "food": "The smell of cut garlic, onions and coffee includes sulfur compounds related to thiols and sulfides.",
     "gaming": "The thiol–disulfide switch is a reversible toggle: oxidize to link, reduce to unlink.",
     "health": "Glutathione protects cells from oxidants by being oxidized to its disulfide, then reduced back by FADH₂.",
     "racing": "Ethanethiol in propane makes a leak in a camper or race-shop heater easy to smell."},
    "visual": [{"type": "names", "id": "sulf"}],
-   "check": {"q": "Why is thiourea preferred over NaSH for making thiols from alkyl halides?", "options": [{"t": "it avoids a sulfide by-product", "ok": true, "fb": "Right. The thiol product can't react again with the halide."}, {"t": "it gives Markovnikov products", "ok": false, "fb": "Not quite. Both are S<sub>N</sub>2 at the halide carbon."}, {"t": "it is a stronger acid", "ok": false, "fb": "Not quite. It's about stopping a second substitution."}]}},
+   "check": {"q": "Why is thiourea preferred over NaSH for making thiols from alkyl halides?", "options": [{"t": "it avoids a sulfide by-product", "ok": true, "fb": "Right. The first product is an alkyl isothiourea salt, which can't react with more halide; base then frees the thiol."}, {"t": "it gives Markovnikov products", "ok": false, "fb": "Not quite. Both are S<sub>N</sub>2 at the halide carbon."}, {"t": "it is a stronger acid", "ok": false, "fb": "Not quite. It's about stopping a second substitution."}]}},
   {"id": "p2", "short": "Sulfides", "title": "Sulfides",
    "text": {
     "book": "<p><b>Sulfides</b> are the sulfur analogs of ethers. Simple ones are named like ethers with <i>sulfide</i> in place of <i>ether</i>, and in more complex molecules –SR is an <i>alkylthio</i> group. Treating a thiol with a base such as NaH gives a <b>thiolate ion</b> (RS<sup>−</sup>), which reacts with a primary or secondary alkyl halide by S<sub>N</sub>2 to give a sulfide, much like the Williamson ether synthesis: sodium benzenethiolate and iodomethane give methyl phenyl sulfide (96%).</p><p>Sulfides and ethers differ a lot in their chemistry. Sulfur's valence electrons are 3p electrons, farther from the nucleus and less tightly held than oxygen's 2p electrons, so sulfur compounds are more nucleophilic. Unlike dialkyl ethers, dialkyl sulfides react rapidly with primary alkyl halides by S<sub>N</sub>2 to give <b>sulfonium ions</b> (R<sub>3</sub>S<sup>+</sup>): dimethyl sulfide and iodomethane give trimethylsulfonium iodide. In cells, methionine reacts with ATP to give <i>S</i>-adenosylmethionine, an unusual S<sub>N</sub>2 with triphosphate as the leaving group. Sulfonium ions are themselves alkylating agents, since a nucleophile can attack one of the groups on sulfur and push out a neutral sulfide; <i>S</i>-adenosylmethionine methylates norepinephrine to adrenaline this way.</p><p>Sulfides are also easily oxidized. Hydrogen peroxide at room temperature gives a <b>sulfoxide</b> (R<sub>2</sub>SO), and a peroxyacid oxidizes the sulfoxide further to a <b>sulfone</b> (R<sub>2</sub>SO<sub>2</sub>). Dimethyl sulfoxide (DMSO) is a common polar aprotic solvent that must be handled with care because it penetrates the skin, carrying whatever is dissolved in it.</p>",
@@ -30,7 +30,7 @@
     "gaming": "A sulfonium ion is a loaded alkyl-group dispenser: any nucleophile can take one.",
     "health": "S-Adenosylmethionine transfers a methyl group to norepinephrine to make adrenaline.",
     "racing": "DMSO is a powerful polar aprotic solvent; it soaks through skin, so it's handled with gloves."},
-   "visual": [{"type": "rx", "id": "sulfur"}, {"type": "figure", "view": "S", "caption": "Computed (B3LYP/6-31+G*): the trimethylsulfonium ion. The positive charge makes the CH₃ groups electron-poor (blue), ready for a nucleophile to take one."}],
+   "visual": [{"type": "rx", "id": "sulfur"}, {"type": "figure", "view": "S", "caption": "Computed (B3LYP/6-31+G*): the trimethylsulfonium ion. Most of the positive charge is on sulfur, and the CH₃ groups share some of it, ready for a nucleophile to take one."}],
    "check": {"q": "Dimethyl sulfide + iodomethane gives:", "options": [{"t": "trimethylsulfonium iodide", "ok": true, "fb": "Right. Sulfides are nucleophilic enough to be alkylated."}, {"t": "no reaction, like an ether", "ok": false, "fb": "Not quite. That's the big difference from ethers."}, {"t": "dimethyl sulfoxide", "ok": false, "fb": "Not quite. That needs an oxidant such as H₂O₂."}]}},
   {"id": "p3", "short": "Spectroscopy", "title": "Spectroscopy of ethers",
    "text": {
@@ -42,7 +42,7 @@
     "food": "NMR is how flavor chemists confirm the methoxy groups in compounds like vanillin.",
     "gaming": "Diastereotopic protons look identical in a drawing but show up as two separate signals.",
     "health": "Drug-quality labs check ether-containing drugs with ¹H and ¹³C NMR; the O–CH signals are a good fingerprint.",
-    "racing": "Spotting fuel ethers like tert-butyl methyl ether by NMR is easy: its CH₃O signal sits well downfield of the alkane signals."},
+    "racing": "Spotting fuel ethers like tert-butyl methyl ether by NMR is easy: its CH₃O signal, near 3.2 δ, sits well downfield of the alkane signals."},
    "visual": [{"type": "ir", "id": "eth"}, {"type": "nmr", "id": "eth"}],
    "check": {"q": "In dipropyl ether, the –CH₂O– protons appear at 3.36 δ as a:", "options": [{"t": "triplet", "ok": true, "fb": "Right. Split by the two neighboring CH₂ protons."}, {"t": "singlet", "ok": false, "fb": "Not quite. Oxygen has no H, but the other side has a CH₂."}, {"t": "sextet", "ok": false, "fb": "Not quite. That's the middle CH₂ at 1.58 δ."}]}},
   {"id": "p4", "short": "Epoxy resins", "title": "Chemistry Matters: epoxy resins and adhesives",
@@ -71,7 +71,7 @@
   {"q": "Ether C–O stretches absorb at about:", "options": ["1050–1150 cm⁻¹", "1700 cm⁻¹", "2250 cm⁻¹", "3300 cm⁻¹"], "a": 0, "why": "But many bonds absorb there.", "part": "p3"},
   {"q": "Epoxide ring protons absorb at:", "options": ["2.5–3.5 δ", "3.4–4.5 δ", "0.9–1.5 δ", "7–8 δ"], "a": 0, "why": "Slightly upfield of other ethers.", "part": "p3"},
   {"q": "Carbons bonded to an ether oxygen absorb in ¹³C NMR at:", "options": ["50–80 δ", "0–30 δ", "120–150 δ", "190–210 δ"], "a": 0, "why": "Methyl propyl ether: 58.5 and 74.8 δ.", "part": "p3"},
-  {"q": "The usual epoxy prepolymer is made from bisphenol A and:", "options": ["epichlorohydrin", "ethylene oxide", "formaldehyde", "styrene"], "a": 0, "why": "Section 18.9.", "part": "p4"}
+  {"q": "The usual epoxy prepolymer is made from bisphenol A and:", "options": ["epichlorohydrin", "ethylene oxide", "formaldehyde", "styrene"], "a": 0, "why": "Chemistry Matters: Epoxy Resins and Adhesives (end of Chapter 18).", "part": "p4"}
  ],
  "slides": [
   {"title": "Thiols", "body": "R–SH; p<i>K</i><sub>a</sub> of CH₃SH {{10.3}}; awful smell; little {{hydrogen bonding|hydrogen-bonding}}.", "say": "Sulfur versions of alcohols."},
