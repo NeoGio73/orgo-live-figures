@@ -6,7 +6,8 @@ Delta H(hydrogenation) = H(product) - H(compound) - n H(H2), each H the
 B3LYP/def2-TZVP energy plus the 6-31G* thermal correction to H at 298.15 K.
 "Expected" values for the dienes and benzene are built from the computed
 monoene values, just as the textbook builds them from measured ones.
-Run: EN_IN=/path/to/energy_data python3 export.py
+The records are kept in source/energy_data (the default EN_IN).
+Run: python3 export.py
 """
 import json, os, math
 HERE = os.path.dirname(os.path.abspath(__file__))

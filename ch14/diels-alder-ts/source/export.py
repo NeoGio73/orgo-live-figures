@@ -11,15 +11,16 @@ reaction coordinate, which would need smaller, mass-weighted steps); frames that
 moved less than 0.04 Å (RMS) from the last kept one are dropped.  The energy of
 every kept frame is a B3LYP/6-31G* single point, computed here (so this script
 needs PySCF) and cached in EN_IN/<key>_frames.json.
-Run: EN_IN=/path/to/energy_data python3 export.py   (in an environment with PySCF)
+The records are kept in ch15/hydrogenation/source/energy_data (the default EN_IN).
+Run: python3 export.py   (in an environment with PySCF)
 """
 import json, os, math
 import numpy as np
 from pyscf import gto, dft
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IN = os.environ.get("EN_IN", os.path.join(HERE, "energy_data"))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+IN = os.environ.get("EN_IN", os.path.join(ROOT, "ch15", "hydrogenation", "source", "energy_data"))
 HART = 2625.4996
 CREDIT = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
 
