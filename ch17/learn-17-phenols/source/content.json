@@ -37,7 +37,7 @@
     "book": "<p>Alcohols have a strong C–O stretching absorption near 1050 cm<sup>−1</sup> and a characteristic O–H stretching absorption at 3300 to 3600 cm<sup>−1</sup>. Its exact position depends on hydrogen bonding: unassociated alcohols show a fairly sharp band near 3600 cm<sup>−1</sup>, while hydrogen-bonded alcohols show a broader one in the 3300 to 3400 cm<sup>−1</sup> range. Cyclohexanol's hydrogen-bonded O–H absorbs at 3350 cm<sup>−1</sup> (Figure 17.12).</p><p>Phenols also show a characteristic broad absorption at 3500 cm<sup>−1</sup> from the –OH group, plus the usual aromatic bands at 1500 and 1600 cm<sup>−1</sup>. Phenol itself shows the monosubstituted-ring peaks at 690 and 760 cm<sup>−1</sup> (Figure 17.13).</p>",
     "plain": "<p><b>Alcohol IR fingerprints:</b></p><ul><li><b>O–H:</b> 3300–3600 cm<sup>−1</sup>. Broad (≈3350) when hydrogen-bonded, as in a liquid; sharp (≈3600) when free.</li><li><b>C–O:</b> strong, near 1050 cm<sup>−1</sup>.</li></ul><p><b>Phenol:</b> broad O–H near 3500, plus aromatic bands at 1500 and 1600 (and 690, 760 for a monosubstituted ring).</p>"},
    "examples": {
-    "sports": "A breath alcohol tester at a traffic stop measures the C–H and C–O absorptions of ethanol in your breath.",
+    "sports": "The breath-alcohol instruments police use at the station measure the C–H and C–O absorptions of ethanol in your breath.",
     "music": "A broad O–H band is a chord of many slightly different notes: each hydrogen-bonded O–H vibrates at its own frequency.",
     "food": "Infrared analyzers measure the alcohol content of wine and beer from these same bands.",
     "gaming": "The O–H band is a status effect: 'free' gives a sharp spike, 'hydrogen-bonded' gives a wide smear.",
@@ -66,7 +66,7 @@
     "sports": "Alpha cleavage is the quick give-and-go next to the oxygen: the C–C bond right beside it breaks most easily.",
     "music": "74 − 18 = 56: the dehydration peak is the molecular ion minus one water, a fixed interval like a musical third.",
     "food": "Fermentation turns the sugar in grape juice into ethanol and CO₂; sparkling wines keep some of the CO₂.",
-    "gaming": "The base peak at m/z 31 is the most common drop: CH₂=OH⁺ is so stable that most 1-butanol ions end up there.",
+    "gaming": "The base peak at m/z 31 is the most common drop: CH₂=OH⁺ is stable enough to be the most abundant fragment from 1-butanol.",
     "health": "At 0.3–0.4% blood alcohol, nausea and loss of consciousness occur; above 0.6%, breathing and heart regulation are affected.",
     "racing": "Nearly all fermentation ethanol, about 26 billion gallons a year, goes into vehicle fuel."},
    "visual": [{"type": "ms"}, {"type": "drill", "kinds": ["phenol", "quin", "spec"], "title": "Practice: phenols and spectroscopy"}],
@@ -76,7 +76,7 @@
  "quiz": [
   {"q": "Phenol is made industrially today by:", "options": ["the cumene process", "the Dow process", "fermentation", "oxidation of benzene with KMnO₄"], "a": 0, "why": "Cumene hydroperoxide gives phenol and acetone.", "part": "p1"},
   {"q": "In the cumene process, the group that migrates from carbon to oxygen is:", "options": ["phenyl", "methyl", "hydroxyl", "hydrogen"], "a": 0, "why": "The phenyl shift happens as water leaves.", "part": "p1"},
-  {"q": "BHT and BHA are used as:", "options": ["food preservatives", "herbicides", "explosives", "antiseptics"], "a": 0, "why": "Both are made by Friedel–Crafts alkylation of phenols.", "part": "p1"},
+  {"q": "BHT and BHA are used as:", "options": ["food preservatives", "herbicides", "explosives", "antiseptics"], "a": 0, "why": "Antioxidants: the phenol O–H traps radicals before they can attack the food.", "part": "p1"},
   {"q": "The –OH group in electrophilic aromatic substitution is:", "options": ["strongly activating, ortho/para-directing", "deactivating, meta-directing", "deactivating, ortho/para-directing", "weakly activating, meta-directing"], "a": 0, "why": "Its lone pairs donate into the ring.", "part": "p2"},
   {"q": "Oxidation of a phenol gives:", "options": ["a quinone", "a ketone at the –OH carbon", "a carboxylic acid", "an aldehyde"], "a": 0, "why": "A 2,5-cyclohexadiene-1,4-dione.", "part": "p2"},
   {"q": "Ubiquinones mediate electron transport from:", "options": ["NADH to O₂", "O₂ to NAD⁺", "ATP to NADH", "glucose to CO₂ directly"], "a": 0, "why": "They're intermediaries in mitochondrial respiration.", "part": "p2"},

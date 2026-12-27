@@ -130,7 +130,7 @@ CNAME = {canon(s): n for s, n in [("C=O", "formaldehyde"), ("CC(C)CC=O", "3-meth
                                    ("O=C(c1ccccc1)c1ccccc1", "benzophenone"), ("O=Cc1ccccc1", "benzaldehyde"), ("CCC=O", "propanal"), ("CCC(=O)CC", "3-pentanone"),
                                    ("CC(C)C=O", "2-methylpropanal"), ("O=CC1CCCCC1", "cyclohexanecarbaldehyde"), ("CCCC=O", "butanal"),
                                    ("CCCC(=O)OC", "methyl butanoate"), ("COC(=O)c1ccccc1", "methyl benzoate"), ("CCC(=O)OC", "methyl propanoate"), ("COC=O", "methyl formate")]}
-GNAME = {"C": "CH₃MgBr", "CC": "CH₃CH₂MgBr", "CCC": "CH₃CH₂CH₂MgBr", "c1ccccc1": "C₆H₅MgBr", "C1CCCCC1": "cyclohexyl-MgBr", "CC(C)C": "(CH₃)₂CHCH₂MgBr", "CC(C)": "(CH₃)₂CHMgBr"}
+GNAME = {"C": "CH₃MgBr", "CC": "CH₃CH₂MgBr", "CCC": "CH₃CH₂CH₂MgBr", "c1ccccc1": "C₆H₅MgBr", "C1CCCCC1": "C₆H₁₁MgBr", "CC(C)C": "(CH₃)₂CHCH₂MgBr", "CC(C)": "(CH₃)₂CHMgBr"}
 def disconnect(smi):
     m = Chem.MolFromSmiles(smi); out = []
     o = next(a for a in m.GetAtoms() if a.GetSymbol() == "O" and a.GetTotalNumHs() == 1)

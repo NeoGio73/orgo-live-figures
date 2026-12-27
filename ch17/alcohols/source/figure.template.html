@@ -87,7 +87,7 @@
     <summary>How this was computed</summary>
     <p>Each acid of Table 17.1 and its conjugate base were built from SMILES with RDKit and optimized at B3LYP/6-31+G* in PySCF (with density fitting; geomeTRIC optimizer). Diffuse functions (the “+”) are needed for anions, whose electrons spread farther from the nuclei. Each energy was then recomputed at the same geometry in water, treated as a continuous medium (IEF-PCM, &epsilon; = 78.4). The energy plotted for each acid is</p>
     <p style="text-align:center">&Delta;E = E(A<sup>&minus;</sup>) &minus; E(HA), relative to water&rsquo;s</p>
-    <p>which leaves out the energy of the bare proton, the same for every acid. These are electronic energies, with no zero-point, thermal or entropy terms, so they are not free energies and the numbers are not pK<sub>a</sub> values. A straight-line fit of measured pK<sub>a</sub> against &Delta;E for the O–H acids turns them into fitted pK<sub>a</sub> values. A continuous medium cannot hydrogen-bond, and real water stabilizes small anions such as hydroxide and methoxide by hydrogen bonds much more than the model does; that is the main reason the computed spread is too large and why water and methanol come out in the wrong order (their pK<sub>a</sub> values differ by only 0.2).</p>
+    <p>Defining ΔE this way leaves out the energy of the bare proton, the same for every acid; subtracting water's value then puts every acid on one scale. These are electronic energies, with no zero-point, thermal or entropy terms, so they are not free energies and the numbers are not pK<sub>a</sub> values. A straight-line fit of measured pK<sub>a</sub> against &Delta;E for the O–H acids turns them into fitted pK<sub>a</sub> values. A continuous medium cannot hydrogen-bond, and real water stabilizes anions by hydrogen bonds the model leaves out; that, the single gas-phase geometries and the missing thermal terms are likely parts of why the computed spread is too large, which comes mostly from the phenols. Water and methanol's measured order depends on convention: water's 15.74 counts water's own concentration, and on the other common basis its pK<sub>a</sub> is 14.0.</p>
     <p>The surface is the 0.002&nbsp;e/bohr<sup>3</sup> electron-density contour, colored by the electrostatic potential energy of a +1 test charge; all molecules in a view share one color scale. The partial charges are intrinsic atomic orbital (IAO) charges.</p>
   </details>
   <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
@@ -191,7 +191,7 @@
   function phaseNote() {
     if (state.phase === "w") return "";
     var g = D.gas_order.map(function (k) { return A[k].short; }), w = D.water_order.map(function (k) { return A[k].short; });
-    return "<b>Gas phase:</b> with no solvent, the order of water and the simple alcohols turns around. From easiest to hardest to deprotonate, it is " + g.join(", ") + " in the gas phase, but " + w.join(", ") + " in water (where methanol and ethanol tie). Isolated anions are stabilized by big, polarizable alkyl groups; in water the small methoxide ion is solvated far better than tert-butoxide, which wins out (Section 17.2). The phenols are much more acidic than the alcohols in both phases.";
+    return "<b>Gas phase:</b> with no solvent, the order of water and the simple alcohols turns around. From easiest to hardest to deprotonate, it is " + g.join(", ") + " in the gas phase, but " + w.join(", ") + " in water (where methanol and ethanol tie). In the usual explanation, isolated anions are stabilized by big, polarizable alkyl groups; in water the small methoxide ion is solvated far better than tert-butoxide, which wins out (Section 17.2). The phenols are much more acidic than the alcohols in both phases.";
   }
 
   function syncPanel() {
@@ -208,7 +208,7 @@
       head.innerHTML = '<tr><th>Acid</th><th class="num">Measured pK<sub>a</sub></th><th class="num">ΔE in water,<br>kJ/mol</th><th class="num">ΔE gas phase,<br>kJ/mol</th><th class="num">Fitted pK<sub>a</sub></th></tr>';
       D.acids.forEach(function (a) {
         var tr = document.createElement("tr"); if (a.key === state.pick) tr.className = "on";
-        tr.innerHTML = "<td>" + a.name + "</td><td class=\"num\">" + a.pKa.toFixed(2) + "</td><td class=\"num\">" + num(a.dE_w) + "</td><td class=\"num\">" + num(a.dE_g) + "</td><td class=\"num\">" + (a.kind === "thiol" ? "(not fitted)" : a.pKa_fit.toFixed(1)) + "</td>";
+        tr.innerHTML = "<td>" + a.name + "</td><td class=\"num\">" + String(a.pKa) + "</td><td class=\"num\">" + num(a.dE_w) + "</td><td class=\"num\">" + num(a.dE_g) + "</td><td class=\"num\">" + (a.kind === "thiol" ? "(not fitted)" : a.pKa_fit.toFixed(1)) + "</td>";
         tb.appendChild(tr);
       });
       $("cmpcap").textContent = "The acids of Table 17.1: ΔE = E(A⁻) − E(HA), relative to water; fit over " + D.fit.n + " O–H acids, root-mean-square error " + D.fit.rms_pka + " pKa units";

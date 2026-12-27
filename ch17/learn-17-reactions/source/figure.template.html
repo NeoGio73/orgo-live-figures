@@ -412,7 +412,7 @@ footer.ly-credit a { color: var(--accent); }
       var prod = null, t = "";
       if (r === "hx") {
         if (cls === "3°") { prod = H.tbucl; t = "<b>S<sub>N</sub>1.</b> Acid protonates the –OH, water leaves to give a stable tertiary carbocation, and halide ion adds. Fast even at 0 °C. (HBr gives 2-bromo-2-methylpropane the same way.)"; }
-        else { t = "<b>Too slow to be useful.</b> Primary and secondary alcohols are much more resistant to HX: their carbocations are much less stable. Use SOCl₂ or PBr₃ instead."; }
+        else { t = "<b>Slow.</b> Primary and secondary alcohols are much more resistant to HX: their carbocations are much less stable. Heating a primary alcohol with HBr does work, but SOCl₂ or PBr₃ is milder and avoids rearrangements."; }
       } else if (r === "socl2" || r === "pbr3") {
         if (cls === "3°") t = "<b>Not the method of choice.</b> These reagents work by backside (S<sub>N</sub>2) attack, which is blocked at a tertiary carbon. Use HCl or HBr, which react by S<sub>N</sub>1.";
         else { prod = r === "socl2" ? H[a + "cl"] : H[a + "br"]; t = "<b>S<sub>N</sub>2.</b> The –OH is first converted into a good leaving group, a " + (r === "socl2" ? "chlorosulfite (–OSOCl)" : "dibromophosphite (–OPBr₂)") + ", which " + (r === "socl2" ? "chloride" : "bromide") + " ion then displaces from the back side. At a chirality center this <b>inverts</b> the configuration."; }

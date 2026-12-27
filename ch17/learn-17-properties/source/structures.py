@@ -86,7 +86,7 @@ OUT["res"] = {
         ["[O-]c1ccccc1", "O=C1C=CC=C[CH-]1", "O=C1C=C[CH-]C=C1", "O=C1[CH-]C=CC=C1"])],
     "methoxide": [entry("C[O-]", "methoxide")],
     "pnp": [entry(s, "p-nitrophenoxide, resonance form %d" % (i + 1)) for i, s in enumerate(
-        ["[O-]c1ccc(cc1)[N+](=O)[O-]", "O=C1C=CC([N+](=O)[O-])=C[CH-]1", "O=C1C=C[C-]([N+](=O)[O-])C=C1", "O=C1C=CC(=[N+]([O-])[O-])C=C1"])],
+        ["[O-]c1ccc(cc1)[N+](=O)[O-]", "O=C1C=CC([N+](=O)[O-])=C[CH-]1", "O=C1[CH-]C=C([N+](=O)[O-])C=C1", "O=C1C=C[C-]([N+](=O)[O-])C=C1", "O=C1C=CC(=[N+]([O-])[O-])C=C1"])],
 }
 
 # ---- 3. preparation review (Section 17.3); cis/trans of each ring checked on a 3D model ----

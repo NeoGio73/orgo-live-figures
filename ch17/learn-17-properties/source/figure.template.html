@@ -488,7 +488,7 @@ footer.ly-credit a { color: var(--accent); }
   // ---------- 4. which bases deprotonate an alcohol or phenol? ----------
   var BASES = [
     ["NaHCO₃", "HCO₃⁻", "H₂CO₃", 6.37], ["Et₃N", "Et₃N", "Et₃NH⁺", 10.75], ["NaOH", "OH⁻", "H₂O", 15.74],
-    ["NaH", "H⁻", "H₂", 35], ["NaNH₂", "NH₂⁻", "NH₃", 36], ["CH₃MgBr", "CH₃⁻ (as CH₃MgBr)", "CH₄", 50]
+    ["NaH", "H⁻", "H₂", 35], ["NaNH₂", "NH₂⁻", "NH₃", 35], ["CH₃MgBr", "CH₃⁻ (as CH₃MgBr)", "CH₄", 60]
   ];
   function baseTool() {
     var box = el("div", "tool");
@@ -499,7 +499,7 @@ footer.ly-credit a { color: var(--accent); }
     AC.forEach(function (a) { var b = el("button", "chip", a[1]); b.setAttribute("data-a", a[0]); b.addEventListener("click", function () { cur.a = a[0]; go(); }); ins.appendChild(b); });
     BASES.forEach(function (x, i) { var b = el("button", "chip", x[0]); b.setAttribute("data-b", i); b.addEventListener("click", function () { cur.b = i; go(); }); ins2.appendChild(b); });
     box.appendChild(el("p", "lab", "Acid:")); box.appendChild(ins); box.appendChild(el("p", "lab", "Base:")); box.appendChild(ins2); box.appendChild(say); box.appendChild(note);
-    note.innerHTML = "An acid–base reaction favors the side with the weaker acid. K for ROH + B⁻ ⇌ RO⁻ + HB is 10 raised to [p<i>K</i><sub>a</sub>(HB) − p<i>K</i><sub>a</sub>(ROH)]. Alcohol and phenol values from Table 17.1; p<i>K</i><sub>a</sub> of H₂CO₃ (6.37) and Et₃NH⁺ (10.75) are standard values, and those of H₂ (about 35), NH₃ (about 36) and CH₄ (about 50) are approximate.";
+    note.innerHTML = "An acid–base reaction favors the side with the weaker acid. K for ROH + B⁻ ⇌ RO⁻ + HB is 10 raised to [p<i>K</i><sub>a</sub>(HB) − p<i>K</i><sub>a</sub>(ROH)]. Alcohol and phenol values from Table 17.1; p<i>K</i><sub>a</sub> of H₂CO₃ (6.37) and Et₃NH⁺ (10.75) are standard values, and those of H₂ (about 35), NH₃ (35, Chapter 9) and CH₄ (about 60, Table 9.1) are approximate.";
     function go() {
       each(ins.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-a") === cur.a)); });
       each(ins2.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-b")) === cur.b)); });
@@ -610,7 +610,7 @@ footer.ly-credit a { color: var(--accent); }
       var wrong = shuffle(pool2.filter(function (x) { return x !== e2; })).slice(0, 3).map(function (x) { return x.new; });
       var o2 = shuffle([e2.new].concat(wrong));
       P.q = "The newer IUPAC name of <b>" + e2.old + "</b> is:"; P.figure = e2.svg; P.options = o2; P.a = o2.indexOf(e2.new);
-      P.why = o2.map(function (o) { return o === e2.new ? "" : "That is a different compound. The newer style moves the –OH locant to just before -ol."; });
+      P.why = o2.map(function (o) { return o === e2.new ? "" : "That is a different compound. Compare it with the name's parts: the parent, the locants and any stereo prefix must all match."; });
       P.steps = e2.old + " = " + e2.new + ".";
     } else if (kind === "acid") {
       var A = S.acids.concat([{ key: "pHBA", pKa: 7.9, acid: S.extra.pHBA }]), x = pick(A), y = pick(A.filter(function (z) { return Math.abs(z.pKa - x.pKa) > 0.4; }));
@@ -620,7 +620,7 @@ footer.ly-credit a { color: var(--accent); }
       P.steps = x.acid.name + " pKa " + x.pKa + "; " + y.acid.name + " pKa " + y.pKa + " → " + right3 + " is stronger by a factor of about " + Math.round(Math.pow(10, Math.abs(x.pKa - y.pKa))).toLocaleString("en-US") + ".";
     } else if (kind === "base") {
       var AC = S.acids.filter(function (a) { return ["EtOH", "tBuOH", "PhOH", "pNO2", "TFE"].indexOf(a.key) >= 0; }), a = pick(AC), B = pick(BASES), d = B[3] - a.pKa;
-      var o4 = ["Yes, essentially completely", "Only partly (an equilibrium)", "No, hardly at all"], r4 = d > 2 ? 0 : d > -2 ? 1 : 2;
+      var o4 = ["Yes, essentially completely", "Only partly (an equilibrium)", "No, hardly at all"], r4 = d > 2 ? 0 : d > -3 ? 1 : 2;   // within 3 pKa units counts as a partial reaction, as the book says of NaOH and alcohols
       P.q = "Does <b>" + B[0] + "</b> deprotonate <b>" + a.acid.name + "</b> (pKa " + a.pKa + ")? The conjugate acid " + B[2] + " has pKa " + (B[3] >= 35 ? "≈ " : "") + B[3] + "."; P.options = o4; P.a = r4;
       P.why = o4.map(function (o, i) { return i === r4 ? "" : "K = 10^(" + B[3] + " − " + a.pKa + "); the side with the weaker acid is favored."; });
       P.steps = "K = 10^(" + B[3] + " − " + a.pKa + ") = 10^" + d.toFixed(2) + ".";

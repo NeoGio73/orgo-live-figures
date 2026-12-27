@@ -175,7 +175,7 @@
     if (kind === "reduce") {
       var ks = Object.keys(S.red), k = pick(ks), e = S.red[k], r = pick(["NaBH₄", "LiAlH₄"]), works = r === "LiAlH₄" || e.cls === "aldehyde" || e.cls === "ketone";
       var right = works ? e.prod.name : e.cls === "ester" ? "very slow: no useful reaction" : "no reaction";
-      var opts = shuffle([right].concat(shuffle(["no reaction", "very slow: no useful reaction", e.prod.name, ks.map(function (x) { return S.red[x].prod.name; }).filter(function (x) { return x !== e.prod.name; })[0]].filter(function (x) { return x !== right; })).slice(0, 3)));
+      var opts = shuffle([right].concat(shuffle([right === "very slow: no useful reaction" ? "an aldehyde" : "no reaction", right === "no reaction" ? "an aldehyde" : "very slow: no useful reaction", e.prod.name, ks.map(function (x) { return S.red[x].prod.name; }).filter(function (x) { return x !== e.prod.name; })[0]].filter(function (x) { return x !== right; })).slice(0, 3)));
       P.q = "What does <b>" + e.sub.name + "</b> give with <b>1. " + r + "; 2. H₃O⁺</b>?"; P.figure = e.sub.svg; P.options = opts; P.a = opts.indexOf(right);
       P.why = opts.map(function (o) { return o === right ? "" : "NaBH₄: aldehydes and ketones only (esters very slowly, acids not at all). LiAlH₄: all four."; });
       P.steps = e.sub.name + " (" + e.cls + ") + " + r + " → " + right + ".";

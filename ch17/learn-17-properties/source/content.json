@@ -21,14 +21,14 @@
    "check": {"q": "1-Methylcyclohexanol is:", "options": [{"t": "a tertiary (3°) alcohol", "ok": true, "fb": "Right: the carbon bearing –OH is bonded to three carbons (two in the ring and the methyl)."}, {"t": "a secondary (2°) alcohol", "ok": false, "fb": "Not quite. Count the methyl group too: three carbons are attached."}, {"t": "a phenol", "ok": false, "fb": "Not quite. A cyclohexane ring isn't aromatic."}]}},
   {"id": "p2", "short": "Hydrogen bonds", "title": "Shape, hydrogen bonding and boiling points",
    "text": {
-    "book": "<p>The oxygen of an alcohol or phenol has nearly the same geometry as in water: it is sp<sup>3</sup>-hybridized, and the R–O–H angle is close to tetrahedral (108.5° in methanol).</p><p>Like water, alcohols and phenols boil higher than you might expect because of <b>hydrogen-bonding</b>. The positively polarized –OH hydrogen of one molecule is attracted to a lone pair on the electronegative oxygen of another, a weak force that holds the molecules together in the liquid. Those attractions must be overcome before a molecule can escape into the vapor, so the boiling point rises. 1-Propanol (MW 60), butane (MW 58) and chloroethane (MW 65) have similar molecular weights, but 1-propanol boils at 97 °C, compared with −0.5 °C for the alkane and 12.5 °C for the chloroalkane.</p><p>The charge map of methanol (Figure 17.2) shows why: the –OH hydrogen is strongly positive and the oxygen strongly negative.</p>",
+    "book": "<p>The oxygen of an alcohol or phenol has nearly the same geometry as in water: it is sp<sup>3</sup>-hybridized, and the R–O–H angle is close to tetrahedral (108.5° in methanol).</p><p>Like water, alcohols and phenols boil higher than you might expect because of <b>hydrogen-bonding</b>. The positively polarized –OH hydrogen of one molecule is attracted to a lone pair on the electronegative oxygen of another, a weak force that holds the molecules together in the liquid. Those attractions must be overcome before a molecule can escape into the vapor, so the boiling point rises. 1-Propanol (MW 60 g/mol), butane (MW 58 g/mol) and chloroethane (MW 65 g/mol) have similar molecular weights, but 1-propanol boils at 97 °C, compared with −0.5 °C for the alkane and 12.5 °C for the chloroalkane.</p><p>The charge map of methanol (Figure 17.2) shows why: the –OH hydrogen is strongly positive and the oxygen strongly negative.</p>",
     "plain": "<p>Alcohol O is bent like water's (about 109°).</p><p>The big idea: <b>hydrogen bonds</b>. The δ+ H on one OH is attracted to the δ− O of a neighbor. Molecules stick together, so it takes more heat to boil them.</p><p>Proof: 1-propanol, butane and chloroethane weigh about the same, but 1-propanol boils at 97 °C and butane at −0.5 °C.</p><p>Spin methanol's charge map in the 3D figure: blue (positive) H, red (negative) O.</p>"},
    "examples": {
     "sports": "Sweat cools you because breaking water's hydrogen bonds to evaporate takes a lot of energy; alcohol wipes feel cold for the same reason.",
     "music": "Hydrogen bonds are like a band that keeps holding hands on stage: to leave (boil), each member has to let go first.",
     "food": "Vanilla extract is mostly ethanol and water: hydrogen bonding is why the two mix in any proportion.",
     "gaming": "Boiling is a boss fight against intermolecular forces: butane has almost none, 1-propanol brings a hydrogen-bond shield worth nearly 100 °C.",
-    "health": "Hand sanitizer evaporates fast but not instantly: ethanol's hydrogen bonds slow it down enough to kill germs first.",
+    "health": "Hand sanitizer evaporates fast but not instantly: ethanol's hydrogen bonds make it evaporate more slowly than its small size suggests.",
     "racing": "Methanol fuel is less volatile than gasoline, partly because of its hydrogen bonds, so cold engines can be hard to start on it."},
    "visual": [{"type": "bp"}, {"type": "figure", "view": "MeOH", "caption": "Figure 17.2, computed: methanol's charge map (B3LYP/6-31+G*). The –OH hydrogen is the most positive spot (blue) and the oxygen lone pairs the most negative (red), the two ends of a hydrogen bond."}],
    "check": {"q": "Why does 1-propanol boil so much higher than butane?", "options": [{"t": "Its molecules hydrogen-bond to each other", "ok": true, "fb": "Right. Those attractions must be broken before a molecule can leave the liquid."}, {"t": "It is much heavier", "ok": false, "fb": "Not quite. Their molar masses are almost the same (60 vs 58 g/mol)."}, {"t": "Its O–H bond is very weak", "ok": false, "fb": "Not quite. Boiling doesn't break covalent bonds, only the attractions between molecules."}]}},
@@ -39,7 +39,7 @@
    "examples": {
     "sports": "Acidity is a tug-of-war for H⁺: the side holding the stronger base wins. NaH out-pulls an alcohol easily; NaOH only ties.",
     "music": "Each pKa unit is a factor of 10, like each step on a decibel scale being a fixed ratio, not a fixed amount.",
-    "food": "The fluorines in trifluoroethanol pull electrons the way salt pulls water out of vegetables: from a distance, through the bonds.",
+    "food": "The fluorines in trifluoroethanol pull electrons through the bonds, like a tug on one end of a rope felt at the other.",
     "gaming": "Solvation is party support: small methoxide gets a full party of water molecules; bulky tert-butoxide gets crowded out and fights alone.",
     "health": "Potassium tert-butoxide and sodium methoxide, both alkoxides, are used to make many drugs; they're too basic to handle without gloves.",
     "racing": "Sodium reacts with ethanol to give sodium ethoxide and hydrogen gas, gentler than its violent reaction with water."},
@@ -52,9 +52,9 @@
    "examples": {
     "sports": "A phenoxide spreads the negative charge across the ring like a team spreading out on defense instead of everyone piling on one player.",
     "music": "One loud speaker (methoxide's O) versus a surround-sound system (phenoxide's ring): the same total sound, but spread out and easier on the ears.",
-    "food": "Vanillin and the antioxidants in green tea are phenols; their acidity is part of why they react with oxygen and protect other molecules.",
+    "food": "Vanillin and the antioxidants in green tea are phenols; they protect other molecules by giving up the H of their O–H to radicals.",
     "gaming": "p-Nitrophenoxide has a teleport: the negative charge can jump all the way to the nitro oxygens. Methoxide has no moves at all.",
-    "health": "Phenol (carbolic acid) was Lister's first surgical antiseptic in 1867; it's acidic enough to burn skin.",
+    "health": "Phenol (carbolic acid) was Lister's first surgical antiseptic in 1867; it burns skin, not because it is a strong acid (pKa 9.89) but because it damages proteins and passes easily through skin.",
     "racing": "Phenol–formaldehyde resins (Bakelite) were in early distributor caps and steering wheels; making them starts from the phenoxide."},
    "visual": [{"type": "phenol"}, {"type": "figure", "view": "PhO", "caption": "Figure 17.3, computed: methoxide, phenoxide and p-nitrophenoxide on one relative color scale (B3LYP/6-31+G*); red is more negative, blue less. The charge is packed onto oxygen in methoxide and spread over the ring in phenoxide, and in p-nitrophenoxide the nitro group takes a large share."}, {"type": "worked", "id": "ex171"}],
    "check": {"q": "Is p-chlorophenol more or less acidic than phenol?", "options": [{"t": "More acidic: Cl withdraws electrons and stabilizes the phenoxide", "ok": true, "fb": "Right. Its pKa is 9.38, below phenol's 9.89."}, {"t": "Less acidic: Cl donates electrons", "ok": false, "fb": "Not quite. Inductively, chlorine withdraws electrons."}, {"t": "Exactly as acidic", "ok": false, "fb": "Not quite. Table 17.1 gives 9.38 vs 9.89."}]}},
@@ -65,7 +65,7 @@
    "examples": {
     "sports": "Alcohols are the midfield of organic chemistry: almost every play passes through them.",
     "music": "Think of an alcohol as the home key: you can modulate to almost any other functional group and come back.",
-    "food": "Glycerol and the sugar alcohols (sorbitol, xylitol) in sugar-free gum are made industrially by reducing the C=O group of sugars, the reaction type of Section 17.4.",
+    "food": "The sugar alcohols in sugar-free gum, such as sorbitol and xylitol, are made industrially by reducing the C=O group of sugars, the reaction type of Section 17.4.",
     "gaming": "Alcohols are the crafting table: alkenes, halides and carbonyls go in, and ethers, esters and carbonyls come out.",
     "health": "Many drugs are built through an alcohol intermediate because the –OH is so easy to convert into other groups.",
     "racing": "Ethanol for E10 fuel is made by fermentation, but industrial ethanol is made by hydrating ethylene with acid at 250 °C."},

@@ -116,10 +116,10 @@ def main():
                   "title": "How hard is it to take H⁺ off?",
                   "text": (f"Each point is one acid of Table 17.1: across, its measured pK<sub>a</sub>; up, the computed energy to remove H⁺ in water, relative to water's. "
                            f"The O–H acids fall close to one line (R² = {fit['r2']}). The five phenols come out in exactly the measured order, and the alcohols are much harder to deprotonate than the phenols, with tert-butyl alcohol the hardest of all. "
-                           f"But its spread is too large. One pK<sub>a</sub> unit is {fit['ideal_kj_per_pka']} kJ/mol at 25 °C; the computed energies change by about {fit['slope_kj_per_pka']} kJ/mol per measured unit, "
-                           f"{fit['spread']:.1f} times as much, mainly because water modeled as a continuous medium can't form the hydrogen bonds that real water gives each anion. "
-                           f"The fine detail is beyond it: methanol and ethanol come out the same, and water, only 0.2 pK<sub>a</sub> units weaker than methanol, comes out stronger than both. "
-                           + (f"Methanethiol (open circle) falls off the line, at a fitted pK<sub>a</sub> of {round(float(a0 + b * A['MeSH']['w']), 1)} against a measured {PKA['MeSH']}, so it is left out of the fit: one line can't be expected to serve both O–H and S–H acids. " if ms else "")
+                           f"But its spread is too large. One pK<sub>a</sub> unit is {fit['ideal_kj_per_pka']} kJ/mol at 25 °C; the computed energies change by about {fit['slope_kj_per_pka']:.0f} kJ/mol per measured unit, "
+                           f"about {fit['spread']:.0f} times as much. Most of the excess comes from the phenols; possible reasons include water modeled as a continuous medium, which can't form the hydrogen bonds real water gives each anion, and the use of electronic energies at single gas-phase geometries. "
+                           f"The fine detail is beyond it: methanol and ethanol come out the same, and water comes out stronger than both (its 15.74 includes water's own concentration; on the other common convention it is 14.0, so the measured order of water and methanol is itself a matter of convention). "
+                           + (f"Methanethiol (open circle), an S–H acid, is left out of the fit, which is for O–H acids; it would sit about as close to the line as the others (fitted pK<sub>a</sub> {round(float(a0 + b * A['MeSH']['w']), 1)} against a measured {PKA['MeSH']}). " if ms else "")
                            + "Switch to the gas phase to see the alcohols' order turn around.")})
     views.append({"id": "MeOH", "kind": "neutral", "tab": "Figure 17.2", "sub": "methanol", "mols": ["MeOH"],
                   "title": "Methanol's charge map",
@@ -138,8 +138,8 @@ def main():
             return float(d["_e"][m].mean()) * HART
         om = {k: o_min(k) for k in an}
         print("potential near the anion's O", {k: round(v) for k, v in om.items()})
-        def qs(k):
-            d = M[k + "_base"]; el = [a["el"] for a in d["atoms"]]; q = d["iao_charges"]; nb = {i: [] for i in range(len(el))}
+        def qs(k, base=True):
+            d = M[k + "_base"] if base else M[k]; el = [a["el"] for a in d["atoms"]]; q = d["iao_charges"]; nb = {i: [] for i in range(len(el))}
             for i, j, r in d["bonds"]: nb[i].append(j); nb[j].append(i)
             oc = [i for i in range(len(el)) if el[i] == "O" and any(el[j] == "C" for j in nb[i])][0]
             no2 = [i for i in range(len(el)) if el[i] in ("N", "O") and i != oc]
@@ -152,8 +152,8 @@ def main():
                       "title": "Methoxide, phenoxide and p-nitrophenoxide",
                       "text": (f"Each anion is negative all over, so the three share a relative color scale: red is more negative than their middle value, blue less negative. "
                                f"In methoxide the charge is packed onto oxygen (partial charge {c(Q['MeOH'][0])}), and its oxygen end is the deepest red in the view. "
-                               f"In phenoxide resonance spreads it over the ring: oxygen carries {c(Q['PhOH'][0])} and the ring's carbons and hydrogens {c(Q['PhOH'][1])} between them. "
-                               f"In p-nitrophenoxide oxygen keeps only {c(Q['pNO2'][0])}; the nitro group holds {c(Q['pNO2'][2])}. "
+                               f"In phenoxide resonance spreads it over the ring: oxygen carries {c(Q['PhOH'][0])} e and the ring's carbons and hydrogens {c(Q['PhOH'][1])} e between them. "
+                               f"In p-nitrophenoxide oxygen keeps only {c(Q['pNO2'][0])} e; the nitro group holds {c(Q['pNO2'][2])} e, about {c(Q['pNO2'][2] - qs('pNO2', False)[2])} e more than in neutral p-nitrophenol. "
                                f"The more the charge is spread, the more stable the anion and the stronger the acid: pK<sub>a</sub> {PKA['MeOH']}, {PKA['PhOH']} and {PKA['pNO2']}.")})
     if "TMSCl" in M and "tBuCl" in M:
         sicl, ccl = bond(M["TMSCl"], "Si", "Cl"), bond(M["tBuCl"], "C", "Cl"); sic, cc = bond(M["TMSCl"], "Si", "C"), bond(M["tBuCl"], "C", "C")
@@ -166,8 +166,8 @@ def main():
                       "bonds": {"TMSCl": {"Si–Cl": sicl, "Si–C": sic}, "tBuCl": {"C–Cl": ccl, "C–C": cc}},
                       "title": "Chlorotrimethylsilane and tert-butyl chloride",
                       "text": (f"Silicon sits below carbon in the periodic table, and its bonds are longer: computed Si–C {sic} Å against C–C {cc} Å, and Si–Cl {sicl} Å against C–Cl {ccl} Å. "
-                               f"The three methyl groups are held farther from the center, so the back of the silicon is more open, and silicon carries a larger positive charge ({qsi:+.2f} against {qc:+.2f} on the central carbon). "
-                               "That is why an alkoxide can attack silicon in an S<sub>N</sub>2-like reaction to make a TMS ether (Section 17.8), while tert-butyl chloride is far too crowded for S<sub>N</sub>2.").replace("-0", "−0")})
+                               f"The three methyl groups are held farther from the center, so the back of the silicon is more open, and silicon also carries a larger positive charge ({qsi:+.2f} e against {qc:+.2f} e on the central carbon). "
+                               "The book's reason is the first: silicon's longer bonds leave little steric hindrance, so an alkoxide can attack silicon in an S<sub>N</sub>2-like reaction to make a TMS ether (Section 17.8), while tert-butyl chloride is far too crowded for S<sub>N</sub>2.").replace("-0", "−0")})
     names = {"MeOH": "methanol", "TMSCl": "chlorotrimethylsilane", "tBuCl": "tert-butyl chloride"}
     for k in an: names[k + "_base"] = BASE_NAME[k]
     files = {}
@@ -183,7 +183,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
     method = M["MeOH"]["method"]
-    index = {"title": "Alcohols and phenols, computed", "where": "Live figure for Sections 17.2, 17.3 and 17.8",
+    index = {"title": "Alcohols and phenols, computed", "where": "Live figure for Sections 17.2 and 17.8",
              "caption": "<b>Live figure.</b> The acids of Table 17.1 computed in water and in the gas phase, the charge maps of Figures 17.2 and 17.3, and the silyl chloride used to protect alcohols.",
              "credit": "An original companion figure for Chapter 17 of " + BOOK,
              "acids": acids, "fit": fit, "views": views, "method": method,
