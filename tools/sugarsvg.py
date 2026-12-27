@@ -63,6 +63,8 @@ def _label(m, center, nb, rname=None):
             if r_ and r_[0].GetSymbol() == "Si": return "CH2OSiR3"
             return "CH2OR" if rname is None else "CH2" + rname
         if nh == 3: return "CH3"
+        ss = [x for x in a.GetNeighbors() if x.GetSymbol() == "S"]
+        if nh == 2 and len(os_) == 0 and ss and ss[0].GetTotalNumHs() == 1: return "CH2SH"
         if nh == 2 and len(os_) == 0: return "CH3" if False else "CH2R"
     return rname or "R"
 

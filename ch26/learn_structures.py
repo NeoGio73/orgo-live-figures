@@ -115,7 +115,7 @@ P1["bank"]["amino"] = [
     ["Which amino acid is a secondary amine?", ["proline", "lysine", "glycine", "histidine"], 0, "Its N is part of a pyrrolidine ring."],
     ["L-Cysteine has the configuration:", ["R", "S", "neither", "both"], 0, "Sulfur makes –CH₂SH outrank –CO₂H."],
     ["The basic amino acids are:", ["lysine, arginine and histidine", "aspartic and glutamic acids", "serine and threonine", "cysteine and tyrosine"], 0, "Section 26.1."],
-    ["The pI of an amino acid with a neutral side chain is:", ["the average of pKa₁ and pKa₂", "pKa₁", "7.00", "the average of all its pKa values"], 0, "Section 26.2."],
+    ["The pI of an amino acid with a neutral side chain is:", ["the average of pKa₁ and pKa₂", "pKa₁", "7.00", "pKa₂"], 0, "Section 26.2: halfway between the two pKa values."],
     ["The pI of glutamic acid (pKa 2.19, 4.25, 9.67) is:", ["3.22", "5.93", "6.93", "9.67"], 0, "(2.19 + 4.25)/2: the two lowest."],
     ["At pH 6.00 in electrophoresis, lysine (pI 9.74) moves toward the:", ["negative electrode", "positive electrode", "it doesn't move", "center"], 0, "Below its pI it is positive."],
     ["A protein is usually least soluble in water at:", ["its isoelectric point", "pH 7", "pH 1", "pH 14"], 0, "No net charge there."],
@@ -148,7 +148,7 @@ P2["rx"]["cleave"] = {"title": "Cutting a peptide with enzymes", "q": "What frag
     case("Gly-Tyr-Ser-Lys-Trp-Leu (chymotrypsin)", ["Gly-Tyr-Ser-Lys-Trp-Leu"], "chymotrypsin", ["Gly-Tyr", PLUS, "Ser-Lys-Trp", PLUS, "Leu"], "Cut after Tyr and after Trp.", alt=["Gly-Tyr-Ser-Lys + Trp-Leu"]),
     case("Gly-Tyr-Ser-Lys-Trp-Leu (trypsin)", ["Gly-Tyr-Ser-Lys-Trp-Leu"], "trypsin", ["Gly-Tyr-Ser-Lys", PLUS, "Trp-Leu"], "Cut after Lys.", alt=["Gly-Tyr + Ser-Lys-Trp-Leu"])]}
 BOCALA = "CC(C)(C)OC(=O)N[C@@H](C)C(=O)O"; FMOCALA = "C[C@H](NC(=O)OCC1c2ccccc2-c2ccccc21)C(=O)O"
-LEUOME = "COC(=O)[C@H](N)CC(C)C"; LEUOBN = "N[C@@H](CC(C)C)C(=O)OCc1ccccc1"
+LEUOME = "COC(=O)[C@@H](N)CC(C)C"; LEUOBN = "N[C@@H](CC(C)C)C(=O)OCc1ccccc1"
 BOCALALEUOME = "COC(=O)[C@H](CC(C)C)NC(=O)[C@H](C)NC(=O)OC(C)(C)C"; ALALEU = "C[C@H](N)C(=O)N[C@@H](CC(C)C)C(=O)O"
 P2["rx"]["protect"] = {"title": "Protecting groups for peptide synthesis", "q": "What forms from", "note": "Section 26.7. Reagents from the section.", "cases": [
     case("L-alanine + di-tert-butyl dicarbonate", [M(S["alanine"], "L-alanine")], "(t-BuOCO)₂O, (CH₃CH₂)₃N", [M(BOCALA, "Boc-Ala")], "The amino group is protected as its tert-butyloxycarbonyl (Boc) amide.", alt=["the tert-butyl ester"]),
@@ -185,7 +185,7 @@ P2["bank"]["peptides"] = [
     ["Trypsin cleaves on the carboxyl side of:", ["Lys and Arg", "Phe, Tyr and Trp", "Gly", "Pro"], 0, "Section 26.6."],
     ["Chymotrypsin cleaves on the carboxyl side of:", ["Phe, Tyr and Trp", "Lys and Arg", "Asp and Glu", "Cys"], 0, "Section 26.6."],
     ["The Fmoc group is removed with:", ["piperidine in DMF", "CF₃CO₂H", "H₂, Pd", "NaOH only"], 0, "Section 26.7."],
-    ["The Boc group is removed with:", ["CF₃CO₂H", "piperidine", "NaBH₄", "HF only"], 0, "Section 26.7."],
+    ["The Boc group is removed with:", ["CF₃CO₂H", "piperidine", "NaBH₄", "NaOH"], 0, "Section 26.7: Boc is removed by acid; Fmoc by base (piperidine)."],
     ["DCC is used in peptide synthesis to:", ["form the amide bond", "remove Boc", "cleave from the resin", "detect amino acids"], 0, "Section 26.7."],
     ["In the Merrifield method, the growing peptide is attached to:", ["a polymer bead", "a glass plate", "an enzyme", "ninhydrin"], 0, "Section 26.8."]]
 
@@ -198,15 +198,15 @@ ACCOA, ENOL = "CC(=O)SC", "C=C(O)SC"
 OAA, CITRATE = "O=C([O-])CC(=O)C(=O)[O-]", "O=C([O-])CC(O)(CC(=O)[O-])C(=O)[O-]"
 CITRYL = "CSC(=O)C[C@@](O)(CC(=O)[O-])C(=O)[O-]"   # S, checked with RDKit
 P3["steps"]["citrate"] = {"title": "How citrate synthase works (Figure 26.11)", "note": "Section 26.11. Coenzyme A is drawn as –SCH₃ to keep the structures small; formal charges circled. Residue numbers are the textbook's.", "steps": [
-    {"d": [M(ACCOA, "acetyl CoA"), PLUS, M(OAA, "oxaloacetate"), "→", M(CITRATE, "citrate"), PLUS, "HSCoA"], "t": "<b>1.</b> Citrate synthase (433 residues; a dimer) joins acetyl CoA to oxaloacetate in an aldol-like addition: the first step of the citric acid cycle."},
+    {"d": [M(ACCOA, "acetyl CoA"), PLUS, M(OAA, "oxaloacetate"), "+ H₂O →", M(CITRATE, "citrate"), PLUS, "HSCoA + H⁺"], "t": "<b>1.</b> Citrate synthase (433 residues; a dimer) joins acetyl CoA to oxaloacetate in an aldol-like addition: the first step of the citric acid cycle."},
     {"d": [M(ACCOA, "acetyl CoA"), "Asp³⁷⁵ takes an α-H; His²⁷⁴ gives H⁺ to O →", M(ENOL, "the enol of acetyl CoA")], "t": "<b>2.</b> In the enzyme's cleft, the side-chain carboxylate of Asp³⁷⁵ removes an α proton while the imidazole of His²⁷⁴ donates H⁺ to the carbonyl oxygen: acetyl CoA becomes its enol."},
     {"d": [M(ENOL, "enol"), PLUS, M(OAA, "oxaloacetate"), "→", M(CITRYL, "(S)-citryl CoA")], "t": "<b>3.</b> The enol adds to the ketone carbonyl of oxaloacetate. His²⁷⁴ takes back the enol's O–H proton while a second histidine donates H⁺ to the oxaloacetate oxygen, giving (<i>S</i>)-citryl CoA."},
-    {"d": [M(CITRYL, "(S)-citryl CoA"), "+ H₂O →", M(CITRATE, "citrate"), PLUS, "HSCoA"], "t": "<b>4.</b> Water hydrolyzes the thioester by nucleophilic acyl substitution, releasing citrate and coenzyme A. The live figure shows why a thioester's α hydrogens are easier to remove than an ester's."}]}
+    {"d": [M(CITRYL, "(S)-citryl CoA"), "+ H₂O →", M(CITRATE, "citrate"), PLUS, "HSCoA + H⁺"], "t": "<b>4.</b> Water hydrolyzes the thioester by nucleophilic acyl substitution, releasing citrate and coenzyme A. The live figure shows why a thioester's α hydrogens are easier to remove than an ester's."}]}
 P3["steps"]["levels"] = {"title": "Four levels of protein structure", "note": "Section 26.9.", "steps": [
     {"d": ["Ala-Gly-Ser-Leu-Lys-…"], "t": "<b>1. Primary:</b> the amino acid sequence, found by sequencing."},
     {"d": ["α helix  |  β-pleated sheet"], "t": "<b>2. Secondary:</b> how segments of the backbone fold into regular patterns, held by backbone hydrogen bonds."},
     {"d": ["the whole chain folded into a shape"], "t": "<b>3. Tertiary:</b> the overall 3D shape, held by hydrophobic interactions inside, polar and charged groups outside, disulfide bridges, hydrogen bonds and salt bridges."},
-    {"d": ["several chains together"], "t": "<b>4. Quaternary:</b> how separate protein molecules come together, as in the dimer of citrate synthase. Denaturing by heat or pH destroys levels 2–4 but leaves the sequence intact."}]}
+    {"d": ["several chains together"], "t": "<b>4. Quaternary:</b> how separate protein molecules come together, as in the dimer of citrate synthase. Denaturing by heat or pH unfolds the tertiary structure into a randomly looped chain but leaves the primary structure, the sequence, intact."}]}
 P3["bank"]["proteins"] = [
     ["The primary structure of a protein is its:", ["amino acid sequence", "α helices", "overall shape", "subunit arrangement"], 0, "Section 26.9."],
     ["An α helix has about how many residues per turn?", ["3.6", "2.0", "5.4", "10"], 0, "Section 26.9."],

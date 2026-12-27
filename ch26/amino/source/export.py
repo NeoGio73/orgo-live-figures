@@ -2,7 +2,7 @@
 Writes ../data/index.js and ../data/<view>.js, amino26_records/, and figure.template.html.
 Run: AMINO26_OUT=/path python3 export.py
 """
-import json, os, sys
+import json, math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "tools"))
@@ -38,7 +38,7 @@ if all(k in M for k in ("gly_n_w", "gly_zw_w", "gly_zw_g")):
            f"Take the same two structures out of water and the order reverses: in the gas phase the zwitterion is {kjs(g) + ' higher' if r0(g) > 0 else kjs(-g) + ' lower'}. "
            + ("And when the zwitterion is optimized in the gas phase, with no water around it, it doesn't survive: a proton moves from the –NH₃⁺ back to the –CO₂⁻ and it turns into the neutral molecule. "
               if not kept else "Optimized in the gas phase, the zwitterion stays a zwitterion here, but only as a shallow minimum. ")
-           + "Water, with its large dielectric constant and its hydrogen bonds, is what stabilizes the two separated charges. The charge maps show them: deep red at the carboxylate, deep blue at the ammonium group.")
+           + "Water, with its large dielectric constant (and, in real water, its hydrogen bonds, which this continuum model leaves out), is what stabilizes the two separated charges. The charge maps show them: deep red at the carboxylate, deep blue at the ammonium group.")
     col, sc = shared_scale(M, ["gly_n_w", "gly_zw_w"])
     views.append({"id": "zwitterion", "kind": "3d", "tab": "Section 26.1", "sub": "the zwitterion", "mols": ["gly_n_w", "gly_zw_w"], "colors": col, "scale": sc,
                   "title": "Glycine: neutral molecule or zwitterion?", "text": txt,
@@ -75,11 +75,11 @@ if all(k in M for k in ("nma_trans", "nma_twist", "nma_cis")):
     me = bond(M["MeNH2"], 0, 1) if "MeNH2" in M else None
     def asum(k): d = M[k]; nb = nbrs(d, 3); return sum(angle(d, nb[i], 3, nb[j]) for i in range(3) for j in range(i + 1, 3))
     txt = ("Section 26.4, computed: N-methylacetamide, CH₃CONHCH₃, the smallest model of a peptide bond, flat (left) and with the C–N bond twisted 90° (right). "
-           f"Twisting costs {kjs(bar_g)} in the gas phase and {kjs(bar_w)} in water: that's the barrier to rotation, far more than the 12 kJ/mol or so needed to rotate an ethane C–C bond (Section 3.6), so at room temperature the peptide bond stays flat. "
+           f"Twisting costs {kjs(bar_g)} in the gas phase and {kjs(bar_w)} in water: an estimate of the barrier to rotation (a constrained structure, not a located transition state), far more than the 12 kJ/mol or so needed to rotate an ethane C–C bond (Section 3.6), so at room temperature the peptide bond stays flat. "
            f"The twist shows why. In the flat amide the C–N bond is {A(cn['nma_trans'])}, shorter than the {A(me) if me else '1.47 Å'} single C–N bond of methylamine, because the nitrogen's lone pair is shared with the carbonyl. "
            f"Twisted 90°, the lone pair can no longer overlap with the C=O π bond: the C–N bond stretches to {A(cn['nma_twist'])}, the C=O shortens from {A(co['nma_trans'], 3)} to {A(co['nma_twist'], 3)}, "
            f"and the nitrogen becomes pyramidal like an amine's (its three bond angles add up to {asum('nma_twist'):.0f}°, against {asum('nma_trans'):.0f}° in the flat amide). "
-           f"The cis amide, with the two methyls on the same side, is {kjs(cis_g)} higher in the gas phase and {kjs(cis_w)} higher in water, which is why the N–H points 180° from the C=O in nearly every peptide bond.")
+           f"The cis amide, with the two methyls on the same side, is {kjs(cis_g)} higher in the gas phase and {kjs(cis_w)} higher in water, which is why most amide bonds are trans, with the N–H 180° from the C=O (this gap alone would still leave about {100 / (1 + math.exp(cis_w * 1000 / (8.314462618 * 298.15))):.0f}% cis; in proteins, non-proline cis peptide bonds are far rarer).")
     col, sc = shared_scale(M, ["nma_trans", "nma_twist"])
     views.append({"id": "amide", "kind": "3d", "tab": "Section 26.4", "sub": "the peptide bond", "mols": ["nma_trans", "nma_twist"], "colors": col, "scale": sc,
                   "title": "The peptide bond: flat, and twisted", "text": txt,
@@ -89,6 +89,12 @@ if all(k in M for k in ("nma_trans", "nma_twist", "nma_cis")):
                                      ["cis, flat", A(cn["nma_cis"]), kj(cis_g), kj(cis_w)]] + ([["methylamine (single C–N)", A(me), "", ""]] if me else [])}})
     mols["amide"] = {"nma_trans": mol_entry(M["nma_trans"], "flat (trans)"), "nma_twist": mol_entry(M["nma_twist"], "twisted 90°")}
 
+def _xtb_dipole(tag):
+    p_ = os.path.join(IN, tag + ".xtb.log")
+    if not os.path.exists(p_): return None
+    t_ = open(p_).read().split("molecular dipole:")
+    return float(t_[-1].split("full:")[1].split()[3]) if len(t_) > 1 else None
+dip_helix, dip_sheet = _xtb_dipole("helix"), _xtb_dipole("sheet")
 # ---------------------------------------------------------------- Section 26.9, Figure 26.6: the alpha helix
 if "helix" in M:
     h = M["helix"]; hb = h["hbonds"]; no = [x["NO"] for x in hb]
@@ -96,27 +102,27 @@ if "helix" in M:
     bis = [(ca[i - 1] - ca[i]) + (ca[i + 1] - ca[i]) for i in range(1, len(ca) - 1)]
     right = float(np.mean([np.dot(np.cross(bis[i], bis[i + 1]), ca[-1] - ca[0]) for i in range(len(bis) - 1)])) > 0
     print("helix right-handed:", right)
-    txt = (f"Figure 26.6, computed: ten alanines in a row, capped at both ends (Ac-(Ala)₁₀-NHCH₃), started as an α helix and optimized with no restraints by a fast quantum method (GFN2-xTB) in water. It stays a helix. "
+    txt = (f"Figure 26.6, computed: ten alanines in a row, capped at both ends (Ac-(Ala)₁₀-NHCH₃), started as an α helix and optimized with no restraints by a fast quantum method (GFN2-xTB) in water. It is still a helix after the optimization. "
            f"Measured on the result: {h['per_turn']:.2f} residues per turn (textbook: 3.6), a rise of {h['rise_A']:.2f} Å per residue, and so {h['pitch_A']:.2f} Å per turn (textbook: 5.4 Å). "
-           + f"The dashed lines are the {len(hb)} hydrogen bonds, each from an N–H to the C=O four residues back: N····O {min(no):.2f}–{max(no):.2f} Å (textbook: 2.8 Å), with H····O {min(x['HO'] for x in hb):.2f}–{max(x['HO'] for x in hb):.2f} Å. "
-           + "They all point the same way along the axis, so the helix has a large dipole. The methyl side chains stick out from the coil, where in a real protein they would meet other side chains or water. "
+           + f"The dashed lines are the {len(hb)} i → i+4 hydrogen bonds, each from an N–H to the C=O four residues back (one more contact, at the N-terminal cap, isn't drawn): N····O {min(no):.2f}–{max(no):.2f} Å (textbook: 2.8 Å), with H····O {min(x['HO'] for x in hb):.2f}–{max(x['HO'] for x in hb):.2f} Å. "
+           + "They all point the same way along the axis, so the helix has a large dipole" + (f" ({dip_helix:.0f} D computed, against {dip_sheet:.0f} D for the two-strand sheet). " if dip_helix and dip_sheet else ". ") + "The methyl side chains stick out from the coil, where in a real protein they would meet other side chains or water. "
            + ("Follow the backbone with your eye and it turns like a right-handed screw, as the textbook's α helix does." if right else "Careful: this helix came out left-handed, not the right-handed α helix of the textbook."))
     views.append({"id": "helix", "kind": "3d", "tab": "Figure 26.6", "sub": "α helix", "mols": ["helix"], "title": "An α helix, built and measured", "text": txt,
                   "table": {"caption": "GFN2-xTB geometry in water (ALPB), xtb 6.8; residues per turn and rise by Kahn's method from the α carbons of residues 2–9. Textbook values from Section 26.9.",
                             "head": ["", "Computed", "Textbook"],
-                            "rows": [["residues per turn", f"{h['per_turn']:.2f}", "3.6"], ["rise per turn (pitch)", A(h["pitch_A"]), "5.4 Å"],
-                                     ["N–H····O=C, N to O", f"{np.mean(no):.2f} Å (mean of {len(no)})", "2.8 Å"],
-                                     ["φ, ψ (mean)", f"{np.mean([p[0] for p in h['phi_psi']]):.0f}°, {np.mean([p[1] for p in h['phi_psi']]):.0f}°", ""]]}})
+                            "rows": [["residues per turn", f"{h['per_turn']:.2f} residues", "3.6 residues"], ["rise per turn (pitch)", A(h["pitch_A"]), "5.4 Å"],
+                                     ["N–H····O=C (computed: N to O)", f"{np.mean(no):.2f} Å (mean of {len(no)})", "2.8 Å (N–H····O)"],
+                                     ["φ, ψ (mean)", f"{np.mean([p[0] for p in h['phi_psi']]):.0f}°, {np.mean([p[1] for p in h['phi_psi']]):.0f}°".replace("-", "−"), ""]]}})
     mols["helix"] = {"helix": plain_entry(h, "Ac-(Ala)₁₀-NHCH₃", hb)}
 
 # ---------------------------------------------------------------- Section 26.9, Figure 26.7: an antiparallel beta sheet
 if "sheet" in M:
     s = M["sheet"]; hb = s["hbonds"]; no = [x["NO"] for x in hb]
-    txt = (f"Figure 26.7, computed: two strands of five alanines, each fully extended, laid side by side in opposite directions and optimized together with GFN2-xTB in water. "
+    txt = (f"Figure 26.7, computed: two strands of five alanines, each fully extended, laid side by side in opposite directions and optimized together with GFN2-xTB in water; both strands are L-alanine. "
            f"The strands hold together by {len(hb)} hydrogen bonds between them (dashed), N····O {min(no):.2f}–{max(no):.2f} Å, each nearly straight (N–H····O angles {min(x['angle'] for x in hb):.0f}–{max(x['angle'] for x in hb):.0f}°). "
            "In an α helix the hydrogen bonds run along one chain; here they run across, from one chain to its neighbor. "
            "Look along a strand and you'll see the pleat: the backbone zigzags, and the methyl side chains point alternately above and below the sheet. "
-           "In the antiparallel arrangement each N–H faces a C=O squarely across the gap, one reason it is the more common and somewhat more stable kind.")
+           "In a two-strand sheet, alternate residues point their N–H and C=O groups outward, where in a protein further strands would bind. The textbook says the antiparallel arrangement is the more common and somewhat more stable kind; no parallel sheet was computed here to compare.")
     views.append({"id": "sheet", "kind": "3d", "tab": "Figure 26.7", "sub": "β sheet", "mols": ["sheet"], "title": "An antiparallel β sheet", "text": txt,
                   "table": {"caption": "GFN2-xTB geometry in water (ALPB), xtb 6.8, of two Ac-(Ala)₅-NHCH₃ strands.",
                             "head": ["Hydrogen bond", "N····O", "H····O", "N–H····O angle"],
@@ -125,16 +131,24 @@ if "sheet" in M:
 
 # ---------------------------------------------------------------- beyond the book (Section 26.11): why a thioester
 TE = ["thio", "thio_en", "ester", "ester_en"]
+def _dist(d, i, j): return float(np.linalg.norm(np.array(d["atoms"][i]["xyz"]) - np.array(d["atoms"][j]["xyz"])))
+_tcp = os.path.join(IN, "thio_check.json"); TC = json.load(open(_tcp)) if os.path.exists(_tcp) else None
+if TC: json.dump(TC, open(os.path.join(HERE, "amino26_records", "thio_check.json"), "w"), indent=1)
+if all(k in M for k in TE):
+    cs_en, cs_t = _dist(M["thio_en"], 1, 2), _dist(M["thio"], 1, 2)   # enolate and thioester atoms: 0 CH3, 1 S, 2 acyl C
+    thio_en_drawn = dict(M["thio_en"]); thio_en_drawn["bonds"] = list(M["thio_en"]["bonds"]) + ([[1, 2, round(cs_en, 4)]] if not any({a, b} == {1, 2} for a, b, *_ in M["thio_en"]["bonds"]) else [])
 if all(k in M for k in TE):
     dt, de = dE("thio_en", "thio"), dE("ester_en", "ester")
     dd = dt - de
     qt, qe = M["thio_en"]["iao_charges"], M["ester_en"]["iao_charges"]   # enolate atoms: 0 CH3, 1 S/O, 2 C, 3 CH2, 4 O-
-    txt = ("Beyond the book, computed. Citrate synthase starts by pulling an α proton off acetyl CoA (Section 26.11), and acetyl CoA is a <b>thio</b>ester, CH₃CO–SCoA. "
+    txt = ("Beyond the book, computed. Citrate synthase starts by pulling an α proton off acetyl CoA (Section 26.11; in the enzyme, a histidine protonates the carbonyl oxygen at the same time, giving the enol rather than a free enolate), and acetyl CoA is a <b>thio</b>ester, CH₃CO–SCoA. "
            "Why a thioester? Here S-methyl thioacetate stands in for acetyl CoA and methyl acetate for an ordinary ester. Each loses an α proton to give its enolate (right of each pair). "
            f"In water, the thioester's enolate comes out {kjs(-dd)} easier to form than the ester's, about {abs(dd) / RT10:.0f} pK<sub>a</sub> units. "
            + "Measured, ethyl thioacetate (pK<sub>a</sub> about 21) is about 4.5 units more acidic at carbon than ethyl acetate (25.6). "
-           "The reason is that the ester's –OCH₃ oxygen pushes its lone-pair electrons into the C=O, which competes with the enolate; sulfur's larger 3p lone pair overlaps poorly with carbon's 2p orbital and does this much less. "
-           + (f"The charge maps of the two enolates show the difference: the negative charge is more concentrated on the oxygen of the ester enolate (IAO charge −{abs(qe[4]):.2f} e) than of the thioester enolate (−{abs(qt[4]):.2f} e), where more of it spreads onto carbon and sulfur. " if qe[4] < qt[4] - 0.02 else "")
+           "A common explanation is that the ester's –OCH₃ oxygen pushes its lone-pair electrons into the C=O, which competes with the enolate, while sulfur's larger 3p lone pair overlaps poorly with carbon's 2p orbital and does this much less. "
+           + f"The calculation shows something else as well: in the thioester enolate the C–S bond stretches to {cs_en:.2f} Å (from {cs_t:.2f} Å in the thioester), and sulfur takes up much of the new negative charge, partway toward splitting into CH₃S⁻ and ketene. So the enolate's charge also goes into the C–S antibonding orbital, which helps make it easier to form. "
+           + (f"A check with another functional (M06-2X/6-31+G*, geometries optimized in water) gives a C–S bond of {TC['thio_en']['C_X_A']:.2f} Å and the thioester enolate {-TC['thio_minus_ester_kJ']:.0f} kJ/mol easier to form. " if TC else "")
+           + (f"The charge maps of the two enolates show the difference: the negative charge is more concentrated on the oxygen of the ester enolate (IAO charge −{abs(qe[4]):.2f} e) than of the thioester enolate (−{abs(qt[4]):.2f} e), where more of it goes onto sulfur. " if qe[4] < qt[4] - 0.02 else "")
            + "Thioesters are also more reactive than esters in nucleophilic acyl substitution (Section 21.8), which citrate synthase uses in its last step, the hydrolysis of citryl CoA.")
     allv = np.concatenate([M[k]["_e"] for k in ("thio_en", "ester_en")])
     c1, sc, (lo, hi) = range_scale(allv)   # both anions on one scale over their range, so their differences show
@@ -145,7 +159,7 @@ if all(k in M for k in TE):
                   "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* geometries optimized in water (IEF-PCM); electronic energies in water. Measured pKa values: Amyes and Richard, J. Am. Chem. Soc. 1992, 114, 10297 (ethyl thioacetate, 20.4–21.5) and 1996, 118, 3129 (ethyl acetate, 25.6).",
                             "head": ["", "Energy to remove the α proton, relative", "Measured pKa (ethyl esters)"],
                             "rows": [["methyl acetate (ester)", "0 kJ/mol", "25.6"], ["S-methyl thioacetate (thioester)", kj(dd), "about 21"]]}})
-    mols["thioester"] = {"thio": plain_entry(M["thio"], "thioester"), "thio_en": mol_entry(M["thio_en"], "its enolate"),
+    mols["thioester"] = {"thio": plain_entry(M["thio"], "thioester"), "thio_en": mol_entry(thio_en_drawn, "its enolate (C–S stretched)"),
                          "ester": plain_entry(M["ester"], "ester"), "ester_en": mol_entry(M["ester_en"], "its enolate")}
 
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."

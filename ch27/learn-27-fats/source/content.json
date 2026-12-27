@@ -42,7 +42,7 @@
    "title": "Lipids, waxes and triacylglycerols",
    "text": {
     "book": "<p><b>Lipids</b> are naturally occurring organic molecules with limited solubility in water that can be extracted from organisms with nonpolar organic solvents. Fats, oils, waxes, many vitamins and hormones, and most of the nonprotein parts of cell membranes are lipids. Unlike carbohydrates and proteins, lipids are defined by a physical property, solubility, not by structure. They come in two broad types: those with ester linkages that can be hydrolyzed, such as fats and waxes, and those without, such as cholesterol and the other steroids.</p><p><b>Waxes</b> are mixtures of esters of long-chain carboxylic acids (usually an even number of carbons from 16 to 36) with long-chain alcohols (even, 24 to 36). A major component of beeswax is triacontyl hexadecanoate, the ester of 1-triacontanol (C<sub>30</sub>) and hexadecanoic acid (C<sub>16</sub>); the protective coatings of fruits, berries, leaves and fur are similar.</p><p>Animal fats such as butter and lard are solids and vegetable oils such as corn and peanut oil are liquids, but both are <b>triacylglycerols</b> (triglycerides): triesters of glycerol with three long-chain carboxylic acids called <b>fatty acids</b>. Animals store energy as fat because fats are much less oxidized than carbohydrates and provide about six times as much energy as an equal weight of stored, hydrated glycogen. Hydrolysis with aqueous NaOH gives glycerol and three fatty acids, which are generally unbranched, have an even number of carbons between 12 and 20, and have mostly <i>Z</i> (cis) double bonds. The three acids of one molecule need not be the same, and a fat or oil is a complex mixture.</p>",
-    "plain": "<p><b>Lipid:</b> dissolves in nonpolar solvents, not water. Hydrolyzable (fats, waxes) or not (steroids).</p><p><b>Wax:</b> long-chain acid + long-chain alcohol ester (beeswax: C₁₆ acid + C₃₀ alcohol).</p><p><b>Fat or oil:</b> triacylglycerol = glycerol + 3 fatty acids. Fatty acids: unbranched, even C₁₂–C₂₀, cis C=C. About 6× the energy of hydrated glycogen per weight.</p>"
+    "plain": "<p><b>Lipid:</b> dissolves in nonpolar solvents, not water. Hydrolyzable (fats, waxes) or not (steroids).</p><p><b>Wax:</b> long-chain acid + long-chain alcohol ester (beeswax: C₁₆ acid + C₃₀ alcohol).</p><p><b>Fat or oil:</b> triacylglycerol = glycerol + 3 fatty acids. Fatty acids: generally unbranched, even C₁₂–C₂₀, C=C mostly cis. About 6× the energy of hydrated glycogen per weight.</p>"
    },
    "examples": {
     "sports": "On a long run your body burns stored fat; gram for gram it holds about six times the energy of hydrated glycogen.",
@@ -374,7 +374,7 @@
   },
   {
    "title": "Fatty acids",
-   "body": "Even C₁₂–C₂₀, unbranched, {{cis}} C=C.",
+   "body": "Even C₁₂–C₂₀, generally unbranched, C=C mostly {{cis}}.",
    "say": "Table 27.1."
   },
   {

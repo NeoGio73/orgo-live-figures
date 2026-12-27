@@ -144,7 +144,7 @@
     "sports": "The lanosterol cyclization is a perfectly choreographed play: four ring closures and four shifts, each step setting up the next.",
     "music": "Squalene to lanosterol is one long crescendo of carbocations, resolving at the end when a histidine takes a proton.",
     "food": "Squalene, the open-chain precursor of cholesterol, was first found in shark liver oil and is also in olive oil.",
-    "gaming": "One enzyme, one achiral chain, and out comes a four-ring molecule with seven chirality centers: a perfect combo.",
+    "gaming": "Two enzymes, one achiral chain, and out comes a four-ring molecule with seven chirality centers: a perfect combo.",
     "health": "Cholesterol made this way is the branch point for every steroid hormone, from cortisol to testosterone.",
     "racing": "The cyclase is a jig that holds the squalene chain in exactly the right folded shape before the cascade starts."
    },
@@ -189,7 +189,7 @@
     "food": "Salmon and other cold-water fish carry mostly polyunsaturated fat, rich in omega-3s, which raise HDL.",
     "gaming": "Two stats to watch: keep LDL low and HDL high. Every 5 mg/dL more HDL cuts risk by about 25%.",
     "health": "Smoking, obesity and inactivity lower HDL; regular exercise and a sensible diet raise it.",
-    "racing": "More protein makes a lipoprotein denser: HDL is the heaviest, about one-third protein."
+    "racing": "More protein makes a lipoprotein denser: HDL is the densest, about one-third protein."
    },
    "visual": [
     {
@@ -264,12 +264,12 @@
    "part": "p1"
   },
   {
-   "q": "Testosterone is an:",
+   "q": "Testosterone is classed as:",
    "options": [
-    "androgen",
-    "estrogen",
-    "progestin",
-    "glucocorticoid"
+    "an androgen",
+    "an estrogen",
+    "a progestin",
+    "a glucocorticoid"
    ],
    "a": 0,
    "why": "Section 27.6.",
@@ -362,7 +362,7 @@
   {
    "title": "Equatorial",
    "body": "Cholesterol's –OH is {{equatorial}}.",
-   "say": "Figure 27.12."
+   "say": "Section 27.6: equatorial is the more stable orientation."
   },
   {
    "title": "Sex hormones",

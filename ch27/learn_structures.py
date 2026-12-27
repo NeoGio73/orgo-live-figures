@@ -18,9 +18,10 @@ def M(smi, name, hl=None):
     k = ("m", smi, name, tuple(hl or ()))
     if k not in _c: _c[k] = entry(smi, name, hl=hl)
     return _c[k]
-def case(label, react, cond, prods, why, alt=None):
+def case(label, react, cond, prods, why, alt=None, **kw):   # kw: drill (the question's reactants), answer (the right option's text), class_answer
     c = {"label": label, "react": react, "cond": cond, "prods": prods, "why": why}
     if alt: c["alt"] = alt
+    c.update(kw)
     return c
 PLUS = "+"
 
@@ -58,10 +59,10 @@ P1["steps"]["tag"] = {"title": "Fats and oils are triacylglycerols", "note": "Se
     {"d": [M(S["stearic acid"], "stearic acid"), M(S["oleic acid"], "oleic acid (cis)")], "t": "<b>2.</b> Fatty acids are unbranched with an even number of carbons, usually 12 to 20; their double bonds are mostly <i>Z</i> (cis)."},
     {"d": [M(TAG, "triacylglycerol"), "NaOH, H₂O →", M(GLYCEROL, "glycerol"), "+ 3 fatty acid salts"], "t": "<b>3.</b> Hydrolysis with aqueous NaOH gives back glycerol and the three fatty acids (as their salts). Fats store about six times as much energy as an equal weight of hydrated glycogen."}]}
 P1["rx"]["fats"] = {"title": "Reactions of fats and oils", "q": "What forms from", "note": "Sections 27.1 and 27.2.", "cases": [
-    case("oleic acid + H₂", [M(S["oleic acid"], "oleic acid")], "H₂, Ni catalyst, heat", [M(S["stearic acid"], "stearic acid")], "Catalytic hydrogenation saturates the C=C: a liquid oil becomes a solid fat.", alt=["linoleic acid"]),
-    case("linoleic acid, partial hydrogenation", [M(S["linoleic acid"], "linoleic acid")], "H₂, catalyst", [M(ELAIDIC, "elaidic acid (trans)")], "One C=C is reduced and the other isomerizes from cis to trans: a trans fat. The FDA no longer considers trans fats safe (2015).", alt=["oleic acid"]),
-    case("tristearin + NaOH (saponification)", [M(TRISTEARIN, "tristearin")], "NaOH, H₂O", [M(NA_STEARATE, "sodium stearate (soap), ×3"), PLUS, M(GLYCEROL, "glycerol")], "Saponification: base hydrolysis of the three esters gives soap (carboxylate salts) and glycerol.", alt=["stearic acid + glycerol"]),
-    case("triacontyl hexadecanoate (beeswax) + NaOH", [M(WAX, "triacontyl hexadecanoate")], "NaOH, H₂O", [M("CCCCCCCCCCCCCCCC(=O)[O-].[Na+]", "sodium hexadecanoate"), PLUS, M("CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCO", "1-triacontanol")], "A wax is an ester of a long-chain acid (C₁₆) and a long-chain alcohol (C₃₀); hydrolysis gives both back.", alt=["glycerol"])]}
+    case("oleic acid + H₂", [M(S["oleic acid"], "oleic acid")], "H₂, Ni catalyst, heat", [M(S["stearic acid"], "stearic acid")], "Catalytic hydrogenation saturates the C=C: a liquid oil becomes a solid fat.", alt=["linoleic acid"], drill="oleic acid"),
+    case("linoleic acid, partial hydrogenation", [M(S["linoleic acid"], "linoleic acid")], "H₂, catalyst", [M(ELAIDIC, "elaidic acid (trans)")], "One C=C is reduced and the other isomerizes from cis to trans: a trans fat. The product is a mixture: some molecules keep a cis C=C (oleic acid), some are fully saturated, and some are trans. The FDA no longer considers trans fats safe (2015).", alt=["linolenic acid"], answer="a mixture that includes trans fats such as elaidic acid", class_answer=True, drill="linoleic acid"),
+    case("tristearin + NaOH (saponification)", [M(TRISTEARIN, "tristearin")], "NaOH, H₂O", [M(NA_STEARATE, "sodium stearate (soap), ×3"), PLUS, M(GLYCEROL, "glycerol")], "Saponification: base hydrolysis of the three esters gives soap (carboxylate salts) and glycerol.", alt=["stearic acid + glycerol"], drill="tristearin"),
+    case("triacontyl hexadecanoate (beeswax) + NaOH", [M(WAX, "triacontyl hexadecanoate")], "NaOH, H₂O", [M("CCCCCCCCCCCCCCCC(=O)[O-].[Na+]", "sodium hexadecanoate"), PLUS, M("CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCO", "1-triacontanol")], "A wax is an ester of a long-chain acid (C₁₆) and a long-chain alcohol (C₃₀); hydrolysis gives both back.", alt=["glycerol"], drill="triacontyl hexadecanoate (beeswax)")]}
 P1["steps"]["soap"] = {"title": "How soap works (Figure 27.2)", "note": "Section 27.2. Formal charges circled.", "steps": [
     {"d": [M(NA_STEARATE, "sodium stearate, a soap")], "t": "<b>1.</b> A soap molecule has an ionic, hydrophilic head (–CO₂⁻) and a long, nonpolar, hydrophobic tail."},
     {"d": ["tails inside, heads outside → a micelle around a grease droplet"], "t": "<b>2.</b> In water the tails cluster inside a ball, a <b>micelle</b>, with the heads on the surface in the water. Grease dissolves in the oily center and is rinsed away."},
@@ -102,7 +103,7 @@ P2["steps"]["eico"] = {"title": "Eicosanoids from arachidonic acid (Figure 27.4)
     {"d": [M(PG["arachidonic acid"], "arachidonic acid (C20)")], "t": "<b>1.</b> All eicosanoids come from arachidonic acid, 5,8,11,14-eicosatetraenoic acid. Carbons are numbered from the –CO₂H (C1) to the –CH₃ (C20)."},
     {"d": [M(PG["PGE₁"], "PGE₁"), M(PG["PGE₂"], "PGE₂")], "t": "<b>2. Prostaglandins (PG)</b> have a cyclopentane ring with two side chains. The letter gives the ring's substitution pattern and the subscript the number of C=C: PGE₁ has one, PGE₂ two."},
     {"d": [M(PG["PGI₂ (prostacyclin)"], "PGI₂ (prostacyclin)")], "t": "<b>3.</b> PGI₂ (prostacyclin) has an extra oxygen ring fused to the cyclopentane."},
-    {"d": [M(PG["TXA₂"], "thromboxane A₂ (TXA₂)")], "t": "<b>4. Thromboxanes (TX)</b> have a six-membered ring containing oxygen."},
+    {"d": [M(PG["TXA₂"], "thromboxane A₂ (TXA₂)")], "t": "<b>4. Thromboxanes (TX)</b> have a six-membered ring containing oxygen. (The textbook's figure lists \"thromboxane E₂\"; thromboxane A₂, the common one, is drawn here.)"},
     {"d": [M(PG["LTE₄"], "leukotriene E₄ (LTE₄)")], "t": "<b>5. Leukotrienes (LT)</b> are acyclic."}]}
 P2["steps"]["pghs"] = {"title": "From arachidonic acid to PGE₂", "note": "Section 27.4 and Figure 27.6. Structures from PubChem.", "steps": [
     {"d": [M(PG["arachidonic acid"], "arachidonic acid"), "PGH synthase (COX), 2 O₂ →", M(PG["PGH₂"], "PGH₂")], "t": "<b>1.</b> PGH synthase, also called cyclooxygenase (COX), adds O₂ to give PGG₂ and then reduces its –OOH to the alcohol, PGH₂. COX-1 makes prostaglandins for normal body functions; COX-2 makes extra ones in inflammation."},
@@ -114,7 +115,7 @@ TERP = [("camphor", "CC1(C)[C@@H]2CC[C@@]1(C)C(=O)C2", "monoterpenoid, C10"), ("
         ("α-terpineol", "CC1=CCC(CC1)C(C)(C)O", "monoterpenoid, C10"), ("squalene", "CC(=CCC/C(=C/CC/C(=C/CC/C=C(/CC/C=C(/CCC=C(C)C)\\C)\\C)/C)/C)C", "triterpene, C30")]
 P2["names"]["terp"] = {"title": "Name that terpenoid", "note": "Figure 27.7 and Section 27.5. Structures from PubChem; limonene and camphor drawn as the natural (R) and (1R,4R) enantiomers.", "items": [
     {"mol": M(s, ""), "name": n, "why": f"A {k}: a multiple of five carbons, from isopentenyl diphosphate."} for n, s, k in TERP]}
-P2["bars"]["classes"] = {"title": "Terpenoid classes", "unit": "", "keyA": "carbons", "keyB": "",
+P2["bars"]["classes"] = {"title": "Terpenoid classes", "unit": "C atoms", "keyA": "carbons", "keyB": "",
     "rows": [["monoterpenoids", 10, "", 0], ["sesquiterpenoids", 15, "", 0], ["diterpenoids", 20, "", 0], ["triterpenoids", 30, "", 0], ["tetraterpenoids", 40, "", 0]],
     "text": "Two, three, four, six and eight isopentenyl diphosphate units. C30 and C40 terpenoids are made by joining two C15 or two C20 units.", "note": "Section 27.5."}
 ACCOA, AACOA = "CC(=O)[Qs]", "CC(=O)CC(=O)[Qs]"
@@ -129,7 +130,7 @@ P2["steps"]["mevalonate"] = {"title": "The mevalonate pathway (Figure 27.8)", "n
     {"d": [M("C[C@@](O)(CC[Qp])CC(=O)O", "mevalonate 5-diphosphate"), "ATP; −CO₂, −phosphate →", M(IPP, "isopentenyl diphosphate (IPP)")], "t": "<b>4b.</b> A third ATP phosphorylates the tertiary –OH, which leaves (S<sub>N</sub>1-like) to give a tertiary carbocation; the cation pulls electrons as a β carbonyl would, and CO₂ leaves: isopentenyl diphosphate."}]}
 GPP = "CC(C)=CCC/C(C)=C/C[Qp]"; FPP = "CC(C)=CCC/C(C)=C/CC/C(C)=C/C[Qp]"
 P2["steps"]["ipp"] = {"title": "From IPP to GPP and FPP (Figures 27.9 and 27.10)", "note": "Section 27.5. Formal charges circled; OPP is the diphosphate group. The live figure computes the two carbocations.", "steps": [
-    {"d": [M(IPP, "IPP"), "+ H⁺ →", M("C[C+](C)CC[Qp]", "tertiary carbocation"), "− H⁺ →", M(DMAPP, "DMAPP")], "t": "<b>1. IPP isomerase.</b> A cysteine protonates the IPP double bond to give a tertiary carbocation; a glutamate removes a proton from the other side to give dimethylallyl diphosphate (DMAPP). The enzyme hides the cation deep in its pocket."},
+    {"d": [M(IPP, "IPP"), "+ H⁺ →", M("C[C+](C)CC[Qp]", "tertiary carbocation"), "− H⁺ →", M(DMAPP, "DMAPP")], "t": "<b>1. IPP isomerase.</b> A cysteine protonates the IPP double bond to give a tertiary carbocation; a glutamate removes a proton from the neighboring CH₂ (C2) to give dimethylallyl diphosphate (DMAPP). The enzyme hides the cation deep in its pocket."},
     {"d": [M(DMAPP, "DMAPP"), "→", M("CC(C)=C[CH2+]", "allylic carbocation"), "+ PPᵢ"], "t": "<b>2.</b> With Mg²⁺, DMAPP's allylic diphosphate leaves (S<sub>N</sub>1-like): the cation's positive charge is shared by two carbons."},
     {"d": [M("CC(C)=C[CH2+]", "allylic cation"), PLUS, M(IPP, "IPP"), "→ − H⁺ →", M(GPP, "geranyl diphosphate (GPP), C10")], "t": "<b>3.</b> The IPP double bond attacks the cation, and loss of a proton gives geranyl diphosphate (farnesyl diphosphate synthase). Its alcohol, geraniol, is in rose oil."},
     {"d": [M(GPP, "GPP"), "+ IPP →", M(FPP, "farnesyl diphosphate (FPP), C15")], "t": "<b>4.</b> The same coupling with another IPP gives farnesyl diphosphate. Two FPP join to make squalene (C30), the parent of the triterpenoids and steroids."}]}

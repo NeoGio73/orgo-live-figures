@@ -108,6 +108,7 @@ def sheet(n=5):
     # strand along x, the C=O / N-H plane as xy, side chains along z
     bbi = [3 + 5 * r for r in range(n)] + [4 + 5 * r for r in range(n)] + [6 + 5 * r for r in range(n)]
     c = xa - xa[bbi].mean(0); w, v = np.linalg.eigh(np.cov(c[bbi].T)); R = v[:, ::-1]
+    if np.linalg.det(R) < 0: R[:, 2] *= -1   # a proper rotation: a reflection would turn L-alanine into D (review, Dec 2026)
     xa = c @ R
     # make the C=O directions lie along +-y: rotate about x so the carbonyls are in the xy plane
     co = np.mean([np.abs(xa[7 + 5 * r] - xa[6 + 5 * r]) for r in range(n)], 0)

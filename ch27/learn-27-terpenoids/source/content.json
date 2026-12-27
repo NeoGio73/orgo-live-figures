@@ -41,7 +41,7 @@
    "short": "Eicosanoids",
    "title": "Prostaglandins and other eicosanoids",
    "text": {
-    "book": "<p><b>Prostaglandins</b> are C<sub>20</sub> lipids with a five-membered ring and two long side chains. Ulf von Euler first isolated them in the 1930s, and Sune Bergström and Bengt Samuelsson did much of the structural and chemical work; all three shared Nobel Prizes. The name comes from sheep prostate glands, where they were first found, but they occur in small amounts in all body tissues and fluids. The several dozen known prostaglandins lower blood pressure, affect platelet aggregation in clotting, lower gastric secretions, control inflammation, affect kidney function and the reproductive system, and stimulate uterine contractions in childbirth.</p><p>Prostaglandins, thromboxanes and leukotrienes together are the <b>eicosanoids</b>, all made in the body from 5,8,11,14-eicosatetraenoic acid, arachidonic acid (Figure 27.4). Prostaglandins (PG) have a cyclopentane ring with two side chains, thromboxanes (TX) a six-membered oxygen-containing ring, and leukotrienes (LT) no ring. They are named by ring system, substitution pattern (a letter) and number of double bonds (a subscript): PGE<sub>1</sub> has the E pattern and one double bond. Carbons are numbered as in arachidonic acid, from the –CO<sub>2</sub>H carbon (C1) to the –CH<sub>3</sub> carbon (C20) (Figure 27.5).</p><p>Biosynthesis begins with arachidonic acid → PGH<sub>2</sub>, catalyzed by PGH synthase (PGHS), also called cyclooxygenase (COX), which adds O<sub>2</sub> to give PGG<sub>2</sub> and then reduces its hydroperoxide (–OOH) to an alcohol. There are two enzymes: COX-1 does the normal physiological production of prostaglandins and COX-2 makes extra in arthritis and other inflammation. Vioxx, Bextra and several other drugs inhibit COX-2 selectively but can cause serious heart and gastrointestinal problems in weakened patients. Further processing of PGH<sub>2</sub> gives the other eicosanoids; PGE synthase isomerizes it to PGE<sub>2</sub> (Figure 27.6).</p>",
+    "book": "<p><b>Prostaglandins</b> are C<sub>20</sub> lipids with a five-membered ring and two long side chains. Ulf von Euler first isolated them in the 1930s, and Sune Bergström and Bengt Samuelsson did much of the structural and chemical work; all three received Nobel Prizes (von Euler's, in 1970, was for his work on neurotransmitters; Bergström and Samuelsson shared the 1982 prize for the prostaglandins). The name comes from sheep prostate glands, where they were first found, but they occur in small amounts in all body tissues and fluids. The several dozen known prostaglandins lower blood pressure, affect platelet aggregation in clotting, lower gastric secretions, control inflammation, affect kidney function and the reproductive system, and stimulate uterine contractions in childbirth.</p><p>Prostaglandins, thromboxanes and leukotrienes together are the <b>eicosanoids</b>, all made in the body from 5,8,11,14-eicosatetraenoic acid, arachidonic acid (Figure 27.4). Prostaglandins (PG) have a cyclopentane ring with two side chains, thromboxanes (TX) a six-membered oxygen-containing ring, and leukotrienes (LT) no ring. They are named by ring system, substitution pattern (a letter) and number of double bonds (a subscript): PGE<sub>1</sub> has the E pattern and one double bond. Carbons are numbered as in arachidonic acid, from the –CO<sub>2</sub>H carbon (C1) to the –CH<sub>3</sub> carbon (C20) (Figure 27.5).</p><p>Biosynthesis begins with arachidonic acid → PGH<sub>2</sub>, catalyzed by PGH synthase (PGHS), also called cyclooxygenase (COX), which adds O<sub>2</sub> to give PGG<sub>2</sub> and then reduces its hydroperoxide (–OOH) to an alcohol. There are two enzymes: COX-1 does the normal physiological production of prostaglandins and COX-2 makes extra in arthritis and other inflammation. Vioxx, Bextra and several other drugs inhibit COX-2 selectively but can cause serious heart and gastrointestinal problems in weakened patients. Further processing of PGH<sub>2</sub> gives the other eicosanoids; PGE synthase isomerizes it to PGE<sub>2</sub> (Figure 27.6).</p>",
     "plain": "<p><b>Eicosanoids</b> (C20, from arachidonic acid): prostaglandins (5-ring), thromboxanes (6-ring with O), leukotrienes (no ring). Name: PG/TX/LT + letter (pattern) + subscript (C=C count).</p><p><b>Biosynthesis:</b> arachidonic acid + O₂ → PGG₂ → PGH₂ (COX), then e.g. PGE₂. COX-1 normal; COX-2 inflammation.</p><p><b>Effects:</b> blood pressure, clotting, inflammation, labor.</p>"
    },
    "examples": {
@@ -247,11 +247,11 @@
    "part": "p1"
   },
   {
-   "q": "Prostaglandins contain a:",
+   "q": "Prostaglandins contain:",
    "options": [
-    "five-membered ring",
-    "six-membered ring with O",
-    "benzene ring",
+    "a five-membered ring",
+    "a six-membered ring with O",
+    "a benzene ring",
     "no ring"
    ],
    "a": 0,
