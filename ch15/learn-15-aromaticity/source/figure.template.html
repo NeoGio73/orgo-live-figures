@@ -469,6 +469,7 @@ footer.ly-credit a { color: var(--accent); }
     if (e === 0) return { v: "nonaromatic", t: "No π electrons in the ring." };
     if (e % 2) return { v: "radical", t: e + " is an odd number, so one electron is left unpaired: a radical, highly reactive." };
     if (!H.unpaired && e % 4 === 2) return { v: "aromatic", t: e + " = 4n + 2 with n = " + (e - 2) / 4 + ": every occupied level is completely filled (a closed shell). If the ring is planar, the species is aromatic." };
+    if (!H.unpaired) return { v: "antiaromatic", t: e + " = 4n with n = " + e / 4 + ": every level is full here, antibonding ones included, so the ring gains nothing from its π system. A planar ring like this is antiaromatic." };
     return { v: "antiaromatic", t: e + " = 4n with n = " + e / 4 + ": the last two electrons go one each into a pair of equal-energy orbitals and stay unpaired. A planar ring like this is antiaromatic." };
   }
   function ringmoTool(v, partId) {
@@ -566,7 +567,7 @@ footer.ly-credit a { color: var(--accent); }
   function atomStory(sp, i) {
     var t = sp.atoms[i], el2 = { N: "nitrogen", O: "oxygen", S: "sulfur", C: "carbon" }[t.el];
     if (t.el === "C") return "<b>Carbon " + (i + 1) + ":</b> sp², in a ring double bond. Its p orbital holds <b>1 π electron</b>.";
-    if (t.kind === "double") return "<b>Pyridine-like " + el2 + ":</b> sp², in a C=N double bond. Its p orbital holds <b>1 π electron</b>. Its lone pair is in an sp² orbital in the ring plane, pointing away from the ring, so it is <i>not</i> part of the π system (this is the pair that makes pyridine a base).";
+    if (t.kind === "double") return "<b>Pyridine-like " + el2 + ":</b> sp², in a C=N double bond. Its p orbital holds <b>1 π electron</b>. Its lone pair is in an sp² orbital in the ring plane, pointing away from the ring, so it is <i>not</i> part of the π system (this is the pair that makes " + sp.name + " a base).";
     if (t.el === "N") return "<b>Pyrrole-like nitrogen:</b> sp², bonded to H, not in a double bond. Its lone pair sits in the p orbital, perpendicular to the ring: <b>2 π electrons</b>.";
     return "<b>" + el2.charAt(0).toUpperCase() + el2.slice(1) + ":</b> sp². One lone pair is in the p orbital, perpendicular to the ring: <b>2 π electrons</b>. The other lone pair lies in the ring plane and is not part of the π system.";
   }
@@ -620,7 +621,7 @@ footer.ly-credit a { color: var(--accent); }
     } else if (kind === "count") {
       var k2 = pick(Object.keys(S)), sp2 = S[k2], a = sp2.pi, cand = shuffle([a - 2, a - 1, a + 1, a + 2, 4, 6, 8, 10].filter(function (x, i, arr) { return x > 0 && x !== a && arr.indexOf(x) === i; })).slice(0, 3);
       var list = [a].concat(cand).map(String);
-      P.q = "How many π electrons are in the ring of the " + sp2.name + "?";
+      P.q = "How many π electrons are in the ring of " + (/ion|radical|cation|anion/.test(sp2.name) ? "the " : "") + sp2.name + "?";
       P.figure = ringDraw(sp2, { plain: true });
       opts3(list, 0, "Count each ring atom: 1 per atom in a double bond, 2 for a carbanion or a pyrrole-like N, O or S, 0 for a carbocation.", sp2.atoms.map(function (t) { return t.pi == null ? "0 (sp³)" : t.pi; }).join(" + ") + " = " + a + ". " + sp2.note);
     } else if (kind === "ion") {

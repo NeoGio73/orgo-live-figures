@@ -45,7 +45,7 @@
    },
    "examples": {
     "sports": "Polystyrene, from styrene, pads bike helmets and protects equipment in shipping.",
-    "music": "Old vinyl records and many instrument parts are made from polymers built on styrene and other aromatic monomers.",
+    "music": "Many instrument cases and cheap guitar parts are molded from ABS and polystyrene, polymers built on styrene, an aromatic monomer.",
     "food": "Benzaldehyde gives almonds and cherry flavoring their smell; vanillin, a substituted benzaldehyde, is vanilla.",
     "gaming": "Phenol-based resins and styrene plastics are in the cases, keycaps and circuit boards of your consoles and controllers.",
     "health": "Aniline was the starting point for the first sulfa drugs, and phenol was the first surgical antiseptic.",
@@ -192,7 +192,7 @@
     {
      "type": "figure",
      "view": "benzene",
-     "caption": "Computed π orbitals of benzene (B3LYP/6-31G*). Pick ψ₂ and ψ₃ to see a degenerate pair; ψ₃ has a node through two carbons."
+     "caption": "Computed π orbitals of benzene (B3LYP/6-31G*). Pick ψ₂ and ψ₃ to see a degenerate pair; in this calculation ψ₃ has almost no π density on two carbons, as the book draws it."
     },
     {
      "type": "figure",
@@ -329,7 +329,7 @@
     "16 kJ/mol"
    ],
    "a": 0,
-   "why": "354 − 206 = 148 kJ/mol, about 150.",
+   "why": "354 kJ/mol − 206 kJ/mol = 148 kJ/mol, about 150 kJ/mol.",
    "part": "p3"
   },
   {
@@ -409,7 +409,7 @@
   },
   {
    "title": "Extra stability",
-   "body": "Expected about −354 kJ/mol; observed −206: about {{150}} kJ/mol more stable.",
+   "body": "Expected about −354 kJ/mol; observed −206 kJ/mol: about {{150}} kJ/mol more stable.",
    "say": "Benzene is about one hundred fifty kilojoules per mole more stable than expected."
   },
   {

@@ -57,7 +57,7 @@ out = {"pah": {}, "het": {}, "bio": {}, "res": []}
 PAH = [("naphthalene", "c1ccc2ccccc2c1", "C10H8", "10 π electrons; about 250 kJ/mol (60 kcal/mol) of extra stability; Br₂/Fe gives 1-bromonaphthalene (75 %)."),
        ("anthracene", "c1ccc2cc3ccccc3cc2c1", "C14H10", "Three rings fused in a line: 14 π electrons."),
        ("benzo[a]pyrene", "c1ccc2c(c1)cc1ccc3cccc4ccc2c1c34", "C20H12", "One of the cancer-causing substances in tobacco smoke."),
-       ("coronene", "c1cc2ccc3ccc4ccc5ccc6ccc1c1c2c3c4c5c61", "C24H12", "Seven fused rings: a small piece of a graphite sheet."),
+       ("coronene", "c1cc2ccc3ccc4ccc5ccc6ccc1c1c2c3c4c5c61", "C24H12", "Six rings around a seventh (the book counts six): a small piece of a graphite sheet."),
        ("azulene", "c1ccc2cccc2cc1", "C10H8", "A blue isomer of naphthalene: a seven-membered ring fused to a five-membered ring (Problem 15-11).")]
 for name, smi, f, note in PAH:
     m = check(smi, f)
@@ -98,7 +98,7 @@ print("naphthalene Kekulé forms:", len(kek))
 HET = [("quinoline", "c1ccc2ncccc2c1", "C9H7N", "Contains the quinine ring."),
        ("isoquinoline", "c1ccc2cnccc2c1", "C9H7N", ""),
        ("indole", "c1ccc2[nH]ccc2c1", "C8H7N", "The ring of tryptophan."),
-       ("purine", "c1ncc2[nH]cnc2n1", "C5H4N4", "The ring system of adenine and guanine (Problem 15-12).")]
+       ("purine", "c1ncc2nc[nH]c2n1", "C5H4N4", "The ring system of adenine and guanine (Problem 15-12).")]
 for name, smi, f, note in HET:
     m = check(smi, f)
     k = Chem.Mol(m); Chem.Kekulize(k, clearAromaticFlags=True)

@@ -222,7 +222,7 @@ p.tcap { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4
     </div>
   </div>
 
-  <p class="caption"><b>Live figure.</b> The π molecular orbitals of benzene, pyridine, pyrrole, the cyclopentadienyl anion, the cycloheptatrienyl cation, cyclobutadiene and naphthalene, computed rather than drawn. In each aromatic ring the lowest π orbital has no nodes and the next ones come in pairs of equal (or, with a heteroatom, nearly equal) energy, and the 6 π electrons fill the lowest three exactly. Cyclobutadiene, with 4, does not settle into a square: it distorts to a rectangle with two short and two long bonds.</p>
+  <p class="caption"><b>Live figure.</b> The π molecular orbitals of benzene, pyridine, pyrrole, the cyclopentadienyl anion, the cycloheptatrienyl cation, cyclobutadiene and naphthalene, computed rather than drawn. In each single aromatic ring the lowest π orbital has no nodes and the next ones come in pairs of equal (or, with a heteroatom, nearly equal) energy, and the 6 π electrons fill the lowest three exactly; naphthalene's 10 π electrons fill its five lowest π orbitals. Cyclobutadiene, with 4, comes out as a rectangle with two short and two long bonds; a closed-shell calculation like this one can't describe the square form properly, so the rectangle is expected here, though it is also what experiment finds.</p>
 
   <details>
     <summary>How this was computed</summary>
@@ -279,11 +279,11 @@ p.tcap { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4
     for (var k = n; k >= 1; k--) {
       var o = m.pi[k - 1], occ = o.occ > 0, b = document.createElement("button");
       b.type = "button"; b.className = "level" + (occ ? "" : " empty"); b.setAttribute("aria-pressed", String(k === state.mo));
-      var tag = k === h ? (m.lp ? "highest filled π" : "HOMO") : k === h + 1 ? (m.lp ? "lowest empty π" : "LUMO") : "";
+      var tag = k === h ? (m.lp || m.charge ? "highest filled π" : "HOMO") : k === h + 1 ? (m.lp || m.charge ? "lowest empty π" : "LUMO") : "";
       b.innerHTML = '<span class="psi">ψ' + sub(k) + (occ ? "" : "*") + '</span><span class="bar" aria-hidden="true">' + (occ ? "↑↓" : "") + '</span><span class="what"><b style="color:var(--ink);font-weight:500">' + (occ ? "Filled" : "Empty") + (tag ? ", " + tag : "") + "</b>" + nodeWord(nodes(m, k)) + '</span><span class="ev">' + (k === 1 ? "0.00" : "+" + o.rel.toFixed(2)) + " eV</span>";
       (function (kk) { b.addEventListener("click", function () { state.mo = kk; update(); }); })(k);
       ladder.appendChild(b);
-      if (k === h + 1) { var g = document.createElement("div"); g.className = "gapline"; g.textContent = "↕ " + (m.lp ? "π gap " : "HOMO–LUMO gap ") + m.gap.toFixed(2) + " eV"; ladder.appendChild(g); }
+      if (k === h + 1) { var g = document.createElement("div"); g.className = "gapline"; g.textContent = "↕ " + (m.lp || m.charge ? "π gap " : "HOMO–LUMO gap ") + m.gap.toFixed(2) + " eV"; ladder.appendChild(g); }
     }
     lpbtn.hidden = !m.lp; lpbtn.setAttribute("aria-pressed", String(state.mo === "lp"));
     var t;
@@ -296,7 +296,7 @@ p.tcap { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4
         (dg ? " Same energy as ψ" + sub(dg) + ": a degenerate pair." : "") +
         (state.mo === 1 && nn === 0 ? " All the lobes above the ring have the same phase: one continuous ring of π bonding." : "");
       if (state.key === "pyridine" && (state.mo === 2 || state.mo === 3)) t += " The nitrogen splits benzene's degenerate pair slightly.";
-      if (state.key === "cyclobutadiene") t += " Computed cyclobutadiene is not a square: two short and two long bonds, so the π electrons sit in two separate double bonds instead of being shared around the ring.";
+      if (state.key === "cyclobutadiene") t += " Computed cyclobutadiene is a rectangle: two short and two long bonds, so the π electrons sit in two separate double bonds instead of being shared around the ring. (This closed-shell calculation can't treat the square form fairly, so it doesn't prove the square is less stable; experiment agrees that the ring is rectangular.)";
     }
     document.getElementById("motext").innerHTML = t;
     var rb = m.ringBonds, bl = pm(rb[0]) === pm(rb[rb.length - 1]) ? "all " + pm(rb[0]) + " pm" : pm(rb[0]) + " to " + pm(rb[rb.length - 1]) + " pm";
