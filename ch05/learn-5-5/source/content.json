@@ -143,7 +143,7 @@
     "plain": "<p><b>Meso:</b> chirality centers plus a symmetry plane, so achiral.</p><p><b>Tartaric acid:</b> RR, SS (enantiomers) and meso (a diastereomer of both): three stereoisomers.</p><p>Enantiomers share properties; diastereomers don't.</p>"
    },
    "examples": {
-    "sports": "A meso compound is like a pair of identical twins standing back to back: two handed parts, but the whole is symmetric.",
+    "sports": "A meso compound is like a person holding hands with their own mirror image: two handed halves, one left and one right, and the whole is symmetric.",
     "music": "A palindromic melody reads the same forward and backward, like meso-tartaric acid.",
     "food": "Tartaric acid's potassium salt forms the 'wine diamonds' in wine bottles and is sold as cream of tartar.",
     "gaming": "Two mirrored halves of a level make the whole map symmetric: meso.",
@@ -244,12 +244,12 @@
    "part": "p1"
   },
   {
-   "q": "(R)-Lactic acid rotates light:",
+   "q": "Experimentally, (R)-lactic acid rotates light:",
    "options": [
     "to the left, (−)",
     "to the right, (+)",
     "not at all",
-    "you can't tell from R"
+    "only in the solid"
    ],
    "a": 0,
    "why": "Section 5.5.",

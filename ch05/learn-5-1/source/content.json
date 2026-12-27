@@ -94,17 +94,17 @@
    },
    "examples": {
     "sports": "A soccer ball is achiral; a single cleat is chiral.",
-    "music": "A drum has symmetry planes; a violin bow hand position does not.",
+    "music": "A drum has symmetry planes; a violin does not, since its chin rest sits on one side.",
     "food": "Carvone smells of spearmint in one form and caraway in the other: your nose is chiral.",
     "gaming": "Check for a symmetry plane the way a level designer checks if a map is mirrored.",
-    "health": "Most drug molecules have at least one chirality center.",
+    "health": "Many drugs are handed: their molecules have a chirality center, and often only one enantiomer is the active drug.",
     "racing": "A racing helmet visor is achiral; a sidecar rig is chiral."
    },
    "visual": [
     {
      "type": "figure",
      "view": "mirror",
-     "caption": "Computed: propanoic acid fits onto its mirror image; lactic acid can't."
+     "caption": "Computed: lactic acid and ibuprofen can't be fitted onto their mirror images; the table shows propanoic acid fitting its own."
     }
    ],
    "check": {
@@ -273,7 +273,7 @@
    "options": [
     "589.6 nm",
     "254 nm",
-    "1 dm",
+    "656 nm",
     "any wavelength"
    ],
    "a": 0,

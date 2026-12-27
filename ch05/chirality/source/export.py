@@ -11,6 +11,15 @@ ROOT = os.path.join(HERE, "..", "..", "..")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from figexport import *  # noqa: F401,F403
 
+
+def sci(x, nd=0):   # 4 × 10⁻⁴, with a true minus, for the tiny mirror-image energy differences
+    if x == 0: return "0"
+    e = int(np.floor(np.log10(abs(x)))); man = x / 10 ** e
+    sup = str(e).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
+    return f"{man:.{nd}f} × 10{sup}"
+
+
+
 IN = os.environ.get("CHIR5_OUT", os.path.join(HERE, "chir5_data"))
 M = load_dir(IN)
 import symnum
@@ -57,13 +66,13 @@ if all(k in M for k, _ in MK):
     rows, fit = [], {}
     for a, b, nm in pairs:
         dE = (M[b]["energy_hartree"] - M[a]["energy_hartree"]) * HART; rm, hv = best_fit(M[a], M[b]); fit[nm] = (rm, hv, dE)
-        rows.append([nm, f"{abs(dE):.1e} kJ/mol" if abs(dE) > 0 else "0", f"{hv * 100:.0f} pm", f"{rm * 100:.0f} pm"])
+        rows.append([nm, f"{sci(abs(dE), 1)} kJ/mol" if abs(dE) > 0 else "0 kJ/mol", f"{hv * 100:.0f} pm", f"{rm * 100:.0f} pm"])
     txt = (f"Sections 5.1, 5.2 and the Chemistry Matters, computed: each molecule beside its mirror image, made by reflecting the computed coordinates; "
-           f"each mirror image's energy and charge map were then computed again. The energies agree to within {max(abs(v[2]) for v in fit.values()):.0e} kJ/mol, "
+           f"each mirror image's energy and charge map were then computed again. The energies agree to within {sci(max(abs(v[2]) for v in fit.values()))} kJ/mol, "
            "the numerical noise of the calculation: enantiomers have identical energies, and identical charges atom for atom. "
            f"Can a rotation put a molecule on its mirror image? The best rotation leaves lactic acid's heavy atoms {fit['lactic acid'][1] * 100:.0f} pm apart on average, "
-           f"and ibuprofen's {fit['ibuprofen'][1] * 100:.0f} pm: they don't superimpose, so they are chiral. Propanoic acid (in the table), which has a plane of symmetry, fits its mirror image to {fit['propanoic acid'][1] * 100:.0f} pm: achiral. Each pair is shown across a vertical mirror. "
-           "The charge maps show the same features on opposite hands; only a chiral partner, a receptor or polarized light, can tell them apart.")
+           f"and ibuprofen's {fit['ibuprofen'][1] * 100:.0f} pm: they don't superimpose. (A rigid fit tests one conformer: rotating propanoic acid's CO₂H group out of its mirror plane makes it fail the same test, so the test supports, but doesn't prove, chirality.) Propanoic acid (in the table), which has a plane of symmetry in this conformer, fits its mirror image to {fit['propanoic acid'][1] * 100:.0f} pm: achiral. Each pair is shown across a vertical mirror. "
+           "The charge maps show the same features on opposite hands; only a chiral partner, such as a receptor, or plane-polarized light can tell them apart.")
     views.append({"id": "mirror", "kind": "3d", "tab": "Sections 5.1–5.2", "sub": "mirror images", "mols": keys, "colors": col, "scale": sc, "title": "Mirror images, computed", "text": txt,
                   "table": {"caption": "B3LYP/6-31G* geometries; B3LYP/6-31+G* energies and charge maps (tools/qcspecies.py). Mirror images: the coordinates reflected through a plane and every quantity computed again. Best fit: root-mean-square distance after the best rotation (no reflection), heavy atoms in the same order, hydrogens matched freely.",
                             "head": ["Molecule and its mirror image", "Energy difference", "Best fit, heavy atoms", "Best fit, all atoms"], "rows": rows}})
@@ -86,10 +95,10 @@ if all(k in M for k, _ in DK):
     def sg(x): return "0.0" if abs(x) < 0.05 else sgn(x, 1)
     rows = [[n, f"{sg(rel(k, 'tartaric_RR' if 'tartaric' in k else 'threonine_2S3R'))} kJ/mol", f"{sg(rel(k, 'tartaric_RR' if 'tartaric' in k else 'threonine_2S3R', 'e_b3lyp_tz'))} kJ/mol", f"{mu(k):.2f} D"] for k, n in DK]
     txt = (f"Sections 5.6 and 5.7, computed: the lowest conformer found for each stereoisomer. (2R,3R)- and (2S,3S)-tartaric acid, mirror images, come out with the same energy "
-           f"(difference {abs(rel('tartaric_SS', 'tartaric_RR')):.0e} kJ/mol) and the same dipole moment ({mu('tartaric_RR'):.2f} and {mu('tartaric_SS'):.2f} D). "
+           f"(difference {sci(abs(rel('tartaric_SS', 'tartaric_RR')))} kJ/mol) and the same dipole moment ({mu('tartaric_RR'):.2f} and {mu('tartaric_SS'):.2f} D). "
            f"meso-Tartaric acid, a diastereomer, does not: its best conformer lies {abs(rel('tartaric_meso', 'tartaric_RR')):.1f} kJ/mol {'above' if rel('tartaric_meso', 'tartaric_RR') > 0 else 'below'} (R,R) and has a dipole of {mu('tartaric_meso'):.2f} D. "
-           f"Likewise natural (2S,3R)-threonine and its diastereomer allothreonine differ by {abs(rel('threonine_2S3S', 'threonine_2S3R')):.1f} kJ/mol and in dipole ({mu('threonine_2S3R'):.2f} versus {mu('threonine_2S3S'):.2f} D). "
-           "Different energies and charge distributions are why diastereomers differ in melting point, density and solubility (Table 5.3), while enantiomers can't. "
+           f"Likewise natural (2S,3R)-threonine and one of its diastereomers, (2S,3S)-allothreonine, differ by {abs(rel('threonine_2S3S', 'threonine_2S3R')):.1f} kJ/mol and in dipole ({mu('threonine_2S3R'):.2f} versus {mu('threonine_2S3S'):.2f} D). "
+           "Diastereomers are different compounds, which is why they differ in melting point, density and solubility (Table 5.3), while enantiomers can't; these gas-phase energies and dipoles show the difference but don't by themselves set those properties. "
            "These are single isolated molecules in their best conformers; the measured properties come from crystals and solutions, so the numbers show the principle, not Table 5.3's values.")
     views.append({"id": "diast", "kind": "3d", "tab": "Sections 5.6–5.7", "sub": "diastereomers", "mols": keys, "colors": col, "scale": sc, "title": "Enantiomers versus diastereomers", "text": txt,
                   "table": {"caption": "60 conformers each (RDKit ETKDG, MMFF94), the 6 lowest re-ranked by GFN2-xTB, the 2 best optimized at B3LYP-D3(BJ)/6-31G*; energies at MP2/cc-pVTZ (frozen core, density fitting) and B3LYP-D3(BJ)/def2-TZVP, relative to (2R,3R)-tartaric acid or (2S,3R)-threonine; dipoles B3LYP-D3(BJ)/def2-TZVP. (2S,3S)-tartaric acid: the (2R,3R) geometry reflected and computed again. Charge maps B3LYP/6-31+G*.",
@@ -120,16 +129,16 @@ if len(IK) >= 4:
         R[k] = r
     rows_p = [(lab, R[k]["dE"], {"N": TEAL, "P": ORANGE, "S": "#7a5aa6"}[k[0] if k[0] in "NP" else "S"], f"{R[k]['dE']:.0f} kJ/mol") for k, _, lab in IK]
     svg = hbars(rows_p, "inversion barrier, kJ/mol (MP2)", (0, max(r[1] for r in rows_p) * 1.15), L=230, xstep=25)
-    rows = [[lab, f"{R[k]['dE']:.1f}", f"{R[k]['dEb']:.1f}", f"{R[k]['dG298']:.1f}", f"{R[k]['imag']:.0f}i" if R[k]["imag"] else "—", htime(R[k]["t298"]), htime(R[k]["t373"])] for k, _, lab in IK]
+    rows = [[lab, f"{R[k]['dE']:.1f} kJ/mol", f"{R[k]['dEb']:.1f} kJ/mol", f"{R[k]['dG298']:.1f} kJ/mol", f"{R[k]['imag']:.0f}i" if R[k]["imag"] else "—", htime(R[k]["t298"]), htime(R[k]["t373"])] for k, _, lab in IK]
     am, ph, su = R["NHMeEt"], R.get("PMePrPh"), R["SMe3"]
     txt = ("Section 5.10, computed: the umbrella inversion that interconverts the two hands of an amine, a phosphine and a sulfonium ion. Each pyramidal molecule and its flat transition state were optimized and their vibrations computed; "
-           f"every transition state has exactly one imaginary frequency, the umbrella motion itself{'' if all(R[k]['ok'] for k, _, _ in IK) else ' (except where the table shows otherwise)'}. "
-           f"Ethylmethylamine's barrier is {am['dE']:.0f} kJ/mol, so at 25 °C it inverts in about {htime(am['t298'])}: its enantiomers interconvert far too fast to separate, as the book says. "
-           + (f"Methylpropylphenylphosphine's barrier is {ph['dE']:.0f} kJ/mol, so its configuration should survive for about {htime(ph['t373'])} at 100 °C and {htime(ph['t298'])} at room temperature. The book says it is stable for several hours at 100 °C; the calculation agrees that it holds its configuration, but likely overshoots: a barrier about 15–20 kJ/mol lower, within this method's uncertainty, would give hours. " if ph else
+           f"every transition state has exactly one imaginary frequency, the umbrella motion (certain by symmetry for NH₃ and PH₃){'' if all(R[k]['ok'] for k, _, _ in IK) else ' (except where the table shows otherwise)'}. "
+           f"Ethylmethylamine's barrier is {am['dE']:.0f} kJ/mol (MP2; free energy of activation {am['dG298']:.0f} kJ/mol), so at 25 °C it racemizes with a half-life of about {htime(am['t298'])}: its enantiomers interconvert far too fast to separate, as the book says. "
+           + (f"Methylpropylphenylphosphine's barrier is {ph['dE']:.0f} kJ/mol, so its configuration should survive for about {htime(ph['t373'])} at 100 °C and {htime(ph['t298'])} at room temperature. The book says it is stable for several hours at 100 °C, a lower bound: the calculation agrees that it holds its configuration. " if ph else
               f"Phosphine itself, PH₃, has a barrier of {R['PH3']['dE']:.0f} kJ/mol, more than five times ammonia's (methylpropylphenylphosphine, the book's example, is still being computed). ") +
-           f"The trimethylsulfonium ion's barrier, {su['dE']:.0f} kJ/mol, gives about {htime(su['t298'])} at 25 °C, in line with S-adenosylmethionine staying configurationally stable for days. "
+           f"The trimethylsulfonium ion's barrier, {su['dE']:.0f} kJ/mol (free energy of activation {su['dG298']:.0f} kJ/mol, lowered by its three nearly free methyl rotations, treated here as vibrations), gives a half-life of about {htime(su['t298'])} at 25 °C, in line with S-adenosylmethionine staying configurationally stable for days. "
            "The rate falls exponentially with the barrier: at room temperature every 6 kJ/mol multiplies a half-life by about ten, so 100 kJ/mol separates picoseconds from months. "
-           "For the same reason the half-lives are rough (a 6 kJ/mol error in a barrier shifts them tenfold) and they are for isolated molecules, not solutions.")
+           "For the same reason the half-lives are rough (a 6 kJ/mol error in a barrier shifts them tenfold); they are classical transition-state theory for isolated molecules, with no tunneling (which dominates ammonia's inversion) and no solvent.")
     views.append({"id": "inversion", "kind": "plot", "tab": "Section 5.10", "sub": "N, P and S inversion", "title": "Why amines can't be resolved but phosphines can", "text": txt,
                   "variants": [{"label": "Inversion barriers", "svg": svg}],
                   "table": {"caption": "Minima and planar transition states (the central atom held planar, everything else relaxed) at B3LYP-D3(BJ)/6-31G* with harmonic frequencies; barriers at MP2/cc-pVTZ (frozen core, density fitting) and B3LYP-D3(BJ)/def2-TZVP; ΔG‡ adds the B3LYP-D3 thermal and entropy terms to the MP2 barrier. Half-life of the enantiomer excess, ln 2/(2k), with k from the Eyring equation, gas phase. Methylpropylphenylphosphine's frequencies used a coarser DFT grid (level 2) than the others (level 4), to keep the calculation affordable.",
@@ -142,7 +151,7 @@ how = ("<p>Mirror images: B3LYP/6-31G* geometries and B3LYP/6-31+G* charge maps 
        "<p>Diastereomers: conformer searches with MMFF94 (RDKit) and GFN2-xTB, the best optimized at B3LYP-D3(BJ)/6-31G* (PySCF with geomeTRIC), energies at MP2/cc-pVTZ and B3LYP-D3(BJ)/def2-TZVP.</p>"
        "<p>Inversion: pyramidal minima and planar transition states at B3LYP-D3(BJ)/6-31G* with harmonic frequencies, barriers at MP2/cc-pVTZ; half-lives from the Eyring equation.</p>")
 index = {"title": "Chirality, computed", "where": "Live figure for Sections 5.1–5.12",
-         "caption": "<b>Live figure.</b> Enantiomers computed side by side and tested for superposition; enantiomers versus diastereomers of tartaric acid and threonine; and the inversion barriers that make chiral amines impossible to isolate but chiral phosphines and sulfonium salts stable.",
+         "caption": "<b>Live figure.</b> Enantiomers computed side by side and tested for superposition; enantiomers versus diastereomers of tartaric acid and threonine; and the inversion barriers that make most simple chiral amines impossible to isolate but chiral phosphines and sulfonium salts stable.",
          "credit": "An original companion figure for Chapter 5 of " + BOOK, "how": how, "views": views}
 write(os.path.join(HERE, "..", "data"), index, mols)
 t = open(os.path.join(ROOT, "tools", "figure_generic.template.html")).read().replace("__TITLE__", "Chirality")

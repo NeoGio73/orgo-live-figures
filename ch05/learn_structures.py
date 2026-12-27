@@ -39,7 +39,7 @@ P1["steps"]["optical"] = {"title": "Optical activity and specific rotation (Sect
     {"d": ["light → polarizer → sample tube → analyzer → observer"], "t": "<b>Polarimeter.</b> Plane-polarized light passes through the sample; an <b>optically active</b> compound rotates the plane by an angle α (Biot, early 1800s)."},
     {"d": ["(+): clockwise, dextrorotatory", "(−): counterclockwise, levorotatory"], "t": "<b>Direction.</b> Seen by the observer, rotation to the right is (+), to the left (−): (−)-morphine, (+)-sucrose."},
     {"d": ["[α]<sub>D</sub> = α / (l × c)", "l in dm, c in g/cm³, sodium D line 589.6 nm"], "t": "<b>Specific rotation.</b> The observed rotation doubles if the concentration or the pathlength doubles, so [α]<sub>D</sub> divides them out. Enantiomers have equal and opposite values: (+)-lactic acid +3.82, (−)-lactic acid −3.82."},
-    {"d": ["l = 5.00 cm × (1 dm / 10 cm) = 0.500 dm", "c = 1.20 g / 7.50 cm³ = 0.160 g/cm³", "α = (−16 deg·cm²/g) × (0.500 dm) × (0.160 g/cm³) = −1.3°"], "t": "<b>Worked example.</b> 1.20 g of cocaine ([α]<sub>D</sub> = −16) in 7.50 mL of chloroform, 5.00 cm tube: α = [α]<sub>D</sub> × l × c = −1.3°. (The units of [α]<sub>D</sub> include dm⁻¹, so dm and g/cm³ cancel to leave degrees.)"},
+    {"d": ["l = 5.00 cm × (1 dm / 10 cm) = 0.500 dm", "c = 1.20 g / 7.50 cm³ = 0.160 g/cm³", "α = (−16 deg·cm³ g⁻¹ dm⁻¹) × (0.500 dm) × (0.160 g/cm³) = −1.3°"], "t": "<b>Worked example.</b> 1.20 g of cocaine ([α]<sub>D</sub> = −16) in 7.50 mL of chloroform, 5.00 cm tube: α = [α]<sub>D</sub> × l × c = −1.3°. (The units of [α]<sub>D</sub> include dm⁻¹, so dm and g/cm³ cancel to leave degrees.)"},
     {"d": ["50 : 50 crystals → separated by hand → (+) and (−) solutions"], "t": "<b>Pasteur (1848)</b> sorted mirror-image crystals of sodium ammonium tartrate with tweezers. Each pile was optically active, with equal and opposite rotations: he had discovered <b>enantiomers</b>, also called optical isomers."}]}
 ROT = [("penicillin V", 233), ("sucrose", 66.47), ("camphor", 44.26), ("chloroform", 0), ("acetic acid", 0), ("cocaine", -16), ("cholesterol", -31.5), ("morphine", -132)]
 P1["bars"]["rotation"] = {"title": "Specific rotations (Table 5.1)", "unit": "", "keyA": "[α]D", "keyB": "",
@@ -54,7 +54,7 @@ P1["bank"]["chiral"] = [
     ["Why can't a C=O carbon be a chirality center?", ["it has only three groups", "oxygen is too electronegative", "it is too small", "it is always achiral by definition"], 0, "Section 5.2."],
     ["A levorotatory compound rotates light:", ["counterclockwise, (−)", "clockwise, (+)", "not at all", "by 90° always"], 0, "Section 5.3."],
     ["Doubling the concentration doubles the:", ["observed rotation α", "specific rotation [α]D", "wavelength", "pathlength"], 0, "Section 5.3."],
-    ["The sodium D line has a wavelength of:", ["589.6 nm", "400 nm", "656 nm", "1 dm"], 0, "Section 5.3."],
+    ["The sodium D line has a wavelength of:", ["589.6 nm", "400 nm", "656 nm", "254 nm"], 0, "Section 5.3."],
     ["(−)-Lactic acid has [α]D = −3.82. (+)-Lactic acid has:", ["+3.82", "−3.82", "0", "+7.64"], 0, "Section 5.3."],
     ["Pasteur separated enantiomers of a salt of:", ["tartaric acid", "lactic acid", "glucose", "camphor"], 0, "Section 5.4."],
     ["Enantiomers differ in:", ["the direction they rotate polarized light", "melting point", "boiling point", "density"], 0, "Section 5.4."]]
@@ -63,7 +63,7 @@ P1["bank"]["chiral"] = [
 P2 = {"steps": {}, "bars": {}, "bank": {}}
 P2["steps"]["cip"] = {"title": "Sequence rules: R and S (Section 5.5)", "note": "Rank 1-4 by atomic number, lowest (4) to the back; 1 → 2 → 3 clockwise is R, counterclockwise S.", "steps": [
     {"d": ["Br > Cl > S > P > O > N > C > ²H > ¹H"], "t": "<b>Rule 1.</b> Rank the four atoms directly attached by atomic number. For isotopes, the heavier ranks higher."},
-    {"d": [M("CC[C@@H](C)Cl", "−CH₂CH₃ > −CH₃"), M("CC(C)[C@@H](Cl)CCO", "−CH₂OH > −CH(CH₃)₂")], "t": "<b>Rule 2.</b> If tied, go out to the second, third or fourth atoms until the first difference. Compare the sets of atoms: ethyl (C,H,H) beats methyl (H,H,H); −CH₂OH (O,H,H) beats −CH(CH₃)₂ (C,C,H)."},
+    {"d": [M("CC[C@@H](C)Cl", "−CH₂CH₃ > −CH₃"), M("CC(C)[C@@H](Cl)CO", "−CH₂OH > −CH(CH₃)₂")], "t": "<b>Rule 2.</b> If tied, go out to the second, third or fourth atoms until the first difference. Compare the sets of atoms: ethyl (C,H,H) beats methyl (H,H,H); −CH₂OH (O,H,H) beats −CH(CH₃)₂ (C,C,H)."},
     {"d": ["−CH=O counts as −C(O)(O)H", "−CH=CH₂ counts as −CH(C)−CH₂(C)", "−C≡CH counts as −C(C)(C)−CH(C)(C)"], "t": "<b>Rule 3.</b> Multiple-bonded atoms count as the same number of single-bonded atoms."},
     {"d": ["4 to the back: 1 → 2 → 3 clockwise = <b>R</b> (rectus)", "counterclockwise = <b>S</b> (sinister)"], "t": "<b>The steering wheel.</b> With the lowest-ranked group pointing away, the other three radiate toward you; a right turn is R, a left turn S."},
     {"d": [M(LR, "(R)-(−)-lactic acid", hl=[1]), M(LS, "(S)-(+)-lactic acid", hl=[1])], "t": "<b>Lactic acid.</b> −OH (1) &gt; −CO₂H (2: O beats H in the second atoms) &gt; −CH₃ (3) &gt; −H (4). (−)-Lactic acid is R."},
@@ -100,7 +100,7 @@ P2["bank"]["stereo"] = [
     ["Which ranks highest by rule 1?", ["−Br", "−Cl", "−OH", "−NH₂"], 0, "Atomic number."],
     ["Which ranks higher: −CH₂CH₃ or −CH₃?", ["−CH₂CH₃", "−CH₃", "they tie", "it depends on R or S"], 0, "Rule 2."],
     ["Which ranks higher: −CH₂OH or −CH(CH₃)₂?", ["−CH₂OH", "−CH(CH₃)₂", "they tie", "can't tell"], 0, "Rule 2: O beats C at the first difference."],
-    ["An −CH=O group counts as a carbon bonded to:", ["O, O, H", "O, H, H", "O, C, H", "C, C, H"], 0, "Rule 3."],
+    ["A −CH=O group counts as a carbon bonded to:", ["O, O, H", "O, H, H", "O, C, H", "C, C, H"], 0, "Rule 3."],
     ["With group 4 at the back, 1 → 2 → 3 clockwise is:", ["R", "S", "meso", "(+)"], 0, "Section 5.5."],
     ["(S)-Alanine is dextrorotatory. This shows that:", ["R/S says nothing about the sign of rotation", "all S compounds are (+)", "all S compounds are (−)", "alanine is achiral"], 0, "Section 5.5."],
     ["A molecule with 3 chirality centers can have up to:", ["8 stereoisomers", "6", "3", "9"], 0, "2ⁿ."],
@@ -115,8 +115,8 @@ P3 = {"steps": {}, "names": {}, "bank": {}}
 PEA = L("C[C@@H](N)c1ccccc1", "R")
 P3["steps"]["resolution"] = {"title": "Racemates and resolution (Section 5.8)", "note": "Racemate (±): 50 : 50 enantiomers, no optical rotation.", "steps": [
     {"d": [M(LR, "(R)-lactic acid"), "+", M(LS, "(S)-lactic acid")], "t": "<b>A racemate</b> (racemic mixture, (±) or d,l) shows no rotation: the two rotations cancel. Pasteur's optically inactive salt was a racemate."},
-    {"d": [M(LR, "(R)-lactic acid"), "+ CH₃NH₂ →", "enantiomeric salts"], "t": "<b>An achiral base</b> (methylamine) gives mirror-image salts, a racemate again: two hands picking up a ball."},
-    {"d": [M(LR, "(R)-lactic acid"), "+", M(PEA, "(R)-1-phenylethylamine"), "→ R,R and S,R salts"], "t": "<b>A chiral base</b>, one enantiomer of (R)-1-phenylethylamine, gives <b>diastereomeric</b> salts (R,R and S,R): two hands putting on a right glove. They differ in properties and can be separated, then acidified to give the pure enantiomers."},
+    {"d": [M(LR, "(R)-lactic acid"), "+", M(LS, "(S)-lactic acid"), "+ CH₃NH₂ →", "enantiomeric salts"], "t": "<b>An achiral base</b> (methylamine) gives mirror-image salts, a racemate again: two hands picking up a ball."},
+    {"d": [M(LR, "(R)-lactic acid"), "+", M(LS, "(S)-lactic acid"), "+", M(PEA, "(R)-1-phenylethylamine"), "→ R,R and S,R salts"], "t": "<b>A chiral base</b>, one enantiomer of (R)-1-phenylethylamine, gives <b>diastereomeric</b> salts (R,R and S,R): two hands putting on a right glove. They differ in properties and can be separated, then acidified to give the pure enantiomers."},
     {"d": [M("COC(=O)[C@@H](C)O", "methyl (R)-lactate"), M("COC(=O)[C@H](C)O", "methyl (S)-lactate")], "t": "<b>Worked example.</b> (±)-Lactic acid with achiral methanol gives racemic methyl lactate: enantiomeric products."}]}
 P3["steps"]["isomers"] = {"title": "A review of isomerism (Section 5.9)", "note": "Constitutional isomers: different connections. Stereoisomers: same connections, different arrangement in space.", "steps": [
     {"d": [M("CC(C)C", "2-methylpropane"), M("CCCC", "butane"), M("CCO", "ethanol"), M("COC", "dimethyl ether"), M("CC(C)N", "isopropylamine"), M("CCCN", "propylamine")], "t": "<b>Constitutional isomers</b>: different carbon skeletons, different functional groups, or different positions of a functional group."},
@@ -128,7 +128,7 @@ P3["steps"]["nps"] = {"title": "Chirality at N, P and S (Section 5.10)", "note":
     {"d": ["(S)-S-adenosylmethionine, R₃S⁺"], "t": "<b>Sulfonium salts</b> (R₃S⁺) also invert slowly. S-Adenosylmethionine, the biological methyl donor, is S at sulfur and stable for days at room temperature; its R form is inactive."}]}
 P3["steps"]["prochiral"] = {"title": "Prochirality (Section 5.11)", "note": "Re: 1 → 2 → 3 clockwise; Si: counterclockwise.", "steps": [
     {"d": [M("CCC(C)=O", "2-butanone: prochiral"), "+ H₂ →", M("CC[C@@H](C)O", "(R)-2-butanol"), "or", M("CC[C@H](C)O", "(S)-2-butanol")], "t": "<b>Prochiral</b>: achiral but made chiral in one step. Which 2-butanol forms depends on the face of the C=O that reacts: adding hydrogen from the Re face gives (S)-2-butanol, from the Si face (R)-2-butanol."},
-    {"d": [M("CCO", "ethanol: a prochirality center", hl=[1]), M("[2H][C@@H](C)O", "pro-R H replaced by ²H: (R)"), M("[2H][C@H](C)O", "pro-S H replaced: (S)")], "t": "<b>Prochirality centers</b>: replace one of two identical groups (¹H → ²H, which ranks higher but still below the others). The H whose replacement gives R is <b>pro-R</b>; the other is <b>pro-S</b>."},
+    {"d": [M("CCO", "ethanol: a prochirality center", hl=[1]), M(L("[2H][C@H](C)O", "R"), "pro-R H replaced by ²H: (R)"), M(L("[2H][C@@H](C)O", "S"), "pro-S H replaced: (S)")], "t": "<b>Prochirality centers</b>: replace one of two identical groups (¹H → ²H, which ranks higher but still below the others). The H whose replacement gives R is <b>pro-R</b>; the other is <b>pro-S</b>."},
     {"d": [M("O=C([O-])/C=C/C(=O)[O-]", "fumarate"), "+ H₂O →", M(L("O=C([O-])C[C@H](O)C(=O)[O-]", "S"), "(S)-malate")], "t": "<b>In biochemistry</b>: in the citric acid cycle, −OH adds to the Si face of fumarate to give (S)-malate; yeast alcohol dehydrogenase removes only the pro-R hydrogen of ethanol; citrate loses a pro-R hydrogen on the way to cis-aconitate."}]}
 P3["steps"]["drugs"] = {"title": "Chirality in nature and chiral drugs (Section 5.12 and Chemistry Matters)", "note": "A chiral receptor fits one enantiomer, like a hand in a glove.", "steps": [
     {"d": [M(L("CNCC[C@H](Oc1ccc(cc1)C(F)(F)F)c1ccccc1", "S"), "(S)-fluoxetine")], "t": "<b>Different enantiomers, different biology.</b> Racemic fluoxetine (Prozac) treats depression; the pure S enantiomer prevents migraine."},

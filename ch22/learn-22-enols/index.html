@@ -1102,7 +1102,9 @@ window.LFurl = function (params) {
     function go() {
       var it = d.items[order[pos % order.length]]; pos++;
       row.innerHTML = ""; row.appendChild(svgMol(it.mol.svg, 1, null)); say.innerHTML = ""; opts.innerHTML = "";
-      var wrong = shuffle(d.items.filter(function (x) { return x !== it; })).slice(0, 3).map(function (x) { return x.name; });
+      var others = d.items.filter(function (x) { return x !== it; }),   // items with the same formula first (a stereoisomer), so the name can't be picked from the constitution alone
+          same = shuffle(others.filter(function (x) { return x.mol && it.mol && x.mol.formula && x.mol.formula === it.mol.formula; })),
+          wrong = same.slice(0, 1).concat(shuffle(others.filter(function (x) { return same.slice(0, 1).indexOf(x) < 0; }))).slice(0, 3).map(function (x) { return x.name; });
       shuffle([it.name].concat(wrong)).forEach(function (n) {
         var b = el("button", "chip", n);
         b.addEventListener("click", function () {
