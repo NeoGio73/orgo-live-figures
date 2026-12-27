@@ -20,7 +20,15 @@ def struct(d, name):
     R = np.array([vt[1], vt[0], np.cross(vt[1], vt[0])])   # rows: new x, y, z
     Y = (X - c) @ R.T
     return {"name": name, "charge": 0, "atoms": [{"el": a["el"], "xyz": [round(float(v), 4) for v in y]} for a, y in zip(d["atoms"], Y)],
-            "bonds": [[b[0], b[1]] for b in d["bonds"]]}
+            "bonds": [[b[0], b[1]] for b in d["bonds"]] + bridge_bonds(d)}
+
+def bridge_bonds(d):   # a hydrogen shared by two carbons (the bridged ethyl cation): dashed partial bonds to both, which the stored bond list lacks
+    X = np.array([a["xyz"] for a in d["atoms"]]); have = {tuple(sorted(b[:2])) for b in d["bonds"]}; out = []
+    for h, a in enumerate(d["atoms"]):
+        if a["el"] != "H": continue
+        cs = [i for i, c in enumerate(d["atoms"]) if c["el"] == "C" and np.linalg.norm(X[i] - X[h]) < 1.40]
+        if len(cs) >= 2: out += [[i, h, "hb"] for i in cs if tuple(sorted((i, h))) not in have]
+    return out
 
 # ---------------------------------------------------------------- cationic polymerization: proton affinities
 MEAS = {"ethylene": 680.5, "propene": 751.6, "isobutylene": 802.1}   # Hunter & Lias 1998, kJ/mol
@@ -30,7 +38,7 @@ if all(k in M for p in PAIRS for k in p[:2]):
     keys = [c for _, c, _ in PAIRS]
     allv = np.concatenate([M[c]["_e"] for c in keys]); lo, hi = float(np.percentile(allv, 1)), float(np.percentile(allv, 99))
     col = {c: [round((lo + hi) / 2, 5), round((hi - lo) / 2, 5)] for c in keys}   # every surface is positive: spread the colors over the range the three share
-    sc = {"neg": f"+{r0(lo * HART)} kJ/mol, least positive", "pos": f"most positive, +{r0(hi * HART)} kJ/mol",
+    sc = {"neg": f"+{r0(lo * HART)} kJ/mol, less positive", "pos": f"more positive, +{r0(hi * HART)} kJ/mol",
           "note": "All three cations share this color scale. Every point is positive (they are cations), so red here means only less positive."}
     qc = {c: M[c]["iao_charges"] for c in keys}
     rows = [[f"{M[a]['name']} → {n} cation", f"{r0(pa[a])} kJ/mol", f"{MEAS[a]} kJ/mol", f"+{r0(M[c]['esp_max_au'] * HART)} kJ/mol"] for a, c, n in PAIRS]
@@ -48,6 +56,7 @@ if all(k in M for p in PAIRS for k in p[:2]):
                   "table": {"caption": "Proton affinities: electronic energies, B3LYP/6-31+G* at B3LYP/6-31G* geometries, gas phase, no zero-point or thermal corrections. Measured: evaluated values, Hunter and Lias, <i>J. Phys. Chem. Ref. Data</i> 1998, 27, 413 (NIST Chemistry WebBook). Surface potential: the maximum of the electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface.",
                             "head": ["Protonation", "Proton affinity, computed", "Measured", "Most positive surface potential"], "rows": rows}})
     mols["cations"] = {c: mol_entry(M[c], f"{n} cation") for _, c, n in PAIRS}
+    for _, c, _n in PAIRS: mols["cations"][c]["bonds"] = mols["cations"][c]["bonds"] + bridge_bonds(M[c])   # the ethyl cation's shared H
 
 # ---------------------------------------------------------------- anionic polymerization: LUMOs and charge maps
 MON = [("ethylene", "ethylene"), ("acrylate", "methyl acrylate"), ("acrylonitrile", "acrylonitrile"), ("cyanoacrylate", "methyl α-cyanoacrylate (super glue)")]

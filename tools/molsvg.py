@@ -23,7 +23,7 @@ LABELS = {"[Nh]": ("NO<sub>2</sub>", "[N+]([O-])(=O)"), "[Sh]": ("SO<sub>3</sub>
           "[Om]": ("O", "[O-]"), "[Ox]": ("OH<sub>2</sub>", "[OH2+]"), "[Sm]": ("S", "[S-]"), "[Mb]": ("MgBr", "[Mg]Br"),
           "[Ts]": ("OTos", "OS(=O)(=O)c1ccc(C)cc1"), "[Tm]": ("OSi(CH<sub>3</sub>)<sub>3</sub>", "O[Si](C)(C)C"),
           "[Qp]": ("OPP", "OP(=O)(O)OP(=O)(O)O"), "[Qs]": ("SCoA", "S"),   # OPP = diphosphate, as in the textbook; SCoA formula counted as SH
-          "[Qd]": ("DMT", "C(c1ccccc1)(c1ccc(OC)cc1)c1ccc(OC)cc1"),   # 4,4'-dimethoxytrityl, as in the textbook
+          "[Qd]": ("DMT", "C(c1ccccc1)(c1ccc(OC)cc1)(c1ccc(OC)cc1)"),   # all three rings as branches: the next atom bonds to the central carbon   # 4,4'-dimethoxytrityl, as in the textbook
           "[Qi]": ("silica", "[SiH3]"), "[Qn]": ("DNA", "[H]"), "[Qr]": ("tRNA", "[H]"), "[Qg]": ("sugar", "[H]"),
           "[Qa]": ("SACP", "S"), "[Qz]": ("Enz", "[H]"), "[Ra]": ("R", "C"), "[Rb]": ("R'", "C"),
           "[Qe]": (" ", "[H]"), "[Qm]": ("Ru", "[Ru]"), "[Qt]": ("Ti", "[Ti]")}   # [Qe]: the chain continues, drawn as a wavy bond (a polymer drawn as a segment); Ru = the metathesis catalyst's metal; Ti = the Ziegler–Natta titanium   # SACP = acyl carrier protein (formula counted as SH); Enz = the enzyme   # stand-ins for a support or the rest of a chain: formula not meaningful

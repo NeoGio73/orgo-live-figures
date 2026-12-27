@@ -49,7 +49,12 @@ for key in ORDER:
     for m in r["pi"]:
         nd = None if key == "naphthalene" else ring_nodes(m["carbon_pz"])
         pis.append({"eV": round(m["eV"], 3), "rel": round(m["eV"] - e0, 3), "occ": m["occ"], "nodes": nd, "surf": m["surf"]})
-    mol = {"key": key, "name": r["name"], "label": LABEL[key], "charge": r["charge"], "atoms": r["atoms"], "bonds": r["bonds"],
+    # bond orders as drawn: RDKit's Kekulé orders draw alternating double bonds; where the computed ring bonds agree within 0.03 Å
+    # (benzene, C5H5-, C7H7+, pyridine...) every ring bond is drawn alike, and only rings that really alternate keep their double bonds
+    hb = [b for b in r["bonds"] if b[0] in heavy and b[1] in heavy and len(b) > 2 and b[2] in (1, 2, 1.5)]
+    even = bool(hb) and max(math.dist(X[b[0]], X[b[1]]) for b in hb) - min(math.dist(X[b[0]], X[b[1]]) for b in hb) < 0.03
+    drawn = [[b[0], b[1], 1.5] if even and b in hb else list(b) for b in r["bonds"]]
+    mol = {"key": key, "name": r["name"], "label": LABEL[key], "charge": r["charge"], "atoms": r["atoms"], "bonds": drawn,
            "gap": round(r["homo_lumo_eV"], 3), "nocc": sum(1 for m in r["pi"] if m["occ"] > 0), "pi": pis,
            "ringBonds": sorted(rb)}
     if r.get("lone_pair"):
