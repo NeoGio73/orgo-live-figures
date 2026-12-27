@@ -367,7 +367,7 @@ footer.ly-credit a { color: var(--accent); }
   }
   function deltaSteps(hz, MHz) {
     var d = hz / MHz;
-    return { d: d, html: wrapDim(dimHTML([{ top: [sci(hz, 3), ["Hz"]], bot: [sci(MHz, 3), ["MHz"]] }, { top: ["1", ["MHz"]], bot: ["10⁶", ["Hz"]] }], sci(d * 1e-6, 3) + " = " + fixed(d, 3) + " ppm = " + fixed(d, 3) + " δ")) };
+    return { d: d, html: wrapDim(dimHTML([{ top: [sci(hz, Math.max(3, String(Math.round(hz)).length)), ["Hz"]], bot: [sci(MHz, 3), ["MHz"]] }, { top: ["1", ["MHz"]], bot: ["10⁶", ["Hz"]] }], sci(d * 1e-6, 3) + " = " + fixed(d, 3) + " ppm = " + fixed(d, 3) + " δ")) };
   }
   function hzSteps(delta, MHz) {
     var hz = delta * MHz;
@@ -663,8 +663,8 @@ footer.ly-credit a { color: var(--accent); }
   function SUB(f) { return String(f).replace(/(\d+)/g, function (d) { return d.split("").map(function (c) { return String.fromCharCode(0x2080 + Number(c)); }).join(""); }); }
   // [condensed formula with the asked-about group in brackets, number of equivalent neighbors]
   var MULTQ = [["CH₃[CH₂]Cl", 3], ["[CH₃]CH₂Cl", 2], ["(CH₃)₂[CH]Cl", 6], ["([CH₃])₂CHCl", 1], ["[CH₃]OCH₃", 0], ["CH₃[CH₂]OCH₂CH₃", 3], ["[CH₃]COCH₂CH₃", 0], ["CH₃CO[CH₂]CH₃", 3], ["CH₃COCH₂[CH₃]", 2], ["([CH₃])₃CCl", 0], ["Cl[CH₂][CH₂]Cl (both CH₂ groups)", 0], ["[CH₃]CHCl₂", 1], ["CH₃[CH]Cl₂", 3], ["Cl[CH₂]CHCl₂", 1], ["ClCH₂[CH]Cl₂", 2], ["[CH₃]CO₂CH₂CH₃", 0], ["CH₃CO₂[CH₂]CH₃", 3]];
-  var INTEG = [["C₂H₅Br (bromoethane)", [2, 3]], ["C₃H₇Br (2-bromopropane)", [1, 6]], ["C₆H₁₂O₂ (methyl 2,2-dimethylpropanoate)", [3, 9]], ["C₄H₈O₂ (ethyl acetate)", [2, 3, 3]], ["C₄H₁₀O (diethyl ether)", [4, 6]], ["C₅H₁₂O (2-methyl-2-butanol)", [3, 6, 2, 1]], ["C₄H₈O (2-butanone)", [2, 3, 3]], ["C₈H₁₀ (p-xylene)", [4, 6]], ["C₇H₈ (toluene)", [5, 3]]];
-  var JSETS = [[["a triplet", 7.2], ["a quartet", 7.2], ["a doublet", 6.6], ["a septet", 6.6], ["a doublet", 15.8]], [["a doublet", 6.8], ["a quartet", 6.8], ["a triplet", 7.4], ["a sextet", 7.4], ["a singlet", 0]], [["a doublet", 16.0], ["a doublet of doublets", 16.0], ["a triplet", 7.1], ["a quartet", 7.1], ["a doublet", 2.5]]];
+  var INTEG = [["C₂H₅Br (bromoethane)", [2, 3]], ["C₃H₇Br (2-bromopropane)", [1, 6]], ["C₆H₁₂O₂ (methyl 2,2-dimethylpropanoate)", [3, 9]], ["C₄H₈O₂ (ethyl acetate)", [2, 3, 3]], ["C₄H₁₀O (diethyl ether)", [4, 6]], ["C₅H₁₂O (2-methyl-2-butanol)", [1, 2, 6, 3]], ["C₄H₈O (2-butanone)", [2, 3, 3]], ["C₈H₁₀ (p-xylene)", [4, 6]], ["C₇H₈ (toluene)", [5, 3]]];
+  var JSETS = [[["a triplet", 7.2], ["a quartet", 7.2], ["a doublet", 6.6], ["a septet", 6.6], ["a doublet", 15.8]], [["a doublet", 6.8], ["a quartet", 6.8], ["a triplet", 7.4], ["a sextet", 7.4], ["a singlet", 0]], [["a doublet", 16.0], ["a doublet of doublets", 16.0], ["a triplet", 7.1], ["a quartet", 7.1], ["a singlet", 0]]];
   function makeProblem(kind) {
     var P = { kind: kind };
     if (kind === "region") {
@@ -672,8 +672,8 @@ footer.ly-credit a { color: var(--accent); }
       var rng = function (x) { return x[1] === x[2] ? x[1] + " δ" : x[1] + "–" + x[2] + " δ"; };
       P.q = "Where does this kind of proton usually absorb: <b>" + r[0] + "</b>?";
       P.options = set.map(rng); P.a = set.indexOf(r);
-      P.why = set.map(function (x) { return x === r ? "" : rng(x) + " is the range for " + x[0].toLowerCase() + "."; });
-      P.steps = "Table 13.3: " + r[0].toLowerCase() + ", " + rng(r) + ".";
+      P.why = set.map(function (x) { return x === r ? "" : rng(x) + " is the range for " + lc1(x[0]) + "."; });
+      P.steps = "Table 13.3: " + lc1(r[0]) + ", " + rng(r) + ".";
     } else if (kind === "mult") {
       var m = pick(MULTQ), n = m[1], txt = m[0].replace(/\[([^\]]+)\]/g, "<b><u>$1</u></b>");
       var cands = shuffle([0, 1, 2, 3, 6].filter(function (x) { return x !== n; })).slice(0, 3).concat([n]).sort(function (a, b) { return a - b; });
@@ -837,6 +837,7 @@ footer.ly-credit a { color: var(--accent); }
 
   // ================= slides =================
   var si = 0;
+  function lc1(s) { return s.replace(/^\w/, function (c) { return c.toLowerCase(); }); }
   function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–−]/g, "").replace(/^the/, ""); }
   function renderSlide() {
     var sl = L.slides[si];

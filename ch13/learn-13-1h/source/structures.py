@@ -39,7 +39,7 @@ out = {"count": {}, "replace": [], "draw": {}}
 # ---------- 1. signal counts ----------
 COUNT = [("CC(=O)OC", "methyl acetate", 2), ("CCC(C)=O", "2-butanone", 3), ("CCC(=O)CC", "3-pentanone", 2),
          ("CCOCC", "diethyl ether", 2), ("CCCCl", "1-chloropropane", 3), ("CC(C)Cl", "2-chloropropane", 2),
-         ("COC(C)(C)C", "tert-butyl methyl ether", 2), ("Cc1ccccc1", "toluene", 4), ("Cc1ccc(C)cc1", "p-xylene", 2),
+         ("COC(C)(C)C", "tert-butyl methyl ether", 2), ("Cc1ccc(C)cc1", "p-xylene", 2),
          ("CCOC(C)=O", "ethyl acetate", 3), ("CCC(=O)O", "propanoic acid", 3), ("ClCCCl", "1,2-dichloroethane", 1),
          ("CCBr", "bromoethane", 2), ("CC(C)Br", "2-bromopropane", 2), ("COC(=O)C(C)(C)C", "methyl 2,2-dimethylpropanoate", 2),
          ("CCC(C)(C)O", "2-methyl-2-butanol", 4), ("CC(Cl)Cl", "1,1-dichloroethane", 2), ("ClCC(Cl)Cl", "1,1,2-trichloroethane", 2)]

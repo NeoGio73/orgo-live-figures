@@ -113,7 +113,7 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
     $("vname").textContent = V.title; $("vtext").innerHTML = V.text;
     $("v1").textContent = V.calc; $("s1").textContent = V.calcsub; $("v2").textContent = V.bookval; $("s2").textContent = V.booksub;
     var tb = document.querySelector("#cmp tbody"); tb.innerHTML = "";
-    function cells(st) { return "<td>" + Math.round(st.nm) + " nm</td><td>" + st.eV.toFixed(2) + " eV</td><td>" + (st.f < 0.0005 ? "0.000 (forbidden)" : st.f.toFixed(3)) + "</td>"; }
+    function cells(st) { return "<td>" + Math.round(st.nm) + " nm</td><td>" + st.eV.toFixed(2) + " eV</td><td>" + (st.f < 1e-6 ? "0 (symmetry-forbidden)" : st.f < 0.0005 ? "≈ 0 (dark)" : st.f.toFixed(3)) + "</td>"; }
     if (series.length > 1) {
       // several molecules: one row each, its strongest computed band
       $("cmpcap").textContent = "Strongest computed band (π → π*) of each molecule";

@@ -373,7 +373,7 @@ footer.ly-credit a { color: var(--accent); }
   }
   function deltaSteps(hz, MHz) {
     var d = hz / MHz;
-    return { d: d, html: wrapDim(dimHTML([{ top: [sci(hz, 3), ["Hz"]], bot: [sci(MHz, 3), ["MHz"]] }, { top: ["1", ["MHz"]], bot: ["10⁶", ["Hz"]] }], sci(d * 1e-6, 3) + " = " + fixed(d, 3) + " ppm = " + fixed(d, 3) + " δ")) };
+    return { d: d, html: wrapDim(dimHTML([{ top: [sci(hz, Math.max(3, String(Math.round(hz)).length)), ["Hz"]], bot: [sci(MHz, 3), ["MHz"]] }, { top: ["1", ["MHz"]], bot: ["10⁶", ["Hz"]] }], sci(d * 1e-6, 3) + " = " + fixed(d, 3) + " ppm = " + fixed(d, 3) + " δ")) };
   }
   function hzSteps(delta, MHz) {
     var hz = delta * MHz;
@@ -556,7 +556,7 @@ footer.ly-credit a { color: var(--accent); }
       var near = ex.filter(function (e) { return Math.abs(e.d - v) <= 6; }).map(function (e) { return "carbon <b style=\"color:" + e.l.c + "\">" + e.l.label + "</b> of " + S[e.k].name + " (" + e.d + " δ, " + typeName(e.l.cls.nH) + ")"; });
       var what = v <= 90 ? "the sp³ region" : v < 110 ? "a gap the book's ranges leave between sp³ (to 90 δ) and sp² (from 110 δ)" : v >= 160 ? "the sp² region, at its C=O end" : "the sp² region (C=C and aromatic carbons)";
       say.innerHTML = '<p class="out">' + v + " δ is in " + what + "." + (near.length ? " Book examples within 6 δ: " + near.join("; ") + "." : "") + "</p>";
-      note.textContent = "Ranges from Section 13.11 of the textbook. Dots are the book's example compounds (2-butanone, methyl propanoate, ethyl acrylate, 2-methyl-1-propanol); hover or tap a dot to see which carbon it is.";
+      note.textContent = "Ranges from Section 13.11 of the textbook. Dots are example compounds: the book's 2-butanone, ethyl acrylate and 2-methyl-1-propanol, plus methyl propanoate; hover or tap a dot to see which carbon it is.";
     }
     sl.addEventListener("input", go);
     go();
@@ -569,7 +569,7 @@ footer.ly-credit a { color: var(--accent); }
     var nH = c.nH;
     if (c.delta >= 160) return "C=O carbons absorb at 160–220 δ.";
     if (c.delta >= 110) return "sp² carbons of a C=C absorb at about 110–150 δ.";
-    if (c.delta >= 50) return "an sp³ carbon bonded to oxygen is shifted downfield, to about 50–70 δ.";
+    if (c.delta >= 50) return "an sp³ carbon bonded to oxygen is shifted downfield, to about 50–90 δ.";
     if (c.delta >= 25) return "a carbon next to C=O or carrying other carbons sits at the middle of the alkyl range.";
     return "a CH₃ at the end of an alkyl chain is the most upfield.";
   }
@@ -713,7 +713,7 @@ footer.ly-credit a { color: var(--accent); }
         var r = pick(REGQ), opts = shuffle(["160–220 δ", "0–90 δ", "110–220 δ", "0–10 δ"]);
         P.q = "In what range does " + r[0] + " usually absorb in ¹³C NMR?";
         P.options = opts; P.a = opts.indexOf(r[1]);
-        P.why = opts.map(function (o) { return o === r[1] ? "" : o === "0–10 δ" ? "That is the range of ¹H shifts, not ¹³C." : o + " is the range for a different kind of carbon."; });
+        P.why = opts.map(function (o) { return o === r[1] ? "" : o === "0–10 δ" ? "That is the range of ¹H shifts, not ¹³C." : o === "160–220 δ" ? "160–220 δ is only the C=O end of the sp² range." : o === "110–220 δ" ? "110–220 δ covers all sp² carbons; the carbonyl carbons sit at the far end, 160–220 δ." : "0–90 δ is the range for sp³ carbons."; });
         P.steps = "Section 13.11: " + r[0] + " absorbs at " + r[1] + ".";
       } else {
         var d = pick([12, 21, 30, 52, 60, 68, 115, 128, 137, 172, 195, 208]), ans = d >= 160 ? 0 : d >= 110 ? 1 : d >= 50 ? 2 : 3;

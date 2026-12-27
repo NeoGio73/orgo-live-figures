@@ -28,7 +28,7 @@ PALETTE = ["#d64089", "#1a8c99", "#e68a19", "#5966d9", "#59a640", "#9959b3", "#b
 # key, SMILES, name, expected 13C signals, shifts by SMILES atom index (or None), split, source
 MOLS = [
     ("butanone", "CCC(C)=O", "2-butanone", 4, {0: 9, 1: 38, 2: 208, 3: 32}, None, "Figure 13.19a; assignment ours"),
-    ("methylpropanoate", "CCC(=O)OC", "methyl propanoate", 4, {0: 9, 1: 29, 2: 175, 5: 52}, None, "Figure 13.20; assignment ours"),
+    ("methylpropanoate", "CCC(=O)OC", "methyl propanoate", 4, {0: 9, 1: 29, 2: 175, 5: 52}, None, "typical values (not from the chapter text); assignment ours"),
     ("ethylacrylate", "C=CC(=O)OCC", "ethyl acrylate", 5, {0: 130.3, 1: 128.5, 2: 166.0, 5: 60.5, 6: 14.1}, None, "Worked Example 13.3; assignment ours"),
     ("methylpropanol", "CC(C)CO", "2-methyl-1-propanol", 3, {0: 19.0, 1: 31.7, 3: 69.5}, None, "Worked Example 13.4"),
     ("bromoacetophenone", "CC(=O)c1ccc(Br)cc1", "p-bromoacetophenone", 6, None, None, "Figure 13.19b"),

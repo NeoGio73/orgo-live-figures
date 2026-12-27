@@ -363,7 +363,7 @@ footer.ly-credit a { color: var(--accent); }
   }
   function deltaSteps(hz, MHz) {
     var d = hz / MHz;
-    return { d: d, html: wrapDim(dimHTML([{ top: [sci(hz, 3), ["Hz"]], bot: [sci(MHz, 3), ["MHz"]] }, { top: ["1", ["MHz"]], bot: ["10⁶", ["Hz"]] }], sci(d * 1e-6, 3) + " = " + fixed(d, 3) + " ppm = " + fixed(d, 3) + " δ")) };
+    return { d: d, html: wrapDim(dimHTML([{ top: [sci(hz, Math.max(3, String(Math.round(hz)).length)), ["Hz"]], bot: [sci(MHz, 3), ["MHz"]] }, { top: ["1", ["MHz"]], bot: ["10⁶", ["Hz"]] }], sci(d * 1e-6, 3) + " = " + fixed(d, 3) + " ppm = " + fixed(d, 3) + " δ")) };
   }
   function hzSteps(delta, MHz) {
     var hz = delta * MHz;
@@ -632,7 +632,7 @@ footer.ly-credit a { color: var(--accent); }
     } else if (kind === "field") {
       var B = nicePick([1.41, 2.35, 7.05, 9.4, 11.7, 14.1, 18.8, 23.5]), nu = 200 * B / 4.7;
       var o3 = numOpts(nu, [200 * 4.7 / B, nu / 2, 200 + B, 200 * B], function (x) { return Math.round(x) + " MHz"; });
-      P.q = "At 4.7 T, ¹H nuclei resonate at 200 MHz. At what frequency do they resonate in a " + B + " T magnet?";
+      P.q = "At 4.7 T, ¹H nuclei resonate at 200 MHz. At what frequency do they resonate in " + (/^(8|11|18)/.test(String(B)) ? "an " : "a ") + B + " T magnet?";
       P.options = o3.map(function (x) { return x[1]; }); P.a = o3.findIndex(function (x) { return x[0] === nu; });
       P.why = o3.map(function (x) { return x[0] === nu ? "" : "The resonance frequency is proportional to the field: scale 200 MHz by " + B + " T ÷ 4.7 T."; });
       P.steps = wrapDim(dimHTML([{ top: ["200", ["MHz"]], bot: ["4.7", ["T"]] }, { top: [String(B), ["T"]] }], Math.round(nu) + " MHz"));
@@ -644,7 +644,7 @@ footer.ly-credit a { color: var(--accent); }
       P.why = o4.map(function (x) { return x[0] === E ? "" : Math.abs(x[0] - E * 1000) / (E * 1000) < 1e-6 ? "That is in J/mol. Divide by 1000 J per kJ." : "Check the conversions: 1 MHz = 10⁶ s⁻¹ and 1 kJ = 1000 J."; });
       P.steps = energySteps(f2).html;
     } else if (kind === "signals") {
-      var keys = Object.keys(S), k = nicePick(keys), m = S[k], isH = rnd(2) === 0, n = isH ? m.n_h : m.n_c;
+      var keys = Object.keys(S), k = nicePick(keys), m = S[k], isH = rnd(2) === 0 && k !== "toluene", n = isH ? m.n_h : m.n_c;
       var cand = shuffle([n - 1, n + 1, n + 2, n + 3, isH ? m.n_c : m.n_h].filter(function (x) { return x >= 1 && x !== n; }).filter(function (x, i, a) { return a.indexOf(x) === i; })).slice(0, 3).concat([n]).sort(function (a, b) { return a - b; });
       P.q = "How many " + (isH ? "¹H" : "¹³C") + " NMR signals does " + m.name + " (" + SUB(m.formula) + ") show?";
       P.figure = m.svg;

@@ -81,12 +81,12 @@
         var c = svgMol(pr.svg, 1.0); c.appendChild(el("span", "nm", "product, " + SUB(pr.formula))); row.appendChild(c);
         var bits = [];
         if (!p.good) bits.push("<b>Slow:</b> " + p.name + " has no electron-withdrawing group next to its C=C, so it is a poor dienophile (the textbook calls ethylene sluggish). The product is shown, but the reaction is slow.");
-        else bits.push("<b>Good dienophile:</b> its C=C is next to an electron-withdrawing " + (/nitrile/.test(p.name) ? "C≡N" : "C=O") + " group.");
+        else bits.push("<b>Good dienophile:</b> its " + (/C#C/.test(p.smiles.replace("C#N", "")) ? "C≡C" : "C=C") + " is next to an electron-withdrawing " + (/nitrile/.test(p.name) ? "C≡N" : "C=O") + " group.");
         if (/cis/.test(pr.note) && p.ct === "cis") bits.push("<b>Stereospecific:</b> the dienophile's groups were cis, so they are cis on the ring.");
         if (/trans/.test(pr.note)) bits.push("<b>Stereospecific:</b> the dienophile's groups were trans, so they are trans on the ring.");
-        if (/endo/.test(pr.note)) bits.push("<b>Endo:</b> the electron-withdrawing group is on the same side as the new C=C bridge (syn to the larger bridge).");
+        if (/endo/.test(pr.note)) bits.push("<b>Endo:</b> the electron-withdrawing group is on the same side as the new C=C bridge" + (/cyclohexadiene/.test(S.dienes[dSel.value].name) ? "." : " (syn to the larger bridge)."));
         if (/racemic/.test(pr.note)) bits.push("The product forms as a racemic mixture" + (/drawn/.test(pr.note) ? "; one enantiomer is drawn." : "; its stereocenter is left undrawn."));
-        if (S.dienophiles[pSel.value].smiles.indexOf("#") >= 0) bits.push("<b>Alkyne dienophile:</b> the ring keeps a second C=C, giving a 1,4-cyclohexadiene ring.");
+        if (/C#C/.test(S.dienophiles[pSel.value].smiles.replace("C#N", ""))) bits.push("<b>Alkyne dienophile:</b> the ring keeps a second C=C, giving a 1,4-cyclohexadiene ring.");
         say.innerHTML = '<p class="out">' + bits.join(" ") + "</p>";
       }
       note.textContent = "Products were generated and checked with RDKit: the diene's C1 and C4 (teal) bond to the dienophile's two carbons (pink). Stereochemistry was chosen by building every stereoisomer in 3D and keeping the one the textbook's rules predict (cis stays cis, trans stays trans, endo for cyclic dienes).";
@@ -167,7 +167,7 @@
       say.innerHTML = "<b>C1···C4 distance: " + (r.d14 * 100).toFixed(0) + " pm</b> (" + r.d14.toFixed(2) + " Å). Energy above the s-trans form: <b>" + r.kJ.toFixed(1) + " kJ/mol</b>. " +
         (r.deg <= 40 ? "Near s-cis: the ends of the diene face the same way, close enough to bond to a dienophile together." : r.deg >= 140 ? "Near s-trans: the ends point away from each other and cannot both reach a dienophile." : "In between: the p orbitals of C2 and C3 are twisted out of line, so conjugation is lost. On this curve the top of the barrier is at " + top.deg + "°, " + top.kJ.toFixed(1) + " kJ/mol.") +
         (sel.value === "zz" ? " In (2Z,4Z)-2,4-hexadiene the two inside methyl groups run into each other near s-cis, so its s-cis form is higher than butadiene's: " + rows[0].kJ.toFixed(1) + " against " + S.scan.butadiene.rows[0].kJ.toFixed(1) + " kJ/mol on these curves." : "");
-      note.textContent = "Computed for this page with the MMFF force field (RDKit): the dihedral was held at each value while the rest of the molecule relaxed. Force-field energies are estimates, good for comparing these dienes with each other. The grey curves are the other dienes.";
+      note.textContent = "Computed for this page with the MMFF force field (RDKit): the dihedral was held at each value while the rest of the molecule relaxed. Force-field energies are estimates, good for comparing these dienes with each other. The gray curves are the other dienes.";
     }
     sel.addEventListener("change", go); sl.addEventListener("input", go);
     go();
