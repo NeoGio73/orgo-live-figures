@@ -2,7 +2,7 @@
 "key": "iPr+",
 "smiles": "C[CH+]C",
 "charge": 1,
-"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water",
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
 "energy_hartree": -118.21033996596093,
 "energy_water_hartree": -118.31159155958188,
 "atoms": [
@@ -135,6 +135,22 @@
 ]
 ],
 "iao_charges": [
+-0.419,
+0.273,
+-0.419,
+0.238,
+0.189,
+0.242,
+0.227,
+0.243,
+0.19,
+0.237
+],
+"name": "isopropyl cation (secondary)",
+"esp_min_au": 0.1810739938408359,
+"esp_max_au": 0.27113909268015224,
+"seconds": 170,
+"iao_charges_gas": [
 -0.42,
 0.255,
 -0.42,
@@ -146,8 +162,8 @@
 0.198,
 0.241
 ],
-"name": "isopropyl cation (secondary)",
-"esp_min_au": 0.18639887082755546,
-"esp_max_au": 0.2623059059326467,
-"seconds": 170
+"esp_min_gas": 0.18639887082755546,
+"esp_max_gas": 0.2623059059326467,
+"energy_water_check_hartree": -118.3115915084125,
+"seconds_water_props": 9
 }

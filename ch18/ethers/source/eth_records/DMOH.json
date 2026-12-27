@@ -2,7 +2,7 @@
 "key": "DMOH",
 "smiles": "CC1(C)C[OH+]1",
 "charge": 1,
-"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water",
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
 "energy_hartree": -232.75436202629896,
 "energy_water_hartree": -232.8533540053054,
 "atoms": [
@@ -192,6 +192,26 @@
 ]
 ],
 "iao_charges": [
+-0.421,
+0.28,
+-0.414,
+-0.045,
+-0.323,
+0.17,
+0.177,
+0.194,
+0.188,
+0.172,
+0.175,
+0.207,
+0.211,
+0.429
+],
+"name": "protonated 2,2-dimethyloxirane",
+"esp_min_au": 0.12883870824825028,
+"esp_max_au": 0.32567601994161866,
+"seconds": 261,
+"iao_charges_gas": [
 -0.424,
 0.272,
 -0.414,
@@ -207,8 +227,8 @@
 0.213,
 0.407
 ],
-"name": "protonated 2,2-dimethyloxirane",
-"esp_min_au": 0.1318675254328463,
-"esp_max_au": 0.30466308621050864,
-"seconds": 261
+"esp_min_gas": 0.1318675254328463,
+"esp_max_gas": 0.30466308621050864,
+"energy_water_check_hartree": -232.85335409734665,
+"seconds_water_props": 35
 }

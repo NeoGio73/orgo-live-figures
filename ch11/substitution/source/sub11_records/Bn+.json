@@ -2,7 +2,7 @@
 "key": "Bn+",
 "smiles": "[CH2+]c1ccccc1",
 "charge": 1,
-"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water",
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
 "energy_hartree": -270.66143959056143,
 "energy_water_hartree": -270.7469862978416,
 "atoms": [
@@ -192,6 +192,26 @@
 ]
 ],
 "iao_charges": [
+-0.048,
+0.006,
+-0.042,
+-0.129,
+-0.011,
+-0.129,
+-0.042,
+0.213,
+0.213,
+0.196,
+0.19,
+0.198,
+0.19,
+0.196
+],
+"name": "benzyl cation",
+"esp_min_au": 0.1463018506121081,
+"esp_max_au": 0.21975972991047676,
+"seconds": 515,
+"iao_charges_gas": [
 -0.06,
 0.007,
 -0.042,
@@ -207,8 +227,8 @@
 0.194,
 0.189
 ],
-"name": "benzyl cation",
-"esp_min_au": 0.15104720761241808,
-"esp_max_au": 0.21103591627498375,
-"seconds": 515
+"esp_min_gas": 0.15104720761241808,
+"esp_max_gas": 0.21103591627498375,
+"energy_water_check_hartree": -270.7469863290752,
+"seconds_water_props": 49
 }

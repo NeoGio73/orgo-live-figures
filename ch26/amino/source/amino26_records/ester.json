@@ -2,7 +2,7 @@
 "key": "ester",
 "smiles": "COC(C)=O",
 "charge": 0,
-"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water",
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
 "energy_hartree": -268.39784510377,
 "energy_water_hartree": -268.4071024510391,
 "atoms": [
@@ -148,6 +148,23 @@
 ]
 ],
 "iao_charges": [
+-0.204,
+-0.356,
+0.548,
+-0.457,
+-0.53,
+0.154,
+0.154,
+0.17,
+0.177,
+0.177,
+0.167
+],
+"name": "methyl acetate",
+"esp_min_au": -0.07691146564673534,
+"esp_max_au": 0.044384681121607095,
+"seconds": 138,
+"iao_charges_gas": [
 -0.197,
 -0.356,
 0.534,
@@ -160,8 +177,8 @@
 0.165,
 0.165
 ],
-"name": "methyl acetate",
-"esp_min_au": -0.06464364438130321,
-"esp_max_au": 0.03762030807234318,
-"seconds": 138
+"esp_min_gas": -0.06464364438130321,
+"esp_max_gas": 0.03762030807234318,
+"energy_water_check_hartree": -268.4071023258431,
+"seconds_water_props": 18
 }

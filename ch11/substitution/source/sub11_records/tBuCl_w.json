@@ -2,7 +2,7 @@
 "key": "tBuCl_w",
 "smiles": "CC(C)(C)Cl",
 "charge": 0,
-"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water",
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
 "energy_hartree": -618.0600591733148,
 "energy_water_hartree": -618.0658784003574,
 "atoms": [
@@ -187,6 +187,24 @@
 ]
 ],
 "iao_charges": [
+-0.403,
+0.129,
+-0.403,
+-0.403,
+-0.246,
+0.149,
+0.146,
+0.146,
+0.149,
+0.146,
+0.146,
+0.149,
+0.146,
+0.146
+],
+"name": "2-chloro-2-methylpropane",
+"seconds": 176,
+"iao_charges_gas": [
 -0.398,
 0.12,
 -0.398,
@@ -202,6 +220,6 @@
 0.146,
 0.146
 ],
-"name": "2-chloro-2-methylpropane",
-"seconds": 176
+"energy_water_check_hartree": -618.0658784439165,
+"seconds_water_props": 32
 }

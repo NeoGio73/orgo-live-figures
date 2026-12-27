@@ -2,7 +2,7 @@
 "key": "AcOP_h",
 "smiles": "CC(O)(O)OP(=O)([O-])OC",
 "charge": -1,
-"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water",
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
 "energy_hartree": -912.0234646754841,
 "energy_water_hartree": -912.1185159052382,
 "atoms": [
@@ -239,6 +239,28 @@
 ]
 ],
 "iao_charges": [
+-0.414,
+0.57,
+-0.6,
+-0.6,
+-0.661,
+1.939,
+-0.996,
+-0.996,
+-0.642,
+-0.201,
+0.153,
+0.153,
+0.155,
+0.344,
+0.344,
+0.165,
+0.143,
+0.143
+],
+"name": "tetrahedral adduct of acetyl methyl phosphate",
+"seconds": 818,
+"iao_charges_gas": [
 -0.402,
 0.577,
 -0.595,
@@ -258,6 +280,6 @@
 0.132,
 0.132
 ],
-"name": "tetrahedral adduct of acetyl methyl phosphate",
-"seconds": 818
+"energy_water_check_hartree": -912.1185171916261,
+"seconds_water_props": 75
 }

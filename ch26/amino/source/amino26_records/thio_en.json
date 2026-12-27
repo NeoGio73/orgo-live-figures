@@ -2,7 +2,7 @@
 "key": "thio_en",
 "smiles": "CSC(=C)[O-]",
 "charge": -1,
-"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water",
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
 "energy_hartree": -590.7702942801959,
 "energy_water_hartree": -590.8610258426381,
 "atoms": [
@@ -131,6 +131,22 @@
 ],
 "iao_charges": [
 -0.493,
+-0.176,
+0.223,
+-0.608,
+-0.646,
+0.157,
+0.146,
+0.146,
+0.127,
+0.124
+],
+"name": "its enolate",
+"esp_min_au": -0.22962421251107656,
+"esp_max_au": -0.0825709971627333,
+"seconds": 679,
+"iao_charges_gas": [
+-0.493,
 -0.163,
 0.243,
 -0.606,
@@ -141,8 +157,8 @@
 0.11,
 0.111
 ],
-"name": "its enolate",
-"esp_min_au": -0.2147986865467697,
-"esp_max_au": -0.0966040189201891,
-"seconds": 679
+"esp_min_gas": -0.2147986865467697,
+"esp_max_gas": -0.0966040189201891,
+"energy_water_check_hartree": -590.8610259106185,
+"seconds_water_props": 18
 }

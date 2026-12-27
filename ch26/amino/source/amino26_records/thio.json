@@ -2,7 +2,7 @@
 "key": "thio",
 "smiles": "CSC(C)=O",
 "charge": 0,
-"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water",
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
 "energy_hartree": -591.3580580460061,
 "energy_water_hartree": -591.36648642498,
 "atoms": [
@@ -148,6 +148,23 @@
 ]
 ],
 "iao_charges": [
+-0.483,
+0.095,
+0.286,
+-0.456,
+-0.473,
+0.166,
+0.166,
+0.175,
+0.177,
+0.177,
+0.169
+],
+"name": "S-methyl thioacetate",
+"esp_min_au": -0.06991931654110672,
+"esp_max_au": 0.0465541500915414,
+"seconds": 153,
+"iao_charges_gas": [
 -0.478,
 0.097,
 0.274,
@@ -160,8 +177,8 @@
 0.165,
 0.167
 ],
-"name": "S-methyl thioacetate",
-"esp_min_au": -0.05792387396143006,
-"esp_max_au": 0.03980011053509358,
-"seconds": 153
+"esp_min_gas": -0.05792387396143006,
+"esp_max_gas": 0.03980011053509358,
+"energy_water_check_hartree": -591.366486692029,
+"seconds_water_props": 27
 }
