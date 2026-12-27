@@ -17,7 +17,7 @@
     "gaming": "Aldehydes have one bodyguard (an alkyl group); ketones have two. Fewer guards, easier hit.",
     "health": "Enzymes bind carbonyl compounds so that the attacking group arrives at just the right angle.",
     "racing": "A ketone's two alkyl groups crowd the approach lane; an aldehyde's single group leaves the inside line open."},
-   "visual": [{"type": "figure", "view": "maps", "caption": "Computed (B3LYP/6-31+G*): formaldehyde, acetaldehyde, acetone and benzaldehyde on one color scale. Compare the blue around each carbonyl carbon; the table beside the figure gives each one's partial charge."}],
+   "visual": [{"type": "figure", "view": "maps", "caption": "Computed (B3LYP/6-31+G*): formaldehyde, acetaldehyde, acetone and benzaldehyde on one color scale. Compare the blue above and below each carbonyl carbon; the table gives the potential there, which falls from formaldehyde to acetone (the atomic charges alone don't show the book's trend)."}],
    "check": {"q": "Why is benzaldehyde less reactive than propanal toward nucleophiles?", "options": [{"t": "the ring donates electrons by resonance to the C=O", "ok": true, "fb": "Right. The carbonyl carbon is less positive."}, {"t": "benzaldehyde is a ketone", "ok": false, "fb": "Not quite. It's an aldehyde."}, {"t": "the ring withdraws electrons", "ok": false, "fb": "Not quite. By resonance it donates."}]}},
   {"id": "p2", "short": "Hydration", "title": "Nucleophilic addition of water: hydration",
    "text": {
@@ -29,7 +29,7 @@
     "food": "Pyruvic acid, from glucose metabolism, is 60% hydrated in water.",
     "gaming": "Hydration is a toggle that formaldehyde keeps on and acetone keeps off.",
     "health": "Pyruvate and α-ketoglutarate, key metabolites, exist partly as hydrates in the cell's water.",
-    "racing": "Acetone barely hydrates (0.1%), which is part of why it's such a stable solvent."},
+    "racing": "Acetone barely hydrates (about 0.1%): pour it into water and it stays almost entirely acetone."},
    "visual": [{"type": "steps", "id": "hyd"}, {"type": "figure", "view": "hyd", "caption": "Computed hydration energies (B3LYP/6-31+G*, in water and in the gas phase) of formaldehyde, acetaldehyde, acetone and benzaldehyde, set beside the textbook's equilibria."}],
    "check": {"q": "In aqueous acid, hydration is fast because:", "options": [{"t": "protonation makes the carbonyl a better electrophile", "ok": true, "fb": "Right. Then even neutral water can add."}, {"t": "acid makes hydroxide", "ok": false, "fb": "Not quite. That's the base-catalyzed path."}, {"t": "acid removes the hydrate", "ok": false, "fb": "Not quite."}]}},
   {"id": "p3", "short": "HCN", "title": "Nucleophilic addition of HCN: cyanohydrins",

@@ -45,15 +45,17 @@ for k in keys:
     print(k, {a: round(b, 3) for a, b in info[k].items()})
 v1 = {"id": "maps", "kind": "3d", "tab": "Section 19.4", "sub": "charge maps", "mols": keys, "colors": col1, "scale": sc1,
       "title": "Formaldehyde, acetaldehyde, acetone and benzaldehyde",
-      "text": ("Each carbonyl oxygen is red and electron-rich, and each carbonyl carbon is the electron-poor end. A nucleophile attacks from above or below the plane, so the table gives the potential "
-               f"over the faces of the carbonyl carbon: formaldehyde {kj(info['HCHO']['face'])}, acetaldehyde {kj(info['MeCHO']['face'])}, acetone {kj(info['Me2CO']['face'])} and benzaldehyde {kj(info['PhCHO']['face'])}. "
+      "text": ("Each carbonyl oxygen is red and electron-rich, and each carbonyl carbon is the electron-poor end. The table gives the potential above and below the plane at the carbonyl carbon "
+               "(a nucleophile comes in at about 105° to the C=O bond, close to that direction; the region averaged also reaches over the oxygen): "
+               f" formaldehyde {kj(info['HCHO']['face'])}, acetaldehyde {kj(info['MeCHO']['face'])}, acetone {kj(info['Me2CO']['face'])} and benzaldehyde {kj(info['PhCHO']['face'])}. "
                + ("Benzaldehyde's is the least positive of the aldehydes, as the textbook's comparison with formaldehyde shows: the ring donates electrons to the carbonyl group by resonance. "
+                  + ("By this measure it is even less positive than acetone's, although benzaldehyde actually hydrates a little more than acetone, so the potential is only a rough guide to reactivity. " if info["PhCHO"]["face"] < info["Me2CO"]["face"] else "")
                   if info["PhCHO"]["face"] < info["MeCHO"]["face"] and info["PhCHO"]["face"] < info["HCHO"]["face"] else
                   "In this calculation benzaldehyde's carbonyl carbon is not the least positive by this measure, unlike the textbook's charge-map comparison; partial charges and potentials are model quantities. ")
-               + (f"Each methyl group lowers it further ({kj(info['HCHO']['face'])} → {kj(info['MeCHO']['face'])} → {kj(info['Me2CO']['face'])}), the electronic half of why aldehydes are more reactive than ketones."
+               + (f"Each methyl group lowers it further ({kj(info['HCHO']['face'])} → {kj(info['MeCHO']['face'])} → {kj(info['Me2CO']['face'])}), in line with the textbook's electronic reason that aldehydes are more reactive than ketones."
                   if info["Me2CO"]["face"] < info["MeCHO"]["face"] < info["HCHO"]["face"] else "Methyl groups don't lower it in a simple order here.")
-               + f" The carbon's own partial charge runs the other way ({sgn(info['HCHO']['qC'])}, {sgn(info['MeCHO']['qC'])}, {sgn(info['Me2CO']['qC'])}), because a charge count also reflects swapping C–H bonds for C–C bonds; the potential above and below the carbon is what an approaching nucleophile meets."),
-      "table": {"caption": "Computed in the gas phase (B3LYP/6-31+G*)", "head": ["Molecule", "Potential over the carbonyl C (faces)", "Charge on the carbonyl C", "Charge on O", "C=O bond"],
+               + f" The book puts that reason as the aldehyde C=O being more polarized; the computed charges don't show this: the carbonyl carbon runs {sgn(info['HCHO']['qC'])} e, {sgn(info['MeCHO']['qC'])} e, {sgn(info['Me2CO']['qC'])} e and the oxygen {sgn(info['HCHO']['qO'])} e, {sgn(info['MeCHO']['qO'])} e, {sgn(info['Me2CO']['qO'])} e, slightly more polarized in acetone. Atomic charges are model quantities; here the potential, not the charge count, is the measure that follows the book."),
+      "table": {"caption": "Computed in the gas phase (B3LYP/6-31+G*)", "head": ["Molecule", "Potential over the carbonyl C (faces)", "Charge on the carbonyl C, e", "Charge on O, e", "C=O bond"],
                 "rows": [[NAME[k], kj(info[k]["face"]), sgn(info[k]["qC"]), sgn(info[k]["qO"]), f"{info[k]['CO']:.3f} Å"] for k in keys]}}
 
 # ---- hydration energies
@@ -74,10 +76,11 @@ tbl = {"caption": "ΔE = E(hydrate) − E(carbonyl compound) − E(H₂O); elect
 v2 = {"id": "hyd", "kind": "plot", "tab": "Section 19.5", "sub": "hydration, computed",
       "title": "How favorable is adding water?",
       "text": (f"The computed energy of hydration, most favorable first: {', '.join(NAME[k] + ' ' + kj(hyd[k][0]) for k in order)} (in water). "
-               "The order fits the textbook: formaldehyde, with no alkyl groups, is far more favorable than acetone, with two, and benzaldehyde, which the textbook says is less reactive than aliphatic aldehydes, comes out least favorable of all. "
-               f"aqueous formaldehyde is 99.9% hydrate and aqueous acetone only 0.1%. Those two percentages correspond to free energies of about {kj(book_dG['HCHO'])} and {kj(book_dG['Me2CO'])}, "
+               "Formaldehyde, with no alkyl groups, is far more favorable than acetone, with two, as the textbook says. "
+               + ("Benzaldehyde comes out least favorable of all, below acetone; measured hydration constants put it slightly ahead of acetone (about 8 × 10⁻³ against 1.4 × 10⁻³), so here the calculation overstates the book's point that aromatic aldehydes are less reactive than aliphatic ones. " if "PhCHO" in hyd and hyd["PhCHO"][0] > hyd["Me2CO"][0] else "")
+               + f"The textbook reports that aqueous formaldehyde is 99.9% hydrate and aqueous acetone only about 0.1%. Those two percentages correspond to free energies of about {kj(book_dG['HCHO'])} and {kj(book_dG['Me2CO'])}, "
                f"a difference of {kj(spread_book).lstrip('+')}; the computed difference between acetone and formaldehyde is {kj(spread_calc).lstrip('+')}. "
-               "The computed values themselves are all more negative than free energies, because they leave out the entropy lost when two molecules become one, which works against every hydration by a similar amount."),
+               "The computed values themselves are all more negative than the free energies, mainly because they leave out the entropy lost when two molecules become one; that offset is not the same for every compound, and zero-point, thermal and solvation-model errors add to it."),
       "table": tbl,
       "variants": [{"label": "In water", "svg": bars(0, "computed ΔE of hydration in water, kJ/mol (more negative: hydrate more favored)")},
                    {"label": "Gas phase", "svg": bars(1, "computed ΔE of hydration in the gas phase, kJ/mol")}]}
@@ -95,21 +98,21 @@ v3 = {"id": "acro", "kind": "3d", "tab": "Section 19.13", "sub": "α,β-unsatura
       "scale": {"neg": sc1["neg"], "pos": sc1["pos"], "note": "On the same scale as the four molecules of the first view."},
       "title": "Propenal, an α,β-unsaturated aldehyde",
       "text": (f"Over the faces of the carbon atoms, the potential is {kj(fa['C1'])} at the carbonyl carbon, {kj(fa['C2'])} at the α carbon and {kj(fa['C3'])} at the β carbon. "
-               + ("The β carbon is more positive than the α carbon: the oxygen pulls electron density from the far end of the C=C through the conjugated system, as the resonance form with + on the β carbon shows. That makes the β carbon a target for nucleophiles in conjugate addition. "
+               + ("The β carbon's region is more positive than the α carbon's, but mostly because the β carbon, a CH₂, has two hydrogens in that region and the α carbon one; over the carbon atoms themselves the two are about equal. The book's point, from the resonance form with + on the β carbon, is that the oxygen pulls electron density from the far end of the C=C, which makes the β carbon a target for nucleophiles in conjugate addition. "
                   if fa["C3"] > fa["C2"] else "In this calculation the β carbon is not more positive than the α carbon by this measure. ")
-               + f"Over the carbonyl carbon itself the oxygen's nearby negative region pulls the average down, though its partial charge is still the largest. Partial charges, each CH group counted with its hydrogen: carbonyl C {sgn(qH(c1))}, α {sgn(qH(c2))}, β {sgn(qH(c3))}."),
+               + f"Over the carbonyl carbon itself the oxygen's nearby negative region pulls the average down, though its partial charge is still the largest. Partial charges in units of e, each carbon counted with its hydrogens: carbonyl C {sgn(qH(c1))}, α {sgn(qH(c2))}, β {sgn(qH(c3))}."),
       "table": {"caption": "Computed in the gas phase (B3LYP/6-31+G*)", "head": ["Carbon", "Potential over its faces", "Charge (with its H atoms)"],
                 "rows": [["carbonyl (C1)", kj(fa["C1"]), sgn(qH(c1))], ["α (C2)", kj(fa["C2"]), sgn(qH(c2))], ["β (C3)", kj(fa["C3"]), sgn(qH(c3))]]}}
 
 views = [v1, v2, v3]
 mols = {v["id"]: {k: mol_entry(M[k], NAME[k]) for k in v["mols"]} for v in views if v["kind"] == "3d"}
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
-how = ("<p>Each molecule was built from SMILES with RDKit and optimized at B3LYP/6-31G* in PySCF (density fitting; geomeTRIC). At each geometry, B3LYP/6-31+G* gave the gas-phase energy, the energy in water (IEF-PCM, ε = 78.4), "
+how = ("<p>Each molecule was built from SMILES with RDKit (the lowest of 12 MMFF conformers) and optimized in the gas phase at B3LYP/6-31G* in PySCF (density fitting; geomeTRIC). At each geometry, B3LYP/6-31+G* gave the gas-phase energy, the energy in water (IEF-PCM, ε = 78.4), "
        "intrinsic atomic orbital (IAO) partial charges and the electrostatic potential on the 0.002 e/bohr<sup>3</sup> density surface.</p>"
        "<p>The hydration energy is ΔE = E(hydrate) − E(carbonyl compound) − E(H<sub>2</sub>O). These are electronic energies, with no zero-point, thermal or entropy terms, so they are not free energies: "
        "the entropy lost when two molecules combine works against every hydration and is missing here. Compare the values with each other, not with zero. "
        "The free energies quoted from the textbook's percentages use ΔG = −RT ln K at 25 °C, with K = [hydrate]/[carbonyl compound].</p>"
-       "<p>“Potential over the faces” is the mean surface potential within 1.9 Å of the two points 1.6 Å above and below the atom, along the normal to the plane of its three bonded neighbors: the directions a nucleophile approaches from.</p>")
+       "<p>“Potential over the faces” is the mean surface potential within 1.9 Å of the two points 1.6 Å above and below the atom, along the normal to the plane of its three bonded neighbors: close to the direction a nucleophile approaches from (the book gives about 105° to the C=O bond).</p>")
 index = {"title": "Aldehydes and ketones, computed", "where": "Live figure for Sections 19.4, 19.5 and 19.13",
          "caption": "<b>Live figure.</b> Charge maps of four carbonyl compounds, their computed hydration energies beside the textbook's equilibria, and an α,β-unsaturated aldehyde.",
          "credit": "An original companion figure for Chapter 19 of " + BOOK, "how": how, "views": views}
