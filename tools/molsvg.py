@@ -59,7 +59,7 @@ def formula(smiles):
     return rdMolDescriptors.CalcMolFormula(real(smiles))
 
 
-def draw(smiles, name, scale=30, hl=None, wedge_terminal=False, zigzag=False, coordgen=False, chiral_h=False, all_h=False):
+def draw(smiles, name, scale=30, hl=None, wedge_terminal=False, zigzag=False, coordgen=False, chiral_h=False, all_h=False, layout_from=None):
     """SVG of the structure; every formal charge is drawn circled. hl: atom indices to highlight.
     wedge_terminal: put each chirality center's wedge or hash on its bond to a one-atom branch (a methyl), as
     textbooks draw tactic polymers, instead of wherever RDKit puts it.
@@ -67,7 +67,9 @@ def draw(smiles, name, scale=30, hl=None, wedge_terminal=False, zigzag=False, co
     branch pointing straight out from its vertex, so the wedges and hashes read as in Figure 31.2.
     coordgen: lay out the 2D structure with CoordGen, which draws bridged ring systems (morphine) far more cleanly.
     chiral_h: draw the hydrogen on each chirality center, so the wedge or hash shows all four groups (R/S practice).
-    all_h: draw every hydrogen with its bond (a line-bond structure of CH4, NH3, H2O, CH3OH...)."""
+    all_h: draw every hydrogen with its bond (a line-bond structure of CH4, NH3, H2O, CH3OH...).
+    layout_from: a SMILES with the same atoms in the same order (a resonance partner): its 2D layout is used, so the
+    forms are drawn atom for atom alike and only the bonds and charges move."""
     m = _labelled(smiles)
     if all_h:
         m = Chem.AddHs(m)
@@ -101,6 +103,14 @@ def draw(smiles, name, scale=30, hl=None, wedge_terminal=False, zigzag=False, co
     if coordgen:
         from rdkit.Chem import rdDepictor
         rdDepictor.SetPreferCoordGen(True); rdDepictor.Compute2DCoords(m); rdDepictor.SetPreferCoordGen(False)
+    if layout_from:
+        from rdkit.Chem import rdDepictor
+        lsmi, _, sh = layout_from.partition("|")   # "SMILES|1": each atom takes the place of the next one (the other Kekulé form of a ring)
+        t = _labelled(lsmi); Chem.Kekulize(t, clearAromaticFlags=True); rdDepictor.Compute2DCoords(t)
+        assert t.GetNumAtoms() == m.GetNumAtoms(), (name, "layout_from needs the same atoms")
+        if not m.GetNumConformers(): rdDepictor.Compute2DCoords(m)
+        c, ct, n, k = m.GetConformer(), t.GetConformer(), m.GetNumAtoms(), int(sh or 0)
+        for i in range(n): c.SetAtomPosition(i, ct.GetAtomPosition((i + k) % n))
     m = rdMolDraw2D.PrepareMolForDrawing(m, kekulize=False, addChiralHs=True)
     for a in m.GetAtoms():   # chain-continues ends ([Qe]): no label, and the bond to them drawn wavy
         if a.HasProp("atomLabel") and a.GetProp("atomLabel") == " ":
@@ -179,7 +189,7 @@ def draw(smiles, name, scale=30, hl=None, wedge_terminal=False, zigzag=False, co
     return svg.replace("<svg ", f'<svg role="img" aria-label="{name}" ', 1)
 
 
-def entry(smiles, name, hl=None, wedge_terminal=False, zigzag=False, coordgen=False, chiral_h=False, all_h=False, **kw):
-    e = {"name": name, "smiles": smiles, "formula": formula(smiles), "svg": draw(smiles, name, hl=hl, wedge_terminal=wedge_terminal, zigzag=zigzag, coordgen=coordgen, chiral_h=chiral_h, all_h=all_h)}
+def entry(smiles, name, hl=None, wedge_terminal=False, zigzag=False, coordgen=False, chiral_h=False, all_h=False, layout_from=None, **kw):
+    e = {"name": name, "smiles": smiles, "formula": formula(smiles), "svg": draw(smiles, name, hl=hl, wedge_terminal=wedge_terminal, zigzag=zigzag, coordgen=coordgen, chiral_h=chiral_h, all_h=all_h, layout_from=layout_from)}
     e.update(kw)
     return e

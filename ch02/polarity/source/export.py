@@ -48,9 +48,9 @@ if all("dipole_D" in M.get(k, {}) for k, _, _ in DIP):
     mx = max(abs(x) for x in dev.values()); kk = max(dev, key=lambda k: abs(dev[k]))
     order_comp = [n for k, n, v in sorted(polar, key=lambda t: -mu[t[0]])]
     txt = (f"Table 2.1, computed: the dipole moment of each molecule calculated from its electron distribution (B3LYP/aug-cc-pVTZ). "
-           f"NaCl, a gas-phase ion pair, comes out {mu['NaCl']:.2f} D against the measured 9.00. Water {mu['water']:.2f}, methanol {mu['methanol']:.2f} and ammonia {mu['ammonia']:.2f} D (measured 1.85, 1.70, 1.47), and methylamine {mu['methylamine']:.2f} D (1.31). "
+           f"NaCl, a gas-phase ion pair, comes out {mu['NaCl']:.2f} D against the measured 9.00 D. Water {mu['water']:.2f}, methanol {mu['methanol']:.2f} and ammonia {mu['ammonia']:.2f} D (measured 1.85 D, 1.70 D, 1.47 D), and methylamine {mu['methylamine']:.2f} D (1.31 D). "
            f"Every polar molecule lands within {mx:.2f} D of the measured value (largest gap: {dict((k, n) for k, n, v in DIP)[kk]}). "
-           f"CO₂, methane, ethane and benzene come out exactly zero: their symmetry cancels the bond dipoles. The second tab zooms in on the cluster of small molecules.")
+           f"CO₂, methane, ethane and benzene come out zero to within 0.0001 D: their symmetry cancels the bond dipoles. The second tab zooms in on the cluster of small molecules.")
     views.append({"id": "dipoles", "kind": "plot", "tab": "Table 2.1", "sub": "dipole moments", "title": "Dipole moments, recomputed", "text": txt,
                   "variants": [{"label": "All", "svg": svgA}, {"label": "Under 3 D", "svg": svgB}],
                   "table": {"caption": "Computed: B3LYP/aug-cc-pVTZ dipole moments at B3LYP/6-31G* geometries, isolated molecules (gas phase). Measured: Table 2.1.",
@@ -61,12 +61,12 @@ PK = [("methanol", "methanol"), ("methyllithium", "methyllithium"), ("DMSO", "di
 if all(k in M for k, _ in PK):
     keys = [k for k, _ in PK]; _, sc = shared_scale(M, keys)
     col = {k: [0.0, round(float(-np.percentile(M[k]["_e"], 2)), 4)] for k in keys}   # each on its own range set by its negative side, white = zero; stronger positive regions saturate blue
-    sc = {"neg": "electron-rich (δ−)", "pos": "electron-poor (δ+)", "note": "Each molecule is colored on its own range, set by its most negative region (white is zero potential), as the textbook's maps are."}
+    sc = {"neg": "electron-rich (δ−)", "pos": "electron-poor (δ+)", "note": "Each molecule is colored on its own range, set by nearly its most negative region (the 2nd percentile; white is zero potential)."}
     txt = (f"Sections 2.1 and 2.3, computed: charge maps of methanol, methyllithium and dimethyl sulfoxide, with each atom's partial charge (intrinsic atomic orbital charges). "
            f"In methanol the C–O bond is polarized toward oxygen: the CH₃ end carries {gs('methanol', 0)} e and the OH end {gs('methanol', 1)} e (oxygen itself {qs('methanol', 1)} e): on the map, oxygen's lone-pair side is red and the O–H hydrogen blue. "
            f"In methyllithium it runs the other way: lithium is {qs('methyllithium', 0)} e and the CH₃ group {gs('methyllithium', 1)} e: the lithium end of the map is deep blue and the CH₃ end red. "
-           f"In dimethyl sulfoxide the formal charges, S<sup>+</sup> and O<sup>−</sup>, point the right way: sulfur {qs('DMSO', 1)} e, oxygen {qs('DMSO', 3)} e, the oxygen red and the sulfur blue. "
-           f"The real charges are smaller than the formal ±1: formal charges are bookkeeping.")
+           f"In dimethyl sulfoxide the formal charges, S<sup>+</sup> and O<sup>−</sup>, point the right way: sulfur {qs('DMSO', 1)} e, oxygen {qs('DMSO', 3)} e, the oxygen red and the sulfur and methyl end blue. "
+           f"Oxygen's charge is close to its formal −1, and sulfur's even exceeds +1: formal charges are bookkeeping, and they don't measure real charge.")
     views.append({"id": "polar", "kind": "3d", "tab": "Sections 2.1 and 2.3", "sub": "polar bonds, formal charges", "mols": keys, "colors": col, "scale": sc,
                   "title": "Polar bonds and formal charges", "text": txt,
                   "table": {"caption": "B3LYP/6-31+G* intrinsic-atomic-orbital (IAO) partial charges at B3LYP/6-31G* geometries, gas phase. A group's charge includes its hydrogens.",
@@ -81,17 +81,17 @@ if all(k in M for k, _ in RK):
     keys = [k for k, _ in RK]
     col, sc = shared_scale(M, ["acetate", "enolate", "acac"])
     col["carbonate"] = own_relative(M, "carbonate"); col["benzene"] = own_relative(M, "benzene")
-    sc["note"] = "The three −1 ions share this scale; carbonate (−2) and benzene (neutral) are each colored on their own range."
+    sc["note"] = (f"The three −1 ions share this scale. Carbonate (−2) and benzene (neutral) are each colored on their own range, centered on their median: carbonate is negative everywhere ({kj(float(M['carbonate']['_e'].min()) * HART)} to {kj(float(M['carbonate']['_e'].max()) * HART)}), so on it blue means only less negative.")
     co = [pm("acetate", 1, 2), pm("acetate", 1, 3)]
     cc6 = [pm("benzene", i, (i + 1) % 6) for i in range(6)]
     oc = [pm("carbonate", 1, j) for j in (0, 2, 3)]
-    rows = [["acetate", "C–O bonds", f"{co[0]:.1f} and {co[1]:.1f} pm (measured 127)"], ["acetate", "O charges", f"{qs('acetate', 2)}, {qs('acetate', 3)} e"],
+    rows = [["acetate", "C–O bonds", f"{co[0]:.1f} and {co[1]:.1f} pm (measured 127 pm)"], ["acetate", "O charges", f"{qs('acetate', 2)}, {qs('acetate', 3)} e"],
             ["carbonate", "C–O bonds", f"{min(oc):.1f}–{max(oc):.1f} pm"], ["carbonate", "O charges", ", ".join(qs("carbonate", j) for j in (0, 2, 3)) + " e"],
             ["benzene", "C–C bonds", f"{min(cc6):.1f}–{max(cc6):.1f} pm"],
             ["acetone anion", "O / CH₂ group charges", f"{qs('enolate', 3)} / {gs('enolate', 2)} e"],
             ["2,4-pentanedione anion", "O, O / central CH charges", f"{qs('acac', 2)}, {qs('acac', 6)} / {gs('acac', 3)} e"]]
-    txt = (f"Sections 2.4–2.6, computed. Acetate's two C–O bonds come out identical, {co[0]:.1f} and {co[1]:.1f} pm (measured 127 pm), between a C–O single bond (135) and a C=O double bond (120), "
-           f"and its two oxygens carry the same charge ({qs('acetate', 2)} and {qs('acetate', 3)} e): one hybrid, not two forms. Carbonate's three C–O bonds are all {np.mean(oc):.1f} pm, its three oxygens equal; benzene's six C–C bonds are all {np.mean(cc6):.1f} pm. "
+    txt = (f"Sections 2.4–2.6, computed. Acetate's two C–O bonds come out equal to within 0.1 pm, {co[0]:.1f} and {co[1]:.1f} pm (measured 127 pm), between a C–O single bond (135 pm) and a C=O double bond (120 pm), "
+           f"and its two oxygens carry nearly the same charge ({qs('acetate', 2)} and {qs('acetate', 3)} e): one hybrid, not two forms. Carbonate's three C–O bonds are all {np.mean(oc):.1f} pm, its three oxygens equal; benzene's six C–C bonds are all {np.mean(cc6):.1f} pm. "
            f"In the acetone anion (Rule 3) the two forms aren't equal, and the charges show it: oxygen holds more of the negative charge ({qs('enolate', 3)} e) than the CH₂ group ({gs('enolate', 2)} e). "
            f"The 2,4-pentanedione anion spreads its charge over both oxygens ({qs('acac', 2)} and {qs('acac', 6)} e) and the central CH ({gs('acac', 3)} e), the three places its three resonance forms put it.")
     views.append({"id": "resonance", "kind": "3d", "tab": "Sections 2.4–2.6", "sub": "resonance", "mols": keys, "colors": col, "scale": sc,
@@ -110,7 +110,7 @@ if all(k in M for k, _ in AK):
             ["acetone anion", "19.3", qs("enolate", 3), gs("enolate", 2), kj(mins["enolate"])]]
     txt = (f"Section 2.10, computed: the conjugate bases of methanol, acetic acid and acetone on one color scale. All three put negative charge on oxygen, but not equally. "
            f"Methoxide holds it on one oxygen ({qs('methoxide', 1)} e), and its map is the most intensely red ({kj(mins['methoxide'])} at its most negative). "
-           f"Acetate shares it between two oxygens ({qs('acetate', 2)} and {qs('acetate', 3)} e), so neither is as negative ({kj(mins['acetate'])}): a more stable, weaker base, which is why acetic acid (pKa 4.76) is so much stronger an acid than methanol (15.54). "
+           f"Acetate shares it between two oxygens ({qs('acetate', 2)} and {qs('acetate', 3)} e), so neither is as negative ({kj(mins['acetate'])}): spreading the charge makes a more stable, weaker base, which the textbook gives as why acetic acid (pK<sub>a</sub> 4.76) is so much stronger an acid than methanol (15.54). The most negative surface potential is only a rough guide to base strength: the acetone anion's is the least negative of the three, yet acetone (pK<sub>a</sub> 19.3) is the weakest acid. "
            f"The acetone anion splits its charge between oxygen ({qs('enolate', 3)} e) and its CH₂ group ({gs('enolate', 2)} e), as its two resonance forms suggest.")
     views.append({"id": "acids", "kind": "3d", "tab": "Section 2.10", "sub": "organic acids", "mols": keys, "colors": col, "scale": sc,
                   "title": "Conjugate bases of organic acids", "text": txt,
@@ -129,7 +129,7 @@ if all(k in M for k, _ in LK):
     txt = (f"Section 2.11, computed: BF₃ and dimethyl ether before and after they bond, on one color scale. "
            f"In BF₃, boron is strongly positive ({qs('BF3', 1)} e), with an empty p orbital perpendicular to the flat molecule. Dimethyl ether's oxygen donates a lone pair into it, making a B–O bond {bo:.0f} pm long, and BF₃ bends from flat toward a pyramid (F–B–F {np.mean(fbf):.0f}° instead of 120°). "
            f"Electrons flow from the ether to BF₃: the BF₃ part of the complex carries {sgn(bf3g)} e and the ether part {sgn(-bf3g)} e. Boron itself goes from {qs('BF3', 1)} to {qs('BF3_OMe2', 3)} e and oxygen from {qs('dimethylether', 1)} to {qs('BF3_OMe2', 1)} e. On the maps the BF₃ end of the complex turns red and the ether end blue, as the textbook's maps show. "
-           f"Forming the complex releases {r0(dE)} kJ/mol (electronic energy, gas phase).")
+           f"Forming the complex releases about {r0(dE)} kJ/mol (B3LYP/6-31+G* electronic energy at B3LYP/6-31G* geometries, gas phase, with no dispersion term or counterpoise correction; B3LYP alone tends to underbind such complexes).")
     views.append({"id": "lewis", "kind": "3d", "tab": "Section 2.11", "sub": "Lewis acids and bases", "mols": keys, "colors": col, "scale": sc,
                   "title": "A Lewis acid–base reaction", "text": txt,
                   "table": {"caption": "B3LYP/6-31+G* IAO charges at B3LYP/6-31G* geometries, gas phase; binding is the electronic energy difference, without zero-point or thermal corrections.",
@@ -150,8 +150,8 @@ if all(k in M for k, _, _ in HK):
     hw = min(hb("water_dimer", "O")); ha = min(hb("ammonia_dimer", "N"))
     rows = [[n, f"{B[k]:.1f} kJ/mol", f"{S[k]:.1f} kJ/mol", f"{D[k]:.1f} kJ/mol"] for k, n, _ in HK]
     txt = (f"Section 2.12, computed: three pairs of molecules on one color scale. In the water dimer, one water's O–H points at a lone pair on the other's oxygen: a hydrogen bond, H···O {hw:.0f} pm, blue hydrogen facing red oxygen. "
-           f"Pulling the pair apart takes {B['water_dimer']:.1f} kJ/mol (the benchmark value is {S['water_dimer']:.1f}). The ammonia dimer's N–H···N hydrogen bond (H···N {ha:.0f} pm) is weaker, {B['ammonia_dimer']:.1f} kJ/mol (benchmark {S['ammonia_dimer']:.1f}), because N is less electronegative than O and its N–H is less polar. "
-           f"Two methane molecules, with no dipole at all, still attract, but only by {B['methane_dimer']:.1f} kJ/mol (benchmark {S['methane_dimer']:.1f}), all of it from dispersion: without the dispersion term the two would slightly repel. "
+           f"The interaction energy is {B['water_dimer']:.1f} kJ/mol (the benchmark value is {S['water_dimer']:.1f} kJ/mol); with the molecules' zero-point vibrations, actually pulling the pair apart takes less, about 13 kJ/mol measured. The ammonia dimer's N–H···N hydrogen bond (H···N {ha:.0f} pm) is weaker, {B['ammonia_dimer']:.1f} kJ/mol (benchmark {S['ammonia_dimer']:.1f} kJ/mol), in part, in the usual explanation, because N is less electronegative than O and its N–H is less polar; this method overbinds the ammonia pair a little. "
+           f"Two methane molecules, with no dipole at all, still attract, but only by {B['methane_dimer']:.1f} kJ/mol (benchmark {S['methane_dimer']:.1f} kJ/mol; the pair here settled with one C–H pointing at the other molecule's face, not the benchmark's staggered face-to-face arrangement, so part of the gap is geometry), all of it from dispersion: without the dispersion term the two would slightly repel. "
            f"Even the water dimer's hydrogen bond is small next to a covalent bond (an O–H bond takes roughly 500 kJ/mol to break), but water's many hydrogen bonds together keep it liquid.")
     views.append({"id": "hbond", "kind": "3d", "tab": "Section 2.12", "sub": "noncovalent interactions", "mols": keys, "colors": col, "scale": sc,
                   "title": "Hydrogen bonds and dispersion", "text": txt,

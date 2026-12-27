@@ -46,7 +46,7 @@
    },
    "examples": {
     "sports": "H⁺ always goes from the stronger acid to the stronger base, like the ball going to whoever has the strongest grip.",
-    "music": "pKa is a log scale like decibels: each step of 1 is a factor of 10.",
+    "music": "pKa is a log scale, as decibels are: each step of 1 in pKa is a factor of 10 in K<sub>a</sub>.",
     "food": "Vinegar is acetic acid, pKa 4.76; baking soda's bicarbonate is a base strong enough to take its proton, which is why they fizz.",
     "gaming": "A trade only goes through if both players come out with something weaker to lose: stronger acid plus stronger base gives weaker products.",
     "health": "Stomach acid is HCl (pKa −7.0), which fully donates its proton to water.",
@@ -89,10 +89,10 @@
    "title": "Organic acids and organic bases",
    "text": {
     "book": "<p>Organic acids have a positively polarized hydrogen (blue on a charge map) and come in two main kinds: those with a hydrogen on an electronegative oxygen, such as methanol (p<i>K</i><sub>a</sub> 15.54) and acetic acid (4.76), and those with a hydrogen on a carbon next to a C=O bond, such as acetone (19.3). Methanol and acetic acid are acidic because their conjugate bases keep the negative charge on electronegative oxygen; acetate is further stabilized by resonance. Acetone is acidic because its conjugate base is stabilized by resonance, one of whose forms puts the negative charge on oxygen. Charge maps of methoxide, acetate and the acetone anion all show substantial negative charge on oxygen. <i>Carboxylic acids</i> (–CO<sub>2</sub>H), such as acetic, pyruvic and citric acids, are found in nearly all metabolic pathways; at the pH of about 7.3 inside cells, they exist mostly as their carboxylate anions, –CO<sub>2</sub><sup>−</sup>.</p><p>Organic bases have an atom with a lone pair that can bond to H<sup>+</sup> (reddish on a charge map). Nitrogen compounds such as methylamine are the most common, but oxygen compounds can act as bases toward strong enough acids; methanol and acetone are acids when they donate a proton and bases when their oxygen accepts one. Amino acids, both amines and carboxylic acids, undergo an internal acid–base reaction: alanine exists mainly as a doubly charged <i>zwitterion</i>.</p>",
-    "plain": "<p><b>Organic acids:</b> O–H (methanol 15.54, acetic acid 4.76) or C–H next to C=O (acetone 19.3). Their conjugate bases keep the charge on oxygen, and acetate and the enolate are resonance-stabilized.</p><p><b>Organic bases:</b> a lone pair, usually on N (amines). <b>Amino acids</b> are zwitterions.</p>"
+    "plain": "<p><b>Organic acids:</b> O–H (methanol 15.54, acetic acid 4.76) or C–H next to C=O (acetone 19.3). Their conjugate bases keep the charge on oxygen, and acetate and the enolate are resonance-stabilized.</p><p><b>Organic bases:</b> a lone pair, usually on N (amines). <b>Amino acids</b> exist mainly as zwitterions.</p>"
    },
    "examples": {
-    "sports": "Acetate spreads its charge over two oxygens like a team spreading the load: that's why acetic acid gives up its proton so readily.",
+    "sports": "Acetate spreads its charge over two oxygens like a team spreading the load: that's why acetic acid gives up its proton far more readily than methanol, though it is still a weak acid.",
     "music": "The acetate ion's two equal oxygens are like a duet singing one note together.",
     "food": "Citric acid gives lemons their sour taste; at the pH inside your cells it's a citrate anion.",
     "gaming": "Resonance is a damage-sharing buff: the negative charge is split across more atoms, so each takes less.",
@@ -107,7 +107,7 @@
     {
      "type": "figure",
      "view": "acids",
-     "caption": "Computed: methanol, acetic acid and acetone beside their conjugate bases, with how the negative charge is spread over the oxygens and carbon."
+     "caption": "Computed: the conjugate bases of methanol, acetic acid and acetone, with how the negative charge is spread over oxygen and carbon."
     }
    ],
    "check": {
@@ -181,7 +181,7 @@
    "title": "Noncovalent interactions between molecules",
    "text": {
     "book": "<p>Interactions <i>between</i> molecules, called <b>intermolecular forces</b>, <b>van der Waals forces</b> or <b>noncovalent interactions</b>, strongly affect properties, especially of large biomolecules. <i>Dipole–dipole forces</i> occur between polar molecules: attractive when unlike charges are together, repulsive when like charges are, with the attractive geometry lower in energy and so predominating. <b>Dispersion forces</b> occur between all neighboring molecules: at any instant one side of even a nonpolar molecule may have a slight excess of electrons, a temporary dipole that induces an opposite one in a neighbor, as in pentane. Individually fleeting, their combined effect can make a substance a liquid or solid.</p><p>The most important noncovalent interaction in biology is the <b>hydrogen bond</b>, an attraction between a hydrogen bonded to an electronegative O or N and an unshared electron pair on another O or N, in essence a very strong dipole–dipole interaction. Hydrogen bonds keep water liquid at ordinary temperatures, hold enzymes in the shapes they need, and pair the strands of DNA. <b>Hydrophilic</b> (\"water-loving\") substances such as table sugar have many –OH groups that hydrogen-bond and dissolve in water; <b>hydrophobic</b> (\"water-fearing\") ones such as vegetable oil don't.</p>",
-    "plain": "<p><b>Dipole–dipole:</b> polar molecules line up + to −. <b>Dispersion:</b> temporary dipoles, in all molecules. <b>Hydrogen bond:</b> O–H or N–H to a lone pair on O or N, the strongest.</p><p><b>Hydrophilic:</b> many OH groups, dissolves in water (sugar). <b>Hydrophobic:</b> no H-bonding groups (oil).</p>"
+    "plain": "<p><b>Dipole–dipole:</b> polar molecules line up + to −. <b>Dispersion:</b> temporary dipoles, in all molecules. <b>Hydrogen bond:</b> O–H or N–H to a lone pair on O or N: a very strong dipole–dipole interaction, the most important one in biology.</p><p><b>Hydrophilic:</b> many OH groups, dissolves in water (sugar). <b>Hydrophobic:</b> no H-bonding groups (oil).</p>"
    },
    "examples": {
     "sports": "Hydrogen bonds are like a team huddle: each player (water molecule) holds onto several others.",
@@ -189,7 +189,7 @@
     "food": "Sugar dissolves in tea because of hydrogen bonds; butter won't, because it can't form them.",
     "gaming": "Hydrogen bonds are a strong but breakable link, much weaker than a covalent bond.",
     "health": "Hydrogen bonds between bases hold the two strands of your DNA together.",
-    "racing": "Gasoline's molecules are held together only by dispersion forces, which is why it evaporates so easily."
+    "racing": "Gasoline's hydrocarbon molecules are held together mostly by dispersion forces, which is why it evaporates so easily."
    },
    "visual": [
     {
@@ -231,8 +231,8 @@
    "short": "Alkaloids",
    "title": "Chemistry Matters: alkaloids, from cocaine to dental anesthetics",
    "text": {
-    "book": "<p>Just as ammonia is a weak base, many nitrogen-containing organic compounds, the amines, are weak bases. Basic amines from natural sources were once called vegetable alkali and are now called <b>alkaloids</b>; more than 20,000 are known. About 50% of pharmaceuticals in use today derive from naturally occurring amines. Morphine, an analgesic, comes from the opium poppy; ephedrine, a bronchodilator, decongestant and appetite suppressant, from <i>Ephedra sinica</i>; cocaine, an anesthetic and stimulant, from the coca bush. (There really was a small amount of cocaine in the original Coca-Cola recipe, removed in 1906.)</p><p>Cocaine is too addictive for most medical use, but its anesthetic properties prompted a search for related nonaddictive compounds, the \"caine\" anesthetics. Procaine (Novocain), the first, was synthesized in 1898 and is still used as a topical anesthetic. Lidocaine (Xylocaine) followed in 1943 and mepivacaine (Carbocaine) in the early 1960s; more recently bupivacaine (Marcaine) and prilocaine (Citanest) have become popular. Both act quickly, but bupivacaine lasts 3 to 6 hours and prilocaine about 45 minutes. All resemble cocaine in part. Since less than 1% of living species have been characterized, many more alkaloids remain to be discovered.</p>",
-    "plain": "<p><b>Alkaloids:</b> basic amines from plants: morphine, ephedrine, cocaine. More than 20,000 known.</p><p><b>Caine anesthetics:</b> procaine (1898), lidocaine (1943), mepivacaine, bupivacaine (lasts 3–6 h), prilocaine (about 45 min), designed from cocaine's anesthetic action without the addiction.</p>"
+    "book": "<p>Just as ammonia is a weak base, many nitrogen-containing organic compounds, the amines, are weak bases. Basic amines from natural sources were once called vegetable alkali and are now called <b>alkaloids</b>; more than 20,000 are known. About 50% of pharmaceuticals in use today derive from naturally occurring amines. Morphine, an analgesic, comes from the opium poppy; ephedrine, a bronchodilator, decongestant and appetite suppressant, from <i>Ephedra sinica</i>; cocaine, an anesthetic and stimulant, from the coca bush. (There really was a small amount of cocaine in the original Coca-Cola recipe, removed in 1906.)</p><p>Cocaine is too addictive for most medical use, but its anesthetic properties prompted a search for related nonaddictive compounds, the \"caine\" anesthetics. Procaine (Novocain), the first, was synthesized in 1898 and is still used as a topical anesthetic. Lidocaine (Xylocaine) followed in 1943 and mepivacaine (Carbocaine) in the early 1960s; more recently bupivacaine (Marcaine) and prilocaine (Citanest) have become popular. Both act quickly, but bupivacaine lasts 3 to 6 hours and prilocaine about 45 minutes. All resemble cocaine in part. Since less than 1% of living species have been characterized, by an estimate of the U.S. National Academy of Sciences, many more alkaloids remain to be discovered.</p>",
+    "plain": "<p><b>Alkaloids:</b> basic amines from natural sources: morphine, ephedrine, cocaine. More than 20,000 known.</p><p><b>Caine anesthetics:</b> procaine (1898), lidocaine (1943), mepivacaine, bupivacaine (lasts 3–6 h), prilocaine (about 45 min), designed from cocaine's anesthetic action without the addiction.</p>"
    },
    "examples": {
     "sports": "Lidocaine is used in sports medicine to numb injuries for treatment.",

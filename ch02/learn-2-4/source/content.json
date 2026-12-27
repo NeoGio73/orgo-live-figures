@@ -42,7 +42,7 @@
    "title": "Resonance and the resonance hybrid",
    "text": {
     "book": "<p>Some substances can't be represented by a single line-bond structure. Drawing the acetate ion requires a double bond to one oxygen and a single bond to the other, but which? Experiments show the two oxygens are equivalent: both C–O bonds are 127 pm long, midway between a typical C–O single bond (135 pm) and a C=O double bond (120 pm), and a charge map shows both oxygens sharing the negative charge equally. Neither line-bond structure is correct by itself.</p><p>The two structures are <b>resonance forms</b>, related by a double-headed arrow. They differ only in where the π and nonbonding electrons are placed; the atoms occupy exactly the same positions. Acetate doesn't jump back and forth between them. It has a single, unchanging structure, a <b>resonance hybrid</b> of the two forms with characteristics of both. The difficulty is with drawing acetate on paper, not with acetate itself. Benzene is another example: its six C–C bonds are equivalent, and it is best represented as a hybrid of two resonance forms with alternating single and double bonds, its charge map perfectly symmetrical.</p>",
-    "plain": "<p><b>Resonance forms:</b> two or more drawings of one molecule that differ only in where π and lone-pair electrons are.</p><p><b>Resonance hybrid:</b> the real molecule, a blend. Acetate's C–O bonds are both 127 pm (between 120 and 135).</p><p>The molecule doesn't flip between forms; our drawings just can't show it in one picture.</p>"
+    "plain": "<p><b>Resonance forms:</b> two or more drawings of one molecule that differ only in where π and lone-pair electrons are.</p><p><b>Resonance hybrid:</b> the real molecule, a blend. Acetate's C–O bonds are both 127 pm (between 120 and 135 pm).</p><p>The molecule doesn't flip between forms; our drawings just can't show it in one picture.</p>"
    },
    "examples": {
     "sports": "A resonance hybrid is like a player who is both a forward and a defender: not switching roles, but always a bit of both.",
@@ -56,7 +56,7 @@
     {
      "type": "figure",
      "view": "resonance",
-     "caption": "Computed: acetate's two C–O bonds come out identical, with the negative charge shared by both oxygens."
+     "caption": "Computed: acetate's two C–O bonds come out equal to within 0.1 pm, with the negative charge shared by both oxygens."
     },
     {
      "type": "steps",
@@ -134,14 +134,14 @@
    "title": "Drawing resonance forms",
    "text": {
     "book": "<p>A common pattern makes resonance forms easy to generate: any three-atom grouping with a p orbital on each atom has two resonance forms. In X=Y–Z*, the atoms can be C, N, O, P, S or others, and the p orbital on Z can be empty, hold one electron or hold a lone pair. The two forms simply exchange the position of the multiple bond and the asterisk from one end of the grouping to the other.</p><p>Removing H<sup>+</sup> from 2,4-pentanedione gives an anion with a lone pair and a negative charge on the central carbon, which has a C=O bond on each side. Each O=C–C:<sup>−</sup> grouping gives a resonance form with the charge on an oxygen, so the anion has three resonance structures. The carbonate ion, CO<sub>3</sub><sup>2−</sup>, also has three: each singly bonded O<sup>−</sup> next to the C=O can trade places with it. And the pentadienyl radical, with an unpaired electron next to a C=C that is in turn next to another C=C, has three forms placing the electron on carbons 1, 3 and 5.</p>",
-    "plain": "<p><b>Pattern:</b> X=Y–Z with a p orbital on Z (empty, one electron or a lone pair) → move the double bond over: Z=Y–X.</p><p><b>2,4-Pentanedione anion:</b> 3 forms. <b>Carbonate:</b> 3 forms. <b>Pentadienyl radical:</b> 3 forms (electron on C1, C3, C5).</p>"
+    "plain": "<p><b>Pattern:</b> X=Y–Z with a p orbital on Z (empty, one electron or a lone pair) → move the double bond over: X=Y–Z* ↔ *X–Y=Z.</p><p><b>2,4-Pentanedione anion:</b> 3 forms. <b>Carbonate:</b> 3 forms. <b>Pentadienyl radical:</b> 3 forms (electron on C1, C3, C5).</p>"
    },
    "examples": {
     "sports": "Finding three-atom groups is like spotting a give-and-go: the same two-pass pattern shows up all over the field.",
     "music": "Like a repeating motif: once you hear the X=Y–Z pattern, you find it throughout the piece.",
-    "food": "Carbonate, with three equal resonance forms, is in baking soda's partner, the CO₂ that makes bread rise.",
+    "food": "Baking soda is sodium bicarbonate, HCO₃⁻, carbonate's cousin, whose charge is also spread by resonance; acid turns it into the CO₂ that makes pancakes and quick breads rise.",
     "gaming": "Learn one move (shift the double bond and the charge) and chain it for every combo.",
-    "health": "Bicarbonate and carbonate buffer your blood; their charge is spread over several oxygens.",
+    "health": "Bicarbonate, HCO₃⁻, buffers your blood; its charge is spread over two oxygens.",
     "racing": "Like a three-car rotation in a pit lane: the same swap repeated gives each car its turn up front."
    },
    "visual": [

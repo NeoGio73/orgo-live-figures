@@ -90,7 +90,7 @@
    "title": "Polar covalent bonds and dipole moments",
    "text": {
     "book": "<p>Molecules as a whole are often polar too. Molecular polarity results from the vector sum of all the individual bond polarities and lone-pair contributions. Strongly polar substances are often soluble in polar solvents like water; less polar ones are not. Net polarity is measured by the <b>dipole moment</b>, μ, the magnitude of the charge <i>Q</i> at either end of the molecular dipole times the distance <i>r</i> between them, μ = <i>Q</i> × <i>r</i>, in debyes (1 D = 3.336 × 10<sup>−30</sup> C·m). A positive and a negative charge (1.60 × 10<sup>−19</sup> C each) 100 pm apart give 4.80 D.</p><p>In Table 2.1 sodium chloride has the largest dipole moment, 9.00 D, because it is ionic. Even small molecules such as water (1.85 D), methanol (1.70 D) and ammonia (1.47 D) have substantial dipole moments, both because they contain strongly electronegative atoms and because they have lone pairs, which stick out into space away from the positive nuclei. Molecules such as carbon dioxide, methane, ethane and benzene have zero dipole moments: their symmetry makes the individual bond polarities and lone-pair contributions cancel exactly. In methylamine (1.31 D), the dipole points from the CH<sub>3</sub> group toward nitrogen's lone pair.</p>",
-    "plain": "<p><b>Dipole moment</b> μ = Q × r, in debyes (D). It's the whole molecule's polarity: the sum of bond polarities and lone pairs.</p><p><b>Big:</b> NaCl 9.00 D (ionic); water 1.85, methanol 1.70, ammonia 1.47 (O, N and lone pairs).</p><p><b>Zero:</b> CO₂, CH₄, ethane, benzene: symmetry cancels.</p>"
+    "plain": "<p><b>Dipole moment</b> μ = Q × r, in debyes (D). It's the whole molecule's polarity: the sum of bond polarities and lone pairs.</p><p><b>Big:</b> NaCl 9.00 D (ionic); water 1.85 D, methanol 1.70 D, ammonia 1.47 D (O, N and lone pairs).</p><p><b>Zero:</b> CO₂, CH₄, ethane, benzene: symmetry cancels.</p>"
    },
    "examples": {
     "sports": "A dipole is like a tug in two directions on a rope: equal pulls in opposite directions (CO₂) cancel out.",
@@ -237,7 +237,7 @@
    "part": "p1"
   },
   {
-   "q": "μ = Q × r gives 4.80 D for one electron charge separated by:",
+   "q": "μ = Q × r gives 4.80 D for charges of +1 and −1 (1.60 × 10⁻¹⁹ C each) separated by:",
    "options": [
     "100 pm",
     "1 pm",
@@ -356,7 +356,7 @@
   },
   {
    "who": "T",
-   "text": "Not exactly. It's bookkeeping. In DMSO the oxygen really is electron-rich and the sulfur electron-poor, so the formal charges point the right way, but the actual partial charges are smaller than ±1. The live figure computes them."
+   "text": "Not exactly. It's bookkeeping. In DMSO the oxygen really is electron-rich and the sulfur electron-poor, so the formal charges point the right way. Formal charges are bookkeeping, not measured charges: the live figure computes about +1.07 on sulfur and −0.91 on oxygen."
   },
   {
    "who": "S",

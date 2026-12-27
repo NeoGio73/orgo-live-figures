@@ -3,7 +3,7 @@
 Writes learn-2-1 (2.1-2.3), learn-2-4 (2.4-2.6) and learn-2-7 (2.7-2.12 and Chemistry Matters) structures.json.
 Lone pairs aren't drawn (the drawing program draws bonds, not electron dots); the captions count them.
 Alkaloids: cocaine from ChEMBL (CHEMBL370805); (1R,2S)-ephedrine and morphine checked against their InChIKeys
-(BQJCRHHNABKAKU-KBQPJGBKSA-N, KWGRBVOPPLSCSI-WPRPVWTQSA-N). The caine anesthetics are drawn without stereochemistry, as the textbook draws them.
+(KWGRBVOPPLSCSI-WPRPVWTQSA-N for ephedrine, BQJCRHHNABKAKU-KBQPJGBKSA-N for morphine). The caine anesthetics are drawn without stereochemistry, as the textbook draws them.
 Electronegativities, dipole moments and pKa values are the textbook's (Section 2.1, Tables 2.1 and 2.3).
 Run: python3 learn_structures.py
 """
@@ -15,9 +15,9 @@ from rdkit import Chem
 from rdkit.Chem import rdMolDescriptors
 
 _c = {}
-def M(smi, name, hl=None):
-    k = (smi, name, tuple(hl or ()))
-    if k not in _c: _c[k] = entry(smi, name, hl=hl)
+def M(smi, name, hl=None, like=None):   # like: a resonance partner whose layout to share, so only the bonds and charges move
+    k = (smi, name, tuple(hl or ()), like)
+    if k not in _c: _c[k] = entry(smi, name, hl=hl, layout_from=like)
     return _c[k]
 R = "↔"
 
@@ -37,7 +37,7 @@ P1["steps"]["polar"] = {"title": "Polar covalent bonds and dipole moments (Secti
     {"d": [M("C[Li]", "methyllithium")], "t": "<b>C–Li.</b> Lithium is less electronegative than carbon: carbon is δ− and lithium δ+. Metals donate electrons inductively; O, N and halogens withdraw them (the <b>inductive effect</b>)."},
     {"d": ["μ = Q × r = (1.60 × 10⁻¹⁹ C)(100 × 10⁻¹² m) × (1 D / 3.336 × 10⁻³⁰ C·m) = 4.80 D"], "t": "<b>Dipole moment.</b> One electron charge separated by 100 pm gives 4.80 D."},
     {"d": [M("O", "water, μ = 1.85 D"), M("CO", "methanol, 1.70 D"), M("N", "ammonia, 1.47 D")], "t": "<b>Lone pairs</b> stick out away from the nuclei and add a lot to the dipole moment."},
-    {"d": [M("O=C=O", "CO₂, μ = 0"), M("C", "methane, 0")], "t": "<b>Symmetry cancels.</b> CO₂, methane, ethane and benzene have polar or slightly polar bonds, but their contributions cancel: μ = 0."},
+    {"d": [M("O=C=O", "CO₂, μ = 0 D"), M("C", "methane, μ = 0 D")], "t": "<b>Symmetry cancels.</b> CO₂, methane, ethane and benzene have polar or slightly polar bonds, but their contributions cancel: μ = 0."},
     {"d": [M("CN", "methylamine, μ = 1.31 D")], "t": "<b>Worked example.</b> Methylamine has an electronegative N with a lone pair, so its dipole points from the CH₃ group toward the lone pair."}]}
 P1["steps"]["formal"] = {"title": "Formal charges (Section 2.3)", "note": "Formal charge = (valence electrons of the free atom) − (½ bonding electrons + nonbonding electrons).", "steps": [
     {"d": [M("C", "methane")], "t": "<b>Methane.</b> Carbon owns 8/2 = 4 electrons, the same as a free carbon atom: formal charge 0."},
@@ -64,14 +64,14 @@ P1["bank"]["polar"] = [
 # ================================================================ page 2: 2.4-2.6
 P2 = {"steps": {}, "bank": {}}
 P2["steps"]["resonance"] = {"title": "Resonance forms (Sections 2.4 and 2.5)", "note": "Only π and nonbonding electrons move; atoms stay put.", "steps": [
-    {"d": [M("CC(=O)[O-]", "acetate"), R, M("CC([O-])=O", "acetate")], "t": "<b>Acetate.</b> Which oxygen gets the double bond? Neither: both C–O bonds are 127 pm, between a C–O single bond (135 pm) and a C=O double bond (120 pm). The real ion is a <b>resonance hybrid</b>."},
-    {"d": [M("c1ccccc1", "benzene")], "t": "<b>Benzene.</b> Two resonance forms with alternating single and double bonds; all six C–C bonds are really the same."},
+    {"d": [M("CC(=O)[O-]", "acetate", like="CC(=O)[O-]"), R, M("CC([O-])=O", "acetate", like="CC(=O)[O-]")], "t": "<b>Acetate.</b> Which oxygen gets the double bond? Neither: both C–O bonds are 127 pm, between a C–O single bond (135 pm) and a C=O double bond (120 pm). The real ion is a <b>resonance hybrid</b>."},
+    {"d": [M("C1=CC=CC=C1", "benzene", like="C1=CC=CC=C1"), R, M("C1=CC=CC=C1", "benzene", like="C1=CC=CC=C1|1")], "t": "<b>Benzene.</b> Two resonance forms with alternating single and double bonds; all six C–C bonds are really the same."},
     {"d": ["Rule 1: resonance forms are imaginary; the hybrid is real.", "Rule 2: they differ only in where π and nonbonding electrons are.", "Rule 3: they don't have to be equivalent.", "Rule 4: normal valence rules still hold.", "Rule 5: the hybrid is more stable than any one form."], "t": "<b>The five rules.</b> A curved arrow shows electrons moving, never atoms."},
     {"d": [M("[CH2-]C(C)=O", "acetone anion"), R, M("C=C(C)[O-]", "acetone anion")], "t": "<b>Rule 3.</b> The two forms of the acetone anion aren't equivalent; the hybrid looks more like the one with the charge on oxygen."},
-    {"d": ["Not valid: a lone pair from O⁻ pushed into the C=O while the π electrons stay put would leave carbon with five bonds and ten valence electrons."], "t": "<b>Rule 4.</b> Moving a lone pair into acetate's C=O without moving the π electrons would give carbon five bonds: not a valid resonance form."}]}
+    {"d": ["Not valid: a lone pair from O⁻ pushed into the C–O single bond (making a second C=O) while the other C=O's π electrons stay put would leave carbon with five bonds and ten valence electrons."], "t": "<b>Rule 4.</b> Moving a lone pair into acetate's C–O single bond without moving the other C=O's π electrons would give carbon five bonds: not a valid resonance form."}]}
 P2["steps"]["drawing"] = {"title": "Drawing resonance forms (Section 2.6)", "note": "Look for three-atom groups: a multiple bond next to an atom with a p orbital (empty, one electron or a lone pair).", "steps": [
     {"d": [M("CC(=O)[CH-]C(C)=O", "2,4-pentanedione anion"), R, M("CC([O-])=CC(C)=O", ""), R, M("CC(=O)C=C(C)[O-]", "")], "t": "<b>2,4-Pentanedione anion.</b> A C=O on each side of the carbanion: three resonance forms."},
-    {"d": [M("[O-]C(=O)[O-]", "carbonate"), R, M("O=C([O-])[O-]", ""), R, M("[O-]C([O-])=O", "")], "t": "<b>Worked example: carbonate.</b> Each O⁻ next to the C=O gives a three-atom group; swapping the double bond and a lone pair gives three forms."},
+    {"d": [M("[O-]C(=O)[O-]", "carbonate", like="[O-]C(=O)[O-]"), R, M("O=C([O-])[O-]", "", like="[O-]C(=O)[O-]"), R, M("[O-]C([O-])=O", "", like="[O-]C(=O)[O-]")], "t": "<b>Worked example: carbonate.</b> Each O⁻ next to the C=O gives a three-atom group; swapping the double bond and a lone pair gives three forms."},
     {"d": [M("C=CC=C[CH2]", "pentadienyl radical"), R, M("C=C[CH]C=C", ""), R, M("[CH2]C=CC=C", "")], "t": "<b>Worked example: the pentadienyl radical.</b> The unpaired electron moves to carbons 1, 3 and 5."}]}
 P2["bank"]["resonance"] = [
     ["Acetate's two C–O bonds are:", ["both 127 pm", "120 and 135 pm", "both 120 pm", "both 135 pm"], 0, "Section 2.4."],
@@ -99,7 +99,7 @@ P3["steps"]["bronsted"] = {"title": "Brønsted–Lowry acids and bases (Sections
     {"d": [M("O", "H₂O, acid"), "+", M("N", "NH₃, base"), "⇌", M("[OH-]", "HO⁻"), "+", M("[NH4+]", "NH₄⁺")], "t": "<b>Water as an acid.</b> With ammonia, water donates H⁺. Water can act either way."},
     {"d": [M("CC(=O)O", "acetic acid, pKa 4.76"), "+", M("[OH-]", "HO⁻"), "→", M("CC(=O)[O-]", "acetate"), "+", M("O", "H₂O, pKa 15.74")], "t": "<b>Predicting a reaction.</b> Acetic acid (4.76) is stronger than water (15.74), so hydroxide pulls H⁺ from acetic acid: the reaction goes to the right."},
     {"d": [M("C#C", "acetylene, pKa 25"), "+", M("[OH-]", "HO⁻"), "⇸", M("C#[C-]", "acetylide"), "+", M("O", "H₂O")], "t": "<b>Worked example.</b> Water (15.74) is a stronger acid than acetylene (25), so the acetylide ion is a stronger base than hydroxide: this reaction doesn't go to a significant extent."},
-    {"d": ["Ka = 10^(−pKa) = 10^(−4.76) = 1.74 × 10⁻⁵"], "t": "<b>Worked example.</b> Acetic acid's Ka from its pKa."}]}
+    {"d": ["Kₐ = 10⁻ᵖᴷᵃ = 10⁻⁴·⁷⁶ = 1.74 × 10⁻⁵"], "t": "<b>Worked example.</b> Acetic acid's Ka from its pKa."}]}
 P3["steps"]["organic"] = {"title": "Organic acids and bases, and Lewis acids and bases (Sections 2.10 and 2.11)", "note": "pKa values from Section 2.10.", "steps": [
     {"d": [M("CO", "methanol, pKa 15.54"), M("CC(=O)O", "acetic acid, 4.76"), M("CC(C)=O", "acetone, 19.3")], "t": "<b>Organic acids.</b> O–H acids (methanol, acetic acid) and C–H acids next to a C=O (acetone)."},
     {"d": [M("C[O-]", "methoxide"), M("CC(=O)[O-]", "acetate"), M("C=C(C)[O-]", "acetone enolate")], "t": "<b>Their conjugate bases.</b> Each keeps its negative charge on electronegative oxygen; acetate and the enolate are also resonance-stabilized."},
@@ -123,7 +123,7 @@ P3["bank"]["acidbase"] = [
     ["The pKa of water used in Table 2.3 is:", ["15.74", "14.00", "7.00", "16.00"], 0, "Section 2.8."],
     ["A strong acid has a:", ["weak conjugate base", "strong conjugate base", "high pKa", "large Kb"], 0, "Section 2.8."],
     ["Does hydroxide remove H⁺ from acetic acid?", ["yes, acetic acid (4.76) is the stronger acid", "no, water is the stronger acid", "only partly", "only with heat"], 0, "Section 2.9."],
-    ["Acetic acid's Ka is:", ["1.74 × 10⁻⁵", "4.76", "10⁻⁴⁷⁶", "1.74 × 10⁵"], 0, "Worked example."],
+    ["Acetic acid's Ka is:", ["1.74 × 10⁻⁵", "4.76", "1.74 × 10⁻⁴", "1.74 × 10⁵"], 0, "Worked example: K<sub>a</sub> = 10<sup>−pK<sub>a</sub></sup> = 10<sup>−4.76</sup> = 1.74 × 10⁻⁵."],
     ["At pH 7.3 in cells, carboxylic acids exist mostly as:", ["carboxylate anions", "neutral acids", "cations", "zwitterions"], 0, "Section 2.10."],
     ["Amino acids exist mostly as:", ["zwitterions", "neutral molecules", "anions only", "cations only"], 0, "Section 2.10."],
     ["A Lewis acid:", ["accepts an electron pair", "donates an electron pair", "donates H⁺ only", "has a lone pair"], 0, "Section 2.11."],
