@@ -39,10 +39,10 @@ if all(k in M for k, _ in G1):
     het = {"chloromethane": ("Cl", 1), "methanol": ("O", 1), "dimethylether": ("O", 1), "methylamine": ("N", 1), "acetonitrile": ("N", 2), "methanethiol": ("S", 1), "dimethylsulfide": ("S", 1), "dimethyldisulfide": ("S", 1)}
     rows = [[n.split(": ")[1], n.split(": ")[0], f"{el} {qs(k, i)}", kj(M[k]["esp_min_au"] * HART)] for k, n in G1 if k in het for el, i in [het[k]]]
     mins = {k: M[k]["esp_min_au"] * HART for k in keys}
-    txt = (f"Table 3.1, computed: charge maps of one example of each family with a carbon–carbon multiple bond or a carbon singly bonded to an electronegative atom, on one color scale. "
+    txt = (f"Table 3.1, computed: charge maps of one example of most families with a carbon–carbon multiple bond or a carbon bonded to an electronegative atom (the alkyl phosphates are left out; the nitrile is added), on one color scale. "
            f"The hydrocarbons are nearly neutral, but their π electrons show: ethylene's and benzene's faces are mildly red, electron-rich ({kj(mins['ethylene'])} and {kj(mins['benzene'])} at their most negative). "
-           f"Every molecule with a halogen, O, N or S puts the δ− on that atom, red on the map, and leaves the carbon side blue: oxygen {qs('methanol', 1)} e in methanol, nitrogen {qs('methylamine', 1)} e in methylamine, chlorine {qs('chloromethane', 1)} e in chloromethane. "
-           f"The nitrile nitrogen and the amine and alcohol lone pairs are the most strongly red sites ({kj(mins['acetonitrile'])}, {kj(mins['methylamine'])}, {kj(mins['methanol'])}); sulfur, barely more electronegative than carbon, is much less polar ({qs('methanethiol', 1)} e in methanethiol).")
+           f"Every molecule with a halogen, O or N puts the δ− on that atom, red on the map, and leaves the carbon side blue (sulfur is the exception: see below): oxygen {qs('methanol', 1)} e in methanol, nitrogen {qs('methylamine', 1)} e in methylamine, chlorine {qs('chloromethane', 1)} e in chloromethane. "
+           f"The nitrile nitrogen and the amine and alcohol lone pairs are the most negative sites, past the red end of the scale ({kj(mins['acetonitrile'])}, {kj(mins['methylamine'])}, {kj(mins['methanol'])}); sulfur, barely more electronegative than carbon, is much less polar ({qs('methanethiol', 1)} e in methanethiol).")
     views.append({"id": "groups", "kind": "3d", "tab": "Table 3.1", "sub": "multiple bonds, C–X", "mols": keys, "colors": col, "scale": sc, "title": "Functional groups: multiple bonds and C–X single bonds", "text": txt,
                   "table": {"caption": "B3LYP/6-31+G* IAO charges and the most negative electrostatic potential on the 0.002 e/bohr<sup>3</sup> surface, at B3LYP/6-31G* geometries, gas phase.",
                             "head": ["Molecule", "Family", "Heteroatom charge (e)", "Most negative surface potential"], "rows": rows}})
@@ -58,8 +58,8 @@ if all(k in M for k, _ in G2):
     hi = max(keys, key=lambda k: qc[k]); lo = min(keys, key=lambda k: qc[k])
     nm = dict((k, n.split(": ")[1]) for k, n in G2)
     txt = (f"Table 3.1, computed: the carbonyl families on one color scale. In every one the C=O is polarized the same way: carbonyl carbon δ+ (from {sgn(min(qc.values()))} to {sgn(max(qc.values()))} e) and oxygen δ− ({sgn(min(qo.values()))} to {sgn(max(qo.values()))} e), the oxygen red on the map. "
-           f"What's attached tunes it: the carbonyl carbon is most positive in {nm[hi]} ({sgn(qc[hi])} e) and least in {nm[lo]} ({sgn(qc[lo])} e). "
-           f"The amide's oxygen is the most negative ({qs('acetamide', CO['acetamide'][1])} e) and the acid chloride's the least ({qs('acetylchloride', CO['acetylchloride'][1])} e), a first glimpse of why these families react so differently (Chapter 21).")
+           f"What's attached tunes it: the carbonyl carbon is most positive in {nm[hi]} ({sgn(qc[hi])} e) and least in " + " and ".join(nm[k] for k in qc if round(qc[k], 2) == round(qc[lo], 2)) + f" ({sgn(qc[lo])} e). "
+           f"The amide's oxygen is the most negative ({qs('acetamide', CO['acetamide'][1])} e) and the acid chloride's the least ({qs('acetylchloride', CO['acetylchloride'][1])} e), following how strongly each attached atom donates electrons to the C=O. The carbonyl-carbon charges don't follow the reactivity order of Chapter 21 (the acid chloride's carbon is less positive than the amide's), so charge alone doesn't explain it.")
     views.append({"id": "carbonyl", "kind": "3d", "tab": "Table 3.1", "sub": "carbonyl groups", "mols": keys, "colors": col, "scale": sc, "title": "Functional groups: carbonyl families", "text": txt,
                   "table": {"caption": "B3LYP/6-31+G* IAO charges at B3LYP/6-31G* geometries, gas phase; C=O bond length from the same geometry.",
                             "head": ["Molecule", "Family", "Carbonyl C (e)", "Carbonyl O (e)", "C=O length"], "rows": rows}})
@@ -72,7 +72,7 @@ if all(k in M for k, _, _ in BR):
     A = {k: area(k) for k in keys}
     rows = [[n, f"{A[k]:.0f} Å²", f"{bp} °C"] for k, n, bp in BR]
     ok5 = A["pentane"] > A["isopentane"] > A["neopentane"]; ok8 = A["octane"] > A["isooctane"]
-    txt = (f"Section 3.5, computed: the three C₅H₁₂ isomers and two C₈H₁₈ isomers, each in its lowest-energy conformation, with the area of its molecular surface (where the electron density falls to 0.002 e/bohr<sup>3</sup>). "
+    txt = (f"Section 3.5, computed: the three C₅H₁₂ isomers and two C₈H₁₈ isomers, each in its lowest-energy conformer found (the lowest by MMFF of 12 starting shapes, then optimized), with the area of its molecular surface (where the electron density falls to 0.002 e/bohr<sup>3</sup>). "
            f"Same formula, different shapes: pentane {A['pentane']:.0f} Å², 2-methylbutane {A['isopentane']:.0f} Å², 2,2-dimethylpropane {A['neopentane']:.0f} Å²{', shrinking with each branch' if ok5 else ''}, "
            f"and octane {A['octane']:.0f} Å² against isooctane's {A['isooctane']:.0f} Å². "
            f"Less surface means less contact between neighboring molecules and weaker dispersion forces, and the boiling points fall in the same order: 36.1, 27.85 and 9.5 °C; 125.7 and 99.3 °C. "
@@ -104,13 +104,13 @@ if "ethane" in SC and "propane" in SC and len(SC["ethane"]["points"]) == 7 and l
                  notes=[[120, B[("propane", "MP2")], "eclipsed", "middle"], [180, 0, "staggered", "middle"]])
     hh = B[("ethane", "MP2")] / 3; hm = B[("propane", "MP2")] - 2 * hh
     txt = (f"Sections 3.6 and 3.7, computed: the energy of ethane and propane as one methyl group turns through a full circle, each point a separately optimized structure. "
-           f"Ethane's barrier comes out {B[('ethane', 'MP2')]:.1f} kJ/mol (MP2; B3LYP-D3 gives {B[('ethane', 'B3LYP-D3')]:.1f}) against the measured 12; propane's {B[('propane', 'MP2')]:.1f} kJ/mol ({B[('propane', 'B3LYP-D3')]:.1f}) against 14. "
+           f"Ethane's barrier comes out {B[('ethane', 'MP2')]:.1f} kJ/mol (MP2; B3LYP-D3 gives {B[('ethane', 'B3LYP-D3')]:.1f}) against the measured 12 kJ/mol; propane's {B[('propane', 'MP2')]:.1f} kJ/mol ({B[('propane', 'B3LYP-D3')]:.1f}) against the textbook's 14 kJ/mol. "
            f"Three energy maxima per turn, at the eclipsed conformations, and three minima, at the staggered ones. "
            f"Doing the textbook's bookkeeping on the computed barriers: each H⟷H eclipsing interaction costs {hh:.1f} kJ/mol (textbook 4.0) and H⟷CH₃ {hm:.1f} kJ/mol (6.0).")
     views.append({"id": "torsion", "kind": "plot", "tab": "Sections 3.6–3.7", "sub": "ethane and propane", "title": "Rotation barriers of ethane and propane", "text": txt,
                   "variants": [{"label": "Energy curves", "svg": svg}],
-                  "table": {"caption": "Each point: the structure optimized at B3LYP-D3(BJ)/6-31G* with the dihedral angle held fixed, then single-point energies at MP2/cc-pVTZ (frozen core, density fitting) and B3LYP-D3(BJ)/def2-TZVP. Computed every 10°; the rest of the circle follows by symmetry. Measured: Sections 3.6 and 3.7.",
-                            "head": ["Molecule", "Barrier, MP2", "Barrier, B3LYP-D3", "Measured"],
+                  "table": {"caption": "Each point: the structure optimized at B3LYP-D3(BJ)/6-31G* with the dihedral angle held fixed, then single-point energies at MP2/cc-pVTZ (frozen core, density fitting) and B3LYP-D3(BJ)/def2-TZVP. Computed every 10°; the rest of the circle follows by symmetry. Textbook: Sections 3.6 and 3.7. Electronic energies only (no zero-point or thermal corrections).",
+                            "head": ["Molecule", "Barrier, MP2", "Barrier, B3LYP-D3", "Textbook"],
                             "rows": [["ethane", f"{B[('ethane', 'MP2')]:.1f} kJ/mol", f"{B[('ethane', 'B3LYP-D3')]:.1f} kJ/mol", "12 kJ/mol"], ["propane", f"{B[('propane', 'MP2')]:.1f} kJ/mol", f"{B[('propane', 'B3LYP-D3')]:.1f} kJ/mol", "14 kJ/mol"]]}})
 
 if "butane" in SC and len(SC["butane"]["points"]) == 13:
@@ -129,14 +129,14 @@ if "butane" in SC and len(SC["butane"]["points"]) == 13:
     hh = None
     if "ethane" in SC:
         a, e = rel("ethane", "e_mp2_tz"); hh = e[0] / 3
-    rows = [["anti (180°)", "0", "0", "0"], [f"gauche (near 60°, minimum at {gang:g}°)", f"{gauche:.1f}", f"{min(b[60.0], b[75.0], b[45.0]):.1f}", "3.8"],
-            ["eclipsed, CH₃⟷H (120°)", f"{m[120.0]:.1f}", f"{b[120.0]:.1f}", "16"], ["eclipsed, CH₃⟷CH₃ (0°, syn)", f"{syn:.1f}", f"{b[0.0]:.1f}", "19"]]
+    rows = [["anti (180°)", "0 kJ/mol", "0 kJ/mol", "0 kJ/mol"], [f"gauche (lowest grid point, {gang:g}°)", f"{gauche:.1f} kJ/mol", f"{min(b[60.0], b[75.0], b[45.0]):.1f} kJ/mol", "3.8 kJ/mol"],
+            ["eclipsed, CH₃⟷H (120°)", f"{m[120.0]:.1f} kJ/mol", f"{b[120.0]:.1f} kJ/mol", "16 kJ/mol"], ["eclipsed, CH₃⟷CH₃ (0°, syn)", f"{syn:.1f} kJ/mol", f"{b[0.0]:.1f} kJ/mol", "19 kJ/mol"]]
     cang = {k: angle(M[k], 0, 1, 2) for k in ("butane_anti", "butane_syn")} if all(k in M for k in ("butane_anti", "butane_syn")) else None
     txt = (f"Section 3.7, computed: butane's energy as the C2–C3 bond turns, each point a separately optimized structure, with the textbook's values joined by the dotted grey line. "
-           f"The shape is the textbook's: anti (180°) lowest, gauche a second minimum near 60°, and two kinds of maxima. Gauche lies {gauche:.1f} kJ/mol above anti (MP2; textbook 3.8), the eclipsed conformation at 120° {m[120.0]:.1f} kJ/mol (16), and syn, methyls eclipsed at 0°, {syn:.1f} kJ/mol (the textbook's estimate: 19). "
-           f"The numbers differ most where the methyl groups crowd each other: the computed gauche penalty is smaller and the syn barrier larger"
+           f"The shape is the textbook's: anti (180°) lowest, gauche a second minimum near 60°, and two kinds of maxima. The lowest computed gauche point, at 60° on this 15° grid, lies {gauche:.1f} kJ/mol above anti (MP2; textbook 3.8 kJ/mol), the eclipsed conformation at 120° {m[120.0]:.1f} kJ/mol (textbook 16 kJ/mol), and syn, methyls eclipsed at 0°, {syn:.1f} kJ/mol (the textbook's estimate: 19 kJ/mol). "
+           f"In relative terms the numbers differ most where the methyl groups crowd each other: the computed gauche penalty is about a third smaller and the syn barrier about a quarter larger"
            + (f", so with ethane's computed H⟷H cost of {hh:.1f} kJ/mol the CH₃⟷CH₃ eclipsing interaction comes out {syn - 2 * hh:.1f} kJ/mol against the textbook's 11. " if hh else ". ")
-           + "Interaction costs like those in Table 3.5 are averages for bookkeeping; a real molecule also eases crowding by bending"
+           + "Interaction costs like those in Table 3.5 are averages for bookkeeping, and the full calculation needn't add up to them; the molecule also eases some of the crowding by bending"
            + (f", opening its C–C–C angles from {cang['butane_anti']:.0f}° in anti to {cang['butane_syn']:.0f}° in syn." if cang else "."))
     views.append({"id": "butane", "kind": "plot", "tab": "Section 3.7", "sub": "butane", "title": "Butane: anti, gauche and eclipsed", "text": txt,
                   "variants": [{"label": "Energy curve", "svg": svg}],

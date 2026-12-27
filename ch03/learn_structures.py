@@ -20,11 +20,11 @@ def M(smi, name, hl=None):
 
 # ================================================================ page 1: 3.1
 P1 = {"steps": {}, "names": {}, "bank": {}}
-P1["steps"]["groups"] = {"title": "Functional groups (Section 3.1, Table 3.1)", "note": "A functional group reacts the same way in every molecule that has it.", "steps": [
+P1["steps"]["groups"] = {"title": "Functional groups (Section 3.1, Table 3.1)", "note": "A functional group reacts in nearly the same way in every molecule that has it.", "steps": [
     {"d": [M("C=C", "ethylene"), M("CC(C)C1CC=C(C)CC1", "menthene")], "t": "<b>Same group, same chemistry.</b> Ethylene (a plant hormone) and menthene (from peppermint oil) both have a C=C, and both add Br₂ the same way: one Br to each double-bond carbon."},
     {"d": [M("C=C", "alkene, -ene"), M("C#C", "alkyne, -yne"), M("c1ccccc1", "arene")], "t": "<b>Carbon–carbon multiple bonds.</b> Alkenes (C=C), alkynes (C≡C) and arenes (alternating double and single bonds in a six-membered ring)."},
     {"d": [M("CCl", "alkyl halide"), M("CO", "alcohol, -ol"), M("COC", "ether"), M("CN", "amine, -amine"), M("CS", "thiol, -thiol"), M("CSC", "sulfide"), M("CSSC", "disulfide")], "t": "<b>Carbon singly bonded to an electronegative atom.</b> The bond is polar: carbon δ+, the halogen, O, N or S δ−."},
-    {"d": [M("COP(=O)([O-])[O-]", "monophosphate"), M("CC#N", "nitrile, -nitrile"), M("C[S+](C)[O-]", "sulfoxide")], "t": "<b>More groups from Table 3.1:</b> organophosphates, nitriles and sulfoxides."},
+    {"d": [M("COP(=O)([O-])[O-]", "monophosphate"), M("CC#N", "nitrile, -nitrile"), M("C[S+](C)[O-]", "sulfoxide"), M("CC=NC", "imine")], "t": "<b>More groups from Table 3.1:</b> organophosphates, nitriles, sulfoxides and imines."},
     {"d": [M("CC=O", "aldehyde, -al"), M("CC(C)=O", "ketone, -one"), M("CC(=O)O", "carboxylic acid"), M("COC(C)=O", "ester, -oate")], "t": "<b>Carbonyl groups, C=O.</b> Aldehydes have an H on the C=O; ketones two carbons; carboxylic acids an –OH; esters an ether-like oxygen."},
     {"d": [M("CSC(C)=O", "thioester"), M("CC(N)=O", "amide"), M("CC(Cl)=O", "acid chloride"), M("CC(=O)OC(C)=O", "acid anhydride")], "t": "<b>More carbonyl groups:</b> thioesters (sulfide-like S), amides (amine-like N), acid chlorides (Cl), anhydrides. In all of them the carbonyl carbon is δ+ and the oxygen δ−."}]}
 FG = [("C=CCC", "alkene"), ("CC#CC", "alkyne"), ("Cc1ccccc1", "arene"), ("CCBr", "alkyl halide"), ("CCCO", "alcohol"), ("CCOCC", "ether"), ("CCCN", "amine"),
@@ -112,7 +112,7 @@ P3["bars"]["octane"] = {"title": "Octane numbers (Chemistry Matters)", "unit": "
 P3["bank"]["conf"] = [
     ["Rotation around a C–C single bond is possible because σ bonds are:", ["cylindrically symmetrical", "weak", "ionic", "π bonds"], 0, "Section 3.6."],
     ["A Newman projection views the C–C bond:", ["end-on", "from the side", "from above", "at 45°"], 0, "Section 3.6."],
-    ["Ethane's barrier to rotation is:", ["12 kJ/mol", "4 kJ/mol", "19 kJ/mol", "0"], 0, "Section 3.6."],
+    ["Ethane's barrier to rotation is:", ["12 kJ/mol", "4 kJ/mol", "19 kJ/mol", "0 kJ/mol"], 0, "Section 3.6."],
     ["At any instant, about what fraction of ethane is near-staggered?", ["99%", "50%", "1%", "75%"], 0, "Section 3.6."],
     ["The extra energy of eclipsed ethane is called:", ["torsional strain", "steric strain", "angle strain", "ring strain"], 0, "Section 3.6."],
     ["Propane's barrier is:", ["14 kJ/mol", "12 kJ/mol", "16 kJ/mol", "19 kJ/mol"], 0, "Section 3.7."],
@@ -121,7 +121,7 @@ P3["bank"]["conf"] = [
     ["Gauche butane is higher than anti by:", ["3.8 kJ/mol", "16 kJ/mol", "19 kJ/mol", "0"], 0, "Steric strain."],
     ["Steric strain comes from:", ["atoms forced closer than their radii allow", "bond-angle distortion", "eclipsed bonding orbitals", "charge"], 0, "Section 3.7."],
     ["The CH₃⟷CH₃ eclipsing cost is:", ["11 kJ/mol", "6.0 kJ/mol", "3.8 kJ/mol", "19 kJ/mol"], 0, "Table 3.5."],
-    ["Can conformers usually be isolated?", ["no, they interconvert too rapidly", "yes, easily", "only gauche", "only at high temperature"], 0, "Section 3.6."],
+    ["Can conformers often be isolated?", ["no, they often interconvert too rapidly", "yes, easily", "only gauche", "only at high temperature"], 0, "Section 3.6."],
     ["The octane number of heptane is:", ["0", "100", "50", "125"], 0, "Chemistry Matters."],
     ["Reforming converts C₆–C₈ alkanes into:", ["aromatics like benzene and toluene", "methane", "kerosene", "asphalt"], 0, "Chemistry Matters."]]
 

@@ -42,7 +42,7 @@
    "title": "Functional groups: why families behave alike",
    "text": {
     "book": "<p>More than 195 million organic compounds are known, each with its own physical properties and chemical reactivity. Experience shows they fall into a few dozen families whose chemistry is reasonably predictable, classified by structural features called <i>functional groups</i>. A <b>functional group</b> is a group of atoms within a molecule that has a characteristic chemical behavior, nearly the same in every molecule it's part of.</p><p>Compare ethylene, a plant hormone that causes fruit to ripen, with menthene, a much more complicated molecule from peppermint oil. Both contain a carbon–carbon double bond, and both react with Br<sub>2</sub> in the same way, a Br atom adding to each double-bond carbon. Their double bonds have a similar polarity pattern; the size and complexity of the rest of the molecule don't matter. <i>The chemistry of every organic molecule, regardless of size and complexity, is determined by the functional groups it contains.</i> Table 3.1 lists the common functional groups; much of the chemistry in this book is the chemistry of these groups.</p>",
-    "plain": "<p><b>Functional group:</b> a group of atoms that reacts the same way in every molecule.</p><p>Ethylene and menthene both add Br₂ to their C=C: same group, same reaction, whatever else is attached.</p><p>About 195 million compounds, but only a few dozen families.</p>"
+    "plain": "<p><b>Functional group:</b> a group of atoms that reacts in nearly the same way in every molecule.</p><p>Ethylene and menthene both add Br₂ to their C=C: same group, same reaction, whatever else is attached.</p><p>About 195 million compounds, but only a few dozen families.</p>"
    },
    "examples": {
     "sports": "A functional group is like a position on a team: a goalkeeper does the same job whatever team they play for.",
@@ -89,7 +89,7 @@
    },
    "examples": {
     "sports": "Polar C–O and C–N bonds are like magnets with a plus end and a minus end; other molecules line up to them.",
-    "music": "Alkene, alkyne, arene: like a single, double and triple stop on a violin, more strings bowed together.",
+    "music": "Alkene and alkyne are like a double and a triple stop on a violin: more strings (bonds) bowed together.",
     "food": "Garlic's smell comes from sulfur groups: sulfides and disulfides.",
     "gaming": "The electronegative atom is the boss of the bond, pulling the electrons its way.",
     "health": "Disulfide bonds between cysteines hold the shape of insulin and many other proteins.",
@@ -305,7 +305,7 @@
   {
    "title": "Functional group",
    "body": "Atoms with characteristic {{behavior}}.",
-   "say": "Same in every molecule."
+   "say": "Nearly the same in every molecule."
   },
   {
    "title": "Multiple bonds",
@@ -348,7 +348,7 @@
   },
   {
    "who": "T",
-   "text": "Because electron-rich reagents attack it there. The live figure shows every carbonyl carbon is electron-poor, but how much depends on what's attached: compare the acid chloride with the amide."
+   "text": "Because electron-rich reagents attack it there. The live figure shows every carbonyl carbon is electron-poor, but how much depends on what's attached: compare acetic acid with acetaldehyde."
   },
   {
    "who": "S",
