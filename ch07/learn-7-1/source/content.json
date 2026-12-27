@@ -42,11 +42,11 @@
    "title": "Alkenes in nature and industry",
    "text": {
     "book": "<p>Carbon–carbon double bonds are present in most organic and biological molecules. An <b>alkene</b>, sometimes called an <i>olefin</i> (from a German term for \"oil forming\"), is a hydrocarbon with a C=C double bond; an <b>alkyne</b> has a C≡C triple bond. Alkenes are abundant in nature: ethylene is a plant hormone that ripens fruit, α-pinene is the major component of turpentine, and lycopene, the red pigment of tomatoes, watermelon and papaya, has 13 double bonds. Triple bonds are much less common, so this chapter concentrates on alkenes.</p><p>Ethylene and propylene, the simplest alkenes, are the two most important organic chemicals made industrially: about 220 million tons of ethylene and 138 million tons of propylene a year, for polyethylene, polypropylene, ethylene glycol, acetic acid, acetaldehyde and much more. They are made, with butene, by <i>steam cracking</i> C<sub>2</sub>–C<sub>8</sub> alkanes at up to 900 °C. The process involves radical reactions: at that temperature C–C and C–H bonds break spontaneously, so butane might split into two ethyl radicals, each of which loses a hydrogen atom to give ethylene.</p><p>Cracking is a reaction whose energetics are dominated by entropy. A C–C bond is strong (about 370 kJ/mol), so cracking is endothermic, but breaking one large molecule into several small ones has a large positive ΔS°, and at high temperature the TΔS° term in ΔG° = ΔH° − TΔS° outweighs ΔH°.</p>",
-    "plain": "<p><b>Alkene:</b> C=C. <b>Alkyne:</b> C≡C.</p><p><b>Industry:</b> ethylene and propylene are made by steam cracking alkanes at 900 °C. It's endothermic, but entropy wins at high T.</p>"
+    "plain": "<p><b>Alkene:</b> C=C. <b>Alkyne:</b> C≡C.</p><p><b>Industry:</b> ethylene and propylene are made by steam cracking alkanes at up to 900 °C. It's endothermic, but entropy wins at high T.</p>"
    },
    "examples": {
     "sports": "Cracking is a team breaking into smaller squads for drills: more pieces, more freedom.",
-    "music": "Lycopene's 13 double bonds absorb blue-green light, so tomatoes look red.",
+    "music": "Lycopene's 11 conjugated double bonds absorb blue-green light, so tomatoes look red.",
     "food": "Put a banana in a bag with unripe avocados: the ethylene it gives off ripens them.",
     "gaming": "Cracking trades enthalpy for entropy, like breaking one big item into many crafting parts.",
     "health": "Lycopene from cooked tomatoes is studied as an antioxidant.",

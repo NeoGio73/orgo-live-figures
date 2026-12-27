@@ -43,11 +43,11 @@ if os.path.exists(TW):
     o90 = occ[-1]
     txt = (f"Section 7.4, computed: one end of ethylene turned from 0° to 90° in 10° steps, with every bond length and angle held at the planar geometry. "
            f"The energy climbs to {m(en[-1])} kJ/mol at 90° (NEVPT2), where the two p orbitals are perpendicular and don't overlap at all: the π bond is completely broken. "
-           f"That is the barrier to rotation, close to the book's estimate of about 350 kJ/mol for the π bond strength and about {en[-1] / 12:.0f} times ethane's 12 kJ/mol. "
+           f"That is the barrier to rotation for a rigid twist, above the book's lower bound of about 350 kJ/mol (the π bond strength, which the barrier must at least equal), and about {en[-1] / 12:.0f} times ethane's 12 kJ/mol. "
            f"The curve starts flat, is steepest around 60–70°, and levels off at 90°, where the overlap of the two p orbitals reaches zero. "
            + (f"The bonding π orbital holds {occ[0]:.2f} of the two π electrons in planar ethylene (a little spills into π*) and {o90:.2f} at 90°: the pair has split, one electron in each p orbital, a diradical. " if o90 is not None else "")
            + "That splitting is why this view needs a multiconfigurational method (CASSCF, then NEVPT2 to add the rest of the electron correlation): the usual methods, which put both π electrons in one orbital, would put the twisted molecule far too high. "
-           "Real ethylene relaxes as it twists (the C–C bond lengthens), which lowers the top somewhat.")
+           "Real ethylene relaxes as it twists (the C–C bond lengthens), which lowers the top somewhat; this scan held the rest of the molecule fixed.")
     rows = [[f"{d}°", m(a, 1), m(b, 1), "—" if o is None else f"{o:.2f}"] for d, a, b, o in zip(deg, en, ec, occ)]
     views.append({"id": "twist", "kind": "plot", "tab": "Section 7.4", "sub": "turning a double bond", "title": "What it costs to turn a double bond", "text": txt,
                   "variants": [{"label": "Energy versus twist angle", "svg": svg}],
@@ -75,11 +75,11 @@ if len(recs) == len(HY):
     if S("1butene"): b1 = (tot(["butane"]) - tot(["1butene", "H2"])) * HART
     tri, tet = cs["2-methyl-2-butene (tri)"], cs["2,3-dimethyl-2-butene (tetra)"]
     txt = (f"Section 7.6, computed: each alkene of Table 7.2 plus H₂, and its alkane, calculated separately; ΔH°hydrog is the difference in enthalpy at 25 °C. "
-           f"Every computed heat comes out {np.min(-d):.0f}–{np.max(-d):.0f} kJ/mol more negative than the table, a steady offset of the method ({np.mean(-d):.0f} kJ/mol on average). "
-           f"The pattern is what matters, and it holds: from ethylene to the tetrasubstituted alkene the heat drops by {m(span_c)} kJ/mol (the table: 26), "
-           f"and cis-2-butene releases {m(-rel_c, 1)} kJ/mol more than trans (the table: 4; the equilibrium: 2.8), the cost of crowding two methyls onto one side. "
+           f"Every computed heat comes out {np.min(-d):.0f}–{np.max(-d):.0f} kJ/mol more negative than the table ({np.mean(-d):.0f} kJ/mol on average), an offset of the method that varies by a few kJ/mol from alkene to alkene. "
+           f"The pattern is what matters, and it holds: from ethylene to the tetrasubstituted alkene the heat drops by {m(span_c)} kJ/mol (the table: 26 kJ/mol), "
+           f"and cis-2-butene releases {m(-rel_c, 1)} kJ/mol more than trans (the table: 4 kJ/mol; the equilibrium: 2.8 kJ/mol), the cost of crowding two methyls onto one side. "
            f"The disubstituted alkenes fall in the table's order: cis, then 2-methylpropene, then trans. "
-           + (f"The one place the calculation departs from the table is at the top: the tetrasubstituted alkene releases {m(tri - tet, 1)} kJ/mol <i>more</i> heat than the trisubstituted one, the reverse of the table, though by less than the method's error; the table has them only 2 kJ/mol apart. " if tet < tri else "")
+           + (f"The one place the calculation departs from the table is at the top: the tetrasubstituted alkene releases {m(tri - tet, 1)} kJ/mol <i>more</i> heat than the trisubstituted one, the reverse of the table, by less than the scatter of the method's offset; the table has them only 2 kJ/mol apart. " if tet < tri else "")
            + (f"1-Butene, not in the table, comes out at {m(b1)} kJ/mol, releasing {m(cs['trans-2-butene (di)'] - b1)} kJ/mol more heat than trans-2-butene: the same four carbons, but a monosubstituted double bond. " if b1 is not None else "")
            + "The catalyst used in the lab doesn't enter the calculation: the heat released depends only on where the reaction starts and where it ends.")
     rows = [[lab, f"{book}".replace("-", "−"), m(c, 1)] for lab, book, c in recs] + ([["1-butene (mono)", "—", m(b1, 1)]] if b1 is not None else [])
@@ -99,12 +99,12 @@ if len(dr) == len(DS):
     svg = hbars([(lab, v, [PURPLE, ORANGE, TEAL, "#2f6db0"][i], f"{m(v)} kJ/mol") for i, (lab, v) in enumerate(dr)], "ΔH° for R–Cl → R⁺ + Cl⁻ in the gas phase, kJ/mol", (0, np.ceil((hi + 100) / 100) * 100), L=170, xstep=200)
     st = [dr[i][1] - dr[i + 1][1] for i in range(3)]
     txt = (f"Section 7.9, computed: the energy to pull chloride off an alkyl chloride in the gas phase, R–Cl → R⁺ + Cl⁻. It falls with each alkyl group on the carbon: "
-           f"{m(dr[0][1])} kJ/mol for methyl, {m(dr[1][1])} for primary, {m(dr[2][1])} for secondary and {m(dr[3][1])} for tertiary, steps of {m(st[0])}, {m(st[1])} and {m(st[2])} kJ/mol. "
-           "That is the stability order tertiary > secondary > primary > methyl, and the reason Markovnikov's rule works: the cation the alkene can make with the most alkyl groups around the positive carbon is the cheapest to make. "
-           "The first alkyl group helps most and each further one a little less, as more groups share the work of supporting the charge. "
+           f"{r0(dr[0][1])} kJ/mol for methyl, {r0(dr[1][1])} kJ/mol for primary, {r0(dr[2][1])} kJ/mol for secondary and {r0(dr[3][1])} kJ/mol for tertiary, steps of {m(r0(dr[0][1]) - r0(dr[1][1]))}, {m(r0(dr[1][1]) - r0(dr[2][1]))} and {m(r0(dr[2][1]) - r0(dr[3][1]))} kJ/mol (from the rounded values). "
+           "That is the stability order tertiary > secondary > primary > methyl. Through the Hammond postulate (Section 7.10), the more stable cation also has the lower-energy transition state leading to it, which is why Markovnikov's rule works. "
+           "The first alkyl group helps most and each further one a little less. "
            "The numbers are huge because separating a positive and a negative ion in a vacuum costs a lot; in a polar solvent, which surrounds and stabilizes the ions, the cost is far lower, but the order is the same. "
-           "The book's plot of measured gas-phase values shows the same trend. "
-           "One caution: the primary value is for the ethyl cation in its most stable gas-phase form, which is bridged (see the charge maps); the classical CH₃CH₂⁺ the book draws would cost more.")
+           f"The book's plot of measured gas-phase values (940, 810, 710 and 680 kJ/mol) shows the same trend; the computed secondary and tertiary values come out a little lower. "
+           "One caution: the primary value is for the ethyl cation in its most stable gas-phase form, which is bridged (see the charge maps); the classical CH₃CH₂⁺ the book draws is expected to cost more (it wasn't computed; at this level it isn't even a minimum).")
     rows = [[lab, m(v, 1)] for lab, v in dr]
     views.append({"id": "dissoc", "kind": "plot", "tab": "Section 7.9", "sub": "making carbocations", "title": "What it costs to make a carbocation", "text": txt,
                   "variants": [{"label": "R–Cl → R⁺ + Cl⁻", "svg": svg}],
@@ -137,15 +137,15 @@ if len(M) == len(MAPS):
     rows = [[n, "bridged (see text)" if (k == "ethyl_cation" and br) else sgn(qs[k][1]), f"{sgn(mx[k], 0)} kJ/mol"] for k, n in MAPS]
     txt = (f"Section 7.9, computed: the four carbocations on one color scale, so the blue (electron-poor) regions can be compared directly. "
            f"The most positive point on each surface falls from {m(mx['methyl_cation'])} kJ/mol for CH₃⁺ to {m(mx['ethyl_cation'])}, {m(mx['isopropyl_cation'])} and {m(mx['tbutyl_cation'])} kJ/mol as alkyl groups are added: "
-           "the same total charge of +1 is spread over more atoms. On this scale, which spans only the cations' own range, CH₃⁺ is the deepest blue and the tert-butyl cation the reddest, meaning least electron-poor. "
+           "the same total charge of +1 is spread over more atoms (any larger ion would show some drop, since its surface lies farther from the charge). On this scale, which spans only the cations' own range, CH₃⁺ is the deepest blue and the tert-butyl cation the reddest, meaning least electron-poor. "
            f"Counting charges atom by atom, the cationic carbon with its hydrogens carries {sgn(qs['methyl_cation'][1])} in CH₃⁺, {sgn(qs['isopropyl_cation'][1])} in the isopropyl cation "
-           f"and {sgn(qs['tbutyl_cation'][1])} in the tert-butyl cation; the rest has moved onto the methyl groups. That is the inductive and hyperconjugative stabilization of the text. "
+           f"and {sgn(qs['tbutyl_cation'][1])} in the tert-butyl cation; the rest has moved onto the methyl groups. That fits the inductive and hyperconjugative stabilization of the text, though charge partitioning alone can't tell the two effects apart. "
            "The methyl, isopropyl and tert-butyl cations are planar at the positive carbon, as the text says. "
            + (f"The ethyl cation is the surprise. Left to itself in the gas phase, it doesn't keep the shape drawn in the book: one hydrogen slides over to sit between the two carbons ({ch:.0f} pm from each), "
               f"a bridged, or nonclassical, structure, with the C–C bond shortened to {cc:.0f} pm, partway to a double bond. It looks like ethylene with a proton sitting on its π bond. "
               "This is hyperconjugation carried all the way: the C–H bond that donates into the empty p orbital moves over completely. A primary carbocation is so poorly stabilized that it rearranges even with nothing else around. " if br else "")
-           + "Turn the molecules to see the flat cationic centers and the methyl groups around them.")
-    view_table = {"caption": "B3LYP/6-31G* geometries; electrostatic potential at B3LYP/6-31+G* on the 0.002 e/bohr³ surface; charges from intrinsic atomic orbitals.",
+           + "Turn the molecules to see the flat cationic centers and the methyl groups around them (the bridged ethyl cation has no flat center).")
+    view_table = {"caption": "B3LYP/6-31G* geometries; electrostatic potential at B3LYP/6-31+G* on the 0.002 e/bohr³ surface; charges from intrinsic atomic orbitals of the B3LYP/6-31+G* density.",
                   "head": ["Cation", "C⁺ with its H atoms", "Most positive point"], "rows": rows}
     views.append({"id": "cmaps", "kind": "3d", "tab": "Section 7.9", "sub": "cation charge maps", "mols": keys, "colors": col, "scale": sc, "title": "Where the positive charge goes", "text": txt, "table": view_table})
     mols["cmaps"] = {k: mol_entry(M[k], n) for k, n in MAPS}

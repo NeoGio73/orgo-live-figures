@@ -32,7 +32,7 @@ def dou(formula):
 # ================================================================ page 1: 7.1-7.5
 P1 = {"steps": {}, "names": {}, "bank": {}}
 P1["steps"]["make"] = {"title": "Alkenes in industry and nature (Sections 7.0 and 7.1)", "note": "Ethylene and propylene: the two most important industrial organic chemicals.", "steps": [
-    {"d": [M("C=C", "ethylene: ripens fruit"), M("CC1=CCC2CC1C2(C)C", "α-pinene: turpentine")], "t": "<b>Alkenes (olefins)</b> contain a C=C double bond; <b>alkynes</b> a C≡C triple bond. Both are common in nature: ethylene is a plant hormone, and tomatoes are red from lycopene, with 13 double bonds."},
+    {"d": [M("C=C", "ethylene: ripens fruit"), M("CC1=CCC2CC1C2(C)C", "α-pinene: turpentine")], "t": "<b>Alkenes (olefins)</b> contain a C=C double bond; <b>alkynes</b> a C≡C triple bond. Alkenes are abundant in nature (ethylene is a plant hormone, and tomatoes are red from lycopene, with 13 double bonds); triple bonds are much less common."},
     {"d": ["about 220 million tons of ethylene and 138 million tons of propylene a year"], "t": "<b>Scale.</b> They go into polyethylene, polypropylene, ethylene glycol, acetic acid, acetaldehyde and much more."},
     {"d": [M("CCCC", "butane"), "→ 900 °C →", "2", M("[CH2]C", "ethyl radical"), "→ 2", M("C=C", "ethylene"), "+ H₂"], "t": "<b>Steam cracking</b> of C₂–C₈ alkanes at up to 900 °C breaks C–C and C–H bonds by radical reactions."},
     {"d": ["ΔG° = ΔH° − TΔS°", "ΔH° > 0 (C–C bond about 370 kJ/mol)", "ΔS° ≫ 0, and T is high"], "t": "<b>Entropy wins.</b> Cracking is endothermic, but one large molecule becomes several small ones, and at high temperature the TΔS° term outweighs ΔH°."}]}
@@ -53,7 +53,7 @@ NAMES = [("CC=CC", "2-butene"), ("C=CCC", "1-butene"), ("C=C(C)C", "2-methylprop
          ("CCC=CCC", "3-hexene"), ("C=CC=C", "1,3-butadiene"), ("C=C(C)C=C", "2-methyl-1,3-butadiene"),
          ("C1=CCCCC1", "cyclohexene"), ("CC1=CCCCC1", "1-methylcyclohexene"), ("CC1CCCC=C1", "3-methylcyclohexene"),
          ("CCC1=CCCC1", "1-ethylcyclopentene"), ("C=CCCC=C", "1,5-hexadiene"), ("CC(C)C=CC(C)C", "2,5-dimethyl-3-hexene")]
-P1["names"]["alkenes"] = {"title": "Name the alkene", "note": "Longest chain with the C=C; lowest number to the double bond.", "items": [{"mol": M(s, ""), "name": n, "why": "Section 7.3."} for s, n in NAMES]}
+P1["names"]["alkenes"] = {"title": "Name the alkene", "note": "Longest chain with the C=C; lowest number to the double bond. Cis/trans is left out of these names, though the drawings show it.", "items": [{"mol": M(s, ""), "name": n, "why": "Section 7.3."} for s, n in NAMES]}
 P1["steps"]["cistrans"] = {"title": "Cis–trans isomerism (Section 7.4)", "note": "Turning a double bond means breaking its π bond.", "steps": [
     {"d": ["sp² carbons: σ bond from sp² overlap, π bond from sideways p overlap"], "t": "<b>The double bond.</b> The π bonding MO has no node between the nuclei; the π* antibonding MO does."},
     {"d": ["rotation barrier ≥ π bond strength ≈ 350 kJ/mol", "ethane: 12 kJ/mol"], "t": "<b>No free rotation.</b> To turn one end, the p orbitals must stop overlapping, so the π bond breaks. The figure computes this twist."},
@@ -66,7 +66,7 @@ EZ = [("C/C=C/C", "2-butene"), ("C/C=C\\C", "2-butene"), ("C/C(Cl)=C/C", "2-chlo
       ("CC/C(C)=C\\C", "3-methyl-2-pentene"), ("C=C/C=C/C", "1,3-pentadiene"), ("FC/C=C/CCl", "1-chloro-4-fluoro-2-butene")]
 def ezq(s, n):
     lab = ez(s); assert lab in "EZ"
-    return [f"Assign E or Z to the double bond of {n}:<br><span class=\"mol\">{draw(s, n)}</span>", ["E", "Z"], 0 if lab == "E" else 1,
+    return [f"Assign E or Z to the {'C3=C4 ' if n == '1,3-pentadiene' else ''}double bond of {n}:<br><span class=\"mol\">{draw(s, n)}</span>", ["E", "Z"], 0 if lab == "E" else 1,
             f"Rank the two groups on each double-bond carbon, then compare: the higher-ranked groups are on {'opposite sides, so this is E' if lab == 'E' else 'the same side, so this is Z'}."]
 P1["steps"]["ez"] = {"title": "The E,Z designation (Section 7.5)", "note": "Rank each carbon's two groups by the sequence rules, then compare.", "steps": [
     {"d": ["Rule 1: higher atomic number first (O > C > H)", "Rule 2: if tied, look further out", "Rule 3: a multiple bond counts as duplicated atoms"], "t": "<b>The sequence rules</b> of Chapter 5, applied to each double-bond carbon separately."},
@@ -75,7 +75,7 @@ P1["steps"]["ez"] = {"title": "The E,Z designation (Section 7.5)", "note": "Rank
 P1["bank"]["ez"] = [ezq(s, n) for s, n in EZ] + [
     [f"Degree of unsaturation of {f.translate(str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉'))}?", ["0", "1", "2", "3", "4"], dou(f), "Add halogens, ignore O, subtract N."] for f in ("C6H10", "C4H6Br2", "C5H8O", "C5H9N", "C8H10", "C6H6", "C4H9Cl", "C7H11N")] + [
     ["Steam cracking is favored mainly by:", ["the large positive TΔS° at high temperature", "a negative ΔH°", "a catalyst", "low temperature"], 0, "Section 7.1."],
-    ["Cis–trans isomers need:", ["two different groups on each double-bond carbon", "a ring", "a chirality center", "a triple bond"], 0, "Section 7.4."],
+    ["A double bond shows cis–trans isomerism when:", ["each double-bond carbon has two different groups", "one carbon has two identical groups", "it is conjugated", "it is part of an alkyne"], 0, "Section 7.4."],
     ["The barrier to turning a C=C bond is at least:", ["the π bond strength, ~350 kJ/mol", "12 kJ/mol", "about 2.8 kJ/mol", "zero"], 0, "Section 7.4."],
     ["H₂C=CH– is the:", ["vinyl group", "allyl group", "methylene group", "ethyl group"], 0, "Section 7.3."]]
 for q in P1["bank"]["ez"]: assert 0 <= q[2] < len(q[1]), q
@@ -87,7 +87,7 @@ P2["steps"]["stab"] = {"title": "Stability of alkenes (Section 7.6)", "note": "M
     {"d": ["cis: two methyls crowd each other on one side"], "t": "<b>Why:</b> steric strain between the two larger groups on the same side, the same kind of crowding as axial methylcyclohexane."},
     {"d": [M("C/C=C\\C", "cis"), "+ H₂ → (Pd or Pt) →", M("CCCC", "butane"), "ΔH° = −119 kJ/mol"], "t": "<b>Hydrogenation</b> gives one alkane from both isomers. The less stable alkene starts higher, so it releases more heat."},
     {"d": ["cis −119 kJ/mol, trans −115 kJ/mol: difference 4 kJ/mol", "equilibrium: 2.8 kJ/mol"], "t": "<b>Two measures that differ a little.</b> Heats of hydrogenation are hard to measure, and they are enthalpies (ΔH°), while an equilibrium gives a free energy (ΔG°)."},
-    {"d": ["tetrasubstituted > trisubstituted > disubstituted ≈ > monosubstituted > ethylene"], "t": "<b>The stability order</b> from Table 7.2."},
+    {"d": ["tetrasubstituted > trisubstituted > disubstituted > monosubstituted > ethylene"], "t": "<b>The stability order</b> from Table 7.2."},
     {"d": ["C=C π orbital ↔ neighboring C–H σ bonds", "sp³–sp² bonds stronger than sp³–sp³"], "t": "<b>Two reasons.</b> <b>Hyperconjugation</b>: a bonding MO spreads over the C=C–C–H unit, more with more substituents. And bond strength: 2-butene has two sp³–sp² bonds where 1-butene has one sp³–sp² and one sp³–sp³."}]}
 HYD = [("ethylene, H₂C=CH₂", -136), ("propene (mono)", -125), ("cis-2-butene (di)", -119), ("2-methylpropene (di)", -118),
        ("trans-2-butene (di)", -115), ("2-methyl-2-butene (tri)", -112), ("2,3-dimethyl-2-butene (tetra)", -110)]
@@ -106,7 +106,7 @@ P2["steps"]["mark"] = {"title": "Markovnikov's rule (Section 7.8)", "note": "H g
     {"d": ["H → carbon with fewer alkyl groups", "X → carbon with more alkyl groups"], "t": "<b>Markovnikov's rule</b> (Vladimir Markovnikov, 1869). When both carbons are equally substituted, a mixture forms."},
     {"d": [M("C=C(C)C", "2-methylpropene"), "→", M("C[C+](C)C", "3° cation: formed"), "not", M("[CH2+]C(C)C", "1° cation")], "t": "<b>Restated:</b> the more substituted carbocation is the intermediate. The figure computes how much more stable it is."},
     {"d": [M("CCC1=CCCC1", "1-ethylcyclopentene"), "+ HCl →", M("CCC1(Cl)CCCC1", "1-chloro-1-ethylcyclopentane")], "t": "<b>Worked example: predict the product.</b> The H goes to ring C2 (one alkyl group), the Cl to C1 (two)."},
-    {"d": [M("CCC(C)(Cl)CCC", "target: 3-chloro-3-methylhexane"), "from", M("CC=C(C)CCC", "3-methyl-2-hexene"), M("CCC(=C)CCC", "2-ethyl-1-pentene"), M("CCC(C)=CCC", "3-methyl-3-hexene")], "t": "<b>Worked example: work backward.</b> The carbon bearing Cl was a double-bond carbon; any alkene with the C=C next to it works."}]}
+    {"d": [M("CCC(C)(Cl)CCC", "target: 3-chloro-3-methylhexane"), "from", M("CC=C(C)CCC", "3-methyl-2-hexene"), M("CCC(=C)CCC", "2-ethyl-1-pentene"), M("CCC(C)=CCC", "3-methyl-3-hexene")], "t": "<b>Worked example: work backward.</b> The carbon bearing Cl must have been one of the double-bond carbons: each alkene whose C=C includes that carbon is a candidate."}]}
 P2["bank"]["mark"] = [
     ["Which is most stable?", ["2,3-dimethyl-2-butene", "2-methyl-2-butene", "propene", "ethylene"], 0, "Table 7.2."],
     ["Which releases the most heat on hydrogenation?", ["ethylene", "propene", "trans-2-butene", "2,3-dimethyl-2-butene"], 0, "Table 7.2: −136 kJ/mol."],
@@ -119,7 +119,7 @@ P2["bank"]["mark"] = [
     ["HCl + 2-methylpropene gives:", ["2-chloro-2-methylpropane", "1-chloro-2-methylpropane", "a 50 : 50 mixture", "no reaction"], 0, "Section 7.8."],
     ["HCl + 1-ethylcyclopentene gives:", ["1-chloro-1-ethylcyclopentane", "1-chloro-2-ethylcyclopentane", "chloroethylcyclopentene", "ethylcyclopentane"], 0, "Worked example."],
     ["Markovnikov's rule restated: the intermediate is:", ["the more substituted carbocation", "the less substituted carbocation", "a radical", "a carbanion"], 0, "Section 7.8."],
-    ["HBr + 2-pentene gives:", ["a mixture of 2- and 3-bromopentane", "only 2-bromopentane", "only 3-bromopentane", "1-bromopentane"], 0, "Both carbons are disubstituted."],
+    ["HBr + 2-pentene gives:", ["a mixture of 2- and 3-bromopentane", "only 2-bromopentane", "only 3-bromopentane", "1-bromopentane"], 0, "Each double-bond carbon of 2-pentene carries one alkyl group, so neither cation is favored."],
     ["A regiospecific reaction gives:", ["only one of two possible orientations", "one stereoisomer", "a racemate", "a rearranged product"], 0, "Section 7.8."]]
 
 # ================================================================ page 3: 7.9-7.11 and Chemistry Matters
