@@ -233,6 +233,60 @@
      }
     ]
    }
+  },
+  {
+   "id": "p5",
+   "short": "Sweetness",
+   "title": "Chemistry Matters: Sweetness",
+   "text": {
+    "book": "<p>Say the word <i>sugar</i> and most people think of sweet-tasting candies and desserts. Most simple carbohydrates do taste sweet, but the degree of sweetness varies greatly from one sugar to another. With sucrose (table sugar) as the reference, fructose is nearly twice as sweet, but lactose is only about one-sixth as sweet. Comparisons are difficult, because perceived sweetness depends on the concentration of the solution tasted and on personal opinion, but the ordering in Table 25.1 is generally accepted.</p><p>The wish of many people to cut calories has led to synthetic sweeteners such as <b>saccharin</b>, <b>aspartame</b>, <b>acesulfame</b> and <b>sucralose</b>. All are far sweeter than natural sugars, so the choice among them depends on personal taste, government regulations and, for baked goods, heat stability. Saccharin, the oldest, has been used for more than a century, though it has a somewhat metallic aftertaste; doubts about its safety raised in the early 1970s have since been cleared. Acesulfame potassium is popular in soft drinks because it has little aftertaste, and sucralose is useful in baked goods because it is stable at high temperatures. Alitame, marketed in some countries as Aclame, is some 2000 times as sweet as sucrose with no aftertaste, but it is not approved for sale in the United States.</p><p>Of the eight synthetic sweeteners in Table 25.1, only sucralose clearly resembles a carbohydrate, though it differs dramatically in containing three chlorine atoms. Aspartame, alitame and advantame are dipeptides.</p>",
+    "plain": "<p><b>Relative sweetness (sucrose = 1):</b> lactose 0.16, glucose 0.75, fructose 1.75. Perceived sweetness depends on concentration and on the taster.</p><p><b>Sweeteners:</b> saccharin (oldest, metallic aftertaste), aspartame (dipeptide), acesulfame-K (little aftertaste, soft drinks), sucralose (sucrose with 3 Cl; heat-stable, baking), alitame (dipeptide; ~2000×, not approved in the U.S.).</p><p>Only sucralose looks like a carbohydrate; aspartame, alitame and advantame are dipeptides.</p>"
+   },
+   "examples": {
+    "sports": "Sports drinks often pair glucose, for quick energy, with a little fructose, which tastes sweeter per gram.",
+    "music": "Sweetness is relative pitch: every sugar and sweetener is tuned against sucrose at 1.",
+    "food": "Honey tastes sweeter than the same weight of table sugar because so much of it is fructose.",
+    "gaming": "Sucralose is sucrose with three chlorine mods: 600 times the sweetness stat, and it survives the oven.",
+    "health": "Lactose, only about one-sixth as sweet as sucrose, is why unsweetened milk tastes only faintly sweet.",
+    "racing": "Advantame is the top speed on the chart: about 20,000 times as sweet as sucrose."
+   },
+   "visual": [
+    {
+     "type": "bars",
+     "id": "sweet"
+    },
+    {
+     "type": "names",
+     "id": "sweet"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "sweet"
+     ],
+     "title": "Practice: sweetness and sweeteners"
+    }
+   ],
+   "check": {
+    "q": "Which sweetener clearly resembles a carbohydrate?",
+    "options": [
+     {
+      "t": "sucralose",
+      "ok": true,
+      "fb": "Right. It is sucrose with three –OH groups replaced by chlorine."
+     },
+     {
+      "t": "aspartame",
+      "ok": false,
+      "fb": "Not quite. Aspartame is a dipeptide."
+     },
+     {
+      "t": "saccharin",
+      "ok": false,
+      "fb": "Not quite. Saccharin is a sulfonyl-containing ring compound, not a sugar."
+     }
+    ]
+   }
   }
  ],
  "quiz": [
@@ -355,6 +409,30 @@
    "a": 0,
    "why": "Section 25.10.",
    "part": "p4"
+  },
+  {
+   "q": "With sucrose as 1, the sweetness of lactose is about:",
+   "options": [
+    "0.16",
+    "0.75",
+    "1.75",
+    "180"
+   ],
+   "a": 0,
+   "why": "Table 25.1: lactose is only about one-sixth as sweet.",
+   "part": "p5"
+  },
+  {
+   "q": "Which sweetener is especially useful in baked goods?",
+   "options": [
+    "sucralose",
+    "aspartame",
+    "saccharin",
+    "lactose"
+   ],
+   "a": 0,
+   "why": "It is stable at high temperatures.",
+   "part": "p5"
   }
  ],
  "slides": [
@@ -392,6 +470,16 @@
    "title": "Glycal assembly",
    "body": "Protect, {{epoxidize}}, couple, repeat.",
    "say": "Cancer-vaccine antigens."
+  },
+  {
+   "title": "Sweetness",
+   "body": "Sucrose = 1; fructose {{1.75}}, lactose 0.16.",
+   "say": "Table 25.1."
+  },
+  {
+   "title": "Sweeteners",
+   "body": "Only {{sucralose}} looks like a sugar; aspartame is a dipeptide.",
+   "say": "Chemistry Matters."
   }
  ],
  "dialogue": [
@@ -434,6 +522,14 @@
   {
    "who": "T",
    "text": "Protecting groups. In glycal assembly you protect, epoxidize the double bond, open it with the OH of the next glycal, and repeat, because the product is a glycal again."
+  },
+  {
+   "who": "S",
+   "text": "Why does honey taste sweeter than table sugar?"
+  },
+  {
+   "who": "T",
+   "text": "It's mostly fructose and glucose, and fructose is nearly twice as sweet as sucrose. Sweetness is always measured against sucrose, and it depends on concentration and on who's tasting."
   }
  ],
  "mindmap": {
@@ -505,6 +601,20 @@
      {
       "label": "chitin",
       "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "Sweetness",
+    "part": "p5",
+    "children": [
+     {
+      "label": "Table 25.1",
+      "part": "p5"
+     },
+     {
+      "label": "sweeteners",
+      "part": "p5"
      }
     ]
    }

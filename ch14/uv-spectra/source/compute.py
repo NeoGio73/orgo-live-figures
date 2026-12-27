@@ -34,7 +34,12 @@ def td_run(key, name, atoms, basis, nstates, note):
     print(key, "SCF done", round(time.time() - t0), "s", flush=True)
     td = tddft.TDDFT(mf); td.nstates = nstates; td.verbose = 0; td.kernel()
     f = td.oscillator_strength()
-    st = [{"eV": float(w * EV), "nm": float(1239.84198 / (w * EV)), "f": float(fi)} for w, fi in zip(td.e, f)]
+    nocc = int((mf.mo_occ > 0).sum())
+    def main(i):   # the largest one-electron excitations in state i: [occupied below HOMO (0 = HOMO), virtual above LUMO (0 = LUMO), weight]
+        x = np.asarray(td.xy[i][0]); w2 = x ** 2; w2 = w2 / w2.sum()
+        top = np.argsort(w2.ravel())[::-1][:3]
+        return [[int(nocc - 1 - k // x.shape[1]), int(k % x.shape[1]), round(float(w2.ravel()[k]), 3)] for k in top if w2.ravel()[k] > 0.05]
+    st = [{"eV": float(w * EV), "nm": float(1239.84198 / (w * EV)), "f": float(fi), "main": main(i)} for i, (w, fi) in enumerate(zip(td.e, f))]
     out = {"key": key, "name": name, "method": "TD-B3LYP/" + basis, "note": note, "states": st,
            "atoms": [{"el": mol.atom_symbol(i), "xyz": mol.atom_coords(unit="Ang")[i].round(4).tolist()} for i in range(mol.natm)],
            "seconds": round(time.time() - t0)}

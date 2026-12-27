@@ -195,6 +195,30 @@ P3["steps"]["deoxy"] = {"title": "2-Deoxyribose in water (Section 25.10)", "note
     {"d": [H("C1[C@@H]([C@@H](CO[C@@H]1O)O)O", "α-2-deoxy-D-ribopyranose")], "t": "<b>1.</b> A deoxy sugar: the C2 –OH is replaced by –H. 2-Deoxyribose is the sugar of DNA."},
     {"d": [F("O=CC[C@H](O)[C@H](O)CO", "2-deoxy-D-ribose, open chain")], "t": "<b>2.</b> The rings open through the aldehyde form…"},
     {"d": [H("C1[C@@H]([C@H](O[C@@H]1O)CO)O", "α-2-deoxy-D-ribofuranose")], "t": "<b>3.</b> …and close again, so the sugar is a complex equilibrium of pyranose and furanose forms, each as α and β."}]}
+import math
+# ---- Chemistry Matters: Sweetness (Table 25.1); sweetener structures from ChEMBL (stereocenters checked with RDKit: aspartame S,S; alitame L-Asp S, D-Ala R)
+SWEET = [("lactose", "disaccharide", 0.16), ("glucose", "monosaccharide", 0.75), ("sucrose", "disaccharide", 1.00), ("fructose", "monosaccharide", 1.75),
+         ("cyclamate", "synthetic", 40), ("aspartame", "semisynthetic", 180), ("acesulfame-K", "synthetic", 200), ("saccharin", "synthetic", 350),
+         ("sucralose", "semisynthetic", 600), ("alitame", "semisynthetic", 2000), ("neotame", "semisynthetic", 6000), ("advantame", "semisynthetic", 20000)]
+def _sw(x): return f"{x:,.2f}".rstrip("0").rstrip(".") if x < 10 else f"{x:,.0f}"
+P3["bars"]["sweet"] = {"title": "Table 25.1: sweetness of some sugars and sugar substitutes (sucrose = 1)", "unit": "", "keyA": "log₁₀ of sweetness relative to sucrose", "keyB": "",
+    "rows": [[f"{n} ({t})", round(math.log10(v), 3), "", 0, f"{_sw(v)} × sucrose"] for n, t, v in SWEET],
+    "text": "Each bar is the logarithm of the sweetness, so one step is ten times sweeter: sugars less sweet than sucrose extend to the left. Fructose is nearly twice as sweet as sucrose and lactose only about one-sixth; the synthetic and semisynthetic sweeteners run from 40 to 20,000 times sweeter.",
+    "note": "Values from Table 25.1 (Chemistry Matters). Perceived sweetness depends on concentration and on the taster, so these are generally accepted orderings, not exact numbers."}
+P3["names"]["sweet"] = {"title": "Five sugar substitutes", "note": "Chemistry Matters. Structures from ChEMBL; acesulfame drawn as its potassium salt.", "items": [
+    {"mol": M("O=C1NS(=O)(=O)c2ccccc21", ""), "name": "saccharin", "why": "The oldest synthetic sweetener, used for more than a century; 350 times as sweet as sucrose, with a somewhat metallic aftertaste."},
+    {"mol": M("COC(=O)[C@H](Cc1ccccc1)NC(=O)[C@@H](N)CC(=O)O", ""), "name": "aspartame", "why": "A dipeptide, the methyl ester of L-aspartyl-L-phenylalanine; 180 times as sweet as sucrose."},
+    {"mol": M("CC1=CC(=O)[N-]S(=O)(=O)O1.[K+]", ""), "name": "acesulfame potassium", "why": "200 times as sweet as sucrose; popular in soft drinks because it has little aftertaste."},
+    {"mol": M("OC[C@H]1O[C@H](O[C@]2(CCl)O[C@H](CCl)[C@@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@H]1Cl", ""), "name": "sucralose", "why": "The only one that looks like a carbohydrate: sucrose with three –OH groups replaced by Cl (and C4 inverted). Stable to heat, so useful in baking; 600 times as sweet."},
+    {"mol": M("C[C@@H](NC(=O)[C@@H](N)CC(=O)O)C(=O)NC1C(C)(C)SC1(C)C", ""), "name": "alitame", "why": "A dipeptide amide (L-aspartyl-D-alanine); about 2000 times as sweet as sucrose, with no aftertaste. Not approved in the United States."}]}
+P3["bank"]["sweet"] = [
+    ["With sucrose as 1, fructose is about:", ["1.75 (nearly twice as sweet)", "0.75", "0.16", "180"], 0, "Table 25.1."],
+    ["Which sugar is only about one-sixth as sweet as sucrose?", ["lactose", "fructose", "glucose", "maltose"], 0, "Lactose, 0.16."],
+    ["Comparisons of sweetness are difficult because:", ["perceived sweetness depends on concentration and on the taster", "sugars can't be dissolved", "sweeteners decompose in water", "only rats can be tested"], 0, "Chemistry Matters."],
+    ["Which sweetener clearly resembles a carbohydrate?", ["sucralose", "saccharin", "aspartame", "acesulfame-K"], 0, "A trichloro derivative of sucrose."],
+    ["Which sweeteners in Table 25.1 are dipeptides?", ["aspartame, alitame and advantame", "saccharin and cyclamate", "sucralose and acesulfame-K", "glucose and fructose"], 0, "Chemistry Matters."],
+    ["Sucralose is especially useful in baked goods because it is:", ["stable at high temperatures", "a dipeptide", "less sweet than sucrose", "an amino sugar"], 0, "Chemistry Matters."],
+    ["The oldest synthetic sweetener, used for more than a century, is:", ["saccharin", "sucralose", "neotame", "advantame"], 0, "It has a somewhat metallic aftertaste."]]
 P3["bank"]["di"] = [
     ["Which monosaccharide is a deoxy sugar among the essential eight?", ["L-fucose", "D-galactose", "D-xylose", "D-mannose"], 0, "6-Deoxy-L-galactose."],
     ["Maltose is two glucoses joined by a:", ["1→4-α-glycoside link", "1→4-β link", "1,2 link", "1→6-α link"], 0, "Section 25.8."],

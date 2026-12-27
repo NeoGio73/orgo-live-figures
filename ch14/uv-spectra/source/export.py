@@ -1,6 +1,6 @@
 """UV figure data (uv_data.json) from the TD-DFT results.
   - polyenes: ch14/conjugated-pi/source/conj_data/<key>.json (TD-B3LYP/6-31+G*)
-  - benzene: UV_IN/<key>.json from compute.py
+  - benzene: UV_IN/<key>.json from compute.py (kept in uv_data/benzene.json, recomputed Dec 2026, with each state's main excitations)
   - beta-carotene: orca/carotene.json (ORCA 6.1.1 on the author's computer; input and output in orca/)
 Textbook values: butadiene 217 nm (Figure 14.13), hexatriene 258 nm and
 octatetraene 290 nm (Table 14.2 discussion), benzene 184, 202 and 255 nm
@@ -72,9 +72,9 @@ if os.path.exists(os.path.join(IN, "benzene.json")):
     low, mid = (dark[0], dark[1]) if len(dark) > 1 else (dark[0] if dark else None, None)
     views.append({"id": "benzene", "tab": "Figure 15.13", "sub": "benzene", "title": "Benzene", "range": [160, 300],
                   "series": [{"name": "benzene", "states": bz}], "book": [{"nm": 184, "label": "184"}, {"nm": 202, "label": "202"}, {"nm": 255, "label": "255 nm"}],
-                  "calc": f"{strong['nm']:.0f} nm", "calcsub": f"oscillator strength {sum(x['f'] for x in bz if abs(x['nm'] - strong['nm']) < 1):.2f}", "bookval": "184, 202, 255 nm", "booksub": "Section 15.7",
+                  "calc": f"{strong['nm']:.0f} nm", "calcsub": f"oscillator strength {sum(x['f'] for x in bz if abs(x['nm'] - strong['nm']) < 1):.2f}" + (f" (two states of {strong['f']:.2f})" if sum(1 for x in bz if abs(x['nm'] - strong['nm']) < 1 and x['f'] > 0.01) == 2 else ""), "bookval": "184, 202, 255 nm", "booksub": "Section 15.7",
                   "text": f"The strong computed band, {strong['nm']:.0f} nm, corresponds to the textbook's intense 184 nm band." +
-                          (f" The two weaker measured bands, near 202 and 255 nm, correspond by position to computed transitions at {mid['nm']:.0f} and {low['nm']:.0f} nm (the second is {255 - low['nm']:.0f} nm off), but both have a computed oscillator strength of zero: in perfectly hexagonal benzene these transitions are symmetry-forbidden. Real benzene absorbs there, weakly, because its vibrations break the symmetry for an instant, which also gives the 255 nm band its fine structure; a calculation at one fixed geometry cannot show that, so the curve shows no band there." if low and mid else "")})
+                          (f" The two weaker measured bands, near 202 and 255 nm, correspond by position to computed transitions at {mid['nm']:.0f} and {low['nm']:.0f} nm (the second is {255 - low['nm']:.0f} nm, {low['eV'] - 1239.84198 / 255:.2f} eV, off), but both have a computed oscillator strength of zero: in perfectly hexagonal benzene these transitions are symmetry-forbidden. Real benzene absorbs there, weakly, because its vibrations break the symmetry for an instant, which also gives the 255 nm band its fine structure; a calculation at one fixed geometry cannot show that, so the curve shows no band there." if low and mid else "")})
 if os.path.exists(CA_PATH) and "--carotene-only" not in sys.argv:
     views.append(carotene_view())
 HOW = ("<p>Excited states from time-dependent density functional theory in PySCF" + (" (β-carotene in ORCA)" if os.path.exists(CA_PATH) else "") + ". Polyenes: TD-B3LYP/6-31+G*, 10 singlet states, at B3LYP/6-31G* geometries (the same calculations as the Chapter 14 π-orbital figure). "
