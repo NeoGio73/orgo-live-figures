@@ -45,7 +45,7 @@
     "plain": "<p><b>Elimination makes alkenes:</b> lose HX with a base (dehydrohalogenation) or lose H₂O with an acid (dehydration).</p><p>In biology, the OH is two carbons from a C=O.</p>"
    },
    "examples": {
-    "sports": "Addition and elimination are a substitution and its reverse: one player on, one player off.",
+    "sports": "Addition and elimination are reverses of each other: one player on, one player off.",
     "music": "Elimination is a rest: take a note out and the line closes up into a new chord.",
     "food": "Your body builds fats by a cycle that includes a dehydration step every two carbons.",
     "gaming": "Add and eliminate are inverse moves, like equip and unequip.",
@@ -288,7 +288,7 @@
    "part": "p1"
   },
   {
-   "q": "Dehydration needs:",
+   "q": "Lab dehydration of an alcohol usually uses:",
    "options": [
     "a strong acid",
     "a strong base",
