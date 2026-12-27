@@ -15,8 +15,15 @@ IN = os.environ.get("REACT6_OUT", os.path.join(HERE, "react6_data"))
 M = load_dir(IN)
 import symnum
 SIGMA = symnum.load_table(HERE)   # rotational symmetry numbers: PySCF's thermo() used 1 for most nonlinear molecules
+SO_KJ = {"F": 1.6, "Cl": 3.5, "Br": 14.7}   # spin-orbit stabilization of the free 2P atoms (from their fine-structure splittings), kJ/mol per atom
 def S(k):
-    p = os.path.join(IN, f"sp_{k}.json"); return symnum.fix(json.load(open(p)), k, SIGMA) if os.path.exists(p) else None
+    p = os.path.join(IN, f"sp_{k}.json")
+    if not os.path.exists(p): return None
+    d = symnum.fix(json.load(open(p)), k, SIGMA)
+    if k in SO_KJ:   # the calculations treat the free halogen atom without spin-orbit coupling, which leaves it too high in energy
+        for f in ("e_wb97mv_tz", "ccsdt"):
+            if d.get(f) is not None: d[f] -= SO_KJ[k] / HART
+    return d
 views, mols = [], {}
 TEAL, ORANGE, GREY, PURPLE = "#2a7f84", "#c0611a", "#888", "#7a5aa6"
 R_kJ, T0 = 8.314462618e-3, 298.15
@@ -46,11 +53,11 @@ if all(k in M for k, _ in PK):
         return q[c] + sum(q[j] for j, s in enumerate(e) if s == "H" and np.linalg.norm(X[j] - X[c]) < 1.2)   # CH3 group charge
     rows = [[n, f"{sgn(M[k]['esp_min_au'] * HART, 0)} kJ/mol", f"{sgn(M[k]['esp_max_au'] * HART, 0)} kJ/mol"] for k, n in PK]
     txt = (f"Section 6.3, computed: charge maps of nucleophiles and electrophiles, all on one color scale. Chloromethane's CH₃ group carries a charge of {sgn(qC('chloromethane'))} "
-           f"(electron-poor, blue), methyllithium's {sgn(qC('methyllithium'))} (electron-rich, red): the same carbon flips polarity when bonded to a metal instead of a halogen. "
+           f"(electron-poor, blue), methyllithium's {sgn(qC('methyllithium'))} (electron-rich, red): the same CH₃ group flips polarity when bonded to a metal instead of a halogen (the carbon atom itself is negative in both, more so in methyllithium). "
            "Ethylene's most negative region sits above and below the C=C bond, where its π electrons are: the double bond is the nucleophile. "
            "Water's and ammonia's lone pairs are red (nucleophiles), and their hydrogens blue (they can give up H⁺, as electrophiles). Formaldehyde's oxygen is red and its carbon electron-poor: a carbonyl reacts with nucleophiles at carbon. "
-           "HCl stands in for HBr, whose maps the basis sets used here can't make: its hydrogen is the bluest spot in the view.")
-    views.append({"id": "polar", "kind": "3d", "tab": "Section 6.3", "sub": "nucleophiles, electrophiles", "mols": keys, "colors": col, "scale": sc, "title": "Where the electrons are", "text": txt,
+           "HCl stands in for HBr, whose maps the basis-set library used here can't make: its hydrogen is strongly blue, as are the O–H hydrogens of water and methanol.")
+    views.append({"id": "polar", "kind": "3d", "tab": "Sections 6.3–6.4", "sub": "nucleophiles, electrophiles", "mols": keys, "colors": col, "scale": sc, "title": "Where the electrons are", "text": txt,
                   "table": {"caption": "B3LYP/6-31G* geometries; electrostatic potential at B3LYP/6-31+G* on the 0.002 e/bohr³ surface; CH₃ group charges from intrinsic atomic orbitals.",
                             "head": ["Molecule", "Most negative point", "Most positive point"], "rows": rows}})
     mols["polar"] = {k: mol_entry(M[k], n) for k, n in PK}
@@ -73,15 +80,15 @@ if all(S(k) for k in R_ + P_):
             ["ΔS°, kJ/(K·mol)"] + [m(res[l]['dS'], 3) for l in res] + ["−0.132"],
             ["ΔG°, kJ/mol"] + [m(res[l]['dG']) for l in res] + ["−44.8"],
             ["K<sub>eq</sub> at 298 K"] + [kfmt(res[l]["K"]) for l in res] + ["7.1 × 10<sup>7</sup>"]]
-    bars = [(f"ΔH°, {bl}", best["dH"], TEAL, f"{m(best['dH'])} kJ/mol"), ("ΔH°, textbook", -84.1, GREY, "−84.1 kJ/mol"),
-            (f"−TΔS°, {bl}", -T0 * best["dS"], TEAL, f"+{-T0 * best['dS']:.1f} kJ/mol"), ("−TΔS°, textbook", 39.3, GREY, "+39.3 kJ/mol"),
+    bars = [(f"ΔH°, {bl}", best["dH"], TEAL, f"{m(best['dH'])} kJ/mol"), ("ΔH°, from textbook ΔG° and ΔS°", -84.1, GREY, "−84.1 kJ/mol"),
+            (f"−TΔS°, {bl}", -T0 * best["dS"], TEAL, f"+{-T0 * best['dS']:.1f} kJ/mol"), ("−TΔS°, from textbook ΔS°", 39.3, GREY, "+39.3 kJ/mol"),
             (f"ΔG°, {bl}", best["dG"], TEAL, f"{m(best['dG'])} kJ/mol"), ("ΔG°, textbook", -44.8, GREY, "−44.8 kJ/mol")]
     svg = hbars(bars, "kJ/mol at 298 K", (-110, 60), L=200, xstep=20)
-    txt = (f"Section 6.7, computed: CH₂=CH₂ + HBr → CH₃CH₂Br from scratch, as isolated gas-phase molecules. {bl} gives ΔH° = {m(best['dH'])} kJ/mol (exothermic; the book's values give −84.1) "
-           f"and ΔS° = {m(best['dS'], 3)} kJ/(K·mol) (the book: −0.132), negative because two molecules become one. Together, ΔG° = ΔH° − TΔS° = {m(best['dG'])} kJ/mol (the book: −44.8), "
+    txt = (f"Section 6.7, computed: CH₂=CH₂ + HBr → CH₃CH₂Br from scratch, as isolated gas-phase molecules. {bl} gives ΔH° = {m(best['dH'])} kJ/mol (exothermic; the book's values give −84.1 kJ/mol) "
+           f"and ΔS° = {m(best['dS'], 3)} kJ/(K·mol) (the book: −0.132 kJ/(K·mol)), negative because two molecules become one. Together, ΔG° = ΔH° − TΔS° = {m(best['dG'])} kJ/mol (the book: −44.8 kJ/mol), "
            f"so K<sub>eq</sub> = e<sup>−ΔG°/RT</sup> ≈ {kfmt(best['K'])} (the book: 7.1 × 10<sup>7</sup>). "
            f"Because K depends exponentially on ΔG°, every 5.7 kJ/mol in ΔG° multiplies K by ten at 298 K: the {abs(best['dG'] + 44.8):.1f} kJ/mol between the computed and textbook ΔG° makes K differ by a factor of {np.exp(abs(best['dG'] + 44.8) / (R_kJ * T0)):.1f}. "
-           + (f"CCSD(T), usually the reference method, gives ΔH° = {m(ccr['dH'])} kJ/mol and ΔG° = {m(ccr['dG'])} kJ/mol here, further off: with the cc-pVTZ basis set affordable on this machine, CCSD(T) bond energies are not yet converged (bromine especially), a known limit of the method at this size. " if ccr else "")
+           + (f"CCSD(T), usually the reference method, gives ΔH° = {m(ccr['dH'])} kJ/mol and ΔG° = {m(ccr['dG'])} kJ/mol here. Measured gas-phase values put ΔH° near −78 to −81 kJ/mol, so the two methods bracket experiment; the book's −84.1 kJ/mol is worked out from its ΔG° and ΔS°. Both columns take their entropy from the same M06-2X frequencies. (With the cc-pVTZ basis set affordable on this machine, CCSD(T) bond energies are not fully converged, a known limit of the method at this size.) " if ccr else "")
            + "Entropy alone works against the addition by about 40 kJ/mol; the strong new C–H and C–Br bonds pay for it.")
     views.append({"id": "thermo", "kind": "plot", "tab": "Section 6.7", "sub": "ΔH, ΔS, ΔG, K", "title": "Ethylene + HBr, from first principles", "text": txt,
                   "variants": [{"label": "ΔH°, −TΔS° and ΔG°", "svg": svg}],
@@ -108,12 +115,12 @@ if len(recs) >= 15:
     dd = np.array([r[2] - r[1] for r in recs]); cc_ = [(r[3] - r[1]) for r in recs if r[3] is not None]
     worst = max(recs, key=lambda r: abs((r[3] if r[3] is not None else r[2]) - r[1]))
     txt = (f"Section 6.8, computed: {len(recs)} bond strengths of Table 6.3, each the enthalpy at 25 °C of the two radicals minus that of the molecule. "
-           f"ωB97M-V, a modern density functional, lands within {np.mean(np.abs(dd)):.0f} kJ/mol of the table on average (largest gap {np.max(np.abs(dd)):.0f}). "
+           f"ωB97M-V, a modern density functional, lands within {np.mean(np.abs(dd)):.0f} kJ/mol of the table on average (largest gap {np.max(np.abs(dd)):.0f} kJ/mol). "
            + (f"CCSD(T), the 'gold standard', affordable here only for the smaller molecules and radicals, averages {np.mean(np.abs(cc_)):.0f} kJ/mol off for {len(cc_)} bonds. " if cc_ else "")
-           + f"The order of the table is reproduced: from Br–Br and Cl–Cl, the weakest, to the C=C double bond of ethylene. "
-           f"The biggest difference is {worst[0]} ({worst[1]} in the table, {(worst[3] if worst[3] is not None else worst[2]):.0f} computed by CCSD(T), {[r[2] for r in recs if r[0] == worst[0]][0]:.0f} by ωB97M-V). "
-           + ("A <a href=\"https://escholarship.org/uc/item/3s25w17g\">methylamine photodissociation study</a> lists the CH₃–NH₂ dissociation energy as 3.633 eV, about 351 kJ/mol, close to the computed values, so the table's 386 may be a misprint. " if worst[0] == "CH₃–NH₂" else "")
-           + "CCSD(T) with the cc-pVTZ basis set affordable here runs systematically low, because its bond energies need larger basis sets to converge. "
+           + f"The table's broad order is reproduced, from Br–Br, HO–OH and Cl–Cl, the weakest, to the C=C double bond of ethylene, though a few neighboring bonds swap places. "
+           f"The biggest difference is {worst[0]} ({worst[1]} kJ/mol in the table, {(worst[3] if worst[3] is not None else worst[2]):.0f} computed by CCSD(T), {[r[2] for r in recs if r[0] == worst[0]][0]:.0f} by ωB97M-V). "
+           + ("A <a href=\"https://escholarship.org/uc/item/3s25w17g\">methylamine photodissociation study</a> lists the CH₃–NH₂ dissociation energy as 3.633 eV, about 351 kJ/mol, closer to the computed values (it is a reaction enthalpy with no temperature given, likely 0 K; 298 K values run about 5 kJ/mol higher), so the table's 386 kJ/mol may be a misprint. " if worst[0] == "CH₃–NH₂" else "")
+           + "CCSD(T) with the cc-pVTZ basis set affordable here runs systematically low, probably mostly because its bond energies need larger basis sets to converge (no larger basis was tried). The free F, Cl and Br atoms include their spin–orbit stabilization (1.6, 3.5 and 14.7 kJ/mol per atom), which the calculations leave out; without it, bonds to bromine would come out about 15 kJ/mol per Br atom too strong. "
            "Hover over a point for its values.")
     rows = [[lab, f"{book}", f"{dft:.0f}", "—" if ccv is None else f"{ccv:.0f}"] for lab, book, dft, ccv in recs]
     views.append({"id": "bde", "kind": "plot", "tab": "Section 6.8", "sub": "bond strengths", "title": "Table 6.3, recomputed", "text": txt,
@@ -174,17 +181,17 @@ if all(S(k) for k in base + ["HCl", "CH3", "CH3Cl"]) and T1 and "atoms" in T1:
     rows += [["Step (b): ·CH₃ + Cl₂ → CH₃Cl + Cl·", f1(E["end"] - E["mid"]), f1(Hh["end"] - Hh["mid"]), f"{bk_b:+d}".replace("-", "−")],
              ["Overall: CH₄ + Cl₂ → CH₃Cl + HCl", f1(E["end"]), f1(Hh["end"]), f"{bk_a + bk_b:+d}".replace("-", "−")]]
     txt = (f"Sections 6.6, 6.9 and 6.10, computed: a real energy diagram, for the chain reaction that chlorinates methane. It plots the potential energy, the energy of the atoms held still at each point, as computed with {lname}. "
-           f"In step (a), a chlorine radical pulls a hydrogen atom off methane through a transition state {m(E['t1'], 0)} kJ/mol up, Cl···H···CH₃ in a straight line, the C–H bond half broken and the H–Cl bond half formed "
+           f"In step (a), a chlorine radical pulls a hydrogen atom off methane through a transition state {m(E['t1'], 0)} kJ/mol up, Cl···H···CH₃ in a straight line. It is a late, product-like transition state, as the Hammond postulate predicts for an uphill step: the C–H bond has stretched 0.42 Å, to 1.51 Å, while the H–Cl bond is only 0.12 Å longer than in HCl, and the methyl group is already nearly flat "
            f"(one imaginary vibration, {T1['imag_cm'][0]:.0f}i cm⁻¹: the hydrogen moving between carbon and chlorine). The step ends {m(E['mid'], 0)} kJ/mol up, at the methyl radical, an intermediate. "
            f"In enthalpy at 25 °C, the quantity Table 6.3 deals in, step (a) is {f1(Hh['mid'])} kJ/mol (the table's bond strengths give {f1(bk_a).replace('.0', '')}: 439 kJ/mol to break CH₃–H, 431 back from forming H–Cl). "
-           f"Vibrations change the picture in a way the drawn diagrams can't show: the stretching C–H bond loses most of its zero-point energy at the transition state, which lowers the transition state's enthalpy to {f1(Hh['t1'])} kJ/mol, about as high as the products. "
-           f"Step (b), ·CH₃ taking a chlorine atom from Cl₂, is steeply downhill ({f1(Hh['end'] - Hh['mid'])} kJ/mol in enthalpy; the table gives {m(bk_b, 0)}) "
-           + (f"over a barrier of only {m(E['t2'] - E['mid'], 0)} kJ/mol, " if t2ok and E["t2"] > E["mid"] else "with almost no barrier (a search for its transition state wandered over a nearly flat surface), ")
-           + f"and it gives back Cl·, so the cycle repeats. Overall, CH₄ + Cl₂ → CH₃Cl + HCl releases {m(-Hh['end'], 0)} kJ/mol (the table: {-(bk_a + bk_b)}). "
+           f"Vibrations change the picture in a way the drawn diagrams can't show: the stretching C–H bond loses most of its zero-point energy at the transition state, which lowers the transition state's enthalpy to {f1(Hh['t1'])} kJ/mol, slightly below the products' (an artifact of adding harmonic vibrations at single points: in potential energy the barrier is clear). "
+           f"Step (b), ·CH₃ taking a chlorine atom from Cl₂, is steeply downhill ({f1(Hh['end'] - Hh['mid'])} kJ/mol in enthalpy; the table gives {m(bk_b, 0)} kJ/mol) "
+           + (f"over a barrier of only {m(E['t2'] - E['mid'], 0)} kJ/mol, " if t2ok and E["t2"] > E["mid"] else "with no barrier found at this level (a transition-state search did not converge), ")
+           + f"and it gives back Cl·, so the cycle repeats. Overall, CH₄ + Cl₂ → CH₃Cl + HCl releases {m(-Hh['end'], 0)} kJ/mol (the table: {-(bk_a + bk_b)} kJ/mol). "
            "The slow step, the one with the highest transition state, is the first.")
     views.append({"id": "chain", "kind": "plot", "tab": "Sections 6.6–6.10", "sub": "energy diagram", "title": "The energy diagram of a chain reaction", "text": txt,
                   "variants": [{"label": "Methane chlorination", "svg": svg}],
-                  "table": {"caption": f"Relative to Cl· + CH₄ + Cl₂: M06-2X/def2-SVP geometries and harmonic frequencies (transition states with exactly one imaginary frequency), electronic energies at {lname}{'/cc-pVTZ' if lvl == 'cc' else '/def2-TZVP'}. ΔE: potential energy, no vibrations; ΔH: enthalpy at 298 K. Textbook column: differences of Table 6.3 bond strengths (enthalpies).",
+                  "table": {"caption": f"Relative to Cl· + CH₄ + Cl₂: M06-2X/def2-SVP geometries and harmonic frequencies (the one transition state found has exactly one imaginary frequency; the free halogen atoms include spin–orbit stabilization), electronic energies at {lname}{'/cc-pVTZ' if lvl == 'cc' else '/def2-TZVP'}. ΔE: potential energy, no vibrations; ΔH: enthalpy at 298 K. Textbook column: differences of Table 6.3 bond strengths (enthalpies).",
                             "head": ["", "ΔE, kJ/mol", "ΔH (25 °C), kJ/mol", "From Table 6.3"], "rows": rows}})
     mols["chain"] = {}
 
@@ -193,7 +200,7 @@ views.sort(key=lambda v: ORDER.index(v["id"]))
 BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
 how = ("<p>Charge maps: B3LYP/6-31G* geometries, B3LYP/6-31+G* electrostatic potential on the 0.002 e/bohr<sup>3</sup> surface (PySCF).</p>"
        "<p>Reaction energies, bond strengths and the chain reaction: M06-2X/def2-SVP geometries and harmonic frequencies (Hessians from analytic gradients by finite differences; radicals unrestricted), thermal corrections at 298.15 K and 1 atm; "
-       "electronic energies at ωB97M-V/def2-TZVP and, for the smaller species, CCSD(T)/cc-pVTZ (frozen core). Transition states located with geomeTRIC (PySCF).</p>")
+       "electronic energies at ωB97M-V/def2-TZVP and, for the smaller species, CCSD(T)/cc-pVTZ (frozen core). The transition state was located with geomeTRIC (PySCF); thermal corrections are rigid-rotor, harmonic-oscillator, with rotational symmetry numbers; the free F, Cl and Br atoms are lowered by their spin–orbit energies (1.6, 3.5 and 14.7 kJ/mol).</p>")
 index = {"title": "Organic reactions, computed", "where": "Live figure for Sections 6.3–6.10",
          "caption": "<b>Live figure.</b> Charge maps of nucleophiles and electrophiles; the thermodynamics of ethylene + HBr from first principles; the bond strengths of Table 6.3 recomputed; and a real energy diagram, with transition states, for the radical chlorination of methane.",
          "credit": "An original companion figure for Chapter 6 of " + BOOK, "how": how, "views": views}

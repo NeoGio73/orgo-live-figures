@@ -90,7 +90,7 @@
    "examples": {
     "sports": "A heterolytic split is one team keeping the ball; homolytic, both teams getting one.",
     "music": "A duet splitting up: either one singer keeps both parts, or each takes one.",
-    "food": "Browning and rancid fats involve radical reactions; most cooking chemistry is polar.",
+    "food": "Fats going rancid involves radical reactions; most cooking chemistry, browning included, is polar.",
     "gaming": "Full arrows move two electrons, fishhooks move one: two different move animations.",
     "health": "Antioxidants in your diet mop up radicals before they damage cells.",
     "racing": "A radical is like a car with one wheel loose: unstable until it grabs what it needs."
@@ -135,7 +135,7 @@
     "music": "A charge map is a heat map of a stage: red where the energy is, blue where it's missing.",
     "food": "Vinegar's acetic acid donates H⁺: an electrophile in the kitchen.",
     "gaming": "Red zones donate, blue zones accept: read the charge map like a minimap.",
-    "health": "Many drugs act as electrophiles that bond to a nucleophilic site on a target enzyme.",
+    "health": "Some drugs act as electrophiles that bond to a nucleophilic site on a target enzyme.",
     "racing": "Opposite charges attract like magnets on a slot-car track."
    },
    "visual": [

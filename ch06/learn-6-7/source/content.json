@@ -42,7 +42,7 @@
    "title": "Equilibria, rates and energy changes",
    "text": {
     "book": "<p>Every reaction can run forward or backward. For aA + bB ⇌ cC + dD, the equilibrium constant is K<sub>eq</sub> = [C]<sup>c</sup>[D]<sup>d</sup>/[A]<sup>a</sup>[B]<sup>b</sup>. K<sub>eq</sub> much larger than 1 means products are favored; near 1, both are present; much smaller than 1, the reaction runs backward. For ethylene + HBr, K<sub>eq</sub> ≈ 7.1 × 10<sup>7</sup> at room temperature, so more than 99.999 99% of the ethylene becomes bromoethane; above about 10<sup>3</sup>, less than 0.1% of the reactant is left.</p><p>The <b>Gibbs free-energy change</b> ΔG = G<sub>products</sub> − G<sub>reactants</sub> decides: negative is <b>exergonic</b>, positive <b>endergonic</b>. Standard values (ΔG°: 1 atm, usually 298 K; ΔG°′ for biology, pH 7.0 and 1.0 M) relate to K<sub>eq</sub> by ΔG° = −RT ln K<sub>eq</sub>, with R = 8.314 J/(K·mol): for ethylene + HBr, ΔG° = −44.8 kJ/mol. ΔG° = ΔH° − TΔS°. The <b>enthalpy change</b>, the heat of reaction, measures the change in bonding energy (negative: <b>exothermic</b>); the <b>entropy change</b> measures the change in freedom of motion: positive for A → B + C, negative for A + B → C, such as ethylene + HBr, ΔS° = −0.132 kJ/(K·mol). K<sub>eq</sub> tells how far a reaction goes, not how fast: gasoline is stable at 298 K despite a huge K<sub>eq</sub> for burning.</p>",
-    "plain": "<p><b>K<sub>eq</sub></b> ≫ 1: products. <b>ΔG° = −RT ln K<sub>eq</sub></b>: negative = exergonic.</p><p><b>ΔG° = ΔH° − TΔS°.</b> Ethylene + HBr: K 7.1 × 10⁷, ΔG° −44.8, ΔS° −0.132 kJ/(K·mol).</p><p>Equilibrium ≠ rate.</p>"
+    "plain": "<p><b>K<sub>eq</sub></b> ≫ 1: products. <b>ΔG° = −RT ln K<sub>eq</sub></b>: negative = exergonic.</p><p><b>ΔG° = ΔH° − TΔS°.</b> Ethylene + HBr: K 7.1 × 10⁷, ΔG° −44.8 kJ/mol, ΔS° −0.132 kJ/(K·mol).</p><p>Equilibrium ≠ rate.</p>"
    },
    "examples": {
     "sports": "K tells you who wins the game; the rate tells you how long it takes.",
@@ -89,7 +89,7 @@
    "short": "Bond strengths",
    "title": "Bond dissociation energies",
    "text": {
-    "book": "<p>Heat is released when bonds form and absorbed when they break. The energy needed to break a bond into two radical fragments in the gas phase at 25 °C is the <b>bond strength</b>, or <b>bond dissociation energy (D)</b>. A C–H bond in methane has D = 439.3 kJ/mol (105.0 kcal/mol): 439.3 kJ/mol must be added to break it into ·CH<sub>3</sub> and ·H, and the same amount is released when they combine. Table 6.3 lists many others, from Cl–Cl (242) and Br–Br (194) to H–F (570) and the C=C bond of ethylene (728).</p><p>Because forming product bonds releases heat and breaking reactant bonds absorbs it, exothermic reactions are favored by weak bonds in the reactants and strong bonds in the products. \"Energy-rich\" compounds such as ATP aren't special; they have relatively weak bonds. When glycerol 3-phosphate reacts with water only 9 kJ/mol of heat is released (ΔH°′ = −9 kJ/mol), but ATP releases 30 kJ/mol, because the bond broken in ATP is substantially weaker.</p>",
+    "book": "<p>Heat is released when bonds form and absorbed when they break. The energy needed to break a bond into two radical fragments in the gas phase at 25 °C is the <b>bond strength</b>, or <b>bond dissociation energy (D)</b>. A C–H bond in methane has D = 439.3 kJ/mol (105.0 kcal/mol): 439.3 kJ/mol must be added to break it into ·CH<sub>3</sub> and ·H, and the same amount is released when they combine. Table 6.3 lists many others, from Cl–Cl (242 kJ/mol) and Br–Br (194 kJ/mol) to H–F (570 kJ/mol) and the C=C bond of ethylene (728 kJ/mol).</p><p>Because forming product bonds releases heat and breaking reactant bonds absorbs it, exothermic reactions are favored by weak bonds in the reactants and strong bonds in the products. \"Energy-rich\" compounds such as ATP aren't special; they have relatively weak bonds. When glycerol 3-phosphate reacts with water only 9 kJ/mol of heat is released (ΔH°′ = −9 kJ/mol), but ATP releases 30 kJ/mol, because the bond broken in ATP is substantially weaker.</p>",
     "plain": "<p><b>D:</b> energy to break a bond into two radicals (gas, 25 °C). CH₃–H: 439 kJ/mol.</p><p><b>Exothermic</b> when weak bonds break and strong bonds form. ATP's bond is weak: 30 versus 9 kJ/mol.</p>"
    },
    "examples": {
@@ -191,7 +191,7 @@
    "examples": {
     "sports": "An enzyme is a specialist coach; a lab catalyst, a generalist trainer.",
     "music": "Lab chemistry is a solo; biology is an orchestra with a conductor for every part.",
-    "food": "Yeast enzymes ferment sugar at room temperature; the lab would need heat and acid.",
+    "food": "Yeast enzymes ferment sugar into ethanol at room temperature.",
     "gaming": "Coenzymes are reusable power-ups: ATP gets recharged and spent again.",
     "health": "Hexokinase starts the metabolism of every glucose you eat.",
     "racing": "An enzyme's active site is a pit box built for one car."
@@ -229,7 +229,7 @@
    "title": "Chemistry Matters: where do drugs come from?",
    "text": {
     "book": "<p>U.S. pharmaceutical companies spent some $200 billion on drug research and development in 2020, and government agencies and private foundations another $28 billion. From 1983 to 2022, the result was 1237 <i>new molecular entities</i> (NMEs) approved by the FDA. A study at the U.S. National Cancer Institute found that only about 33% of new drugs are entirely synthetic and unrelated to any natural substance. The other 67% take their lead from nature: vaccines and engineered proteins 15%, unmodified <i>natural products</i> (small molecules from bacteria, plants, algae and other organisms) 24%, and chemically modified natural products 28%.</p><p>After a candidate is found among thousands screened, it takes on average 9 to 10 years to win approval. Safety in animals and an economical synthesis come first, then an Investigational New Drug (IND) application. Phase I trials in healthy volunteers check safety (about 70% pass); phase II, 1 to 2 years in several hundred patients, checks safety and efficacy (about 33% of the original group pass); phase III, on a large sample of patients, documents safety, dosage and efficacy, and only about 25% of the original group reach the end. A New Drug Application (NDA) then goes to the FDA, whose review can take another 2 years. Ten years and at least $500 million later, about 20% of the drugs that began testing are approved. Gardasil, introduced in June 2006, was the first vaccine approved to prevent a cancer.</p>",
-    "plain": "<p><b>Sources:</b> 33% synthetic; 67% from nature (24% natural products, 28% modified, 15% biologics).</p><p><b>Trials:</b> phase I (70% pass), II (33%), III (25%); ~10 years, $500 million+, ~20% approved.</p>"
+    "plain": "<p><b>Sources:</b> 33% synthetic; 67% from nature (24% natural products, 28% modified, 15% biologics).</p><p><b>Trials:</b> phase I (70% pass), II (33% of the original group), III (25% of the original group); ~10 years, $500 million+, ~20% approved.</p>"
    },
    "examples": {
     "sports": "Drug trials are a playoff bracket: most entrants go home early.",

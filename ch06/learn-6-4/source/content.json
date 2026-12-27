@@ -245,15 +245,15 @@
    "part": "p2"
   },
   {
-   "q": "A neutral electrophile's accepting atom must be:",
+   "q": "In a neutral electrophile, the atom that ultimately keeps the electron pair is usually:",
    "options": [
-    "electronegative, like O or N",
+    "electronegative, like O, N or a halogen",
     "carbon",
     "hydrogen",
     "a metal"
    ],
    "a": 0,
-   "why": "Rule 3.",
+   "why": "Rule 3: in HBr the pair is accepted by H, but bromine ends up with it, as Br⁻.",
    "part": "p2"
   },
   {
