@@ -92,7 +92,7 @@
     "music": "Flip a score upside down (180°) and a careful reader can still play it; turn it sideways (90°) and you get a different piece.",
     "food": "Glucose drawn as a Fischer projection looks like a kebab: four chirality centers stacked on one skewer, each with an H and an OH sticking out to the sides.",
     "gaming": "Rotating three groups while holding one still is like spinning a character around its own axis: same character, new pose. A 90° turn of the projection is a mirror-world copy.",
-    "health": "Many drugs have chirality centers; Fischer projections were invented for sugars but work for any of them, such as alanine.",
+    "health": "Many drugs have chirality centers; Fischer projections were invented for sugars but work for any molecule with one, amino acids such as alanine included.",
     "racing": "Read the steering wheel the right way up: with H at the top, clockwise 1 → 2 → 3 is <i>R</i>."
    },
    "visual": [
@@ -133,9 +133,9 @@
    "examples": {
     "sports": "D or L is decided by one player only, the last one in the lineup: where the bottom –OH stands.",
     "music": "D and L are like a piece and its mirror-image transcription: every note's direction is reversed, not just the last one.",
-    "food": "The glucose and fructose in fruit and honey are D sugars. L-Glucose tastes sweet too but isn't found in nature.",
+    "food": "The glucose and fructose in fruit and honey are D sugars. L-Glucose, their mirror image, isn't found in nature.",
     "gaming": "An L sugar is the mirror-world version of a D sugar: every stereocenter is flipped, not just the boss at the bottom.",
-    "health": "Your enzymes are built for D sugars; the L forms mostly aren't recognized, which is why L-glucose isn't a normal food.",
+    "health": "Most of your sugar-handling enzymes are built for D sugars, which is why L-glucose isn't a normal food (L-fucose is one of the few L sugars the body uses).",
     "racing": "D and L are left- and right-hand-drive versions of the same car: every control is mirrored."
    },
    "visual": [

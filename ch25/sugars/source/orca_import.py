@@ -29,6 +29,11 @@ def jobs(path):
         imag = [float(x) for x in re.findall(r"^\s*\d+:\s+(-?\d+\.\d+) cm", b, re.M) if float(x) < 0]
     return E, imag, "VIBRATIONAL FREQUENCIES" in parts[0], "HURRAY" in parts[0]
 
+def gcorr(path):
+    """G − E(el) at 298.15 K from the frequency job, or None."""
+    g = re.findall(r"G-E\(el\)\s+\.\.\.\s+(-?\d+\.\d+) Eh", open(path).read())
+    return float(g[-1]) if g else None
+
 for k, (smi, name, want) in SP.items():
     out = os.path.join(ORCA, k + ".out")
     if not os.path.exists(out): print("missing", k); continue
@@ -44,7 +49,7 @@ for k, (smi, name, want) in SP.items():
              if np.linalg.norm(X[i] - X[j]) < 1.25 * (COV[sym[i]] + COV[sym[j]])]
     res = {"key": k, "smiles": smi, "name": name, "charge": 0, "want": want,
            "energy_opt_basis_hartree": E[0], "energy_hartree": E[1], "energy_water_hartree": E[2],
-           "imag_cm": imag, "freq_done": freq, "opt_converged": conv, "kept_ring_form": bool(ok),
+           "imag_cm": imag, "freq_done": freq, "g_minus_eel_hartree": gcorr(out), "opt_converged": conv, "kept_ring_form": bool(ok),
            "subs_after": {f"{a}-{j}": v for r, sd in info.items() for (a, j), v in sd.items()},
            "subs_start": START[k]["subs"], "mmff_kcal": START[k]["mmff_kcal"],
            "atoms": [{"el": s, "xyz": [round(float(v), 4) for v in x]} for s, x in zip(sym, X)], "bonds": bonds,

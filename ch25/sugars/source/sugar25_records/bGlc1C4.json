@@ -342,5 +342,6 @@
 0.9721
 ]
 ],
-"method": "ORCA 6.1.1: B3LYP/6-31G* (RIJCOSX) gas-phase geometry; B3LYP/6-31+G* energies, gas and CPCM water"
+"method": "ORCA 6.1.1: B3LYP/6-31G* (RIJCOSX) gas-phase geometry; B3LYP/6-31+G* energies, gas and CPCM water",
+"g_minus_eel_hartree": 0.16419035
 }
