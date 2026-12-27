@@ -58,7 +58,7 @@ GILMAN_ME = "C[Cu-]C"   # the cuprate anion; Li⁺ is written beside it as text 
 
 # ================================================================ page 1: 10.1-10.3
 P1 = {"names": {}, "bars": {}, "steps": {}, "rx": {}, "bank": {}}
-P1["names"]["haloalkanes"] = {"title": "Name that alkyl halide (Section 10.1)", "note": "Halogens are substituents on the parent chain, numbered like alkyl groups; ties go to alphabetical order.", "items": [
+P1["names"]["haloalkanes"] = {"title": "Name that organohalide (Section 10.1 and the chapter opener)", "note": "Halogens are substituents on the parent chain, numbered like alkyl groups; ties go to alphabetical order.", "items": [
     {"mol": M("CC(C)CC(C)C(Br)CC", ""), "name": "5-bromo-2,4-dimethylheptane", "why": "Number from the end nearer the first substituent (a methyl at C2)."},
     {"mol": M("CC(Br)CC(C)C(C)CC", ""), "name": "2-bromo-4,5-dimethylheptane", "why": "Here the bromine is the first substituent from the left end."},
     {"mol": M("BrCCC(Cl)C(C)C", ""), "name": "1-bromo-3-chloro-4-methylpentane", "why": "Different halogens are each numbered and listed alphabetically."},
@@ -78,11 +78,11 @@ P1["steps"]["radical"] = {"title": "Radical chlorination of methane (Figure 10.2
     {"d": [M("ClCl", "Cl₂"), "hν →", M("[Cl]", "2 Cl·")], "t": "<b>Initiation.</b> Light breaks the weak Cl–Cl bond into two chlorine radicals."},
     {"d": [M("[Cl]", "Cl·"), PLUS, M("C", "CH₄"), "→", M("Cl", "HCl"), PLUS, M("[CH3]", "·CH₃")], "t": "<b>Propagation 1.</b> A chlorine radical abstracts a hydrogen atom, giving HCl and a methyl radical."},
     {"d": [M("[CH3]", "·CH₃"), PLUS, M("ClCl", "Cl₂"), "→", M("CCl", "CH₃Cl"), PLUS, M("[Cl]", "Cl·")], "t": "<b>Propagation 2.</b> The methyl radical takes a chlorine atom from Cl₂, making product and a new Cl·, which goes back to step 1: a self-sustaining cycle."},
-    {"d": [M("[Cl]", "Cl·"), "+ Cl· →", M("ClCl", "Cl₂"), "·", M("[CH3]", "·CH₃"), "+ Cl· →", M("CCl", "CH₃Cl"), "·", M("[CH3]", "·CH₃"), "+ ·CH₃ →", M("CC", "CH₃CH₃")], "t": "<b>Termination.</b> Occasionally two radicals meet and combine, ending a chain."},
+    {"d": [M("[Cl]", "Cl·"), "+ Cl· →", M("ClCl", "Cl₂"), ";", M("[CH3]", "·CH₃"), "+ Cl· →", M("CCl", "CH₃Cl"), ";", M("[CH3]", "·CH₃"), "+ ·CH₃ →", M("CC", "CH₃CH₃")], "t": "<b>Termination.</b> Occasionally two radicals meet and combine, ending a chain."},
     {"d": [M("C", "CH₄"), "Cl₂ →", M("CCl", "CH₃Cl"), "Cl₂ →", M("ClCCl", "CH₂Cl₂"), "Cl₂ →", M("ClC(Cl)Cl", "CHCl₃"), "Cl₂ →", M("ClC(Cl)(Cl)Cl", "CCl₄")], "t": "<b>The problem:</b> chlorination doesn't stop at one chlorine, so mixtures result. Radical halogenation is a poor way to make a single alkyl halide."}]}
 P1["bars"]["react"] = {"title": "Reactivity of C–H bonds toward radical chlorination, per hydrogen (Section 10.2)", "unit": "×", "keyA": "reactivity relative to a primary H", "keyB": "",
     "rows": [["primary (–CH₃)", 1, "", 0], ["secondary (–CH₂–)", 3.5, "", 0], ["tertiary (R₃CH)", 5, "", 0]],
-    "text": "Butane gives 30% 1-chlorobutane from six primary H (5% each) and 70% 2-chlorobutane from four secondary H (17.5% each): 17.5 ÷ 5 = 3.5. 2-Methylpropane: 65% from nine primary H (7.2% each), 35% from one tertiary H: 35 ÷ 7.2 = 5.",
+    "text": "Butane gives 30% 1-chlorobutane from six primary H (5% each) and 70% 2-chlorobutane from four secondary H (17.5% each): 17.5% ÷ 5% = 3.5. 2-Methylpropane: 65% from nine primary H (7.2% each), 35% from one tertiary H: 35% ÷ 7.2% = 5.",
     "note": "Calculated from the product ratios in Section 10.2."}
 P1["bars"]["bde"] = {"title": "C–H bond strengths: the weaker the bond, the more stable the radical (Sections 10.2 and 10.3)", "unit": "kJ/mol", "keyA": "bond dissociation energy", "keyB": "",
     "rows": [["vinylic C–H", 465, "", 0], ["primary C–H", 421, "", 0], ["secondary C–H", 410, "", 0], ["tertiary C–H", 400, "", 0], ["allylic C–H", 370, "", 0]],
@@ -97,11 +97,11 @@ P1["steps"]["nbs"] = {"title": "Allylic bromination with NBS (Figure 10.3)", "no
     {"d": [M(BRCHX, "3-bromocyclohexene"), "KOH →", M("C1=CC=CCC1", "1,3-cyclohexadiene")], "t": "<b>Using the product.</b> Elimination of HBr with base turns an allylic bromide into a diene (Section 10.4)."}]}
 DMCH = "CC1(C)CC=CCC1"
 P1["steps"]["worked"] = {"title": "Worked example: 4,4-dimethylcyclohexene + NBS (Section 10.4)", "note": "Each allylic radical can take Br at either end.", "steps": [
-    {"d": [M(DMCH, "4,4-dimethylcyclohexene")], "t": "<b>1.</b> Find the allylic positions: C3 (A, next to the CMe₂ carbon) and C6 (B)."},
+    {"d": [M(DMCH, "4,4-dimethylcyclohexene")], "t": "<b>1.</b> Find the allylic positions: C3, the CH₂ between the double bond and the CMe₂ carbon (call it A), and C6, the CH₂ at the other end of the double bond (B)."},
     {"d": [M(DMCH, "abstract H at A (C3)"), "→", M("BrC1C=CCCC1(C)C", "3-bromo-4,4-dimethylcyclohexene"), M("BrC1CCC(C)(C)C=C1", "6-bromo-3,3-dimethylcyclohexene")], "t": "<b>2.</b> The radical at A reacts at A or at the far end, A′: two different products."},
     {"d": [M(DMCH, "abstract H at B (C6)"), "→", M("BrC1CC(C)(C)CC=C1", "3-bromo-5,5-dimethylcyclohexene")], "t": "<b>3.</b> At B, both ends give the same compound, so three products in all."}]}
 P1["rx"]["halo"] = {"title": "Radical halogenation and allylic bromination: what forms?", "q": "What forms from", "note": "Sections 10.2–10.4. Percentages are product ratios from the textbook.", "cases": [
-    case("methane, excess Cl₂ and light", [M("C", "methane")], "Cl₂ (excess), hν", [M("CCl", "CH₃Cl"), PLUS, M("ClCCl", "CH₂Cl₂"), PLUS, M("ClC(Cl)Cl", "CHCl₃"), PLUS, M("ClC(Cl)(Cl)Cl", "CCl₄")], "A mixture: chlorination doesn't stop at one chlorine.", alt=["chloromethane only"]),
+    case("methane, Cl₂ and light", [M("C", "methane")], "Cl₂, hν", [M("CCl", "CH₃Cl"), PLUS, M("ClCCl", "CH₂Cl₂"), PLUS, M("ClC(Cl)Cl", "CHCl₃"), PLUS, M("ClC(Cl)(Cl)Cl", "CCl₄")], "A mixture: chlorination doesn't stop at one chlorine.", alt=["chloromethane only"]),
     case("butane, Cl₂ and light", [M("CCCC", "butane")], "Cl₂, hν", [M("ClCCCC", "1-chlorobutane (30%)"), PLUS, M("CC(Cl)CC", "2-chlorobutane (70%)")], "Secondary H react 3.5 times as fast as primary.", alt=["1-chlorobutane only"]),
     case("2-methylpropane, Cl₂ and light", [M("CC(C)C", "2-methylpropane")], "Cl₂, hν", [M("CC(C)(C)Cl", "2-chloro-2-methylpropane (35%)"), PLUS, M("CC(C)CCl", "1-chloro-2-methylpropane (65%)")], "One tertiary H reacts 5 times as fast as each of nine primary H.", alt=["2-chloro-2-methylpropane only"]),
     case("cyclohexene, NBS and light", [M(CHX, "cyclohexene")], "NBS, hν, CCl₄", [M(BRCHX, "3-bromocyclohexene (85%)")], "Substitution at the allylic position.", alt=["1,2-dibromocyclohexane"]),
@@ -115,7 +115,7 @@ P1["bank"]["halo"] = [
     ["In radical chlorination, the step that makes Cl· from Cl₂ is:", ["initiation", "propagation", "termination", "rearrangement"], 0, "Figure 10.2."],
     ["Two radicals combining is:", ["termination", "initiation", "propagation", "abstraction"], 0, "Figure 10.2."],
     ["Radical halogenation is a poor synthetic method because:", ["it gives mixtures of products", "it needs a metal catalyst", "it doesn't work with alkanes", "it is too slow"], 0, "Section 10.2."],
-    ["Toward chlorination, a tertiary H is about how reactive as a primary H?", ["5 times", "3.5 times", "the same", "100 times"], 0, "Section 10.2."],
+    ["Toward chlorination, a tertiary H is about how many times as reactive as a primary H?", ["5 times", "3.5 times", "the same", "100 times"], 0, "Section 10.2."],
     ["Which C–H bond is weakest?", ["allylic", "tertiary", "primary", "vinylic"], 0, "370 kJ/mol."],
     ["NBS with light brominates an alkene:", ["at the allylic position", "across the double bond", "at the vinylic position", "at any carbon"], 0, "Section 10.3."],
     ["In NBS bromination, Br₂ is formed from:", ["HBr + NBS", "NBS + light only", "succinimide + Br·", "CCl₄"], 0, "Figure 10.3, step 2."],
@@ -125,9 +125,9 @@ P1["bank"]["halo"] = [
 P2 = {"steps": {}, "rx": {}, "names": {}, "bank": {}}
 BENZOIN, BENZCL = "O=C(c1ccccc1)C(O)c1ccccc1", "O=C(c1ccccc1)C(Cl)c1ccccc1"
 P2["steps"]["alcohols"] = {"title": "Alkyl halides from alcohols (Section 10.5)", "note": "No stereochemistry implied.", "steps": [
-    {"d": [M("[Ra]O", "an alcohol"), "+ HX →", M("[Ra]Cl", "an alkyl halide"), "+ H₂O"], "t": "<b>HX</b> works best with tertiary alcohols; reactivity: methyl < primary < secondary < tertiary (the reason comes in Section 11.5)."},
+    {"d": [M("[Ra]O", "an alcohol"), "+ HCl →", M("[Ra]Cl", "an alkyl chloride"), "+ H₂O"], "t": "<b>HX</b> works best with tertiary alcohols; reactivity: methyl < primary < secondary < tertiary (the reason comes in Section 11.5)."},
     {"d": [M("CC1(O)CCCCC1", "1-methylcyclohexanol"), "HCl (gas), ether, 0 °C →", M("CC1(Cl)CCCCC1", "1-chloro-1-methylcyclohexane (90%)")], "t": "<b>Tertiary.</b> So fast that HCl gas is simply bubbled into a cold ether solution."},
-    {"d": [M(BENZOIN, "benzoin"), "SOCl₂, pyridine →", M(BENZCL, "the alkyl chloride (86%)"), "+ SO₂ + HCl"], "t": "<b>SOCl₂</b> converts primary and secondary alcohols to chlorides, mildly, without acid-catalyzed rearrangements; the C=O and rings don't interfere."},
+    {"d": [M(BENZOIN, "benzoin"), "SOCl₂, pyridine →", M(BENZCL, "the alkyl chloride (86%)"), "+ SO₂ + HCl"], "t": "<b>SOCl₂</b> converts primary and secondary alcohols to chlorides, mildly, and is less likely than HX to cause acid-catalyzed rearrangements; the C=O and rings don't interfere."},
     {"d": [M("CC(O)CC", "2-butanol"), "PBr₃, ether, 35 °C →", M("CC(Br)CC", "2-bromobutane (86%)"), "+ H₃PO₃"], "t": "<b>PBr₃</b> does the same for bromides."},
     {"d": [M("OC1CCCCC1", "cyclohexanol"), "HF, pyridine →", M("FC1CCCCC1", "fluorocyclohexane (99%)")], "t": "<b>Fluorides</b> need special reagents: HF in pyridine, or diethylaminosulfur trifluoride."}]}
 P2["steps"]["grignard"] = {"title": "Grignard reagents (Section 10.6)", "note": "Mg drawn bonded to both carbon and halogen, as RMgX.", "steps": [
@@ -171,12 +171,12 @@ P2["names"]["natural"] = {"title": "Organohalides in nature and in use (Chemistr
 P2["bank"]["organomet"] = [
     ["The most generally useful way to make alkyl halides is from:", ["alcohols", "alkanes", "alkenes with NBS", "Grignard reagents"], 0, "Section 10.5."],
     ["HX converts which alcohols fastest?", ["tertiary", "secondary", "primary", "methanol"], 0, "Section 10.5."],
-    ["Primary and secondary alcohols are best converted to bromides with:", ["PBr₃", "HBr gas", "NBS", "Br₂ and light"], 0, "Mild, no rearrangements."],
+    ["Primary and secondary alcohols are best converted to bromides with:", ["PBr₃", "HBr gas", "NBS", "Br₂ and light"], 0, "Mild, and less likely to cause rearrangements."],
     ["SOCl₂ converts an alcohol to an:", ["alkyl chloride", "alkene", "ether", "aldehyde"], 0, "Section 10.5."],
     ["A Grignard reagent has the formula:", ["RMgX", "RLi", "R₂CuLi", "RB(OH)₂"], 0, "Section 10.6."],
     ["The carbon bonded to Mg in a Grignard reagent is:", ["nucleophilic and basic", "electrophilic", "a radical", "a carbocation"], 0, "Polarity reversed."],
     ["A Grignard reagent + water gives:", ["an alkane", "an alcohol", "an alkyl halide", "no reaction"], 0, "Protonation."],
-    ["A Gilman reagent is a:", ["lithium diorganocopper, R₂CuLi", "organomagnesium halide", "organolithium", "boronic acid"], 0, "Section 10.7."],
+    ["A Gilman reagent is:", ["a lithium diorganocopper, R₂CuLi", "an organomagnesium halide", "an organolithium", "a boronic acid"], 0, "Section 10.7."],
     ["(CH₃)₂CuLi + 1-iododecane gives:", ["undecane", "decane", "1-decanol", "dodecane"], 0, "Coupling, 90%."],
     ["The Suzuki–Miyaura reaction couples an aryl halide with:", ["an aryl boronic acid", "an alkyllithium", "a Grignard reagent", "an alcohol"], 0, "Palladium catalysis."],
     ["Converting CH₄ to CH₃Cl is:", ["an oxidation", "a reduction", "neither", "an elimination"], 0, "C–H broken, C–Cl formed."],

@@ -224,7 +224,7 @@
      {
       "t": "4-methyl-2-pentyne",
       "ok": false,
-      "fb": "Not quite. That would need a primary halide."
+      "fb": "Not quite. That is the substitution product, but a secondary halide gives mainly elimination."
      },
      {
       "t": "no reaction",
@@ -350,7 +350,7 @@
     "propyne",
     "propene",
     "ethane",
-    "methylacetylene oxide"
+    "ethyne"
    ],
    "a": 0,
    "why": "Section 9.8.",
@@ -396,7 +396,7 @@
   },
   {
    "who": "T",
-   "text": "The figure computes both steps for three alkynes. Turning the triple bond into a double bond releases more heat than turning the double bond into a single bond, partly because the triple bond's second π bond is weaker than the last one."
+   "text": "The figure computes both steps for three alkynes. Turning the triple bond into a double bond releases more heat than turning the double bond into a single bond, partly because the first π bond broken, one of the alkyne's two, is weaker than the π bond left in the alkene."
   },
   {
    "who": "S",

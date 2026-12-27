@@ -462,7 +462,7 @@ footer.ly-credit a { color: var(--accent); }
    "short": "Retrosynthesis",
    "title": "An introduction to organic synthesis",
    "text": {
-    "book": "<p>There are many reasons to synthesize an organic compound: in the pharmaceutical industry, to make new molecules that might become drugs; in the chemical industry, to find cheaper routes to known compounds; in academic labs, sometimes just for the intellectual challenge of a very complex molecule, or to discover new chemistry along the way. In this book the purpose is to learn. Planning a multistep synthesis needs a working knowledge of many reactions, their uses and their limits, and the practical skill to piece them together so that each step does only what is wanted. It makes you approach a problem logically, draw on what you know, and organize it into a workable plan.</p><p>There's no secret: it takes knowledge of the reactions and practice. The one real trick is to work backward, in what is called the <b>retrosynthetic</b> direction. Don't look at a starting material and ask what it might do; look at the final product and ask, \"What was the immediate precursor of this?\" An alkyl halide might come from an alkene and HX; a cis alkene might come from an alkyne by hydrogenation with the Lindlar catalyst. Having found the immediate precursor, work backward again, one step at a time, until you reach a suitable starting material.</p>",
+    "book": "<p>There are many reasons to synthesize an organic compound: in the pharmaceutical industry, to make new molecules that might become drugs; in the chemical industry, to find cheaper routes to known compounds; in academic labs, sometimes just for the intellectual challenge of a very complex molecule. A successful route is creative work, often called elegant or beautiful. Keep the starting material in mind, but don't make it your main focus. In this book the purpose is to learn. Planning a multistep synthesis needs a working knowledge of many reactions, their uses and their limits, and the practical skill to piece them together so that each step does only what is wanted. It makes you approach a problem logically, draw on what you know, and organize it into a workable plan.</p><p>There's no secret: it takes knowledge of the reactions and practice. The one real trick is to work backward, in what is called the <b>retrosynthetic</b> direction. Don't look at a starting material and ask what it might do; look at the final product and ask, \"What was the immediate precursor of this?\" An alkyl halide might come from an alkene and HX; a cis alkene might come from an alkyne by hydrogenation with the Lindlar catalyst. Having found the immediate precursor, work backward again, one step at a time, until you reach a suitable starting material.</p>",
     "plain": "<p><b>Retrosynthesis:</b> start from the target; ask what it was made from; repeat until you reach the starting material.</p>"
    },
    "examples": {
@@ -470,7 +470,7 @@ footer.ly-credit a { color: var(--accent); }
     "music": "Composing backward: start from the final chord and ask what led to it.",
     "food": "Planning a meal backward: the dish needs a sauce, the sauce needs a stock, the stock needs bones.",
     "gaming": "Like planning a speedrun from the final boss back to the start.",
-    "health": "Every new drug candidate is planned this way before anyone weighs a reagent.",
+    "health": "Medicinal chemists plan new drug candidates this way, working back from the target to what they can buy.",
     "racing": "Pit strategy is retrosynthesis: decide the finish, then plan the stops backward."
    },
    "visual": [
@@ -559,7 +559,7 @@ footer.ly-credit a { color: var(--accent); }
     "music": "The B₁₂ synthesis was an orchestra of more than 100 people, conducted by two.",
     "food": "Bacteria on sewage sludge make vitamin B₁₂ far more cheaply than any chemist.",
     "gaming": "The hardest raid in chemistry: the payoff was a whole new skill tree, pericyclic reactions.",
-    "health": "Paclitaxel (Taxol) supply depended on synthetic and semisynthetic routes.",
+    "health": "Paclitaxel (Taxol) is made from a precursor found in yew needles (semisynthesis) and by plant-cell culture; its total syntheses taught chemists new methods.",
     "racing": "Building B₁₂ from scratch is like building an F1 car from raw ore: possible, but not how you'd supply a team."
    },
    "visual": [
@@ -740,7 +740,7 @@ footer.ly-credit a { color: var(--accent); }
   },
   {
    "title": "B₁₂",
-   "body": "1973, 100+ people, {{a decade}}.",
+   "body": "1973, 100+ people, {{more than a decade}}.",
    "say": "And pericyclic reactions came of it."
   }
  ],
@@ -751,7 +751,7 @@ footer.ly-credit a { color: var(--accent); }
   },
   {
    "who": "T",
-   "text": "Look at the functional group in the target and list every way you know to make it. Then check each against the limits: a secondary halide won't alkylate an acetylide, a symmetric alkene gives a mixture with HBr, and so on."
+   "text": "Look at the functional group in the target and list every way you know to make it. Then check each against the limits: a secondary halide won't alkylate an acetylide, an internal alkene whose two ends are equally substituted gives a mixture with HBr, and so on."
   },
   {
    "who": "S",
@@ -1187,7 +1187,7 @@ window.LFurl = function (params) {
     var P = { kind: kind }, x, idx;
     if (EXTRA_PROBLEMS[kind]) return EXTRA_PROBLEMS[kind](P);
     if (kind.indexOf("rx:") === 0) {
-      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { if (cc.answer) return cc.answer; var m = cc.prods.filter(function (p) { return typeof p !== "string"; }); return m.length ? m.map(function (p) { return p.name; }).join(" + ") : cc.prods.join(" "); };   // a case whose product is only words ("no reaction") uses the words
+      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { var s; if (cc.answer) s = cc.answer; else { var m = cc.prods.filter(function (p) { return typeof p !== "string"; }); s = m.length ? m.map(function (p) { return p.name; }).join(" + ") : cc.prods.join(" "); } return s.replace(/\s*\([^()]*\d\s*%[^()]*\)/g, ""); };   // a case whose product is only words ("no reaction") uses the words; yields and ratios are dropped from the options (they would mark the answer) and stay in the explanation
       var right = nm(c), others = shuffle(d.cases.map(nm).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
       if (c.alt) others = shuffle(c.alt.concat(others).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
       P.q = (d.q || "What forms?") + " <b>" + (c.drill || drillStem(c.label, c.cond)) + "</b>" + (strip(c.cond).trim() ? ", " + c.cond : "") + ".";   // drill: the question's own text for the reactants

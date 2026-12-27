@@ -37,7 +37,7 @@
           <div><div class="k">Charge on CH<sub>3</sub> in CH<sub>3</sub>I</div><div class="v" id="q-rx"></div><div class="s">computed; close to neutral</div></div>
           <div><div class="k">Charge on CH<sub>3</sub> in CH<sub>3</sub>MgI</div><div class="v" id="q-rmgx"></div><div class="s">computed</div></div>
         </div>
-        <p>Magnesium is much less electronegative than carbon. When it slips between carbon and iodine, the electrons of the new C&ndash;Mg bond shift toward carbon. The outer face of the methyl group turns from electron-poor (blue) to electron-rich (red).</p>
+        <p>Magnesium is much less electronegative than carbon. When it slips between carbon and iodine, the electrons of the new C&ndash;Mg bond shift toward carbon. The tip of the methyl group, directly opposite magnesium, turns from electron-poor (blue) to electron-rich (red); the hydrogens stay slightly blue, and iodine is red too.</p>
         <p>That reversal is the whole point of a Grignard reagent. Iodomethane is attacked by nucleophiles. Methylmagnesium iodide is itself a strong nucleophile and a strong base.</p>
         <table class="pop" aria-label="Computed bond lengths">
           <thead><tr><th>Bond</th><th>Computed length</th></tr></thead>
@@ -97,7 +97,7 @@
   var over = Math.max(RX.esp_max_au, RMGX.esp_max_au) > RANGE_AU * 1.15, under = Math.min(RX.esp_min_au, RMGX.esp_min_au) < -RANGE_AU * 1.15;
   if (over || under) {
     $("clip-note").textContent = "Regions beyond the ends of the scale are shown at full color" +
-      (over ? ". The surface around magnesium reaches +" + Math.round(RMGX.esp_max_au * KJ) + " kJ/mol." : ".");
+      (over ? ". The surface around magnesium reaches +" + Math.round(RMGX.esp_max_au * KJ) + " kJ/mol; the methyl face of CH₃I and the hydrogens of CH₃MgI also pass the end. The halomethanes figure draws CH₃I on a wider scale, so it looks paler there." : ".");
   }
 
   // ---------- 3D ----------
@@ -113,7 +113,7 @@
   place(RX, [[0, 1], [0, 2], [0, 3], [0, 4]], ZTOP);
   place(RMGX, [[0, 1], [1, 2], [0, 3], [0, 4], [0, 5]], ZBOT);
   function at(x, z) { var p = new THREE.Vector3(x, 0, z); return function () { return p; }; }
-  st.addLabel(at(0, ZTOP)).textContent = "C  δ+";
+  st.addLabel(at(0, ZTOP)).textContent = "C";
   st.addLabel(at(RX.atoms[1].xyz[0], ZTOP)).textContent = "I";
   st.addLabel(at(0, ZBOT)).textContent = "C  δ−";
   st.addLabel(at(RMGX.atoms[1].xyz[0], ZBOT)).textContent = "Mg  δ+";

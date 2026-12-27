@@ -155,7 +155,7 @@ P2["bank"]["rings"] = [
     ["In β-D-glucopyranose, the ring substituents are:", ["all equatorial", "all axial", "alternately axial and equatorial", "equatorial except the anomeric –OH"], 0, "The least crowded D-aldohexose."],
     ["At equilibrium in water, glucose is α : β =", ["37 : 63", "50 : 50", "63 : 37", "1 : 99"], 0, "Section 25.5."],
     ["Mutarotation goes through:", ["the open-chain aldehyde", "a carbocation", "an enol", "a glycoside"], 0, "Ring opening and reclosure."],
-    ["The main form of D-fructose in water is:", ["β-pyranose (68%)", "β-furanose", "open chain", "α-pyranose"], 0, "Figure 25.6."],
+    ["The main form of D-fructose in water is:", ["β-pyranose", "β-furanose", "open chain", "α-pyranose"], 0, "Figure 25.6: about 68% β-pyranose."],
     ["Glycosides are:", ["acetals", "hemiacetals", "esters", "ethers only"], 0, "Section 25.6."],
     ["Which is not a reducing sugar?", ["methyl β-D-glucopyranoside", "glucose", "fructose", "maltose"], 0, "Glycosides can't open to an aldehyde."],
     ["Warm dilute HNO₃ converts an aldose to an:", ["aldaric acid", "aldonic acid", "alditol", "uronic acid"], 0, "Both ends oxidized."],

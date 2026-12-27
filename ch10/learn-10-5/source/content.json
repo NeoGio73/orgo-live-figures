@@ -42,15 +42,15 @@
    "title": "Preparing alkyl halides from alcohols",
    "text": {
     "book": "<p>The most generally useful way to prepare alkyl halides is from alcohols, which themselves can be made from carbonyl compounds (Sections 17.4 and 17.5). The simplest method treats the alcohol with HCl, HBr or HI. It works best with tertiary alcohols, R<sub>3</sub>COH, for reasons discussed in Section 11.5; primary and secondary alcohols react much more slowly and at higher temperatures. With a tertiary alcohol the reaction is so fast that it is often done by bubbling HCl or HBr gas into a cold ether solution: 1-methylcyclohexanol gives 1-chloro-1-methylcyclohexane in 90% yield.</p><p>Primary and secondary alcohols are best converted with thionyl chloride (SOCl<sub>2</sub>) or phosphorus tribromide (PBr<sub>3</sub>). These reactions normally go readily under mild conditions, are less acidic, and are less likely to cause acid-catalyzed rearrangements than the HX method. Yields are generally high, and ethers, carbonyls and aromatic rings don't usually interfere: benzoin gives its chloride with SOCl<sub>2</sub> and pyridine (86%), and 2-butanol gives 2-bromobutane with PBr<sub>3</sub> (86%). The mechanisms come in Section 11.3. Alkyl fluorides can also be made from alcohols, with reagents such as diethylaminosulfur trifluoride or HF in pyridine: cyclohexanol gives fluorocyclohexane in 99% yield.</p>",
-    "plain": "<p><b>Alcohol → alkyl halide</b>, the most useful route.</p><p><b>HX:</b> best for 3° alcohols (fast, even in cold ether). <b>SOCl₂</b> (chlorides) and <b>PBr₃</b> (bromides): for 1° and 2°, mild, no rearrangements. <b>HF–pyridine</b>: fluorides.</p>"
+    "plain": "<p><b>Alcohol → alkyl halide</b>, the most useful route.</p><p><b>HX:</b> best for 3° alcohols (fast, even in cold ether). <b>SOCl₂</b> (chlorides) and <b>PBr₃</b> (bromides): for 1° and 2°, mild, less likely to cause rearrangements. <b>HF–pyridine</b>: fluorides.</p>"
    },
    "examples": {
     "sports": "Choosing the reagent is like choosing the right club: HX for tertiary, SOCl₂ or PBr₃ for primary and secondary.",
     "music": "SOCl₂ is a clean transposition: the OH comes out, the Cl goes in, and the rest of the piece is untouched.",
     "food": "Alcohols in food don't turn into alkyl halides in your stomach acid because primary and secondary alcohols react so slowly with HCl.",
-    "gaming": "Tertiary alcohols are on easy mode: HX alone does it in minutes.",
-    "health": "Many fluorinated drugs are made by turning an alcohol into a fluoride with reagents like these.",
-    "racing": "PBr₃ is the reliable pit crew: high yield, mild conditions, no rearrangements."
+    "gaming": "Tertiary alcohols are on easy mode: HX alone does it, even in cold ether.",
+    "health": "Some fluorinated drugs are made by turning an alcohol into a fluoride with reagents like these.",
+    "racing": "PBr₃ is the reliable pit crew: high yield, mild conditions, fewer rearrangements."
    },
    "visual": [
     {
@@ -85,7 +85,7 @@
    "title": "Reactions of alkyl halides: Grignard reagents",
    "text": {
     "book": "<p>Alkyl halides react with magnesium metal in ether or tetrahydrofuran (THF) to give alkylmagnesium halides, RMgX, called <b>Grignard reagents</b> after their discoverer, François Auguste Victor Grignard (Nobel Prize, 1912). They are <b>organometallic</b> compounds, containing a carbon–metal bond. Alkenyl (vinylic) and aryl halides form them too; the halogen can be Cl, Br or I, though chlorides are less reactive than bromides and iodides, and organofluorides rarely react with magnesium.</p><p>The carbon–magnesium bond is polarized, making the carbon of a Grignard reagent both nucleophilic and basic; an electrostatic potential map of methylmagnesium iodide shows the electron-rich (red) carbon bonded to magnesium. Formally, a Grignard reagent is the magnesium salt of a carbon acid, a <b>carbanion</b>. Because hydrocarbons are such weak acids, with pK<sub>a</sub> values from 44 to 60, carbanions are very strong bases, and Grignard reagents must be protected from moisture: R–Mg–X + H<sub>2</sub>O → R–H + HO–Mg–X. 1-Bromohexane, for instance, goes through 1-hexylmagnesium bromide to hexane. Grignard reagents don't occur in living organisms, but they are useful carbon nucleophiles in the laboratory (Section 17.5) and a simple model for the carbon nucleophiles of biochemistry (Chapter 29).</p>",
-    "plain": "<p><b>R–X + Mg</b> (ether or THF) → <b>RMgX</b>, a Grignard reagent (not from fluorides).</p><p><b>Polarity flips:</b> C goes from δ+ (in R–X) to δ− (in R–Mg): nucleophilic and strongly basic, a <b>carbanion</b>.</p><p><b>Keep dry:</b> water protonates it to R–H.</p>"
+    "plain": "<p><b>R–X + Mg</b> (ether or THF) → <b>RMgX</b>, a Grignard reagent (fluorides rarely react).</p><p><b>Polarity flips:</b> C goes from δ+ (in R–X) to δ− (in R–Mg): nucleophilic and strongly basic, a <b>carbanion</b>.</p><p><b>Keep dry:</b> water protonates it to R–H.</p>"
    },
    "examples": {
     "sports": "A Grignard reagent switches sides: the carbon that was a target (electrophile) becomes the attacker (nucleophile).",
@@ -237,7 +237,7 @@
     "food": "Red seaweeds used in some cuisines are rich in halogenated natural products.",
     "gaming": "Sea hares and sponges use chemical weapons: foul-tasting organohalides that make predators back off.",
     "health": "Your immune system makes halogenating agents to kill bacteria and fungi.",
-    "racing": "Natural chloromethane emissions outpace industry's by roughly two hundred to one."
+    "racing": "Natural chloromethane emissions outpace industry's by up to about two hundred to one."
    },
    "visual": [
     {
@@ -406,7 +406,7 @@
   {
    "title": "Grignard",
    "body": "R–X + Mg → {{RMgX}}.",
-   "say": "Not from fluorides."
+   "say": "Fluorides rarely react."
   },
   {
    "title": "Polarity flip",

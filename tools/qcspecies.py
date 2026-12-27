@@ -50,6 +50,17 @@ def rks(mol):
     return mf
 
 
+def imag_check(mol, opt_water=False):
+    """analytic Hessian at the optimization level: number and size of imaginary frequencies (cm⁻¹)"""
+    from pyscf.hessian import thermo
+    mf = rks(mol)
+    if opt_water: mf = water(mf)
+    mf.kernel()
+    w = np.asarray(thermo.harmonic_analysis(mol, mf.Hessian().kernel(), imaginary_freq=True)["freq_wavenumber"], dtype=complex)
+    return {"n_imag": int(np.sum(np.abs(w.imag) > 20)), "imag_cm": [round(float(abs(x.imag)), 1) for x in w if abs(x.imag) > 20],
+            "lowest_real_cm": round(float(min((x.real for x in w if abs(x.imag) <= 20), default=0)), 1)}
+
+
 def water(mf):
     mw = mf.PCM(); mw.with_solvent.method = "IEF-PCM"; mw.with_solvent.eps = 78.3553
     return mw
@@ -102,12 +113,15 @@ def bond_cut(a, b):
     return 1.80
 
 
-def run(key, smi, out, opt_water=False, surface=True, extra=None):
+def run(key, smi, out, opt_water=False, surface=True, extra=None, geom=None, freq=False):
+    """geom: optional (symbols, xyz in Å) starting geometry in place of RDKit's; freq: also check the optimized geometry
+    for imaginary frequencies (analytic Hessian at the optimization level), stored as n_imag and imag_cm."""
     path = os.path.join(out, key + ".json")
     if os.path.exists(path):
         print("skip", key, flush=True); return json.load(open(path))
     t0 = time.time()
     g, charge = start(smi)
+    if geom is not None: g = list(zip(geom[0], np.asarray(geom[1], float)))
     mol0 = gto.M(atom=g, basis=OPT_BASIS, charge=charge, unit="Ang", verbose=0)
     if mol0.natm > 1:
         mf0 = water(rks(mol0)) if opt_water else rks(mol0)
@@ -135,6 +149,7 @@ def run(key, smi, out, opt_water=False, surface=True, extra=None):
            "atoms": [{"el": s, "xyz": [round(float(v), 4) for v in c]} for s, c in zip(sym, xyz)],
            "bonds": bonds, "iao_charges": [round(float(v), 3) for v in q]}
     if extra: res.update(extra)
+    if freq and mol_eq.natm > 1: res.update(imag_check(mol_eq, opt_water))
     if surface:
         lo_, hi_ = xyz.min(0) - PAD, xyz.max(0) + PAD
         n = [int(np.ceil((hi_[i] - lo_[i]) / STEP)) + 1 for i in range(3)]

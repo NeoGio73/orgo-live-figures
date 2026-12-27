@@ -131,7 +131,7 @@
    "title": "Where the unpaired electron lives: the orbital picture",
    "text": {
     "book": "<p>Molecular orbital theory gives the same answer in more detail. The three parallel p orbitals combine into three π molecular orbitals:</p><ul><li><b>ψ₁</b> is bonding. It spreads over all three carbons with no node between them and holds two electrons.</li><li><b>ψ₂</b> is nonbonding. It has a node at the central carbon, so its lobes are only on C1 and C3. It holds the third, unpaired electron.</li><li><b>ψ₃</b> is antibonding and is empty.</li></ul><p>The unpaired electron occupies ψ₂, so it is found on the end carbons and not on C2. A calculated <b>spin-density surface</b>, which maps where the unpaired electron is (Figure 10.5 in the book; the <i>Spin density</i> view here), shows the electron shared equally between C1 and C3. The computed map also shows a small patch of opposite spin at C2, a fine detail that the simple picture leaves out.</p>",
-    "plain": "<p>Chemists have a second way to describe the same radical, using <b>molecular orbitals</b>. The three p orbitals mix to make three new orbitals that belong to the whole molecule. Fill them with the three π electrons, lowest first:</p><ul><li><b>ψ₁</b> (lowest): no breaks, spread over all three carbons. Takes two electrons.</li><li><b>ψ₂</b> (middle): takes the last, unpaired electron.</li><li><b>ψ₃</b> (highest): stays empty.</li></ul><p>The key is ψ₂. It has a <b>node</b>, a spot with zero electron density, right on the middle carbon. So the unpaired electron lives on the two ends and never on the middle. That matches the resonance drawings, where the dot is only ever on C1 or C3.</p><p>Click <i>Spin density</i> to see where the unpaired electron is: two equal blobs, one on each end.</p>"
+    "plain": "<p>Chemists have a second way to describe the same radical, using <b>molecular orbitals</b>. The three p orbitals mix to make three new orbitals that belong to the whole molecule. Fill them with the three π electrons, lowest first:</p><ul><li><b>ψ₁</b> (lowest): no breaks, spread over all three carbons. Takes two electrons.</li><li><b>ψ₂</b> (middle): takes the last, unpaired electron.</li><li><b>ψ₃</b> (highest): stays empty.</li></ul><p>The key is ψ₂. It has a <b>node</b>, a spot with zero electron density, right on the middle carbon. So in this picture the unpaired electron lives on the two ends and not on the middle (the full calculation leaves only a small patch of opposite spin there). That matches the resonance drawings, where the dot is only ever on C1 or C3.</p><p>Click <i>Spin density</i> to see where the unpaired electron is: two equal blobs, one on each end.</p>"
    },
    "examples": {
     "sports": "Think of a seesaw. The pivot in the middle never moves; all the up-and-down action happens at the two ends. ψ₂ is like that: its node sits on the middle carbon, and the unpaired electron is found only at the two ends.",
@@ -170,7 +170,7 @@
      {
       "t": "ψ₃, mostly on C2.",
       "ok": false,
-      "fb": "Not quite. ψ₃ is empty in the radical. The unpaired electron is in ψ₂, which has no density on C2."
+      "fb": "Not quite. ψ₃ is empty in the radical. The unpaired electron is in ψ₂, whose node puts none of it on C2."
      }
     ]
    }
@@ -239,7 +239,7 @@
      {
       "t": "Bromine attaches to C2, the middle carbon of the radical.",
       "ok": false,
-      "fb": "Not quite. The middle carbon has no unpaired-electron density (Part 3), so bromine attaches only at the ends."
+      "fb": "Not quite. The middle carbon has almost no unpaired-electron density (Part 3), so bromine attaches only at the ends."
      }
     ]
    }
@@ -283,7 +283,7 @@
     "pB",
     "pB2"
    ],
-   "text": "<b>Radical from B.</b> Removing an H from C6 gives a radical shared by C6 and C2. This radical is symmetrical: each end is one carbon away from the CMe₂ group. So bromine on either end gives the <b>same</b> compound, 3-bromo-5,5-dimethylcyclohexene."
+   "text": "<b>Radical from B.</b> Removing an H from C6 gives a radical shared by C6 and C2. This radical is symmetrical: each end is two bonds from C4, the CMe₂ carbon. So bromine on either end gives the <b>same</b> compound, 3-bromo-5,5-dimethylcyclohexene."
   },
   {
    "mols": [
@@ -295,7 +295,7 @@
   }
  ],
  "tryit": {
-  "q": "Methylenecyclohexane reacts with NBS. The major product is 1-(bromomethyl)cyclohexene, not 2-bromo-1-methylenecyclohexane. Why?",
+  "q": "Methylenecyclohexane reacts with NBS. The major product is 1-(bromomethyl)cyclohexene, not 1-bromo-2-methylenecyclohexane. Why?",
   "mols": [
    "mch",
    "brmch",
@@ -505,7 +505,7 @@
   },
   {
    "who": "S",
-   "text": "And that's why bromine can add at either end in the NBS reaction."
+   "text": "And that's why bromine can end up at either end in the NBS reaction."
   },
   {
    "who": "T",

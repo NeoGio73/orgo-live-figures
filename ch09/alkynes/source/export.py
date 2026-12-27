@@ -34,7 +34,7 @@ A, V = MAP("acetylene"), MAP("vinyl_cation_2")
 if A and V:
     M2 = {"acetylene": A, "vinyl_cation_2": V}
     col = {k: own_relative(M2, k) for k in M2}
-    sc = {"neg": "relatively electron-rich", "pos": "relatively electron-poor", "note": "Each molecule has its own color scale, centered on its own average, as in the book's figures: the cation is positive everywhere."}
+    sc = {"neg": "relatively electron-rich", "pos": "relatively electron-poor", "note": "Each molecule has its own color scale, centered on its own median: the cation is positive everywhere."}
     e, X = geo(A); cs = [i for i, s in enumerate(e) if s == "C"]; cc = np.linalg.norm(X[cs[0]] - X[cs[1]]) * 100
     def vmin(x):   # where the most negative / most positive surface points are, relative to the C≡C axis
         e_, X_ = geo(x); c_ = [i for i, s in enumerate(e_) if s == "C"]
@@ -61,7 +61,7 @@ if A and V:
             ["CH₂=C⁺–CH₃", f"{sgn(V['esp_min_au'] * HART, 0)} kJ/mol", f"{sgn(V['esp_max_au'] * HART, 0)} kJ/mol"]]
     views.append({"id": "maps", "kind": "3d", "tab": "Section 9.3", "sub": "acetylene and a vinylic cation", "mols": ["acetylene", "vinyl_cation_2"], "colors": col, "scale": sc,
                   "title": "A negative belt and an empty p orbital", "text": txt,
-                  "table": {"caption": "B3LYP/6-31G* geometries; electrostatic potential at B3LYP/6-31+G* on the 0.002 e/bohr³ surface.", "head": ["Molecule", "Most negative point", "Most positive point"], "rows": rows}})
+                  "table": {"caption": "B3LYP/6-31G* geometries" + ("; analytic frequencies found no imaginary ones" if A.get("n_imag") == 0 and V.get("n_imag") == 0 else "") + "; electrostatic potential at B3LYP/6-31+G* on the 0.002 e/bohr³ surface.", "head": ["Molecule", "Least positive (most negative) point", "Most positive point"], "rows": rows}})
     mols["maps"] = {"acetylene": mol_entry(A, "acetylene"), "vinyl_cation_2": mol_entry(V, "CH₂=C⁺–CH₃ (vinylic cation)")}
 
 # ---------------------------------------------------------------- vinylic versus alkyl cations
@@ -72,20 +72,20 @@ if all(v is not None for _, v, _ in vr):
     vr.sort(key=lambda r: -r[1])
     svg = hbars([(lab, v, col, f"{m(v)} kJ/mol") for lab, v, col in vr], "ΔH° for R–Cl → R⁺ + Cl⁻ in the gas phase, kJ/mol", (0, 1100), L=230, xstep=200)
     d = {lab.split(":")[0]: v for lab, v, _ in vr}
-    v1 = S("vinyl+"); ev, Xv = geo(v1); cv = [i for i, s in enumerate(ev) if s == "C"]
-    bridged = [j for j, s in enumerate(ev) if s == "H" and all(np.linalg.norm(Xv[j] - Xv[c]) < 1.5 for c in cv)]
+    vb = S("vinyl+_bridged"); db = (H(vb) - H(S("vinyl+"))) * HART if vb else None
     txt = (f"Section 9.3, computed: the energy to pull chloride off a vinylic chloride, set beside Chapter 7's alkyl chlorides (same method). "
-           f"The secondary vinylic cation, CH₂=C⁺–CH₃, costs {m(d['secondary vinylic'])} kJ/mol, between the primary alkyl cation ({m(d['primary alkyl'])}) and the secondary alkyl cation ({m(d['secondary alkyl'])}): "
+           f"The secondary vinylic cation, CH₂=C⁺–CH₃, costs {m(d['secondary vinylic'])} kJ/mol, between the primary alkyl cation ({m(d['primary alkyl'])} kJ/mol) and the secondary alkyl cation ({m(d['secondary alkyl'])} kJ/mol): "
            "close to the book's rule that a secondary vinylic cation forms about as readily as a primary alkyl one. "
-           f"The primary vinylic cation, CH₂=CH⁺, costs {m(d['primary vinylic'])} kJ/mol, more than any cation here except CH₃⁺ ({m(d['methyl'])}) and {m(d['primary vinylic'] - d['primary alkyl'])} kJ/mol more than a primary alkyl cation. "
-           + ("And computed on its own, it doesn't keep the shape drawn for it: one hydrogen moves over to bridge the two carbons, as the ethyl cation's did in Chapter 7. "
-              "What forms is a bridged ion, not a true primary vinylic cation, which fits the book's remark that there is no clear evidence a primary vinylic cation exists. " if bridged else
-              "In this isolated, gas-phase calculation it keeps its classical shape, but at that cost it is hard to imagine it forming in a reaction, which fits the book's remark that there is no clear evidence for one. ")
+           "One caution: the primary alkyl value is for the ethyl cation as computed in Chapter 7, which is bridged, a hydrogen shared between its two carbons; the classical CH₃CH₂⁺ the book draws would cost more. "
+           f"The primary vinylic cation, CH₂=CH⁺, drawn classically, costs {m(d['primary vinylic'])} kJ/mol, more than any cation here except CH₃⁺ ({m(d['methyl'])} kJ/mol). "
+           + (f"It has a bridged form too, a hydrogen over the middle of the C≡C, and the calculation puts that {m(-db)} kJ/mol lower (correlated calculations in the literature give about 13 kJ/mol). "
+              "So even the best a primary vinylic chloride can do in the gas phase is a bridged ion, not the classical cation, which fits the book's remark that there is no clear evidence a primary vinylic cation exists. " if db is not None and db < 0 else
+              "At that cost it is hard to imagine it forming in a reaction, which fits the book's remark that there is no clear evidence for one. ")
            + "That is why alkyne additions often avoid free vinylic cations and take more complex paths. All values are for isolated ions; a solvent would lower them all a great deal.")
     rows = [[lab, m(v, 1)] for lab, v, _ in vr]
     views.append({"id": "vinylcat", "kind": "plot", "tab": "Section 9.3", "sub": "vinylic cations", "title": "How hard is a vinylic cation to make?", "text": txt,
                   "variants": [{"label": "R–Cl → R⁺ + Cl⁻", "svg": svg}],
-                  "table": {"caption": "ΔH° at 298.15 K, gas phase. B3LYP-D3(BJ)/6-31G* geometries and analytic frequencies, ωB97M-V/def2-TZVPD energies. Alkyl rows from Chapter 7's figure.", "head": ["Chloride", "ΔH°, kJ/mol"], "rows": rows}})
+                  "table": {"caption": "ΔH° at 298.15 K, gas phase. B3LYP-D3(BJ)/6-31G* geometries and analytic frequencies (all minima), ωB97M-V/def2-TZVPD energies. Alkyl rows from Chapter 7's figure; the primary vinylic row is the classical ion (the bridged ion, a separate minimum, is lower, as the text says).", "head": ["Chloride", "ΔH°, kJ/mol"], "rows": rows}})
 
 # ---------------------------------------------------------------- two-step hydrogenation
 HS = [("acetylene", "ethylene", "ethane", "acetylene"), ("propyne", "propene", "propane", "propyne"), ("2-butyne → cis-2-butene", None, None, None)]
@@ -103,13 +103,13 @@ if len(steps) == 3:
     txt = (f"Section 9.5, computed: alkyne + H₂ → alkene, then alkene + H₂ → alkane, for three alkynes. In each, the first step releases more heat than the second, as the book says: "
            + "; ".join(f"{lab} {m(-a)} then {m(-b)} kJ/mol" for lab, a, b, _ in steps)
            + f". The first step releases {m(-max(diffs))}–{m(-min(diffs))} kJ/mol more. "
-           "Put another way, the first π bond broken, one of the alkyne's two, is weaker than the π bond left in the alkene. "
-           + (f"For 2-butyne, the trans alkene from lithium in ammonia lies lower still ({m(-tr)} kJ/mol released): trans is more stable than cis, as in Chapter 7. " if tr is not None else "")
-           + "Gas-phase enthalpies at 25 °C; this method runs about 5 kJ/mol high for alkene hydrogenation (Chapter 7), so read the sizes as approximate; the difference between the steps is the point.")
+           "One way to read this: the first π bond broken, one of the alkyne's two, is weaker than the π bond left in the alkene (the C–H bonds formed differ between the steps too). "
+           + (f"For 2-butyne, adding H₂ to give the trans alkene, the product of the lithium/ammonia reduction, releases more, {m(-tr)} kJ/mol: trans is more stable than cis, as in Chapter 7. " if tr is not None else "")
+           + "Gas-phase enthalpies at 25 °C; this method runs about 5 kJ/mol high for alkene hydrogenation (Chapter 7) and about 8 kJ/mol high for the first step of acetylene (against measured heats of formation), so read the sizes as approximate; the difference between the steps is the point.")
     rows = [[lab, m(a, 1), m(b, 1), m(a + b, 1)] for lab, a, b, _ in steps]
     views.append({"id": "h2", "kind": "plot", "tab": "Section 9.5", "sub": "hydrogenation in two steps", "title": "Alkyne → alkene → alkane", "text": txt,
                   "variants": [{"label": "Each step's ΔH°", "svg": svg}],
-                  "table": {"caption": "ΔH° at 298.15 K, gas phase. B3LYP-D3(BJ)/6-31G* geometries and analytic frequencies, ωB97M-V/def2-TZVP energies; alkenes and alkanes from Chapter 7. 2-Butyne goes through cis-2-butene (Lindlar).", "head": ["Alkyne", "First H₂, kJ/mol", "Second H₂, kJ/mol", "Both"], "rows": rows}})
+                  "table": {"caption": "ΔH° at 298.15 K, gas phase. B3LYP-D3(BJ)/6-31G* geometries and analytic frequencies, ωB97M-V/def2-TZVP energies; alkenes and alkanes from Chapter 7. 2-Butyne goes through cis-2-butene (Lindlar).", "head": ["Alkyne", "First H₂, kJ/mol", "Second H₂, kJ/mol", "Both, kJ/mol"], "rows": rows}})
 
 # ---------------------------------------------------------------- gas-phase acidity
 AC = [("methane, CH₄", "a_methane", "a_methyl-", 60), ("ethylene, H₂C=CH₂", "a_ethylene", "a_vinyl-", 44), ("ammonia, NH₃", "a_ammonia", "a_amide-", 35), ("acetylene, HC≡CH", "a_acetylene", "a_acetylide-", 25)]
@@ -125,15 +125,15 @@ if len(ar) == 4:
     dd = {lab.split(",")[0]: v for lab, v, _ in ar}
     order_ok = dd["acetylene"] < dd["ammonia"] < dd["ethylene"] < dd["methane"]
     txt = (f"Section 9.7, computed: the enthalpy to remove a proton from each molecule in the gas phase, where no solvent muddies the comparison. "
-           f"Methane needs {m(dd['methane'])} kJ/mol, ethylene {m(dd['ethylene'])}, ammonia {m(dd['ammonia'])} and acetylene {m(dd['acetylene'])}. "
-           + ("The order matches the pKa values of Table 9.1, with ammonia between ethylene and acetylene. That placement is the whole story of sodium amide: "
+           f"Methane needs {m(dd['methane'])} kJ/mol, ethylene {m(dd['ethylene'])} kJ/mol, ammonia {m(dd['ammonia'])} kJ/mol and acetylene {m(dd['acetylene'])} kJ/mol. "
+           + ("The order matches the pKa values of Table 9.1 and of Section 9.7's text (ammonia, 35), with ammonia between ethylene and acetylene. That placement is the whole story of sodium amide: "
               f"amide ion, NH₂⁻, holds a proton far more tightly than acetylide does ({m(dd['ammonia'] - dd['acetylene'])} kJ/mol here), so it pulls H⁺ off acetylene easily. "
-              f"Against ethylene the gas-phase margin is slim, only {m(dd['ethylene'] - dd['ammonia'])} kJ/mol, so ammonia and ethylene are close in the gas phase; in solution, where the pKa values were measured or estimated, the gap is 9 pKa units, and amide can't deprotonate ethylene. " if order_ok else "The order differs from Table 9.1 here; see the table. ")
+              f"Against ethylene the computed gas-phase margin is slim, only {m(dd['ethylene'] - dd['ammonia'])} kJ/mol, smaller than this method's likely error, so ammonia and ethylene are close at this level of theory (measured gas-phase values, 1688 kJ/mol for ammonia and 1704 ± 9 kJ/mol for ethylene in the NIST Chemistry WebBook, put the gap near 16 kJ/mol); in solution, where the pKa values were measured or estimated, the gap is 9 pKa units, and amide can't deprotonate ethylene. " if order_ok else "The order differs from Table 9.1 here; see the table. ")
            + f"From methane to acetylene, the carbon's hybridization goes from sp³ to sp² to sp, and the cost of removing H⁺ falls by {m(dd['methane'] - dd['acetylene'])} kJ/mol: "
            "the more s character in the orbital that keeps the electron pair, the more stable the anion. "
            "The numbers are huge because separating + and − charges in a vacuum is expensive; in solution the costs fall enormously, but the order is what the pKa scale reflects.")
     rows = [[lab, m(v, 1), f"{pk}"] for lab, v, pk in ar]
-    views.append({"id": "acidity", "kind": "plot", "tab": "Section 9.7", "sub": "acidity", "title": "Why amide ion deprotonates acetylene but not ethylene", "text": txt,
+    views.append({"id": "acidity", "kind": "plot", "tab": "Section 9.7", "sub": "acidity", "title": "Amide ion, acetylene and ethylene: the computed acidity order", "text": txt,
                   "variants": [{"label": "Gas-phase acidity, relative to acetylene", "svg": svg}],
                   "table": {"caption": "ΔH°acid = H(R⁻) + H(H⁺) − H(RH) at 298.15 K, gas phase; H(H⁺) = 5/2 RT. B3LYP-D3(BJ)/6-31+G* geometries and analytic frequencies, ωB97M-V/def2-TZVPD energies (diffuse functions for the anions). pKa: Table 9.1 and Section 9.7.",
                             "head": ["Acid", "ΔH°acid, kJ/mol", "pKa (textbook)"], "rows": rows}})
@@ -154,14 +154,24 @@ if all(Ma.values()):
         return q[c]
     mins = {k: lone(k) for k, _ in AN}
     q3 = {k: qC(k) for k, _ in AN}
-    txt = (f"Section 9.7, computed: the three anions on one color scale, as in the book's figure. "
-           f"The charge sitting on the anionic carbon drops as its s character rises: {sgn(q3['methyl_anion'])} in CH₃⁻ (sp³, 25% s), {sgn(q3['vinyl_anion'])} in the vinyl anion (sp², 33%) and {sgn(q3['acetylide'])} in acetylide (sp, 50%). "
-           "That is the book's point: an orbital with more s character holds its electron pair closer to the nucleus, and the carbon looks less negative. (A charge below −1 on the CH₃⁻ carbon is possible because its hydrogens carry some positive charge.) "
-           f"The most negative point on each surface, at the lone pair, tells a less tidy story ({m(mins['methyl_anion'])}, {m(mins['vinyl_anion'])} and {m(mins['acetylide'])} kJ/mol), because the anions differ in size and shape as well as hybridization; "
-           "the acidity view gives the cleanest comparison. Turn each anion to look at the lone pair end-on.")
-    rows = [[n, f"{sgn(Ma[k]['esp_min_au'] * HART, 0)} kJ/mol", sgn(qC(k))] for k, n in AN]
+    def qall(k):   # all carbons together, each with its hydrogens: where the extra electron pair sits, by carbon frame
+        x = Ma[k]; e, X = geo(x); q = x["iao_charges"]
+        return sum(q[i] for i, s_ in enumerate(e) if s_ == "C") + sum(q[i] for i, s_ in enumerate(e) if s_ == "H")
+    def qcarb(k):
+        x = Ma[k]; e, _ = geo(x); q = x["iao_charges"]; return sum(q[i] for i, s_ in enumerate(e) if s_ == "C")
+    em, Xm = geo(Ma["methyl_anion"]); hs = [i for i, s_ in enumerate(em) if s_ == "H"]; c0 = em.index("C")
+    hch = np.mean([angle(Ma["methyl_anion"], hs[a], c0, hs[b]) for a, b in ((0, 1), (0, 2), (1, 2))])
+    pyr = hch < 117
+    txt = (f"Section 9.7, computed: the three anions on one color scale. "
+           + (f"CH₃⁻ comes out pyramidal (H–C–H {hch:.0f}°), with its lone pair in an sp³-like orbital, as the book draws it. " if pyr else f"CH₃⁻ comes out nearly planar here (H–C–H {hch:.0f}°). ")
+           + f"The charge on the anionic carbon falls from {sgn(q3['methyl_anion'])} in CH₃⁻ to {sgn(q3['vinyl_anion'])} in the vinyl anion and {sgn(q3['acetylide'])} in acetylide (in units of e; a charge below −1 is possible because the hydrogens carry a little positive charge), "
+           f"but most of that drop is charge spreading to the second carbon: counted over all the carbons, the three carry {sgn(qcarb('methyl_anion'))}, {sgn(qcarb('vinyl_anion'))} and {sgn(qcarb('acetylide'))}. "
+           "So one atom's charge can't isolate the effect of s character. "
+           f"The most negative point on each surface, at the lone pair ({m(mins['methyl_anion'])}, {m(mins['vinyl_anion'])} and {m(mins['acetylide'])} kJ/mol), doesn't line up with the book's trend either, because the anions differ in size and shape as well as hybridization. "
+           "The book's point, that an orbital with more s character holds its pair closer to the nucleus, shows most cleanly in the acidity view, where acetylene gives up its proton far more easily than ethylene or methane. Turn each anion to look at the lone pair end-on.")
+    rows = [[n, f"{sgn(Ma[k]['esp_min_au'] * HART, 0)} kJ/mol", sgn(qC(k)), sgn(qcarb(k))] for k, n in AN]
     views.append({"id": "anions", "kind": "3d", "tab": "Section 9.7", "sub": "anion maps", "mols": [k for k, _ in AN], "colors": col, "scale": sc, "title": "Alkyl, vinylic and acetylide anions", "text": txt,
-                  "table": {"caption": "B3LYP/6-31G* geometries; electrostatic potential at B3LYP/6-31+G* on the 0.002 e/bohr³ surface; charges from intrinsic atomic orbitals.", "head": ["Anion", "Most negative point", "Charge on the anionic carbon"], "rows": rows}})
+                  "table": {"caption": "B3LYP/6-31G* geometries" + ("; analytic frequencies found no imaginary ones" if all(Ma[k].get("n_imag") == 0 for k, _ in AN) else "") + "; electrostatic potential at B3LYP/6-31+G* on the 0.002 e/bohr³ surface; charges from intrinsic atomic orbitals.", "head": ["Anion", "Most negative point", "Charge on the anionic carbon, e", "Charge on all carbons, e"], "rows": rows}})
     mols["anions"] = {k: mol_entry(Ma[k], n) for k, n in AN}
 
 ORDER = ["maps", "vinylcat", "h2", "acidity", "anions"]
@@ -171,7 +181,7 @@ how = ("<p>Charge maps: B3LYP/6-31G* geometries, B3LYP/6-31+G* electrostatic pot
        "<p>Reaction enthalpies: lowest MMFF94 conformers (RDKit) optimized at B3LYP-D3(BJ)/6-31G* (6-31+G* for the acidity set) with geomeTRIC, analytic harmonic frequencies, thermal corrections at 298.15 K; "
        "electronic energies at ωB97M-V/def2-TZVP (def2-TZVPD for ions, chlorides and the acidity set).</p>")
 index = {"title": "Alkynes, computed", "where": "Live figure for Sections 9.3–9.7",
-         "caption": "<b>Live figure.</b> Acetylene's negative belt and a vinylic cation's empty p orbital; how hard vinylic cations are to make; alkyne hydrogenation in two steps; why amide ion deprotonates acetylene but not ethylene; and the alkyl, vinylic and acetylide anions.",
+         "caption": "<b>Live figure.</b> Acetylene's negative belt and a vinylic cation's empty p orbital; how hard vinylic cations are to make; alkyne hydrogenation in two steps; the gas-phase acidities behind sodium amide's reactions; and the alkyl, vinylic and acetylide anions.",
          "credit": "An original companion figure for Chapter 9 of " + BOOK, "how": how, "views": views}
 write(os.path.join(HERE, "..", "data"), index, {k: v for k, v in mols.items() if v})
 t = open(os.path.join(ROOT, "tools", "figure_generic.template.html")).read().replace("__TITLE__", "Alkynes")

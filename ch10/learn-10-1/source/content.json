@@ -99,7 +99,7 @@
    "short": "Radical halogenation",
    "title": "Preparing alkyl halides from alkanes: radical halogenation",
    "text": {
-    "book": "<p>Simple alkyl halides can sometimes be made by the radical reaction of an alkane with Cl<sub>2</sub> or Br<sub>2</sub> under ultraviolet light (Figure 10.2). Radical substitution needs three kinds of steps. <b>Initiation</b> produces radicals: light splits Cl<sub>2</sub> into two Cl· atoms. Two <b>propagation</b> steps then repeat as a self-sustaining cycle: Cl· abstracts a hydrogen from the alkane, giving HCl and an alkyl radical, which takes a chlorine atom from Cl<sub>2</sub>, giving the alkyl chloride and a new Cl·. Occasionally two radicals combine, a <b>termination</b> step.</p><p>Unfortunately, alkane halogenation is a poor synthetic method because mixtures always result. Chlorination of methane doesn't stop at CH<sub>3</sub>Cl but goes on to CH<sub>2</sub>Cl<sub>2</sub>, CHCl<sub>3</sub> and CCl<sub>4</sub>. Alkanes with more than one kind of hydrogen are worse: butane gives 1-chlorobutane and 2-chlorobutane in a 30 : 70 ratio, and 2-methylpropane gives 2-chloro-2-methylpropane and 1-chloro-2-methylpropane in a 35 : 65 ratio, plus polychlorinated products.</p><p>These ratios give a reactivity order. Butane has six primary and four secondary hydrogens; 30% ÷ 6 = 5% of product per primary H and 70% ÷ 4 = 17.5% per secondary H, so a secondary hydrogen reacts 3.5 times as often. For 2-methylpropane, 65% ÷ 9 = 7.2% per primary H against 35% for the single tertiary H: a tertiary hydrogen is 5 times as reactive. The order follows bond strengths: tertiary C–H (400 kJ/mol) is weaker than secondary (410), which is weaker than primary (421), so the tertiary radical forms most easily and is the most stable: R<sub>3</sub>C· > R<sub>2</sub>CH· > RCH<sub>2</sub>·.</p>",
+    "book": "<p>Simple alkyl halides can sometimes be made by the radical reaction of an alkane with Cl<sub>2</sub> or Br<sub>2</sub> under ultraviolet light (Figure 10.2). Radical substitution needs three kinds of steps. <b>Initiation</b> produces radicals: light splits Cl<sub>2</sub> into two Cl· atoms. Two <b>propagation</b> steps then repeat as a self-sustaining cycle: Cl· abstracts a hydrogen from the alkane, giving HCl and an alkyl radical, which takes a chlorine atom from Cl<sub>2</sub>, giving the alkyl chloride and a new Cl·. Occasionally two radicals combine, a <b>termination</b> step.</p><p>Unfortunately, alkane halogenation is a poor synthetic method because mixtures always result. Chlorination of methane doesn't stop at CH<sub>3</sub>Cl but goes on to CH<sub>2</sub>Cl<sub>2</sub>, CHCl<sub>3</sub> and CCl<sub>4</sub>. Alkanes with more than one kind of hydrogen are worse: butane gives 1-chlorobutane and 2-chlorobutane in a 30 : 70 ratio, and 2-methylpropane gives 2-chloro-2-methylpropane and 1-chloro-2-methylpropane in a 35 : 65 ratio, plus polychlorinated products.</p><p>These ratios give a reactivity order. Butane has six primary and four secondary hydrogens; 30% ÷ 6 = 5% of product per primary H and 70% ÷ 4 = 17.5% per secondary H, so a secondary hydrogen reacts 3.5 times as often. For 2-methylpropane, 65% ÷ 9 = 7.2% per primary H against 35% for the single tertiary H: a tertiary hydrogen is 5 times as reactive. The order follows bond strengths: tertiary C–H (400 kJ/mol) is weaker than secondary (410 kJ/mol), which is weaker than primary (421 kJ/mol), so the tertiary radical forms most easily and is the most stable: R<sub>3</sub>C· > R<sub>2</sub>CH· > RCH<sub>2</sub>·.</p>",
     "plain": "<p><b>Radical chain:</b> initiation (Cl₂ + light → 2 Cl·), propagation (Cl· takes H; R· takes Cl, regenerating Cl·), termination (two radicals combine).</p><p><b>Problem:</b> mixtures (CH₃Cl → CCl₄; 1- and 2-chlorobutane 30 : 70).</p><p><b>Per H:</b> 1° = 1, 2° = 3.5, 3° = 5, because weaker C–H bonds give more stable radicals.</p>"
    },
    "examples": {
@@ -130,7 +130,7 @@
      {
       "t": "the tertiary C–H bond is weaker, so the tertiary radical is more stable",
       "ok": true,
-      "fb": "Right. 400 vs 421 kJ/mol."
+      "fb": "Right. 400 kJ/mol against 421 kJ/mol."
      },
      {
       "t": "there are more tertiary hydrogens",
@@ -310,7 +310,7 @@
    "part": "p3"
   },
   {
-   "q": "In NBS bromination, the bromine that adds comes from:",
+   "q": "In NBS bromination, the bromine in the product comes from:",
    "options": [
     "Br₂ formed from HBr and NBS",
     "NBS directly",
@@ -381,7 +381,7 @@
   },
   {
    "who": "T",
-   "text": "NBS keeps Br₂ at a very low level, enough to trap the allylic radical in step 3 but not enough for addition to compete. The allylic C–H is the weakest bond around, at 370 kJ/mol, so that's where the hydrogen comes off."
+   "text": "NBS keeps Br₂ at a very low level, enough to trap the allylic radical in step 3 but not enough for addition to compete. The allylic C–H is the weakest C–H bond in the molecule, at 370 kJ/mol, so that's where the hydrogen comes off."
   },
   {
    "who": "S",

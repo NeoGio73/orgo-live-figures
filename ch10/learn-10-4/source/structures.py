@@ -28,28 +28,6 @@ MOLS = {
     "br1oct2ene": ("BrCC=CCCCCC", "C8H15Br", "1-bromo-2-octene"),
     "dmch": ("CC1(C)CC=CCC1", "C8H14", "4,4-dimethylcyclohexene"),
     "dmchAB": ("CC1(C)CC=CCC1", "C8H14", "4,4-dimethylcyclohexene with its allylic positions labeled A and B"),
-    # 4,4-dimethylcyclohexene products are built from the starting material below
-    # (same atom numbering), so they can be drawn on its ring; these SMILES are checked
-    # against them.
-    "pA1": ("CC1(C)CCC=CC1Br", "C8H13Br", "3-bromo-4,4-dimethylcyclohexene"),
-    "pA2": ("CC1(C)C=CC(Br)CC1", "C8H13Br", "6-bromo-3,3-dimethylcyclohexene"),
-    "pB": ("CC1(C)CC=CC(Br)C1", "C8H13Br", "3-bromo-5,5-dimethylcyclohexene"),
-    "pB2": ("CC1(C)CC(Br)C=CC1", "C8H13Br", "3-bromo-5,5-dimethylcyclohexene"),
-    "chx": ("[#6]1~[#6]~[#6]~[#6]~[#6]~[#6]1", ["brchx", "chd"]),
-    "mch": ("[#6;!R]~[#6;R]1~[#6]~[#6]~[#6]~[#6]~[#6]1", ["brmch", "brmch2"]),
-    "octene": ("[CH3]~[#6]~[#6]~[#6]~[#6]~[#6]~[#6]~[#6]", ["br3oct1ene", "br1oct2ene"]),
-}
-
-MOLS = {
-    # key: (SMILES, expected formula, name)
-    "allylA": ("C=C[CH2]", "C3H5", "allyl radical, form A"),
-    "allylB": ("[CH2]C=C", "C3H5", "allyl radical, form B"),
-    "nbs": ("O=C1CCC(=O)N1Br", "C4H4BrNO2", "N-bromosuccinimide"),
-    "octene": ("CCCCCCC=C", "C8H16", "1-octene"),
-    "br3oct1ene": ("CCCCCC(Br)C=C", "C8H15Br", "3-bromo-1-octene"),
-    "br1oct2ene": ("BrCC=CCCCCC", "C8H15Br", "1-bromo-2-octene"),
-    "dmch": ("CC1(C)CC=CCC1", "C8H14", "4,4-dimethylcyclohexene"),
-    "dmchAB": ("CC1(C)CC=CCC1", "C8H14", "4,4-dimethylcyclohexene with its allylic positions labeled A and B"),
     # The 4,4-dimethylcyclohexene products are written with their atoms in the same
     # order as the starting material (Me, C4, Me, C3, C2, C1, C6, C5, then Br), so each
     # one can be drawn on the starting material's ring.
@@ -62,7 +40,7 @@ MOLS = {
     "chd": ("C1=CC=CCC1", "C6H8", "1,3-cyclohexadiene"),
     "mch": ("C=C1CCCCC1", "C7H12", "methylenecyclohexane"),
     "brmch": ("BrCC1=CCCCC1", "C7H11Br", "1-(bromomethyl)cyclohexene"),
-    "brmch2": ("C=C1CCCCC1Br", "C7H11Br", "2-bromo-1-methylenecyclohexane"),
+    "brmch2": ("C=C1CCCCC1Br", "C7H11Br", "1-bromo-2-methylenecyclohexane"),
 }
 
 mols = {}

@@ -645,7 +645,7 @@ footer.ly-credit a { color: var(--accent); }
      {
       "t": "4-methyl-2-pentyne",
       "ok": false,
-      "fb": "Not quite. That would need a primary halide."
+      "fb": "Not quite. That is the substitution product, but a secondary halide gives mainly elimination."
      },
      {
       "t": "no reaction",
@@ -771,7 +771,7 @@ footer.ly-credit a { color: var(--accent); }
     "propyne",
     "propene",
     "ethane",
-    "methylacetylene oxide"
+    "ethyne"
    ],
    "a": 0,
    "why": "Section 9.8.",
@@ -817,7 +817,7 @@ footer.ly-credit a { color: var(--accent); }
   },
   {
    "who": "T",
-   "text": "The figure computes both steps for three alkynes. Turning the triple bond into a double bond releases more heat than turning the double bond into a single bond, partly because the triple bond's second π bond is weaker than the last one."
+   "text": "The figure computes both steps for three alkynes. Turning the triple bond into a double bond releases more heat than turning the double bond into a single bond, partly because the first π bond broken, one of the alkyne's two, is weaker than the π bond left in the alkene."
   },
   {
    "who": "S",
@@ -1271,7 +1271,7 @@ window.LFurl = function (params) {
     var P = { kind: kind }, x, idx;
     if (EXTRA_PROBLEMS[kind]) return EXTRA_PROBLEMS[kind](P);
     if (kind.indexOf("rx:") === 0) {
-      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { if (cc.answer) return cc.answer; var m = cc.prods.filter(function (p) { return typeof p !== "string"; }); return m.length ? m.map(function (p) { return p.name; }).join(" + ") : cc.prods.join(" "); };   // a case whose product is only words ("no reaction") uses the words
+      var d = S.rx[kind.slice(3)], c = pick(d.cases), nm = function (cc) { var s; if (cc.answer) s = cc.answer; else { var m = cc.prods.filter(function (p) { return typeof p !== "string"; }); s = m.length ? m.map(function (p) { return p.name; }).join(" + ") : cc.prods.join(" "); } return s.replace(/\s*\([^()]*\d\s*%[^()]*\)/g, ""); };   // a case whose product is only words ("no reaction") uses the words; yields and ratios are dropped from the options (they would mark the answer) and stay in the explanation
       var right = nm(c), others = shuffle(d.cases.map(nm).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
       if (c.alt) others = shuffle(c.alt.concat(others).filter(function (n, i, a) { return n !== right && a.indexOf(n) === i; })).slice(0, 3);
       P.q = (d.q || "What forms?") + " <b>" + (c.drill || drillStem(c.label, c.cond)) + "</b>" + (strip(c.cond).trim() ? ", " + c.cond : "") + ".";   // drill: the question's own text for the reactants

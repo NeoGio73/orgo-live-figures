@@ -41,10 +41,11 @@ def start(smi):
     X = np.array(m.GetConformer(cids[best]).GetPositions()) + np.random.default_rng(5).normal(0, 0.03, (len(sym), 3))
     return sym, X, Chem.GetFormalCharge(m)
 
-def species(key, smi, opt_basis="6-31g*", sp_basis="def2-tzvp"):
+def species(key, smi, opt_basis="6-31g*", sp_basis="def2-tzvp", geom=None):
     p = os.path.join(OUT, f"sp_{key}.json")
     if os.path.exists(p): return
     t0 = time.time(); sym, X, charge = start(smi)
+    if geom is not None: sym, X = list(geom[0]), np.asarray(geom[1], float)
     mol = gto.M(atom=list(zip(sym, X)), basis=opt_basis, charge=charge, unit="Ang", verbose=0)
     res = {"key": key, "smiles": smi, "charge": charge, "opt_basis": opt_basis, "sp_basis": sp_basis}
     if mol.natm > 1:
@@ -109,6 +110,24 @@ def run_vinyl():
     for k, s in (("2chloropropene", "C=C(C)Cl"), ("chloroethylene", "C=CCl"), ("propen2yl+", "C=[C+]C"), ("vinyl+", "C=[CH+]")):
         species(k, s, sp_basis="def2-tzvpd")
 
+def run_fix():
+    """review fixes (Dec 2026): the methyl anion map from a pyramidal start (the first run, from RDKit's planar start, stayed on
+    the planar inversion saddle); a frequency check on every map structure; the bridged (nonclassical) vinyl cation."""
+    old = os.path.join(OUT, "methyl_anion.json")
+    if os.path.exists(old) and not json.load(open(old)).get("pyramidal_start"): os.replace(old, os.path.join(OUT, "methyl_anion_planar_old.json"))
+    am = json.load(open(os.path.join(OUT, "sp_a_methyl-.json")))
+    geo_ = ([a["el"] for a in am["atoms"]], [a["xyz"] for a in am["atoms"]])
+    Q.run("methyl_anion", "[CH3-]", OUT, geom=geo_, freq=True, extra={"pyramidal_start": True})
+    for k in ("acetylene", "vinyl_cation_2", "vinyl_anion", "acetylide"):
+        p = os.path.join(OUT, k + ".json"); d = json.load(open(p))
+        if "n_imag" in d: continue
+        mol = gto.M(atom=[(a["el"], a["xyz"]) for a in d["atoms"]], basis=Q.OPT_BASIS, charge=d.get("charge", 0), unit="Ang", verbose=0)
+        d.update(Q.imag_check(mol)); json.dump(d, open(p, "w")); print(k, "imag", d["n_imag"], d["imag_cm"], flush=True)
+    # bridged C2H3+: the bridging H over the middle of the C-C bond, terminal H atoms bent away from it (C2v)
+    sym = ["C", "C", "H", "H", "H"]
+    X = [[-0.61, 0, 0], [0.61, 0, 0], [0.0, 1.12, 0.02], [-1.67, -0.18, 0], [1.67, -0.18, 0]]
+    species("vinyl+_bridged", "C=[CH+]", sp_basis="def2-tzvpd", geom=(sym, X))
+
 def run_acid():
     for k, s in (("a_methane", "C"), ("a_methyl-", "[CH3-]"), ("a_ethylene", "C=C"), ("a_vinyl-", "C=[CH-]"), ("a_acetylene", "C#C"),
                  ("a_acetylide-", "C#[C-]"), ("a_ammonia", "N"), ("a_amide-", "[NH2-]")):
@@ -118,4 +137,4 @@ def run_acid():
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for part in sys.argv[1:] or ["maps", "h2", "vinyl", "acid"]:
-        {"maps": run_maps, "h2": run_h2, "vinyl": run_vinyl, "acid": run_acid, "refine": run_refine}[part]()
+        {"maps": run_maps, "h2": run_h2, "vinyl": run_vinyl, "acid": run_acid, "refine": run_refine, "fix": run_fix}[part]()

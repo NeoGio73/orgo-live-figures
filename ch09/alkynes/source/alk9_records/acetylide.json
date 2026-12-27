@@ -50,5 +50,8 @@
 ],
 "esp_min_au": -0.2551081947729119,
 "esp_max_au": -0.11786991689785564,
-"seconds": 23
+"seconds": 23,
+"n_imag": 0,
+"imag_cm": [],
+"lowest_real_cm": 580.9
 }

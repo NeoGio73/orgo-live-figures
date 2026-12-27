@@ -27,10 +27,12 @@ BYPRODUCT = re.compile(r"^(\+|\(two\)|\([^()]*\d+%\)|(\+\s*)?(\d\s*)?(H₂O|HBr|
 VAGUE = re.compile(r"^(a|an|the)\b|\bproduct\b|\bmixture\b|\bcompound\b")
 
 
-def nm(c):   # mirrors nm() in tools/learn_tools.js: an `answer` text, else the drawn products' names, else the words
-    if c.get("answer"): return c["answer"]
-    m = [p for p in c["prods"] if not isinstance(p, str)]
-    return " + ".join(p["name"] for p in m) if m else " ".join(c["prods"])
+def nm(c):   # mirrors nm() in tools/learn_tools.js: an `answer` text, else the drawn products' names, else the words; percentages dropped
+    if c.get("answer"): s = c["answer"]
+    else:
+        m = [p for p in c["prods"] if not isinstance(p, str)]
+        s = " + ".join(p["name"] for p in m) if m else " ".join(c["prods"])
+    return re.sub(r"\s*\([^()]*\d\s*%[^()]*\)", "", s)
 
 
 def drill_stem(label, cond):   # mirrors drillStem() in tools/learn_tools.js

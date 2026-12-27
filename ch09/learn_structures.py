@@ -23,19 +23,19 @@ def EZ(smi, name, want):
 
 # ================================================================ page 1: 9.1-9.4
 P1 = {"steps": {}, "names": {}, "bank": {}}
-P1["steps"]["intro"] = {"title": "Alkynes (Section 9.0)", "note": "C≡C: less common than C=C, but a good vehicle for learning synthesis.", "steps": [
+P1["steps"]["intro"] = {"title": "Alkynes (Chapter 9 introduction)", "note": "C≡C: less common than C=C, but a good vehicle for learning synthesis.", "steps": [
     {"d": [M("C#C", "acetylene, H–C≡C–H")], "t": "<b>Acetylene,</b> the simplest alkyne, was once a major industrial starting material (acetaldehyde, acetic acid, vinyl chloride); ethylene routes have largely replaced it. It is still used for acrylic polymers and is best known as the fuel of oxy–acetylene welding torches."},
     {"d": [M("C#CC#CC#CC#C", "a polyyne (octatetrayne)")], "t": "<b>Polyynes</b>, chains of alternating single and triple bonds, with up to eight triple bonds, are thought to exist in interstellar space; <i>carbyne</i>, an indefinitely long chain, has been reported. Their electronic properties are studied for nanotechnology."}]}
 P1["steps"]["name"] = {"title": "Naming alkynes (Section 9.1)", "note": "Suffix -yne; number from the end nearer the triple bond.", "steps": [
     {"d": [M("CC(C)C#CC(C)CC", "2,5-dimethyl-3-heptyne")], "t": "<b>The rules</b> are those for alkanes and alkenes, with the suffix -yne and the locant of the first alkyne carbon. Number from the end nearer the triple bond."},
     {"d": [M("C#CCCC#C", "1,5-hexadiyne")], "t": "<b>More than one triple bond:</b> -diyne, -triyne, and so on."},
-    {"d": [M("C=CCCC#C", "1-hexen-5-yne"), M("C#CCC=C", "1-penten-4-yne")], "t": "<b>Enynes</b> (not ynenes) have both. Number from the end nearer the first multiple bond of either kind; if there's a tie, the double bond gets the lower number."},
+    {"d": [M("C#CCC(C)CCC=CC", "4-methyl-7-nonen-1-yne"), M("C=CCCC#C", "1-hexen-5-yne")], "t": "<b>Enynes</b> (not ynenes) have both. Number from the end nearer the first multiple bond of either kind: in 4-methyl-7-nonen-1-yne the triple bond is nearer an end, so it gets 1. Only on a tie, as in 1-hexen-5-yne, does the double bond get the lower number."},
     {"d": ["CH₃CH₂CH₂C≡C– 1-pentynyl", "HC≡CCH₂– 2-propynyl"], "t": "<b>Alkynyl groups</b> are named like alkyl and alkenyl groups."}]}
 NAMES = [("CC#C", "propyne"), ("CCC#C", "1-butyne"), ("CC#CC", "2-butyne"), ("CCCCC#C", "1-hexyne"), ("CCCC#CC", "2-hexyne"),
          ("CCC#CCC", "3-hexyne"), ("CC(C)C#C", "3-methyl-1-butyne"), ("CC(C)C#CC", "4-methyl-2-pentyne"), ("CCC(C)C#CC", "4-methyl-2-hexyne"),
          ("CC(C)(C)C#C", "3,3-dimethyl-1-butyne"), ("C#CCCC#C", "1,5-hexadiyne"), ("C=CCCC#C", "1-hexen-5-yne"), ("C#CCC=C", "1-penten-4-yne"),
-         ("C=CC#C", "1-buten-3-yne"), ("C#CC1CCCCC1", "ethynylcyclohexane"), ("CCCCC#CCCCC", "5-decyne")]
-P1["names"]["alkynes"] = {"title": "Name the alkyne", "note": "Lowest number to the first multiple bond; on a tie, the double bond wins.", "items": [{"mol": M(s, ""), "name": n, "why": "Section 9.1."} for s, n in NAMES]}
+         ("C=CC#C", "1-buten-3-yne"), ("C#CCC(C)CCC=CC", "4-methyl-7-nonen-1-yne"), ("C#CC1CCCCC1", "ethynylcyclohexane"), ("CCCCC#CCCCC", "5-decyne")]
+P1["names"]["alkynes"] = {"title": "Name the alkyne", "note": "Number from the end nearer the first multiple bond, double or triple; only on a tie does the double bond get the lower number.", "items": [{"mol": M(s, ""), "name": n, "why": "Section 9.1."} for s, n in NAMES]}
 P1["steps"]["prep"] = {"title": "Preparing alkynes: double elimination (Section 9.2)", "note": "Lose two HX from a vicinal dihalide.", "steps": [
     {"d": [M("BrC(c1ccccc1)C(Br)c1ccccc1", "1,2-dibromo-1,2-diphenylethane"), "+ 2 KOH, ethanol →", M("C(#Cc1ccccc1)c1ccccc1", "diphenylacetylene")], "t": "<b>Double dehydrohalogenation.</b> A vicinal (1,2-) dihalide with excess strong base, KOH or NaNH₂, loses HX twice. Chapter 11 covers the mechanism."},
     {"d": [M("C(=C/c1ccccc1)\\c1ccccc1", "diphenylethylene"), "+ Br₂ →", "dibromide", "→ 2 KOH →", "diphenylacetylene"], "t": "<b>Alkene to alkyne:</b> add Br₂, then eliminate twice."},
@@ -50,7 +50,7 @@ P1["steps"]["hyd"] = {"title": "Hydration of alkynes (Section 9.4)", "note": "En
     {"d": [M("CCCCC#C", "1-hexyne"), "+ H₂O, H₂SO₄, HgSO₄ →", M("CCCCC(O)=C", "an enol"), "→", M("CCCCC(C)=O", "2-hexanone")], "t": "<b>Mercury(II)-catalyzed hydration:</b> Markovnikov. The first product is an <b>enol</b> (ene + ol), which rearranges at once to the ketone."},
     {"d": [M("CC(O)=C", "enol"), "⇌", M("CC(C)=O", "keto form")], "t": "<b>Keto–enol tautomerism.</b> <b>Tautomers</b> interconvert by moving a hydrogen. The equilibrium almost always lies on the keto side; enols are almost never isolated (Section 22.1)."},
     {"d": ["Hg²⁺ adds → vinylic cation → + H₂O, −H⁺ → mercury enol → H₃O⁺ replaces Hg → enol → ketone"], "t": "<b>Mechanism,</b> like oxymercuration, but the acid alone removes the mercury: no NaBH₄."},
-    {"d": [M("CCC#CCC", "3-hexyne"), "→ 1. BH₃  2. H₂O₂, OH⁻ →", M("CCCC(=O)CC", "3-hexanone")], "t": "<b>Hydroboration–oxidation</b> gives an enol that tautomerizes. Internal alkynes give ketones; unsymmetrical ones give mixtures, so terminal alkynes are the useful cases."},
+    {"d": [M("CCC#CCC", "3-hexyne"), "→ 1. BH₃  2. H₂O₂, OH⁻ →", M("CCCC(=O)CC", "3-hexanone")], "t": "<b>Hydroboration–oxidation</b> gives an enol that tautomerizes. A symmetrical internal alkyne gives one ketone; an unsymmetrical one gives a mixture. Terminal alkynes are more complex, because a second borane can add; the bulky Sia₂BH stops at one and gives an aldehyde (next step)."},
     {"d": [M("CCCCCCC#C", "1-octyne"), "→ HgSO₄, H₃O⁺ →", M("CCCCCCC(C)=O", "2-octanone"), "| → 1. Sia₂BH  2. H₂O₂ →", M("CCCCCCCC=O", "octanal")], "t": "<b>Complementary:</b> Hg²⁺ gives a methyl ketone; hydroboration with bulky disiamylborane (Sia₂BH), which adds only once, gives an aldehyde. (The book's example here, \"a terminal alkyne such as 1-butene\", means 1-butyne.)"}]}
 P1["bank"]["alk1"] = [
     ["The C≡C bond length is about:", ["120 pm", "134 pm", "154 pm", "100 pm"], 0, "Section 9.3."],

@@ -46,7 +46,7 @@
    },
    "examples": {
     "sports": "The triple bond is the team captain in naming: numbering starts on its side.",
-    "music": "A polyyne is a riff of alternating single and triple notes, played thousands of times.",
+    "music": "A polyyne is a riff of alternating single and triple notes; up to eight triple bonds have been found in space.",
     "food": "Some plants make polyyne compounds; falcarinol in carrots is one.",
     "gaming": "Enyne naming has a tiebreaker rule, like a sudden-death round: the double bond wins.",
     "health": "Several antifungal and anticancer natural products contain triple bonds.",
@@ -93,14 +93,14 @@
    "title": "Preparing alkynes: elimination reactions of dihalides",
    "text": {
     "book": "<p>Alkynes can be made by eliminating HX from alkyl halides, much as alkenes are. A 1,2-dihaloalkane, a <i>vicinal</i> dihalide, treated with an excess of a strong base such as KOH or NaNH<sub>2</sub>, undergoes a twofold elimination of HX to give an alkyne. The mechanisms come in Chapter 11.</p><p>Vicinal dihalides are easy to make by adding Br<sub>2</sub> or Cl<sub>2</sub> to alkenes, so halogenation followed by double dehydrohalogenation takes an alkene to an alkyne: diphenylethylene with Br<sub>2</sub> and then base gives diphenylacetylene. The twofold elimination passes through a <i>vinylic</i> halide (a halogen on a double-bond carbon), and vinylic halides themselves give alkynes with strong base.</p>",
-    "plain": "<p><b>Make an alkyne:</b> vicinal dihalide + 2 equivalents of strong base (KOH, NaNH₂) → lose 2 HX.</p><p>Alkene → (Br₂) → dihalide → (base) → alkyne.</p>"
+    "plain": "<p><b>Make an alkyne:</b> vicinal dihalide + excess strong base (KOH, NaNH₂) → lose 2 HX.</p><p>Alkene → (Br₂) → dihalide → (base) → alkyne.</p>"
    },
    "examples": {
     "sports": "Two eliminations in a row: two players sent off, and the formation tightens into a triple.",
     "music": "Remove two notes in a row and two chords collapse into one power chord.",
     "food": "Most lab alkynes come from acetylene or this kind of double elimination, not from food.",
     "gaming": "A two-stage combo: halogenate, then eliminate twice.",
-    "health": "Some contraceptive steroids, such as ethinylestradiol, carry an alkyne made from acetylide.",
+    "health": "Vicinal dibromides from alkenes are a lab route to alkynes; the same double elimination is a classic way to make the triple bond in a new molecule.",
     "racing": "Like a double downshift: two steps to the same lower gear."
    },
    "visual": [
@@ -141,9 +141,9 @@
    "examples": {
     "sports": "A vinylic cation is a player with only one teammate for support: it rarely gets the ball.",
     "music": "The negative belt around acetylene is a ring of sound around a single note.",
-    "food": "Acetylene was once used to ripen fruit, like ethylene, though less effectively.",
+    "food": "Calcium carbide, which gives off acetylene, is used in some places to ripen fruit; acetylene mimics ethylene, the plant's own ripening hormone, though more weakly.",
     "gaming": "Same attack as on alkenes, but the vinylic-cation checkpoint is much harder to reach.",
-    "health": "Oxy–acetylene torches reach over 3000 °C, which is why welders wear eye protection.",
+    "health": "Oxy–acetylene torches reach over 3000 °C; welders wear tinted goggles against the intense light the flame and hot metal give off.",
     "racing": "The triple bond is the strongest C–C connection there is, the roll cage of bonds."
    },
    "visual": [
@@ -244,7 +244,7 @@
     "a refrigerant"
    ],
    "a": 0,
-   "why": "Section 9.0.",
+   "why": "Chapter 9 introduction.",
    "part": "p1"
   },
   {
@@ -268,7 +268,7 @@
     "the ozone layer"
    ],
    "a": 0,
-   "why": "Section 9.0.",
+   "why": "Chapter 9 introduction.",
    "part": "p1"
   },
   {
@@ -325,7 +325,7 @@
     "an enol",
     "a ketone",
     "an epoxide",
-    "an alcohol"
+    "a diol"
    ],
    "a": 0,
    "why": "Section 9.4.",
@@ -395,7 +395,7 @@
   },
   {
    "who": "T",
-   "text": "Because the simple route would go through a vinylic cation, with only one carbon group to support the positive charge. The figure computes what that costs, next to Chapter 7's alkyl cations, and also what happens to the simplest vinylic cation when it's left alone."
+   "text": "Because the simple route would go through a vinylic cation, with only one carbon group to support the positive charge. The figure computes what that costs, next to Chapter 7's alkyl cations, and how much more the simplest vinylic cation costs."
   },
   {
    "who": "S",
