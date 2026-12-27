@@ -20,9 +20,8 @@ def plain_entry(d, name): return {"name": name, "charge": d["charge"], "atoms": 
 def kjs(x): return kj(x).lstrip("+")
 def A(x, nd=2): return f"{x:.{nd}f} Å"
 def anion_scale(keys, note):   # for two ions of the same charge: one scale centered on their median potential
-    allv = np.concatenate([M[k]["_e"] for k in keys]); med = float(np.median(allv)); R = float(np.percentile(np.abs(allv - med), 98))
-    return ({k: [round(med, 5), round(R, 4)] for k in keys},
-            {"neg": f"{r0((med - R) * HART)} kJ/mol, more electron-rich".replace("-", "−"), "pos": f"less, {r0((med + R) * HART)} kJ/mol".replace("-", "−"), "note": note})
+    allv = np.concatenate([M[k]["_e"] for k in keys]); c1, sc, (lo, hi) = range_scale(allv)
+    sc["note"] = note.replace("{range}", f"from {kj(lo)} to {kj(hi)}"); return {k: c1 for k in keys}, sc
 for k, d in M.items(): print(k, d.get("seconds"), "s", d.get("converged", ""))
 views, mols = [], {}
 
@@ -70,7 +69,7 @@ if all(k in M for k in ("laurate", "dbs")):
            f"Adding up the partial charges, the soap's –CO₂⁻ group carries {abs(hl):.2f} of its one negative charge and the detergent's –SO₃⁻ group {abs(hd):.2f}; most of the rest sits on the carbons right next to the head, and the carbons of the far tail carry about a hundredth of a charge each, practically none. "
            "That split personality is why soaps clean: in water the tails cluster together inside a micelle, where grease dissolves, and the charged heads face the water. "
            "The heads differ: a sulfonate is the anion of a strong acid, with three oxygens to share the charge instead of two, and its calcium and magnesium salts, unlike a soap's, stay dissolved, so it leaves no scum in hard water.")
-    col, sc = anion_scale(["laurate", "dbs"], "Both anions share this scale, centered on their median potential (both are anions, so the whole surface is negative).")
+    col, sc = anion_scale(["laurate", "dbs"], "Both anions share this scale, {range} (the 2nd to 98th percentile of their potentials; both are anions, so the whole surface is negative). Pale is the middle of that range, not zero.")
     views.append({"id": "soap", "kind": "3d", "tab": "Figure 27.2", "sub": "soap and detergent", "mols": ["laurate", "dbs"], "colors": col, "scale": sc,
                   "title": "A soap and a detergent: charged heads, nonpolar tails", "text": txt,
                   "table": {"caption": "B3LYP/6-31+G* single points, IAO partial charges. Geometries: laurate optimized at B3LYP/6-31G* from an extended chain pre-optimized with GFN2-xTB; the detergent anion at its GFN2-xTB geometry.",
@@ -93,7 +92,7 @@ if all(k in M for k in ("isoprenol", "prenol", "tert_cation", "prenyl_cation")):
            + "IPP isomerase goes through the tertiary carbocation (left map): its positive carbon is stabilized by its three alkyl neighbors, whose C–H and C–C bonds share some of the charge by hyperconjugation. "
            + f"DMAPP's allylic cation (right map), which forms when its diphosphate leaves, is stabilized by resonance as well: the charge is shared by C1 (+{q1:.2f} e, with its hydrogens) and C3 (+{q3:.2f} e), and the bonds between them are in between single and double: compared with the alcohol, the C1–C2 single bond shortens from {A(s12, 3)} to {A(b12, 3)} and the C2=C3 double bond lengthens from {A(d23, 3)} to {A(b23, 3)}. "
            "That shared charge is why DMAPP ionizes so readily, and IPP's double bond then attacks C1, the unhindered end, to make geranyl diphosphate.")
-    col, sc = anion_scale(["tert_cation", "prenyl_cation"], "Both cations share this scale, centered on their median potential (both are cations, so the whole surface is positive).")
+    col, sc = anion_scale(["tert_cation", "prenyl_cation"], "Both cations share this scale, {range}, the 2nd to 98th percentile of their potentials (both are cations, so the whole surface is positive).")
     views.append({"id": "ipp", "kind": "3d", "tab": "Section 27.5", "sub": "IPP and DMAPP", "mols": ["isoprenol", "prenol", "tert_cation", "prenyl_cation"], "colors": col, "scale": sc,
                   "title": "IPP, DMAPP and their carbocations", "text": txt,
                   "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* gas-phase geometries; electronic energies; water by IEF-PCM; IAO charges summed over each carbon and its hydrogens.",

@@ -7,6 +7,7 @@ import os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "tools"))
+import re
 from figexport import *  # noqa: F401,F403
 
 IN = os.environ.get("NUC28_OUT", os.path.join(HERE, "nuc28_data"))
@@ -24,9 +25,9 @@ def bonds_by_distance(atoms):
             if np.linalg.norm(x[i] - x[j]) < cut: out.append([i, j])
     return out
 def median_scale(keys, getter, note, what):
-    allv = np.concatenate([getter(k) for k in keys]); med = float(np.median(allv)); R = float(np.percentile(np.abs(allv - med), 98))
-    return ({k: [round(med, 5), round(R, 4)] for k in keys},
-            {"neg": f"{r0((med - R) * HART)} kJ/mol, {what}".replace("-", "−"), "pos": f"less, {r0((med + R) * HART)} kJ/mol".replace("-", "−"), "note": note})
+    allv = np.concatenate([getter(k) for k in keys]); c1, sc, (lo, hi) = range_scale(allv)
+    sc["note"] = re.sub(r"centered on (its|their) median potential", f"from {kj(lo)} to {kj(hi)}, the 2nd to 98th percentile of the potentials", note)
+    return {k: c1 for k in keys}, sc
 
 # ---------------------------------------------------------------- Figure 28.3: the two base pairs
 REF = {"gc": (28.5, 21.0), "at": (15.4, 12.1)}   # kcal/mol: CCSD(T)/CBS stabilization energy (Jurecka & Hobza 2003); gas-phase enthalpy (Yanson et al. 1979)

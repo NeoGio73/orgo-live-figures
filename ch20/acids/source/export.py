@@ -90,13 +90,13 @@ v2 = {"id": "formate", "kind": "3d", "tab": "Section 20.2", "sub": "formate", "m
                f"{ft[0] * 100:.0f} and {ft[1] * 100:.0f} pm (textbook: both 127 pm), and the map is red equally over both oxygens: the charge and the π bond are shared, a resonance hybrid of two equivalent structures."),
       "table": {"caption": "Computed (B3LYP/6-31G* geometries) beside the textbook's values", "head": ["", "Shorter C–O", "Longer C–O", "Textbook"],
                 "rows": [["formic acid", f"{fa[0] * 100:.0f} pm", f"{fa[1] * 100:.0f} pm", "120 and 134 pm"], ["formate", f"{ft[0] * 100:.0f} pm", f"{ft[1] * 100:.0f} pm", "127 and 127 pm"]]}}
-allv = np.concatenate([M[k]["_e"] for k in ("EtOH_base", "AcOH_base")]); med = float(np.median(allv)); R = float(np.percentile(np.abs(allv - med), 98))
+allv = np.concatenate([M[k]["_e"] for k in ("EtOH_base", "AcOH_base")]); IONCOL, IONSC, IONR = range_scale(allv, "more negative", "less negative")
 def omin(k):
     d = M[k]; X = np.array([a["xyz"] for a in d["atoms"]]); os_ = [i for i, a in enumerate(d["atoms"]) if a["el"] == "O"]
     return min(float(d["_e"][np.linalg.norm(d["_v"] - X[i], axis=1) < 1.9].mean()) * HART for i in os_)
 qO = lambda k: [round(q, 2) for q, a in zip(M[k]["iao_charges"], M[k]["atoms"]) if a["el"] == "O"]
-v3 = {"id": "ions", "kind": "3d", "tab": "Section 20.2", "sub": "alkoxide vs carboxylate", "mols": ["EtOH_base", "AcOH_base"], "colors": {"EtOH_base": [round(med, 5), round(R, 4)], "AcOH_base": [round(med, 5), round(R, 4)]},
-      "scale": {"neg": kj((med - R) * HART) + ", more negative", "pos": "less negative, " + kj((med + R) * HART), "note": "Both anions are negative all over, so they share a relative scale: white is their median, " + kj(med * HART) + "."},
+v3 = {"id": "ions", "kind": "3d", "tab": "Section 20.2", "sub": "alkoxide vs carboxylate", "mols": ["EtOH_base", "AcOH_base"], "colors": {"EtOH_base": IONCOL, "AcOH_base": IONCOL},
+      "scale": dict(IONSC, note="Both anions are negative all over, so they share a relative scale, from " + kj(IONR[0]) + " to " + kj(IONR[1]) + " (the 2nd to 98th percentile of their potentials)."),
       "title": "Ethoxide and acetate: localized and delocalized charge",
       "text": (f"Ethoxide's negative charge sits on its one oxygen (partial charge {sgn(qO('EtOH_base')[0])}), and the map is deep red there (average {kj(omin('EtOH_base'))} near the oxygen). "
                f"Acetate shares it between two equivalent oxygens ({', '.join(sgn(q) for q in qO('AcOH_base'))}), each less negative (about {kj(omin('AcOH_base'))}). "

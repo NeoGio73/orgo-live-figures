@@ -46,11 +46,24 @@ def sgn(x, nd=2):
     return f"{x:+.{nd}f}".replace("-", "−")
 
 
+def share_note(keys):
+    return "" if len(keys) < 2 else "Both molecules in this view share this color scale." if len(keys) == 2 else f"All {len(keys)} molecules in this view share this color scale."
+
+
 def shared_scale(M, keys):
     allv = np.concatenate([M[k]["_e"] for k in keys])
     R = float(max(-np.percentile(allv, 2), np.percentile(allv, 98)))
     return {k: [0.0, round(R, 4)] for k in keys}, {"neg": f"−{r0(R * HART)} kJ/mol, electron-rich", "pos": f"electron-poor, +{r0(R * HART)} kJ/mol",
-            "note": f"All {len(keys)} molecules in this view share this color scale." if len(keys) > 1 else ""}
+            "note": share_note(keys)}
+
+
+def range_scale(allv, rich="more electron-rich", poor="less electron-rich"):
+    """A color scale for ions, whose surfaces are one sign all over: white is the middle of the surfaces' range and the
+    two ends are its 2nd and 98th percentiles, so both labeled ends are potentials the surfaces reach. Returns
+    ([offset, range] in au for the viewer, {"neg", "pos"} labels, (lo, hi) in kJ/mol)."""
+    lo, hi = float(np.percentile(allv, 2)), float(np.percentile(allv, 98))
+    c, R = (lo + hi) / 2, (hi - lo) / 2
+    return [round(c, 5), round(R, 4)], {"neg": f"{kj(lo * HART)}, {rich}", "pos": f"{poor}, {kj(hi * HART)}"}, (lo * HART, hi * HART)
 
 
 def own_relative(M, key):

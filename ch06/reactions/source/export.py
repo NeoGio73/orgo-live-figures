@@ -36,7 +36,10 @@ PK = [("chloromethane", "chloromethane"), ("methyllithium", "methyllithium"), ("
       ("water", "water"), ("ammonia", "ammonia"), ("formaldehyde", "formaldehyde"), ("methanol", "methanol")]
 if all(k in M for k, _ in PK):
     keys = [k for k, _ in PK]; col, sc = shared_scale(M, [k for k in keys if k != "methyllithium"])   # lithium's charge would wash out the others
-    col["methyllithium"] = col["chloromethane"]; sc["note"] = "All 8 molecules in this view share this color scale; methyllithium goes past both ends of it."
+    col["methyllithium"] = col["chloromethane"]; Rs = col["chloromethane"][1]
+    hi_ = [n for k, n in PK if float(M[k]["_e"].max()) > Rs]; lo_ = [n for k, n in PK if float(M[k]["_e"].min()) < -Rs]
+    sc["note"] = ("All 8 molecules share this color scale, set by the seven without lithium. Past its blue end: " + ", ".join(hi_) + f" (methyllithium up to {kj(float(M['methyllithium']['_e'].max()) * HART)})"
+                  + ("; past its red end: " + ", ".join(lo_) if lo_ else "") + ".")
     def qC(k):
         d = M[k]; q = d["iao_charges"]; e = [a["el"] for a in d["atoms"]]
         c = e.index("C"); X = np.array([a["xyz"] for a in d["atoms"]])

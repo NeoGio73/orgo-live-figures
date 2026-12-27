@@ -136,11 +136,10 @@ if all(k in M for k in TE):
            "The reason is that the ester's –OCH₃ oxygen pushes its lone-pair electrons into the C=O, which competes with the enolate; sulfur's larger 3p lone pair overlaps poorly with carbon's 2p orbital and does this much less. "
            + (f"The charge maps of the two enolates show the difference: the negative charge is more concentrated on the oxygen of the ester enolate (IAO charge −{abs(qe[4]):.2f} e) than of the thioester enolate (−{abs(qt[4]):.2f} e), where more of it spreads onto carbon and sulfur. " if qe[4] < qt[4] - 0.02 else "")
            + "Thioesters are also more reactive than esters in nucleophilic acyl substitution (Section 21.8), which citrate synthase uses in its last step, the hydrolysis of citryl CoA.")
-    allv = np.concatenate([M[k]["_e"] for k in ("thio_en", "ester_en")]); med = float(np.median(allv)); R = float(np.percentile(np.abs(allv - med), 98))
-    col = {k: [round(med, 5), round(R, 4)] for k in ("thio_en", "ester_en")}   # both anions on one scale centered on their median, so their differences show
-    sc = {"neg": f"{r0((med - R) * HART)} kJ/mol, most electron-rich", "pos": f"least, {r0((med + R) * HART)} kJ/mol".replace("-", "−"),
-          "note": "Both enolates share this scale, centered on their median potential (both are anions, so the whole surface is negative)."}
-    sc["neg"] = sc["neg"].replace("-", "−")
+    allv = np.concatenate([M[k]["_e"] for k in ("thio_en", "ester_en")])
+    c1, sc, (lo, hi) = range_scale(allv)   # both anions on one scale over their range, so their differences show
+    col = {k: c1 for k in ("thio_en", "ester_en")}
+    sc["note"] = f"Both enolates share this scale, from {kj(lo)} to {kj(hi)} (the 2nd to 98th percentile of their potentials; both are anions, so the whole surface is negative)."
     views.append({"id": "thioester", "kind": "3d", "tab": "Beyond the book", "sub": "why a thioester", "mols": TE, "colors": col, "scale": sc,
                   "title": "Why acetyl CoA is a thioester", "text": txt,
                   "table": {"caption": "B3LYP/6-31+G* at B3LYP/6-31G* geometries optimized in water (IEF-PCM); electronic energies in water. Measured pKa values: Amyes and Richard, J. Am. Chem. Soc. 1992, 114, 10297 (ethyl thioacetate, 20.4–21.5) and 1996, 118, 3129 (ethyl acetate, 25.6).",

@@ -52,7 +52,7 @@ def best_fit(a, b):
 MK = [("lactic_R", "(R)-lactic acid"), ("lactic_S", "(S)-lactic acid"), ("propanoic", "propanoic acid"), ("propanoic_mirror", "propanoic acid, mirror image"),
       ("ibuprofen_S", "(S)-ibuprofen"), ("ibuprofen_R", "(R)-ibuprofen")]
 if all(k in M for k, _ in MK):
-    keys = [k for k, _ in MK]; col, sc = shared_scale(M, keys)
+    keys = [k for k, _ in MK]; col, sc = shared_scale(M, ["lactic_R", "lactic_S", "ibuprofen_S", "ibuprofen_R"])   # the scale over the four shown (propanoic acid is in the table only)
     pairs = [("lactic_R", "lactic_S", "lactic acid"), ("propanoic", "propanoic_mirror", "propanoic acid"), ("ibuprofen_S", "ibuprofen_R", "ibuprofen")]
     rows, fit = [], {}
     for a, b, nm in pairs:

@@ -44,10 +44,10 @@ def offset_scale(D, keys, what):
     """One color scale for ions: centered on the median potential of all the surfaces in the view, so that where the
     charge sits shows (on a scale centered on zero, an ion is one color all over)."""
     allv = np.concatenate([D[k]["_e"] for k in keys]); med = float(np.median(allv))
-    R = float(np.percentile(np.abs(allv - med), 98))
-    lo, hi = (med - R) * HART, (med + R) * HART
-    return {k: [round(med, 5), round(R, 4)] for k in keys}, {"neg": f"{kj(lo)}, {what[0]}", "pos": f"{what[1]}, {kj(hi)}",
-            "note": f"All {len(keys)} share this scale, centered on their median potential, {kj(med * HART)}: every surface is {'negative' if med < 0 else 'positive'} overall, and the colors show where the charge is more or less concentrated."}
+    col, sc, (lo, hi) = range_scale(allv, what[0], what[1])
+    who = "Both surfaces share" if len(keys) == 2 else f"All {len(keys)} surfaces share"
+    sc["note"] = f"{who} this scale, from {kj(lo)} to {kj(hi)} (the 2nd to 98th percentile of their potentials): every surface is {'negative' if med < 0 else 'positive'} overall, and the colors show where the charge is more or less concentrated."
+    return {k: col for k in keys}, sc
 
 
 def plain_entry(atoms, bonds, name, charge=0):
@@ -59,7 +59,7 @@ views, mols, NAMES = [], {}, {}
 # ---------------------------------------------------------------- view: Figure 11.5, charge at the S_N2 transition state
 P3 = ["sn2_start", "sn2_ts", "sn2_end"]
 if all(k in M for k in P3):
-    col, sc = offset_scale(M, P3, ("most negative", "least negative"))
+    col, sc = offset_scale(M, P3, ("more negative", "less negative"))
     NM = {"sn2_start": "start: HO⁻ + CH₃Br", "sn2_ts": "transition state", "sn2_end": "end: CH₃OH + Br⁻"}
     def grp(d, i):  # charge of an atom with its H atoms
         X = np.array([a["xyz"] for a in d["atoms"]])
@@ -129,7 +129,7 @@ if SUBN:
                             "rows": [[NM[k], kj(bar[k][0]), kj(bar[k][1]), rpm(k) + ("" if TS[k].get("bracketed", True) else " (not bracketed)")]
                                      + ([f"{abs(TS[k]['imag_cm']):.0f}i cm⁻¹"] if "imag_cm" in TS[k] else []) for k in order]}})
     if views[-1]["kind"] == "3d":
-        col, sc = offset_scale(TS, [s[0] for s in SUBN], ("most negative", "least negative")); views[-1]["colors"] = col; views[-1]["scale"] = sc
+        col, sc = offset_scale(TS, [s[0] for s in SUBN], ("more negative", "less negative")); views[-1]["colors"] = col; views[-1]["scale"] = sc
         mols["steric"] = {}
         for ts, sub, nm in SUBN:
             d = TS[ts]; c = d["center"]; n = len(d["atoms"]) - 1
@@ -187,7 +187,7 @@ if CAT:
               if bridge else "")
            + "Electronic energies in water as a continuous medium: real solvent molecules also hydrogen-bond to the chloride and orient around the cation (Figure 11.15).")
     ck = [c[0] for c in CAT]
-    col, sc = offset_scale(M, ck, ("least positive", "most positive"))
+    col, sc = offset_scale(M, ck, ("less positive", "more positive"))
     views.append({"id": "cations", "kind": "3d", "tab": "Figure 11.13", "sub": "carbocation stability", "mols": ck, "colors": col, "scale": sc,
                   "title": "Which carbocations form most easily?", "text": txt,
                   "table": {"caption": "ΔE = E(R⁺) + E(Cl⁻) − E(R–Cl), electronic, in water (IEF-PCM); B3LYP/6-31+G* at B3LYP/6-31G* geometries optimized in water",
