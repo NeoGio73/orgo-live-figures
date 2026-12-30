@@ -1,0 +1,3 @@
+Changes made on the Z8 (keyword spelling fixes only; never the method, basis sets, geometries or reference energy).
+
+(none yet)

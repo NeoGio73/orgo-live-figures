@@ -1,0 +1,21 @@
+# Settings for orgo.py. Lines are KEY=value; text after # is ignored.
+
+# Full path of the ORCA quantum-chemistry program: the same one the comet project uses.
+# Not /usr/bin/orca, which is Ubuntu's screen reader.
+ORCA=
+
+# If comet needs extra folders for MPI (Open MPI), give the same ones here, separated by ':'.
+EXTRA_PATH=
+EXTRA_LD_LIBRARY_PATH=
+
+# Leave CPUS empty: orgo.py then uses one hardware thread per physical core of processor 1 (package 1).
+# Only if comet uses an explicit list, copy that list here (for example 18-35).
+CPUS=
+
+# Cores for each of the two IRC reruns (they run side by side; the frequency checks share the rest of processor 1).
+IRC_CORES=6
+
+# Fixed by John's rules: do not change.
+MAXCORE=2500
+TEMP_LIMIT=95
+LOG_EVERY=30
