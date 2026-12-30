@@ -92,7 +92,7 @@ if all(k in T for k in ["cb_conrot", "dmcb_conrot", "cope_chair", "cope_boat", "
         b = B[ts]; return [lab, m(b["dH"]), m(b["dG"]), m(b["rH"]), f"{b['imag']:.0f}i cm⁻¹"]
     HEAD = ["Reaction", "ΔH‡, kJ/mol", "ΔG‡, kJ/mol", "ΔH (overall), kJ/mol", "Imaginary frequency of the transition state, cm⁻¹"]
     CAP = ("Gas phase, 298.15 K, 1 atm. Geometries and frequencies at B3LYP-D3(BJ)/6-31G* (ORCA 6.1.1: Opt or OptTS, then analytic Freq; each transition state has exactly one imaginary frequency, "
-           "and an IRC from it connects the reactant and product, though some IRC runs stopped at their 80-step limit short of the minimum); energies at B3LYP-D3(BJ)/def2-TZVP with the 6-31G* thermal corrections (ΔG‡ with ORCA's quasi-RRHO entropy; RIJCOSX throughout).")
+           "and an IRC from it connects the reactant and product); energies at B3LYP-D3(BJ)/def2-TZVP with the 6-31G* thermal corrections (ΔG‡ with ORCA's quasi-RRHO entropy; RIJCOSX throughout).")
     # 30.3: cyclobutene opening
     b = B["cb_conrot"]; d = dist("cb_conrot", 2, 3)
     Xc = np.array([a["xyz"] for a in T["cyclobutene"]["atoms"]]); d0 = max(r for i, j, r in T["cyclobutene"]["bonds"] if T["cyclobutene"]["atoms"][i]["el"] == T["cyclobutene"]["atoms"][j]["el"] == "C") * 100
@@ -172,7 +172,8 @@ if all(k in T for k in ["cb_conrot", "dmcb_conrot", "cope_chair", "cope_boat", "
            "Each is a single hill with no valley partway, the mark of a concerted pericyclic reaction: no intermediate is formed. "
            "Both cyclobutene openings and the Claisen run downhill overall, ending well below where they started; the two Cope curves end where they started, because the product is the same molecule as the reactant. "
            "The boat Cope curve stands well above the chair one, the chair-versus-boat difference of the Cope view. "
-           "Two cautions when reading heights. Each IRC was stopped at the first valley it reached or after 80 steps (the Claisen run in both directions and one cyclobutene direction hit that limit, still going downhill), so its ends are partly relaxed geometries of the reactant and product, often less stable conformers, and several curves start and end above zero. "
+           "Two cautions when reading heights. Each IRC runs downhill only until it reaches the nearest valley, so its ends are conformers of the reactant and product that lie closest to the transition state, often less stable ones, and several curves start and end above zero. "
+           f"(The Claisen run is the exception at its product end: optimized, that end lies {m((T['pentenal']['e_631gs'] - T['claisen']['irc_ends_opt']['forward']) * HART)} kJ/mol below the 4-pentenal conformer used in the table, so the table's ΔH for that reaction may be about that much too high.) "
            f"And the path energies are 6-31G* electronic energies, which put each top {m(min(gaps))} to {m(max(gaps))} kJ/mol above the barriers in the table, worked out with the larger basis set and with thermal energy included.")
     views.append({"id": "paths", "kind": "plot", "tab": "Sections 30.3 and 30.8", "sub": "five reaction paths", "title": "Five pericyclic reactions, start to finish", "text": txt,
                   "variants": [{"label": "Energy along each path", "svg": svg}],
@@ -186,7 +187,7 @@ BOOK = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free
 how = ("<p>The π molecular orbitals come from the Chapter 14 live figure's calculation: B3LYP/6-31G* geometries and Kohn–Sham orbitals in PySCF, the π orbitals picked as those at least 95% made of out-of-plane functions, "
        "drawn as isosurfaces at ±0.05 e<sup>1/2</sup>/bohr<sup>3/2</sup>.</p>"
        "<p>The transition states were computed in ORCA 6.1.1 on the author's computer: B3LYP-D3(BJ)/6-31G* optimizations with RIJCOSX (OptTS for the transition states, from hand-built guesses refined by constrained GFN2-xTB; minima from RDKit MMFF conformers) and analytic frequencies, with ORCA's quasi-RRHO entropy for ΔG‡, "
-       "an IRC from each transition state to confirm the reactant and product it connects (80 steps at most), and B3LYP-D3(BJ)/def2-TZVP single-point energies. Charge maps and charges at those geometries in PySCF (B3LYP/6-31+G*), as in the book's other live figures.</p>")
+       "an IRC from each transition state to confirm the reactant and product it connects, and B3LYP-D3(BJ)/def2-TZVP single-point energies. The Claisen and cis-3,4-dimethylcyclobutene IRCs, which first stopped at an 80-step limit, were rerun to completion (up to 500 steps) on a second computer with the same ORCA version, and both ends of each were optimized and confirmed as minima (orca/ch30_irc_z8). Charge maps and charges at those geometries in PySCF (B3LYP/6-31+G*), as in the book's other live figures.</p>")
 index = {"title": "Pericyclic reactions, computed", "where": "Live figure for Sections 30.1–30.8",
          "caption": "<b>Live figure.</b> The π molecular orbitals of butadiene and hexatriene, whose end lobes decide conrotatory or disrotatory, and the computed transition states of a cyclobutene opening, the Cope rearrangement (chair and boat) and the Claisen rearrangement.",
          "credit": "An original companion figure for Chapter 30 of " + BOOK, "how": how, "views": views}
