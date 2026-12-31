@@ -2,88 +2,88 @@
 "key": "iPr+",
 "smiles": "C[CH+]C",
 "charge": 1,
-"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
-"energy_hartree": -118.21033996596093,
-"energy_water_hartree": -118.31159155958188,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density",
+"energy_hartree": -118.21040378282218,
+"energy_water_hartree": -118.31185986439458,
 "atoms": [
 {
 "el": "C",
 "xyz": [
-1.2864,
-0.2163,
--0.0
-]
-},
-{
-"el": "C",
-"xyz": [
--0.0,
--0.4325,
+-1.2806,
+0.2195,
 0.0
 ]
 },
 {
 "el": "C",
 "xyz": [
--1.2864,
-0.2163,
+0.0,
+-0.439,
+0.0
+]
+},
+{
+"el": "C",
+"xyz": [
+1.2806,
+0.2195,
 -0.0
 ]
 },
 {
 "el": "H",
 "xyz": [
-1.8836,
--0.2136,
-0.8256
+-1.614,
+0.0631,
+-1.0547
 ]
 },
 {
 "el": "H",
 "xyz": [
-1.2549,
-1.3044,
-0.0331
+-1.2441,
+1.2922,
+0.1944
 ]
 },
 {
 "el": "H",
 "xyz": [
-1.8319,
--0.1534,
--0.8908
+-2.0289,
+-0.3228,
+0.59
 ]
 },
 {
 "el": "H",
 "xyz": [
 0.0001,
--1.5246,
--0.0129
+-1.531,
+0.0012
 ]
 },
 {
 "el": "H",
 "xyz": [
--1.8215,
--0.1428,
--0.902
+1.6113,
+0.0656,
+1.056
 ]
 },
 {
 "el": "H",
 "xyz": [
--1.2548,
-1.3041,
-0.0426
+1.2443,
+1.2918,
+-0.1968
 ]
 },
 {
 "el": "H",
 "xyz": [
--1.8933,
--0.2227,
-0.8129
+2.0302,
+-0.324,
+-0.5872
 ]
 }
 ],
@@ -91,79 +91,69 @@
 [
 0,
 1,
-1.4408
+1.44
 ],
 [
 0,
 3,
-1.1059
+1.1172
 ],
 [
 0,
 4,
-1.0891
+1.0908
 ],
 [
 0,
 5,
-1.1081
+1.0964
 ],
 [
 1,
 2,
-1.4407
+1.44
 ],
 [
 1,
 6,
-1.0921
+1.092
 ],
 [
 2,
 7,
-1.1086
+1.1172
 ],
 [
 2,
 8,
-1.0891
+1.0908
 ],
 [
 2,
 9,
-1.1054
+1.0964
 ]
 ],
 "iao_charges": [
--0.419,
-0.273,
--0.419,
-0.238,
-0.189,
-0.242,
-0.227,
-0.243,
-0.19,
-0.237
+-0.415,
+0.267,
+-0.415,
+0.255,
+0.194,
+0.218,
+0.229,
+0.255,
+0.194,
+0.217
 ],
 "name": "isopropyl cation (secondary)",
-"esp_min_au": 0.1810739938408359,
-"esp_max_au": 0.27113909268015224,
-"seconds": 170,
-"iao_charges_gas": [
--0.42,
-0.255,
--0.42,
-0.242,
-0.198,
-0.244,
-0.216,
-0.245,
-0.198,
-0.241
-],
-"esp_min_gas": 0.18639887082755546,
-"esp_max_gas": 0.2623059059326467,
-"energy_water_check_hartree": -118.3115915084125,
-"seconds_water_props": 9
+"esp_min_au": 0.1817935555562773,
+"esp_max_au": 0.2727612929533034,
+"seconds": 15,
+"saddle_fix": {
+"date": "2026-12-30",
+"why": "ORCA frequency check found imaginary frequencies [-136.13, -49.61] cm-1",
+"dE_opt_level_kJ": -0.982,
+"old_energy_hartree": -118.21033996596093
+}
 }

@@ -190,6 +190,7 @@ def jobs_for(mode, s):
                 dict(name="ring4__cyclohexane", kind="freq", nprocs=1, inp=os.path.join(INP, "freq", "ring4__cyclohexane.inp"), aux=[], natoms=18)]
     js = []
     for stem in ("claisen", "dmcb_conrot"):
+        if not os.path.exists(os.path.join(INP, "irc", f"{stem}_irc.inp")): continue
         js.append(dict(name=f"{stem}_irc", kind="irc", nprocs=nirc, inp=os.path.join(INP, "irc", f"{stem}_irc.inp"),
                        aux=[os.path.join(INP, "irc", f"{stem}.xyz"), os.path.join(INP, "irc", f"{stem}.hess")],
                        natoms=14 if stem == "claisen" else 16))
@@ -289,7 +290,8 @@ def estimate(s, mode_done="test"):
     done = {r["job"] for r in rows if r["mode"] == "run" and r["status"] == "done"}
     left = [m for m in man if m["job"] not in done]
     cores, _, _ = processor1_cores(s); nirc = int(s["IRC_CORES"])
-    free_for_freq = max(1, len(cores) - 2 * nirc)
+    nirc_jobs = sum(1 for j in jobs_for("run", s) if j["kind"] == "irc")
+    free_for_freq = max(1, len(cores) - nirc_jobs * nirc)
     freq_h = sum(a + b * m["natoms"] ** 3 for m in left) / free_for_freq / 60
     sp_min = None
     for r in sp:
@@ -325,7 +327,7 @@ def prechecks(s, mode):
     cores, bad, _ = processor1_cores(s)
     if bad: return f"CPUs {bad} are not on processor 1"
     if not cores: return "no processor-1 cores found"
-    if mode == "run" and len(cores) < 2 * int(s["IRC_CORES"]) + 1:
+    if mode == "run" and any(j["kind"] == "irc" for j in jobs_for("run", s)) and len(cores) < 2 * int(s["IRC_CORES"]) + 1:
         return f"processor 1 has {len(cores)} cores; need more than 2 x IRC_CORES"
     if not read_temps(): return "no coretemp temperature sensors found (is the coretemp module loaded?); not starting without them"
     if shutil.which("taskset") is None: return "taskset not found (package util-linux)"

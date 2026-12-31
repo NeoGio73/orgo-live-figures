@@ -1,20 +1,20 @@
 {
  "method": "B3LYP/6-31+G* (density fitting); gas-phase geometry; water by IEF-PCM; electronic energies; dE = E(A⁻) − E(HA), relative to water",
  "fit": {
-  "slope_kj_per_pka": 12.71,
+  "slope_kj_per_pka": 12.73,
   "ideal_kj_per_pka": 5.71,
   "spread": 2.23,
-  "r2": 0.956,
-  "rms_pka": 0.72,
+  "r2": 0.945,
+  "rms_pka": 0.8,
   "n": 10,
   "line": [
    [
     6.0,
-    -117.0
+    -116.4
    ],
    [
     19.0,
-    48.3
+    49.1
    ]
   ]
  },
@@ -23,43 +23,43 @@
    "pKa": 18.0,
    "dE_w": 19,
    "dE_g": -59,
-   "pKa_fit": 16.7
+   "pKa_fit": 16.6
   },
   "EtOH": {
    "pKa": 16.0,
    "dE_w": 12,
    "dE_g": -47,
-   "pKa_fit": 16.2
+   "pKa_fit": 16.1
   },
   "H2O": {
    "pKa": 15.74,
    "dE_w": 0,
    "dE_g": 0,
-   "pKa_fit": 15.2
+   "pKa_fit": 15.1
   },
   "MeOH": {
    "pKa": 15.54,
    "dE_w": 12,
    "dE_g": -32,
-   "pKa_fit": 16.2
+   "pKa_fit": 16.1
   },
   "TFE": {
    "pKa": 12.43,
    "dE_w": -33,
    "dE_g": -126,
-   "pKa_fit": 12.6
+   "pKa_fit": 12.5
   },
   "pNH2": {
    "pKa": 10.46,
-   "dE_w": -49,
-   "dE_g": -156,
-   "pKa_fit": 11.4
+   "dE_w": -42,
+   "dE_g": -159,
+   "pKa_fit": 11.9
   },
   "MeSH": {
    "pKa": 10.3,
    "dE_w": -76,
    "dE_g": -143,
-   "pKa_fit": 9.2
+   "pKa_fit": 9.1
   },
   "pMe": {
    "pKa": 10.17,
@@ -71,13 +71,13 @@
    "pKa": 9.89,
    "dE_w": -62,
    "dE_g": -175,
-   "pKa_fit": 10.3
+   "pKa_fit": 10.2
   },
   "pCl": {
    "pKa": 9.38,
    "dE_w": -72,
    "dE_g": -204,
-   "pKa_fit": 9.6
+   "pKa_fit": 9.5
   },
   "pNO2": {
    "pKa": 7.15,
