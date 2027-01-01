@@ -85,7 +85,13 @@ SPOKEN_RE = re.compile(r"(?<!\w)(?:" + "|".join(
 
 
 def spoken(text):
-    return SPOKEN_RE.sub(lambda m: SPOKEN[m.group(0)], text)
+    def sub(m):
+        say = SPOKEN[m.group(0)]
+        if (say[0].islower() and m.group(0)[0].isupper()
+                and re.search(r"(^|[.?!]\s+)$", text[:m.start()])):
+            say = say[0].upper() + say[1:]          # NaBH4 starting a sentence -> Sodium ...
+        return say
+    return SPOKEN_RE.sub(sub, text)
 
 
 def lines(page):

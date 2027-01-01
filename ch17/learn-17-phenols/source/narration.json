@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do they make phenol from kyoo-meen instead of something simpler?",
+   "hash": "c55b6cfc73ea8e88",
+   "seconds": 5.93,
+   "heard": "Why do they make phenol from cumene  instead of something simpler?",
+   "match": 0.927
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because you get acetone at the same time, and both sell. Air oxidizes kyoo-meen to a hydroperoxide, and then acid rearranges it into phenol and acetone.",
+   "hash": "f79f396530a74e64",
+   "seconds": 10.24,
+   "heard": "Because you get acetone at the same time, and both sell. Air oxidizes cumene to a hydroperoxide, and then acid rearranges it into phenol and acetone.",
+   "match": 0.967
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "The rearrangement step looks weird. The benzene ring just moves?",
+   "hash": "915e74d470a4730a",
+   "seconds": 6.71,
+   "heard": "The rearrangement step looks weird. The benzene ring just moves?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The phenyl group shifts from carbon to oxygen as water leaves. Then water adds back, you get a hemiacetal, and that falls apart.",
+   "hash": "b817bc24ab72d96f",
+   "seconds": 8.2,
+   "heard": "The phenyl group shifts from carbon to oxygen as water leaves. Then water adds back. You get a hemiacetal, and that falls apart.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And phenols can't be oxidized like alcohols?",
+   "hash": "7e08c6ddeb4c761e",
+   "seconds": 4.36,
+   "heard": "And phenols can't be oxidized like alcohols.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Not the same way: the carbon holding the O H has no hydrogen. They oxidize to quinones instead, and quinones and hydroquinones flip back and forth easily. Your mitochondria use that with ubiquinone.",
+   "hash": "73f7d8ecb98280e1",
+   "seconds": 12.72,
+   "heard": "Not the same way. The carbon holding the OH has no hydrogen. They oxidize to quinones instead. And quinones and hydroquinones flip back and forth easily. Your mitochondria use that with ubiquinone.",
+   "match": 0.988
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "For spectroscopy, what's the fastest way to spot an alcohol?",
+   "hash": "613a2d489f18f6ff",
+   "seconds": 6.09,
+   "heard": "For spectroscopy, what's the fastest way to spot an alcohol?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "IR: a broad O H band near 3300 to 3400 and a strong C O near 1050. In proton NMR, the H's on the carbon with the oxygen sit at 3.4 to 4.5, and the O H peak disappears if you shake the sample with D two O.",
+   "hash": "fd7d535251942ff6",
+   "seconds": 16.59,
+   "heard": "IR, a broad OH band near 3300 to 3400 and a strong CO near 1050. In proton NMR, the Hs on the carbon with the oxygen sit at 3.4 to 4.5, and the OH peak disappears if you shake the sample with D2O.",
+   "match": 0.981
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the mass spectrum?",
+   "hash": "db053e876da23120",
+   "seconds": 2.06,
+   "heard": "And the mass spectrum?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Look for the molecular ion minus 18, from losing water, and an alpha-cleavage peak. For 1-bute-a-nol that's 56 and 31, and 31 is the biggest peak.",
+   "hash": "abaf528bd0a39190",
+   "seconds": 10.97,
+   "heard": "Look for the molecular ion minus 18 from losing water in an alpha-cleavage peak. For 1-butenol, that's 56 and 31, and 31 is the biggest peak.",
+   "match": 0.986
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Phenol is made from kyoo-meen.",
+   "hash": "6adda76f00d73420",
+   "seconds": 2.12,
+   "heard": "Phenol is made from cumene.",
+   "match": 0.826
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A phenyl shift drives the kyoo-meen process.",
+   "hash": "e779d94f5a5d478a",
+   "seconds": 3.13,
+   "heard": "A phenyl shift drives the cumene process.",
+   "match": 0.886
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Phenols react fast with electrophiles.",
+   "hash": "2454b26f0a3a7d90",
+   "seconds": 2.66,
+   "heard": "Phenols react fast with the electrophiles.",
+   "match": 0.957
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Quinones and hydroquinones interconvert.",
+   "hash": "9c263d83c798ebc1",
+   "seconds": 2.66,
+   "heard": "Quinones and hydroquinones interconvert.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Coenzyme Q is a biological quinone.",
+   "hash": "8a3ed3930e99b725",
+   "seconds": 3.16,
+   "heard": "Coenzyme Q is a biological quinone.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hydrogen bonding broadens the O H band.",
+   "hash": "91b9e07db4f06b5d",
+   "seconds": 3.13,
+   "heard": "Hydrogen bonding broadens the O-H band.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Deshielding and exchange identify alcohols.",
+   "hash": "353e385dc2a2b099",
+   "seconds": 3.06,
+   "heard": "De-shielding and exchange identify alcohols.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Alcohols fragment two ways.",
+   "hash": "153c7f477e2e5ddc",
+   "seconds": 2.25,
+   "heard": "Alcohol's fragment two ways.",
+   "match": 1.0
+  }
+ }
+}

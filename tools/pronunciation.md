@@ -17,6 +17,7 @@ How the table is used:
 - A plural with *s* is covered too: *carbocation* also fixes *carbocations*.
 - When two rows could apply to the same words, the longer one wins.
 - Bond names such as C–H are written with an en dash, as on the pages.
+- A spelling that starts a sentence is given a capital letter.
 - The Note column is for people; the script ignores it.
 
 | On the page | Read aloud as | Note |
@@ -43,6 +44,25 @@ How the table is used:
 | OH | O H | The hydroxyl group on its own (see also "the OH"). |
 | CHO | C H O | The aldehyde group. |
 | ortho/para | ortho-para | The slash is not read. |
+| NaOH | N A O H | |
+| PBr3 | P B R three | |
+| D2O | D two O | |
+| HX | H X | |
+| pKa | P K A | |
+| p-Nitrophenol | Para-nitrophenol | The p- prefix is said "para". |
+| SN1 | S N one | |
+| SN2 | S N two | |
+| C=O | C double bond O | |
+| C–O | C O | |
+| NaBH4 | sodium borohydride | Common reagents are read by name, as chemists usually say them. |
+| LiAlH4 | lithium aluminum hydride | |
+| SOCl2 | thionyl chloride | |
+| -ol | oll | The alcohol suffix; otherwise it can sound like "-al", the aldehyde suffix. |
+| solvation | sol-vay-shun | Otherwise heard as "salvation" or "salivation". |
+| silyl | sill-ill | SIL-il, as in silyl ether. |
+| cumene | kyoo-meen | KYOO-meen; otherwise heard as "cumin". |
+| tert-butoxide | tert butoxide | Without the hyphen the voice says "tert" cleanly. |
+| tert-butyl | tert butyl | |
 | cis | sis | Said "sis"; the voice otherwise sometimes spells it out, C-I-S. Also fixes eleven-cis. |
 | s-cis | ess-sis | The s-cis conformation. Written "s cis", the voice can ramble; check s-cis lines by ear. The student's short question "And s-cis?" (14.4–14.6, conversation line 11) uses a take chosen by ear, spelled "And S, sis?" for that line only (kept in its narration.json). |
 | CH | C H | As in CH, CH two and CH three: read letter by letter, not as "ch". |

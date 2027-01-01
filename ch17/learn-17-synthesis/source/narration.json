@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So sodium borohydride and lithium aluminum hydride both reduce ketones. Why have two?",
+   "hash": "8ef688f8bfceb5b0",
+   "seconds": 9.77,
+   "heard": "So sodium borohydride and lithium aluminum hydride both reduce ketones. Why have two?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because they're very different in strength. Sodium borohydride is gentle and safe: you can weigh it on the bench and use it in ethanol. Lithium aluminum hydride reduces everything, acids and esters included, but it reacts violently with water.",
+   "hash": "b0f87e0e3bfce03e",
+   "seconds": 14.26,
+   "heard": "Because they're very different in strength. Sodium borohydride is gentle and safe. You can weigh it on the bench and use it in ethanol. Lithium aluminum hydride reduces everything, acids and esters included, but it reacts violently with water.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And both work by adding hydride?",
+   "hash": "f59ff5b9d360b0b8",
+   "seconds": 3.19,
+   "heard": "And both work by adding hydride.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. H minus attacks the carbonyl carbon, you get an alkoxide, and the acid workup protonates it. A Grignard does the exact same two steps, just with a carbon group instead of hydride.",
+   "hash": "f1f2da56ca922720",
+   "seconds": 11.99,
+   "heard": "Yes, H minus attacks the carbonyl carbon, you get an alkoxide, and the acid workup protonates it. A Grignard does the exact same two steps, just with a carbon group instead of hydride.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "That's how you get tertiary alcohols, then. Reduction can only add H.",
+   "hash": "633e5a5cab560c53",
+   "seconds": 6.74,
+   "heard": "That's how you get tertiary alcohols, then. Reduction can only add H.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right. Formaldehyde gives primary, other aldehydes secondary, ketones tertiary. And an ester adds two Grignards, so you get a tertiary alcohol with two identical groups.",
+   "hash": "0598791ffe5b2826",
+   "seconds": 11.78,
+   "heard": "Right. Formaldehyde gives primary, other aldehydes secondary, ketones tertiary. And an ester adds two Grignards, so you get a tertiary alcohol with two identical groups.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I plan one, like 2-phenyl-2-bute-a-nol?",
+   "hash": "19e0c4c2144afcbf",
+   "seconds": 6.61,
+   "heard": "How do I plan one, like 2-phenyl-2-butanol?",
+   "match": 0.986
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "List the groups on the alcohol carbon: methyl, ethyl, phenyl. Any one can come from the Grignard, so there are three ways. The tool on this page finds them all.",
+   "hash": "96768e2ba1010486",
+   "seconds": 9.04,
+   "heard": "List the groups on the alcohol carbon: methyl, ethyl, phenyl. Any one can come from the Grignard, so there are three ways. The tool on this page finds them all.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And if my halide also has an O H?",
+   "hash": "48b2528037291ee1",
+   "seconds": 4.36,
+   "heard": "And if my halide also has an OH?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Then the Grignard protonates itself as fast as it forms. You protect the O H first, which is Section 17.8.",
+   "hash": "e5b9cc20671db220",
+   "seconds": 7.63,
+   "heard": "Then the Grignard protonates itself as fast as it forms. You protect the OH first, which is section 17.8.",
+   "match": 0.98
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Reduction turns carbonyl compounds into alcohols.",
+   "hash": "25795d9d276e0359",
+   "seconds": 3.32,
+   "heard": "Reduction turns carbonyl compounds into alcohols.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Choose the reagent by what needs reducing.",
+   "hash": "d16bb504a9ada3e9",
+   "seconds": 2.51,
+   "heard": "Choose the reagent by what needs reducing.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two steps: hydride addition, then protonation.",
+   "hash": "d82d72e107f72726",
+   "seconds": 3.74,
+   "heard": "Two steps: hydride addition, then protonation.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Acids and esters need lithium aluminum hydride.",
+   "hash": "f1ca7af2983f492c",
+   "seconds": 3.42,
+   "heard": "Acids and esters need lithium aluminum hydride.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The carbonyl compound decides the alcohol class.",
+   "hash": "9e73c5a35ca7a0bc",
+   "seconds": 3.16,
+   "heard": "The carbonyl compound decides the alcohol class.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Acids don't give addition products.",
+   "hash": "eb95931f72aaa157",
+   "seconds": 2.51,
+   "heard": "Acids don't give addition products.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Work backward from the target.",
+   "hash": "cf57b74049410d33",
+   "seconds": 2.06,
+   "heard": "Work backward from the target.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Grignard reagents are destroyed by reactive groups.",
+   "hash": "72cf1b6c5e1f8fa3",
+   "seconds": 3.6,
+   "heard": "Grignard reagents are destroyed by reactive groups.",
+   "match": 1.0
+  }
+ }
+}

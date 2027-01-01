@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do we even care that alcohols are acids? They barely give up a proton.",
+   "hash": "16e40a9478858b98",
+   "seconds": 7.58,
+   "heard": "Why do we even care that alcohols are acids? They barely give up a proton.",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because when you do take that proton off, you get an alkoxide, one of the most useful bases and nucleophiles in the lab. Sodium ethoxide, potassium tert butoxide, you'll use them all semester.",
+   "hash": "353359e581028baa",
+   "seconds": 11.76,
+   "heard": "Because when you do take that proton off, you get an alkoxide, one of the most useful bases and nucleophiles in the lab. Sodium ethoxide, potassium tert-butoxide, you'll use them all semester.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So can I just use N A O H to make sodium ethoxide?",
+   "hash": "8f3b34c4858bffdb",
+   "seconds": 6.61,
+   "heard": "So can I just use NaOH to make sodium ethoxide?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Only partly. Water and ethanol have almost the same P K A, 15.74 and 16, so you end up with a mixture. You need a much stronger base, like sodium hydride. The hydrogen gas bubbles away and the reaction goes all the way.",
+   "hash": "ca018962e963480f",
+   "seconds": 15.28,
+   "heard": "Only partly. Water and ethanol have almost the same pKa, 15.74 and 16. So you end up with a mixture. You need a much stronger base, like sodium hydride. The hydrogen gas bubbles away, and the reaction goes all the way.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And tert butyl alcohol is weaker than methanol because of the methyl groups pushing electrons?",
+   "hash": "49563834b709afc3",
+   "seconds": 7.05,
+   "heard": "And tert-butyl alcohol is weaker than methanol because of the methyl groups pushing electrons?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Careful. The book's explanation is sol-vay-shun. Water can crowd around small methoxide and stabilize its charge, but tert butoxide is too bulky. In the gas phase, with no water around, the order actually flips: tert butyl alcohol is the stronger acid there. The live figure shows both.",
+   "hash": "d87d11782b3e1194",
+   "seconds": 18.47,
+   "heard": "Careful. The book's explanation is solvation. Water can crowd around small methoxide and stabilize its charge. But tert-butoxide is too bulky. In the gas phase, with no water around, the order actually flips. tert-Butyl alcohol is the stronger acid there. The live figure shows both.",
+   "match": 0.985
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Okay, and phenols are a million times more acidic. That's resonance?",
+   "hash": "bd75a1bc8ab570aa",
+   "seconds": 7.5,
+   "heard": "Okay, and phenols are a million times more acidic. That's resonance?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right. Phenoxide can push its negative charge onto the ortho and para carbons. Methoxide has nowhere to put it.",
+   "hash": "1229607d7fc3d324",
+   "seconds": 7.29,
+   "heard": "Right. Phenoxide can push its negative charge onto the ortho and para carbons. Methoxide has nowhere to put it.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So a nitro group para to the O H helps even more.",
+   "hash": "cd19b4ab2cda26e7",
+   "seconds": 4.73,
+   "heard": "So a nitro group para to the OH helps even more.",
+   "match": 0.947
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly: the charge can go all the way onto the nitro oxygens. Para-nitrophenol has a P K A of 7.15, almost three units below phenol.",
+   "hash": "1b246330991b5384",
+   "seconds": 9.82,
+   "heard": "Exactly. The charge can go all the way onto the nitro oxygens. Paranitrophenol has a pKa of 7.15, almost three units below phenol.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Classification is all about the carbon that holds the O H.",
+   "hash": "5149123af5791661",
+   "seconds": 3.68,
+   "heard": "Classification is all about the carbon that holds the OH.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Alcohols are named as alkanes with the suffix oll.",
+   "hash": "a96cb4d77f841ec0",
+   "seconds": 3.89,
+   "heard": "Alcohols are named as alkanes with the suffix -ol.",
+   "match": 0.988
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hydrogen bonding explains the high boiling points.",
+   "hash": "76e53747bed4a875",
+   "seconds": 3.32,
+   "heard": "Hydrogen bonding explains the high boiling points.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Alcohols are about as acidic as water.",
+   "hash": "5e2ffa3613657e9e",
+   "seconds": 3.06,
+   "heard": "Alcohols are about as acidic as water.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sol-vay-shun and inductive effects tune alcohol acidity.",
+   "hash": "8fe8f915cf1f757a",
+   "seconds": 3.5,
+   "heard": "Solvation and inductive effects tune alcohol acidity.",
+   "match": 0.925
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Strong bases make alkoxides.",
+   "hash": "c89e3191048defc2",
+   "seconds": 2.77,
+   "heard": "Strong bases make alkoxides.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Resonance makes phenols much more acidic.",
+   "hash": "11440269c7f3388a",
+   "seconds": 2.69,
+   "heard": "Resonance makes phenols much more acidic.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Substituents tune phenol acidity.",
+   "hash": "cac88c131250cd28",
+   "seconds": 2.93,
+   "heard": "Substituents tune phenol acidity.",
+   "match": 1.0
+  }
+ }
+}

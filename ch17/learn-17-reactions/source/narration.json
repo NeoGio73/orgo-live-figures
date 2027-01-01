@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why can't I just add bromide to an alcohol to get an alkyl bromide?",
+   "hash": "add0b4181dc9f754",
+   "seconds": 6.69,
+   "heard": "Why can't I just add bromide to an alcohol to get an alkyl bromide?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because hydroxide would have to leave, and it's a terrible leaving group. You have to make the O H into something better first: protonate it with acid, or turn it into a chlorosulfite, a dibromophosphite or a tosylate.",
+   "hash": "919cce2e6944b930",
+   "seconds": 12.38,
+   "heard": "Because hydroxide would have to leave, and it's a terrible leaving group. You have to make the OH into something better first. Protonate it with acid or turn it into a chlorosulfite, a dibromophosphite, or a tosylate.",
+   "match": 0.989
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And which one I use depends on the alcohol?",
+   "hash": "f8515698759a6e82",
+   "seconds": 3.81,
+   "heard": "And which one I use depends on the alcohol.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Tertiary alcohols go through a carbo-cat-ion, so H C L or H B R works at 0 degrees. Primary and secondary alcohols need thionyl chloride or P B R three, which react by S N two.",
+   "hash": "54814e43b5b19b18",
+   "seconds": 13.06,
+   "heard": "Tertiary alcohols go through a carbocation, so HCl or HBr works at zero degrees. Primary and secondary alcohols need thionyl chloride or PBr3, which reacts by SN2.",
+   "match": 0.996
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "The 2-octanol figure confused me. Both routes end with ethoxide, but the products are mirror images?",
+   "hash": "d31ddf0c8e0807fd",
+   "seconds": 9.67,
+   "heard": "The two-octanol figure confused me. Both routes end with ethoxide, but the products are mirror images?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Count the inversions. P B R three is an S N two step, so that's one, and ethoxide is another. Two inversions bring you back to R. Making the tosylate doesn't touch the carbon, so only the ethoxide step inverts: you end at S.",
+   "hash": "3e3ba40164a34f25",
+   "seconds": 14.89,
+   "heard": "Count the inversions. PBr3 is an SN2 step, so that's one. An ethoxide is another. Two inversions bring you back to R. Making the tosylate doesn't touch the carbon, so only the ethoxide step inverts. You end at S.",
+   "match": 0.997
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Okay. Oxidation next: why does a tertiary alcohol just sit there?",
+   "hash": "6dc6117cef915c1d",
+   "seconds": 7.94,
+   "heard": "Okay. Oxidation next. Why does a tertiary alcohol just sit there?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "To make a C double bond O, the alcohol carbon has to lose a hydrogen. A tertiary alcohol carbon doesn't have one.",
+   "hash": "c77765932853cc55",
+   "seconds": 7.0,
+   "heard": "To make a C double bond O, the alcohol carbon has to lose a hydrogen. A tertiary alcohol carbon doesn't have one.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the sill-ill ether thing is so the Grignard doesn't destroy itself?",
+   "hash": "54b82a50f04c5a74",
+   "seconds": 6.43,
+   "heard": "And the sill ill ether thing is so the Gringnar doesn't destroy itself?",
+   "match": 0.982
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly. Mask the O H as a TMS ether, make and use the Grignard, then take the mask off with acid or fluoride.",
+   "hash": "92d48334d0d1e91d",
+   "seconds": 8.31,
+   "heard": "Exactly. Mask the OH as a TMS ether, make and use the Grignard, then take the mask off with acid or fluoride.",
+   "match": 0.976
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Tertiary alcohols react with H X through a carbo-cat-ion.",
+   "hash": "56084740a3e03b7b",
+   "seconds": 4.0,
+   "heard": "Tertiary alcohols react with HX through a carbocation.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Primary and secondary alcohols react by S N two.",
+   "hash": "d112dae6e382dc98",
+   "seconds": 3.6,
+   "heard": "Primary and secondary alcohols react by SN2.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Tosylates keep the stereochemistry.",
+   "hash": "f00e50e49c849cde",
+   "seconds": 2.48,
+   "heard": "Tosylates keep the stereochemistry.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two dehydration methods, two mechanisms.",
+   "hash": "dc762e4e66b37553",
+   "seconds": 3.21,
+   "heard": "Two dehydration methods, two mechanisms.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Esters come from alcohols and acids.",
+   "hash": "caf37738894cb9e7",
+   "seconds": 3.06,
+   "heard": "Esters come from alcohols and acids.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The alcohol class decides the product.",
+   "hash": "636f07ea236f052c",
+   "seconds": 2.46,
+   "heard": "The alcohol class decides the product.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sill-ill ethers mask alcohols.",
+   "hash": "96b07037f760936d",
+   "seconds": 2.59,
+   "heard": "Still ill ethers mask alcohols.",
+   "match": 0.98
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Long silicon bonds leave room for backside attack.",
+   "hash": "778965ecb60fdad4",
+   "seconds": 3.5,
+   "heard": "Long silicon bonds leave room for backside attack.",
+   "match": 1.0
+  }
+ }
+}
