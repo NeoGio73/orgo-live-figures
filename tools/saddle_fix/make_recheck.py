@@ -12,6 +12,14 @@ CACHE = sys.argv[1]
 PKG = os.path.join(HERE, "recheck", "orgo-recheck"); shutil.rmtree(os.path.dirname(PKG), ignore_errors=True)
 shutil.copytree(os.path.join(R, "tools", "z8", "orgo"), PKG)
 os.makedirs(os.path.join(PKG, "inputs", "freq")); os.makedirs(os.path.join(PKG, "inputs", "test"))
+st = open(os.path.join(PKG, "settings.txt")).read().replace("# Fixed by John's rules: do not change.", """# Recheck (Jan 1, 2027): processor 0 only, memory bound to its NUMA node, because a coupled-cluster ORCA job
+# is running on processor 1. Other ORCA runs are allowed only if none of their processes may use processor-0 cores.
+PROCESSOR=0
+MEMBIND=yes
+OTHER_ORCA=allow_on_other_processor
+
+# Fixed by John's rules: do not change.""").replace("Leave CPUS empty: orgo.py then uses one hardware thread per physical core of processor 1 (package 1).", "Leave CPUS empty: orgo.py then uses one hardware thread per physical core of processor PROCESSOR.").replace("# Only if comet uses an explicit list, copy that list here (for example 18-35).", "# For this recheck leave it empty (the processor-0 cores are found automatically).")
+open(os.path.join(PKG, "settings.txt"), "w").write(st)
 shutil.copy2(os.path.join(R, "tools", "z8", "orgo-orca-z8.zip"), os.path.join(HERE, "recheck", "_orig.zip"))
 with zipfile.ZipFile(os.path.join(HERE, "recheck", "_orig.zip")) as z:
     for n in z.namelist():
@@ -47,7 +55,11 @@ jobs.sort(key=lambda j: (j["natoms"], j["job"]))
 json.dump(jobs, open(os.path.join(PKG, "inputs", "freq", "manifest.json"), "w"), indent=0)
 open(os.path.join(PKG, "README.txt"), "w").write(
     "orgo-live-figures recheck for the Z8 (December 31, 2026)\n\n"
-    f"{len(jobs)} ORCA 6.1.1 frequency jobs, the same runner (orgo.py) and the same rules as the December 30 run, no IRC jobs:\n"
+    f"{len(jobs)} ORCA 6.1.1 frequency jobs with the same runner (orgo.py) as the December 30 run, no IRC jobs.\n"
+    "This time on PROCESSOR 0 ONLY, with memory bound to processor 0's NUMA node (numactl), because a coupled-cluster\n"
+    "ORCA job that cannot resume after a freeze is running on processor 1. orgo.py starts only if no other ORCA process\n"
+    "may use processor-0 cores. Temperatures of both processors are logged; the run ends if either reaches 95 C.\n"
+    "Jobs:\n"
     f"  * {sum(j['why'].startswith('rebuilt') for j in jobs)} structures that were re-optimized on Dec 30 after the first check found\n"
     "    imaginary frequencies (B3LYP/6-31G*, CPCM water where optimized in water);\n"
     f"  * {sum(not j['why'].startswith('rebuilt') for j in jobs)} Chapter 17 structures at B3LYP/6-31+G*, the level they were optimized at\n"

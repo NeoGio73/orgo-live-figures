@@ -7,7 +7,7 @@
   python3 orgo.py stop                   stops this project's runner and its ORCA jobs
 
 Rules built in:
-  * every ORCA job is pinned with taskset to cores of processor 1 (physical package 1), one thread per core;
+  * every ORCA job is pinned (taskset, or numactl with MEMBIND=yes) to cores of processor PROCESSOR (default 1), one thread per core;
   * %maxcore is set to MAXCORE (2500) in every input;
   * processor temperatures are logged to results/temperatures.csv; at TEMP_LIMIT (95 C) all jobs are ended,
     results/STOPPED_HOT.txt is written, and the runner refuses to start again while that file exists;
@@ -35,7 +35,8 @@ TEST_TOL = 2e-5                                    # Eh (0.05 kJ/mol)
 # ---------------------------------------------------------------- settings
 def settings():
     s = {"ORCA": "", "CPUS": "", "IRC_CORES": "6", "MAXCORE": "2500", "TEMP_LIMIT": "95", "LOG_EVERY": "30",
-         "EXTRA_PATH": "", "EXTRA_LD_LIBRARY_PATH": ""}
+         "EXTRA_PATH": "", "EXTRA_LD_LIBRARY_PATH": "",
+         "PROCESSOR": "1", "MEMBIND": "no", "OTHER_ORCA": "refuse"}
     f = os.path.join(HERE, "settings.txt")
     for line in open(f):
         line = line.split("#", 1)[0].strip()
@@ -71,6 +72,8 @@ def cpu_topology():
 
 
 def processor1_cores(s):
+    """Cores of the processor named by PROCESSOR (default 1), one hardware thread per physical core."""
+    want = int(s.get("PROCESSOR", "1"))
     topo = cpu_topology(); pkg_of = {n: p for n, p, c in topo}
     if s["CPUS"]:
         cpus = []
@@ -79,10 +82,34 @@ def processor1_cores(s):
     else:
         seen = {}
         for n, p, c in topo:
-            if p == 1 and c not in seen: seen[c] = n          # one hardware thread per physical core
+            if p == want and c not in seen: seen[c] = n       # one hardware thread per physical core
         cpus = sorted(seen.values())
-    bad = [c for c in cpus if pkg_of.get(c) != 1]
+    bad = [c for c in cpus if pkg_of.get(c) != want]
     return cpus, bad, pkg_of
+
+
+def numa_node(cpus):
+    """The NUMA node whose CPU list holds all of cpus, or None."""
+    base = os.environ.get("ORGO_TEST_SYSNODE", "/sys/devices/system/node")
+    for d in glob.glob(os.path.join(base, "node[0-9]*")):
+        try:
+            txt = open(os.path.join(d, "cpulist")).read().strip()
+        except OSError:
+            continue
+        have = []
+        for part in txt.split(","):
+            a, _, b = part.partition("-"); have += list(range(int(a), int(b or a) + 1))
+        if set(cpus) <= set(have): return int(re.sub(r"\D", "", os.path.basename(d)))
+    return None
+
+
+def node_memory_gb(node):
+    try:
+        t = open(f"/sys/devices/system/node/node{node}/meminfo").read()
+        tot = int(re.search(r"MemTotal:\s+(\d+)", t).group(1)) / 1048576; free = int(re.search(r"MemFree:\s+(\d+)", t).group(1)) / 1048576
+        return tot, free
+    except (OSError, AttributeError):
+        return None
 
 
 # ---------------------------------------------------------------- temperatures
@@ -166,6 +193,14 @@ def foreign_orca(s):
     return [x for x in orca_processes(s) if not x[2].startswith(HERE + os.sep) and x[2] != HERE]
 
 
+def foreign_blocking(s, cores):
+    """Other ORCA processes that stop this run: all of them, unless OTHER_ORCA=allow_on_other_processor, in which case
+    only those whose allowed CPUs overlap this run's processor (an unpinned process overlaps)."""
+    f = foreign_orca(s)
+    if s.get("OTHER_ORCA", "refuse") != "allow_on_other_processor": return f
+    return [x for x in f if set(allowed_cpus(x[0]) or cores) & set(cores)]
+
+
 def allowed_cpus(pid):
     try:
         for line in open(f"/proc/{pid}/status"):
@@ -239,7 +274,10 @@ def start_job(job, mode, s, cores):
         k = 1
         while os.path.exists(f"{out}.attempt{k}"): k += 1
         os.rename(out, f"{out}.attempt{k}")
-    cmd = ["taskset", "-c", ",".join(map(str, cores)), os.path.realpath(s["ORCA"]), job["name"] + ".inp"]
+    if s.get("MEMBIND", "no") == "yes":            # cores and memory of this processor's NUMA node only
+        cmd = ["numactl", f"--membind={numa_node(cores)}", f"--physcpubind={','.join(map(str, cores))}", os.path.realpath(s["ORCA"]), job["name"] + ".inp"]
+    else:
+        cmd = ["taskset", "-c", ",".join(map(str, cores)), os.path.realpath(s["ORCA"]), job["name"] + ".inp"]
     fo = open(out, "w"); fe = open(os.path.join(d, job["name"] + ".err"), "a")
     p = subprocess.Popen(cmd, cwd=d, stdout=fo, stderr=fe, env=job_env(s), start_new_session=True)
     return p, fo, fe
@@ -325,15 +363,19 @@ def prechecks(s, mode):
     e = orca_problem(s)
     if e: return e
     cores, bad, _ = processor1_cores(s)
-    if bad: return f"CPUs {bad} are not on processor 1"
-    if not cores: return "no processor-1 cores found"
+    if bad: return f"CPUs {bad} are not on processor {s.get('PROCESSOR', '1')}"
+    if not cores: return "no cores found on the chosen processor"
     if mode == "run" and any(j["kind"] == "irc" for j in jobs_for("run", s)) and len(cores) < 2 * int(s["IRC_CORES"]) + 1:
         return f"processor 1 has {len(cores)} cores; need more than 2 x IRC_CORES"
     if not read_temps(): return "no coretemp temperature sensors found (is the coretemp module loaded?); not starting without them"
     if shutil.which("taskset") is None: return "taskset not found (package util-linux)"
-    f = foreign_orca(s)
+    if s.get("MEMBIND", "no") == "yes":
+        if shutil.which("numactl") is None: return "MEMBIND=yes but numactl is not installed (sudo apt install numactl)"
+        if numa_node(cores) is None: return f"no single NUMA node holds cores {cores}; cannot bind memory"
+    f = foreign_blocking(s, cores)
     if f:
-        return "another ORCA run is active on this machine, so this one will not start:\n" + "\n".join(f"  pid {p}  {e}  in {c}" for p, e, c in f[:10])
+        return "another ORCA run is active on this machine" + (" and may use this processor's cores" if s.get("OTHER_ORCA") == "allow_on_other_processor" else "") + \
+               ", so this one will not start:\n" + "\n".join(f"  pid {p}  {e}  in {c}" for p, e, c in f[:10])
     return None
 
 
@@ -356,7 +398,7 @@ def run(mode):
     def save_running():
         json.dump({n: {"pid": v[1].pid, "cores": v[4], "since": v[5]} for n, v in running.items()}, open(RUNNING, "w"))
 
-    print(f"[{t_start}] {mode} started on processor-1 cores {cores}", flush=True)
+    print(f"[{t_start}] {mode} started on processor-{s.get('PROCESSOR', '1')} cores {cores}" + (f", memory bound to NUMA node {numa_node(cores)}" if s.get('MEMBIND') == 'yes' else ''), flush=True)
     while True:
         now = time.time()
         if now - last_log >= every:
@@ -451,14 +493,27 @@ def status():
     s = settings(); os.makedirs(RES, exist_ok=True)
     print("ORCA program:", s["ORCA"] or "(not set)", "|", orca_problem(s) or "OK")
     cores, bad, pkg = processor1_cores(s)
-    print(f"Processor-1 cores used ({len(cores)}): {cores}")
-    print("  package of each:", {c: pkg.get(c) for c in cores}, "->", "all on processor 1" if cores and not bad else f"NOT ALL on processor 1: {bad}")
+    P = s.get("PROCESSOR", "1")
+    print(f"Processor-{P} cores used ({len(cores)}): {cores}")
+    print("  package of each:", {c: pkg.get(c) for c in cores}, "->", f"all on processor {P}" if cores and not bad else f"NOT ALL on processor {P}: {bad}")
+    node = numa_node(cores) if cores else None
+    mem = node_memory_gb(node) if node is not None else None
+    print(f"NUMA node {node}; memory binding {'ON (numactl --membind)' if s.get('MEMBIND') == 'yes' else 'off'}" +
+          (f"; node memory {mem[1]:.1f} GB free of {mem[0]:.1f} GB" if mem else ""))
+    need = len(cores) * float(s["MAXCORE"]) / 1024
+    print(f"  memory the jobs may use at most: {need:.0f} GB ({len(cores)} cores x %maxcore {s['MAXCORE']} MB)")
+    du = shutil.disk_usage(HERE); print(f"Disk: {du.free / 1e9:.0f} GB free where this project is")
     print(f"%maxcore {s['MAXCORE']} | IRC jobs {s['IRC_CORES']} cores each | temperature limit {s['TEMP_LIMIT']} C")
     t = read_temps()
     print("Temperatures now:", ", ".join(f"{k} {v:.0f} C" for k, v in sorted(t.items()) if k.startswith("Package")) or "NO SENSORS FOUND")
     if os.path.exists(HOT): print("STOPPED_HOT:", open(HOT).read().strip())
     f = foreign_orca(s) if s["ORCA"] else []
-    if f: print(f"Other ORCA processes running (not this project): {len(f)}, e.g. pid {f[0][0]} in {f[0][2]}")
+    if f:
+        print(f"Other ORCA processes running (not this project): {len(f)}, e.g. pid {f[0][0]} in {f[0][2]}")
+        for p_, e_, c_ in f[:3]:
+            al_ = allowed_cpus(p_) or []
+            print(f"  pid {p_}: allowed CPUs {al_[:6]}{'...' if len(al_) > 6 else ''} -> " + ("overlaps this run's cores" if set(al_) & set(cores) else "none of this run's cores"))
+        if cores: print("  OTHER_ORCA setting:", s.get("OTHER_ORCA", "refuse"), "->", "blocks this run" if foreign_blocking(s, cores) else "does not block this run")
     pid = runner_pid()
     mode = open(PIDF).read().split()[1] if pid else None
     print("Runner:", f"running, mode {mode}, pid {pid}" if pid else "not running")
@@ -471,7 +526,7 @@ def status():
             al = set()
             for q in allp: al |= set(allowed_cpus(q) or [])
             okp = al and al <= set(cores)
-            print(f"  {n}: cores {v['cores']}, {len(allp)} processes, allowed CPUs {sorted(al)} -> {'pinned to processor 1' if okp else 'CHECK PINNING'}")
+            print(f"  {n}: cores {v['cores']}, {len(allp)} processes, allowed CPUs {sorted(al)} -> {'pinned to processor ' + s.get('PROCESSOR', '1') if okp else 'CHECK PINNING'}")
     rows = list(csv.DictReader(open(JOBLOG))) if os.path.exists(JOBLOG) else []
     for m in ("test", "run"):
         js = jobs_for(m, s); d = sum(1 for j in js if finished(j, m))
