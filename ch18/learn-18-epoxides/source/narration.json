@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are epoxides so much more reactive than other ethers?",
+   "hash": "07f6e748a58c078d",
+   "seconds": 6.32,
+   "heard": "Why are epoxides so much more reactive than other ethers?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The three-membered ring is strained. Opening it releases that strain, so acid at room temperature, or even hydroxide with some heat, is enough.",
+   "hash": "93498a6d7c5ae619",
+   "seconds": 9.46,
+   "heard": "The three-membered ring is strained. Opening it releases that strain. So acid at room temperature, or even hydroxide with some heat, is enough.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I know which carbon the nucleophile hits?",
+   "hash": "9bd9e7bf1b9dcfe4",
+   "seconds": 5.04,
+   "heard": "How do I know  which carbon the nucleophile hits?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "With base, it's plain S N two: the less hindered carbon, every time. With acid, it's the less substituted carbon too, unless one carbon is tertiary. Then the nucleophile goes to the tertiary carbon.",
+   "hash": "ad0f3875c9ec5839",
+   "seconds": 12.67,
+   "heard": "With base, it's plain SN2, the less hindered carbon every time. With acid, it's the less substituted carbon too, unless one carbon is tertiary. Then the nucleophile goes to the tertiary carbon.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Wait, a hindered carbon in an S N two reaction?",
+   "hash": "8856dd8bf0818cc1",
+   "seconds": 6.03,
+   "heard": "Wait, a hindered carbon in an SN2 reaction?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "That's why it's called a hybrid. Protonating the oxygen weakens the bond to the tertiary carbon most, so that carbon carries most of the positive charge. The nucleophile goes there, but still from the back side, so ring products come out trans.",
+   "hash": "ed932067a4dd3cd8",
+   "seconds": 14.08,
+   "heard": "That's why it's called a hybrid. Protonating the oxygen weakens the bond to the tertiary carbon most, so that carbon carries most of the positive charge. The nucleophile goes there, but still from the backside, so ring products come out trans.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And crown ethers?",
+   "hash": "60c5a08def3fa0d7",
+   "seconds": 2.22,
+   "heard": "And crown ethers?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Big rings of oxygens that hold a cation, like 18-crown-6 with K plus. The salt then dissolves in nonpolar solvents, and the anion, with no cation around it, reacts much faster.",
+   "hash": "6f75f5ef9d16c39b",
+   "seconds": 11.89,
+   "heard": "Big rings of oxygens that hold a cation, like 18-crown-6 with K+. The salt then dissolves in non-polar solvents, and the anion, with no cation around it, reacts much faster.",
+   "match": 0.986
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Epoxides aren't ordinary ethers.",
+   "hash": "9796fb5a00b60f6d",
+   "seconds": 2.46,
+   "heard": "Epoxides aren't ordinary ethers.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two lab routes.",
+   "hash": "648a3d5f5741a860",
+   "seconds": 1.57,
+   "heard": "Two lab roots.",
+   "match": 0.87
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Between S N one and S N two.",
+   "hash": "5f630566590ef18f",
+   "seconds": 2.56,
+   "heard": "Between SN1 and SN2.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hydroxide, alkoxides, amines, Grignards.",
+   "hash": "5c48bd27677fbb52",
+   "seconds": 4.52,
+   "heard": "Hydroxide, alkoxides, amines, Grignards.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A two-carbon extension.",
+   "hash": "eeb4f8a12e3bf356",
+   "seconds": 1.83,
+   "heard": "A two-carbon extension.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Salts dissolve in nonpolar solvents.",
+   "hash": "f29b27dd8f1fea19",
+   "seconds": 2.61,
+   "heard": "Salts dissolve in non-polar solvents.",
+   "match": 1.0
+  }
+ }
+}

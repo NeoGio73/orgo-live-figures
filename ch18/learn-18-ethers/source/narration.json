@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Are ethers basically alcohols?",
+   "hash": "d36ebc997de87404",
+   "seconds": 3.29,
+   "heard": "Are ethers basically alcohols?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Cousins. Both are water with hydrogens swapped out, but an ether has no O H left. So no hydrogen bonds between ether molecules, and they boil much lower than alcohols.",
+   "hash": "d1609f9a02393c83",
+   "seconds": 10.63,
+   "heard": "Cousins. Both are water with hydrogen swapped out, but an ether has no OH left, so no hydrogen bonds between ether molecules, and they boil much lower than alcohols.",
+   "match": 0.981
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I make one?",
+   "hash": "3f81693e425fae55",
+   "seconds": 2.09,
+   "heard": "How do I make one?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Usually by the Williamson synthesis: an alkoxide attacks an alkyl halide by S N two. The trick is which partner gets which group: the halide must be methyl or primary, so put the bulky group on the alkoxide.",
+   "hash": "d29c60b779935181",
+   "seconds": 12.93,
+   "heard": "Usually by the Williamson synthesis, an alkoxide attacks an alkyl halide by SN2. The trick is which partner gets which group. The halide must be methyl or primary, so put the bulky group on the alkoxide.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And if one group comes from an alkene?",
+   "hash": "0daa1012bad60db8",
+   "seconds": 3.66,
+   "heard": "And if one group comes from an alkene?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Then alkoxymercuration: alcohol plus mercuric trifluoroacetate, then sodium borohydride. The alkoxy group lands Markovnikov, on the more substituted carbon.",
+   "hash": "7cb05710a83cc1f2",
+   "seconds": 10.92,
+   "heard": "Then alkoxymercuration, alcohol plus mercuric trifluoroacetate, then sodium borohydride. The alkoxy group lands Markovnikov on the more substituted carbon.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Do ethers react with anything?",
+   "hash": "fed4c3c905213f67",
+   "seconds": 3.06,
+   "heard": "Do ethers react with anything?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Strong acid: H B R or H I. With primary and secondary groups the halide attacks the less hindered carbon. With a tertiary group, the tertiary carbon leaves as a cation, by S N one or E one. And an aryl–oxygen bond never breaks, so you get a phenol.",
+   "hash": "7a03fde3436b2a44",
+   "seconds": 16.67,
+   "heard": "Strong acid, HBr or HI. With primary and secondary groups, the halide attacks the less hindered carbon. With a tertiary group, the tertiary carbon leaves as a cation by SN1 or E1. And an aryl-oxygen bond never breaks, so you get a phenol.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ethers are organic relatives of water.",
+   "hash": "a31bbf97229e0518",
+   "seconds": 2.66,
+   "heard": "Ethers are organic relatives of water.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ethers boil close to alkanes.",
+   "hash": "5c00598dc3ce0450",
+   "seconds": 2.25,
+   "heard": "Ethers boil close to alkanes.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Put the bulky group on the alkoxide.",
+   "hash": "db67957b314ce46c",
+   "seconds": 2.38,
+   "heard": "Put the bulky group on the alkoxide.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Mercury makes ethers from alkenes.",
+   "hash": "2301cddeea3cc301",
+   "seconds": 2.64,
+   "heard": "Mercury makes ethers from alkenes.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Strong acids cleave ethers.",
+   "hash": "12144d6c74da7e36",
+   "seconds": 2.32,
+   "heard": "Strong acids cleave ethers.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Carbo-cat-ions make it fast.",
+   "hash": "855b72dbdf8e2c0f",
+   "seconds": 2.59,
+   "heard": "Carbocations make it fast.",
+   "match": 1.0
+  }
+ }
+}

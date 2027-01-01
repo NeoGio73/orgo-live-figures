@@ -50,6 +50,9 @@ How the table is used:
 | HX | H X | |
 | pKa | P K A | |
 | p-Nitrophenol | Para-nitrophenol | The p- prefix is said "para". |
+| HI | H I | Hydrogen iodide, so it is not read as "hi". |
+| E1 | E one | |
+| E2 | E two | |
 | SN1 | S N one | |
 | SN2 | S N two | |
 | C=O | C double bond O | |

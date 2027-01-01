@@ -18,7 +18,8 @@ Every word that differs is listed: "listen" for a small difference (often the
 transcriber's spelling, but check names such as butanal/butanol), "RETAKE"
 when the match is below --min-match. Record a line again with --only.
 
-The text sent to the voice is the page's text with some words spelled so they
+The text sent to the voice is the page's text, without markup (tags such as
+<sub> are dropped, and K⁺ is read "K plus"), with some words spelled so they
 are read aloud correctly, from the table in tools/pronunciation.md. What was
 sent, and a hash of it, is kept in <page>/source/narration.json, so a rerun
 records only the lines whose text, voice or settings changed; adding a word
@@ -37,7 +38,7 @@ Usage:
   python3 tools/narrate.py ch12/learn-12-ms --dry-run        (print the text)
 Then rebuild:  python3 tools/build.py
 """
-import argparse, difflib, hashlib, json, os, re, subprocess, sys, tempfile, time
+import argparse, difflib, hashlib, html, json, os, re, subprocess, sys, tempfile, time
 import urllib.request, urllib.error
 from pathlib import Path
 
@@ -84,7 +85,16 @@ SPOKEN_RE = re.compile(r"(?<!\w)(?:" + "|".join(
     re.escape(w) for w in sorted(SPOKEN, key=len, reverse=True)) + r")(?!\w)")
 
 
+def plain(text):
+    """The page's text without markup: tags dropped, entities decoded, and
+    superscript charges (K⁺, Cl⁻) read as plus and minus."""
+    text = html.unescape(re.sub(r"<[^>]+>", "", text))
+    return text.replace("⁺", " plus").replace("⁻", " minus")
+
+
 def spoken(text):
+    text = plain(text)
+
     def sub(m):
         say = SPOKEN[m.group(0)]
         if (say[0].islower() and m.group(0)[0].isupper()

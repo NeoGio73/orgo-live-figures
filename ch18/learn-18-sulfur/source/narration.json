@@ -1,0 +1,158 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Are thiols just alcohols with sulfur?",
+   "hash": "22b59769d2debfc6",
+   "seconds": 3.84,
+   "heard": "Are thiols just alcohols with sulfur?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Structurally, yes. But they're more acidic, they barely hydrogen-bond, and they smell terrible. Skunks and natural-gas leak odor are thiols.",
+   "hash": "c3272cc907f0db23",
+   "seconds": 9.09,
+   "heard": "Structurally, yes. But they're more acidic, they barely hydrogen bond, and they smell terrible. Skunks and natural gas leak odor are thiols.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do you make one without getting a sulfide too?",
+   "hash": "b6f3cf24b10bba26",
+   "seconds": 4.36,
+   "heard": "How do you make one without getting a sulfide too?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Use thiourea instead of hydrosulfide. It substitutes once, and base then frees the thiol. With hydrosulfide, the thiol you make can attack another alkyl halide.",
+   "hash": "894bd16f296d8892",
+   "seconds": 10.42,
+   "heard": "Use thiourea instead of hydrosulfide. It substitutes once, and base then frees the thiol. With hydrosulfide, the thiol you make can attack another alkyl halide.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And sulfides versus ethers?",
+   "hash": "d14f4e594b5fa966",
+   "seconds": 3.0,
+   "heard": "And sulfides versus ethers?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sulfides are far better nucleophiles. They'll grab an alkyl halide to make a sulfonium ion, which ethers won't. Your cells use a sulfonium ion, S-adenosylmethionine, to hand out methyl groups. Sulfides also oxidize easily, to sulfoxides and then sulfones.",
+   "hash": "fa4e6cdd024b6170",
+   "seconds": 16.95,
+   "heard": "Sulfides are far better nucleophiles. They'll grab an alkyl halide to make a sulfonium ion, which ethers won't. Your cells use a sulfonium ion, S-adenosylmethionine, to hand out methyl groups. Sulfides also oxidize easily to  sulfoxides and then sulfones.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I spot an ether in a spectrum?",
+   "hash": "d9b5dd0e4f521b20",
+   "seconds": 4.7,
+   "heard": "How do I spot an ether in a spectrum?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "NMR is better than IR. Protons next to the oxygen sit at 3.4 to 4.5 in the proton spectrum, epoxide protons at 2.5 to 3.5, and the carbons next to oxygen at 50 to 80 in carbon-13.",
+   "hash": "9088809dd35663d7",
+   "seconds": 14.42,
+   "heard": "NMR is better than IR. Protons next to the oxygen sit at 3.4 to 4.5 in the proton spectrum. Epoxide protons at 2.5 to 3.5, and the carbons next to oxygen at 50 to 80 in carbon 13.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sulfur versions of alcohols.",
+   "hash": "70c297903b1111e5",
+   "seconds": 2.25,
+   "heard": "Sulfur versions of alcohols.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Thiourea beats hydrosulfide.",
+   "hash": "27924e1cc0a42737",
+   "seconds": 2.35,
+   "heard": "Thiorea beats hydro sulfide.",
+   "match": 0.98
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A reversible link.",
+   "hash": "44a8c1065150d641",
+   "seconds": 1.62,
+   "heard": "A reversible link.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sulfur is a strong nucleophile.",
+   "hash": "b0b425414544a067",
+   "seconds": 2.4,
+   "heard": "Sulfur is a strong nucleophile.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "One oxygen at a time.",
+   "hash": "8330e617c306b15f",
+   "seconds": 1.96,
+   "heard": "One oxygen at a time.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ethers are easier by NMR than IR.",
+   "hash": "6f21228926f92900",
+   "seconds": 2.93,
+   "heard": "Ethers are easier by NMR than IR.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Epoxide opening holds airplanes together.",
+   "hash": "3ba23a4ae8ff841e",
+   "seconds": 2.9,
+   "heard": "Epoxide opening holds airplanes together.",
+   "match": 1.0
+  }
+ }
+}
