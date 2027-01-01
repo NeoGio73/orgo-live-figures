@@ -34,12 +34,22 @@ How the table is used:
 | the OH | the O H | The hydroxyl group, read letter by letter. |
 | NH two | N H two | |
 | HBr | H B R | Read letter by letter. |
+| HCl | H C L | Formulas and element symbols are read letter by letter, as chemists say them. |
+| Br | B R | As in "one H swapped for one Br". |
+| Cl | C L | As in "Cl plus"; written "Cl" the voice can say "ClO". |
+| SO3 | S O three | |
+| HSO3 | H S O three | |
+| KMnO4 | K M N O four | |
+| OH | O H | The hydroxyl group on its own (see also "the OH"). |
+| CHO | C H O | The aldehyde group. |
+| ortho/para | ortho-para | The slash is not read. |
 | cis | sis | Said "sis"; the voice otherwise sometimes spells it out, C-I-S. Also fixes eleven-cis. |
 | s-cis | ess-sis | The s-cis conformation. Written "s cis", the voice can ramble; check s-cis lines by ear. The student's short question "And s-cis?" (14.4–14.6, conversation line 11) uses a take chosen by ear, spelled "And S, sis?" for that line only (kept in its narration.json). |
 | CH | C H | As in CH, CH two and CH three: read letter by letter, not as "ch". |
 | sp two | S P two | Hybridization, read letter by letter. |
 | sp three | S P three | |
 | DEPT | Depped | The NMR method, said as a word that rhymes with "kept", not spelled out or read as "department". |
+| benzyne | benz-eyen | BEN-zine, rhyming with "wine", so it is not heard as benzene. |
 | Kekulé | Keck-yoo-lay | August Kekulé; the accented name otherwise comes out garbled. Confirmed by ear over "Kay-koo-lay" and "Kek-uh-lay" (January 2027). |
 | [18]annulene | Eighteen-an-yoo-leen | The brackets are not read; "annulene" otherwise can sound like aniline. Confirmed by ear over "Eighteen-annulene" and "Eighteen ANN-you-lean" (January 2027). |
 | 3030 | thirty thirty | Wavenumbers are said the way chemists say them (aromatic C–H stretch). |

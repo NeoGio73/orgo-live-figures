@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "I memorized the list, but I don't see why O H is ortho-para and C H O is meta.",
+   "hash": "9e4fe0fb585764df",
+   "seconds": 9.33,
+   "heard": "I memorized the list, but I don't see YOH is Orthopera, and CHO is Meta.",
+   "match": 0.964
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Draw the carbo-cat-ion intermediate for each position. For ortho and para attack, one resonance form puts the plus charge on the carbon that carries the group.",
+   "hash": "b7d79c4fc4a895b2",
+   "seconds": 8.83,
+   "heard": "Draw the carbocation intermediate for each position. For ortho and para attack, one resonance form puts the plus charge on the carbon that carries the group.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And for O H that's good?",
+   "hash": "c378a21b94a8f262",
+   "seconds": 3.06,
+   "heard": "And for OH, that's good.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Very good. Oxygen's lone pair can share the charge, giving a fourth resonance form. Meta attack never gets that form.",
+   "hash": "e77dd18638c2b4b2",
+   "seconds": 8.02,
+   "heard": "Very good. Oxygen's lone pair can share the charge, giving a fourth resonance form. Meta attack never gets that form.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And C H O?",
+   "hash": "a5570ef1c463d692",
+   "seconds": 2.35,
+   "heard": "And CHO.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same form, opposite result. The carbonyl carbon is already slightly positive, so putting a plus charge right next to it is bad. Meta avoids it.",
+   "hash": "be1c7c999b5fcf8d",
+   "seconds": 9.61,
+   "heard": "Same form, opposite result. The carbonyl carbon is already slightly positive, so putting a plus charge right next to it is bad. Meta avoids it.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Then why are halogens ortho-para but slow?",
+   "hash": "7d5fbe21b679ceb5",
+   "seconds": 4.6,
+   "heard": "Then why are halogens orthopara, but slow?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two effects. Their electronegativity pulls electrons through the sigma bond, which slows everything down. But their lone pairs still help the ortho and para intermediates a little, so that's where they direct.",
+   "hash": "71623c81fad7956e",
+   "seconds": 12.25,
+   "heard": "Two effects. Their electronegativity pulls electrons through the sigma bond, which slows everything down. But their lone pairs still help the ortho and para intermediates a little. So that's where they direct.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What about rings with two groups?",
+   "hash": "7bd83c92539acf9f",
+   "seconds": 3.27,
+   "heard": "What about rings with two groups?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Let each group vote. If they agree, done. If not, the stronger activator wins. And nothing goes between two groups that are meta to each other: too crowded.",
+   "hash": "79d08c5016dfd511",
+   "seconds": 10.16,
+   "heard": "Let each group vote. If they agree, done. If not, the stronger activator wins. And nothing goes between two groups that are meta to each other. Too crowded.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A substituent on the ring affects both how fast and where the next group goes.",
+   "hash": "c0a39d850aae6138",
+   "seconds": 4.7,
+   "heard": "A substituent on the ring affects both how fast and where the next group goes.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "There are three classes, and no meta-directing activators.",
+   "hash": "c7989b815d63afd2",
+   "seconds": 3.53,
+   "heard": "There are three classes and no meta-directing activators.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Inductive effects come from electronegativity; resonance effects come from p-orbital overlap.",
+   "hash": "4035aa96e8c4aa88",
+   "seconds": 5.33,
+   "heard": "Inductive effects come from electronegativity. Resonance effects come from p-orbital overlap.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "For oxygen and nitrogen, resonance wins. For halogens, induction wins.",
+   "hash": "d3d206e0e9ff4877",
+   "seconds": 4.99,
+   "heard": "For oxygen and nitrogen, resonance wins. For halogens, induction wins.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ortho and para intermediates get extra stabilization from the group.",
+   "hash": "976c8993617ad534",
+   "seconds": 4.21,
+   "heard": "Ortho and para intermediates get extra stabilization from the group.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Meta directors have a positively polarized atom attached to the ring.",
+   "hash": "7ddb44e2cf07d31a",
+   "seconds": 4.34,
+   "heard": "Meta directors have a positively polarized atom attached to the ring.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Three rules for disubstituted rings.",
+   "hash": "fb47b1844e527e10",
+   "seconds": 2.66,
+   "heard": "Three rules for disubstituted rings.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Phenol nitrates a thousand times faster than benzene.",
+   "hash": "f9dc2ffd1243657e",
+   "seconds": 3.34,
+   "heard": "Phenol nitrates a thousand times faster than benzene.",
+   "match": 1.0
+  }
+ }
+}

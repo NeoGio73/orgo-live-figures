@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Wait, now nitro groups make the ring react faster? I thought they were deactivators.",
+   "hash": "d101d74d5803cc81",
+   "seconds": 7.84,
+   "heard": "Wait, now nitro groups make the ring react faster? I thought they were deactivators.",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "For electrophiles, yes. For nucleophiles it flips. A nitro group ortho or para to the halogen soaks up the negative charge of the Meisenheimer complex.",
+   "hash": "0ac685f8760eb721",
+   "seconds": 9.53,
+   "heard": "For electrophiles, yes. For nucleophiles, it flips. The nitro group ortho or para to the halogen soaks up the negative charge of the Meisenheimer complex.",
+   "match": 0.984
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And plain chlorobenzene?",
+   "hash": "08569b3da66061ec",
+   "seconds": 2.74,
+   "heard": "And plain chlorobenzene?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No help from any group, so you need brute force, or a very strong base. That goes through benz-eyen: the base removes H C L or H B R and leaves a strained triple bond in the ring.",
+   "hash": "467e638661ea5511",
+   "seconds": 11.55,
+   "heard": "No help from any group, so you need brute force or a very strong base that goes through benzene. The base removes HCl or HBr and leaves a strained triple bond in the ring.",
+   "match": 0.989
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do we know benz-eyen is real if it can't be isolated?",
+   "hash": "80b22c575e243d24",
+   "seconds": 5.41,
+   "heard": "How do we know benzine is real if it can't be isolated?",
+   "match": 0.941
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A carbon-14 label at C1 ends up half at C1 and half at C2, and furan traps it as a Diels–Alder product.",
+   "hash": "9281d14d8f0f5018",
+   "seconds": 8.72,
+   "heard": "A carbon 14 label at C1 ends up half at C1 and half at C2, and furan traps it as a Diels–Older product.",
+   "match": 0.989
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "K M N O four doesn't touch the ring but destroys the side chain?",
+   "hash": "0330dc9fa3426c5e",
+   "seconds": 7.31,
+   "heard": "KMNO4 doesn't touch the ring but destroys the side chain.",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right, as long as there's a benzylic hydrogen. Any chain becomes a carboxylic acid. And NBS puts a bromine on that same benzylic carbon.",
+   "hash": "3c5e9fe600da94ea",
+   "seconds": 8.54,
+   "heard": "Right, as long as there's a benzylic hydrogen, any chain becomes a carboxylic acid. And NBS puts a bromine on that same benzylic carbon.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "The synthesis problems are the hard part for me.",
+   "hash": "fb880a34ca724440",
+   "seconds": 5.07,
+   "heard": "The synthesis problems are the hard part for me.",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Work backward and keep asking which groups steer where. Put meta directors on first when you need meta, and never try Friedel–Crafts on a deactivated ring.",
+   "hash": "bb6ed4ed2374e9c7",
+   "seconds": 8.93,
+   "heard": "Work backward and keep asking which groups steer where. Put meta directors on first when you need meta, and never try Friedel Crafts on a deactivated ring.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Nucleophilic aromatic substitution is addition followed by elimination.",
+   "hash": "2f85b39da017f424",
+   "seconds": 4.52,
+   "heard": "Nucleophilic aromatic substitution is addition followed by elimination.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Only ortho and para groups can stabilize the anion.",
+   "hash": "d60d6899420afefe",
+   "seconds": 3.5,
+   "heard": "Only ortho and para groups can stabilize the anion.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Elimination gives benz-eyen, which nucleophiles add to at either end.",
+   "hash": "f563ddde137a5de5",
+   "seconds": 4.91,
+   "heard": "Elimination gives benzene, which nucleophiles add to at either end.",
+   "match": 0.973
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Side chains are oxidized to carboxyl groups.",
+   "hash": "ba84565c8119869e",
+   "seconds": 2.98,
+   "heard": "Side chains are oxidized to carboxyl groups.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "NBS gives benzylic bromides.",
+   "hash": "a3085debbde3ba87",
+   "seconds": 2.43,
+   "heard": "NBS gives benzylic bromides.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Rings are hard to hydrogenate.",
+   "hash": "c58e9cfb60ed5986",
+   "seconds": 2.22,
+   "heard": "Rings are hard to hydrogenate.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Acylation followed by reduction gives primary alkylbenzenes.",
+   "hash": "2eeaf167ab929290",
+   "seconds": 4.28,
+   "heard": "Acylation followed by reduction gives primary alkylbenzenes.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Plan retrosynthetically and mind the order.",
+   "hash": "95e5736598b56576",
+   "seconds": 2.93,
+   "heard": "Plan retrosynthetically and mind the order.",
+   "match": 1.0
+  }
+ }
+}

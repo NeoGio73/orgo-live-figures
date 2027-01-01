@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If benzene has double bonds, why doesn't it just add bromine like cyclohexene does?",
+   "hash": "01f1f8dc69783651",
+   "seconds": 7.6,
+   "heard": "If benzene has double bonds, why doesn't it just add bromine like cyclohexene does?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two reasons. Benzene's aromatic stabilization, about 150 kilojoules per mole, makes the first step slow, so you need iron tribromide. And once the carbo-cat-ion forms, adding bromide would wreck the aromatic ring for good.",
+   "hash": "b123a0bf2762d43b",
+   "seconds": 14.39,
+   "heard": "Two reasons. Benzene's aromatic stabilization, about 150 kilojoules per mole, makes the first step slow, so you need iron tribromide. And once the carbocation forms, adding bromide would wreck the aromatic ring for good.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So it loses a proton instead?",
+   "hash": "11e3eddd7c06bc06",
+   "seconds": 3.0,
+   "heard": "So it loses a proton instead?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly. Losing H plus from the carbon that got the bromine rebuilds the aromatic ring. Net result: one H swapped for one B R.",
+   "hash": "e0199756cfe917fa",
+   "seconds": 9.56,
+   "heard": "Exactly. Losing H+ from the carbon that got the bromine rebuilds the aromatic ring. Net result, one H swapped for one Br.",
+   "match": 0.979
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And nitration, sulfonation, chlorination are all the same?",
+   "hash": "b55b18f39c29b64c",
+   "seconds": 6.61,
+   "heard": "And nitration, sulfonation, chlorination are all the same.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same two steps. The only question is what the electrophile is: nitronium ion for nitration, C L plus for chlorination, S O three or H S O three plus for sulfonation.",
+   "hash": "641310f3a19cd11f",
+   "seconds": 12.15,
+   "heard": "Same two steps. The only question is what the electrophile is. Nitronium ion for nitration, Cl+ for chlorination, SO3 or HSO3+ for sulfonation.",
+   "match": 0.968
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Friedel–Crafts alkylation sounds easy. Ring plus alkyl chloride plus aluminum chloride.",
+   "hash": "ffaf1cc01696c482",
+   "seconds": 8.46,
+   "heard": "Friedel-Crafts alkylation sounds easy. Ring plus alkyl chloride plus aluminum chloride.",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It is, until it isn't. Primary carbo-cat-ions rearrange, the product is more reactive than the starting ring so you get polyalkylation, and deactivated rings or rings with amino groups don't react at all.",
+   "hash": "0ac294a6f2f3aedb",
+   "seconds": 12.75,
+   "heard": "It is, until it isn't. Primary carbo cations rearrange. The product is more reactive than the starting ring, so you get polyalkylation, and deactivated rings or rings with amino groups don't react at all.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So how would I put a straight propyl chain on benzene?",
+   "hash": "f86cdf82868e1602",
+   "seconds": 5.04,
+   "heard": "So how would I put a straight propyl chain on benzene?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Acylate first with propanoyl chloride. Acyl cations don't rearrange, and acylation stops at one. Then reduce the ketone, which you'll see in Section 16.9.",
+   "hash": "b8626e88e462130f",
+   "seconds": 10.76,
+   "heard": "Acylate first with propanoyl chloride. Acyl cations don't rearrange, and acylation stops at one. Then reduce the ketone, which you'll see in section 16.9.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Electrophilic aromatic substitution happens in two steps. The ring attacks the electrophile, then loses a proton.",
+   "hash": "31da53f8d9dbcbe4",
+   "seconds": 7.55,
+   "heard": "Electrophilic aromatic substitution happens in two steps. The ring attacks the electrophile, then loses a proton.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Benzene's aromatic stabilization makes the first step slow, so bromination needs iron tribromide.",
+   "hash": "16ee24b4b53b83a2",
+   "seconds": 6.16,
+   "heard": "Benzene's aromatic stabilization makes the first step slow, so bromination needs iron tribromide.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Addition would destroy the aromatic ring and be uphill; substitution keeps it and is downhill.",
+   "hash": "a17895f9865a5970",
+   "seconds": 5.96,
+   "heard": "Addition would destroy the aromatic ring and be uphill. Substitution keeps it and is downhill.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Nitric and sulfuric acids make the nitronium ion. Nitro groups can be reduced to amino groups.",
+   "hash": "2cf6b7f754138cf4",
+   "seconds": 6.11,
+   "heard": "Nitric and sulfuric acids make the nitronium ion. Nitro groups can be reduced to amino groups.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sulfonation is the reversible one.",
+   "hash": "b55a31d17aa45a4f",
+   "seconds": 2.64,
+   "heard": "Sulfonation is the reversible one.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Aluminum chloride helps an alkyl chloride form a carbo-cat-ion.",
+   "hash": "d5c2f7f7faf45f35",
+   "seconds": 4.15,
+   "heard": "Aluminum chloride helps an alkyl chloride form a carbocation.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Remember the four limits: wrong halide, wrong ring, polyalkylation, rearrangement.",
+   "hash": "2ffd078e4869bf15",
+   "seconds": 5.93,
+   "heard": "Remember the four limits: wrong halide, wrong ring, polyalkylation, rearrangement.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Acylation is cleaner: no rearrangement and no multiple substitution.",
+   "hash": "442b41f638e6639f",
+   "seconds": 4.75,
+   "heard": "Acylation is cleaner, no rearrangement and no multiple substitution.",
+   "match": 1.0
+  }
+ }
+}
