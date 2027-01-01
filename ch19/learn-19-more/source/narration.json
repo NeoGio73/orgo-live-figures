@@ -1,0 +1,158 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why not just make alkenes by adding a Grignard and dehydrating?",
+   "hash": "734a063912584376",
+   "seconds": 6.5,
+   "heard": "Why not just make alkene's by adding a Grignard and dehydrating?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because dehydration gives mixtures. Cyclohexanone with methylmagnesium bromide and then P O C L three gives about 9 to 1 the wrong alkene. A Wittig reaction swaps the oxygen for the C H two right where it was: one product.",
+   "hash": "728b194fa03a6d43",
+   "seconds": 15.62,
+   "heard": "Because dehydration gives mixtures. Cyclohexanone with methyl magnesium bromide and then POCl3 gives about 9 to 1 the wrong alkene. A Wittig reaction swaps the oxygen for the CH2 right where it was. One product.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do cells reduce a ketone? They don't have sodium borohydride.",
+   "hash": "fed9d7f26269f971",
+   "seconds": 6.14,
+   "heard": "How do cells reduce a ketone? They don't have sodium borohydride.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "They use N A D H as the hydride donor. A nitrogen lone pair pushes out hydride onto the C double bond O, much like the Cannizzaro reaction, where an alkoxide pushes hydride onto a second aldehyde.",
+   "hash": "3a9ae5a9bcc6f8bf",
+   "seconds": 12.49,
+   "heard": "They use NADH as the hydride donor. A nitrogen lone pair pushes out hydride onto the C double bond O, much like the Cannizzaro reaction, where an alkoxide pushes hydride onto a second aldehyde.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What decides one-two versus one-four addition?",
+   "hash": "8bc94ba73149b344",
+   "seconds": 4.55,
+   "heard": "What decides one-two versus one-four addition?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The reagent. Grignards and organolithiums hit the carbonyl. Gilman reagents go to the beta carbon. Amines can do both, but it's reversible, so the more stable one-four product wins.",
+   "hash": "ec360fd459c7add4",
+   "seconds": 12.3,
+   "heard": "The reagent. Grignards and organolithiums hit the carbonyl. Gilman reagents go to the beta carbon. Amines can do both, but it's reversible, so the more stable one for product wins.",
+   "match": 0.997
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And how do I recognize an aldehyde in spectra?",
+   "hash": "aec1638b846d6064",
+   "seconds": 4.21,
+   "heard": "And how do I recognize an aldehyde in spectra?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A proton near 10 delta in the NMR, and in IR a C double bond O near seventeen thirty inverse centimeters with two extra C H bands around twenty-seven twenty and twenty-eight twenty.",
+   "hash": "f3e11ef1f76669a8",
+   "seconds": 12.09,
+   "heard": "A proton near 10 delta in the NMR, and in IR, a C double bond O near 1730 inverse centimeters, with two extra CH bands around 2720 and 2820.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The C double bond C goes exactly where the C double bond O was.",
+   "hash": "2df0556044b1d1a2",
+   "seconds": 4.23,
+   "heard": "The C double bond C goes exactly where the C double bond O was.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Primary halides work best.",
+   "hash": "c57850efef3cf8ea",
+   "seconds": 2.06,
+   "heard": "Primary halides work best.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A model for N A D H.",
+   "hash": "0b54089f484308c0",
+   "seconds": 2.35,
+   "heard": "A model for NADH.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "alpha, beta-Unsaturated carbonyls.",
+   "hash": "18bc8c3ce24d424d",
+   "seconds": 2.93,
+   "heard": "Alpha, beta unsaturated carbonyls.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Conjugation lowers, strain raises.",
+   "hash": "6bbb690b8b4056c1",
+   "seconds": 2.8,
+   "heard": "Conjugation lowers, strain raises.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Unmistakable signals.",
+   "hash": "be84e9338dcb8a26",
+   "seconds": 1.99,
+   "heard": "Unmistakable signals.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A chiral catalyst picks one face.",
+   "hash": "37390512a0181e7f",
+   "seconds": 2.77,
+   "heard": "A chiral catalyst picks one face.",
+   "match": 1.0
+  }
+ }
+}

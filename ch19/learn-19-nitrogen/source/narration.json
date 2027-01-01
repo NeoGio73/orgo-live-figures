@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Imines and enamines look totally different. Why are they in the same section?",
+   "hash": "bace75cf3193ac59",
+   "seconds": 6.74,
+   "heard": "Imines and enamines look totally different. Why are they in the same section?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the mechanism is the same until the very end. Amine adds, you get a carbinolamine, acid helps water leave, and you're at an iminium ion. A primary amine still has an N H to lose, so you get the imine. A secondary amine doesn't, so a C H next door goes instead: enamine.",
+   "hash": "8a90a0ed779ed91f",
+   "seconds": 19.33,
+   "heard": "Because the mechanism is the same until the very end. Amine adds, you get a carbonyl amine. Acid helps water leave, and you're at an iminium ion. A primary amine still has an NH to lose, so you get the imine. A secondary amine doesn't, so a CH next door goes instead. Enamine.",
+   "match": 0.991
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why P H 4.5?",
+   "hash": "733e59b26c368908",
+   "seconds": 3.29,
+   "heard": "Why pH 4.5?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Water leaving needs acid. But too much acid protonates the amine, and then it can't attack. About P H 4.5 balances the two.",
+   "hash": "63a3469592c33e8a",
+   "seconds": 9.01,
+   "heard": "Water leaving needs acid, but too much acid protonates the amine, and then it can't attack. About pH 4.5 balances the two.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the Wolff–Kishner?",
+   "hash": "7154f6855146a7cc",
+   "seconds": 2.72,
+   "heard": "And the wolf, Kishner?",
+   "match": 0.971
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hydrazine makes a hydrazone, then base shuffles protons and N two gas leaves. The C double bond O ends up as C H two.",
+   "hash": "5b4800256478ef58",
+   "seconds": 8.33,
+   "heard": "Hydrazine makes a hydrazone. Then base shuffles protons and N2 gas leaves. The C double bond O ends up as CH2.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why would I want an acetal?",
+   "hash": "7bda427ea5eebe84",
+   "seconds": 2.51,
+   "heard": "Why would I want an acetal?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "To hide a ketone or aldehyde. An acetal ignores hydride, Grignards and base. Do your chemistry elsewhere in the molecule, then aqueous acid gives the carbonyl back.",
+   "hash": "ed0e2349b91e5b72",
+   "seconds": 10.95,
+   "heard": "To hide a ketone or aldehyde. An acetal ignores hydride, Grignards, and base. Do your chemistry elsewhere in the molecule. Then aqueous acid gives the carbonyl back.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same start, different last proton.",
+   "hash": "b898fcabe0fb2d69",
+   "seconds": 2.43,
+   "heard": "Same start, different last proton.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 19.7.",
+   "hash": "2ef5d8b4fc46e722",
+   "seconds": 1.96,
+   "heard": "Figure 19.7.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A compromise.",
+   "hash": "708bf098b0464d58",
+   "seconds": 1.44,
+   "heard": "A compromise.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Through a hydrazone.",
+   "hash": "934da29e3753d29f",
+   "seconds": 1.54,
+   "heard": "Through a hydrozone.",
+   "match": 0.941
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "All steps reversible.",
+   "hash": "53b162725ad437a3",
+   "seconds": 1.83,
+   "heard": "All steps reversible.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hide the ketone, then reveal it.",
+   "hash": "e9b08f4a7a2dfe0e",
+   "seconds": 2.53,
+   "heard": "Hide the ketone, then reveal it.",
+   "match": 1.0
+  }
+ }
+}

@@ -86,9 +86,11 @@ SPOKEN_RE = re.compile(r"(?<!\w)(?:" + "|".join(
 
 
 def plain(text):
-    """The page's text without markup: tags dropped, entities decoded, and
-    superscript charges (K⁺, Cl⁻) read as plus and minus."""
+    """The page's text without markup: tags dropped, entities decoded,
+    subscript and superscript digits made plain (CH₂ -> CH2), and superscript
+    charges (K⁺, Mg²⁺) read as plus and minus."""
     text = html.unescape(re.sub(r"<[^>]+>", "", text))
+    text = text.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789"))
     return text.replace("⁺", " plus").replace("⁻", " minus")
 
 

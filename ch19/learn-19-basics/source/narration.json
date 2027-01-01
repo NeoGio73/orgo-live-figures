@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I tell an aldehyde name from a ketone name?",
+   "hash": "59e4669a97230467",
+   "seconds": 4.65,
+   "heard": "How do I tell an aldehyde name from a ketone name?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Aldehydes end in al and the C H O carbon is always carbon 1. Ketones end in own, with a number for where the C double bond O sits in the chain.",
+   "hash": "33ae2ea663231bb0",
+   "seconds": 9.67,
+   "heard": "Aldehydes end in -al, and the CHO carbon is always carbon 1. Ketones end in -one, with the number for where the C double bond O sits in the chain.",
+   "match": 0.973
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And making them?",
+   "hash": "d182a512bc3a0762",
+   "seconds": 1.83,
+   "heard": "And making them...",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Oxidize alcohols: primary gives an aldehyde with Dess–Martin, secondary gives a ketone. You can also partly reduce an ester with DIBAH at minus 78 degrees Celsius, or do Friedel–Crafts acylation, or add a Gilman reagent to an acid chloride for a ketone.",
+   "hash": "19a118f7d4576fdf",
+   "seconds": 17.19,
+   "heard": "Oxidize alcohols. Primary gives an aldehyde with Dess-Martin. Secondary gives a ketone. You can also partly reduce an ester with DIBA at minus 78 degrees Celsius, or do Friedel-Crafts acylation, or add a Gilman reagent to an acid chloride for a ketone.",
+   "match": 0.998
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do aldehydes oxidize so easily?",
+   "hash": "6abe47c5bb542791",
+   "seconds": 3.89,
+   "heard": "Why do aldehydes oxidize so easily?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "They have a hydrogen on the carbonyl carbon. Water adds to make a little hydrate, and that hydrate oxidizes like an alcohol. Ketones have no such hydrogen, so most oxidants leave them alone.",
+   "hash": "b459df9176bea795",
+   "seconds": 11.83,
+   "heard": "They have a hydrogen on the carbonyl carbon. Water adds to make a little hydrate, and that hydrate oxidizes like an alcohol. Ketones have no such hydrogen, so most oxidants leave them alone.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The C H O carbon leads.",
+   "hash": "c1a6cba2466d6f53",
+   "seconds": 2.32,
+   "heard": "The CHO carbon leads.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Acetone, acetophenone, benzophenone keep their names.",
+   "hash": "707232cb12dcc0b4",
+   "seconds": 4.0,
+   "heard": "Acetone, acetophenone, benzophenone keep their names.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "R C double bond O as a substituent.",
+   "hash": "ad8b9ce0fb09b89e",
+   "seconds": 2.82,
+   "heard": "RC double bond O as a substituent.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Stop at the aldehyde.",
+   "hash": "0fde95a61c8011c7",
+   "seconds": 1.8,
+   "heard": "Stop at the aldehyde.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Four routes.",
+   "hash": "16c4762ec93c5415",
+   "seconds": 1.36,
+   "heard": "Four routes.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The C H O hydrogen makes the difference.",
+   "hash": "ad0107bd14dd2fbb",
+   "seconds": 2.46,
+   "heard": "The CHO hydrogen makes the difference.",
+   "match": 1.0
+  }
+ }
+}

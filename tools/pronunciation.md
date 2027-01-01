@@ -56,6 +56,26 @@ How the table is used:
 | SN1 | S N one | |
 | SN2 | S N two | |
 | C=O | C double bond O | |
+| C=C | C double bond C | |
+| R–C=O | R C double bond O | |
+| R–C | R C | |
+| CH2 | C H two | Written CH₂ on the pages; subscripts are read as plain digits. |
+| N2 | N two | |
+| Mg2 | M G two | As in Mg²⁺, read "M G two plus". |
+| POCl3 | P O C L three | |
+| NADH | N A D H | |
+| pH | P H | |
+| π | pi | Greek letters are read by name. |
+| α,β | alpha, beta | |
+| α | alpha | |
+| β | beta | |
+| 1,2 | one-two | As in 1,2 versus 1,4 addition. |
+| 1,4 | one-four | |
+| 1730 | seventeen thirty | Wavenumbers, as chemists say them. |
+| 2720 | twenty-seven twenty | |
+| 2820 | twenty-eight twenty | |
+| -al | al | The aldehyde suffix. |
+| -one | own | The ketone suffix, so it is not read as the number one. |
 | C–O | C O | |
 | NaBH4 | sodium borohydride | Common reagents are read by name, as chemists usually say them. |
 | LiAlH4 | lithium aluminum hydride | |

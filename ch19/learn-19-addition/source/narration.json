@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is everything in this chapter called nucleophilic addition?",
+   "hash": "612585c9fa98afc7",
+   "seconds": 6.58,
+   "heard": "Why is everything in this chapter called  nucleophilic addition?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the carbonyl carbon is electron-poor and the C double bond O pi bond can shift onto oxygen. A nucleophile adds to the carbon, and you get a tetrahedral alkoxide. What happens next depends on the nucleophile.",
+   "hash": "e8c75f49ef63b7a0",
+   "seconds": 13.87,
+   "heard": "Because the carbonyl carbon is electron-poor, and the C double bond O pi bond can shift onto oxygen. A nucleophile adds to the carbon, and you get a tetrahedral alkoxide. What happens next depends on the nucleophile.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So why do aldehydes react faster?",
+   "hash": "b05ef6c048f26e2f",
+   "seconds": 3.34,
+   "heard": "So, why do aldehydes react faster?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Less crowding, and only one alkyl group to stabilize the partial positive charge, so the carbon is more electrophilic. Formaldehyde is almost entirely hydrated in water; acetone hardly at all.",
+   "hash": "cbb6f5955c47987b",
+   "seconds": 12.07,
+   "heard": "Less crowding, and only one alkyl group to stabilize the partial positive charge, so the carbon is more electrophilic. Formaldehyde is almost entirely hydrated in water. Acetone, hardly at all.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Do acid and base do the same thing?",
+   "hash": "fd3f4c558d2c4c5c",
+   "seconds": 3.55,
+   "heard": "Do acid and base do the same thing?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same result, different trick. Base turns water into hydroxide, a better nucleophile. Acid protonates the carbonyl, making a better electrophile.",
+   "hash": "eebb38fc7b2a3f61",
+   "seconds": 9.85,
+   "heard": "Same result, different trick. Base turns water into hydroxide, a better nucleophile. Acid protonates the carbonyl, making a better electrophile.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And hydride and Grignard reagents?",
+   "hash": "8f70a165fa33007a",
+   "seconds": 3.68,
+   "heard": "And hydride and Grignard reagents?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same addition, but one-way. Aldehydes give primary alcohols with hydride and secondary with Grignards; ketones give secondary and tertiary. Hydride and carbanions are too poor at leaving to reverse it.",
+   "hash": "e5bfad026dd8d81f",
+   "seconds": 12.49,
+   "heard": "Same addition, but one way. Aldehydes give primary alcohols with hydride and secondary with Grignards. Ketones give secondary and tertiary. Hydride and carbanions are too poor at leaving to reverse it.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The core reaction of aldehydes and ketones.",
+   "hash": "a9e1ed46e7529556",
+   "seconds": 2.87,
+   "heard": "The core reaction of aldehydes and ketones.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Benzaldehyde is slower than aliphatic aldehydes.",
+   "hash": "c5007dfdd67ef917",
+   "seconds": 3.34,
+   "heard": "Benzaldehyde is slower than aliphatic aldehydes.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Reversible, catalyzed by acid or base.",
+   "hash": "f1af0d59bb85d116",
+   "seconds": 3.42,
+   "heard": "Reversible, catalyzed by acid or base.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The equilibrium favors the adduct.",
+   "hash": "25d6676bc3aad61d",
+   "seconds": 2.3,
+   "heard": "The equilibrium favors the adduct.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Irreversible.",
+   "hash": "db383c65e6d75363",
+   "seconds": 1.36,
+   "heard": "Irreversible.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "M G two plus activates the carbonyl.",
+   "hash": "5bcc2eef3821c7ca",
+   "seconds": 2.95,
+   "heard": "MG2+ activates the carbonyl.",
+   "match": 0.926
+  }
+ }
+}
