@@ -59,7 +59,7 @@ How the table is used:
 | SOCl2 | thionyl chloride | |
 | -ol | oll | The alcohol suffix; otherwise it can sound like "-al", the aldehyde suffix. |
 | solvation | sol-vay-shun | Otherwise heard as "salvation" or "salivation". |
-| silyl | sill-ill | SIL-il, as in silyl ether. |
+| silyl | sigh-lil | SIGH-lil, as in silyl ether. Chosen by ear over "sill-ill", "sil-il", "silil" and "sill-ul" (January 2027). |
 | cumene | kyoo-meen | KYOO-meen; otherwise heard as "cumin". |
 | tert-butoxide | tert butoxide | Without the hyphen the voice says "tert" cleanly. |
 | tert-butyl | tert butyl | |

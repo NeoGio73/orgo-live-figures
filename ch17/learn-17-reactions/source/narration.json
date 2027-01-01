@@ -94,11 +94,11 @@
   "d09": {
    "who": "S",
    "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
-   "text": "And the sill-ill ether thing is so the Grignard doesn't destroy itself?",
-   "hash": "54b82a50f04c5a74",
-   "seconds": 6.43,
-   "heard": "And the sill ill ether thing is so the Gringnar doesn't destroy itself?",
-   "match": 0.982
+   "text": "And the sigh-lil ether thing is so the Grignard doesn't destroy itself?",
+   "hash": "7e04a89c2ceeb065",
+   "seconds": 5.88,
+   "heard": "And the scyl ethyl ether thing is so the Gringard doesn't destroy itself?",
+   "match": 0.897
   },
   "d10": {
    "who": "T",
@@ -166,11 +166,11 @@
   "s07": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Sill-ill ethers mask alcohols.",
-   "hash": "96b07037f760936d",
-   "seconds": 2.59,
-   "heard": "Still ill ethers mask alcohols.",
-   "match": 0.98
+   "text": "Sigh-lil ethers mask alcohols.",
+   "hash": "7f992f8641735f2b",
+   "seconds": 2.61,
+   "heard": "Silo ethers mask alcohols.",
+   "match": 0.894
   },
   "s08": {
    "who": "T",
