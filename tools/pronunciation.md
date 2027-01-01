@@ -40,8 +40,8 @@ How the table is used:
 | sp two | S P two | Hybridization, read letter by letter. |
 | sp three | S P three | |
 | DEPT | Depped | The NMR method, said as a word that rhymes with "kept", not spelled out or read as "department". |
-| Kekulé | Keck-yoo-lay | August Kekulé; the accented name otherwise comes out garbled. |
-| [18]annulene | Eighteen-an-yoo-leen | The brackets are not read; "annulene" otherwise can sound like aniline. |
+| Kekulé | Keck-yoo-lay | August Kekulé; the accented name otherwise comes out garbled. Confirmed by ear over "Kay-koo-lay" and "Kek-uh-lay" (January 2027). |
+| [18]annulene | Eighteen-an-yoo-leen | The brackets are not read; "annulene" otherwise can sound like aniline. Confirmed by ear over "Eighteen-annulene" and "Eighteen ANN-you-lean" (January 2027). |
 | 3030 | thirty thirty | Wavenumbers are said the way chemists say them (aromatic C–H stretch). |
 | 1500 | fifteen hundred | |
 | 1600 | sixteen hundred | |
