@@ -112,11 +112,15 @@
   "d11": {
    "who": "S",
    "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
-   "text": "And ess-sis?",
-   "hash": "5e028a107b5e2ee5",
-   "seconds": 1.99,
-   "heard": "And sssis?",
-   "match": 0.941
+   "text": "And S, sis?",
+   "hash": "4787b6778878cbba",
+   "override": {
+    "page_text": "And s-cis?",
+    "say": "And S, sis?"
+   },
+   "seconds": 2.53,
+   "heard": "And S, sis.",
+   "match": 1.0
   },
   "d12": {
    "who": "T",

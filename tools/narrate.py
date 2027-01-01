@@ -24,6 +24,11 @@ sent, and a hash of it, is kept in <page>/source/narration.json, so a rerun
 records only the lines whose text, voice or settings changed; adding a word
 to the pronunciation guide records again every line that uses it.
 
+When a take was chosen by ear with a spelling meant for that line only, its
+entry in narration.json keeps an "override": {"page_text": the page's line,
+"say": the text sent}. The override is used for as long as the page's line is
+unchanged; if the line is edited, the guide's spelling applies again.
+
 Needs FISH_API_KEY in the environment, unless a proxy adds the key, and ffmpeg.
 
 Usage:
@@ -132,7 +137,8 @@ def asr(mp3):
              f'Content-Type: audio/mpeg\r\n\r\n'.encode() + mp3 + b"\r\n",
              f"--{b}--\r\n".encode()]
     r = post("/v1/asr", b"".join(parts), {"Content-Type": "multipart/form-data; boundary=" + b, **auth()})
-    return json.loads(r)["text"]
+    text = json.loads(r)["text"]
+    return re.sub(r"<\|[^|>]*\|>|\[[a-z ]+\]", "", text).strip()   # drop tags such as <|speaker:0|> [composed]
 
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen " \
@@ -209,7 +215,9 @@ def main():
         todo = lines(page)
         print(f"{page.relative_to(root)}: {len(todo)} lines")
         for cid, who, text in todo:
-            say = spoken(text)
+            ov = clips.get(cid, {}).get("override")
+            ov = ov if ov and ov.get("page_text") == text else None
+            say = ov["say"] if ov else spoken(text)
             k = key(who, say)
             mp3 = page / "audio" / f"{cid}.mp3"
             if a.dry_run:
@@ -226,6 +234,7 @@ def main():
             heard = asr(mp3.read_bytes())
             match = round(difflib.SequenceMatcher(None, norm(say), norm(heard), autojunk=False).ratio(), 3)
             clips[cid] = {"who": who, "voice": VOICES[who]["name"], "text": say, "hash": k,
+                          **({"override": ov} if ov else {}),
                           "seconds": seconds(mp3), "heard": heard, "match": match}
             print(f"  {cid} [{who}] {clips[cid]['seconds']:5.1f} s  match {match:.3f}")
             if match < 1:
