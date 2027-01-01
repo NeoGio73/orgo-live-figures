@@ -58,11 +58,11 @@
   "d05": {
    "who": "S",
    "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
-   "text": "Why are the bonds to hydrogen all way out on the left?",
-   "hash": "6d48b6de918ad706",
-   "seconds": 4.68,
-   "heard": "Why are the bonds to hydrogen all the way out on the left?",
-   "match": 0.966
+   "text": "Why are the bonds to hydrogen all the way out on the left?",
+   "hash": "5ea1b8d6ed8f69af",
+   "seconds": 4.86,
+   "heard": "Why are the bonds to hydrogen  all the way out on the left?",
+   "match": 1.0
   },
   "d06": {
    "who": "T",
