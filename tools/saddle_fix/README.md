@@ -62,3 +62,20 @@ variant, grids, solvent model), not from a saddle point in the surface the figur
 | lipid27__laurate | -8 | +0.06 | 0.01 | kept |
 | alpha22__acac_enol | -62 | +0.07 | 0.05 | kept |
 | amine24__pOMeH | -35 | +0.08 | 0.04 | kept |
+
+## Recheck on the Z8 (January 1, 2027)
+
+39 ORCA frequency jobs on processor 0 (results in orgo-orca-z8, folder orgo-recheck): the 16 replaced structures and
+all Chapter 17 records at their own level, B3LYP/6-31+G*. 33 came back with no imaginary frequency. The other six
+showed only small imaginary frequencies, and every one of those modes is a methyl rotation:
+
+| structure | imaginary, cm⁻¹ | second PySCF re-optimization along the mode | outcome |
+|---|---|---|---|
+| acid__pMe, acid__pMe_base | −49, −30 | not needed: a methyl on a benzene ring turns almost freely | kept |
+| alk3__thioester | −34 | +0.01 kJ/mol, same geometry (`stageA2_results`) | kept |
+| amino26__thio (water) | −43 | +0.00 kJ/mol, same geometry | kept |
+| alk7__tbutyl_cation | −62, −57 | −0.00 kJ/mol, same geometry | kept |
+| sub11__tBup (water) | −89, −70 | −0.33 kJ/mol | rebuilt again; Chapter 11 table values moved by 1 kJ/mol |
+
+So the remaining small imaginary frequencies come from the PySCF/ORCA differences on very flat methyl-rotation
+surfaces, not from saddle points on the surface the figures were computed on.

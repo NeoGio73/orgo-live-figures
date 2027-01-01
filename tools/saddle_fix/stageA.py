@@ -22,7 +22,7 @@ os.makedirs(OUT, exist_ok=True)
 CONV = {"convergence_energy": 1e-7, "convergence_grms": 1.5e-5, "convergence_gmax": 4.5e-5,
         "convergence_drms": 6e-5, "convergence_dmax": 1.8e-4}
 HART = 2625.4996
-jobs = [j for j in json.load(open(os.path.join(HERE, "displaced.json"))) if j["dup_of"] is None]
+jobs = [j for j in json.load(open(os.environ.get("DISPLACED", os.path.join(HERE, "displaced.json")))) if j["dup_of"] is None]
 only = sys.argv[1:]
 for j in jobs:
     if only and j["job"] not in only: continue

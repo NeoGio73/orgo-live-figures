@@ -21,7 +21,7 @@ STD = {"key", "smiles", "charge", "method", "energy_hartree", "energy_water_hart
        "iao_charges_gas", "esp_min_gas", "esp_max_gas", "energy_water_check_hartree", "seconds_water_props",
        "lumo_water_ev", "homo_water_ev"}
 
-jobs = json.load(open(os.path.join(HERE, "displaced.json")))
+jobs = json.load(open(os.environ.get("DISPLACED", os.path.join(HERE, "displaced.json"))))
 log = []
 for j in jobs:
     lead = j["dup_of"] or j["job"]
@@ -30,7 +30,7 @@ for j in jobs:
     a = json.load(open(pa))
     if a["dE_kJ"] >= THRESH: continue
     src = os.path.join(CACHE, j["src"]); old = json.load(open(src))
-    if old.get("saddle_fix"): continue
+    if old.get("saddle_fix") and not os.environ.get("REFIX"): continue
     bdst = os.path.join(BACKUP, j["src"]); os.makedirs(os.path.dirname(bdst), exist_ok=True)
     if not os.path.exists(bdst): shutil.copy2(src, bdst)
     tmp = os.path.join(BACKUP, "_tmp"); os.makedirs(tmp, exist_ok=True)
@@ -61,8 +61,9 @@ for j in jobs:
             mol = Q.gto.M(atom=[(x["el"], x["xyz"]) for x in new["atoms"]], basis=Q.SP_BASIS, charge=new["charge"], unit="Ang", verbose=0)
             mf = Q.water(Q.rks(mol)); mf.kernel(); e = mf.mo_energy; occ = mf.mo_occ
             new["lumo_water_ev"] = float(e[occ == 0][0] * 27.2114); new["homo_water_ev"] = float(e[occ > 0][-1] * 27.2114)
-    new["saddle_fix"] = {"date": "2026-12-30", "why": f"ORCA frequency check found imaginary frequencies {a['imag_orca']} cm-1",
-                         "dE_opt_level_kJ": round(a["dE_kJ"], 3), "old_energy_hartree": old["energy_hartree"]}
+    if old.get("saddle_fix"): a = dict(a, imag_orca=old["saddle_fix"]["why"] + f"; recheck Jan 1: {a['imag_orca']}")
+    new["saddle_fix"] = {"date": "2026-12-30" if not old.get("saddle_fix") else "2027-01-01", "why": f"ORCA frequency check found imaginary frequencies {a['imag_orca']} cm-1",
+                         "dE_opt_level_kJ": round(a["dE_kJ"], 3), "old_energy_hartree": old.get("saddle_fix", {}).get("old_energy_hartree", old["energy_hartree"])}
     json.dump(new, open(src, "w"))
     d_e = (new["energy_hartree"] - old["energy_hartree"]) * 2625.4996
     log.append((j["job"], round(a["dE_kJ"], 2), round(d_e, 2)))
