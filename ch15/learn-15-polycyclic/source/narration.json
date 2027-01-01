@@ -1,0 +1,207 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Do fused rings like naphthalene count as aromatic?",
+   "hash": "8fd25b2fede8ef34",
+   "seconds": 5.2,
+   "heard": "Do fused rings like naphthalene count as aromatic?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. Naphthalene's ten pi electrons spread over both rings. It has three resonance forms, about two hundred fifty kilojoules per mole of extra stability, and it does substitution, not addition.",
+   "hash": "8af586e4627ee81d",
+   "seconds": 12.46,
+   "heard": "Yes, naphthalene's 10 pi electrons spread over both rings. It has three resonance forms, about 250 kilojoules per mole of extra stability, and it does substitution, not addition.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Can I use four n plus two on it?",
+   "hash": "147dc2bbc9a5cfdc",
+   "seconds": 4.94,
+   "heard": "Can I use 4N+2 on it?",
+   "match": 0.905
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The rule is really for single rings. For fused systems, look at the behavior instead.",
+   "hash": "f3165617647a27a3",
+   "seconds": 4.83,
+   "heard": "The rule is really for single rings. For fused systems, look at the behavior instead.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What about rings with nitrogen in them?",
+   "hash": "a644e68d54b6fcf6",
+   "seconds": 3.19,
+   "heard": "What about rings with nitrogen in them?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same counting as pyridine and pyrrole. Quinoline's nitrogen gives one, indole's N H gives two. Purine has three of the first kind and one of the second.",
+   "hash": "30c7e150aaee47ed",
+   "seconds": 10.14,
+   "heard": "Same counting as pyridine and pyrrole. Quinoline's nitrogen gives one, indole's NH gives two, purine has three of the first kind and one of the second.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I spot an aromatic ring in a spectrum?",
+   "hash": "dcc9250e98f6f7bd",
+   "seconds": 5.07,
+   "heard": "How do I spot an aromatic ring in a spectrum?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In IR, a weak C H at thirty thirty and ring bands near fifteen hundred and sixteen hundred. The strong bands between 690 and 900 even tell you ortho, meta or para.",
+   "hash": "c23112658b9bf9b8",
+   "seconds": 11.39,
+   "heard": "In IR, a weak CH at 3030 and ring bands near 1500 and 1600. The strong bands between 690 and 900 even tell you ortho, meta, or para.",
+   "match": 0.964
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And in NMR?",
+   "hash": "ee4eb1c3555e7acc",
+   "seconds": 1.93,
+   "heard": "And in NMR?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Aromatic hydrogens show up at 6.5 to 8. The ring current adds to the field outside the ring, so they're deshielded. Cyclooctatetraene has no ring current and sits at 5.78.",
+   "hash": "598f6097e4b1a3b4",
+   "seconds": 11.47,
+   "heard": "Aromatic hydrogens show up at 6.5 to 8. The ring current adds to the field outside the ring, so they're deshielded. Cyclooctatetraene has no ring current and sits at 5.78.",
+   "match": 1.0
+  },
+  "d11": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is there a case where it shields instead?",
+   "hash": "6121b9cafb710700",
+   "seconds": 3.58,
+   "heard": "Is there a case where it shields instead?",
+   "match": 1.0
+  },
+  "d12": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Eighteen-an-yoo-leen. Its six inside hydrogens are at minus three, because inside the ring the current opposes the field.",
+   "hash": "9f8351fc6c8acae6",
+   "seconds": 6.97,
+   "heard": "18-annulene. Its six inside hydrogens are at minus three, because inside the ring, the current opposes the field.",
+   "match": 0.964
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Naphthalene has ten pi electrons and three resonance forms.",
+   "hash": "65bf9cb038330af7",
+   "seconds": 3.81,
+   "heard": "Naphthalene has 10 pi electrons and three resonance forms.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "About two hundred fifty kilojoules per mole of extra stability.",
+   "hash": "0e6d7597a1c117fe",
+   "seconds": 3.6,
+   "heard": "About 250 kilojoules per mole of extra stability.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Quinoline, indole and purine appear in quinine, tryptophan, adenine and guanine.",
+   "hash": "9e2cb41934f2c5b6",
+   "seconds": 6.61,
+   "heard": "Quinoline, indole, and purine appear in quinine, tryptophan, adenine, and guanine.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Aromatic C H at thirty thirty; ring bands at fifteen hundred and sixteen hundred; the 690 to 900 region tells the pattern.",
+   "hash": "de531229350306ee",
+   "seconds": 9.01,
+   "heard": "Aromatic CH at 3030. Ring bands at 1500 and 1600. The 690 to 900 region tells the pattern.",
+   "match": 0.955
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A strong band near 205 nanometers and a weaker one at 255 to 275.",
+   "hash": "9e174bc682e530b5",
+   "seconds": 7.42,
+   "heard": "A strong band near 205 nanometers and a weaker one at 255 to 275.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Aryl hydrogens at six point five to eight; benzylic at two point three to three.",
+   "hash": "116404a46ff9bc95",
+   "override": {
+    "page_text": "Aryl hydrogens at 6.5 to 8; benzylic at 2.3 to 3.",
+    "say": "Aryl hydrogens at six point five to eight; benzylic at two point three to three."
+   },
+   "seconds": 5.54,
+   "heard": "Aerohydrogens at 6.5 to 8, benzylic at 2.3 to 3.",
+   "match": 0.969
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The ring current adds to the field outside the ring.",
+   "hash": "1cf417fc28e9168a",
+   "seconds": 3.03,
+   "heard": "The ring current adds to the field outside the ring.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Aromatic carbons at 110 to 140, overlapping alkenes.",
+   "hash": "c8664d35ffd81e74",
+   "seconds": 5.22,
+   "heard": "Aromatic carbons at 110 to 140, overlapping alkenes.",
+   "match": 1.0
+  }
+ }
+}

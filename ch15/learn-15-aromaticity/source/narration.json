@@ -1,0 +1,203 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is every ring with alternating double bonds aromatic?",
+   "hash": "da0983df6053f883",
+   "seconds": 5.2,
+   "heard": "Is every ring with alternating double bonds aromatic?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No. It has to be flat, conjugated all the way around, and have four n plus two pi electrons: two, six, ten, fourteen.",
+   "hash": "7eded4b71d0af0ae",
+   "seconds": 10.06,
+   "heard": "No, it has to be flat, conjugated all the way around, and have 4n plus 2 pi electrons. 2, 6, 10, 14.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What happens with four or eight?",
+   "hash": "78a9c493719982d6",
+   "seconds": 3.03,
+   "heard": "What happens with four or eight?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "If it's flat, that's antiaromatic, worse than ordinary. Cyclobutadiene with four is so unstable it dimerizes at minus seventy-eight degrees. Cyclooctatetraene with eight escapes by folding into a tub.",
+   "hash": "378334f7384b4010",
+   "seconds": 13.09,
+   "heard": "If it's flat, that's antiaromatic, worse than ordinary. Cyclobutadiene with four is so unstable, it dimerizes at minus 78 degrees. Cyclooctatetraene with eight escapes by folding into a tub.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why those numbers?",
+   "hash": "92c981b1e396adcc",
+   "seconds": 2.17,
+   "heard": "Why those numbers?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In a ring, the pi orbitals come as one at the bottom and then pairs. Two electrons fill the bottom one, four fill each pair. Two, six, ten. Anything else leaves a pair half full.",
+   "hash": "d4ff7aca5df45f80",
+   "seconds": 11.7,
+   "heard": "In a ring, the pi orbitals come as one at the bottom and then pairs. Two electrons fill the bottom one, four fill each pair. Two, six, ten. Anything else leaves a pair half full.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And ions can be aromatic?",
+   "hash": "bb8a4f1607e7ab49",
+   "seconds": 2.82,
+   "heard": "And ions can be aromatic?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sure. Take H plus off cyclopentadiene and the carbon keeps the pair: six pi electrons. That's why cyclopentadiene is about as acidic as water. Take a hydride off cycloheptatriene and you get a six-electron cation.",
+   "hash": "29edae8f4f6d8dd3",
+   "seconds": 13.82,
+   "heard": "Sure. Take H+ off cyclopentadiene and the carbon keeps the pair, six pi electrons. That's why cyclopentadiene is about as acidic as water. Take a hydride off cycloheptatriene and you get a six-electron cation.",
+   "match": 0.988
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What about rings with nitrogen?",
+   "hash": "b3c573582083e17d",
+   "seconds": 2.87,
+   "heard": "What about rings with nitrogen?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ask where the lone pair is. In pyridine the nitrogen is already in a double bond, so it gives one pi electron and its lone pair points out in the plane. In pyrrole the N H nitrogen gives its lone pair, two electrons. Both end up with six.",
+   "hash": "322dff91bafef0a6",
+   "seconds": 14.71,
+   "heard": "Ask where the lone pair is. In pyridine, the nitrogen is already in a double bond, so it gives one pi electron, and its lone pair points out in the plane. In pyrrole, the NH nitrogen gives its lone pair two electrons. Both end up with six.",
+   "match": 1.0
+  },
+  "d11": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And imidazole has one of each.",
+   "hash": "4ca663ae0e46e103",
+   "seconds": 3.74,
+   "heard": "And imidazol has one of each.",
+   "match": 0.979
+  },
+  "d12": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly, which is why histidine is such a good acid–base catalyst in enzymes.",
+   "hash": "e7e83f177f59ec0c",
+   "seconds": 5.07,
+   "heard": "Exactly, which is why histidine is such a good acid-based catalyst in enzymes.",
+   "match": 0.992
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Aromatic means cyclic, planar, fully conjugated, with four n plus two pi electrons.",
+   "hash": "8d39a6f74c01e80f",
+   "seconds": 6.03,
+   "heard": "Aromatic means cyclic, planar, fully conjugated, with 4n plus 2 pi electrons.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two, six, ten, fourteen, eighteen.",
+   "hash": "515ad09dd19b0029",
+   "seconds": 3.13,
+   "heard": "Two, six, ten, fourteen, eighteen.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Planar conjugated rings with four n pi electrons are antiaromatic.",
+   "hash": "3a24dddbde2052b5",
+   "seconds": 4.65,
+   "heard": "Planar conjugated rings with 4n pi electrons are antiaromatic.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Cyclooctatetraene folds into a tub and acts like a polyene.",
+   "hash": "3488ee637def8b98",
+   "seconds": 4.39,
+   "heard": "Cyclooctatetraene folds into a tub and acts like a polyene.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "One orbital at the bottom, then degenerate pairs.",
+   "hash": "a92170f736537b30",
+   "seconds": 3.29,
+   "heard": "One orbital at the bottom, then degenerate pairs.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The cyclopentadienyl anion and the cycloheptatrienyl cation each have six pi electrons.",
+   "hash": "db48a3d9d2a7884e",
+   "seconds": 6.19,
+   "heard": "The cyclopentadienyl anion and the cycloheptatrienyl cation each have six pi electrons.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Pyridine's nitrogen gives one pi electron, pyrrole's gives two.",
+   "hash": "fc505074822a914b",
+   "seconds": 4.57,
+   "heard": "Pyridine's nitrogen gives one pi electron. Pyrrole's gives two.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Pyrimidines appear in DNA bases and imidazole in histidine.",
+   "hash": "d529ffceb4594140",
+   "seconds": 4.05,
+   "heard": "Pyrimidines appear in DNA bases in imidazole and histidine.",
+   "match": 0.94
+  }
+ }
+}

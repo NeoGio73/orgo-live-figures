@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are these called aromatic if many of them don't smell?",
+   "hash": "f7dda2987862363b",
+   "seconds": 5.07,
+   "heard": "Why are these called aromatic if many of them don't smell?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Historical accident. The first ones studied were fragrant. Today aromatic means it has a benzene-like ring.",
+   "hash": "e9c6f03d23243065",
+   "seconds": 6.95,
+   "heard": "Historical accident. The first ones studied were fragrant. Today, aromatic means it has a benzene-like ring.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "There are so many names. Which do I need?",
+   "hash": "b2eb39ef66624752",
+   "seconds": 4.88,
+   "heard": "There are so many names. Which do I need?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Eight common ones: toluene, phenol, aniline, acetophenone, benzaldehyde, benzoic acid, ortho-xylene and styrene. Then ortho, meta and para for two groups, and numbers for three or more.",
+   "hash": "c81554703c90eee9",
+   "seconds": 12.85,
+   "heard": "Eight common ones: toluene, phenol, aniline, acetophenone, benzaldehyde, benzoic acid, ortho-xylene, and styrene. Then ortho, meta, and para for two groups, and numbers for three or more.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And benzene looks like it has three double bonds. Why doesn't it react like an alkene?",
+   "hash": "894440630856e967",
+   "seconds": 7.58,
+   "heard": "And benzene looks like it has three double bonds. Why doesn't it react like an alkene?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because it's much more stable. Hydrogenating it releases two hundred six kilojoules per mole. Three ordinary double bonds would release about three fifty-four. Benzene is about one fifty lower in energy than that.",
+   "hash": "8d9e6e766daf7a78",
+   "seconds": 11.96,
+   "heard": "Because it's much more stable. Hydrogenating it releases 206 kilojoules per mole. Three ordinary double bonds would release about 354. Benzene is about 150 lower in energy than that.",
+   "match": 0.962
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So the two Keck-yoo-lay structures are wrong?",
+   "hash": "05c8c01bc736f111",
+   "seconds": 5.54,
+   "heard": "So the two kekule structures are wrong?",
+   "match": 0.882
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Each one alone is wrong. All six bonds are one thirty-nine picometers, halfway between single and double. The real molecule is the resonance hybrid.",
+   "hash": "50394a609056850d",
+   "seconds": 9.72,
+   "heard": "Each one alone is wrong. All six bonds are 139 picometers, halfway between single and double. The real molecule is the resonance hybrid.",
+   "match": 0.972
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do the orbitals explain it?",
+   "hash": "f7f112e76858ea53",
+   "seconds": 2.59,
+   "heard": "How do the orbitals explain it?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Six p orbitals make six pi orbitals: three bonding, three antibonding. Six electrons fill the three bonding ones exactly. A closed shell. That's the key to aromaticity.",
+   "hash": "9ebaced19c82ece8",
+   "seconds": 11.44,
+   "heard": "Six p orbitals make six pi orbitals. Three bonding, three antibonding. Six electrons fill the three bonding ones exactly. A closed shell. That's the key to aromaticity.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Aromatic compounds come from coal tar and from refined petroleum.",
+   "hash": "2891c2d3ecf2e2e9",
+   "seconds": 4.41,
+   "heard": "Aromatic compounds come from coal tar and from refined petroleum.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Eight common names are still allowed.",
+   "hash": "343e7c4ab18d08e8",
+   "seconds": 2.38,
+   "heard": "Eight common names are still allowed.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ortho is one-two, meta is one-three, para is one-four.",
+   "hash": "60976bb57245c029",
+   "seconds": 4.73,
+   "heard": "Ortho is 1-2, meta is 1-3, para is 1-4.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Phenyl is the ring itself; benzyl has an extra C H two.",
+   "hash": "7adc7fc9acc61715",
+   "seconds": 4.31,
+   "heard": "Phenyl is the ring itself. Benzyl has an extra CH2.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Benzene gives substitution, not addition.",
+   "hash": "9af9d00e4ca7c649",
+   "seconds": 3.16,
+   "heard": "Benzene gives substitution, not addition.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Benzene is about one hundred fifty kilojoules per mole more stable than expected.",
+   "hash": "b90c7ff3be6c6d27",
+   "seconds": 5.38,
+   "heard": "Benzene is about 150 kilojoules per mole more stable than expected.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "All six bonds are one thirty-nine picometers.",
+   "hash": "fb35465063f9787f",
+   "seconds": 3.0,
+   "heard": "All six bonds are 139 picometers.",
+   "match": 0.914
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Benzene's six pi electrons fill three bonding orbitals; psi two and psi three are degenerate.",
+   "hash": "3effa4c94ebb6121",
+   "seconds": 6.27,
+   "heard": "Benzene's six pi electrons fill three bonding orbitals. Psi 2 and psi 3 are degenerate.",
+   "match": 1.0
+  }
+ }
+}

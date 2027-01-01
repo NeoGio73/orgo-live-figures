@@ -40,6 +40,11 @@ How the table is used:
 | sp two | S P two | Hybridization, read letter by letter. |
 | sp three | S P three | |
 | DEPT | Depped | The NMR method, said as a word that rhymes with "kept", not spelled out or read as "department". |
+| Kekulé | Keck-yoo-lay | August Kekulé; the accented name otherwise comes out garbled. |
+| [18]annulene | Eighteen-an-yoo-leen | The brackets are not read; "annulene" otherwise can sound like aniline. |
+| 3030 | thirty thirty | Wavenumbers are said the way chemists say them (aromatic C–H stretch). |
+| 1500 | fifteen hundred | |
+| 1600 | sixteen hundred | |
 | 3D | three D | |
 | m/z | m over z | Mass-to-charge ratio. |
 | 72.0939 | seventy-two point oh nine three nine | Exact mass of pentane (Section 12.3). |
