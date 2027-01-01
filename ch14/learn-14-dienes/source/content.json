@@ -40,7 +40,7 @@
    "short": "Extra stability",
    "title": "Conjugated dienes are more stable than expected",
    "text": {
-    "book": "<p>A <b>conjugated diene</b> has two C=C bonds separated by one single bond, as in 1,3-butadiene. Conjugated dienes are made by the same eliminations that make alkenes: for example, NBS and light convert cyclohexene to 3-bromocyclohexene, and potassium <i>tert</i>-butoxide then removes HBr to give 1,3-cyclohexadiene (76 % yield). Industrially, isoprene (2-methyl-1,3-butadiene) is made by a double dehydration of 3-methyl-1,3-butanediol over hot aluminum oxide. 1,3-Butadiene, chloroprene (2-chloro-1,3-butadiene) and isoprene are the dienes most used to make polymers.</p><p>Two measurements show that conjugation changes the molecule. First, the central C2–C3 bond of 1,3-butadiene is 147 pm long, 6 pm shorter than the 153 pm C2–C3 bond of butane. Second, conjugated dienes are unusually stable, as their heats of hydrogenation show (Table 14.1). A monosubstituted double bond such as 1-butene's releases 126 kJ/mol on hydrogenation, so a diene with two isolated monosubstituted double bonds should release about twice that, 252 kJ/mol. The nonconjugated 1,4-pentadiene fits: 253 kJ/mol. The conjugated 1,3-butadiene releases only 236 kJ/mol, so it holds about 16 kJ/mol (3.8 kcal/mol) less energy than expected. It is more stable.</p><p>Valence bond theory offers part of the reason. The C2–C3 single bond of a conjugated diene joins two sp<sup>2</sup> carbons rather than two sp<sup>3</sup> carbons. sp<sup>2</sup> orbitals have 33 % s character instead of 25 %, so their electrons sit closer to the nucleus and the bond is shorter and stronger.</p>",
+    "book": "<p>A <b>conjugated diene</b> has two C=C bonds separated by one single bond, as in 1,3-butadiene. Conjugated dienes are made by the same eliminations that make alkenes: for example, NBS and light convert cyclohexene to 3-bromocyclohexene, and potassium <i>tert</i>-butoxide then removes HBr to give 1,3-cyclohexadiene (76 % yield). Industrially, isoprene (2-methyl-1,3-butadiene) is made by a double dehydration of 3-methyl-1,3-butanediol over hot aluminum oxide. 1,3-Butadiene, chloroprene (2-chloro-1,3-butadiene) and isoprene are simple conjugated dienes used in polymer synthesis.</p><p>Two measurements show that conjugation changes the molecule. First, the central C2–C3 bond of 1,3-butadiene is 147 pm long, 6 pm shorter than the 153 pm C2–C3 bond of butane. Second, conjugated dienes are unusually stable, as their heats of hydrogenation show (Table 14.1). A monosubstituted double bond such as 1-butene's releases 126 kJ/mol on hydrogenation, so a diene with two isolated monosubstituted double bonds should release about twice that, 252 kJ/mol. The nonconjugated 1,4-pentadiene fits: 253 kJ/mol. The conjugated 1,3-butadiene releases only 236 kJ/mol, so it holds about 16 kJ/mol (3.8 kcal/mol) less energy than expected. It is more stable.</p><p>Valence bond theory offers part of the reason. The C2–C3 single bond of a conjugated diene joins two sp<sup>2</sup> carbons rather than two sp<sup>3</sup> carbons. sp<sup>2</sup> orbitals have 33 % s character instead of 25 %, so their electrons sit closer to the nucleus and the bond is shorter and stronger.</p>",
     "plain": "<p>A <b>conjugated diene</b> has two double bonds with exactly one single bond between them: C=C–C=C. 1,3-Butadiene is the simplest one.</p><p>Two clues show that the double bonds \"talk\" to each other:</p><ul><li><b>A shorter middle bond.</b> The C2–C3 bond in 1,3-butadiene is 147 pm, compared with 153 pm for a normal C–C bond in butane.</li><li><b>Less energy to start with.</b> Adding H<sub>2</sub> to one simple double bond releases about 126 kJ/mol. Two separate double bonds should release about 252 kJ/mol, and 1,4-pentadiene (not conjugated) does: 253 kJ/mol. But 1,3-butadiene releases only 236 kJ/mol. It started 16 kJ/mol lower in energy: it is extra stable.</li></ul><p>One reason: the middle single bond is made from sp<sup>2</sup> orbitals, which hold their electrons closer to the nuclei than sp<sup>3</sup> orbitals. Closer electrons mean a shorter, stronger bond. The fuller reason comes from molecular orbitals (Part 2).</p>"
    },
    "examples": {
@@ -106,7 +106,7 @@
     "music": "A guitar string's harmonics: the fundamental has no nodes, the next harmonic one, then two. Butadiene's ψ1 to ψ4 are the same pattern, and higher harmonics mean higher energy.",
     "food": "Spreading butter across the whole slice instead of two blobs: electrons spread over four carbons sit lower in energy than in two separate double bonds.",
     "gaming": "Like a level-up tree: ψ1 is the base tier with no nodes; each tier up adds a node and costs more energy.",
-    "health": "MRI and the colors of pigments in your eyes both come down to electrons moving between orbitals like these; the gap between ψ2 and ψ3* returns in Section 14.7.",
+    "health": "The pigments in your eyes see color because light moves an electron between orbitals like these; the gap between ψ2 and ψ3* returns in Section 14.7.",
     "racing": "Lower energy is like a lower center of gravity: more stable. Delocalized electrons spread over the chain bring the molecule's energy down."
    },
    "visual": [
@@ -153,7 +153,7 @@
     "music": "A chord shared between two speakers: the sound (the + charge) comes from both. Br⁻ can 'answer' at either speaker.",
     "food": "A hot dish set between two people: either can take it. The + charge sits between C1 and C3, and Br⁻ can attack either one.",
     "gaming": "Two spawn points for the same enemy: the + charge spawns at C1 or C3, and the player (Br⁻) can hit either one.",
-    "health": "Allylic carbocations form when the body processes some conjugated compounds, and their two reactive ends explain why such metabolites can react at more than one site.",
+    "health": "Allylic carbocations are intermediates in how plants and animals build terpenes such as cholesterol (Chapter 27), where a molecule's two reactive ends give more than one product.",
     "racing": "Two pit boxes open: the crew (Br⁻) can service the car at either one. That's 1,2 versus 1,4 addition."
    },
    "visual": [
@@ -389,7 +389,7 @@
    "options": [
     "C1 and C3 of the cation",
     "C1 and C2",
-    "C2 and C4",
+    "C2 and C3 of the cation",
     "only C3"
    ],
    "a": 0,
@@ -538,7 +538,7 @@
       "part": "p1"
      },
      {
-      "label": "ΔH°hydrog: −236 vs −252",
+      "label": "ΔH°hydrog: −236 vs −252 kJ/mol",
       "part": "p1"
      },
      {

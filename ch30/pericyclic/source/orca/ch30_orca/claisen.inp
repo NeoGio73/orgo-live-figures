@@ -1,0 +1,42 @@
+# Chapter 30, Claisen transition-state guess (chair), allyl vinyl ether -> 4-pentenal: B3LYP-D3(BJ)/6-31G* OptTS + Freq, def2-TZVP single point, then IRC (start: constrained GFN2-xTB guess)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF OptTS Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom
+  Calc_Hess true
+  Recalc_Hess 5
+  MaxIter 200
+end
+* xyz 0 1
+  C     -1.167455     0.047178     1.100488
+  C      0.031963     0.729654     1.219172
+  C      1.236585     0.092903     1.029532
+  H     -2.105107     0.562513     1.223749
+  H     -1.192836    -1.019564     1.252651
+  H      0.011168     1.810827     1.196796
+  H      2.158235     0.647087     1.015833
+  H      1.323131    -0.969822     1.184197
+  C     -1.249842    -0.055892    -1.144391
+  C     -0.039866    -0.735404    -1.211495
+  O      1.069501    -0.196587    -0.992366
+  H     -2.173770    -0.574490    -1.335763
+  H     -1.261927     1.015950    -1.243403
+  H     -0.089780    -1.834353    -1.294999
+*
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 claisen.xyz
+
+$new_job
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF IRC
+%pal nprocs 8 end
+%maxcore 4000
+%irc
+  MaxIter 80
+  InitHess read
+  Hess_Filename "claisen.hess"
+end
+* xyzfile 0 1 claisen.xyz

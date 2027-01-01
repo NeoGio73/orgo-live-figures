@@ -1,0 +1,13 @@
+# frequency check of alk3_data/methylamine.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -0.732500    -0.000000    -0.000000
+  N      0.732500     0.000000     0.000000
+  H     -1.091100    -0.267600    -1.000000
+  H     -1.091100     1.013300     0.211900
+  H     -1.212300    -0.683700     0.722700
+  H      1.076000     0.240900     0.928000
+  H      1.076000    -0.939900    -0.189100
+*

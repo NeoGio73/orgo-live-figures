@@ -1,0 +1,14 @@
+# frequency check of acid20_data/glyc_base.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz -1 1
+  O      1.863100    -0.059800     0.000100
+  C      0.740900     0.802700    -0.000100
+  C     -0.581300    -0.039300    -0.000100
+  O     -0.362800    -1.290600    -0.000000
+  O     -1.659900     0.586900     0.000100
+  H      1.368000    -0.925500     0.000200
+  H      0.742700     1.463400    -0.885400
+  H      0.742600     1.463800     0.885000
+*

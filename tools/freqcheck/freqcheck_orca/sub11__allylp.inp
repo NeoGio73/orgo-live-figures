@@ -1,0 +1,14 @@
+# frequency check of sub11_data/allyl+.json (water geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq CPCM(Water)
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 1 1
+  C      1.185700    -0.236800     0.000000
+  C      0.000000     0.473500     0.000000
+  C     -1.185700    -0.236800    -0.000000
+  H      1.185200    -1.324700     0.000900
+  H      2.148900     0.267700    -0.001100
+  H     -0.000000     1.558800    -0.000700
+  H     -1.184900    -1.324700     0.000400
+  H     -2.149000     0.267700    -0.000600
+*

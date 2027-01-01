@@ -1,0 +1,26 @@
+{
+ "chlorocyclohexane_Clax": {
+  "mmff_kcal": 1.06,
+  "smiles": "ClC1CCCCC1"
+ },
+ "chlorocyclohexane_Cleq": {
+  "mmff_kcal": 1.41,
+  "smiles": "ClC1CCCCC1"
+ },
+ "menthyl_Cleq": {
+  "mmff_kcal": 17.38,
+  "smiles": "CC(C)[C@@H]1CC[C@@H](C)C[C@H]1Cl"
+ },
+ "menthyl_Clax": {
+  "mmff_kcal": 22.34,
+  "smiles": "CC(C)[C@@H]1CC[C@@H](C)C[C@H]1Cl"
+ },
+ "neomenthyl_Clax": {
+  "mmff_kcal": 16.83,
+  "smiles": "CC(C)[C@@H]1CC[C@@H](C)C[C@@H]1Cl"
+ },
+ "neomenthyl_Cleq": {
+  "mmff_kcal": 25.32,
+  "smiles": "CC(C)[C@@H]1CC[C@@H](C)C[C@@H]1Cl"
+ }
+}

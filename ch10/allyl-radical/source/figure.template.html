@@ -109,17 +109,18 @@
             <tr><td>C1</td><td class="num">+0.63&nbsp;e</td></tr>
             <tr><td>C2</td><td class="num">&minus;0.20&nbsp;e</td></tr>
             <tr><td>C3</td><td class="num">+0.63&nbsp;e</td></tr>
-            <tr><td>Five hydrogens, total</td><td class="num">&minus;0.06&nbsp;e</td></tr>
+            <tr><td>Five hydrogens, total</td><td class="num">&minus;0.07&nbsp;e</td></tr>
+            <tr><td colspan="2" class="s">Rounded values; they add to 0.99&nbsp;e rather than exactly 1.</td></tr>
           </tbody>
         </table>
         <label class="check" for="showneg"><input type="checkbox" id="showneg" checked> <span>Show the small regions of opposite spin</span></label>
-        <p>The green region goes one step past the resonance picture. The unpaired electron nudges the paired electrons nearby, leaving a little of the opposite spin on the middle carbon and a trace on the hydrogens.</p>
+        <p>The green region goes one step past the resonance picture. The unpaired electron nudges the paired electrons nearby, leaving a little of the opposite spin on the middle carbon and a trace on the four CH<sub>2</sub> hydrogens.</p>
         <div class="legend"><span><i style="background:var(--spin-a)"></i>unpaired-electron spin</span><span><i style="background:var(--spin-b)"></i>opposite spin</span></div>
       </section>
     </div>
   </div>
 
-  <p class="caption"><b>Live figure.</b> The allyl radical, CH<sub>2</sub>=CH&ndash;CH<sub>2</sub>&middot;, shown four ways from one quantum-chemical calculation. Nothing here is drawn by hand: the atom positions, orbital shapes, and spin surface are all computed. Switching views never moves an atom.</p>
+  <p class="caption"><b>Live figure.</b> The allyl radical, CH<sub>2</sub>=CH&ndash;CH<sub>2</sub>&middot;, shown four ways from one quantum-chemical calculation. Apart from the bonds and dots of the resonance forms, nothing here is drawn by hand: the atom positions, orbital shapes, and spin surface are all computed. Switching views never moves an atom.</p>
 
   <details>
     <summary>How this was computed</summary>
@@ -182,7 +183,10 @@
     document.getElementById("mo-text").textContent = MO_TEXT[state.mo];
   }
   var sync3d = function () {};
-  function update() { syncPanel(); sync3d(); }
+  function update() {
+    syncPanel(); sync3d();
+    if (window.LFurl) LFurl({ view: state.view, mo: state.view === "mo" ? state.mo : null, form: state.view === "res" ? state.form : null });
+  }
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
     b.addEventListener("click", function () { state.view = b.getAttribute("data-view"); update(); });
   });
@@ -315,13 +319,22 @@
     return new Type(buf.buffer);
   }
   var surf = {};
+  function outward(pos, idx) {   // marching cubes wound these triangles inward; flip them so the near side is drawn and lit
+    var vol = 0;
+    for (var t = 0; t < idx.length; t += 3) {
+      var a = 3 * idx[t], b = 3 * idx[t + 1], c = 3 * idx[t + 2];
+      vol += pos[a] * (pos[b + 1] * pos[c + 2] - pos[b + 2] * pos[c + 1]) - pos[a + 1] * (pos[b] * pos[c + 2] - pos[b + 2] * pos[c]) + pos[a + 2] * (pos[b] * pos[c + 1] - pos[b + 1] * pos[c]);
+    }
+    if (vol < 0) for (var u = 0; u < idx.length; u += 3) { var x = idx[u + 1]; idx[u + 1] = idx[u + 2]; idx[u + 2] = x; }
+    return idx;
+  }
   function addSurf(name, mat) {
     var s = DATA.surfaces[name]; if (!s) return;
     var q = b64(s.p, Int16Array), pos = new Float32Array(q.length);
     for (var i = 0; i < q.length; i++) pos[i] = q[i] * 8 / 32767;
     var g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    g.setIndex(new THREE.BufferAttribute(b64(s.i, s.w === 4 ? Uint32Array : Uint16Array), 1));
+    g.setIndex(new THREE.BufferAttribute(outward(pos, b64(s.i, s.w === 4 ? Uint32Array : Uint16Array)), 1));
     g.computeVertexNormals();
     var m = new THREE.Mesh(g, mat); m.renderOrder = 2; m.visible = false; scene.add(m); surf[name] = m;
   }

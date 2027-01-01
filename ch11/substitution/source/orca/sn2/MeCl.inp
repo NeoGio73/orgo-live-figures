@@ -1,0 +1,18 @@
+# Chapter 11, MeCl: B3LYP/6-31+G* minimum in the gas phase, then a water single point
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF TightOpt Opt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 200 end
+* xyz 0 1
+  C     -0.901500     0.000000     0.000000
+  Cl     0.901500    -0.000000    -0.000000
+  H     -1.247600     0.397400     0.954400
+  H     -1.247600     0.627800    -0.821400
+  H     -1.247600    -1.025200    -0.133000
+*
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 MeCl.xyz

@@ -1,0 +1,29 @@
+# Chapter 30, Claisen rearrangement of allyl vinyl ether: IRC rerun from the first run's TS (claisen.xyz, claisen.hess), MaxIter 500, then Opt + Freq of both ends
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF IRC
+%pal nprocs 6 end
+%maxcore 2500
+%irc
+  MaxIter 500
+  Direction both
+  InitHess read
+  Hess_Filename "claisen.hess"
+end
+* xyzfile 0 1 claisen.xyz
+
+$new_job
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF Opt Freq
+%pal nprocs 6 end
+%maxcore 2500
+%geom
+  MaxIter 300
+end
+* xyzfile 0 1 claisen_irc_IRC_F.xyz
+
+$new_job
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF Opt Freq
+%pal nprocs 6 end
+%maxcore 2500
+%geom
+  MaxIter 300
+end
+* xyzfile 0 1 claisen_irc_IRC_B.xyz

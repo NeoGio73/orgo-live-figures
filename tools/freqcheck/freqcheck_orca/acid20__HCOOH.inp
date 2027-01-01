@@ -1,0 +1,11 @@
+# frequency check of acid20_data/HCOOH.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  O     -1.162400     0.179600     0.000000
+  C      0.058500    -0.389400    -0.000000
+  O      1.103900     0.209700     0.000000
+  H     -1.021000     1.146900     0.000200
+  H     -0.050600    -1.483600    -0.000100
+*

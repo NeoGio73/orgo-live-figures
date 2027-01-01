@@ -159,15 +159,15 @@
   var CLS = { m: "meta-directing deactivator", opd: "ortho- and para-directing deactivator", opa: "ortho- and para-directing activator" };
   var RATES = [["NO2", "nitrobenzene", 6e-8], ["Cl", "chlorobenzene", 0.033], ["H", "benzene", 1], ["OH", "phenol", 1000]];
 
-  // ---------- 1. Table 16.2 and the relative rates ----------
+  // ---------- 1. Table 16.1 and the relative rates ----------
   function t162Tool() {
     var box = el("div", "tool");
-    box.appendChild(el("h3", null, "Table 16.2: where does nitration go, and how fast?"));
+    box.appendChild(el("h3", null, "Table 16.1: where does nitration go, and how fast?"));
     var ins = el("div", "ins"), row = el("div", "mols"), bars = el("div"), say = el("p", "out"), note = el("p", "simpl");
     S.t162.forEach(function (r) { var b = el("button", "chip", r.label); b.setAttribute("data-k", r.key); b.addEventListener("click", function () { go(r); }); ins.appendChild(b); });
     box.appendChild(ins); box.appendChild(row); box.appendChild(bars); box.appendChild(say);
     var rate = el("div"); box.appendChild(el("h3", null, "Relative rates of nitration (benzene = 1), log scale")); box.appendChild(rate); box.appendChild(note);
-    note.textContent = "Isomer percentages from Table 16.2 and relative rates from the textbook's figure in Section 16.4 (nitration with HNO₃/H₂SO₄ at 25 °C).";
+    note.textContent = "Isomer percentages from Table 16.1 and relative rates from the textbook's figure in Section 16.4 (nitration with HNO₃/H₂SO₄ at 25 °C).";
     // rates, log scale
     var s = "", X = function (v) { return 150 + (Math.log10(v) + 8) / 11.5 * 470; };
     [-8, -6, -4, -2, 0, 2].forEach(function (e) { s += '<line x1="' + X(Math.pow(10, e)) + '" y1="8" x2="' + X(Math.pow(10, e)) + '" y2="150" style="stroke:var(--line)"/><text x="' + X(Math.pow(10, e)) + '" y="166" text-anchor="middle" style="font:500 11px var(--font-ui);fill:var(--muted)">10' + (e < 0 ? "⁻" : "") + String(Math.abs(e)).split("").map(function (c) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]; }).join("") + "</text>"; });
@@ -198,10 +198,10 @@
     return box;
   }
 
-  // ---------- 2. Table 16.3: inductive and resonance effects ----------
+  // ---------- 2. Table 16.2: inductive and resonance effects ----------
   function effectsTool() {
     var box = el("div", "tool");
-    box.appendChild(el("h3", null, "Table 16.3: inductive and resonance effects, and what they add up to"));
+    box.appendChild(el("h3", null, "Table 16.2: inductive and resonance effects, and what they add up to"));
     var ins = el("div", "ins"), card = el("div"), note = el("p", "simpl");
     var E = [
       { k: "CH3", t: "–CH₃ (alkyl)", ind: "weak donating", res: "none", react: "activating", orient: "ortho, para", why: "Alkyl groups donate electrons inductively (by hyperconjugation), the same effect that stabilizes alkenes and carbocations.", ring: { 1: "CH₃" }, arrowsIn: true },
@@ -212,7 +212,7 @@
     ];
     E.forEach(function (x) { var b = el("button", "chip", x.t); b.setAttribute("data-k", x.k); b.addEventListener("click", function () { go(x); }); ins.appendChild(b); });
     box.appendChild(ins); box.appendChild(card); box.appendChild(note);
-    note.textContent = "Entries from Table 16.3 of the textbook. Inductive effects act through σ bonds (electronegativity); resonance effects act through π bonds (overlap of a p orbital on the group with the ring's p orbitals).";
+    note.textContent = "Entries from Table 16.2 of the textbook. Inductive effects act through σ bonds (electronegativity); resonance effects act through π bonds (overlap of a p orbital on the group with the ring's p orbitals).";
     function go(x) {
       each(ins.querySelectorAll(".chip"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-k") === x.k)); });
       var good = x.react === "activating";
@@ -269,7 +269,7 @@
           var txt = { o: "ortho", m: "meta", p: "para" }[v[0]] + " " + (v[1] > 0 ? "+" : v[1] < 0 ? "−" : "") + Math.abs(v[1]) + " kJ/mol";
           return v[1] === min ? "<b>" + txt + "</b>" : txt;
         }).join(", ") + ". Lowest: <b>" + vals.filter(function (v) { return v[1] === min; }).map(function (v) { return { o: "ortho", m: "meta", p: "para" }[v[0]]; }).join("</b> and <b>") + "</b>" + (vals.filter(function (v) { return v[1] === min; }).length > 1 ? " (a tie)" : "") + ".</p>";
-        if (y.kind !== "alkyl" && y.kind !== "lp" && C.dE.o - C.dE.m <= 6) h += '<p class="out">Ortho is close to meta here, and para is the hardest. Table 16.2 also shows a real amount of ortho product but very little para: these groups are sometimes called ortho, meta directors with a preference for meta (P. R. Rablen, <i>J. Org. Chem.</i> 2025).</p>';
+        if (y.kind !== "alkyl" && y.kind !== "lp" && C.dE.o - C.dE.m <= 6) h += '<p class="out">Ortho is close to meta here, and para is the hardest. Table 16.1 also shows a real amount of ortho product but very little para: these groups are sometimes called ortho, meta directors with a preference for meta (P. R. Rablen, <i>J. Org. Chem.</i> 2025).</p>';
         comp.innerHTML = h;
         var go3 = el("button", "goto", "Show this ion in the 3D figure");
         go3.addEventListener("click", function () { showInFigure(y.k + ":" + cur.site, "p3"); });
@@ -346,7 +346,7 @@
       P.q = "Where does nitration of C₆H₅" + r.label.slice(1) + " go?";
       if (r.svg) P.figure = r.svg;
       P.options = opts; P.a = opts.indexOf(right);
-      P.why = opts.map(function (x) { return x === right ? "" : "Table 16.2: " + r.o + "% ortho, " + r.m + "% meta, " + r.p + "% para."; });
+      P.why = opts.map(function (x) { return x === right ? "" : "Table 16.1: " + r.o + "% ortho, " + r.m + "% meta, " + r.p + "% para."; });
       P.steps = r.label + " is a " + CLS[r.cls] + ": " + r.o + "% o, " + r.m + "% m, " + r.p + "% p.";
     } else if (kind === "class") {
       var r2 = pick(S.t162);

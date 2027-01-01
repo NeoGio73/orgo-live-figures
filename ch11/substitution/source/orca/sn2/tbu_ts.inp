@@ -1,0 +1,32 @@
+# Chapter 11, tbu_ts: B3LYP/6-31+G* transition state in the gas phase, then a water single point
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF TightOpt OptTS Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom
+  Calc_Hess true
+  Recalc_Hess 10
+  MaxIter 200
+end
+* xyz -1 1
+  Cl     0.004600     0.000500     2.660900
+  C      0.009000     0.001800    -0.099100
+  C      0.240300    -1.485800    -0.078300
+  C     -1.393500     0.548900    -0.072200
+  C      1.186100     0.940000    -0.075200
+  H      1.157900    -1.719100     0.467300
+  H      0.331500    -1.844600    -1.107100
+  H     -0.595000    -1.995900     0.407700
+  H     -1.416900     1.510200     0.446800
+  H     -1.739300     0.685600    -1.100300
+  H     -2.062400    -0.143900     0.444000
+  H      0.915800     1.880600     0.410700
+  H      2.018100     0.490000     0.471900
+  H      1.498600     1.142900    -1.103200
+  Cl    -0.002400     0.009700    -2.859100
+*
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile -1 1 tbu_ts.xyz

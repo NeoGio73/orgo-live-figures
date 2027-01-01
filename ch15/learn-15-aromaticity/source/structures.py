@@ -47,7 +47,7 @@ SPECIES = [
     ("chtradical", "cycloheptatrienyl radical", "[CH]1C=CC=CC=C1", 7, "radical", True,
      "7 π electrons, an odd number: reactive and difficult to prepare."),
     ("chtanion", "cycloheptatrienyl anion", "[CH-]1C=CC=CC=C1", 8, "notaromatic", True,
-     "8 π electrons (4n): not aromatic; reactive and difficult to prepare."),
+     "8 π electrons (4n): it would be antiaromatic if it were flat, so it isn't aromatic; the book calls it reactive and difficult to prepare."),
     ("pyridine", "pyridine", "N1=CC=CC=C1", 6, "aromatic", True,
      "N is in a double bond: it gives 1 π electron, and its lone pair lies in the ring plane."),
     ("pyrimidine", "pyrimidine", "N1=CN=CC=C1", 6, "aromatic", True,

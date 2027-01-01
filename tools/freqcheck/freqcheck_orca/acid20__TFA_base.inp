@@ -1,0 +1,13 @@
+# frequency check of acid20_data/TFA_base.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz -1 1
+  O     -1.454100    -1.151000     0.000800
+  C     -0.989900     0.007800     0.000800
+  O     -1.516400     1.137600     0.000400
+  C      0.588900     0.013300     0.000000
+  F      1.155500     1.250700    -0.001700
+  F      1.110100    -0.628000     1.089000
+  F      1.105800    -0.630200    -1.089300
+*

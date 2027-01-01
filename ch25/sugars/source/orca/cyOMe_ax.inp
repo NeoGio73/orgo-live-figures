@@ -1,0 +1,42 @@
+# Chapter 25, methoxycyclohexane, OCH3 axial: B3LYP/6-31G* optimization + frequencies (gas), then B3LYP/6-31+G* in gas and water (CPCM)
+# start: lowest of 150 MMFF conformers in the wanted ring form (ax)
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      2.725320     0.624960     0.073650
+  O      1.483920     0.246330     0.651750
+  C      0.731850    -0.669340    -0.153200
+  C      0.008080     0.054070    -1.296210
+  C     -1.047140     1.031980    -0.779330
+  C     -2.046910     0.339700     0.142410
+  C     -1.349430    -0.394860     1.283330
+  C     -0.283480    -1.361310     0.764680
+  H      3.344840    -0.255520    -0.121590
+  H      2.574460     1.193280    -0.847410
+  H      3.251330     1.265400     0.787030
+  H      1.407160    -1.432250    -0.560020
+  H      0.718520     0.604180    -1.921540
+  H     -0.476350    -0.688500    -1.942570
+  H     -1.578970     1.479330    -1.626740
+  H     -0.558860     1.853400    -0.241070
+  H     -2.745510     1.078410     0.551120
+  H     -2.642520    -0.374930    -0.439040
+  H     -2.090390    -0.947700     1.871920
+  H     -0.888810     0.335270     1.959910
+  H     -0.771370    -2.178150     0.218850
+  H      0.234250    -1.803750     1.624080
+*
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 cyOMe_ax.xyz
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 cyOMe_ax.xyz

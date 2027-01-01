@@ -1,0 +1,15 @@
+# Chapter 11, Cl_anion: B3LYP/6-31+G* minimum in the gas phase, then a water single point
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF 
+%pal nprocs 8 end
+%maxcore 4000
+* xyz -1 1
+  Cl     0.000000     0.000000     0.000000
+*
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyz -1 1
+  Cl     0.000000     0.000000     0.000000
+*

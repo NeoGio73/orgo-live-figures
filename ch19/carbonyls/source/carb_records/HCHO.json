@@ -1,0 +1,69 @@
+{
+"key": "HCHO",
+"smiles": "C=O",
+"charge": 0,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -114.50706762617456,
+"energy_water_hartree": -114.51436883151344,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+-0.6032,
+0.0,
+-0.0
+]
+},
+{
+"el": "O",
+"xyz": [
+0.6032,
+-0.0,
+0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.1977,
+-0.2191,
+-0.9121
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.198,
+0.2204,
+0.9116
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.2065
+],
+[
+0,
+2,
+1.1105
+],
+[
+0,
+3,
+1.1105
+]
+],
+"iao_charges": [
+0.147,
+-0.365,
+0.109,
+0.109
+],
+"name": "formaldehyde",
+"esp_min_au": -0.054084503285166896,
+"esp_max_au": 0.04978007773821602,
+"seconds": 20
+}

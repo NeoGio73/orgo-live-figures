@@ -1,0 +1,11 @@
+# frequency check of acid_data/MeOH_base.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz -1 1
+  C     -0.670100    -0.000000     0.000000
+  O      0.670100     0.000000    -0.000000
+  H     -1.162600    -0.670100    -0.782900
+  H     -1.162700    -0.342900     0.971800
+  H     -1.162600     1.013100    -0.188900
+*

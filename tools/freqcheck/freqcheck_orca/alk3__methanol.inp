@@ -1,0 +1,12 @@
+# frequency check of alk3_data/methanol.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -0.708800     0.000000    -0.000000
+  O      0.708800    -0.000000     0.000000
+  H     -1.134200     0.742300     0.693600
+  H     -1.023300     0.264000    -1.013400
+  H     -1.134100    -0.986400     0.243400
+  H      1.005300    -0.232000     0.892400
+*

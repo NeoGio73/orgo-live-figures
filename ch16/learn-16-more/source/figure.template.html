@@ -217,7 +217,7 @@ footer.ly-credit a { color: var(--accent); }
     <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
 
-  <section class="ly-view" id="view-slides" role="tabpanel" aria-label="Slides">
+  <section class="ly-view" id="view-slides" hidden role="tabpanel" aria-label="Slides">
     <div class="slide" id="slide" aria-live="polite"></div>
     <div class="bar">
       <button class="btn ghost" id="sprev">&larr; Back</button>
@@ -230,7 +230,7 @@ footer.ly-credit a { color: var(--accent); }
     <p class="bar note" style="margin:0" id="snote">Fill in the blanks, then check. Narration uses your browser's built-in voice.</p>
   </section>
 
-  <section class="ly-view" id="view-listen" role="tabpanel" aria-label="Listen">
+  <section class="ly-view" id="view-listen" hidden role="tabpanel" aria-label="Listen">
     <div class="bar">
       <button class="btn" id="lplay">&#9654; Play the conversation</button>
       <button class="btn ghost" id="lstop">Stop</button>
@@ -239,7 +239,7 @@ footer.ly-credit a { color: var(--accent); }
     <div class="transcript" id="transcript"></div>
   </section>
 
-  <section class="ly-view" id="view-map" role="tabpanel" aria-label="Mind map">
+  <section class="ly-view" id="view-map" hidden role="tabpanel" aria-label="Mind map">
     <p class="bar note" style="margin:0">Click a topic to fold or unfold it. Click a detail to jump to that part of the reading. Drag to move; use + and &minus; to zoom.</p>
     <div class="mapwrap" id="mapwrap">
       <svg id="map" aria-label="Mind map of more aromatic reactions"><g id="mapg"></g></svg>
@@ -247,7 +247,7 @@ footer.ly-credit a { color: var(--accent); }
     </div>
   </section>
 
-  <section class="ly-view" id="view-quiz" role="tabpanel" aria-label="Quiz">
+  <section class="ly-view" id="view-quiz" hidden role="tabpanel" aria-label="Quiz">
     <div class="score" id="score" aria-live="polite"></div>
     <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
     <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
@@ -306,10 +306,13 @@ footer.ly-credit a { color: var(--accent); }
   function setMode(m) {
     stopAudio();
     each(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
-    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { $("view-" + v).classList.toggle("on", v === m); });
+    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { var el = $("view-" + v); el.classList.toggle("on", v === m); el.hidden = v !== m; });
     if (m === "map") fitMap();
+    // keep the address bar in step (?tab=slides), so a refresh or a copied link opens the same tab
+    try { var u = new URL(location.href); if (m === "read") u.searchParams.delete("tab"); else u.searchParams.set("tab", m); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
   }
   each(document.querySelectorAll(".ly-modes button"), function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  try { var tab0 = new URLSearchParams(location.search).get("tab"); if (tab0 && tab0 !== "read" && $("view-" + tab0)) setTimeout(function () { setMode(tab0); }, 0); } catch (e) {}
   function goPart(id) { setMode("read"); var t = $(id); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
   // ================= numbers =================
@@ -618,7 +621,7 @@ footer.ly-credit a { color: var(--accent); }
     var ins = el("div", "ins"), row = el("div", "mols"), say = el("p", "out"), note = el("p", "simpl");
     var R = [
       ["enone", "enone_h2", "H₂, Pd (1 atm, room temperature)", "Only the C=C bond is reduced. The aromatic ring and the ketone C=O are untouched: aromatic rings are inert to hydrogenation under conditions that reduce alkenes."],
-      ["oxylene", "dmch", "H₂, Rh/C (or Pt, several hundred atm)", "A more powerful catalyst (or high pressure) does reduce the ring, giving a cyclohexane. All six H atoms add from one face, so the product is cis."],
+      ["oxylene", "dmch", "H₂, Rh/C (or Pt, several hundred atm)", "A more powerful catalyst (or high pressure) does reduce the ring, giving a cyclohexane. The H atoms add to the face held on the catalyst, so the two methyls end up cis."],
       ["tbp", "tbch", "H₂, Rh/C", "The ring of a phenol is reduced to a cyclohexanol: 4-tert-butylphenol gives cis-4-tert-butylcyclohexanol."],
       ["propiophenone", "propylbenzene", "H₂, Pd/C", "A benzylic C=O (an aryl alkyl ketone) is reduced all the way to CH₂. Friedel–Crafts acylation followed by this reduction makes a primary alkylbenzene without the rearrangement that direct alkylation with 1-chloropropane would give."],
       ["mnap", "mea", "H₂, Pd/C", "Both groups are reduced: the aryl ketone becomes an ethyl group and the nitro group becomes an amino group. So this method can't be used when a nitro group must survive."],
@@ -872,13 +875,13 @@ footer.ly-credit a { color: var(--accent); }
   function checkBlock(c) {
     var box = el("div", "check"); box.appendChild(el("div", "q", c.q));
     var fb = el("div", "fb");
-    c.options.forEach(function (o) {
+    shufIdx(c.options.length).map(function (j) { return c.options[j]; }).forEach(function (o) {
       var b = el("button", "opt", o.t);
       b.addEventListener("click", function () {
         each(box.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
         b.classList.add(o.ok ? "right" : "wrong");
         fb.className = "fb " + (o.ok ? "ok" : "no");
-        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + o.fb;
+        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + String(o.fb).replace(/^\s*(Right|Not quite|Yes|No|Correct|Exactly|Wrong)[.!]\s+/, "");   // the verdict is shown once
       });
       box.appendChild(b);
     });
@@ -964,7 +967,7 @@ footer.ly-credit a { color: var(--accent); }
 
   // ================= slides =================
   var si = 0;
-  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–]/g, "").replace(/^the/, ""); }
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–−]/g, "").replace(/^the/, ""); }
   function renderSlide() {
     var sl = L.slides[si];
     var body = sl.body.replace(/\{\{([^}]+)\}\}/g, function (m, a) { return '<input class="blank" aria-label="blank" data-ans="' + a.replace(/"/g, "&quot;") + '">'; });
@@ -1069,18 +1072,25 @@ footer.ly-credit a { color: var(--accent); }
 
   // ================= quiz =================
   var answered = {};
+  function shufIdx(n) {   // option order is shuffled at every load, so the right answer is not always first
+    var a = [], i, r, t;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { r = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[r]; a[r] = t; }
+    return a;
+  }
   function renderQuiz() {
     var host = $("quiz"); host.innerHTML = ""; answered = {};
     L.quiz.forEach(function (q, i) {
       var c = el("div", "qcard"); c.appendChild(el("div", "qq", '<span class="n">' + (i + 1) + ".</span>" + q.q));
       var fb = el("div", "fb");
-      q.options.forEach(function (o, j) {
-        var b = el("button", "opt", o);
+      var btn = {};
+      shufIdx(q.options.length).forEach(function (j) {
+        var o = q.options[j], b = el("button", "opt", o); btn[j] = b;
         b.addEventListener("click", function () {
           if (answered[i] != null) return;
           answered[i] = j === q.a;
           b.classList.add(j === q.a ? "right" : "wrong");
-          if (j !== q.a) c.querySelectorAll(".opt")[q.a].classList.add("right");
+          if (j !== q.a) btn[q.a].classList.add("right");
           var part = L.parts.filter(function (p) { return p.id === q.part; })[0], pi = L.parts.indexOf(part) + 1;
           fb.className = "fb " + (j === q.a ? "ok" : "no");
           fb.innerHTML = "<b>" + (j === q.a ? "Correct. " : "Not this time. ") + "</b>" + q.why + " ";

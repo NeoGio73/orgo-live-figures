@@ -1,0 +1,11 @@
+# frequency check of pol2_data/methoxide.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz -1 1
+  C     -0.654000    -0.000000     0.000000
+  O      0.654000     0.000000     0.000000
+  H     -1.195700    -0.690100    -0.764800
+  H     -1.195700    -0.317300     0.980000
+  H     -1.195600     1.007400    -0.215200
+*

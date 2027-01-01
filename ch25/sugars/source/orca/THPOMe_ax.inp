@@ -1,0 +1,40 @@
+# Chapter 25, 2-methoxytetrahydropyran, OCH3 axial: B3LYP/6-31G* optimization + frequencies (gas), then B3LYP/6-31+G* in gas and water (CPCM)
+# start: lowest of 150 MMFF conformers in the wanted ring form (ax)
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      2.692840    -0.287600     0.343470
+  O      1.470810     0.425220     0.480240
+  C      0.675790     0.347200    -0.702890
+  C     -0.477210     1.347880    -0.601600
+  C     -1.499980     0.916300     0.445290
+  C     -1.921510    -0.527440     0.205870
+  C     -0.700850    -1.428190     0.084680
+  O      0.180390    -0.971100    -0.940710
+  H      3.290700     0.126150    -0.474360
+  H      3.257310    -0.179030     1.273600
+  H      2.507720    -1.352540     0.174890
+  H      1.293960     0.629460    -1.563710
+  H     -0.099220     2.345120    -0.350460
+  H     -0.982680     1.410490    -1.573140
+  H     -2.374590     1.575140     0.410550
+  H     -1.065860     1.010800     1.448020
+  H     -2.572670    -0.873840     1.015160
+  H     -2.497320    -0.574850    -0.726610
+  H     -1.016820    -2.442170    -0.181120
+  H     -0.160820    -1.497000     1.035990
+*
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 THPOMe_ax.xyz
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 THPOMe_ax.xyz

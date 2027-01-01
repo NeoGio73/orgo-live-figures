@@ -57,6 +57,7 @@ OOP_BOOK = {"arom_mono": "Textbook (Section 15.7): a monosubstituted benzene sho
             "arom_ortho": "Textbook (Section 15.7): an ortho-disubstituted benzene shows a strong band at 735–770 cm⁻¹.",
             "arom_meta": "Textbook (Section 15.7): a meta-disubstituted benzene shows strong bands at 690–710 and 810–850 cm⁻¹.",
             "arom_para": "Textbook (Section 15.7): a para-disubstituted benzene shows a strong band at 810–840 cm⁻¹."}
+OOP_RANGE = {"arom_mono": [(690, 710), (730, 770)], "arom_ortho": [(735, 770)], "arom_meta": [(690, 710), (810, 850)], "arom_para": [(810, 840)]}
 CO_BOOK = {"aldehyde": "a saturated aldehyde's C=O at 1730 cm⁻¹",
            "aldehyde_conj": "a conjugated aldehyde's C=O at 1705 cm⁻¹ (25 cm⁻¹ lower than a saturated aldehyde)",
            "ketone": "a saturated or six-membered-ring ketone's C=O at 1715 cm⁻¹",
@@ -64,6 +65,11 @@ CO_BOOK = {"aldehyde": "a saturated aldehyde's C=O at 1730 cm⁻¹",
            "ketone4": "a four-membered-ring ketone's C=O at 1780 cm⁻¹ (more strain, higher still)",
            "ester": "a saturated ester's C=O at 1735 cm⁻¹",
            "acid": "a carboxylic acid's C=O at 1710 cm⁻¹"}
+# the book's range for each label, to keep a note off a vibration that lies far outside it
+BOOK_RANGE = {"O–H stretch": (3400, 3650), "N–H stretch": (3300, 3500), "C–H stretch": (2850, 2960), "=C–H stretch": (3020, 3100),
+              "aromatic C–H stretch": (3000, 3100), "≡C–H stretch": (3300, 3300), "aldehyde C–H stretch": (2750, 2850), "C=C stretch": (1640, 1680),
+              "C≡C stretch": (2100, 2260), "C≡N stretch": (2210, 2260), "C–O stretch": (1000, 1300), "C–N stretch": (1030, 1230),
+              "ring C–C stretch": (1450, 1600), "=C–H bend, out of plane": (700, 1000), "aromatic C–H bend, out of plane": (650, 1000)}
 BOOK = {  # label -> what Table 12.1 / Section 12.8 says, for a real (usually liquid) sample
     "O–H stretch": "Textbook: alcohol O–H at 3400–3650 cm⁻¹, strong and broad. In a liquid, hydrogen bonding broadens it and moves it lower; this computed single molecule has no hydrogen bonds, so its band is sharp.",
     "N–H stretch": "Textbook: amine N–H at 3300–3500 cm⁻¹, sharper and weaker than O–H.",
@@ -73,7 +79,7 @@ BOOK = {  # label -> what Table 12.1 / Section 12.8 says, for a real (usually li
     "=C–H stretch": "Textbook: vinylic =C–H at 3020–3100 cm⁻¹, just above the alkane C–H bands.",
     "aromatic C–H stretch": "Textbook: aromatic C–H near 3030 cm⁻¹, weak.",
     "≡C–H stretch": "Textbook: terminal alkyne ≡C–H at 3300 cm⁻¹, strong and sharp.",
-    "aldehyde C–H stretch": "Textbook: aldehyde C–H bands at 2750 and 2850 cm⁻¹, weak; the 2750 band helps tell an aldehyde from a ketone. (In a real spectrum this C–H band splits in two; a single-molecule calculation like this one shows one band.)",
+    "aldehyde C–H stretch": "Textbook: aldehyde C–H bands at 2750 and 2850 cm⁻¹, weak; the 2750 band helps tell an aldehyde from a ketone. (The pair comes from this stretch mixing with the first overtone of the aldehyde C–H bend, a Fermi resonance; a harmonic calculation like this one has no overtones, so it shows one band.)",
     "C=C stretch": "Textbook: alkene C=C at 1640–1680 cm⁻¹, medium.",
     "C≡C stretch": "Textbook: alkyne C≡C at 2100–2260 cm⁻¹, stronger for a terminal alkyne.",
     "C≡N stretch": "Textbook: nitrile C≡N at 2210–2260 cm⁻¹, medium.",
@@ -83,6 +89,26 @@ BOOK = {  # label -> what Table 12.1 / Section 12.8 says, for a real (usually li
     "=C–H bend, out of plane": "Textbook: alkene =C–H out-of-plane bends at 700–1000 cm⁻¹; a monosubstituted alkene such as 1-hexene shows strong bands at 910 and 990 cm⁻¹.",
     "aromatic C–H bend, out of plane": "Textbook: aromatic C–H out-of-plane bends at 650–1000 cm⁻¹ show how the ring is substituted.",
 }
+
+
+def kekule(bonds):
+    """for drawing only: aromatic (1.5) ring bonds as alternating double and single bonds around each ring"""
+    arom = [b for b in bonds if b[2] == 1.5]
+    if not arom: return bonds
+    nb = {}
+    for i, j, _ in arom: nb.setdefault(i, []).append(j); nb.setdefault(j, []).append(i)
+    order, seen = {}, set()
+    for start in nb:
+        if start in seen: continue
+        prev, cur, k = None, start, 0
+        while True:
+            seen.add(cur)
+            nxt = [q for q in nb[cur] if q != prev and frozenset((cur, q)) not in order]
+            if not nxt: break
+            q = nxt[0]; order[frozenset((cur, q))] = 2 if k % 2 == 0 else 1; k += 1
+            prev, cur = cur, q
+            if cur == start: break
+    return [[i, j, order.get(frozenset((i, j)), o) if o == 1.5 else o] for i, j, o in bonds]
 
 
 def orient(X, modes):
@@ -176,6 +202,9 @@ def main():
         if not os.path.exists(p):
             print("missing", key); continue
         r = json.load(open(p))
+        keep = [k for k, f in enumerate(r["freq"]) if f > 1]   # drop the zero entry left by an imaginary mode (p-xylene: a 9i methyl twist)
+        for fld in ("freq", "intensity", "modes", "freq_unscaled", "reduced_mass"):
+            if fld in r: r[fld] = [r[fld][k] for k in keep]
         el = [a["el"] for a in r["atoms"]]
         X0 = np.array([a["xyz"] for a in r["atoms"]])
         X, modes = orient(X0, r["modes"])
@@ -184,10 +213,29 @@ def main():
         group, kind = INFO[key]
         notes = {}
         for k, lab in enumerate(labels):
-            if lab == "C=O stretch":
-                notes[k] = "Textbook: " + CO_BOOK[kind] + ", strong and sharp. Computed C=O bands for single molecules come out about 20–40 cm⁻¹ above values measured on liquids."
+            f = freq[k]; base = lab.split(",")[0] if lab not in BOOK_RANGE else lab
+            rng = BOOK_RANGE.get(lab, BOOK_RANGE.get(base))
+            if lab == "C=O stretch" and kind == "acid":
+                notes[k] = ("Textbook: " + CO_BOOK[kind] + ", strong and sharp. The book's value is for the acid as it is in a liquid, hydrogen-bonded in pairs; "
+                            "a single acid molecule like this one absorbs much higher, near 1790 cm⁻¹ when measured in the gas phase, so the gap here is larger than for the other carbonyls.")
+            elif lab == "O–H stretch" and kind == "acid":
+                notes[k] = ("Textbook: carboxylic acid O–H at 2500–3100 cm⁻¹, strong and very broad, because acids hydrogen-bond in pairs. "
+                            "This computed single molecule has no partner, so its O–H is sharp and much higher.")
+            elif lab == "C–O stretch" and kind == "acid":
+                pass
+            elif lab == "C–H stretch" and kind.startswith("amine") and f < 2840:
+                notes[k] = ("Textbook: alkane C–H at 2850–2960 cm⁻¹. This one is lower: a C–H bond lined up opposite the nitrogen's lone pair is weakened and absorbs below "
+                            "the usual range (a Bohlmann band), often strongly, as here.")
+            elif rng and lab != "C=O stretch" and not lab.startswith("aromatic C–H bend") and not (rng[0] - 120 <= f <= rng[1] + 120):
+                notes[k] = (f"This vibration lies outside the textbook range for its type ({rng[0]}–{rng[1]} cm⁻¹). "
+                            "At low wavenumbers, vibrations mix, and the computed name is only rough." if f < 1500 else
+                            f"Textbook: {rng[0]}–{rng[1]} cm⁻¹ for this type; this computed band lies outside that range.")
+            elif lab == "C=O stretch":
+                notes[k] = "Textbook: " + CO_BOOK[kind] + ", strong and sharp. Computed C=O bands for single molecules come out about 25–45 cm⁻¹ above values measured on liquids."
             elif lab.startswith("aromatic C–H bend, out of plane") and kind in OOP_BOOK:
-                notes[k] = OOP_BOOK[kind]
+                rr_ = OOP_RANGE[kind]
+                notes[k] = OOP_BOOK[kind] + ("" if any(lo - 5 <= f <= hi + 5 for lo, hi in rr_) else
+                                             " This computed band falls " + ("below that range" if f < min(lo for lo, _ in rr_) else "above that range" if f > max(hi for _, hi in rr_) else "between the two ranges") + ", probably because one scale factor fits stretches better than these bends.")
             elif lab in BOOK:
                 notes[k] = BOOK[lab]
             elif lab.split(",")[0] in BOOK:
@@ -197,7 +245,7 @@ def main():
         focus = max(cand, key=lambda k: r["intensity"][k]) if cand else int(np.argmax(r["intensity"]))
         m = {"key": key, "name": r["name"], "group": group, "kind": kind,
              "atoms": [{"el": e, "xyz": x.round(3).tolist()} for e, x in zip(el, X)],
-             "bonds": r["bonds"], "freq": freq, "intensity": r["intensity"], "labels": labels,
+             "bonds": kekule(r["bonds"]), "freq": freq, "intensity": r["intensity"], "labels": labels,
              "modes": [np.round(md, 3).tolist() for md in modes], "focus": focus,
              "modeNotes": {str(k): v for k, v in notes.items()}}
         mols.append(m)

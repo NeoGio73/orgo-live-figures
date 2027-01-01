@@ -72,9 +72,9 @@
   <p class="caption" id="caption"></p>
   <details class="how">
     <summary>How this was computed</summary>
-    <p>H<sup>+</sup> stands in for the electrophile E<sup>+</sup> (the same model as the computed proton-exchange selectivities of P. R. Rablen, <i>J. Org. Chem.</i> <b>2025</b>, <i>90</i>, 6090): each arenium ion is the substituted benzene with H<sup>+</sup> added to one ring carbon, which becomes sp<sup>3</sup> (CH<sub>2</sub>). Starting structures came from RDKit; for –OH, –CHO and –COOH both rotamers about the ring bond were started and the lower-energy one kept. Every structure was optimized at B3LYP/6-31G* in PySCF (with density fitting; geomeTRIC optimizer). Each energy was then recomputed in water, treated as a continuous medium (IEF-PCM, &epsilon; = 78.4) at the same geometry, because a reaction mixture surrounds the ion with polar molecules. The energy given for each ion is how much easier (negative) or harder (positive) it is for H<sup>+</sup> to add at that site than at a carbon of benzene:</p>
+    <p>H<sup>+</sup> stands in for the electrophile E<sup>+</sup> (the same kind of model, protonated intermediates, that P. R. Rablen used at a much higher level of theory in <i>J. Org. Chem.</i> <b>2025</b>, <i>90</i>, 6090; only the model is shared): each arenium ion is the substituted benzene with H<sup>+</sup> added to one ring carbon, which becomes sp<sup>3</sup> (CH<sub>2</sub>). Starting structures came from RDKit; for –OH, –CHO and –COOH both rotamers about the ring bond were started and the lower-energy one kept. Every structure was optimized at B3LYP/6-31G* in PySCF (with density fitting; geomeTRIC optimizer). Each energy was then recomputed in water, treated as a continuous medium (IEF-PCM, &epsilon; = 78.4) at the same geometry, because a reaction mixture surrounds the ion with polar molecules. The energy given for each ion is how much easier (negative) or harder (positive) it is for H<sup>+</sup> to add at that site than at a carbon of benzene:</p>
     <p style="text-align:center">&Delta;E = [E(ion) &minus; E(C<sub>6</sub>H<sub>5</sub>Y)] &minus; [E(C<sub>6</sub>H<sub>7</sub><sup>+</sup>) &minus; E(C<sub>6</sub>H<sub>6</sub>)]</p>
-    <p>These are electronic energies, with no zero-point or thermal corrections; the table also gives the gas-phase values, which for the meta directors can put meta in the wrong place: the surrounding solvent matters. They measure how stable each arenium ion is, which the Hammond postulate links to how fast that site is attacked; they are not reaction rates, and a real electrophile such as NO<sub>2</sub><sup>+</sup> or Br<sup>+</sup> is larger than H<sup>+</sup>, so crowding at the ortho position is missing here.</p>
+    <p>These are electronic energies, with no zero-point or thermal corrections; the table also gives the gas-phase values, which for –CHO and –CN put ortho below meta, so with this simple solvent model the solvent appears to matter for the meta directors. They measure how stable each arenium ion is, which the Hammond postulate links to how fast that site is attacked; they are not reaction rates, and a real electrophile such as NO<sub>2</sub><sup>+</sup> or Br<sup>+</sup> is larger than H<sup>+</sup>, so crowding at the ortho position is missing here.</p>
     <p>The surface is the 0.002&nbsp;e/bohr<sup>3</sup> electron-density contour, colored by the electrostatic potential energy of a +1 test charge. An arenium ion is positive everywhere, so its colors show each region relative to the median of its view (blue: more positive). The partial charges in the table are intrinsic atomic orbital (IAO) charges; the substituent's charge includes its hydrogens.</p>
   </details>
   <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
@@ -122,9 +122,9 @@
     applyView(d.view); update();
   });
 
-  function kj(x) { var k = Math.round(x); return (k < 0 ? "−" : k > 0 ? "+" : "") + Math.abs(k) + " kJ/mol"; }
+  function kj(x) { var k = Math.round(x); if (k === 0 && Math.abs(x) >= 0.05) return (x < 0 ? "−" : "+") + Math.abs(x).toFixed(1) + " kJ/mol"; return (k < 0 ? "−" : k > 0 ? "+" : "") + Math.abs(k) + " kJ/mol"; }
   function au(x) { return kj(x * KJ); }
-  function sg(x) { return (x < 0 ? "−" : "+") + Math.abs(x).toFixed(2); }
+  function sg(x) { var t = Math.abs(x).toFixed(2); return (t === "0.00" ? "" : x < 0 ? "−" : "+") + t + " e"; }
 
   function drawBars(v) {
     var g = D.groups[v.y], svg = $("bars"), vals = SITES.map(function (s) { return g.dE[s[0]]; });
@@ -201,7 +201,7 @@
   }
 
   var sync3d = function () {};
-  function update() { syncPanel(); sync3d(); }
+  function update() { syncPanel(); sync3d(); var v = viewOf(state.view); if (window.LFurl) LFurl({ view: state.view + (v && v.y ? ":" + state.site : "") }); }
   syncPanel();
 
   var st = LiveFigure.stage({ stage: $("stage"), canvas: $("gl"), home: [0, -14, 20], target: [0, 0, 0], fov: 32, fovNarrow: 44 });

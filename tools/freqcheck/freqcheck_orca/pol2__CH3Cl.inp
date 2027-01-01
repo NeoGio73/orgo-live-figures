@@ -1,0 +1,11 @@
+# frequency check of pol2_data/CH3Cl.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -0.901500     0.000000     0.000000
+  Cl     0.901500    -0.000000    -0.000000
+  H     -1.247600    -0.331600    -0.979200
+  H     -1.247600    -0.682200     0.776800
+  H     -1.247600     1.013800     0.202400
+*

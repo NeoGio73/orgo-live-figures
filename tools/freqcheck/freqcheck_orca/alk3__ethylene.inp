@@ -1,0 +1,12 @@
+# frequency check of alk3_data/ethylene.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C      0.665700     0.000000     0.000000
+  C     -0.665700    -0.000000    -0.000000
+  H      1.239600     0.592500    -0.708600
+  H      1.239600    -0.592500     0.708600
+  H     -1.239600     0.592500    -0.708600
+  H     -1.239600    -0.592500     0.708600
+*

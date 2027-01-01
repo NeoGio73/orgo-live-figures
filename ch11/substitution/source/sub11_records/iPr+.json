@@ -1,0 +1,159 @@
+{
+"key": "iPr+",
+"smiles": "C[CH+]C",
+"charge": 1,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density",
+"energy_hartree": -118.21040378282218,
+"energy_water_hartree": -118.31185986439458,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+-1.2806,
+0.2195,
+0.0
+]
+},
+{
+"el": "C",
+"xyz": [
+0.0,
+-0.439,
+0.0
+]
+},
+{
+"el": "C",
+"xyz": [
+1.2806,
+0.2195,
+-0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.614,
+0.0631,
+-1.0547
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.2441,
+1.2922,
+0.1944
+]
+},
+{
+"el": "H",
+"xyz": [
+-2.0289,
+-0.3228,
+0.59
+]
+},
+{
+"el": "H",
+"xyz": [
+0.0001,
+-1.531,
+0.0012
+]
+},
+{
+"el": "H",
+"xyz": [
+1.6113,
+0.0656,
+1.056
+]
+},
+{
+"el": "H",
+"xyz": [
+1.2443,
+1.2918,
+-0.1968
+]
+},
+{
+"el": "H",
+"xyz": [
+2.0302,
+-0.324,
+-0.5872
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.44
+],
+[
+0,
+3,
+1.1172
+],
+[
+0,
+4,
+1.0908
+],
+[
+0,
+5,
+1.0964
+],
+[
+1,
+2,
+1.44
+],
+[
+1,
+6,
+1.092
+],
+[
+2,
+7,
+1.1172
+],
+[
+2,
+8,
+1.0908
+],
+[
+2,
+9,
+1.0964
+]
+],
+"iao_charges": [
+-0.415,
+0.267,
+-0.415,
+0.255,
+0.194,
+0.218,
+0.229,
+0.255,
+0.194,
+0.217
+],
+"name": "isopropyl cation (secondary)",
+"esp_min_au": 0.1817935555562773,
+"esp_max_au": 0.2727612929533034,
+"seconds": 15,
+"saddle_fix": {
+"date": "2026-12-30",
+"why": "ORCA frequency check found imaginary frequencies [-136.13, -49.61] cm-1",
+"dE_opt_level_kJ": -0.982,
+"old_energy_hartree": -118.21033996596093
+}
+}

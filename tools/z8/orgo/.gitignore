@@ -1,0 +1,12 @@
+*.gbw
+*.tmp
+*.tmp.*
+*.densities
+*.densitiesinfo
+*.bibtex
+*.property.txt
+*.engrad
+*.opt
+results/runner.pid
+results/running.json
+results/orgo-z8-results.zip

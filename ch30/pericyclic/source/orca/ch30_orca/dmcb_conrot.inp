@@ -1,0 +1,44 @@
+# Chapter 30, conrotatory ring-opening transition-state guess, cis-3,4-dimethylcyclobutene: B3LYP-D3(BJ)/6-31G* OptTS + Freq, def2-TZVP single point, then IRC (start: constrained GFN2-xTB guess)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF OptTS Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom
+  Calc_Hess true
+  Recalc_Hess 5
+  MaxIter 200
+end
+* xyz 0 1
+  C      1.332139     0.894233     0.706223
+  C      1.359987    -0.239142    -0.284042
+  C      0.924191    -1.526471    -0.087969
+  C     -0.422924    -1.381631     0.278680
+  C     -0.791480    -0.189707    -0.282606
+  C     -1.935552     0.646529     0.213179
+  H      2.346020     1.036600     1.090922
+  H      1.034998     1.831656     0.236665
+  H      0.670496     0.694497     1.544266
+  H      2.200302    -0.092702    -0.975805
+  H      1.436904    -2.414414    -0.419770
+  H     -1.011388    -1.955747     0.974240
+  H     -0.478197     0.078245    -1.277644
+  H     -1.592708     1.665497     0.398521
+  H     -2.731619     0.703919    -0.529733
+  H     -2.341170     0.248641     1.140178
+*
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 dmcb_conrot.xyz
+
+$new_job
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF IRC
+%pal nprocs 8 end
+%maxcore 4000
+%irc
+  MaxIter 80
+  InitHess read
+  Hess_Filename "dmcb_conrot.hess"
+end
+* xyzfile 0 1 dmcb_conrot.xyz

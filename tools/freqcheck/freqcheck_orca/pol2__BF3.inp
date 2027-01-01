@@ -1,0 +1,10 @@
+# frequency check of pol2_data/BF3.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  F      0.662100    -1.139700     0.000200
+  B     -0.000100    -0.000000    -0.000500
+  F     -1.318200    -0.003300     0.000200
+  F      0.656300     1.143000     0.000200
+*

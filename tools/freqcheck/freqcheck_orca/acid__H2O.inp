@@ -1,0 +1,9 @@
+# frequency check of acid_data/H2O.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  O      0.000000     0.000000     0.000000
+  H     -0.774300    -0.582500     0.000000
+  H      0.768700    -0.590000     0.000000
+*

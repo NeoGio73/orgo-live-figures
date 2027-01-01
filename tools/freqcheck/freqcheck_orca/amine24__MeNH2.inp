@@ -1,0 +1,13 @@
+# frequency check of amine24_data/MeNH2.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -0.732500     0.000000    -0.000000
+  N      0.732500    -0.000000     0.000000
+  H     -1.091100    -0.248500     1.005000
+  H     -1.091100    -0.785100    -0.674800
+  H     -1.212300     0.947700    -0.302800
+  H      1.076000     0.237100    -0.929000
+  H      1.076000     0.731800     0.619400
+*

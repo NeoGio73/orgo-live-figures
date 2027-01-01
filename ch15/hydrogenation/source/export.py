@@ -6,7 +6,8 @@ Delta H(hydrogenation) = H(product) - H(compound) - n H(H2), each H the
 B3LYP/def2-TZVP energy plus the 6-31G* thermal correction to H at 298.15 K.
 "Expected" values for the dienes and benzene are built from the computed
 monoene values, just as the textbook builds them from measured ones.
-Run: EN_IN=/path/to/energy_data python3 export.py
+The records are kept in source/energy_data (the default EN_IN).
+Run: python3 export.py
 """
 import json, os, math
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,9 +44,9 @@ views = [
          {"label": "cyclohexene", "sub": "1 C=C", "rxn": "+ H₂ → cyclohexane", "book": -118, "calc": c1, "expect": None},
          {"label": "1,3-cyclohexadiene", "sub": "2 C=C", "rxn": "+ 2 H₂ → cyclohexane", "book": -230, "calc": c2, "expect": 2 * c1},
          {"label": "benzene", "sub": "as 3 C=C", "rxn": "+ 3 H₂ → cyclohexane", "book": -206, "calc": c3, "expect": 3 * c1}],
-     "text": (f"Computed: hydrogenating cyclohexene releases {f0(-c1)} kJ/mol (textbook 118 kJ/mol). Three isolated C=C bonds would then release 3 × ({f0(c1)} kJ/mol) = {f0(3 * c1)} kJ/mol, "
-              f"but benzene releases only {f0(-c3)} kJ/mol: benzene is <b>{f0(c3 - 3 * c1)} kJ/mol more stable</b> than a cyclohexatriene would be (textbook: about 148 kJ/mol). "
-              f"1,3-Cyclohexadiene, with ordinary conjugation, is only {f0(c2 - 2 * c1)} kJ/mol more stable than two isolated C=C (textbook: 6 kJ/mol). The red dashed lines are the expected values; the red bars show the difference.")},
+     "text": (f"Computed: hydrogenating cyclohexene releases {f0(-c1)} kJ/mol (textbook 118 kJ/mol). Three isolated C=C bonds would then release 3 × {-c1:.1f} kJ/mol = {-3 * c1:.1f} kJ/mol, "
+              f"but benzene releases only {-c3:.1f} kJ/mol: benzene is <b>{f0(c3 - 3 * c1)} kJ/mol more stable</b> than a cyclohexatriene would be (textbook: about 148 kJ/mol). "
+              f"1,3-Cyclohexadiene, with ordinary conjugation, is only {f0(c2 - 2 * c1)} kJ/mol more stable than two isolated C=C (from the textbook's values, 2 × 118 kJ/mol − 230 kJ/mol = 6 kJ/mol). The red dashed lines are the expected values; the red bars show the difference.")},
     {"id": "14.1", "tab": "Table 14.1", "sub": "conjugated dienes",
      "title": "Dienes: conjugated vs not (Table 14.1 and Problem 14-1)",
      "rows": [
@@ -56,12 +57,12 @@ views = [
          {"label": "allene", "sub": "cumulated", "rxn": "+ 2 H₂ → propane", "book": -298, "calc": al, "expect": 2 * b1}],
      "text": (f"Computed: 1,4-pentadiene, whose double bonds are not conjugated, releases {f0(-pd)} kJ/mol, close to twice 1-butene's {f0(-b1)} kJ/mol ({f0(-2 * b1)} kJ/mol). "
               f"Conjugated 1,3-butadiene releases {f0(-bd)} kJ/mol, {f0(bd - 2 * b1)} kJ/mol less than two isolated monosubstituted C=C (textbook: 236 against 252 kJ/mol, 16 kJ/mol). "
-              + (f"Isoprene: {f0(-ip)} kJ/mol against an expected {f0(-(b1 + ib))} kJ/mol. " if ip is not None and ib is not None else "")
+              + (f"Isoprene: {f0(-ip)} kJ/mol against an expected {f0(-(b1 + ib))} kJ/mol (computed 1-butene plus 2-methylpropene). " if ip is not None and ib is not None else "")
               + (f"Allene, with cumulated double bonds, releases {f0(-al)} kJ/mol, more than two isolated C=C: it is less stable (Problem 14-1)." if al is not None else ""))},
 ]
-HOW = ("Each compound and each hydrogenation product was optimized at B3LYP/6-31G* in PySCF (geomeTRIC optimizer; for flexible molecules the lowest of up to three RDKit/MMFF starting conformers), "
+HOW = ("Each compound and each hydrogenation product was optimized at B3LYP/6-31G* in PySCF (geomeTRIC optimizer; for flexible molecules the lower of two RDKit/MMFF starting conformers), "
        "its harmonic frequencies computed to give the enthalpy at 298.15 K and 1 atm (unscaled), and its energy recomputed at B3LYP/def2-TZVP. The heat of hydrogenation is the product's enthalpy minus the compound's and the hydrogen's. "
-       "Each molecule is a single molecule in the gas phase, and the method has errors of its own of several kJ/mol in each reaction, so expect the computed values to differ from the measured ones by about that much; the differences between compounds, which are what the textbook's argument rests on, are more reliable than the absolute values.")
+       "Each molecule is a single molecule in the gas phase, and the method has errors of its own: here every computed value releases less heat than measured, by 9 to 49 kJ/mol; the differences between compounds, which are what the textbook's argument rests on, are more reliable than the absolute values.")
 for v in views:
     v["rows"] = [r for r in v["rows"] if r["calc"] is not None]
 json.dump({"views": views, "how": HOW}, open(os.path.join(HERE, "hyd_data.json"), "w"), ensure_ascii=False)

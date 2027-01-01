@@ -91,7 +91,8 @@
             s += '<ellipse cx="' + cx + '" cy="' + (y + rr * 0.55) + '" rx="' + (rr * 0.42) + '" ry="' + (rr * 0.55) + '" style="fill:' + dn + ';opacity:.85"/>';
           }
           s += '<circle cx="' + cx + '" cy="' + y + '" r="3" style="fill:var(--ink)"/>';
-          if (j && m.c[j] * m.c[j - 1] < 0) s += '<line x1="' + (cx - dx / 2) + '" x2="' + (cx - dx / 2) + '" y1="' + (y - rowH / 2 + 3) + '" y2="' + (y + rowH / 2 - 3) + '" style="stroke:var(--muted);stroke-dasharray:3 3"/>';
+          if (Math.abs(m.c[j]) < 1e-3) s += '<line x1="' + cx + '" x2="' + cx + '" y1="' + (y - rowH / 2 + 3) + '" y2="' + (y + rowH / 2 - 3) + '" style="stroke:var(--muted);stroke-dasharray:3 3"/>';   // a node through an atom
+          else if (j && Math.abs(m.c[j - 1]) >= 1e-3 && m.c[j] * m.c[j - 1] < 0) s += '<line x1="' + (cx - dx / 2) + '" x2="' + (cx - dx / 2) + '" y1="' + (y - rowH / 2 + 3) + '" y2="' + (y + rowH / 2 - 3) + '" style="stroke:var(--muted);stroke-dasharray:3 3"/>';
         }
       });
       pic.innerHTML = '<svg class="ir" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Hückel π molecular orbitals">' + s + "</svg>";
@@ -195,7 +196,7 @@
     ins.appendChild(el("span", "lab", "Temperature:")); ins.appendChild(tS); ins.appendChild(tO);
     ins2.appendChild(el("span", "lab", "Time after mixing:")); ins2.appendChild(tm); ins2.appendChild(tmO);
     var pre = el("div", "ins");
-    [["0 °C, 10 s", 0, 1], ["40 °C, 1 day", 40, 4.94], ["0 °C, then warm: 40 °C for 2 h", 40, 3.86]].forEach(function (p) { var b = el("button", "chip", p[0]); b.addEventListener("click", function () { tS.value = p[1]; tm.value = p[2]; go(); }); pre.appendChild(b); });
+    [["0 °C, 10 s", 0, 1], ["40 °C, 1 day", 40, 4.94], ["40 °C for 2 h", 40, 3.86]].forEach(function (p) { var b = el("button", "chip", p[0]); b.addEventListener("click", function () { tS.value = p[1]; tm.value = p[2]; go(); }); pre.appendChild(b); });
     box.appendChild(ins); box.appendChild(ins2); box.appendChild(pre);
     var pic = el("div"), out = el("div"), calc = el("div"), note = el("p", "simpl");
     box.appendChild(pic); box.appendChild(out); box.appendChild(calc); box.appendChild(note);
@@ -221,10 +222,10 @@
       out.innerHTML = '<div class="ratio"><span style="width:' + b + '%;background:#d64089">' + (b > 8 ? "1,2: " + b + " %" : "") + '</span><span style="width:' + c + '%;background:#1a8c99">' + (c > 8 ? "1,4: " + c + " %" : "") + "</span></div>" +
         '<p class="out">' + (Math.abs(m.fB - m.fB0) < 0.02 ? "<b>Kinetic control.</b> The products have not had time to interconvert, so the ratio reflects how fast each forms." : Math.abs(m.fB - m.fBeq) < 0.02 ? "<b>Thermodynamic control.</b> The products have equilibrated, so the ratio reflects how stable each is." : "<b>In between.</b> The 1,2 adduct is slowly converting to the more stable 1,4 adduct.") +
         " At " + Tc + " °C the mixture takes about " + fmtTime(m.tau) + " to move most of the way to equilibrium.</p>";
-      calc.innerHTML = '<p class="out"><b>From the textbook\'s ratios.</b> The 15 : 85 equilibrium at 40 °C (313 K) gives K = 85/15 = 5.67 and the free-energy difference between the products:</p>' +
-        wrapDim(dimHTML([{ top: ["−8.314", ["J"]], bot: ["1", ["mol", "K"]] }, { top: ["313", ["K"]] }, { top: ["ln 5.67", []] }, { top: ["1", ["kJ"]], bot: ["1000", ["J"]] }], DG0.toFixed(2).replace("-", "−") + " kJ/mol")) +
-        '<p class="out">The 71 : 29 kinetic ratio at 0 °C (273 K) gives the difference between the two barriers:</p>' +
-        wrapDim(dimHTML([{ top: ["8.314", ["J"]], bot: ["1", ["mol", "K"]] }, { top: ["273", ["K"]] }, { top: ["ln (71/29)", []] }, { top: ["1", ["kJ"]], bot: ["1000", ["J"]] }], DDGTS.toFixed(2) + " kJ/mol"));
+      calc.innerHTML = '<p class="out"><b>From the textbook\'s ratios.</b> The 15 : 85 equilibrium at 40 °C (313.15 K) gives K = 85/15 = 5.67 and the free-energy difference between the products:</p>' +
+        wrapDim(dimHTML([{ top: ["−8.314", ["J"]], bot: ["1", ["mol", "K"]] }, { top: ["313.15", ["K"]] }, { top: ["ln 5.67", []] }, { top: ["1", ["kJ"]], bot: ["1000", ["J"]] }], DG0.toFixed(2).replace("-", "−") + " kJ/mol")) +
+        '<p class="out">The 71 : 29 kinetic ratio at 0 °C (273.15 K) gives the difference between the two barriers:</p>' +
+        wrapDim(dimHTML([{ top: ["8.314", ["J"]], bot: ["1", ["mol", "K"]] }, { top: ["273.15", ["K"]] }, { top: ["ln (71/29)", []] }, { top: ["1", ["kJ"]], bot: ["1000", ["J"]] }], DDGTS.toFixed(2) + " kJ/mol"));
     }
     pic.innerHTML = diagram();
     note.textContent = "Simulation: rates from the Eyring equation. Only the 71 : 29 (0 °C) and 15 : 85 (40 °C) ratios come from the textbook; they fix the two energy differences above. The absolute barrier heights (about 95 kJ/mol to re-ionize the 1,2 adduct) are assumed so that the 0 °C mixture changes over days and the 40 °C mixture over about an hour, and the product energy difference is taken as independent of temperature. The diagram is drawn to scale only for the parts near the products. Computed check (B3LYP/def2-TZVP//B3LYP/6-31G*, single molecules in the gas phase, 25 °C): the 1,4 adduct, (E)-1-bromo-2-butene, is 9.4 kJ/mol lower in free energy than the 1,2 adduct, 3-bromo-1-butene; the textbook's 15 : 85 ratio corresponds to 4.5 kJ/mol. Same direction: the 1,4 adduct is the more stable product.";
@@ -243,28 +244,29 @@
               ["1,3-butadiene", "Cl₂", "3,4-dichloro-1-butene", "1,4-dichloro-2-butene", "2,3-dichloro-1-butene", "1,2,3,4-tetrachlorobutane"]];
   function makeProblem(kind) {
     var P = { kind: kind };
+    function mn(x) { return String(x).replace("-", "−"); }
     if (kind === "hydrog") {
       if (rnd(2)) {
         var r = pick(HYD.filter(function (x) { return x.kind === "diene"; })), e = r.exp[0] + r.exp[1], d = r.dh - e;
         var cand = shuffle([d, -d, r.dh, e].filter(function (x, i, a) { return a.indexOf(x) === i; }));
-        P.q = r.name.replace(/ \(.*/, "") + " has ΔH°hydrog = " + r.dh + " kJ/mol. Two isolated double bonds of the same kind would give " + e + " kJ/mol. By how much does it differ in stability from that expectation?";
+        P.q = r.name.replace(/ \(.*/, "") + " has ΔH°hydrog = " + mn(r.dh) + " kJ/mol. Two isolated double bonds of the same kind would give " + mn(e) + " kJ/mol. By how much does it differ in stability from that expectation?";
         P.options = cand.map(function (x) { return x === r.dh || x === e ? Math.abs(x) + " kJ/mol" : Math.abs(x) + " kJ/mol " + (x > 0 ? "more stable" : "less stable"); });
         P.a = cand.indexOf(d);
         if (d === 0 || Math.abs(d) < 2) return makeProblem(kind);
-        P.why = cand.map(function (x) { return x === d ? "" : "Subtract: observed − expected = " + r.dh + " − (" + e + ") = " + d + " kJ/mol. Less heat released means more stable."; });
-        P.steps = r.dh + " − (" + e + ") = " + (d > 0 ? "+" : "") + d + " kJ/mol: " + (d > 0 ? "it releases less heat, so it is " + d + " kJ/mol more stable." : "it releases more heat, so it is " + (-d) + " kJ/mol less stable.");
+        P.why = cand.map(function (x) { return x === d ? "" : "Subtract: observed − expected = " + mn(r.dh) + " − (" + mn(e) + ") = " + mn(d) + " kJ/mol. Less heat released means more stable."; });
+        P.steps = mn(r.dh) + " − (" + mn(e) + ") = " + (d > 0 ? "+" : "") + mn(d) + " kJ/mol: " + (d > 0 ? "it releases less heat, so it is " + d + " kJ/mol more stable." : "it releases more heat, so it is " + (-d) + " kJ/mol less stable.");
       } else {
         var o = shuffle(["conjugated diene > nonconjugated diene > allene", "allene > nonconjugated diene > conjugated diene", "nonconjugated diene > conjugated diene > allene", "conjugated diene > allene > nonconjugated diene"]);
         P.q = "Problem 14-1: ΔH°hydrog is −236 kJ/mol for 1,3-butadiene, −253 kJ/mol for 1,4-pentadiene and −298 kJ/mol for allene. Rank them from most to least stable.";
         P.options = o; P.a = o.indexOf("conjugated diene > nonconjugated diene > allene");
-        P.why = o.map(function (x, i) { return i === P.a ? "" : "The least heat released means the most stable: −236 is the smallest release, −298 the largest."; });
+        P.why = o.map(function (x, i) { return i === P.a ? "" : "The least heat released means the most stable: −236 kJ/mol is the smallest release, −298 kJ/mol the largest."; });
         P.steps = "Least heat released = most stable: 1,3-butadiene (−236) > 1,4-pentadiene (−253) > allene (−298).";
       }
     } else if (kind === "nodes") {
       var n = pick([2, 3, 4, 6, 8]), k = 1 + rnd(n), names = { 2: "ethylene", 3: "the allyl system", 4: "1,3-butadiene", 6: "1,3,5-hexatriene", 8: "1,3,5,7-octatetraene" };
       if (rnd(2)) {
         var c2 = shuffle([k - 1, k, k + 1, n - k].filter(function (x, i, a) { return x >= 0 && a.indexOf(x) === i; }));
-        P.q = "How many nodes (between the nuclei) does ψ" + sub(k) + " of " + names[n] + " have?";
+        P.q = "How many nodes does ψ" + sub(k) + " of " + names[n] + " have?";
         P.options = c2.map(String); P.a = c2.indexOf(k - 1);
         P.why = c2.map(function (x) { return x === k - 1 ? "" : "Count up: ψ₁ has 0 nodes, and each next orbital adds one."; });
         P.steps = "ψ" + sub(k) + " has " + (k - 1) + " node" + (k === 2 ? "" : "s") + ": ψ₁ has none and each orbital up adds one.";
@@ -279,7 +281,7 @@
       var a = pick(ADDQ), want = rnd(2), opts = shuffle(a.slice(2));
       P.q = "One equivalent of " + a[1] + " adds to " + a[0] + ". Which is the <b>" + (want ? "1,4" : "1,2") + " adduct</b>?";
       P.options = opts; P.a = opts.indexOf(a[want ? 3 : 2]);
-      P.why = opts.map(function (x) { return x === a[want ? 3 : 2] ? "" : x === a[want ? 2 : 3] ? "That is the " + (want ? "1,2" : "1,4") + " adduct." : "One equivalent adds to one double bond; the other C=C remains (in its original place for 1,2, in the middle for 1,4)."; });
+      P.why = opts.map(function (x) { return x === a[want ? 3 : 2] ? "" : x === a[want ? 2 : 3] ? "That is the " + (want ? "1,2" : "1,4") + " adduct." : (/chloro/.test(x) && /Br/.test(a[1])) ? "The reagent adds Br, not Cl." : (/dibromo/.test(x) && /^HBr/.test(a[1])) ? "That has two Br atoms: Br₂ would give it, not HBr." : "The atoms are in the wrong places: for 1,2 the two parts go to C1 and C2 and C3=C4 stays; for 1,4 they go to C1 and C4 and the C=C moves to C2–C3."; });
       P.steps = (want ? "1,4: the two parts add to C1 and C4 and the double bond moves to C2–C3: " : "1,2: the two parts add to C1 and C2 and the C3=C4 bond stays: ") + a[want ? 3 : 2] + ".";
     } else if (kind === "control") {
       var Q = pick([

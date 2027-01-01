@@ -1,0 +1,69 @@
+{
+ "chlorocyclohexane": {
+  "Cl axial": {
+   "energy_hartree": -695.24205421543,
+   "energy_opt_basis_hartree": -695.234723395309,
+   "chair_after_opt": true,
+   "kept_class": true,
+   "other_carbon_groups": [],
+   "mmff_kcal": 1.06
+  },
+  "Cl equatorial": {
+   "energy_hartree": -695.243756468868,
+   "energy_opt_basis_hartree": -695.236088713627,
+   "chair_after_opt": true,
+   "kept_class": true,
+   "other_carbon_groups": [],
+   "mmff_kcal": 1.41
+  }
+ },
+ "menthyl chloride": {
+  "Cl axial": {
+   "energy_hartree": -852.369907313206,
+   "energy_opt_basis_hartree": -852.358964114068,
+   "chair_after_opt": true,
+   "kept_class": true,
+   "other_carbon_groups": [
+    "ax",
+    "ax"
+   ],
+   "mmff_kcal": 22.34
+  },
+  "Cl equatorial": {
+   "energy_hartree": -852.380074041967,
+   "energy_opt_basis_hartree": -852.36878376352,
+   "chair_after_opt": true,
+   "kept_class": true,
+   "other_carbon_groups": [
+    "eq",
+    "eq"
+   ],
+   "mmff_kcal": 17.38
+  }
+ },
+ "neomenthyl chloride": {
+  "Cl axial": {
+   "energy_hartree": -852.37939052517,
+   "energy_opt_basis_hartree": -852.368182708995,
+   "chair_after_opt": true,
+   "kept_class": true,
+   "other_carbon_groups": [
+    "eq",
+    "eq"
+   ],
+   "mmff_kcal": 16.83
+  },
+  "Cl equatorial": {
+   "energy_hartree": -852.366950126401,
+   "energy_opt_basis_hartree": -852.35604771261,
+   "chair_after_opt": true,
+   "kept_class": true,
+   "other_carbon_groups": [
+    "ax",
+    "ax"
+   ],
+   "mmff_kcal": 25.32
+  }
+ },
+ "method": "Chairs from 60 RDKit/MMFF conformers (lowest of each kind); ORCA 6.1.1 B3LYP/6-31G* (RIJCOSX) gas-phase geometries; B3LYP/6-31+G* single points"
+}

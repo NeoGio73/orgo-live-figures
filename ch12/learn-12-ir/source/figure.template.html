@@ -209,7 +209,7 @@ footer.ly-credit a { color: var(--accent); }
     <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
 
-  <section class="ly-view" id="view-slides" role="tabpanel" aria-label="Slides">
+  <section class="ly-view" id="view-slides" hidden role="tabpanel" aria-label="Slides">
     <div class="slide" id="slide" aria-live="polite"></div>
     <div class="bar">
       <button class="btn ghost" id="sprev">&larr; Back</button>
@@ -222,7 +222,7 @@ footer.ly-credit a { color: var(--accent); }
     <p class="bar note" style="margin:0" id="snote">Fill in the blanks, then check. Narration uses your browser's built-in voice.</p>
   </section>
 
-  <section class="ly-view" id="view-listen" role="tabpanel" aria-label="Listen">
+  <section class="ly-view" id="view-listen" hidden role="tabpanel" aria-label="Listen">
     <div class="bar">
       <button class="btn" id="lplay">&#9654; Play the conversation</button>
       <button class="btn ghost" id="lstop">Stop</button>
@@ -231,7 +231,7 @@ footer.ly-credit a { color: var(--accent); }
     <div class="transcript" id="transcript"></div>
   </section>
 
-  <section class="ly-view" id="view-map" role="tabpanel" aria-label="Mind map">
+  <section class="ly-view" id="view-map" hidden role="tabpanel" aria-label="Mind map">
     <p class="bar note" style="margin:0">Click a topic to fold or unfold it. Click a detail to jump to that part of the reading. Drag to move; use + and &minus; to zoom.</p>
     <div class="mapwrap" id="mapwrap">
       <svg id="map" aria-label="Mind map of infrared spectroscopy"><g id="mapg"></g></svg>
@@ -239,7 +239,7 @@ footer.ly-credit a { color: var(--accent); }
     </div>
   </section>
 
-  <section class="ly-view" id="view-quiz" role="tabpanel" aria-label="Quiz">
+  <section class="ly-view" id="view-quiz" hidden role="tabpanel" aria-label="Quiz">
     <div class="score" id="score" aria-live="polite"></div>
     <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
     <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
@@ -300,10 +300,13 @@ footer.ly-credit a { color: var(--accent); }
   function setMode(m) {
     stopAudio();
     each(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
-    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { $("view-" + v).classList.toggle("on", v === m); });
+    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { var el = $("view-" + v); el.classList.toggle("on", v === m); el.hidden = v !== m; });
     if (m === "map") fitMap();
+    // keep the address bar in step (?tab=slides), so a refresh or a copied link opens the same tab
+    try { var u = new URL(location.href); if (m === "read") u.searchParams.delete("tab"); else u.searchParams.set("tab", m); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
   }
   each(document.querySelectorAll(".ly-modes button"), function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  try { var tab0 = new URLSearchParams(location.search).get("tab"); if (tab0 && tab0 !== "read" && $("view-" + tab0)) setTimeout(function () { setMode(tab0); }, 0); } catch (e) {}
   function goPart(id) { setMode("read"); var t = $(id); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
   // ================= numbers =================
@@ -372,6 +375,7 @@ footer.ly-credit a { color: var(--accent); }
       { top: ["6.02 × 10²³", ["photon"]], bot: ["1", ["mol"]] },
       { top: ["1", ["kJ"]], bot: ["1000", ["J"]] }], sci(E) + " kJ/mol")) };
   }
+  function rowName(r) { var n = r[0].toLowerCase(); return n === "nitro" ? "nitro compound" : n; }
   // convert an entered wavelength or wavenumber to metres, with its own conversion line
   var TO_M = { m: 1, cm: 1e-2, "μm": 1e-6, nm: 1e-9 };
   function toMetres(v, unit) {
@@ -451,7 +455,7 @@ footer.ly-credit a { color: var(--accent); }
     var ins = el("div", "ins"), a = el("select"), b = el("select"), k = el("input");
     Object.keys(MASS).forEach(function (e) { [a, b].forEach(function (s) { var o = el("option", null, e + " (" + MASS[e] + " u)"); o.value = e; s.appendChild(o); }); });
     a.setAttribute("aria-label", "First atom"); b.setAttribute("aria-label", "Second atom");
-    k.type = "range"; k.min = "100"; k.max = "2000"; k.step = "10"; k.setAttribute("aria-label", "Spring stiffness (force constant), in newtons per metre");
+    k.type = "range"; k.min = "100"; k.max = "2000"; k.step = "10"; k.setAttribute("aria-label", "Spring stiffness (force constant), in newtons per meter");
     var kv = el("span", "big"); kv.style.fontSize = "15px";
     ins.appendChild(el("span", null, "Atoms")); ins.appendChild(a); ins.appendChild(b);
     var ins2 = el("div", "ins"); ins2.appendChild(el("span", null, "Stiffness k")); ins2.appendChild(k); ins2.appendChild(kv);
@@ -667,7 +671,7 @@ footer.ly-credit a { color: var(--accent); }
   // ================= practice problems (new each time) =================
   function rr(a, b, step) { step = step || 5; return a + step * rnd(Math.floor((b - a) / step) + 1); }
   var CLASSES = [
-    { id: "alcohol", name: "An alcohol", peaks: function () { return ["a strong, broad band centered near " + rr(3300, 3400, 10) + " cm⁻¹", "a strong band at " + rr(1050, 1150) + " cm⁻¹", "no band between 1670 and 1780 cm⁻¹"]; }, key: "An alcohol shows a strong, broad O–H band at 3400–3650 cm⁻¹ and a C–O band at 1050–1150 cm⁻¹." },
+    { id: "alcohol", name: "An alcohol", peaks: function () { return ["a strong, broad band centered near " + rr(3400, 3500, 10) + " cm⁻¹", "a strong band at " + rr(1050, 1150) + " cm⁻¹", "no band between 1670 and 1780 cm⁻¹"]; }, key: "An alcohol shows a strong, broad O–H band at 3400–3650 cm⁻¹ and a C–O band at 1050–1150 cm⁻¹." },
     { id: "ketone", name: "A ketone", peaks: function () { return ["a strong, sharp band at " + rr(1710, 1720) + " cm⁻¹", "no band near 2750 cm⁻¹", "no band above 3100 cm⁻¹"]; }, key: "A ketone shows a strong C=O band near 1715 cm⁻¹ and no aldehyde C–H band at 2750 cm⁻¹." },
     { id: "aldehyde", name: "An aldehyde", peaks: function () { return ["a strong, sharp band at " + rr(1725, 1735) + " cm⁻¹", "two weak bands near 2750 and 2850 cm⁻¹"]; }, key: "An aldehyde shows a C=O band near 1730 cm⁻¹ plus weak C–H bands at 2750 and 2850 cm⁻¹." },
     { id: "ester", name: "An ester", peaks: function () { return ["a strong, sharp band at " + rr(1735, 1745) + " cm⁻¹", "two strong bands between 1000 and 1300 cm⁻¹", "no band above 3100 cm⁻¹"]; }, key: "An ester shows a C=O band near 1735 cm⁻¹ and two strong C–O bands at 1000–1300 cm⁻¹." },
@@ -685,7 +689,7 @@ footer.ly-credit a { color: var(--accent); }
     { f: "C₆H₁₀", a: ["1-Hexyne", "a strong, sharp band at 3300 cm⁻¹ and a band at 2120 cm⁻¹"], b: ["Cyclohexene", "a medium band at 3025 cm⁻¹, a band at 1650 cm⁻¹, and nothing at 3300 or 2120 cm⁻¹"] },
     { f: "C₃H₆O₂", a: ["Propanoic acid", "a very broad band from 2500 to 3100 cm⁻¹ and a strong band at 1710 cm⁻¹"], b: ["Methyl acetate (an ester)", "a strong band at 1740 cm⁻¹, two strong bands between 1000 and 1300 cm⁻¹, and no broad O–H band"] },
     { f: "C₃H₉N", a: ["Propylamine (a primary amine)", "two sharp bands near 3300 and 3380 cm⁻¹"], b: ["Trimethylamine (no N–H bond)", "no band between 3300 and 3500 cm⁻¹"] },
-    { f: "C₅H₁₀O", a: ["Pentanal (an aldehyde)", "a strong band at 1730 cm⁻¹ and weak bands near 2720 and 2820 cm⁻¹"], b: ["2-Pentanone (a ketone)", "a strong band at 1715 cm⁻¹ and nothing near 2720 cm⁻¹"] }
+    { f: "C₅H₁₀O", a: ["Pentanal (an aldehyde)", "a strong band at 1730 cm⁻¹ and weak bands near 2750 and 2850 cm⁻¹"], b: ["2-Pentanone (a ketone)", "a strong band at 1715 cm⁻¹ and nothing near 2750 cm⁻¹"] }
   ];
   function regionName(i) { return REGIONS[i][2] + " (" + REGIONS[i][3] + " cm⁻¹)"; }
   function makeProblem(kind) {
@@ -699,9 +703,9 @@ footer.ly-credit a { color: var(--accent); }
     } else if (kind === "region") {
       var rows = L.irtable.filter(function (r) { return r[1] !== "ring"; }), row = pick(rows), z = zoneOf(row);
       if (rnd(2)) {
-        P.q = "In which region of an IR spectrum would you look for the " + row[1] + " band of " + aOrAn(row[0].toLowerCase()) + "?";
+        P.q = "In which region of an IR spectrum would you look for the " + row[1] + " band of " + aOrAn(rowName(row)) + "?";
         P.options = [0, 1, 2, 3].map(regionName); P.a = z;
-        P.why = [0, 1, 2, 3].map(function (i) { return i === z ? "" : "The " + row[1] + " band of " + aOrAn(row[0].toLowerCase()) + " is at " + row[2] + " cm⁻¹."; });
+        P.why = [0, 1, 2, 3].map(function (i) { return i === z ? "" : "The " + row[1] + " band of " + aOrAn(rowName(row)) + " is at " + row[2] + " cm⁻¹."; });
         P.steps = "The " + row[1] + " band is at " + row[2] + " cm⁻¹, in the " + REGIONS[z][2].toLowerCase() + " region.";
       } else {
         var pool = shuffle(rows.filter(function (r) { return zoneOf(r) !== z || r === row; }).filter(function (r, i, a) { return a.findIndex(function (q) { return q[1] === r[1]; }) === i; }));
@@ -709,12 +713,12 @@ footer.ly-credit a { color: var(--accent); }
         var rg = rangeOf(row[2]), v = rg[0] === rg[1] ? rg[0] : Math.round((rg[0] + rg[1]) / 2 / 5) * 5;
         P.q = "A " + row[3].toLowerCase() + " band appears at " + v + " cm⁻¹. Which bond most likely causes it?";
         P.options = set.map(function (r) { return r[1] + " (" + r[0].toLowerCase() + ")"; }); P.a = set.indexOf(row);
-        P.why = set.map(function (r) { return r === row ? "" : r[1] + " in " + aOrAn(r[0].toLowerCase()) + " absorbs at " + r[2] + " cm⁻¹."; });
-        P.steps = row[1] + " in " + aOrAn(row[0].toLowerCase()) + " absorbs at " + row[2] + " cm⁻¹ (Table 12.1).";
+        P.why = set.map(function (r) { return r === row ? "" : r[1] + " in " + aOrAn(rowName(r)) + " absorbs at " + r[2] + " cm⁻¹."; });
+        P.steps = row[1] + " in " + aOrAn(rowName(row)) + " absorbs at " + row[2] + " cm⁻¹ (Table 12.1).";
       }
     } else if (kind === "isomer") {
       var pr = pick(ISOMERS), which = rnd(2), sel = which ? pr.b : pr.a, alt = which ? pr.a : pr.b;
-      P.q = "Two isomers have the formula " + pr.f + ": " + pr.a[0].toLowerCase().replace(/^\w/, function (x) { return x.toUpperCase(); }) + " and " + pr.b[0].toLowerCase() + ". A sample's IR spectrum shows " + sel[1] + ". Which isomer is it?";
+      P.q = "Two isomers have the formula " + pr.f + ": " + pr.a[0] + " and " + pr.b[0].replace(/^\w/, function (x) { return x.toLowerCase(); }) + ". A sample's IR spectrum shows " + sel[1] + ". Which isomer is it?";
       P.options = [pr.a[0], pr.b[0]]; P.a = which;
       P.why = which ? [pr.a[0] + " would show " + pr.a[1] + ".", ""] : ["", pr.b[0] + " would show " + pr.b[1] + "."];
       P.steps = sel[0] + " fits: it shows " + sel[1] + ". " + alt[0] + " would instead show " + alt[1] + ".";
@@ -723,10 +727,10 @@ footer.ly-credit a { color: var(--accent); }
       if (mode) { var wn = rr(700, 3600, 5); lamM = 1 / (wn * 100); given = "IR radiation with a wavenumber of " + wn + " cm⁻¹"; }
       else { var ex = -5 - rnd(2), mant = (1 + rnd(90) / 10); lamM = mant * Math.pow(10, ex); given = "infrared radiation with λ = " + mant.toFixed(1) + " × 10" + sup(ex) + " m"; }
       var E = H_ * C_ * NA_ / lamM / 1000;
-      var cand = [E, E * 1000, E / 1000, E * 100], o2 = shuffle(cand.map(function (x, i) { return [x, i]; }));
+      var cand = [E, E * 1000, E / 1000, E / 100], o2 = shuffle(cand.map(function (x, i) { return [x, i]; }));
       P.q = "What is the energy, in kJ/mol, of " + given + "?";
       P.options = o2.map(function (x) { return sci(x[0]) + " kJ/mol"; }); P.a = o2.findIndex(function (x) { return x[1] === 0; });
-      var reasons = ["", "That is the energy in J/mol. Divide by 1000 J per kJ.", "That divides by 1000 twice. Convert J to kJ only once.", "That treats the wavelength as if it were in centimetres. Convert to metres first (1 m = 100 cm)."];
+      var reasons = ["", "That is the energy in J/mol. Divide by 1000 J per kJ.", "That divides by 1000 twice. Convert J to kJ only once.", (mode ? "That leaves the wavelength in centimeters (1/wavenumber), 100 times too long, so the energy comes out 100 times too small. Convert to meters first (1 m = 100 cm)." : "That is 100 times too small. The wavelength is already in meters, so no conversion is needed.")];
       P.why = o2.map(function (x) { return reasons[x[1]]; });
       var conv = mode ? toMetres(1 / lamM / 100, "cm⁻¹").html : "";
       P.steps = conv + energySteps(lamM).html;
@@ -767,13 +771,13 @@ footer.ly-credit a { color: var(--accent); }
   function checkBlock(c) {
     var box = el("div", "check"); box.appendChild(el("div", "q", c.q));
     var fb = el("div", "fb");
-    c.options.forEach(function (o) {
+    shufIdx(c.options.length).map(function (j) { return c.options[j]; }).forEach(function (o) {
       var b = el("button", "opt", o.t);
       b.addEventListener("click", function () {
         each(box.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
         b.classList.add(o.ok ? "right" : "wrong");
         fb.className = "fb " + (o.ok ? "ok" : "no");
-        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + o.fb;
+        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + String(o.fb).replace(/^\s*(Right|Not quite|Yes|No|Correct|Exactly|Wrong)[.!]\s+/, "");   // the verdict is shown once
       });
       box.appendChild(b);
     });
@@ -863,7 +867,7 @@ footer.ly-credit a { color: var(--accent); }
 
   // ================= slides =================
   var si = 0;
-  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–]/g, "").replace(/^the/, ""); }
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–−]/g, "").replace(/^the/, ""); }
   function renderSlide() {
     var sl = L.slides[si];
     var body = sl.body.replace(/\{\{([^}]+)\}\}/g, function (m, a) { return '<input class="blank" aria-label="blank" data-ans="' + a.replace(/"/g, "&quot;") + '">'; });
@@ -968,18 +972,25 @@ footer.ly-credit a { color: var(--accent); }
 
   // ================= quiz =================
   var answered = {};
+  function shufIdx(n) {   // option order is shuffled at every load, so the right answer is not always first
+    var a = [], i, r, t;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { r = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[r]; a[r] = t; }
+    return a;
+  }
   function renderQuiz() {
     var host = $("quiz"); host.innerHTML = ""; answered = {};
     L.quiz.forEach(function (q, i) {
       var c = el("div", "qcard"); c.appendChild(el("div", "qq", '<span class="n">' + (i + 1) + ".</span>" + q.q));
       var fb = el("div", "fb");
-      q.options.forEach(function (o, j) {
-        var b = el("button", "opt", o);
+      var btn = {};
+      shufIdx(q.options.length).forEach(function (j) {
+        var o = q.options[j], b = el("button", "opt", o); btn[j] = b;
         b.addEventListener("click", function () {
           if (answered[i] != null) return;
           answered[i] = j === q.a;
           b.classList.add(j === q.a ? "right" : "wrong");
-          if (j !== q.a) c.querySelectorAll(".opt")[q.a].classList.add("right");
+          if (j !== q.a) btn[q.a].classList.add("right");
           var part = L.parts.filter(function (p) { return p.id === q.part; })[0], pi = L.parts.indexOf(part) + 1;
           fb.className = "fb " + (j === q.a ? "ok" : "no");
           fb.innerHTML = "<b>" + (j === q.a ? "Correct. " : "Not this time. ") + "</b>" + q.why + " ";

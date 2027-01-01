@@ -1,0 +1,87 @@
+{
+"key": "MeCN_base",
+"smiles": "[CH2-]C#N",
+"charge": -1,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -132.15294789843531,
+"energy_water_hartree": -132.25275765763323,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+1.3239,
+0.0104,
+-0.0
+]
+},
+{
+"el": "C",
+"xyz": [
+-0.0676,
+-0.0226,
+0.0
+]
+},
+{
+"el": "N",
+"xyz": [
+-1.2563,
+0.0122,
+-0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+1.8076,
+-0.3498,
+-0.9125
+]
+},
+{
+"el": "H",
+"xyz": [
+1.8077,
+-0.3508,
+0.9121
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.3919
+],
+[
+0,
+3,
+1.0938
+],
+[
+0,
+4,
+1.0938
+],
+[
+1,
+2,
+1.1892
+]
+],
+"iao_charges": [
+-0.768,
+0.114,
+-0.559,
+0.106,
+0.106
+],
+"name": "acetonitrile anion",
+"seconds": 7,
+"saddle_fix": {
+"date": "2026-12-30",
+"why": "ORCA frequency check found imaginary frequencies [-352.74] cm-1",
+"dE_opt_level_kJ": -2.278,
+"old_energy_hartree": -132.15338196756633
+}
+}

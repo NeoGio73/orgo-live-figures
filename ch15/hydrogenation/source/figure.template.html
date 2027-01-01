@@ -88,7 +88,7 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
       s += '<line class="lvl" x1="' + x0 + '" x2="' + x1 + '" y1="' + top + '" y2="' + top + '"/>';
       s += '<text x="' + xm + '" y="' + (top - 22) + '" text-anchor="middle">' + r.label + '</text><text x="' + xm + '" y="' + (top - 8) + '" text-anchor="middle" class="m">' + r.sub + "</text>";
       var fs = n > 3 ? "font-size:10.5px;" : "";
-      if (r.expect != null) s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(r.expect) + '" y2="' + Y(r.expect) + '" style="stroke:#c0392b;stroke-width:1.5;stroke-dasharray:2 3"/>';
+      if (r.expect != null && state.calc) s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(r.expect) + '" y2="' + Y(r.expect) + '" style="stroke:#c0392b;stroke-width:1.5;stroke-dasharray:2 3"/>';
       if (state.book && r.book != null) s += '<line class="lvlb" x1="' + x0 + '" x2="' + (xm - 3) + '" y1="' + Y(r.book) + '" y2="' + Y(r.book) + '"/><text x="' + (x0 + 2) + '" y="' + (Y(r.book) + 14) + '" class="m" style="' + fs + '">book ' + M(r.book) + "</text>";
       if (state.calc) s += '<line class="lvl" x1="' + (xm + 3) + '" x2="' + x1 + '" y1="' + Y(r.calc) + '" y2="' + Y(r.calc) + '"/><text x="' + x1 + '" y="' + (Y(r.calc) + 14) + '" text-anchor="end" style="' + fs + '">calc ' + M(r.calc) + "</text>";
       s += '<line class="arr" x1="' + (x0 + 5) + '" x2="' + (x0 + 5) + '" y1="' + (top + 3) + '" y2="' + (Y(state.calc ? r.calc : r.book) - 3) + '" marker-end="url(#ah)"/>';
@@ -105,6 +105,7 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
     });
   }
   function update() {
+    if (window.LFurl) LFurl({ view: state.v });
     Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === state.v)); });
     draw(); try { parent.postMessage({ liveFigure: "hydrogenation", view: state.v }, "*"); } catch (e) {}
   }

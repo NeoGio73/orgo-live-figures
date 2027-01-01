@@ -1,0 +1,2970 @@
+[
+{
+"job": "acid__H2O_base",
+"source": "acid_data/H2O_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 2
+},
+{
+"job": "pol2__NaCl",
+"source": "pol2_data/NaCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 2
+},
+{
+"job": "react6__hcl",
+"source": "react6_data/hcl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 2
+},
+{
+"job": "acid__H2O",
+"source": "acid_data/H2O.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 3
+},
+{
+"job": "acyl21__H2O",
+"source": "acyl21_data/H2O.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 3
+},
+{
+"job": "alk8__dichlorocarbene",
+"source": "alk8_data/dichlorocarbene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 3
+},
+{
+"job": "alk9__acetylide",
+"source": "alk9_data/acetylide.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 3
+},
+{
+"job": "alpha22__H2O",
+"source": "alpha22_data/H2O.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 3
+},
+{
+"job": "bond1__H2O",
+"source": "bond1_data/H2O.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 3
+},
+{
+"job": "carb__H2O",
+"source": "carb_data/H2O.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 3
+},
+{
+"job": "cond23__H2O",
+"source": "cond23_data/H2O.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 3
+},
+{
+"job": "pol2__CO2",
+"source": "pol2_data/CO2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 3
+},
+{
+"job": "pol2__water",
+"source": "pol2_data/water.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 3
+},
+{
+"job": "react6__water",
+"source": "react6_data/water.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 3
+},
+{
+"job": "acid20__HCOOH_base",
+"source": "acid20_data/HCOOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "alk3__acetylene",
+"source": "alk3_data/acetylene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "alk7__methyl_cation",
+"source": "alk7_data/methyl_cation.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "alk8__methyl_cation",
+"source": "alk8_data/methyl_cation.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "alk9__acetylene",
+"source": "alk9_data/acetylene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "alk9__methyl_anion",
+"source": "alk9_data/methyl_anion.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "amine24__NH3",
+"source": "amine24_data/NH3.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "bond1__NH3",
+"source": "bond1_data/NH3.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "carb__HCHO",
+"source": "carb_data/HCHO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "pol2__BF3",
+"source": "pol2_data/BF3.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "pol2__ammonia",
+"source": "pol2_data/ammonia.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "pol2__carbonate",
+"source": "pol2_data/carbonate.json",
+"charge": -2,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "pol2__formaldehyde",
+"source": "pol2_data/formaldehyde.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "react6__ammonia",
+"source": "react6_data/ammonia.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "react6__formaldehyde",
+"source": "react6_data/formaldehyde.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 4
+},
+{
+"job": "sub11__Mep",
+"source": "sub11_data/Me+.json",
+"charge": 1,
+"mult": 1,
+"solvent": "water",
+"natoms": 4
+},
+{
+"job": "acid20__HCOOH",
+"source": "acid20_data/HCOOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "acid__MeOH_base",
+"source": "acid_data/MeOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "acid__MeSH_base",
+"source": "acid_data/MeSH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "alk3__chloromethane",
+"source": "alk3_data/chloromethane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "alk9__vinyl_anion",
+"source": "alk9_data/vinyl_anion.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "alpha22__MeCN_base",
+"source": "alpha22_data/MeCN_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "alpha22__MeOH_base",
+"source": "alpha22_data/MeOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "amine24__NH4",
+"source": "amine24_data/NH4.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "pol2__CH3Cl",
+"source": "pol2_data/CH3Cl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "pol2__methane",
+"source": "pol2_data/methane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "pol2__methoxide",
+"source": "pol2_data/methoxide.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "pol2__methyllithium",
+"source": "pol2_data/methyllithium.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "react6__chloromethane",
+"source": "react6_data/chloromethane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "react6__methyllithium",
+"source": "react6_data/methyllithium.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "sub11__MeCl",
+"source": "sub11_data/MeCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 5
+},
+{
+"job": "sub11__MeCl_w",
+"source": "sub11_data/MeCl_w.json",
+"charge": 0,
+"mult": 1,
+"solvent": "water",
+"natoms": 5
+},
+{
+"job": "acid__MeOH",
+"source": "acid_data/MeOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "acid__MeSH",
+"source": "acid_data/MeSH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "alk3__acetonitrile",
+"source": "alk3_data/acetonitrile.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "alk3__ethylene",
+"source": "alk3_data/ethylene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "alk3__methanethiol",
+"source": "alk3_data/methanethiol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "alk3__methanol",
+"source": "alk3_data/methanol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "alpha22__AcCl_base",
+"source": "alpha22_data/AcCl_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "alpha22__MeCHO_base",
+"source": "alpha22_data/MeCHO_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "alpha22__MeCN",
+"source": "alpha22_data/MeCN.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "alpha22__MeOH",
+"source": "alpha22_data/MeOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "bond1__methanethiol",
+"source": "bond1_data/methanethiol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "bond1__methanol",
+"source": "bond1_data/methanol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "pol2__methanethiol",
+"source": "pol2_data/methanethiol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "pol2__methanol",
+"source": "pol2_data/methanol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "poly31__ethylene",
+"source": "poly31_data/ethylene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "react6__ethylene",
+"source": "react6_data/ethylene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "react6__methanol",
+"source": "react6_data/methanol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 6
+},
+{
+"job": "acid20__AcOH_base",
+"source": "acid20_data/AcOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "acid20__TFA_base",
+"source": "acid20_data/TFA_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "acyl21__AcCl",
+"source": "acyl21_data/AcCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "acyl21__MeCHO",
+"source": "acyl21_data/MeCHO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "alk3__acetaldehyde",
+"source": "alk3_data/acetaldehyde.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "alk3__acetylchloride",
+"source": "alk3_data/acetylchloride.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "alk3__methylamine",
+"source": "alk3_data/methylamine.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "alk7__ethyl_cation",
+"source": "alk7_data/ethyl_cation.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "alpha22__AcCl",
+"source": "alpha22_data/AcCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "alpha22__AcOH_base",
+"source": "alpha22_data/AcOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "alpha22__C2H6_base",
+"source": "alpha22_data/C2H6_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "alpha22__MeCHO",
+"source": "alpha22_data/MeCHO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "alpha22__MeCHO_enol",
+"source": "alpha22_data/MeCHO_enol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "amine24__MeNH2",
+"source": "amine24_data/MeNH2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "amino26__MeNH2",
+"source": "amino26_data/MeNH2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "bond1__methylamine",
+"source": "bond1_data/methylamine.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "carb__HCHO_h",
+"source": "carb_data/HCHO_h.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "carb__MeCHO",
+"source": "carb_data/MeCHO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "cond23__MeCHO",
+"source": "cond23_data/MeCHO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "cond23__MeCHO_enol",
+"source": "cond23_data/MeCHO_enol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "eth__EO",
+"source": "eth_data/EO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "pol2__acetate",
+"source": "pol2_data/acetate.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "pol2__methylamine",
+"source": "pol2_data/methylamine.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "poly31__acrylonitrile",
+"source": "poly31_data/acrylonitrile.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "poly31__ethyl_cat",
+"source": "poly31_data/ethyl_cat.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 7
+},
+{
+"job": "sub11__Etp",
+"source": "sub11_data/Et+.json",
+"charge": 1,
+"mult": 1,
+"solvent": "water",
+"natoms": 7
+},
+{
+"job": "acid20__AcOH",
+"source": "acid20_data/AcOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "acid20__EtOH_base",
+"source": "acid20_data/EtOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "acid20__TFA",
+"source": "acid20_data/TFA.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "acid20__acryl_base",
+"source": "acid20_data/acryl_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "acid20__glyc_base",
+"source": "acid20_data/glyc_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "acid__EtOH_base",
+"source": "acid_data/EtOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "acid__TFE_base",
+"source": "acid_data/TFE_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "acyl21__AcOH",
+"source": "acyl21_data/AcOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "alk3__acetic",
+"source": "alk3_data/acetic.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "alk9__vinyl_cation_2",
+"source": "alk9_data/vinyl_cation_2.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "alpha22__AcOH",
+"source": "alpha22_data/AcOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "alpha22__C2H6",
+"source": "alpha22_data/C2H6.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "amine24__MeNH3",
+"source": "amine24_data/MeNH3.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "carb__acro",
+"source": "carb_data/acro.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "cond23__EtOH_base",
+"source": "cond23_data/EtOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "pol2__acetic",
+"source": "pol2_data/acetic.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "pol2__ethane",
+"source": "pol2_data/ethane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "sub11__EtCl",
+"source": "sub11_data/EtCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 8
+},
+{
+"job": "sub11__EtCl_w",
+"source": "sub11_data/EtCl_w.json",
+"charge": 0,
+"mult": 1,
+"solvent": "water",
+"natoms": 8
+},
+{
+"job": "sub11__allylp",
+"source": "sub11_data/allyl+.json",
+"charge": 1,
+"mult": 1,
+"solvent": "water",
+"natoms": 8
+},
+{
+"job": "acid20__EtOH",
+"source": "acid20_data/EtOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "acid20__acryl",
+"source": "acid20_data/acryl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "acid20__glyc",
+"source": "acid20_data/glyc.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "acid__EtOH",
+"source": "acid_data/EtOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "acid__TFE",
+"source": "acid_data/TFE.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "acyl21__AcNH2",
+"source": "acyl21_data/AcNH2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "alk3__acetamide",
+"source": "alk3_data/acetamide.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "alk3__dimethylether",
+"source": "alk3_data/dimethylether.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "alk3__dimethylsulfide",
+"source": "alk3_data/dimethylsulfide.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "alpha22__Me2CO_base",
+"source": "alpha22_data/Me2CO_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "alpha22__propene",
+"source": "alpha22_data/propene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "amine24__AcNH2",
+"source": "amine24_data/AcNH2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "amine24__imidazole",
+"source": "amine24_data/imidazole.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "bond1__dimethylsulfide",
+"source": "bond1_data/dimethylsulfide.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "bond1__methylphosphate",
+"source": "bond1_data/methylphosphate.json",
+"charge": -2,
+"mult": 1,
+"solvent": "water",
+"natoms": 9
+},
+{
+"job": "cond23__EtOH",
+"source": "cond23_data/EtOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "cond23__propene",
+"source": "cond23_data/propene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "eth__Me2O",
+"source": "eth_data/Me2O.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "eth__Me2S",
+"source": "eth_data/Me2S.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "pol2__dimethylether",
+"source": "pol2_data/dimethylether.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "pol2__enolate",
+"source": "pol2_data/enolate.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "poly31__propene",
+"source": "poly31_data/propene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "ring4__cyclopropane",
+"source": "ring4_data/cyclopropane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 9
+},
+{
+"job": "sub11__allylCl_w",
+"source": "sub11_data/allylCl_w.json",
+"charge": 0,
+"mult": 1,
+"solvent": "water",
+"natoms": 9
+},
+{
+"job": "acid20__EtCOOH_base",
+"source": "acid20_data/EtCOOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "acyl21__AcCl_h",
+"source": "acyl21_data/AcCl_h.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "acyl21__Me2CO",
+"source": "acyl21_data/Me2CO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "alk3__acetone",
+"source": "alk3_data/acetone.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "alk3__dimethyldisulfide",
+"source": "alk3_data/dimethyldisulfide.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "alk7__isopropyl_cation",
+"source": "alk7_data/isopropyl_cation.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "alpha22__AcSMe_base",
+"source": "alpha22_data/AcSMe_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "alpha22__Me2CO",
+"source": "alpha22_data/Me2CO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "alpha22__Me2CO_enol",
+"source": "alpha22_data/Me2CO_enol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "amine24__EtNH2",
+"source": "amine24_data/EtNH2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "amine24__imidazoleH",
+"source": "amine24_data/imidazoleH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "amine24__pyrimidine",
+"source": "amine24_data/pyrimidine.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "amine24__pyrrole",
+"source": "amine24_data/pyrrole.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "amino26__ester_en",
+"source": "amino26_data/ester_en.json",
+"charge": -1,
+"mult": 1,
+"solvent": "water",
+"natoms": 10
+},
+{
+"job": "amino26__gly_n_g",
+"source": "amino26_data/gly_n_g.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "amino26__gly_n_w",
+"source": "amino26_data/gly_n_w.json",
+"charge": 0,
+"mult": 1,
+"solvent": "water",
+"natoms": 10
+},
+{
+"job": "amino26__gly_zw_g",
+"source": "amino26_data/gly_zw_g.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "amino26__gly_zw_w",
+"source": "amino26_data/gly_zw_w.json",
+"charge": 0,
+"mult": 1,
+"solvent": "water",
+"natoms": 10
+},
+{
+"job": "amino26__thio_en",
+"source": "amino26_data/thio_en.json",
+"charge": -1,
+"mult": 1,
+"solvent": "water",
+"natoms": 10
+},
+{
+"job": "carb__Me2CO",
+"source": "carb_data/Me2CO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "carb__MeCHO_h",
+"source": "carb_data/MeCHO_h.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "cond23__Me2CO",
+"source": "cond23_data/Me2CO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "meta29__acetone",
+"source": "meta29_data/acetone.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "pol2__DMSO",
+"source": "pol2_data/DMSO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "pol2__acetone",
+"source": "pol2_data/acetone.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "poly31__ipr_cat",
+"source": "poly31_data/ipr_cat.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 10
+},
+{
+"job": "sub11__iPrp",
+"source": "sub11_data/iPr+.json",
+"charge": 1,
+"mult": 1,
+"solvent": "water",
+"natoms": 10
+},
+{
+"job": "acid20__EtCOOH",
+"source": "acid20_data/EtCOOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "acyl21__AcOH_h",
+"source": "acyl21_data/AcOH_h.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "acyl21__AcOMe",
+"source": "acyl21_data/AcOMe.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "acyl21__AcSMe",
+"source": "acyl21_data/AcSMe.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "alk3__methylacetate",
+"source": "alk3_data/methylacetate.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "alk3__thioester",
+"source": "alk3_data/thioester.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "alpha22__AcSMe",
+"source": "alpha22_data/AcSMe.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "amine24__EtNH3",
+"source": "amine24_data/EtNH3.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "amine24__pyridine",
+"source": "amine24_data/pyridine.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "amine24__pyrimidineH",
+"source": "amine24_data/pyrimidineH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "amine24__pyrroleC2H",
+"source": "amine24_data/pyrroleC2H.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "amine24__pyrroleC3H",
+"source": "amine24_data/pyrroleC3H.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "amine24__pyrroleNH",
+"source": "amine24_data/pyrroleNH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "amino26__ester",
+"source": "amino26_data/ester.json",
+"charge": 0,
+"mult": 1,
+"solvent": "water",
+"natoms": 11
+},
+{
+"job": "amino26__thio",
+"source": "amino26_data/thio.json",
+"charge": 0,
+"mult": 1,
+"solvent": "water",
+"natoms": 11
+},
+{
+"job": "chir5__propanoic",
+"source": "chir5_data/propanoic.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "cond23__MVK",
+"source": "cond23_data/MVK.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "cond23__crotonal",
+"source": "cond23_data/crotonal.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "sub11__iPrCl",
+"source": "sub11_data/iPrCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 11
+},
+{
+"job": "sub11__iPrCl_w",
+"source": "sub11_data/iPrCl_w.json",
+"charge": 0,
+"mult": 1,
+"solvent": "water",
+"natoms": 11
+},
+{
+"job": "acid__PhOH_base",
+"source": "acid_data/PhOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "acid__pCl_base",
+"source": "acid_data/pCl_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "acyl21__AcNH2_h",
+"source": "acyl21_data/AcNH2_h.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "acyl21__NMA",
+"source": "acyl21_data/NMA.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "alk3__benzene",
+"source": "alk3_data/benzene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "amine24__pyC2",
+"source": "amine24_data/pyC2.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "amine24__pyC3",
+"source": "amine24_data/pyC3.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "amine24__pyC4",
+"source": "amine24_data/pyC4.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "amine24__pyridineH",
+"source": "amine24_data/pyridineH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "amino26__mim",
+"source": "amino26_data/mim.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "chir5__lactic_R",
+"source": "chir5_data/lactic_R.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "dir__Br",
+"source": "dir_data/Br.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "dir__Cl",
+"source": "dir_data/Cl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "dir__H",
+"source": "dir_data/H.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "pol2__benzene",
+"source": "pol2_data/benzene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "poly31__acrylate",
+"source": "poly31_data/acrylate.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "poly31__isobutylene",
+"source": "poly31_data/isobutylene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "ring4__cyclobutane",
+"source": "ring4_data/cyclobutane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "sub11__1mbutene",
+"source": "sub11_data/1-butene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "sub11__cm2mbutene",
+"source": "sub11_data/c-2-butene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "sub11__tm2mbutene",
+"source": "sub11_data/t-2-butene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 12
+},
+{
+"job": "acid__PhOH",
+"source": "acid_data/PhOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "acid__pCl",
+"source": "acid_data/pCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "acyl21__Ac2O",
+"source": "acyl21_data/Ac2O.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "acyl21__Me2CO_h",
+"source": "acyl21_data/Me2CO_h.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "alk7__tbutyl_cation",
+"source": "alk7_data/tbutyl_cation.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "alpha22__EtOAc_base",
+"source": "alpha22_data/EtOAc_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "amine24__NMe3",
+"source": "amine24_data/NMe3.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "amino26__mimH",
+"source": "amino26_data/mimH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "amino26__mimH_bad",
+"source": "amino26_data/mimH_bad.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "carb__Me2CO_h",
+"source": "carb_data/Me2CO_h.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "dir__Br_m",
+"source": "dir_data/Br_m.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "dir__Br_o",
+"source": "dir_data/Br_o.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "dir__Br_p",
+"source": "dir_data/Br_p.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "dir__CN",
+"source": "dir_data/CN.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "dir__Cl_m",
+"source": "dir_data/Cl_m.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "dir__Cl_o",
+"source": "dir_data/Cl_o.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "dir__Cl_p",
+"source": "dir_data/Cl_p.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "dir__H_p",
+"source": "dir_data/H_p.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "dir__OH",
+"source": "dir_data/OH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "eth__DMO",
+"source": "eth_data/DMO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "water",
+"natoms": 13
+},
+{
+"job": "eth__Me3S",
+"source": "eth_data/Me3S.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "nuc28__phosphate",
+"source": "nuc28_data/phosphate.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "pol2__BF3_OMe2",
+"source": "pol2_data/BF3_OMe2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "poly31__cyanoacrylate",
+"source": "poly31_data/cyanoacrylate.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "poly31__tbu_cat",
+"source": "poly31_data/tbu_cat.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 13
+},
+{
+"job": "sub11__tBup",
+"source": "sub11_data/tBu+.json",
+"charge": 1,
+"mult": 1,
+"solvent": "water",
+"natoms": 13
+},
+{
+"job": "acid20__PhCOOH_base",
+"source": "acid20_data/PhCOOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "acid20__pCl_base",
+"source": "acid20_data/pCl_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "acid__TMSCl",
+"source": "acid_data/TMSCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "acid__pNH2_base",
+"source": "acid_data/pNH2_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "acid__pNO2_base",
+"source": "acid_data/pNO2_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "acid__tBuCl",
+"source": "acid_data/tBuCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "acid__tBuOH_base",
+"source": "acid_data/tBuOH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "acyl21__AcOMe_h",
+"source": "acyl21_data/AcOMe_h.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "acyl21__AcSMe_h",
+"source": "acyl21_data/AcSMe_h.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "acyl21__EtOAc",
+"source": "acyl21_data/EtOAc.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "acyl21__PhCOCl",
+"source": "acyl21_data/PhCOCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "alpha22__DMA_base",
+"source": "alpha22_data/DMA_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "alpha22__EtOAc",
+"source": "alpha22_data/EtOAc.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "alpha22__EtOAc_enol",
+"source": "alpha22_data/EtOAc_enol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "alpha22__acac_base",
+"source": "alpha22_data/acac_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "amine24__aniline",
+"source": "amine24_data/aniline.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "amine24__pCl",
+"source": "amine24_data/pCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "amine24__pyrrolidine",
+"source": "amine24_data/pyrrolidine.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "carb__PhCHO",
+"source": "carb_data/PhCHO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "cond23__EtOAc",
+"source": "cond23_data/EtOAc.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "cond23__MeCHO_ald",
+"source": "cond23_data/MeCHO_ald.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "cond23__enamine",
+"source": "cond23_data/enamine.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "dir__CHO",
+"source": "dir_data/CHO.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "dir__CN_m",
+"source": "dir_data/CN_m.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "dir__CN_o",
+"source": "dir_data/CN_o.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "dir__CN_p",
+"source": "dir_data/CN_p.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "dir__NO2",
+"source": "dir_data/NO2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "dir__OH_m",
+"source": "dir_data/OH_m.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "dir__OH_o",
+"source": "dir_data/OH_o.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "dir__OH_p",
+"source": "dir_data/OH_p.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "eth__DMOH",
+"source": "eth_data/DMOH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "water",
+"natoms": 14
+},
+{
+"job": "lipid27__prenyl_cation",
+"source": "lipid27_data/prenyl_cation.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "meta29__thz_ylide",
+"source": "meta29_data/thz_ylide.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "pol2__acac",
+"source": "pol2_data/acac.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "sub11__Bnp",
+"source": "sub11_data/Bn+.json",
+"charge": 1,
+"mult": 1,
+"solvent": "water",
+"natoms": 14
+},
+{
+"job": "sub11__tBuCl",
+"source": "sub11_data/tBuCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 14
+},
+{
+"job": "sub11__tBuCl_w",
+"source": "sub11_data/tBuCl_w.json",
+"charge": 0,
+"mult": 1,
+"solvent": "water",
+"natoms": 14
+},
+{
+"job": "acid20__PhCOOH",
+"source": "acid20_data/PhCOOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "acid20__pCN_base",
+"source": "acid20_data/pCN_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "acid20__pCl",
+"source": "acid20_data/pCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "acid__pMe_base",
+"source": "acid_data/pMe_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "acid__pNH2",
+"source": "acid_data/pNH2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "acid__pNO2",
+"source": "acid_data/pNO2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "acid__tBuOH",
+"source": "acid_data/tBuOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "acyl21__AcOP",
+"source": "acyl21_data/AcOP.json",
+"charge": -1,
+"mult": 1,
+"solvent": "water",
+"natoms": 15
+},
+{
+"job": "acyl21__DMA",
+"source": "acyl21_data/DMA.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "alpha22__DMA",
+"source": "alpha22_data/DMA.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "alpha22__acac",
+"source": "alpha22_data/acac.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "alpha22__acac_enol",
+"source": "alpha22_data/acac_enol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "amine24__1mpentene",
+"source": "amine24_data/1-pentene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "amine24__E2mpentene",
+"source": "amine24_data/E2-pentene.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "amine24__anilineH",
+"source": "amine24_data/anilineH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "amine24__pCN",
+"source": "amine24_data/pCN.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "amine24__pClH",
+"source": "amine24_data/pClH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "amine24__pyrrolidineH",
+"source": "amine24_data/pyrrolidineH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "cond23__cpe",
+"source": "cond23_data/cpe.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "cond23__mcpone",
+"source": "cond23_data/mcpone.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "dir__CH3",
+"source": "dir_data/CH3.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "dir__CHO_m",
+"source": "dir_data/CHO_m.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "dir__CHO_o",
+"source": "dir_data/CHO_o.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "dir__CHO_p",
+"source": "dir_data/CHO_p.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "dir__COOH",
+"source": "dir_data/COOH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "dir__NO2_m",
+"source": "dir_data/NO2_m.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "dir__NO2_o",
+"source": "dir_data/NO2_o.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "dir__NO2_p",
+"source": "dir_data/NO2_p.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "meta29__iminium",
+"source": "meta29_data/iminium.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "meta29__imz_ylide",
+"source": "meta29_data/imz_ylide.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "meta29__thz",
+"source": "meta29_data/thz.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "ring4__cyclopentane",
+"source": "ring4_data/cyclopentane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "sub11__2M1B",
+"source": "sub11_data/2M1B.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "sub11__2M2B",
+"source": "sub11_data/2M2B.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 15
+},
+{
+"job": "sub11__BnCl_w",
+"source": "sub11_data/BnCl_w.json",
+"charge": 0,
+"mult": 1,
+"solvent": "water",
+"natoms": 15
+},
+{
+"job": "acid20__pCN",
+"source": "acid20_data/pCN.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "acid20__pNO2_base",
+"source": "acid20_data/pNO2_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "acid__pMe",
+"source": "acid_data/pMe.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "acyl21__Ac2O_h",
+"source": "acyl21_data/Ac2O_h.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "acyl21__PhCONH2",
+"source": "acyl21_data/PhCONH2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "amine24__Et2NH",
+"source": "amine24_data/Et2NH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "amine24__pCNH",
+"source": "amine24_data/pCNH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "amine24__pNH2",
+"source": "amine24_data/pNH2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "amine24__pNO2",
+"source": "amine24_data/pNO2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "dir__CH3_m",
+"source": "dir_data/CH3_m.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "dir__CH3_o",
+"source": "dir_data/CH3_o.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "dir__CH3_p",
+"source": "dir_data/CH3_p.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "dir__COOH_m",
+"source": "dir_data/COOH_m.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "dir__COOH_o",
+"source": "dir_data/COOH_o.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "dir__COOH_p",
+"source": "dir_data/COOH_p.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "lipid27__isoprenol",
+"source": "lipid27_data/isoprenol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "lipid27__prenol",
+"source": "lipid27_data/prenol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "meta29__imz",
+"source": "meta29_data/imz.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 16
+},
+{
+"job": "acid20__pMe_base",
+"source": "acid20_data/pMe_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "acid20__pNO2",
+"source": "acid20_data/pNO2.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "alk3__isopentane",
+"source": "alk3_data/isopentane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "alk3__neopentane",
+"source": "alk3_data/neopentane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "alk3__pentane",
+"source": "alk3_data/pentane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "alpha22__chx",
+"source": "alpha22_data/chx.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "alpha22__chx_enol",
+"source": "alpha22_data/chx_enol.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "amine24__Et2NH2",
+"source": "amine24_data/Et2NH2.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "amine24__pMe",
+"source": "amine24_data/pMe.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "amine24__pNH2H",
+"source": "amine24_data/pNH2H.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "amine24__pNO2H",
+"source": "amine24_data/pNO2H.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "carb__PhCHO_h",
+"source": "carb_data/PhCHO_h.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "cond23__PhAcH",
+"source": "cond23_data/PhAcH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "cond23__chx",
+"source": "cond23_data/chx.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "cond23__mesityl",
+"source": "cond23_data/mesityl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "lipid27__tert_cation",
+"source": "lipid27_data/tert_cation.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "sub11__neoCl",
+"source": "sub11_data/neoCl.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 17
+},
+{
+"job": "acid20__pMe",
+"source": "acid20_data/pMe.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 18
+},
+{
+"job": "acid20__pOMe_base",
+"source": "acid20_data/pOMe_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 18
+},
+{
+"job": "acyl21__AcOP_h",
+"source": "acyl21_data/AcOP_h.json",
+"charge": -1,
+"mult": 1,
+"solvent": "water",
+"natoms": 18
+},
+{
+"job": "alpha22__EAA_base",
+"source": "alpha22_data/EAA_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 18
+},
+{
+"job": "amine24__pMeH",
+"source": "amine24_data/pMeH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 18
+},
+{
+"job": "amine24__pOMe",
+"source": "amine24_data/pOMe.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 18
+},
+{
+"job": "cond23__EAA_base",
+"source": "cond23_data/EAA_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 18
+},
+{
+"job": "cond23__cbe",
+"source": "cond23_data/cbe.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 18
+},
+{
+"job": "cond23__hexd",
+"source": "cond23_data/hexd.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 18
+},
+{
+"job": "cond23__mchone",
+"source": "cond23_data/mchone.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 18
+},
+{
+"job": "ring4__cyclohexane",
+"source": "ring4_data/cyclohexane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 18
+},
+{
+"job": "acid20__pOMe",
+"source": "acid20_data/pOMe.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 19
+},
+{
+"job": "alpha22__EAA",
+"source": "alpha22_data/EAA.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 19
+},
+{
+"job": "amine24__pOMeH",
+"source": "amine24_data/pOMeH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 19
+},
+{
+"job": "cond23__EAA",
+"source": "cond23_data/EAA.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 19
+},
+{
+"job": "ring4__norbornane",
+"source": "ring4_data/norbornane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 19
+},
+{
+"job": "sub11__1MCH",
+"source": "sub11_data/1MCH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 19
+},
+{
+"job": "sub11__MCH",
+"source": "sub11_data/MCH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 19
+},
+{
+"job": "cond23__Me2CO_ald",
+"source": "cond23_data/Me2CO_ald.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 20
+},
+{
+"job": "acyl21__PhCO2Et",
+"source": "acyl21_data/PhCO2Et.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 21
+},
+{
+"job": "alpha22__iPr2NH_base",
+"source": "alpha22_data/iPr2NH_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 21
+},
+{
+"job": "cond23__heptd",
+"source": "cond23_data/heptd.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 21
+},
+{
+"job": "alpha22__DEM_base",
+"source": "alpha22_data/DEM_base.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 22
+},
+{
+"job": "alpha22__iPr2NH",
+"source": "alpha22_data/iPr2NH.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 22
+},
+{
+"job": "amine24__Et3N",
+"source": "amine24_data/Et3N.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 22
+},
+{
+"job": "alpha22__DEM",
+"source": "alpha22_data/DEM.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 23
+},
+{
+"job": "amine24__Et3NH",
+"source": "amine24_data/Et3NH.json",
+"charge": 1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 23
+},
+{
+"job": "alk3__isooctane",
+"source": "alk3_data/isooctane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 26
+},
+{
+"job": "alk3__octane",
+"source": "alk3_data/octane.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 26
+},
+{
+"job": "ring4__camphor",
+"source": "ring4_data/camphor.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 27
+},
+{
+"job": "lipid27__cisdec",
+"source": "lipid27_data/cisdec.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 28
+},
+{
+"job": "lipid27__transdec",
+"source": "lipid27_data/transdec.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 28
+},
+{
+"job": "cond23__chx_enone",
+"source": "cond23_data/chx_enone.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 31
+},
+{
+"job": "chir5__ibuprofen_S",
+"source": "chir5_data/ibuprofen_S.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 33
+},
+{
+"job": "cond23__PhAcH_ald",
+"source": "cond23_data/PhAcH_ald.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 34
+},
+{
+"job": "cond23__chx_ald",
+"source": "cond23_data/chx_ald.json",
+"charge": 0,
+"mult": 1,
+"solvent": "gas",
+"natoms": 34
+},
+{
+"job": "lipid27__laurate",
+"source": "lipid27_data/laurate.json",
+"charge": -1,
+"mult": 1,
+"solvent": "gas",
+"natoms": 37
+}
+]

@@ -1,0 +1,72 @@
+{
+"key": "methyl_anion",
+"smiles": "[CH3-]",
+"charge": -1,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -39.83675593821464,
+"energy_water_hartree": -39.948800644833995,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+0.0,
+0.0,
+0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+0.9682,
+-0.1263,
+0.5731
+]
+},
+{
+"el": "H",
+"xyz": [
+-0.6513,
+-0.7523,
+0.54
+]
+},
+{
+"el": "H",
+"xyz": [
+-0.381,
+0.9613,
+0.461
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.1322
+],
+[
+0,
+2,
+1.1322
+],
+[
+0,
+3,
+1.1322
+]
+],
+"iao_charges": [
+-1.119,
+0.04,
+0.04,
+0.04
+],
+"pyramidal_start": true,
+"n_imag": 0,
+"imag_cm": [],
+"lowest_real_cm": 1121.6,
+"esp_min_au": -0.2725824019487826,
+"esp_max_au": -0.18123011294619484,
+"seconds": 22
+}

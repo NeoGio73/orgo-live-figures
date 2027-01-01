@@ -1,0 +1,14 @@
+# frequency check of alk9_data/vinyl_cation_2.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 1 1
+  C     -1.320300     0.006900     0.000000
+  C     -0.045900    -0.013100    -0.000000
+  C      1.366200     0.006200     0.000000
+  H     -1.883500     0.947000    -0.013800
+  H     -1.892700    -0.928800     0.013800
+  H      1.802600    -0.390900     0.926000
+  H      1.802600    -0.423300    -0.911500
+  H      1.611800     1.094900    -0.019900
+*

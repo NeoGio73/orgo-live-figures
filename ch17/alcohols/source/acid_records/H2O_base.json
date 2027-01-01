@@ -1,0 +1,42 @@
+{
+"key": "H2O_base",
+"acid": "H2O",
+"base": true,
+"smiles": "[OH-]",
+"charge": -1,
+"method": "B3LYP/6-31+G* (density fitting); gas-phase geometry; water by IEF-PCM",
+"energy_hartree": -75.79537599008744,
+"energy_water_hartree": -75.93385695279818,
+"atoms": [
+{
+"el": "O",
+"xyz": [
+0.0,
+0.0,
+0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-0.9748,
+0.0,
+0.0
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+0.9748
+]
+],
+"iao_charges": [
+-1.255,
+0.255
+],
+"esp_min_au": -0.3005038479547797,
+"esp_max_au": -0.1626377990774599,
+"seconds": 9
+}

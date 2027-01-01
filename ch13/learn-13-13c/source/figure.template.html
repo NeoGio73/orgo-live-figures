@@ -224,7 +224,7 @@ footer.ly-credit a { color: var(--accent); }
     <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
 
-  <section class="ly-view" id="view-slides" role="tabpanel" aria-label="Slides">
+  <section class="ly-view" id="view-slides" hidden role="tabpanel" aria-label="Slides">
     <div class="slide" id="slide" aria-live="polite"></div>
     <div class="bar">
       <button class="btn ghost" id="sprev">&larr; Back</button>
@@ -237,7 +237,7 @@ footer.ly-credit a { color: var(--accent); }
     <p class="bar note" style="margin:0" id="snote">Fill in the blanks, then check. Narration uses your browser's built-in voice.</p>
   </section>
 
-  <section class="ly-view" id="view-listen" role="tabpanel" aria-label="Listen">
+  <section class="ly-view" id="view-listen" hidden role="tabpanel" aria-label="Listen">
     <div class="bar">
       <button class="btn" id="lplay">&#9654; Play the conversation</button>
       <button class="btn ghost" id="lstop">Stop</button>
@@ -246,7 +246,7 @@ footer.ly-credit a { color: var(--accent); }
     <div class="transcript" id="transcript"></div>
   </section>
 
-  <section class="ly-view" id="view-map" role="tabpanel" aria-label="Mind map">
+  <section class="ly-view" id="view-map" hidden role="tabpanel" aria-label="Mind map">
     <p class="bar note" style="margin:0">Click a topic to fold or unfold it. Click a detail to jump to that part of the reading. Drag to move; use + and &minus; to zoom.</p>
     <div class="mapwrap" id="mapwrap">
       <svg id="map" aria-label="Mind map of carbon-13 NMR"><g id="mapg"></g></svg>
@@ -254,7 +254,7 @@ footer.ly-credit a { color: var(--accent); }
     </div>
   </section>
 
-  <section class="ly-view" id="view-quiz" role="tabpanel" aria-label="Quiz">
+  <section class="ly-view" id="view-quiz" hidden role="tabpanel" aria-label="Quiz">
     <div class="score" id="score" aria-live="polite"></div>
     <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
     <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
@@ -313,10 +313,13 @@ footer.ly-credit a { color: var(--accent); }
   function setMode(m) {
     stopAudio();
     each(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
-    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { $("view-" + v).classList.toggle("on", v === m); });
+    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { var el = $("view-" + v); el.classList.toggle("on", v === m); el.hidden = v !== m; });
     if (m === "map") fitMap();
+    // keep the address bar in step (?tab=slides), so a refresh or a copied link opens the same tab
+    try { var u = new URL(location.href); if (m === "read") u.searchParams.delete("tab"); else u.searchParams.set("tab", m); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
   }
   each(document.querySelectorAll(".ly-modes button"), function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  try { var tab0 = new URLSearchParams(location.search).get("tab"); if (tab0 && tab0 !== "read" && $("view-" + tab0)) setTimeout(function () { setMode(tab0); }, 0); } catch (e) {}
   function goPart(id) { setMode("read"); var t = $(id); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
   // ================= numbers and units =================
@@ -370,7 +373,7 @@ footer.ly-credit a { color: var(--accent); }
   }
   function deltaSteps(hz, MHz) {
     var d = hz / MHz;
-    return { d: d, html: wrapDim(dimHTML([{ top: [sci(hz, 3), ["Hz"]], bot: [sci(MHz, 3), ["MHz"]] }, { top: ["1", ["MHz"]], bot: ["10⁶", ["Hz"]] }], sci(d * 1e-6, 3) + " = " + fixed(d, 3) + " ppm = " + fixed(d, 3) + " δ")) };
+    return { d: d, html: wrapDim(dimHTML([{ top: [sci(hz, Math.max(3, String(Math.round(hz)).length)), ["Hz"]], bot: [sci(MHz, 3), ["MHz"]] }, { top: ["1", ["MHz"]], bot: ["10⁶", ["Hz"]] }], sci(d * 1e-6, 3) + " = " + fixed(d, 3) + " ppm = " + fixed(d, 3) + " δ")) };
   }
   function hzSteps(delta, MHz) {
     var hz = delta * MHz;
@@ -553,7 +556,7 @@ footer.ly-credit a { color: var(--accent); }
       var near = ex.filter(function (e) { return Math.abs(e.d - v) <= 6; }).map(function (e) { return "carbon <b style=\"color:" + e.l.c + "\">" + e.l.label + "</b> of " + S[e.k].name + " (" + e.d + " δ, " + typeName(e.l.cls.nH) + ")"; });
       var what = v <= 90 ? "the sp³ region" : v < 110 ? "a gap the book's ranges leave between sp³ (to 90 δ) and sp² (from 110 δ)" : v >= 160 ? "the sp² region, at its C=O end" : "the sp² region (C=C and aromatic carbons)";
       say.innerHTML = '<p class="out">' + v + " δ is in " + what + "." + (near.length ? " Book examples within 6 δ: " + near.join("; ") + "." : "") + "</p>";
-      note.textContent = "Ranges from Section 13.11 of the textbook. Dots are the book's example compounds (2-butanone, methyl propanoate, ethyl acrylate, 2-methyl-1-propanol); hover or tap a dot to see which carbon it is.";
+      note.textContent = "Ranges from Section 13.11 of the textbook. Dots are example compounds: the book's 2-butanone, ethyl acrylate and 2-methyl-1-propanol, plus methyl propanoate; hover or tap a dot to see which carbon it is.";
     }
     sl.addEventListener("input", go);
     go();
@@ -566,7 +569,7 @@ footer.ly-credit a { color: var(--accent); }
     var nH = c.nH;
     if (c.delta >= 160) return "C=O carbons absorb at 160–220 δ.";
     if (c.delta >= 110) return "sp² carbons of a C=C absorb at about 110–150 δ.";
-    if (c.delta >= 50) return "an sp³ carbon bonded to oxygen is shifted downfield, to about 50–70 δ.";
+    if (c.delta >= 50) return "an sp³ carbon bonded to oxygen is shifted downfield, to about 50–90 δ.";
     if (c.delta >= 25) return "a carbon next to C=O or carrying other carbons sits at the middle of the alkyl range.";
     return "a CH₃ at the end of an alkyl chain is the most upfield.";
   }
@@ -710,7 +713,7 @@ footer.ly-credit a { color: var(--accent); }
         var r = pick(REGQ), opts = shuffle(["160–220 δ", "0–90 δ", "110–220 δ", "0–10 δ"]);
         P.q = "In what range does " + r[0] + " usually absorb in ¹³C NMR?";
         P.options = opts; P.a = opts.indexOf(r[1]);
-        P.why = opts.map(function (o) { return o === r[1] ? "" : o === "0–10 δ" ? "That is the range of ¹H shifts, not ¹³C." : o + " is the range for a different kind of carbon."; });
+        P.why = opts.map(function (o) { return o === r[1] ? "" : o === "0–10 δ" ? "That is the range of ¹H shifts, not ¹³C." : o === "160–220 δ" ? "160–220 δ is only the C=O end of the sp² range." : o === "110–220 δ" ? "110–220 δ covers all sp² carbons; the carbonyl carbons sit at the far end, 160–220 δ." : "0–90 δ is the range for sp³ carbons."; });
         P.steps = "Section 13.11: " + r[0] + " absorbs at " + r[1] + ".";
       } else {
         var d = pick([12, 21, 30, 52, 60, 68, 115, 128, 137, 172, 195, 208]), ans = d >= 160 ? 0 : d >= 110 ? 1 : d >= 50 ? 2 : 3;
@@ -769,13 +772,13 @@ footer.ly-credit a { color: var(--accent); }
   function checkBlock(c) {
     var box = el("div", "check"); box.appendChild(el("div", "q", c.q));
     var fb = el("div", "fb");
-    c.options.forEach(function (o) {
+    shufIdx(c.options.length).map(function (j) { return c.options[j]; }).forEach(function (o) {
       var b = el("button", "opt", o.t);
       b.addEventListener("click", function () {
         each(box.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
         b.classList.add(o.ok ? "right" : "wrong");
         fb.className = "fb " + (o.ok ? "ok" : "no");
-        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + o.fb;
+        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + String(o.fb).replace(/^\s*(Right|Not quite|Yes|No|Correct|Exactly|Wrong)[.!]\s+/, "");   // the verdict is shown once
       });
       box.appendChild(b);
     });
@@ -858,7 +861,7 @@ footer.ly-credit a { color: var(--accent); }
 
   // ================= slides =================
   var si = 0;
-  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–]/g, "").replace(/^the/, ""); }
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–−]/g, "").replace(/^the/, ""); }
   function renderSlide() {
     var sl = L.slides[si];
     var body = sl.body.replace(/\{\{([^}]+)\}\}/g, function (m, a) { return '<input class="blank" aria-label="blank" data-ans="' + a.replace(/"/g, "&quot;") + '">'; });
@@ -963,18 +966,25 @@ footer.ly-credit a { color: var(--accent); }
 
   // ================= quiz =================
   var answered = {};
+  function shufIdx(n) {   // option order is shuffled at every load, so the right answer is not always first
+    var a = [], i, r, t;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { r = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[r]; a[r] = t; }
+    return a;
+  }
   function renderQuiz() {
     var host = $("quiz"); host.innerHTML = ""; answered = {};
     L.quiz.forEach(function (q, i) {
       var c = el("div", "qcard"); c.appendChild(el("div", "qq", '<span class="n">' + (i + 1) + ".</span>" + q.q));
       var fb = el("div", "fb");
-      q.options.forEach(function (o, j) {
-        var b = el("button", "opt", o);
+      var btn = {};
+      shufIdx(q.options.length).forEach(function (j) {
+        var o = q.options[j], b = el("button", "opt", o); btn[j] = b;
         b.addEventListener("click", function () {
           if (answered[i] != null) return;
           answered[i] = j === q.a;
           b.classList.add(j === q.a ? "right" : "wrong");
-          if (j !== q.a) c.querySelectorAll(".opt")[q.a].classList.add("right");
+          if (j !== q.a) btn[q.a].classList.add("right");
           var part = L.parts.filter(function (p) { return p.id === q.part; })[0], pi = L.parts.indexOf(part) + 1;
           fb.className = "fb " + (j === q.a ? "ok" : "no");
           fb.innerHTML = "<b>" + (j === q.a ? "Correct. " : "Not this time. ") + "</b>" + q.why + " ";

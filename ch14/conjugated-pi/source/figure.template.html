@@ -63,7 +63,7 @@
 
   <details>
     <summary>How this was computed</summary>
-    <p>Geometries optimized at B3LYP/6-31G* in PySCF (all s-trans, planar), starting from RDKit structures. π orbitals are the B3LYP/6-31G* orbitals with at least 95 % of their weight on out-of-plane functions, drawn at ±0.05&nbsp;bohr<sup>−3/2</sup>. The UV wavelength is the strongest singlet excitation from TD-DFT (TD-B3LYP/6-31+G*, 10 states), a vertical excitation for one molecule in the gas phase; the textbook's values are measured in solution, so some difference is expected. TD-B3LYP also tends to place the absorptions of longer conjugated chains at too long a wavelength (311 nm computed against 290 nm measured for octatetraene); the trend, not the exact values, is the point. Orbital energies of DFT are approximate; their trend, not their exact values, is the point.</p>
+    <p>Geometries optimized at B3LYP/6-31G* in PySCF (all s-trans, planar), starting from RDKit structures. π orbitals are the B3LYP/6-31G* orbitals with at least 95 % of their weight on out-of-plane functions, drawn at ±0.05&nbsp;bohr<sup>−3/2</sup>. The UV wavelength is the strongest singlet excitation from TD-DFT (TD-B3LYP/6-31+G*, 10 states), a vertical excitation for one molecule in the gas phase, so some difference from the textbook's measured values is expected. TD-B3LYP also tends to place the absorptions of longer conjugated chains at too long a wavelength (311 nm computed against 290 nm measured for octatetraene); the trend, not the exact values, is the point. Orbital energies of DFT are approximate; their trend, not their exact values, is the point.</p>
   </details>
 
   <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
@@ -125,7 +125,7 @@
       "<tr><td>λmax, textbook</td><td class=\"num\">" + (m.book ? m.book + " nm" : "below 200 nm (not listed)") + "</td></tr>";
   }
   var sync3d = function () {};
-  function update() { syncPanel(); sync3d(); }
+  function update() { syncPanel(); sync3d(); if (window.LFurl) LFurl({ view: state.key, mo: state.mo }); }
   window.addEventListener("message", function (e) {
     var d = e.data; if (!d || d.type !== "live-figure-view") return;
     applyView(d.view, d.mo); update();
@@ -168,11 +168,20 @@
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); return m;
   }
   function b64(s, Type) { var bin = atob(s), buf = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i); return new Type(buf.buffer); }
+  function outward(pos, idx) {   // marching cubes wound these triangles inward; flip them so the near side is drawn and lit
+    var vol = 0;
+    for (var t = 0; t < idx.length; t += 3) {
+      var a = 3 * idx[t], b = 3 * idx[t + 1], c = 3 * idx[t + 2];
+      vol += pos[a] * (pos[b + 1] * pos[c + 2] - pos[b + 2] * pos[c + 1]) - pos[a + 1] * (pos[b] * pos[c + 2] - pos[b + 2] * pos[c]) + pos[a + 2] * (pos[b] * pos[c + 1] - pos[b + 1] * pos[c]);
+    }
+    if (vol < 0) for (var u = 0; u < idx.length; u += 3) { var x = idx[u + 1]; idx[u + 1] = idx[u + 2]; idx[u + 2] = x; }
+    return idx;
+  }
   function surface(s, mat) {
     var qv = b64(s.p, Int16Array), pos = new Float32Array(qv.length);
     for (var i = 0; i < qv.length; i++) pos[i] = qv[i] * 8 / 32767;
     var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    g.setIndex(new THREE.BufferAttribute(b64(s.i, s.w === 4 ? Uint32Array : Uint16Array), 1)); g.computeVertexNormals();
+    g.setIndex(new THREE.BufferAttribute(outward(pos, b64(s.i, s.w === 4 ? Uint32Array : Uint16Array)), 1)); g.computeVertexNormals();
     var m = new THREE.Mesh(g, mat); m.renderOrder = 2; return m;
   }
   var groups = {}, surfs = {}, ext = {};

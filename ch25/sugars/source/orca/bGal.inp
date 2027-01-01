@@ -1,0 +1,44 @@
+# Chapter 25, beta-D-galactopyranose: B3LYP/6-31G* optimization + frequencies (gas), then B3LYP/6-31+G* in gas and water (CPCM)
+# start: lowest of 150 MMFF conformers in the wanted ring form (4C1)
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF TightOpt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      2.639100     0.321210     0.194490
+  C      1.227230     0.072010    -0.343010
+  C      0.322130     1.301620    -0.154450
+  C     -1.117830     0.964550    -0.547060
+  C     -1.592110    -0.298820     0.168750
+  C     -0.594780    -1.436180    -0.091820
+  O      0.711330    -1.094340     0.339730
+  O     -1.028080    -2.574640     0.640930
+  O     -2.904270    -0.638780    -0.309160
+  O     -1.971270     2.066880    -0.198920
+  O      0.334470     1.741470     1.210250
+  O      3.462010    -0.809390    -0.106730
+  H      2.645720     0.447110     1.281940
+  H      3.091350     1.202000    -0.270580
+  H      1.293460    -0.184960    -1.408470
+  H      0.688440     2.143490    -0.752790
+  H     -1.193810     0.832730    -1.633240
+  H     -1.694690    -0.111050     1.244670
+  H     -0.585410    -1.717200    -1.152020
+  H     -0.343100    -3.245380     0.478510
+  H     -3.103460    -1.502480     0.107210
+  H     -2.883110     1.724100    -0.301670
+  H     -0.420110     2.362810     1.284530
+  H      3.016780    -1.566770     0.318890
+*
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 bGal.xyz
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 bGal.xyz

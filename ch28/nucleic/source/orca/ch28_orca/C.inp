@@ -1,0 +1,36 @@
+# Chapter 28, 1-methylcytosine: B3LYP-D3(BJ)/6-31G* optimization (gas), then B3LYP-D3(BJ)/6-31+G* in gas and water (CPCM)
+# start: GFN2-xTB geometry (half of the pair from 1BNA)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C      9.981814    21.953941    17.879698
+  N     11.182093    22.640900    17.464523
+  C     12.405664    21.935953    17.440439
+  O     12.415427    20.757403    17.774606
+  N     13.503404    22.590708    17.052753
+  C     13.481373    23.870588    16.696469
+  N     14.618735    24.437228    16.328961
+  C     12.250323    24.602723    16.711937
+  C     11.138558    23.939106    17.103116
+  H      9.557249    22.427934    18.766116
+  H      9.242563    21.957997    17.077269
+  H     10.258952    20.927006    18.114155
+  H     14.630631    25.405741    16.062482
+  H     15.513381    23.903849    16.339588
+  H     12.220152    25.638978    16.423478
+  H     10.167120    24.413198    17.145983
+*
+
+$new_job
+! B3LYP D3BJ 6-31+G* RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 C.xyz
+
+$new_job
+! B3LYP D3BJ 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 C.xyz

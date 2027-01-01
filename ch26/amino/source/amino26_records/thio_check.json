@@ -1,0 +1,20 @@
+{
+ "thio": {
+  "energy_water_hartree": -591.2323866621705,
+  "C_X_A": 1.7806609058704408,
+  "C_X_b3lyp_A": 1.8041507780670663
+ },
+ "thio_en": {
+  "energy_water_hartree": -590.730524231101,
+  "C_X_A": 1.8951805262954982,
+  "C_X_b3lyp_A": 1.9827000907852905
+ },
+ "ester": {
+  "energy_water_hartree": -268.28404362789934
+ },
+ "ester_en": {
+  "energy_water_hartree": -267.77132302868733
+ },
+ "thio_minus_ester_kJ": -28.50811611480517,
+ "method": "M06-2X/6-31+G* (density fitting), geometry optimized in water (IEF-PCM, eps 78.3553), from the B3LYP/6-31G* structures"
+}

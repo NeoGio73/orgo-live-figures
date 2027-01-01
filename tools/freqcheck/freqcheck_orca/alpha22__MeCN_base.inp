@@ -1,0 +1,11 @@
+# frequency check of alpha22_data/MeCN_base.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz -1 1
+  C     -1.315400    -0.000000    -0.000000
+  C      0.061400     0.000100     0.000000
+  N      1.254000    -0.000000    -0.000000
+  H     -1.874400     0.931600     0.029500
+  H     -1.874400    -0.931700    -0.029700
+*

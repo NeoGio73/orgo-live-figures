@@ -46,7 +46,7 @@
    "examples": {
     "sports": "A stadium sound system and a whistle are both sound, but at different pitches. Gamma rays and radio waves are both light, just at very different wavelengths and energies.",
     "music": "Low notes have long wavelengths and high notes have short ones. Light works the same way: long-wavelength radio waves are the bass, short-wavelength gamma rays the piccolo, and the energy rises with the pitch.",
-    "food": "A microwave oven uses long-wavelength, low-energy photons that set water molecules rotating. Infrared from a toaster's coils is a bit higher in energy and sets bonds vibrating.",
+    "food": "A microwave oven uses long-wavelength, low-energy photons that set water molecules rotating. Infrared from a toaster's coils is much higher in energy, by a factor of about 10,000, and sets bonds vibrating.",
     "gaming": "Think of photons as damage packets: a gamma ray is a one-hit critical, a radio wave a tiny tick. A molecule only \"takes the hit\" if the packet matches an energy step it can climb.",
     "health": "Hospitals use the whole spectrum: X rays for imaging bones, ultraviolet to sterilize surfaces, infrared thermometers for temperature, and radio waves in MRI.",
     "racing": "Speed traps use radio waves (radar) or infrared lasers (lidar). Both are light; they just sit at different wavelengths and energies."
@@ -127,14 +127,14 @@
    "title": "Interpreting infrared spectra",
    "text": {
     "book": "<p>An IR spectrum can be read in four regions:</p><ul><li><b>4000–2500 cm⁻¹:</b> single bonds to hydrogen. N–H and O–H stretches fall at 3300–3600 cm⁻¹; C–H stretches fall near 3000 cm⁻¹.</li><li><b>2500–2000 cm⁻¹:</b> triple bonds, C≡N and C≡C.</li><li><b>2000–1500 cm⁻¹:</b> double bonds. Carbonyl (C=O) groups absorb at 1680–1750 cm⁻¹ and alkene C=C at 1640–1680 cm⁻¹.</li><li><b>Below 1500 cm⁻¹:</b> the <b>fingerprint region</b>, crowded with C–C, C–O, C–N, and C–X vibrations. It is unique to each molecule but hard to assign peak by peak.</li></ul><p>Why do bonds absorb where they do? Picture two weights on a spring. A stiffer spring (a stronger bond) vibrates faster, so triple bonds absorb above double bonds, which absorb above single bonds. Lighter weights also vibrate faster, so bonds to hydrogen absorb at higher wavenumbers than bonds between C, N, and O. Try both effects in the spring model below.</p><p>Compare 1-hexene and 1-hexyne: the alkene shows C=C at 1660 cm⁻¹ and vinylic =C–H at 3100 cm⁻¹; the alkyne shows C≡C at 2100 cm⁻¹ and ≡C–H at 3300 cm⁻¹.</p>",
-    "plain": "<p>Split an IR spectrum into four zones, reading left to right:</p><ul><li><b>4000–2500:</b> bonds to H. O–H and N–H around 3300–3600; C–H around 3000.</li><li><b>2500–2000:</b> triple bonds (C≡C, C≡N).</li><li><b>2000–1500:</b> double bonds. C=O is the big one, around 1680–1750; C=C is around 1640–1680.</li><li><b>Below 1500:</b> the <b>fingerprint region</b>. Lots of peaks, unique to each molecule, but too crowded to read one by one.</li></ul><p>Why that order? Think of a bond as two balls on a spring. A <b>stiffer spring</b> (stronger bond) bounces faster: triple > double > single. <b>Lighter balls</b> bounce faster too, so anything bonded to tiny H is up at the high end. Play with both in the spring model below.</p>"
+    "plain": "<p>Split an IR spectrum into four zones, reading left to right:</p><ul><li><b>4000–2500 cm⁻¹:</b> bonds to H. O–H and N–H around 3300–3600 cm⁻¹; C–H around 3000 cm⁻¹.</li><li><b>2500–2000 cm⁻¹:</b> triple bonds (C≡C, C≡N).</li><li><b>2000–1500 cm⁻¹:</b> double bonds. C=O is the big one, around 1680–1750 cm⁻¹; C=C is around 1640–1680 cm⁻¹.</li><li><b>Below 1500 cm⁻¹:</b> the <b>fingerprint region</b>. Lots of peaks, unique to each molecule, but too crowded to read one by one.</li></ul><p>Why that order? Think of a bond as two balls on a spring. A <b>stiffer spring</b> (stronger bond) bounces faster: triple > double > single. <b>Lighter balls</b> bounce faster too, so anything bonded to tiny H is up at the high end. Play with both in the spring model below.</p>"
    },
    "examples": {
     "sports": "A heavy kettlebell on a bungee cord bobs slowly; a tennis ball on a stiff spring buzzes. Bonds to light H atoms, and stiff triple bonds, vibrate fastest and absorb at the highest wavenumbers.",
     "music": "A thick, loose string plays a low note; a thin, tight string plays a high one. Bonds are the same: heavier atoms and weaker bonds vibrate lower, lighter atoms and stronger bonds higher.",
     "food": "Jell-O wobbles slowly; a firm cracker snaps with a quick vibration. Stiffer things vibrate faster, which is why triple bonds absorb at higher wavenumbers than double or single bonds.",
     "gaming": "In a physics engine, a spring joint with a high stiffness setting and a light object oscillates fast. That's a C–H or a C≡C bond. Lower the stiffness or add mass and it slows down.",
-    "health": "Pulse oximeters and some glucose sensors read how tissue absorbs near-infrared light; the O–H and C–H bonds in the body each absorb at their own wavelengths.",
+    "health": "Some noninvasive glucose sensors read how tissue absorbs near-infrared light, where the O–H and C–H bonds in the body absorb at their own wavelengths.",
     "racing": "Stiff race springs make a car's suspension bounce quickly; soft road-car springs bounce slowly. A strong bond is a stiff spring, and it absorbs at a higher wavenumber."
    },
    "visual": [
@@ -181,8 +181,8 @@
    "short": "Functional groups",
    "title": "IR spectra of common functional groups",
    "text": {
-    "book": "<p><b>Alkanes</b> show C–H stretches at 2850–2960 cm⁻¹ and C–C bands at 800–1300 cm⁻¹; almost every organic molecule has them. <b>Alkenes</b> add a vinylic =C–H stretch at 3020–3100 cm⁻¹ and a C=C stretch near 1650 cm⁻¹. <b>Alkynes</b> show C≡C at 2100–2260 cm⁻¹, and a terminal alkyne adds a strong, sharp ≡C–H stretch at 3300 cm⁻¹. <b>Aromatic</b> rings show a weak C–H stretch near 3030 cm⁻¹ and ring absorptions at 1450–1600 cm⁻¹.</p><p><b>Alcohols</b> have a strong O–H stretch at 3400–3650 cm⁻¹, made broad by hydrogen bonding. <b>Amines</b> absorb at 3300–3500 cm⁻¹; their N–H bands are sharper and weaker than O–H. A primary amine (R–NH₂) shows two bands, from symmetric and antisymmetric stretching, and a secondary amine (R₂NH) shows one.</p><p><b>Carbonyl</b> C=O stretches are sharp and intense, at 1670–1780 cm⁻¹, and their exact position helps tell carbonyl compounds apart: saturated aldehydes about 1730 cm⁻¹ (plus weak aldehyde C–H bands at 2750 and 2850 cm⁻¹), saturated ketones and six-membered cyclic ketones 1715 cm⁻¹, saturated esters 1735 cm⁻¹. Conjugation with a C=C or an aromatic ring lowers the C=O by 20–30 cm⁻¹ (an aldehyde moves to 1705 cm⁻¹). Ring strain raises it: cyclopentanone absorbs at 1750 cm⁻¹ and cyclobutanone at 1780 cm⁻¹.</p><p>Absent peaks matter too: no band near 3400 cm⁻¹ rules out an alcohol, and no band at 3300 cm⁻¹ rules out a terminal alkyne.</p>",
-    "plain": "<p>Here are the peaks worth memorizing:</p><ul><li><b>C–H</b> just under 3000: nearly every organic compound has it, so it tells you little.</li><li><b>C=C</b> near 1650 plus =C–H just over 3000: an alkene. <b>C≡C</b> near 2100–2260: an alkyne; a sharp ≡C–H at 3300 means the triple bond is at the end of the chain.</li><li><b>O–H</b> at 3400–3650, big and broad: an alcohol. It's broad because hydrogen bonds tug on it.</li><li><b>N–H</b> at 3300–3500, sharper and smaller: an amine. Two prongs = NH₂ (primary); one = NH (secondary).</li><li><b>C=O</b> at 1670–1780, tall and sharp: the easiest peak in IR. Ketone ~1715, aldehyde ~1730 (look for small extra peaks at 2750 and 2850), ester ~1735.</li></ul><p>Two shifts for the C=O: next to a C=C or a benzene ring it drops about 20–30; squeezed into a small ring it rises (5-ring 1750, 4-ring 1780). And a missing peak is evidence too: no peak near 3400 means no alcohol.</p>"
+    "book": "<p><b>Alkanes</b> show C–H stretches at 2850–2960 cm⁻¹ and C–C bands at 800–1300 cm⁻¹; almost every organic molecule has them. <b>Alkenes</b> add a vinylic =C–H stretch at 3020–3100 cm⁻¹ and a C=C stretch near 1650 cm⁻¹; =C–H bending out of the plane gives strong bands at 910 and 990 cm⁻¹ for a monosubstituted alkene (RCH=CH₂) and 890 cm⁻¹ for R₂C=CH₂. <b>Alkynes</b> show C≡C at 2100–2260 cm⁻¹, and a terminal alkyne adds a strong, sharp ≡C–H stretch at 3300 cm⁻¹. <b>Aromatic</b> rings show a weak C–H stretch near 3030 cm⁻¹ ring absorptions at 1450–1600 cm⁻¹, and a set of weak bands between 1660 and 2000 cm⁻¹.</p><p><b>Alcohols</b> have a strong O–H stretch at 3400–3650 cm⁻¹, made broad by hydrogen bonding. <b>Amines</b> absorb at 3300–3500 cm⁻¹; their N–H bands are sharper and weaker than O–H. A primary amine (R–NH₂) shows two bands, from symmetric and antisymmetric stretching, and a secondary amine (R₂NH) shows one.</p><p><b>Carbonyl</b> C=O stretches are sharp and intense, at 1670–1780 cm⁻¹, and their exact position helps tell carbonyl compounds apart: saturated aldehydes about 1730 cm⁻¹ (plus weak aldehyde C–H bands at 2750 and 2850 cm⁻¹), saturated ketones and six-membered cyclic ketones 1715 cm⁻¹, saturated esters 1735 cm⁻¹ (esters also show two strong C–O bands between 1000 and 1300 cm⁻¹). Conjugation with a C=C or an aromatic ring lowers the C=O by 20–30 cm⁻¹ (an aldehyde moves to 1705 cm⁻¹). Ring strain raises it: cyclopentanone absorbs at 1750 cm⁻¹ and cyclobutanone at 1780 cm⁻¹.</p><p>Absent peaks matter too: no band near 3400 cm⁻¹ rules out an alcohol, and no band at 3300 cm⁻¹ rules out a terminal alkyne.</p>",
+    "plain": "<p>Here are the peaks worth memorizing:</p><ul><li><b>C–H</b> just under 3000 cm⁻¹: nearly every organic compound has it, so it tells you little.</li><li><b>C=C</b> near 1650 cm⁻¹ plus =C–H just over 3000 cm⁻¹: an alkene (a CH=CH₂ end also gives strong bands at 910 and 990 cm⁻¹). <b>C≡C</b> near 2100–2260 cm⁻¹: an alkyne; a sharp ≡C–H at 3300 cm⁻¹ means the triple bond is at the end of the chain.</li><li><b>O–H</b> at 3400–3650 cm⁻¹, big and broad: an alcohol. It's broad because hydrogen bonds tug on it.</li><li><b>N–H</b> at 3300–3500 cm⁻¹, sharper and smaller: an amine. Two prongs = NH₂ (primary); one = NH (secondary).</li><li><b>C=O</b> at 1670–1780 cm⁻¹, tall and sharp: the easiest peak in IR. Ketone about 1715 cm⁻¹, aldehyde about 1730 cm⁻¹ (look for small extra peaks at 2750 and 2850 cm⁻¹), ester about 1735 cm⁻¹ (plus two strong C–O bands at 1000–1300 cm⁻¹).</li><li><b>Benzene ring:</b> weak C–H near 3030 cm⁻¹, bands at 1450–1600 cm⁻¹, and weak bands between 1660 and 2000 cm⁻¹.</li></ul><p>Two shifts for the C=O: next to a C=C or a benzene ring it drops about 20–30 cm⁻¹; squeezed into a small ring it rises (5-ring 1750 cm⁻¹, 4-ring 1780 cm⁻¹). And a missing peak is evidence too: no peak near 3400 means no alcohol.</p>"
    },
    "examples": {
     "sports": "Scouts learn to spot a player's signature move from the stands. Chemists spot functional groups by their signature peaks: the tall, sharp C=O near 1715 cm⁻¹ is the easiest one to see.",
@@ -196,7 +196,7 @@
     {
      "type": "figure",
      "view": "acetone",
-     "caption": "Pick a molecule in the figure to see its computed spectrum: alcohols, amines, aldehydes, ketones, esters, and rings of different sizes."
+     "caption": "Pick a molecule in the figure to see its computed spectrum: alcohols, amines, aldehydes, ketones, esters, and rings of different sizes. Computed C=O bands for single molecules run about 25–45 cm⁻¹ above the book's liquid values, so compare shifts: benzaldehyde's C=O comes out 40 cm⁻¹ below acetaldehyde's, and cyclobutanone's well above acetone's."
     },
     {
      "type": "goto",
@@ -547,7 +547,7 @@
   {
    "q": "Which C=O absorbs at the highest wavenumber?",
    "options": [
-    "Cyclobutanone (1780 cm⁻¹)",
+    "Cyclobutanone",
     "Cyclopentanone",
     "Cyclohexanone",
     "Acetone"
@@ -592,7 +592,7 @@
   },
   {
    "title": "Four regions",
-   "body": "Bonds to H: 4000–{{2500}}. Triple bonds: 2500–2000. Double bonds: 2000–{{1500}}. Below 1500: the {{fingerprint}} region.",
+   "body": "Bonds to H: 4000–{{2500}} cm⁻¹. Triple bonds: 2500–2000 cm⁻¹. Double bonds: 2000–{{1500}} cm⁻¹. Below 1500 cm⁻¹: the {{fingerprint}} region.",
    "say": "Read an IR spectrum in four regions. Bonds to hydrogen from four thousand to twenty-five hundred. Triple bonds from twenty-five hundred to two thousand. Double bonds from two thousand to fifteen hundred. And below fifteen hundred, the fingerprint region."
   },
   {
@@ -630,7 +630,7 @@
   },
   {
    "who": "S",
-   "text": "Why are the bonds to hydrogen all way out on the left?"
+   "text": "Why are the bonds to hydrogen all the way out on the left?"
   },
   {
    "who": "T",

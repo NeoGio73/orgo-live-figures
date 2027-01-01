@@ -11,15 +11,16 @@ reaction coordinate, which would need smaller, mass-weighted steps); frames that
 moved less than 0.04 Å (RMS) from the last kept one are dropped.  The energy of
 every kept frame is a B3LYP/6-31G* single point, computed here (so this script
 needs PySCF) and cached in EN_IN/<key>_frames.json.
-Run: EN_IN=/path/to/energy_data python3 export.py   (in an environment with PySCF)
+The records are kept in ch15/hydrogenation/source/energy_data (the default EN_IN).
+Run: python3 export.py   (in an environment with PySCF)
 """
 import json, os, math
 import numpy as np
 from pyscf import gto, dft
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IN = os.environ.get("EN_IN", os.path.join(HERE, "energy_data"))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+IN = os.environ.get("EN_IN", os.path.join(ROOT, "ch15", "hydrogenation", "source", "energy_data"))
 HART = 2625.4996
 CREDIT = "John McMurry, <i>Organic Chemistry: A Tenth Edition</i> (OpenStax), free at <a href=\"https://openstax.org/details/books/organic-chemistry\">openstax.org/details/books/organic-chemistry</a>. Not affiliated with or endorsed by OpenStax."
 
@@ -127,7 +128,7 @@ if os.path.exists(os.path.join(IN, "da_ts.json")):
         "stages": [{"from": 0, "to": its - 1, "text": "The diene, in its s-cis shape, and the dienophile approach face to face, their p orbitals pointing at each other."},
                    {"from": its, "to": its, "text": f"The transition state: both new C–C bonds are partly formed at once ({r_ts[0] * 100:.0f} and {r_ts[1] * 100:.0f} pm), in one cyclic, six-membered arrangement. This is the single step of the textbook's Figure 14.8."},
                    {"from": its + 1, "to": len(frames) - 1, "text": "Downhill to cyclohexene: two new σ bonds and a new π bond between the diene's middle carbons, all in one step."}],
-        "text": f"Computed transition state with one imaginary frequency ({abs(d['imaginary'][0]):.0f}i cm⁻¹); its two forming bonds are the same length, so both form at once (a concerted, synchronous reaction). Enthalpy of activation from s-cis butadiene + ethylene: <b>{hbar:.0f} kJ/mol</b> (B3LYP/def2-TZVP//6-31G*, 25 °C). Cyclohexene lies {-(prod["E_end_631"] - zero) * HART:.0f} kJ/mol below the reactants (B3LYP/6-31G*). Play the path or drag the slider."})
+        "text": f"Computed transition state with one imaginary frequency ({abs(d['imaginary'][0]):.0f}i cm⁻¹); its two forming bonds are the same length, so both form at once (a concerted, synchronous reaction). Enthalpy of activation from s-cis butadiene + ethylene: <b>{hbar:.0f} kJ/mol</b> (B3LYP/def2-TZVP//6-31G*, 25 °C). Cyclohexene lies {-(prod["E_end_631"] - zero) * HART:.0f} kJ/mol below the reactants (B3LYP/6-31G* electronic energy). The plotted curve is that same B3LYP/6-31G* electronic energy, which puts the transition state {Erel[its]:.0f} kJ/mol above the reactants; the {hbar:.0f} kJ/mol enthalpy uses a larger basis set and thermal corrections. The frames just before the transition state are distorted geometries from the start of the downhill optimization, so the shoulder there and the sharp drop after it are not the shape of the true path. Play the path or drag the slider."})
 # ---------- s-cis / s-trans scan ----------
 if os.path.exists(os.path.join(IN, "butadiene_scan.json")):
     sc = J("butadiene_scan"); pts = sc["points"]
@@ -144,7 +145,7 @@ if os.path.exists(os.path.join(IN, "butadiene_scan.json")):
         "ezero": "relative to s-trans butadiene",
         "watch": {"type": "value", "values": [f"{a}°" for a in angs], "label": "C=C–C=C dihedral", "sub": "held at each value, the rest relaxed"},
         "stages": [{"from": 0, "to": 0, "text": "s-trans: the two C=C bonds on opposite sides of the single bond. The most stable shape."},
-                   {"from": 1, "to": len(angs) - 2, "text": "Turning about the C2–C3 single bond breaks up the π overlap between the two double bonds; the energy rises to a maximum near 90°, where the p orbitals of C2 and C3 are perpendicular."},
+                   {"from": 1, "to": len(angs) - 2, "text": "Turning about the C2–C3 single bond breaks up the π overlap between the two double bonds; the energy rises to a maximum near 105°, close to where the p orbitals of C2 and C3 are perpendicular."},
                    {"from": len(angs) - 1, "to": len(angs) - 1, "text": "Fully s-cis (planar): the shape the Diels–Alder reaction needs, here slightly strained by the two inner hydrogens at C1 and C4."}],
         "text": f"A relaxed scan of the C=C–C=C dihedral angle (B3LYP/6-31G*). The highest point, {max(Erel):.0f} kJ/mol above s-trans, is at {angs[i90]}°. On the s-cis side the lowest energy is {Erel[imin]:.0f} kJ/mol above s-trans, at {angs[imin]}°: the real s-cis form is twisted a little out of plane. Dienes held s-trans by a ring, or crowded in their s-cis form, can't react (textbook Figure 14.10)."})
 if paths14:
@@ -168,17 +169,20 @@ if os.path.exists(os.path.join(IN, "cyclohexane_ts.json")):
     ring = [i for i, e in enumerate(els) if e == "C"]
     tors = []
     for f in frames:
-        X = np.array(f); tors.append(f"{dihed(X[ring[0]], X[ring[1]], X[ring[2]], X[ring[3]]):.0f}°")
+        X = np.array(f); tors.append(f"{dihed(X[ring[0]], X[ring[1]], X[ring[2]], X[ring[3]]):.0f}°".replace("-", "−"))
     cen = [0, 0, 0]
     tb = Erel[-1]
+    _rs = os.path.join(ROOT, "ch13", "ring-flip", "source", "records", "summary.json")
+    tbz = json.load(open(_rs))["twistboat_E_zpe"] if os.path.exists(_rs) else None
     gbar = (d["G_tz"] - ch["G_tz"]) * HART
     rate = 1.380649e-23 * 298.15 / 6.62607e-34 * math.exp(-gbar * 1000 / (8.314 * 298.15))
     sup = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
-    sci_rate = "10" + str(round(math.log10(rate))).translate(sup)
+    _e = math.floor(math.log10(rate)); _m = round(rate / 10 ** _e)
+    sci_rate = (f"{_m} × " if _m > 1 else "") + "10" + str(_e).translate(sup)
     write(os.path.join(ROOT, "ch13", "ring-flip", "path_data.js"), {"id": "ring-flip", "ms": 140,
         "title": "The cyclohexane ring flip, computed", "where": "Live figure for Section 13.2: why cyclohexane shows one ¹H NMR peak at room temperature and two at −90 °C",
-        "caption": "<b>Live figure.</b> The first half of a cyclohexane ring flip, computed: from the chair over the half-chair transition state to the twist-boat. From the twist-boat the ring goes on through the mirror-image path to the other chair, in which every axial hydrogen has become equatorial.",
-        "how": "<p>Geometries at B3LYP/6-31G* in PySCF with the geomeTRIC optimizer. The transition state was found by a transition-state search started from a ring with four adjacent carbons held in one plane, with the analytic Hessian supplied; it has one imaginary frequency. The path is two downhill optimizations started a little to either side of it along that vibration (not a true intrinsic reaction coordinate, so the steps are uneven); each frame's energy is a B3LYP/6-31G* single point. The barrier uses B3LYP/def2-TZVP energies with 6-31G* zero-point and thermal corrections.</p>",
+        "caption": "<b>Live figure.</b> The first half of a cyclohexane ring flip, computed: from the chair over the half-chair transition state to the twist-boat. From the twist-boat the ring goes on to the other chair over a second, equivalent half-chair: the same path run in reverse, in a copy of the ring turned in space. In the new chair every axial hydrogen has become equatorial.",
+        "how": "<p>Geometries at B3LYP/6-31G* in PySCF with the geomeTRIC optimizer. The transition state was found by a transition-state search started from a ring with four adjacent carbons held in one plane, with the analytic Hessian supplied; it has one imaginary frequency. The path is two downhill optimizations started a little to either side of it along that vibration (not a true intrinsic reaction coordinate, so the steps are uneven); each frame's energy is a B3LYP/6-31G* single point. The barrier uses B3LYP/def2-TZVP energies with 6-31G* zero-point and thermal corrections, from frequency calculations on the chair, the transition state and the twist-boat (one imaginary frequency for the transition state, none for the two minima); their records are in source/records.</p>",
         "credit": "An original companion figure for Section 13.2 of " + CREDIT,
         "paths": [{"id": "flip", "tab": "Ring flip", "sub": "chair → twist-boat", "title": "Chair → half-chair → twist-boat",
                    "frames": fmt_frames(els, frames), "energies": [round(x, 1) for x in Erel], "start": 0, "center": cen, "view": 11,
@@ -186,6 +190,6 @@ if os.path.exists(os.path.join(IN, "cyclohexane_ts.json")):
                    "watch": {"type": "value", "values": tors, "label": "Ring torsion C1–C2–C3–C4", "sub": "about ±55° in a chair"},
                    "stages": [{"from": 0, "to": 0, "text": "The chair: every C–C bond staggered, no strain."},
                               {"from": 1, "to": its - 1, "text": "One end of the ring folds upward; the C–C bonds start to eclipse."},
-                              {"from": its, "to": its, "text": "The half-chair transition state: four carbons in one plane, several bonds eclipsed. This is the top of the barrier."},
-                              {"from": its + 1, "to": len(frames) - 1, "text": f"Downhill to the twist-boat, a shallow minimum {tb:.0f} kJ/mol above the chair. From here the ring continues to the other chair."}],
-                   "text": f"Computed barrier: <b>{ebar:.0f} kJ/mol</b> (energy with zero-point energy; enthalpy {hbar:.0f} kJ/mol at 25 °C), against the textbook's 45 kJ/mol. With the computed free energy of activation, {gbar:.0f} kJ/mol, the Eyring equation gives about {sci_rate} flips per second at 25 °C: far too fast for NMR to tell axial from equatorial hydrogens, so the spectrum shows one averaged peak; at −90 °C the flip slows enough to see two. Imaginary frequency of the transition state: {abs(d['imaginary'][0]):.0f}i cm⁻¹."}]})
+                              {"from": its, "to": its, "text": "The half-chair transition state: four carbons nearly in one plane, several bonds eclipsed. This is the top of the barrier."},
+                              {"from": its + 1, "to": len(frames) - 1, "text": f"Downhill to the twist-boat, a shallow minimum {tb:.0f} kJ/mol above the chair on the plotted curve" + (f" ({tbz:.0f} kJ/mol at def2-TZVP with zero-point energy)" if tbz is not None else "") + f". From here the ring continues to the other chair."}],
+                   "text": f"Computed barrier: <b>{ebar:.0f} kJ/mol</b> (B3LYP/def2-TZVP energy with zero-point energy; enthalpy {hbar:.0f} kJ/mol at 25 °C), against the textbook's 45 kJ/mol. The plotted curve and its {max(Erel):.0f} kJ/mol peak are B3LYP/6-31G* electronic energies. With the computed free energy of activation, {gbar:.0f} kJ/mol, the Eyring equation gives about {sci_rate} crossings per second from a chair to the twist-boat at 25 °C: far too fast for NMR to tell axial from equatorial hydrogens, so the spectrum shows one averaged peak; at −90 °C the flip slows enough to see two. Imaginary frequency of the transition state: {abs(d['imaginary'][0]):.0f}i cm⁻¹."}]})

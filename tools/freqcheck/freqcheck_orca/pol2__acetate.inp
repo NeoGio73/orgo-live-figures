@@ -1,0 +1,13 @@
+# frequency check of pol2_data/acetate.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz -1 1
+  C      1.445200    -0.090000     0.000000
+  C     -0.127700     0.003900    -0.000000
+  O     -0.741200    -1.092800     0.000000
+  O     -0.576300     1.179000     0.000000
+  H      1.854100     0.427000     0.880800
+  H      1.853900     0.428100    -0.880200
+  H      1.799700    -1.128900    -0.000600
+*

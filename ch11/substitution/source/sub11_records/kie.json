@@ -1,0 +1,25 @@
+{
+ "key": "kie",
+ "smiles": "BrCCc1ccccc1",
+ "benzylic_H": [
+  11,
+  12
+ ],
+ "scale": 0.9614,
+ "H": {
+  "stretch_cm1": [
+   3069.3,
+   3111.7
+  ],
+  "zpe_kj": 390.4720972182494
+ },
+ "D": {
+  "stretch_cm1": [
+   2233.7,
+   2311.6
+  ],
+  "zpe_kj": 372.6854809782411
+ },
+ "method": "B3LYP/6-31G* harmonic frequencies (analytic Hessian, density fitting); D = 2.0141 u on both benzylic H",
+ "seconds": 1067
+}

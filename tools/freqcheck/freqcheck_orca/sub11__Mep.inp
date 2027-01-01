@@ -1,0 +1,10 @@
+# frequency check of sub11_data/Me+.json (water geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq CPCM(Water)
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 1 1
+  C      0.000000     0.000000     0.000000
+  H      1.043900    -0.316900     0.007100
+  H     -0.796400    -0.745600    -0.009100
+  H     -0.247800     1.062400     0.002400
+*

@@ -1,0 +1,14 @@
+# frequency check of sub11_data/EtCl_w.json (water geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq CPCM(Water)
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -1.311300     0.360600    -0.000000
+  C     -0.153600    -0.618600     0.000000
+  Cl     1.464900     0.258000    -0.000000
+  H     -2.248600    -0.209300     0.000100
+  H     -1.295700     0.996700     0.890200
+  H     -1.295800     0.996400    -0.890400
+  H     -0.139400    -1.247400     0.890800
+  H     -0.139400    -1.247400    -0.890800
+*

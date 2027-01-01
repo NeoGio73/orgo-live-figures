@@ -1,0 +1,127 @@
+{
+ "_note": "sigma PySCF's thermo() used for each stored G (found from the stored entropy against a sigma = 1 rebuild from the stored geometry and frequencies) and the true rotational symmetry number (tools/symnum.py). Written Dec 26, 2026.",
+ "Br2": {
+  "used": 2,
+  "true": 2
+ },
+ "C2H3": {
+  "used": 1,
+  "true": 1
+ },
+ "C2H4": {
+  "used": 1,
+  "true": 4
+ },
+ "C2H5": {
+  "used": 1,
+  "true": 1
+ },
+ "C2H5Br": {
+  "used": 1,
+  "true": 1
+ },
+ "C2H6": {
+  "used": 1,
+  "true": 6
+ },
+ "C3H8": {
+  "used": 1,
+  "true": 2
+ },
+ "CH2": {
+  "used": 1,
+  "true": 2
+ },
+ "CH3": {
+  "used": 1,
+  "true": 6
+ },
+ "CH3Br": {
+  "used": 1,
+  "true": 3
+ },
+ "CH3Cl": {
+  "used": 1,
+  "true": 3
+ },
+ "CH3NH2": {
+  "used": 1,
+  "true": 1
+ },
+ "CH3O": {
+  "used": 1,
+  "true": 1
+ },
+ "CH3OH": {
+  "used": 1,
+  "true": 1
+ },
+ "CH4": {
+  "used": 1,
+  "true": 12
+ },
+ "Cl2": {
+  "used": 2,
+  "true": 2
+ },
+ "H2": {
+  "used": 2,
+  "true": 2
+ },
+ "H2O": {
+  "used": 2,
+  "true": 2
+ },
+ "H2O2": {
+  "used": 1,
+  "true": 2
+ },
+ "HBr": {
+  "used": 1,
+  "true": 1
+ },
+ "HCl": {
+  "used": 1,
+  "true": 1
+ },
+ "HF": {
+  "used": 1,
+  "true": 1
+ },
+ "NH2": {
+  "used": 2,
+  "true": 2
+ },
+ "NH3": {
+  "used": 1,
+  "true": 3
+ },
+ "OH": {
+  "used": 1,
+  "true": 1
+ },
+ "allyl": {
+  "used": 1,
+  "true": 2
+ },
+ "iPr": {
+  "used": 1,
+  "true": 1
+ },
+ "isobutane": {
+  "used": 1,
+  "true": 3
+ },
+ "propene": {
+  "used": 1,
+  "true": 1
+ },
+ "tBu": {
+  "used": 1,
+  "true": 3
+ },
+ "ts_abstraction": {
+  "used": 1,
+  "true": 3
+ }
+}

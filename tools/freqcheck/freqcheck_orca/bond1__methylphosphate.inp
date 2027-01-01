@@ -1,0 +1,15 @@
+# frequency check of bond1_data/methylphosphate.json (water geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq CPCM(Water)
+%pal nprocs 8 end
+%maxcore 3000
+* xyz -2 1
+  C      2.128500    -0.015400     0.000400
+  O      0.964300     0.779800     0.008100
+  P     -0.535400    -0.067400    -0.000800
+  O     -1.524500     1.106100    -0.010300
+  O     -0.525500    -0.898700     1.293500
+  O     -0.507400    -0.904400    -1.290900
+  H      2.178600    -0.657600    -0.892800
+  H      3.008200     0.641900     0.003500
+  H      2.181900    -0.670000     0.884700
+*

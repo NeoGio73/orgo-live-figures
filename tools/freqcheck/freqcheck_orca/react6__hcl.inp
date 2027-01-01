@@ -1,0 +1,8 @@
+# frequency check of react6_data/hcl.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  Cl     0.000000     0.000000     0.000000
+  H     -1.289400     0.000000     0.000000
+*

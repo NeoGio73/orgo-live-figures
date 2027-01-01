@@ -1,0 +1,29 @@
+# Chapter 30, cis-3,4-dimethylcyclobutene conrotatory opening: IRC rerun from the first run's TS (dmcb_conrot.xyz, dmcb_conrot.hess), MaxIter 500, then Opt + Freq of both ends
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF IRC
+%pal nprocs 8 end
+%maxcore 4000
+%irc
+  MaxIter 500
+  Direction both
+  InitHess read
+  Hess_Filename "dmcb_conrot.hess"
+end
+* xyzfile 0 1 dmcb_conrot.xyz
+
+$new_job
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF Opt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom
+  MaxIter 300
+end
+* xyzfile 0 1 dmcb_conrot_irc_IRC_F.xyz
+
+$new_job
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF Opt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom
+  MaxIter 300
+end
+* xyzfile 0 1 dmcb_conrot_irc_IRC_B.xyz

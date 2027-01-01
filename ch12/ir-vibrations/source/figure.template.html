@@ -42,7 +42,7 @@
 <main class="figure">
   <header class="head">
     <h1>Molecular vibrations and IR spectra, computed</h1>
-    <span class="where">Live figure for Sections 12.6–12.8: infrared spectroscopy</span>
+    <span class="where">Live figure for Sections 12.6–12.8: infrared spectroscopy (and Section 15.7 for the aromatics)</span>
   </header>
 
   <div class="body">
@@ -82,13 +82,13 @@
     <div class="speclegend"><span><i style="background:var(--ink)"></i>computed spectrum (% transmittance)</span><span><i style="background:var(--accent)"></i>one line per vibration: click to animate</span><span><i style="background:var(--spin-a)"></i>vibration shown</span></div>
   </div>
 
-  <p class="caption"><b>Live figure.</b> <span id="caption"></span> Each line under the spectrum is one way the molecule can vibrate; its height is how strongly that vibration absorbs IR light. Click a line, or a vibration in the list, to watch the atoms move. The motion is exaggerated so it can be seen.</p>
+  <p class="caption"><b>Live figure.</b> <span id="caption"></span> Each line under the spectrum is one way the molecule can vibrate; the taller the line, the more strongly that vibration absorbs IR light (heights on a square-root scale, with a small minimum so every vibration shows). The words strong, medium and weak in the panel come from the computed intensity (at least 100, 25 and 5 km/mol), for one molecule; the book's words describe real, usually liquid, samples. Click a line, or a vibration in the list, to watch the atoms move. The motion is exaggerated so it can be seen.</p>
 
-  <p class="caption"><b>Why the numbers differ a little from the book.</b> These spectra are for one molecule in the gas phase. The textbook's values come from real samples, usually liquids. Hydrogen bonding in a liquid broadens an O–H or N–H band and moves it about 200–300 cm<sup>&minus;1</sup> lower, so a computed alcohol O–H is sharp and near 3650 cm<sup>&minus;1</sup>. Computed C=O bands also come out 20–40 cm<sup>&minus;1</sup> above the textbook values. The patterns, which region each bond falls in and how the bands shift from one molecule to another, are what to look for.</p>
+  <p class="caption"><b>Why the numbers differ a little from the book.</b> These spectra are for one molecule in the gas phase. The textbook's values come from real samples, usually liquids. Hydrogen bonding in a liquid broadens an O–H band, moves it lower and makes it much stronger, so a computed alcohol O–H is sharp, weak and near 3600 cm<sup>&minus;1</sup>; N–H bands, hydrogen-bonded more weakly, land inside the book's range even here. Computed C=O bands come out about 25–45 cm<sup>&minus;1</sup> above the textbook values (more for the acid, whose book value is for hydrogen-bonded pairs). A few other bands fall a little outside the book's ranges, among them ≡C–H, C≡N and the aromatic out-of-plane bends; one scale factor can't fit every kind of vibration equally well. The patterns, which region each bond falls in and how the bands shift from one molecule to another, are what to look for.</p>
 
   <details>
     <summary>How this was computed</summary>
-    <p>Each molecule started from the lowest-energy of ten RDKit conformers (MMFF). Geometries were optimized and harmonic vibrational frequencies computed with B3LYP/6-31G* in PySCF, from the analytic Hessian. Wavenumbers are scaled by 0.9614, the standard factor for this method (Scott and Radom, <i>J. Phys. Chem.</i> 1996, 100, 16502). IR intensities come from the change in the computed dipole moment along each normal coordinate (central differences, step 0.02&nbsp;&#8491;&nbsp;amu<sup>1/2</sup>). The spectrum is drawn with a Lorentzian line 16&nbsp;cm<sup>&minus;1</sup> wide for every band. Vibration names were assigned automatically from how much each bond stretches in the motion; low-wavenumber motions are usually mixtures and are named only roughly.</p>
+    <p>Each molecule started from the lowest-energy of ten RDKit conformers (MMFF). Geometries were optimized and harmonic vibrational frequencies computed with B3LYP/6-31G* in PySCF, from the analytic Hessian. Wavenumbers are scaled by 0.9614, Scott and Radom's factor for B3LYP/6-31G(d) band positions (<i>J. Phys. Chem.</i> 1996, 100, 16502); PySCF's spherical d functions differ slightly from the Cartesian ones that factor was fitted with. p-Xylene's optimized geometry keeps one tiny imaginary frequency (9i cm<sup>&minus;1</sup>, a methyl twist), left out of the list. IR intensities come from the change in the computed dipole moment along each normal coordinate (central differences, step 0.02&nbsp;&#8491;&nbsp;amu<sup>1/2</sup>). The spectrum is drawn with a Lorentzian line 16&nbsp;cm<sup>&minus;1</sup> wide for every band. Vibration names were assigned automatically from how much each bond stretches in the motion; low-wavenumber motions are usually mixtures and are named only roughly.</p>
   </details>
 
   <p class="credit">&copy; 2026 John Picione, Daytona State College. Figure and text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Source and other figures: <a href="https://github.com/NeoGio73/orgo-live-figures">github.com/NeoGio73/orgo-live-figures</a>.</p>
@@ -148,7 +148,7 @@
       var b = document.createElement("button"); b.type = "button";
       b.className = m.intensity[i] < 5 ? "weak" : "";
       b.setAttribute("aria-pressed", String(i === k));
-      b.innerHTML = '<span class="w">' + fmt(m.freq[i]) + '</span><span>' + m.labels[i] + '</span><span class="bar" style="width:' + Math.max(2, Math.round(40 * Math.sqrt(m.intensity[i] / top))) + 'px"></span>';
+      b.innerHTML = '<span class="w">' + fmt(m.freq[i]) + '&nbsp;cm⁻¹</span><span>' + m.labels[i] + '</span><span class="bar" style="width:' + Math.max(2, Math.round(40 * Math.sqrt(m.intensity[i] / top))) + 'px"></span>';
       b.setAttribute("aria-label", fmt(m.freq[i]) + " per centimeter, " + m.labels[i] + ", " + strength(m.intensity[i]));
       b.addEventListener("click", function () { state.mode = i; update(); });
       host.appendChild(b);
@@ -203,7 +203,7 @@
   }
 
   var sync3d = function () {};
-  function update() { syncPanel(); sync3d(); }
+  function update() { syncPanel(); sync3d(); if (window.LFurl) LFurl({ view: state.key, mode: state.mode }); }
   $("pause").addEventListener("click", function () { state.paused = !state.paused; $("pause").textContent = state.paused ? "Play" : "Pause"; });
   if (state.paused) $("pause").textContent = "Play";
   window.addEventListener("message", function (e) {

@@ -1,0 +1,38 @@
+# Chapter 28, 9-methyladenine: B3LYP-D3(BJ)/6-31G* optimization (gas), then B3LYP-D3(BJ)/6-31+G* in gas and water (CPCM)
+# start: GFN2-xTB geometry (half of the pair from 1BNA)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF TightOpt
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 300 end
+* xyz 0 1
+  C     15.841562    15.691837    15.345768
+  N     16.401270    16.943559    14.922384
+  C     17.715440    17.262274    14.729621
+  N     17.912877    18.486940    14.344409
+  C     16.658687    19.036820    14.269651
+  C     16.173334    20.315624    13.925373
+  N     16.953565    21.331891    13.563117
+  N     14.842874    20.492634    13.971656
+  C     14.040323    19.494128    14.328539
+  N     14.379265    18.271891    14.669529
+  C     15.702141    18.075136    14.630642
+  H     16.217195    15.418636    16.333813
+  H     14.760330    15.812475    15.387753
+  H     16.093645    14.899666    14.637990
+  H     18.501514    16.549773    14.888129
+  H     16.548912    22.243677    13.341339
+  H     17.947041    21.187529    13.543502
+  H     12.984756    19.730166    14.336231
+*
+
+$new_job
+! B3LYP D3BJ 6-31+G* RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 A.xyz
+
+$new_job
+! B3LYP D3BJ 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 A.xyz

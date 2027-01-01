@@ -1,0 +1,13 @@
+# frequency check of bond1_data/methylamine.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C     -0.732500     0.000000    -0.000000
+  N      0.732500     0.000000     0.000000
+  H     -1.091100    -0.614900    -0.832800
+  H     -1.091100     1.020600    -0.173500
+  H     -1.212300    -0.371900     0.922700
+  H      1.076000     0.563700     0.775600
+  H      1.076000    -0.944000     0.167800
+*

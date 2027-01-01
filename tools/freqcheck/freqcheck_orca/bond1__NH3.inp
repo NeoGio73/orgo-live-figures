@@ -1,0 +1,10 @@
+# frequency check of bond1_data/NH3.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  N      0.000000     0.000000     0.000000
+  H     -0.492100    -0.797500    -0.400500
+  H     -0.446800     0.828900    -0.389600
+  H      0.939000    -0.023500    -0.395100
+*

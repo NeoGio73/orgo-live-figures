@@ -1,0 +1,31 @@
+# Chapter 11, chlorocyclohexane_Cleq: B3LYP/6-31G* optimization in the gas phase (start: lowest MMFF chair of 60), then a B3LYP/6-31+G* single point
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Opt
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 200 end
+* xyz 0 1
+  Cl     2.968289     0.954233     0.084301
+  C      1.294690     0.447797     0.449747
+  C      0.305207     1.412810    -0.203933
+  C     -1.137344     0.968689     0.031444
+  C     -1.365869    -0.468864    -0.428028
+  C     -0.370970    -1.431450     0.215013
+  C      1.072451    -0.990057    -0.020154
+  H      1.186723     0.496660     1.539356
+  H      0.441624     2.424548     0.196553
+  H      0.489436     1.469788    -1.284665
+  H     -1.820993     1.639114    -0.501459
+  H     -1.374901     1.052485     1.099132
+  H     -1.270206    -0.521802    -1.519561
+  H     -2.388350    -0.776508    -0.181730
+  H     -0.518812    -2.439074    -0.189548
+  H     -0.563570    -1.488453     1.293470
+  H      1.749330    -1.670944     0.509789
+  H      1.303266    -1.078972    -1.089727
+*
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 chlorocyclohexane_Cleq.xyz

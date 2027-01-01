@@ -1,0 +1,68 @@
+{
+"key": "NH3_pl",
+"smiles": "N",
+"charge": 0,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -56.54833084695578,
+"energy_water_hartree": -56.55556407780111,
+"atoms": [
+{
+"el": "N",
+"xyz": [
+0.0,
+0.0,
+0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-0.5245,
+-0.8529,
+-0.0058
+]
+},
+{
+"el": "H",
+"xyz": [
+-0.4764,
+0.8807,
+0.0059
+]
+},
+{
+"el": "H",
+"xyz": [
+1.0009,
+-0.0278,
+-0.0001
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.0013
+],
+[
+0,
+2,
+1.0013
+],
+[
+0,
+3,
+1.0013
+]
+],
+"iao_charges": [
+-0.811,
+0.27,
+0.27,
+0.27
+],
+"name": "ammonia, planar nitrogen (inversion transition state)",
+"planar_constraint": true,
+"seconds": 17
+}

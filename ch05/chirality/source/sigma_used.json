@@ -1,0 +1,43 @@
+{
+ "_note": "sigma PySCF's thermo() used for each stored G (found from the stored entropy against a sigma = 1 rebuild from the stored geometry and frequencies) and the true rotational symmetry number (tools/symnum.py). Written Dec 26, 2026.",
+ "inv_NH3:min": {
+  "used": 3,
+  "true": 3
+ },
+ "inv_NH3:ts": {
+  "used": 6,
+  "true": 6
+ },
+ "inv_NHMeEt:min": {
+  "used": 1,
+  "true": 1
+ },
+ "inv_NHMeEt:ts": {
+  "used": 1,
+  "true": 1
+ },
+ "inv_PH3:min": {
+  "used": 3,
+  "true": 3
+ },
+ "inv_PH3:ts": {
+  "used": 1,
+  "true": 6
+ },
+ "inv_PMePrPh:min": {
+  "used": 1,
+  "true": 1
+ },
+ "inv_PMePrPh:ts": {
+  "used": 1,
+  "true": 1
+ },
+ "inv_SMe3:min": {
+  "used": 1,
+  "true": 3
+ },
+ "inv_SMe3:ts": {
+  "used": 1,
+  "true": 3
+ }
+}

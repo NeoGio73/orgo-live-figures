@@ -1,0 +1,26 @@
+# Chapter 30, allyl vinyl ether: B3LYP-D3(BJ)/6-31G* Opt + Freq, then def2-TZVP single point (start: GFN2-xTB, lowest of 12 conformers)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF Opt Freq
+%pal nprocs 8 end
+%maxcore 4000
+* xyz 0 1
+  C      2.524373    -0.040056    -0.687310
+  C      1.754465    -1.027733    -0.257872
+  O      0.444366    -0.999865     0.070793
+  C     -0.235041     0.236541    -0.053196
+  C     -1.652926     0.044025     0.385922
+  C     -2.699742     0.536414    -0.247062
+  H      3.558566    -0.225000    -0.907428
+  H      2.174251     0.965355    -0.835697
+  H      2.136788    -2.030618    -0.119281
+  H     -0.192153     0.593073    -1.091054
+  H      0.251139     0.986788     0.591810
+  H     -1.764600    -0.544848     1.285220
+  H     -2.597072     1.117634    -1.148964
+  H     -3.702413     0.388292     0.114304
+*
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 ave.xyz

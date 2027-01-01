@@ -1,0 +1,90 @@
+{
+"key": "MeCl_w",
+"smiles": "CCl",
+"charge": 0,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
+"energy_hartree": -500.107659946989,
+"energy_water_hartree": -500.1124934513555,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+-0.9087,
+0.0,
+0.0
+]
+},
+{
+"el": "Cl",
+"xyz": [
+0.9087,
+-0.0,
+-0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.2429,
+0.3468,
+-0.9769
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.2429,
+-1.0194,
+0.1881
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.2429,
+0.6726,
+0.7888
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.8173
+],
+[
+0,
+2,
+1.0892
+],
+[
+0,
+3,
+1.0892
+],
+[
+0,
+4,
+1.0892
+]
+],
+"iao_charges": [
+-0.374,
+-0.16,
+0.178,
+0.178,
+0.178
+],
+"name": "chloromethane",
+"seconds": 27,
+"iao_charges_gas": [
+-0.376,
+-0.123,
+0.166,
+0.166,
+0.166
+],
+"energy_water_check_hartree": -500.11249355607873,
+"seconds_water_props": 4
+}

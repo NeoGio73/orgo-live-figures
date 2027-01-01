@@ -1,0 +1,81 @@
+{
+"key": "MeCl",
+"smiles": "CCl",
+"charge": 0,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; gas-phase geometry",
+"energy_hartree": -500.1077246511377,
+"energy_water_hartree": -500.1123909548187,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+-0.9015,
+0.0,
+0.0
+]
+},
+{
+"el": "Cl",
+"xyz": [
+0.9015,
+-0.0,
+-0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.2476,
+0.3974,
+0.9544
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.2476,
+0.6278,
+-0.8214
+]
+},
+{
+"el": "H",
+"xyz": [
+-1.2476,
+-1.0252,
+-0.133
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.8031
+],
+[
+0,
+2,
+1.0902
+],
+[
+0,
+3,
+1.0902
+],
+[
+0,
+4,
+1.0902
+]
+],
+"iao_charges": [
+-0.38,
+-0.115,
+0.165,
+0.165,
+0.165
+],
+"name": "chloromethane",
+"seconds": 20
+}

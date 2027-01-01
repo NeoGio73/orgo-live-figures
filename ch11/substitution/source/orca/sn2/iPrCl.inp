@@ -1,0 +1,24 @@
+# Chapter 11, iPrCl: B3LYP/6-31+G* minimum in the gas phase, then a water single point
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF TightOpt Opt Freq
+%pal nprocs 8 end
+%maxcore 4000
+%geom MaxIter 200 end
+* xyz 0 1
+  C      0.772000    -1.274900     0.137800
+  C      0.116800     0.000000    -0.377200
+  C      0.772400     1.274700     0.137800
+  Cl    -1.661200     0.000200     0.101600
+  H      0.750600    -1.309600     1.231900
+  H      0.267600    -2.165400    -0.247400
+  H      1.819700    -1.302400    -0.187900
+  H      0.093700     0.000000    -1.469900
+  H      1.820000     1.302000    -0.187900
+  H      0.268200     2.165300    -0.247400
+  H      0.751000     1.309400     1.231900
+*
+
+$new_job
+! B3LYP 6-31+G* RIJCOSX def2/J TightSCF CPCM(Water)
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 iPrCl.xyz

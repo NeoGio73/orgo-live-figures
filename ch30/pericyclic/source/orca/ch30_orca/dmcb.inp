@@ -1,0 +1,28 @@
+# Chapter 30, cis-3,4-dimethylcyclobutene: B3LYP-D3(BJ)/6-31G* Opt + Freq, then def2-TZVP single point (start: GFN2-xTB, lowest of 12 conformers)
+! B3LYP D3BJ 6-31G* RIJCOSX def2/J TightSCF Opt Freq
+%pal nprocs 8 end
+%maxcore 4000
+* xyz 0 1
+  C     -1.435780    -0.986406    -0.205226
+  C     -0.578099     0.128213    -0.779565
+  C     -0.774554     1.500347    -0.185066
+  C      0.479179     1.612222     0.237391
+  C      0.900878     0.260186    -0.281211
+  C      1.404965    -0.732918     0.751986
+  H     -1.067505    -1.958396    -0.526156
+  H     -2.461536    -0.875538    -0.552030
+  H     -1.439537    -0.953826     0.881002
+  H     -0.648919     0.113577    -1.871410
+  H     -1.641573     2.135459    -0.147140
+  H      1.034476     2.374251     0.754578
+  H      1.614778     0.315574    -1.108637
+  H      0.750004    -0.758448     1.618785
+  H      2.399214    -0.441797     1.085841
+  H      1.464011    -1.732501     0.326858
+*
+
+$new_job
+! B3LYP D3BJ def2-TZVP RIJCOSX def2/J TightSCF
+%pal nprocs 8 end
+%maxcore 4000
+* xyzfile 0 1 dmcb.xyz

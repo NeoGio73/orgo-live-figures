@@ -1,0 +1,10 @@
+# frequency check of alk9_data/acetylene.json (gas geometry), orgo-live-figures
+! B3LYP 6-31G* RIJCOSX def2/J TightSCF Freq
+%pal nprocs 8 end
+%maxcore 3000
+* xyz 0 1
+  C      0.602600     0.000000     0.000000
+  C     -0.602600     0.000000     0.000000
+  H      1.669100     0.000000     0.000000
+  H     -1.669100    -0.000000    -0.000000
+*

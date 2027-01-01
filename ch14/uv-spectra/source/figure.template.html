@@ -49,8 +49,8 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
   </div>
   <div class="wide">
     <table class="cmp" id="cmp">
-      <caption>Computed transitions (singlet excited states) for this molecule</caption>
-      <thead><tr><th>State</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr></thead>
+      <caption id="cmpcap">Computed transitions (singlet excited states) for this molecule</caption>
+      <thead id="cmphead"><tr><th>State</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -113,13 +113,25 @@ svg.ediag .gap { stroke: #c0392b; stroke-width: 1.8; }
     $("vname").textContent = V.title; $("vtext").innerHTML = V.text;
     $("v1").textContent = V.calc; $("s1").textContent = V.calcsub; $("v2").textContent = V.bookval; $("s2").textContent = V.booksub;
     var tb = document.querySelector("#cmp tbody"); tb.innerHTML = "";
-    series[0].states.forEach(function (st, i) {
-      var tr = document.createElement("tr");
-      tr.innerHTML = "<td>S" + (i + 1) + "</td><td>" + Math.round(st.nm) + " nm</td><td>" + st.eV.toFixed(2) + " eV</td><td>" + (st.f < 0.0005 ? "0.000 (forbidden)" : st.f.toFixed(3)) + "</td>";
-      tb.appendChild(tr);
-    });
+    function cells(st) { return "<td>" + Math.round(st.nm) + " nm</td><td>" + st.eV.toFixed(2) + " eV</td><td>" + (st.f < 1e-6 ? "0 (symmetry-forbidden)" : st.f < 0.0005 ? "≈ 0 (dark)" : st.f.toFixed(3)) + "</td>"; }
+    if (series.length > 1) {
+      // several molecules: one row each, its strongest computed band
+      $("cmpcap").textContent = "Strongest computed band (π → π*) of each molecule";
+      $("cmphead").innerHTML = "<tr><th>Molecule</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr>";
+      series.forEach(function (sr) {
+        var best = sr.states.reduce(function (a, b) { return b.f > a.f ? b : a; });
+        var tr = document.createElement("tr"); tr.innerHTML = "<td>" + sr.name + "</td>" + cells(best); tb.appendChild(tr);
+      });
+    } else {
+      $("cmpcap").textContent = "Computed transitions (singlet excited states) of " + series[0].name;
+      $("cmphead").innerHTML = "<tr><th>State</th><th>Wavelength</th><th>Energy</th><th>Oscillator strength</th></tr>";
+      series[0].states.forEach(function (st, i) {
+        var tr = document.createElement("tr"); tr.innerHTML = "<td>S" + (i + 1) + "</td>" + cells(st); tb.appendChild(tr);
+      });
+    }
   }
   function update() {
+    if (window.LFurl) LFurl({ view: state.v });
     Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === state.v)); });
     draw(); try { parent.postMessage({ liveFigure: "uv-spectra", view: state.v }, "*"); } catch (e) {}
   }

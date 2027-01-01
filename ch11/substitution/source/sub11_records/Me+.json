@@ -1,0 +1,79 @@
+{
+"key": "Me+",
+"smiles": "[CH3+]",
+"charge": 1,
+"method": "B3LYP/6-31+G* single points at B3LYP/6-31G* geometries (density fitting); water by IEF-PCM; geometry optimized in water; charges and surface potential from the water (IEF-PCM) density (recomputed Dec 2026)",
+"energy_hartree": -39.479673566308826,
+"energy_water_hartree": -39.605158364793304,
+"atoms": [
+{
+"el": "C",
+"xyz": [
+0.0,
+0.0,
+0.0
+]
+},
+{
+"el": "H",
+"xyz": [
+1.0439,
+-0.3169,
+0.0071
+]
+},
+{
+"el": "H",
+"xyz": [
+-0.7964,
+-0.7456,
+-0.0091
+]
+},
+{
+"el": "H",
+"xyz": [
+-0.2478,
+1.0624,
+0.0024
+]
+}
+],
+"bonds": [
+[
+0,
+1,
+1.0909
+],
+[
+0,
+2,
+1.091
+],
+[
+0,
+3,
+1.0909
+]
+],
+"iao_charges": [
+0.158,
+0.281,
+0.281,
+0.281
+],
+"name": "methyl cation",
+"esp_min_au": 0.2787705756448151,
+"esp_max_au": 0.3924753675969961,
+"seconds": 10,
+"iao_charges_gas": [
+0.154,
+0.282,
+0.282,
+0.282
+],
+"esp_min_gas": 0.27873981721176744,
+"esp_max_gas": 0.3918896601057442,
+"energy_water_check_hartree": -39.60515836359497,
+"seconds_water_props": 2
+}
