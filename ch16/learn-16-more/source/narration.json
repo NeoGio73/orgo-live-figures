@@ -49,20 +49,20 @@
   "d04": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "No help from any group, so you need brute force, or a very strong base. That goes through benz-eyen: the base removes H C L or H B R and leaves a strained triple bond in the ring.",
-   "hash": "467e638661ea5511",
-   "seconds": 11.55,
-   "heard": "No help from any group, so you need brute force or a very strong base that goes through benzene. The base removes HCl or HBr and leaves a strained triple bond in the ring.",
-   "match": 0.989
+   "text": "No help from any group, so you need brute force, or a very strong base. That goes through ben-zyne: the base removes H C L or H B R and leaves a strained triple bond in the ring.",
+   "hash": "7a020b56929d5feb",
+   "seconds": 12.3,
+   "heard": "No help from any group, so you need brute force or a very strong base. That goes through benzine. The base removes HCl or HBr and leaves a strained triple bond in the ring.",
+   "match": 0.993
   },
   "d05": {
    "who": "S",
    "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
-   "text": "How do we know benz-eyen is real if it can't be isolated?",
-   "hash": "80b22c575e243d24",
-   "seconds": 5.41,
+   "text": "How do we know ben-zyne is real if it can't be isolated?",
+   "hash": "05a0a763f25797cc",
+   "seconds": 5.07,
    "heard": "How do we know benzine is real if it can't be isolated?",
-   "match": 0.941
+   "match": 0.976
   },
   "d06": {
    "who": "T",
@@ -130,11 +130,11 @@
   "s03": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Elimination gives benz-eyen, which nucleophiles add to at either end.",
-   "hash": "f563ddde137a5de5",
-   "seconds": 4.91,
-   "heard": "Elimination gives benzene, which nucleophiles add to at either end.",
-   "match": 0.973
+   "text": "Elimination gives ben-zyne, which nucleophiles add to at either end.",
+   "hash": "5a614a94300516d4",
+   "seconds": 4.52,
+   "heard": "Elimination gives benzine, which nucleophiles add to at either end.",
+   "match": 0.982
   },
   "s04": {
    "who": "T",
