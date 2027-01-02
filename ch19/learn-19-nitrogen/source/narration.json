@@ -22,20 +22,20 @@
   "d01": {
    "who": "S",
    "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
-   "text": "Imines and enamines look totally different. Why are they in the same section?",
-   "hash": "bace75cf3193ac59",
-   "seconds": 6.74,
+   "text": "Eemines and enamines look totally different. Why are they in the same section?",
+   "hash": "7fd49c6bef81bf35",
+   "seconds": 7.34,
    "heard": "Imines and enamines look totally different. Why are they in the same section?",
-   "match": 1.0
+   "match": 0.976
   },
   "d02": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Because the mechanism is the same until the very end. Amine adds, you get a carbinolamine, acid helps water leave, and you're at an iminium ion. A primary amine still has an N H to lose, so you get the imine. A secondary amine doesn't, so a C H next door goes instead: enamine.",
-   "hash": "8a90a0ed779ed91f",
-   "seconds": 19.33,
-   "heard": "Because the mechanism is the same until the very end. Amine adds, you get a carbonyl amine. Acid helps water leave, and you're at an iminium ion. A primary amine still has an NH to lose, so you get the imine. A secondary amine doesn't, so a CH next door goes instead. Enamine.",
-   "match": 0.991
+   "text": "Because the mechanism is the same until the very end. Amine adds, you get a carbinolamine, acid helps water leave, and you're at an iminium ion. A primary amine still has an N H to lose, so you get the eemine. A secondary amine doesn't, so a C H next door goes instead: enamine.",
+   "hash": "cfcce9ebf23e7b21",
+   "seconds": 18.73,
+   "heard": "Because the mechanism is the same until the very end. Amine adds. You get a carbonyl amine. Acid helps water leave, and you're at an ammonium ion. A primary amine still has an NH to lose, so you get the imine. A secondary amine doesn't, so a CH next door goes instead. Imine.",
+   "match": 0.962
   },
   "d03": {
    "who": "S",

@@ -85,11 +85,11 @@
   "d08": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Write the mRNA, five prime to three prime, then cut it into threes from the start and look each one up in the codon table. Worked Example 28.2 gives loo-threo-sir-gly-sir-pro.",
-   "hash": "c70796ae6413a598",
-   "seconds": 11.89,
-   "heard": "Write the mRNA 5' to 3', then cut it into threes from the start and look each one up in the codon table. Worked example 28.2 gives leu-threo, ser-gly-ser-pro.",
-   "match": 0.939
+   "text": "Write the mRNA, five prime to three prime, then cut it into threes from the start and look each one up in the codon table. Worked Example 28.2 gives leucine-threonine-serine-glycine-serine-proline.",
+   "hash": "f397e430c394f1d4",
+   "seconds": 13.11,
+   "heard": "Write the mRNA 5' to 3', then cut it into threes from the start and look each one up in the codon table. Worked example 28.2 gives leucine, threonine, serine, glycine, serine, proline.",
+   "match": 0.97
   },
   "d09": {
    "who": "S",

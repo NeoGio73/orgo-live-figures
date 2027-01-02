@@ -40,20 +40,20 @@
   "d03": {
    "who": "S",
    "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
-   "text": "Why does aldolase make an imine first?",
-   "hash": "025ed9968d5d0a3a",
-   "seconds": 5.04,
+   "text": "Why does aldolase make an eemine first?",
+   "hash": "6a417b590cb2f1d7",
+   "seconds": 4.02,
    "heard": "Why does aldolase make an imine first?",
-   "match": 1.0
+   "match": 0.952
   },
   "d04": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "A protonated imine, an iminium ion, is positively charged, so it pulls electrons much harder than a neutral ketone. That makes the retro-aldol much easier. The live figure compares the two.",
-   "hash": "d3b812f506f003e5",
-   "seconds": 12.38,
-   "heard": "A protonated imine, an iminium ion, is positively charged, so it pulls electrons much harder than a neutral ketone. That makes the retro aldol much easier. The live figure compares the two.",
-   "match": 1.0
+   "text": "A protonated eemine, an iminium ion, is positively charged, so it pulls electrons much harder than a neutral ketone. That makes the retro-aldol much easier. The live figure compares the two.",
+   "hash": "ed1adcf9782ee281",
+   "seconds": 12.67,
+   "heard": "A protonated imine, an iminium ion, is positively charged, so it pulls electrons much harder than a neutral ketone. That makes the retroaldol much easier. The live figure compares the two.",
+   "match": 0.99
   },
   "d05": {
    "who": "S",
@@ -85,11 +85,11 @@
   "d08": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "It sits between a positive nitrogen and a sulfur, which stabilize the ill-ide. Its P K A is about 18, not 50 like an ordinary C H. The live figure computes it against an imidazolium ion.",
-   "hash": "b577b42d13ed335e",
-   "seconds": 12.98,
-   "heard": "It sits between a positive nitrogen and a sulfur, which stabilize the illide. Its pKa is about 18, not 50 like an ordinary CH. The live figure computes it against an imidazolium ion.",
-   "match": 1.0
+   "text": "It sits between a positive nitrogen and a sulfur, which stabilize the yeelide. Its P K A is about 18, not 50 like an ordinary C H. The live figure computes it against an imidazolium ion.",
+   "hash": "14699d10ca720a55",
+   "seconds": 12.96,
+   "heard": "It sits between a positive nitrogen and a sulfur, which stabilize the ylide. Its pKa is about 18, not 50 like an ordinary CH. The live figure computes it against an imidazol nion.",
+   "match": 0.98
   },
   "d09": {
    "who": "S",
@@ -103,11 +103,11 @@
   "d10": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Once the ill-ide adds to pyruvate, the C double bond N plus is two atoms from the carboxylate, just like the carbonyl in a beta-keto acid. So C O two leaves easily.",
-   "hash": "67ef87bd41163ecb",
-   "seconds": 11.21,
-   "heard": "Once the ilide adds to pyruvate, the C double bond N plus is two atoms from the carboxylate, just like the carbonyl in a beta-keto acid. So CO2 leaves easily.",
-   "match": 0.996
+   "text": "Once the yeelide adds to pyruvate, the C double bond N plus is two atoms from the carboxylate, just like the carbonyl in a beta-keto acid. So C O two leaves easily.",
+   "hash": "b71d5551bece113f",
+   "seconds": 11.34,
+   "heard": "Once the yeelide adds to pyruvate, the C double bond N plus is two atoms from the carboxylate, just like the carbonyl in a beta-keto acid. So CO2 leaves easily.",
+   "match": 1.0
   },
   "s01": {
    "who": "T",

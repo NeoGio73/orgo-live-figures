@@ -96,12 +96,12 @@ How the table is used:
 | PITC | P I T C | Phenyl isothiocyanate (Edman degradation). |
 | DCC | D C C | |
 | Rh | rhodium | The metal, as in a chiral Rh catalyst. |
-| Ala | al-uh | Three-letter amino-acid codes, as chemists say them: AL-uh. |
-| Ser | sir | |
-| Leu | loo | |
-| Thr | threo | |
-| Gly | gly | |
-| Pro | pro | |
+| Ala | alanine | Three-letter amino-acid codes are read as the full names, chosen by ear over "al-uh", "sir", "loo" (January 2027). |
+| Ser | serine | |
+| Leu | leucine | |
+| Thr | threonine | |
+| Gly | glycine | |
+| Pro | proline | |
 | ↔ | pairs with | As in a codon and its anticodon, UUC ↔ GAA. |
 | UUC | U U C | Codons are read letter by letter. |
 | GAA | G A A | |
@@ -182,12 +182,13 @@ How the table is used:
 | -ol | oll | The alcohol suffix; otherwise it can sound like "-al", the aldehyde suffix. |
 | basicity | bay-sis-ity | bay-SIS-ih-tee; plural basicities ("bay-sis-ities"). |
 | basicities | bay-sis-ities | |
-| ylide | ill-ide | ILL-id; otherwise the voice says "eyelid". |
-| ligase | lie-gase | LIE-gace, the enzyme. |
-| glycal | gly-kal | GLY-kal, so it is not heard as glycol. |
+| ylide | yeelide | YEE-lide, chosen by ear over "ill-ide" and "ylide" as written (January 2027). |
+| ligase | lie-gase | LIE-gace, the enzyme. Confirmed by ear (January 2027). |
+| glycal | gly-kal | GLY-kal, so it is not heard as glycol. Confirmed by ear (January 2027). |
 | solvation | sol-vay-shun | Otherwise heard as "salvation" or "salivation". |
 | silyl | sigh-lil | SIGH-lil, as in silyl ether. Chosen by ear over "sill-ill", "sil-il", "silil" and "sill-ul" (January 2027). |
-| enol | ee-nol | EE-nol. Also covers enols. |
+| imine | eemine | EE-meen, as chosen by ear (January 2027); as written the voice said "I mean". Also covers imines. |
+| enol | ee-nol | EE-nol. Also covers enols. Confirmed by ear (January 2027). |
 | enolate | ee-nol-ate | |
 | enolize | ee-nol-ize | Also covers enolizes. |
 | enolized | ee-nol-ized | |

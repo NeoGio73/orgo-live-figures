@@ -85,11 +85,11 @@
   "d08": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "It forms an imine with the amino acid. Its protonated pyridine ring then soaks up the electrons when the alpha proton comes off, so the C double bond N can move and the nitrogen ends up on the pyridoxamine.",
-   "hash": "07f0f788655c18ff",
-   "seconds": 13.24,
+   "text": "It forms an eemine with the amino acid. Its protonated pyridine ring then soaks up the electrons when the alpha proton comes off, so the C double bond N can move and the nitrogen ends up on the pyridoxamine.",
+   "hash": "c05ffb8bd0f042b3",
+   "seconds": 13.53,
    "heard": "It forms an imine with the amino acid. Its protonated pyridine ring then soaks up the electrons when the alpha proton comes off, so the C double bond N can move, and the nitrogen ends up on the pyridoxamine.",
-   "match": 1.0
+   "match": 0.991
   },
   "d09": {
    "who": "S",
@@ -166,11 +166,11 @@
   "s07": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Imine tautomerization.",
-   "hash": "c1643fac7d3c2f05",
-   "seconds": 2.09,
+   "text": "Eemine tautomerization.",
+   "hash": "44d5ff34a9cf316b",
+   "seconds": 2.04,
    "heard": "Imine tautomerization.",
-   "match": 1.0
+   "match": 0.927
   },
   "s08": {
    "who": "T",

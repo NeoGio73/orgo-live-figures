@@ -22,11 +22,11 @@
   "d01": {
    "who": "S",
    "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
-   "text": "Isn't al-uh-sir the same as sir-al-uh? Same two amino acids.",
-   "hash": "3314cd52074d9280",
-   "seconds": 8.39,
-   "heard": "Isn't \"ol a sir\" the same as \"sir ol a\"? Same two amino acids.",
-   "match": 0.884
+   "text": "Isn't alanine-serine the same as serine-alanine? Same two amino acids.",
+   "hash": "19dee74c7388193c",
+   "seconds": 7.13,
+   "heard": "Isn't alanine-serine the same as serine-alanine? Same two amino acids.",
+   "match": 1.0
   },
   "d02": {
    "who": "T",
@@ -85,11 +85,11 @@
   "d08": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Mix alanine, leucine and D C C and you get al-uh-loo, loo-al-uh, al-uh-al-uh, loo-loo and longer chains. Block every end except the two you want to join and only one amide can form.",
-   "hash": "d5daf45ed858ff5e",
-   "seconds": 14.08,
-   "heard": "Mix alanine, leucine, and DCC, and you get al, uh, lu, lu, al, uh, al, al, lu, lu, and longer chains. Block every end except the two you want to join, and only one amide can form.",
-   "match": 0.939
+   "text": "Mix alanine, leucine and D C C and you get alanine-leucine, leucine-alanine, alanine-alanine, leucine-leucine and longer chains. Block every end except the two you want to join and only one amide can form.",
+   "hash": "0e4156afa7d33732",
+   "seconds": 13.82,
+   "heard": "Mix alanine, leucine, and DCC, and you get alanine-leucine, leucine-alanine, alanine-alanine, leucine-leucine, and longer chains. Block every end except the two you want to join, and only one amide can form.",
+   "match": 1.0
   },
   "d09": {
    "who": "S",
@@ -112,11 +112,11 @@
   "s01": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Al-uh-sir versus sir-al-uh.",
-   "hash": "7d03baa13e53a8f4",
-   "seconds": 3.55,
-   "heard": "El Sir versus Sir El...",
-   "match": 0.778
+   "text": "Alanine-serine versus serine-alanine.",
+   "hash": "bf265a92c07a3783",
+   "seconds": 3.13,
+   "heard": "Alanine-serine versus serine-alanine.",
+   "match": 1.0
   },
   "s02": {
    "who": "T",
