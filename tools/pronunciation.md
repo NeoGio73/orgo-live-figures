@@ -151,6 +151,12 @@ How the table is used:
 | pH | P H | |
 | π | pi | Greek letters are read by name. |
 | δ+ | delta plus | Partial charges. |
+| ΔE | delta E | Energy and free-energy changes. |
+| ΔG | delta G | |
+| ΔH | delta H | |
+| ΔS | delta S | |
+| −RT | minus R T | |
+| ln K | natural log of K | |
 | δ− | delta minus | |
 | −log | minus log | |
 | Ka | K A | |
@@ -204,6 +210,7 @@ How the table is used:
 | cumene | kyoo-meen | KYOO-meen; otherwise heard as "cumin". |
 | tert-butoxide | tert butoxide | Without the hyphen the voice says "tert" cleanly. |
 | tert-butyl | tert butyl | |
+| tert-Butyl | tert butyl | Written with a capital B. |
 | cis | sis | Said "sis"; the voice otherwise sometimes spells it out, C-I-S. Also fixes eleven-cis. |
 | s-cis | ess-sis | The s-cis conformation. Written "s cis", the voice can ramble; check s-cis lines by ear. The student's short question "And s-cis?" (14.4–14.6, conversation line 11) uses a take chosen by ear, spelled "And S, sis?" for that line only (kept in its narration.json). |
 | CH | C H | As in CH, CH two and CH three: read letter by letter, not as "ch". |

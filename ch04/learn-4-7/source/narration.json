@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is axial tert butyl so much worse than axial methyl?",
+   "hash": "0b79c8723c5abb82",
+   "seconds": 5.69,
+   "heard": "Why is axial tert-butyl so much worse than axial methyl?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A methyl can turn so one hydrogen points away from the axial hydrogens. A tert butyl always has a methyl pointing straight at them, wherever it turns. That's why its value, 11.4 kilojoules per mole per interaction, is three times methyl's.",
+   "hash": "c357e5c4aaf6c16e",
+   "seconds": 14.79,
+   "heard": "A methyl can turn so one hydrogen points away from the axial hydrogens. A tert-butyl always has a methyl pointing straight at them, wherever it turns. That's why its value, 11.4 kilojoules per mole per interaction, is three times methyl's.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Are the Table 4.1 numbers exact?",
+   "hash": "d83c137c6720829f",
+   "seconds": 3.74,
+   "heard": "Are the table 4.1 numbers exact?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "They're good averages from experiment. The live figure recomputes the axial–equatorial difference for eleven substituents and compares them, and also shows how a molecular mechanics force field does.",
+   "hash": "4219042909e77aab",
+   "seconds": 11.34,
+   "heard": "They're good averages from experiment. The live figure recomputes the axial equatorial difference for 11 substituents and compares them, and also shows how a molecular mechanics force field does.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is molecular mechanics the same as what the live figures use?",
+   "hash": "b00425535cd32a70",
+   "seconds": 4.62,
+   "heard": "Is molecular mechanics the same as what the live figures use?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No. Molecular mechanics treats atoms as balls on springs, which is very fast. Most of the live figures solve for the electrons with quantum chemistry, slower but more fundamental. Comparing them shows where the simple model works.",
+   "hash": "1cb1cb7b296628dc",
+   "seconds": 14.45,
+   "heard": "No.  Molecular mechanics treats atoms as balls on springs, which is very fast. Most of the live figures solve for the electrons with quantum chemistry, slower but more fundamental. Comparing them shows where the simple model works.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Delta E equals minus R T natural log of K.",
+   "hash": "b2de9626e5072eee",
+   "seconds": 3.81,
+   "heard": "Delta E equals minus RT natural log of K.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Axial H's on C3 and C5.",
+   "hash": "0717be37cd34bcf4",
+   "seconds": 2.82,
+   "heard": "Axial Hs on C3 and C5.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "tert butyl is huge.",
+   "hash": "ddf1e54a91527939",
+   "seconds": 2.14,
+   "heard": "tert-Butyl is huge.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sum the strain.",
+   "hash": "284f416cd2312a25",
+   "seconds": 1.41,
+   "heard": "Sum the strain.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Steroids, norbornane.",
+   "hash": "599a26a2be42d9f8",
+   "seconds": 2.4,
+   "heard": "Steroids, norbornane.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Iterate to a minimum.",
+   "hash": "589effc79a795112",
+   "seconds": 1.62,
+   "heard": "Iterate to a minimum.",
+   "match": 1.0
+  }
+ }
+}

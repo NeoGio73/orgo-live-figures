@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If sis and trans have the same atoms and connections, why aren't they the same compound?",
+   "hash": "caea3b1b614e3ef0",
+   "seconds": 7.18,
+   "heard": "If cis and trans have the same atoms and connections, why aren't they the same compound?",
+   "match": 0.986
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the ring locks the substituents on their faces. Getting from sis to trans would mean breaking a bond and putting it back on the other face. They're different compounds with different properties.",
+   "hash": "59e2cab8f4621fe7",
+   "seconds": 11.1,
+   "heard": "Because the ring locks the substituents on their faces. Getting from cis to trans would mean breaking a bond and putting it back on the other face. They're different compounds with different properties.",
+   "match": 0.994
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is cyclopentane strained if its angles are almost 109 degrees?",
+   "hash": "d80fb94fcafc3fbe",
+   "seconds": 7.5,
+   "heard": "Why is cyclopentane strained if its angles are almost 109 degrees?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Angle strain isn't the only kind. A flat cyclopentane would have every C H eclipsed with its neighbor: torsional strain. It puckers to relieve that, at the cost of a little angle strain, and ends up with 26 kilojoules per mole.",
+   "hash": "e11f1f89f3861c61",
+   "seconds": 13.66,
+   "heard": "Angle strain isn't the only kind. A flat cyclopentane would have every CH eclipsed with its neighbor, torsional strain. It puckers to relieve that at the cost of a little angle strain and ends up with 26 kilojoules per mole.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How does the live figure get strain without burning anything?",
+   "hash": "9e9ac1c1b9b37b9b",
+   "seconds": 4.49,
+   "heard": "How does the live figure get strain without burning anything?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It compares the computed energy of each ring with the same number of C H two units in a strain-free chain, the same comparison the heats of combustion make.",
+   "hash": "90893e8ef22d9088",
+   "seconds": 9.22,
+   "heard": "It compares the computed energy of each ring with the same number of CH2 units in a strain-free chain. The same comparison the heats of combustion make.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Drawn as polygons.",
+   "hash": "edaf66c8ec4f8d04",
+   "seconds": 2.35,
+   "heard": "Drawn as polygons.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Alphabetical ties.",
+   "hash": "1caa4c3bbcc2d48c",
+   "seconds": 1.7,
+   "heard": "Alphabetical ties.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Stereoisomers.",
+   "hash": "7f1082a1d49b2b14",
+   "seconds": 1.59,
+   "heard": "Stereoisomers.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Only partly right.",
+   "hash": "b8c9854bd7b2fd0d",
+   "seconds": 1.62,
+   "heard": "Only partly right.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Heats of combustion.",
+   "hash": "117c519a759317a3",
+   "seconds": 1.7,
+   "heard": "Heats of combustion.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Rings pucker.",
+   "hash": "42e0cd4b6db7899f",
+   "seconds": 1.38,
+   "heard": "Rings Pucker.",
+   "match": 1.0
+  }
+ }
+}
