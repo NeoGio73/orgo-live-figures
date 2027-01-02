@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are carboxylic acids so much more acidic than alcohols? Both have an O H.",
+   "hash": "4bc78c3a586ffaa3",
+   "seconds": 8.2,
+   "heard": "Why are carboxylic acids  so much more acidic than alcohols? Both have an OH.",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It's about the anion. An alkoxide has the negative charge stuck on one oxygen. A carboxylate shares it between two equivalent oxygens. That spread-out anion is more stable, so losing the proton is easier, by a factor of about 10 to the 11.",
+   "hash": "663e06e11275f0d3",
+   "seconds": 15.62,
+   "heard": "It's about the anion. An alkoxide has the negative charge stuck on one oxygen. A carboxylate shares it between two equivalent oxygens. That spread-out anion is more stable, so losing the proton is easier by a factor of about 10 to the 11.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is there proof the two oxygens are equal?",
+   "hash": "adb25c7f256c5350",
+   "seconds": 3.45,
+   "heard": "Is there proof the two oxygens are equal?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Crystal structures of sodium formate: both C O bonds are 127 picometers, right between formic acid's double bond at 120 picometers and single bond at 134 picometers.",
+   "hash": "69de080bb9ff95c6",
+   "seconds": 12.98,
+   "heard": "Crystal structures of sodium formate. Both CO bonds are 127 picometers, right between formic acid's double bond at 120 picometers and single bond at 134 picometers.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And in the body, are they acids or anions?",
+   "hash": "70b07f835bf7fb97",
+   "seconds": 5.2,
+   "heard": "And in the body, are they acids or anions?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Use Henderson–Hasselbalch: log of anion over acid equals P H minus P K A. For acetic acid at P H 7.3 that's 2.54, so about 350 acetate ions for every acetic acid molecule. That's why we say lactate and citrate.",
+   "hash": "e872cf3170f12796",
+   "seconds": 16.56,
+   "heard": "Use Henderson-Hasselbalch. Log of anion over acid equals pH minus pKa. For acetic acid at pH 7.3, that's 2.54. So about 350 acetate ions for every acetic acid molecule. That's why we say lactate and citrate.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The C O two H carbon is C1.",
+   "hash": "846dea3ac53adb8e",
+   "seconds": 2.93,
+   "heard": "The CO2H carbon is C1.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Or cyano as a substituent.",
+   "hash": "a99b3dab839402ab",
+   "seconds": 2.69,
+   "heard": "Or cyano as a substituent.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Strong association.",
+   "hash": "1678339b16f41c4a",
+   "seconds": 1.72,
+   "heard": "Strong association.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Resonance-stabilized anion.",
+   "hash": "a19044a61ec24719",
+   "seconds": 2.06,
+   "heard": "Resonance stabilized anion.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Equal sharing of the charge.",
+   "hash": "e6c41fd9cfbbd313",
+   "seconds": 1.93,
+   "heard": "Equal sharing of the charge.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "At cell P H, acids are anions.",
+   "hash": "f2b46b4679da7061",
+   "seconds": 2.87,
+   "heard": "At cell pH, acids are anions.",
+   "match": 1.0
+  }
+ }
+}

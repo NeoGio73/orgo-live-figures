@@ -85,11 +85,11 @@
   "d08": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "IR: a broad O H band near 3300 to 3400 and a strong C O near 1050. In proton NMR, the H's on the carbon with the oxygen sit at 3.4 to 4.5, and the O H peak disappears if you shake the sample with D two O.",
-   "hash": "fd7d535251942ff6",
-   "seconds": 16.59,
-   "heard": "IR, a broad OH band near 3300 to 3400 and a strong CO near 1050. In proton NMR, the Hs on the carbon with the oxygen sit at 3.4 to 4.5, and the OH peak disappears if you shake the sample with D2O.",
-   "match": 0.981
+   "text": "IR: a broad O H band near thirty-three hundred to thirty-four hundred and a strong C O near ten fifty. In proton NMR, the H's on the carbon with the oxygen sit at 3.4 to 4.5, and the O H peak disappears if you shake the sample with D two O.",
+   "hash": "d773dde23be47053",
+   "seconds": 16.61,
+   "heard": "IR, a broad OH band near 3300 to 3400, and a strong CO near 1050. In proton NMR, the Hs on the carbon with the oxygen sit at 3.4 to 4.5, and the OH peak disappears if you shake the sample with D2O.",
+   "match": 0.957
   },
   "d09": {
    "who": "S",

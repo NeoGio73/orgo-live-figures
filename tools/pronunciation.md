@@ -57,6 +57,15 @@ How the table is used:
 | SN2 | S N two | |
 | C=O | C double bond O | |
 | C=C | C double bond C | |
+| CO2H | C O two H | The carboxyl group. |
+| CO2 | C O two | |
+| σ | sigma | |
+| 1710 | seventeen ten | Wavenumbers, as chemists say them. |
+| 2250 | twenty-two fifty | |
+| 2500 | twenty-five hundred | |
+| 3300 | thirty-three hundred | |
+| 3400 | thirty-four hundred | |
+| 1050 | ten fifty | |
 | R–C=O | R C double bond O | |
 | R–C | R C | |
 | CH2 | C H two | Written CH₂ on the pages; subscripts are read as plain digits. |

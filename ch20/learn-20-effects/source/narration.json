@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How can one acid be 33,000 times stronger than another when both are carboxylic acids?",
+   "hash": "97763fc2e80e8a5f",
+   "seconds": 8.62,
+   "heard": "How can one acid be 33,000 times stronger than another, when both are carboxylic acids?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Look at what's attached. Trifluoroacetic acid has three fluorines pulling electron density away from the carboxylate. That stabilizes the anion, so dissociation is much more favorable.",
+   "hash": "b0e03b7030cfd1cf",
+   "seconds": 10.81,
+   "heard": "Look at what's attached. Trifluoroacetic acid has three fluorines pulling the electron density away from the carboxylate. That stabilizes the anion, so dissociation is much more favorable.",
+   "match": 0.99
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Does it matter where the substituent is?",
+   "hash": "e824722467491474",
+   "seconds": 4.47,
+   "heard": "Does it matter where the substituent is?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A lot. Chlorine on carbon 2 drops the P K A to 2.86. Move it to carbon 4 and it's 4.52, nearly like no chlorine at all.",
+   "hash": "0587b693b653f369",
+   "seconds": 10.4,
+   "heard": "A lot. Chlorine on carbon 2 drops the pKa to 2.86. Move it to carbon 4, and it's 4.52, nearly like no chlorine at all.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And benzoic acids?",
+   "hash": "b72c18e671862599",
+   "seconds": 2.43,
+   "heard": "And benzoic acids.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same idea. Electron-withdrawing groups make the acid stronger, and those are exactly the deactivating groups from Chapter 16. So a P K A below benzoic acid's 4.19 tells you the group deactivates the ring.",
+   "hash": "6f8d6e495ef4026c",
+   "seconds": 14.24,
+   "heard": "Same idea. Electron-withdrawing groups make the acid stronger, and those are exactly the deactivating groups from Chapter 16. So a pKa below benzoic acid's 4.19 tells you the group deactivates the ring.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I make an acid from an alkyl halide?",
+   "hash": "c728c4c77789013f",
+   "seconds": 5.04,
+   "heard": "How do I make an acid from an alkyl halide?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two ways, each adding one carbon: cyanide then hydrolysis, or Grignard then C O two. Cyanide needs S N two, so no tertiary halides; the Grignard can't tolerate acidic hydrogens elsewhere in the molecule.",
+   "hash": "fd6a41edf8af2329",
+   "seconds": 13.35,
+   "heard": "Two ways, each adding one carbon. Cyanide then hydrolysis, or Grignard then CO2. Cyanide needs SN2, so no tertiary halides. The Grignard can't tolerate acidic hydrogens elsewhere in the molecule.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Equilibrium logic.",
+   "hash": "946c877d21f6afd5",
+   "seconds": 1.83,
+   "heard": "Equilibrium logic.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Electron withdrawal.",
+   "hash": "1c4a399ac31cf903",
+   "seconds": 1.67,
+   "heard": "Electron withdrawal.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "sigma effects fade.",
+   "hash": "3c8041452273f3b5",
+   "seconds": 1.8,
+   "heard": "SigmaFX fade.",
+   "match": 0.741
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Table 20.4.",
+   "hash": "915dd61465e2e041",
+   "seconds": 1.83,
+   "heard": "Table 20.4.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Primary or some secondary halides.",
+   "hash": "41e1b33e304192b2",
+   "seconds": 2.77,
+   "heard": "primary or some secondary halides.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No acidic hydrogens allowed.",
+   "hash": "1555e5e16862a082",
+   "seconds": 2.19,
+   "heard": "No acidic hydrogens allowed.",
+   "match": 1.0
+  }
+ }
+}
