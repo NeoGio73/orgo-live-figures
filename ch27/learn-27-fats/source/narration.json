@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are lipids defined by solubility instead of structure?",
+   "hash": "d10732a7f6f0dce2",
+   "seconds": 5.15,
+   "heard": "Why are lipids defined by solubility  instead of structure?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because they're so different structurally: fats, waxes, steroids, vitamins. What they share is that they dissolve in nonpolar solvents, not water.",
+   "hash": "e59598f765ce2112",
+   "seconds": 9.14,
+   "heard": "Because they're so different structurally. Fats, waxes, steroids, vitamins. What they share is that they dissolve in non-polar solvents, not water.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is butter solid and olive oil liquid?",
+   "hash": "2db5f24a454cbb4e",
+   "seconds": 4.52,
+   "heard": "Why is butter solid and olive oil liquid?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Butter's fatty acids are more saturated, so the chains are straight and pack into a crystal. Olive oil is about 80 percent oleic acid, whose sis double bond kinks the chain. The live figure shows the shapes.",
+   "hash": "d970ebefb82611df",
+   "seconds": 12.46,
+   "heard": "Butter's fatty acids are more saturated, so the chains are straight and pack into a crystal. Olive oil is about 80% oleic acid, whose cis double bond kinks the chain. The live figure shows the shapes.",
+   "match": 0.994
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And trans fats?",
+   "hash": "f3f36601fd3a242b",
+   "seconds": 2.12,
+   "heard": "And trans fats?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Partial hydrogenation turns some sis double bonds trans. A trans chain is almost as straight as a saturated one, and trans fats raise blood cholesterol. The FDA stopped calling them safe in 2015.",
+   "hash": "c406581e7a76108a",
+   "seconds": 12.41,
+   "heard": "Partial hydrogenation turns some cis double bonds trans. A trans chain is almost as straight as a saturated one, and trans fats raise blood cholesterol. The FDA stopped calling them safe in 2015.",
+   "match": 0.994
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How does soap actually remove grease?",
+   "hash": "0864d7c0c75c9880",
+   "seconds": 3.74,
+   "heard": "How does soap actually remove grease?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Each soap molecule has a charged head and an oily tail. The tails dissolve the grease and the heads face the water, so the grease ends up inside little balls called micelles that rinse away.",
+   "hash": "fc073a535d99eb5c",
+   "seconds": 10.89,
+   "heard": "Each soap molecule has a charged head and an oily tail. The tails dissolve the grease and the heads face the water. So the grease ends up inside little balls called micelles that rinse away.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And cell membranes are the same idea?",
+   "hash": "164aa25e8d58aa9d",
+   "seconds": 4.44,
+   "heard": "And cell membranes are the same idea.",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes, phospholipids have heads and tails too, but two tails each, so instead of balls they make a double layer, the lipid bilayer, about five nanometers thick.",
+   "hash": "f1c2af0158cfc494",
+   "seconds": 10.03,
+   "heard": "Yes, phospholipids have heads and tails too, but two tails each, so instead of balls, they make a double layer, the lipid bilayer, about five nanometers thick.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hydrolyzable or not.",
+   "hash": "ebf05fe3d9593580",
+   "seconds": 2.04,
+   "heard": "Hydrolyzable or not.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Fats and oils.",
+   "hash": "9411847b22e08eac",
+   "seconds": 1.54,
+   "heard": "Fats and oils.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Table 27.1.",
+   "hash": "584991579bedb05d",
+   "seconds": 2.01,
+   "heard": "Table 27.1.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Stearic 68.8  degrees Celsius, oleic 13.4  degrees Celsius.",
+   "hash": "ffa24084a4e93d4b",
+   "seconds": 5.46,
+   "heard": "Steric 68.8 degrees Celsius, oleic 13.4 degrees Celsius.",
+   "match": 0.993
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "FDA, 2015.",
+   "hash": "a00432136e19bece",
+   "seconds": 2.25,
+   "heard": "FDA, 2015.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 27.2.",
+   "hash": "abc00372da9b4d2b",
+   "seconds": 2.35,
+   "heard": "Figure 27.2.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Soluble C A two plus salts.",
+   "hash": "96df1d3f47050bd0",
+   "seconds": 2.74,
+   "heard": "Soluble Ca2+ salts.",
+   "match": 0.895
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 27.3.",
+   "hash": "2adb96b5e3c44e55",
+   "seconds": 2.01,
+   "heard": "Figure 27.3.",
+   "match": 1.0
+  }
+ }
+}

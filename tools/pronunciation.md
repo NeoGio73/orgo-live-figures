@@ -98,6 +98,19 @@ How the table is used:
 | Ala | al-uh | Three-letter amino-acid codes, as chemists say them: AL-uh. |
 | Ser | sir | |
 | Leu | loo | |
+| Ca2 | C A two | As in Ca²⁺. |
+| Na plus/K plus | N A plus and K plus | Written Na⁺/K⁺. |
+| C20 | C twenty | |
+| C–C | C C | |
+| A–B | A B | Steroid ring junctions. |
+| B–C | B C | |
+| C–D | C D | |
+| IPP | I P P | |
+| DMAPP | D M A P P | |
+| FPP | F P P | |
+| GPP | G P P | |
+| LDL | L D L | |
+| HDL | H D L | |
 | CoA | co-A | As in acetyl CoA. |
 | 1928–1945 | 1928 to 1945 | A range of years. |
 | 1650 | sixteen fifty | Wavenumbers, as chemists say them. |
@@ -122,6 +135,8 @@ How the table is used:
 | 2720 | twenty-seven twenty | |
 | 2820 | twenty-eight twenty | |
 | -al | al | The aldehyde suffix. |
+| di | die | The prefix said on its own, as in "mono, sesqui, di, tri". |
+| tri | try | |
 | -one | own | The ketone suffix, so it is not read as the number one. Confirmed by ear (January 2027). |
 | C–O | C O | |
 | NaBH4 | sodium borohydride | Common reagents are read by name, as chemists usually say them. |

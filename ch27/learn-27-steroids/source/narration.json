@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why can't the steroid rings flip like cyclohexane?",
+   "hash": "c410247d20363222",
+   "seconds": 5.25,
+   "heard": "Why can't the steroid rings flip like cyclohexane?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "They're fused. Flipping one chair would have to flip the ring it shares bonds with, and with trans fusions that's impossible.",
+   "hash": "32c61017621a4b9b",
+   "seconds": 6.79,
+   "heard": "They're fused. Flipping one chair would have to flip the ring it shares bonds with, and with transfusions, that's impossible.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is trans-decalin really more stable than sis?",
+   "hash": "c38a7caaf49d0fa6",
+   "seconds": 5.33,
+   "heard": "Is transdecalin  really more stable than cis?",
+   "match": 0.973
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. In trans-decalin each ring is attached to the other through equatorial bonds. The live figure computes the difference and compares it with the measured value.",
+   "hash": "58ea586e48e178cf",
+   "seconds": 9.69,
+   "heard": "Yes. In trans-decalin, each ring is attached to the other through equatorial bonds. The live figure computes the difference and compares it with the measured value.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How different are testosterone and estradiol?",
+   "hash": "4b273223a21d696b",
+   "seconds": 4.68,
+   "heard": "How different are testosterone and estradiol?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Barely. Estradiol has an aromatic A ring and no methyl at the A B junction. That small change makes a completely different hormone.",
+   "hash": "0ffe91fab2e96c13",
+   "seconds": 9.17,
+   "heard": "Barely. Estradiol has an aromatic A ring and no metal at the AB junction. That small change makes a completely different hormone.",
+   "match": 0.986
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How does a cell make four rings at once?",
+   "hash": "40930546a3d76515",
+   "seconds": 3.74,
+   "heard": "How does a cell make four rings at once?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The cyclase folds oxidosqualene into exactly the right shape, protonates the epoxide, and each double bond in turn attacks the cation before it. Then hydrogens and methyls shift, and a histidine takes a proton. Six C C bonds, four rings, seven chirality centers.",
+   "hash": "d9a83676966112fe",
+   "seconds": 17.84,
+   "heard": "The cyclase folds oxidosqualene into exactly the right shape, protonates the epoxide, and each double bond in turn attacks the cation before it. Then hydrogens and methyls shift, and histidine takes a proton. Six C-C bonds, four rings, seven chirality centers.",
+   "match": 0.998
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And L D L versus H D L?",
+   "hash": "5c1830904ff39d21",
+   "seconds": 4.02,
+   "heard": "And LDL versus HDL?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "L D L delivers cholesterol to tissues, H D L takes it away. You want low L D L and high H D L, and exercise is one of the best ways to raise H D L.",
+   "hash": "f29253eb94779615",
+   "seconds": 11.0,
+   "heard": "LDL delivers cholesterol to tissues. HDL takes it away. You want low LDL and high HDL, and exercise is one of the best ways to raise HDL.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "From lanosterol.",
+   "hash": "73ca7b03eb6c97b7",
+   "seconds": 1.52,
+   "heard": "From lanosterol.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A B either; B C, C D trans.",
+   "hash": "a34ae7f4521a25f8",
+   "seconds": 3.66,
+   "heard": "Uh, B either, B, C, C, D trans.",
+   "match": 0.914
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Section 27.6: equatorial is the more stable orientation.",
+   "hash": "7a0dd400ddacc5db",
+   "seconds": 5.36,
+   "heard": "Section 27.6: Equatorial is the more stable orientation.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Testosterone, estradiol, progesterone.",
+   "hash": "fbd5f5770989e905",
+   "seconds": 3.79,
+   "heard": "Testosterone, estradiol, progesterone.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "N A plus and K plus; glucose, inflammation.",
+   "hash": "f3695fa7b3ffac7f",
+   "seconds": 3.94,
+   "heard": "Na+ and K+, glucose, inflammation.",
+   "match": 0.862
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Flavin hydroperoxide.",
+   "hash": "e9a505c3b4f46da3",
+   "seconds": 2.06,
+   "heard": "Flavin hydroperoxide.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Seven chirality centers.",
+   "hash": "1bf5fafeb448047c",
+   "seconds": 2.17,
+   "heard": "Seven chair reality centers.",
+   "match": 0.933
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Table 27.3.",
+   "hash": "8f67ec1d58ab509b",
+   "seconds": 2.14,
+   "heard": "Table 27.3.",
+   "match": 1.0
+  }
+ }
+}

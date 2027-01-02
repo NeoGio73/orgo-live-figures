@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do pain relievers have anything to do with fatty acids?",
+   "hash": "b7027a91cf0c06cb",
+   "seconds": 5.3,
+   "heard": "Why do pain relievers have  anything to do with fatty acids?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Inflammation uses prostaglandins, and prostaglandins are made from arachidonic acid, a C twenty fatty acid, by the COX enzymes. Block COX and you make fewer prostaglandins.",
+   "hash": "f5444c167a935784",
+   "seconds": 11.78,
+   "heard": "Inflammation uses prostaglandins, and prostaglandins are made from arachidonic acid, a C20 fatty acid, by the COX enzymes. Block COX and you make fewer prostaglandins.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What makes something a terpenoid?",
+   "hash": "8a9e2811770de4ae",
+   "seconds": 3.03,
+   "heard": "What makes something a terpenoid?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It's built from five-carbon I P P units, so it has 10, 15, 20, 30 or 40 carbons. Limonene, camphor, beta-carotene and the steroids' parent lanosterol all qualify.",
+   "hash": "fc2d940063198767",
+   "seconds": 13.06,
+   "heard": "It's built from five carbon IPP units, so it has 10, 15, 20, 30, or 40 carbons. Limonene, camphor, beta-carotene, and the steroids parent lanosterol all qualify.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "The mevalonate pathway looks long.",
+   "hash": "c01d18c1bc7be8f8",
+   "seconds": 3.68,
+   "heard": "The mevalonate pathway looks long.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "But every step is a reaction you've seen: a Claisen, an aldol, a reduction, and a decarboxylation helped by a carbo-cat-ion instead of a carbonyl.",
+   "hash": "64fb2f58c4b4eb70",
+   "seconds": 9.95,
+   "heard": "But every step is a reaction you've seen. A claisen, an aldol, a reduction, and a decarboxylation helped by a carbocation instead of a carbonyl.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does D M A P P react and I P P doesn't, if they're isomers?",
+   "hash": "4f64c2fd62d496dd",
+   "seconds": 7.42,
+   "heard": "Why does DMAPP react and IPP doesn't, if they're isomers?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "D M A P P's diphosphate is allylic, so when it leaves the positive charge spreads over two carbons. The live figure shows that cation's charge map. I P P's double bond is then the nucleophile.",
+   "hash": "b49ec16ce7b0b2bc",
+   "seconds": 12.41,
+   "heard": "DMAPP's diphosphate is allylic, so when it leaves, the positive charge spreads over two carbons. The live figure shows that cation's charge map. IPP's double bond is then the nucleophile.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do you get a ring like limonene out of a chain?",
+   "hash": "79bf547f37bab99c",
+   "seconds": 4.47,
+   "heard": "How do you get a ring, like limonene, out of a chain?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "G P P shuffles to linalyl diphosphate so the chain can bend, ionizes, and the cation adds to the double bond at the other end. Lose a proton and you have limonene; add water and you have alpha-terpineol.",
+   "hash": "bf94b4a1b139cdd4",
+   "seconds": 13.37,
+   "heard": "GPP shuffles to lendil diphosphate so the chain can bend, ionizes, and the cation adds to the double bond at the other end. Lose a proton and you have limonene. Add water and you have alpha terpeniol.",
+   "match": 0.966
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 27.4.",
+   "hash": "7b13adccfe516cb6",
+   "seconds": 2.17,
+   "heard": "Figure 27.4.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 27.5.",
+   "hash": "f1572d267403aeb7",
+   "seconds": 2.19,
+   "heard": "Figure 27.5.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Vioxx, Bextra.",
+   "hash": "2f0af26149ab3f3e",
+   "seconds": 2.22,
+   "heard": "Vioxx, be extra.",
+   "match": 0.957
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Mono, sesqui, die, try, tetra.",
+   "hash": "e79c42241588a779",
+   "seconds": 3.5,
+   "heard": "Mono, sesqui, di, tri, tetra.",
+   "match": 0.927
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Three acetyl co-A.",
+   "hash": "46c664f3ca03a160",
+   "seconds": 2.04,
+   "heard": "3-acetyl CoA.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Cys protonates; Glu deprotonates.",
+   "hash": "165975f31a20fe4f",
+   "seconds": 3.13,
+   "heard": "Cys protonates, Glu deprotonates.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Then F P P, then squalene.",
+   "hash": "53f2b1aadcadd2db",
+   "seconds": 3.63,
+   "heard": "Then FPP, then squalene.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Or alpha-terpineol with water.",
+   "hash": "c38fa0a427974442",
+   "seconds": 2.4,
+   "heard": "Or alpha-terpineol with water.",
+   "match": 1.0
+  }
+ }
+}
