@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Where exactly should a curved arrow start?",
+   "hash": "c2614f8c92565ade",
+   "seconds": 4.02,
+   "heard": "Where exactly should a curved arrow start?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "At the electrons themselves: a lone pair or the middle of a bond. Never at an atom that has no electrons to give, like H plus.",
+   "hash": "899f793e43a402e1",
+   "seconds": 8.88,
+   "heard": "At the electrons themselves, a lone pair, or the middle of a bond. Never at an atom that has no electrons to give, like H+.",
+   "match": 0.979
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why doesn't the chlorination chain just stop?",
+   "hash": "2f89c3c36a51fedc",
+   "seconds": 4.08,
+   "heard": "Why doesn't the chlorination chain just stop?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Each propagation step makes a new radical, so the chain keeps itself going until two radicals happen to meet and combine. The live figure computes the energy of each step and the transition states between them.",
+   "hash": "7dad74917f6f370d",
+   "seconds": 12.72,
+   "heard": "Each propagation step makes a new radical, so the chain keeps itself going until two radicals happen to meet and combine. The live figure computes the energy of each step and the transition states between them.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is the carbo-cat-ion really a stable thing?",
+   "hash": "b8f55987c7a20c8f",
+   "seconds": 4.78,
+   "heard": "Is the carbocation really a stable thing?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No, it's an intermediate. It exists only briefly between the two steps, and B R minus snaps it up. Section 6.10 shows where it sits on an energy diagram.",
+   "hash": "6fa3ec57d8d59cba",
+   "seconds": 10.79,
+   "heard": "No, it's an intermediate. It exists only briefly between the two steps, and BR minus snaps it up. Section 6.10 shows where it sits on an energy diagram.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Above and below the plane.",
+   "hash": "dd002bc8f2c5f259",
+   "seconds": 1.85,
+   "heard": "Above and below the plane.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "B R minus leaves.",
+   "hash": "9d9a0c493545ce2b",
+   "seconds": 1.75,
+   "heard": "BR minus leaves.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Bromoethane.",
+   "hash": "6061709941ca572e",
+   "seconds": 1.38,
+   "heard": "Bromoethane.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Rule 1.",
+   "hash": "3bf6325c3b0ca838",
+   "seconds": 1.28,
+   "heard": "Rule one.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Rule 4.",
+   "hash": "467a08ae21e36b0b",
+   "seconds": 1.46,
+   "heard": "Rule four.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Chain reaction.",
+   "hash": "6c51ae3d09c5da74",
+   "seconds": 1.38,
+   "heard": "Chain reaction.",
+   "match": 1.0
+  }
+ }
+}

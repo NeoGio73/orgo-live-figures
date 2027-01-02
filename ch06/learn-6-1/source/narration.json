@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How is a nucleophile different from a Lewis base?",
+   "hash": "36d9dba3f450bf5c",
+   "seconds": 5.59,
+   "heard": "How is a nucleophile different from a Lewis base?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Mostly in vocabulary. Both donate an electron pair. Chemists say nucleophile when the pair goes to carbon, and base when it goes to a proton.",
+   "hash": "72ad06aab836aaa4",
+   "seconds": 9.12,
+   "heard": "Mostly in vocabulary. Both donate an electron pair. Chemists say nucleophile when the pair goes to carbon, and base when it goes to a proton.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I tell which atom in a molecule is the reactive one?",
+   "hash": "9a41bd177cdc58be",
+   "seconds": 6.77,
+   "heard": "How do I tell which atom in a molecule is the reactive one?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Look at the charge map. The live figure colors each molecule's surface: red is electron-rich, where a nucleophile attacks from, and blue is electron-poor, where an electrophile gets attacked. Compare chloromethane's carbon with methyllithium's.",
+   "hash": "9971e3ddc445db06",
+   "seconds": 15.05,
+   "heard": "Look at the charge map. The live figure colors each molecule surface. Red is electron-rich, where a nucleophile attacks from, and blue is electron-poor, where an electrophile gets attacked. Compare chloromethane's carbon with methyllithium's.",
+   "match": 0.997
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are radical reactions less common?",
+   "hash": "754db83cda580d8c",
+   "seconds": 3.97,
+   "heard": "Why are radical reactions less common?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Radicals are so reactive they're hard to control, and most organic molecules have only paired electrons. Polar reactions dominate both the lab and the cell.",
+   "hash": "6d8fd9d9e0dc2d44",
+   "seconds": 9.2,
+   "heard": "Radicals are so reactive they're hard to control, and most organic molecules have only paired electrons. Polar reactions dominate both the lab and the cell.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "What happens.",
+   "hash": "11736c422d44ece5",
+   "seconds": 1.65,
+   "heard": "What happens?",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "How it happens.",
+   "hash": "efdfb44a234cca2f",
+   "seconds": 1.38,
+   "heard": "How it happens.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Full arrows versus fishhooks.",
+   "hash": "810fd76b19846e97",
+   "seconds": 2.25,
+   "heard": "Full arrows versus fish hooks.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Chloromethane versus methyllithium.",
+   "hash": "9c7a0dba576eecf8",
+   "seconds": 2.59,
+   "heard": "Chloromethane versus metyllithium.",
+   "match": 0.984
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Lewis base.",
+   "hash": "45f4880384195089",
+   "seconds": 1.31,
+   "heard": "Lewis base.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Lewis acid.",
+   "hash": "79db1568c7bc97b9",
+   "seconds": 1.54,
+   "heard": "Lewis acid.",
+   "match": 1.0
+  }
+ }
+}

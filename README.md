@@ -61,7 +61,7 @@ These pages contain text adapted from the book, so they carry the book's
 license (see "License" below).
 
 Each page's slides and professor–student conversation can be read aloud. Pages
-with recorded narration (Chapters 1–5 and 12–31 so far) play the recordings; the
+with recorded narration (Chapters 1–6 and 12–31 so far) play the recordings; the
 others use the browser's built-in voice. The recordings are not covered by the
 Creative Commons license (see "License"). They were made with Fish Audio
 (model s2.1-pro). The professor and the slides use the Wise Professor voice,
@@ -84,9 +84,9 @@ and the student uses Luminous Expressive Female by Cheryl Gardner Coppe.
 | 5.1–5.4 Enantiomers, Chirality and Optical Activity | Chirality and optical activity step by step (with the specific-rotation worked example in full), Table 5.1 as a chart, computed mirror images, and new-every-time practice. Slides and conversation have recorded narration | [ch05/learn-5-1](ch05/learn-5-1/) |
 | 5.5–5.7 R and S, Diastereomers and Meso Compounds | The sequence rules, diastereomers and meso compounds step by step, an R/S drill with every structure in both configurations, Table 5.3 as a chart, computed diastereomers, and new-every-time practice. Slides and conversation have recorded narration | [ch05/learn-5-5](ch05/learn-5-5/) |
 | 5.8–5.12 Racemates, Chirality at N, P and S, Prochirality and Chiral Drugs | Resolution, isomers, prochirality and chiral drugs step by step, a stereoisomer naming drill, computed inversion barriers and ibuprofen enantiomers, and new-every-time practice. Slides and conversation have recorded narration | [ch05/learn-5-8](ch05/learn-5-8/) |
-| 6.1–6.3 Kinds of Reactions, Mechanisms and Polar Reactions | The kinds of reactions, mechanisms and nucleophiles and electrophiles step by step, computed charge maps, and new-every-time practice | [ch06/learn-6-1](ch06/learn-6-1/) |
-| 6.4–6.6 HBr Addition, Curved Arrows and Radical Reactions | HBr addition, the four curved-arrow rules and radical chain reactions step by step, a computed energy diagram, and new-every-time practice | [ch06/learn-6-4](ch06/learn-6-4/) |
-| 6.7–6.11 Equilibria, Bond Strengths, Energy Diagrams and Biological Reactions | ΔG° = −RT ln K worked with full units, Table 6.3 and drug sources as charts, energy diagrams step by step, computed thermodynamics and bond strengths, and new-every-time practice | [ch06/learn-6-7](ch06/learn-6-7/) |
+| 6.1–6.3 Kinds of Reactions, Mechanisms and Polar Reactions | The kinds of reactions, mechanisms and nucleophiles and electrophiles step by step, computed charge maps, and new-every-time practice. Slides and conversation have recorded narration | [ch06/learn-6-1](ch06/learn-6-1/) |
+| 6.4–6.6 HBr Addition, Curved Arrows and Radical Reactions | HBr addition, the four curved-arrow rules and radical chain reactions step by step, a computed energy diagram, and new-every-time practice. Slides and conversation have recorded narration | [ch06/learn-6-4](ch06/learn-6-4/) |
+| 6.7–6.11 Equilibria, Bond Strengths, Energy Diagrams and Biological Reactions | ΔG° = −RT ln K worked with full units, Table 6.3 and drug sources as charts, energy diagrams step by step, computed thermodynamics and bond strengths, and new-every-time practice. Slides and conversation have recorded narration | [ch06/learn-6-7](ch06/learn-6-7/) |
 | 7.1–7.5 Alkenes: Industry, Unsaturation, Names and Stereochemistry | Cracking, degree of unsaturation, naming, cis–trans isomers and E,Z step by step, naming and E/Z drills, the computed twist of ethylene, and new-every-time practice | [ch07/learn-7-1](ch07/learn-7-1/) |
 | 7.6–7.8 Alkene Stability, Electrophilic Addition and Markovnikov's Rule | Stability, electrophilic addition and Markovnikov's rule step by step, Table 7.2 as a chart, computed heats of hydrogenation, and new-every-time practice | [ch07/learn-7-6](ch07/learn-7-6/) |
 | 7.9–7.11 Carbocations, the Hammond Postulate and Rearrangements | Carbocation stability, the Hammond postulate, hydride and alkyl shifts and bioprospecting step by step, computed carbocation energies and charge maps, and new-every-time practice | [ch07/learn-7-9](ch07/learn-7-9/) |

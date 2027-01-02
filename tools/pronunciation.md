@@ -156,6 +156,8 @@ How the table is used:
 | pH | P H | |
 | π | pi | Greek letters are read by name. |
 | δ+ | delta plus | Partial charges. |
+| ΔG‡ | delta G double-dagger | The free energy of activation. |
+| ‡ | double-dagger | |
 | ΔE | delta E | Energy and free-energy changes. |
 | ΔG | delta G | |
 | ΔH | delta H | |

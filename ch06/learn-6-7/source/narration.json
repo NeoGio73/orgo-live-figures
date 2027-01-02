@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If a reaction has a big K, why doesn't it happen right away?",
+   "hash": "93eb5f38fdda0d4d",
+   "seconds": 5.56,
+   "heard": "If a reaction has a big K, why doesn't it happen right away?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "K is about where the reaction ends up; the barrier, delta G double-dagger, is about how fast it gets there. Gasoline and oxygen have a huge K but need a spark to clear the barrier.",
+   "hash": "7d3c506cca99452b",
+   "seconds": 11.08,
+   "heard": "K is about where the reaction ends up. The barrier, delta G double dagger, is about how fast it gets there. Gasoline and oxygen have a huge K but need a spark to clear the barrier.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How good are the numbers in Table 6.3?",
+   "hash": "cd47977e66b8dfbb",
+   "seconds": 4.49,
+   "heard": "How good are the numbers in table 6.3?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "They're experimental, mostly good to a few kilojoules per mole. The live figure recalculates 23 of them from scratch with two methods and plots computed against tabulated, so you can see which bonds agree and where the methods drift.",
+   "hash": "b6b622c21098527d",
+   "seconds": 13.45,
+   "heard": "They're experimental, mostly good to a few kilojoules per mole. The live figure recalculates 23 of them from scratch, with two methods and plots computed against tabulated. So you can see which bonds agree and where the methods drift.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Can you actually compute a transition state?",
+   "hash": "be6f969db9d01b70",
+   "seconds": 3.76,
+   "heard": "Can you actually compute a transition state?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes: it's a saddle point, a maximum along one direction and a minimum along all others. The figure finds the transition state where C L· pulls a hydrogen off methane, confirms it has exactly one imaginary vibration, and puts it on a real energy diagram.",
+   "hash": "5658363baad232db",
+   "seconds": 16.04,
+   "heard": "Yes, it's a saddle point. A maximum along one direction and a minimum along all others. The figure finds the transition state where Cl pulls a hydrogen off methane, confirms it has exactly one imaginary vibration, and puts it on a real energy diagram.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "minus 44.8 kilojoules per mole for ethylene plus H B R.",
+   "hash": "c8d968875d08154a",
+   "seconds": 5.54,
+   "heard": "Minus 44.8 kilojoules per mole for ethylene plus HBr.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Additions lose entropy.",
+   "hash": "17727016aa40498e",
+   "seconds": 1.96,
+   "heard": "Additions lose entropy.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Table 6.3.",
+   "hash": "fea7297c665690c1",
+   "seconds": 1.78,
+   "heard": "Table 6.3.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Delta G double-dagger sets the rate.",
+   "hash": "551b0332003e3738",
+   "seconds": 2.59,
+   "heard": "Delta G double dagger sets the rate.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The carbo-cat-ion.",
+   "hash": "fce846f2728dcd32",
+   "seconds": 1.78,
+   "heard": "The carbocation.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Active site, specificity.",
+   "hash": "1e6eea56fc3d822b",
+   "seconds": 2.35,
+   "heard": "Active site specificity.",
+   "match": 1.0
+  }
+ }
+}
