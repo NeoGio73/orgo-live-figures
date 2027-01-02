@@ -31,11 +31,11 @@
   "d02": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Look at what's attached. Trifluoroacetic acid has three fluorines pulling electron density away from the carboxylate. That stabilizes the anion, so dissociation is much more favorable.",
-   "hash": "b0e03b7030cfd1cf",
-   "seconds": 10.81,
-   "heard": "Look at what's attached. Trifluoroacetic acid has three fluorines pulling the electron density away from the carboxylate. That stabilizes the anion, so dissociation is much more favorable.",
-   "match": 0.99
+   "text": "Look at what's attached. Trifluoroacetic acid has three fluorines pulling electron density away from the carboxylate. That stabilizes the an-ion, so dissociation is much more favorable.",
+   "hash": "b2dae79c067cd335",
+   "seconds": 11.47,
+   "heard": "Look at what's attached. Trifluoroacetic acid has three fluorines pulling electron density away from the carboxylate. That stabilizes the anion, so dissociation is much more favorable.",
+   "match": 1.0
   },
   "d03": {
    "who": "S",

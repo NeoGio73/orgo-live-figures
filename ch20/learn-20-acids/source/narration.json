@@ -31,10 +31,10 @@
   "d02": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "It's about the anion. An alkoxide has the negative charge stuck on one oxygen. A carboxylate shares it between two equivalent oxygens. That spread-out anion is more stable, so losing the proton is easier, by a factor of about 10 to the 11.",
-   "hash": "663e06e11275f0d3",
-   "seconds": 15.62,
-   "heard": "It's about the anion. An alkoxide has the negative charge stuck on one oxygen. A carboxylate shares it between two equivalent oxygens. That spread-out anion is more stable, so losing the proton is easier by a factor of about 10 to the 11.",
+   "text": "It's about the an-ion. An alkoxide has the negative charge stuck on one oxygen. A carboxylate shares it between two equivalent oxygens. That spread-out an-ion is more stable, so losing the proton is easier, by a factor of about 10 to the 11.",
+   "hash": "8273d95e9262a35d",
+   "seconds": 15.7,
+   "heard": "It's about the anion. An alkoxide has the negative charge stuck on one oxygen. A carboxylate shares it between two equivalent oxygens. That spread out anion is more stable, so losing the proton is easier by a factor of about 10 to the 11.",
    "match": 1.0
   },
   "d03": {
@@ -58,19 +58,19 @@
   "d05": {
    "who": "S",
    "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
-   "text": "And in the body, are they acids or anions?",
-   "hash": "70b07f835bf7fb97",
-   "seconds": 5.2,
+   "text": "And in the body, are they acids or an-ions?",
+   "hash": "b516a088016f5069",
+   "seconds": 5.62,
    "heard": "And in the body, are they acids or anions?",
    "match": 1.0
   },
   "d06": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Use Henderson–Hasselbalch: log of anion over acid equals P H minus P K A. For acetic acid at P H 7.3 that's 2.54, so about 350 acetate ions for every acetic acid molecule. That's why we say lactate and citrate.",
-   "hash": "e872cf3170f12796",
-   "seconds": 16.56,
-   "heard": "Use Henderson-Hasselbalch. Log of anion over acid equals pH minus pKa. For acetic acid at pH 7.3, that's 2.54. So about 350 acetate ions for every acetic acid molecule. That's why we say lactate and citrate.",
+   "text": "Use Henderson–Hasselbalch: log of an-ion over acid equals P H minus P K A. For acetic acid at P H 7.3 that's 2.54, so about 350 acetate ions for every acetic acid molecule. That's why we say lactate and citrate.",
+   "hash": "20eec1bb4deeeb64",
+   "seconds": 17.97,
+   "heard": "Use Henderson-Hasselbalch, log of anion over acid equals pH minus pKa. For acetic acid at pH 7.3, that's 2.54. So about 350 acetate ions for every acetic acid molecule. That's why we say lactate and citrate.",
    "match": 1.0
   },
   "s01": {
@@ -103,9 +103,9 @@
   "s04": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Resonance-stabilized anion.",
-   "hash": "a19044a61ec24719",
-   "seconds": 2.06,
+   "text": "Resonance-stabilized an-ion.",
+   "hash": "2e179dcfc938512f",
+   "seconds": 2.27,
    "heard": "Resonance stabilized anion.",
    "match": 1.0
   },
@@ -121,9 +121,9 @@
   "s06": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "At cell P H, acids are anions.",
-   "hash": "f2b46b4679da7061",
-   "seconds": 2.87,
+   "text": "At cell P H, acids are an-ions.",
+   "hash": "530900a9686fced1",
+   "seconds": 2.9,
    "heard": "At cell pH, acids are anions.",
    "match": 1.0
   }
