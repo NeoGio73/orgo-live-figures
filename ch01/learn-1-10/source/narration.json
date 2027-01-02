@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If nitrogen and oxygen are S P three, why aren't their angles exactly 109.5 degrees?",
+   "hash": "fa2d6409d8b2bd1d",
+   "seconds": 10.66,
+   "heard": "If nitrogen and oxygen are sp3, why aren't their angles exactly 109.5 degrees?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In the textbook's picture, a lone pair takes as much room as a bond, so ammonia and water are close to tetrahedral; their angles come out a few degrees smaller (107 degrees and 104.5 degrees), and the live figure computes them.",
+   "hash": "b8e0d36d114f22b7",
+   "seconds": 15.12,
+   "heard": "In the textbooks picture, a lone pair takes as much room as a bond. So ammonia and water are close to tetrahedral. Their angles come out a few degrees smaller, 107 degrees and 104.5 degrees, and the live figure computes them.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Which is right, valence bond theory or M O theory?",
+   "hash": "741e62653e159ea3",
+   "seconds": 5.67,
+   "heard": "Which is right, valence bond theory or MO theory?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Both are models of the same electrons. V B gives you localized bonds and shapes; M O gives you orbitals spread over the molecule, which you need for things like color and conjugation. Chemists switch between them.",
+   "hash": "35692a1e69ff7493",
+   "seconds": 12.8,
+   "heard": "Both are models of the same electrons. VB gives you localized bonds and shapes. MO gives you orbitals spread over the molecule, which you need for things like color and conjugation. Chemists switch between them.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I read a skeletal structure quickly?",
+   "hash": "3c39f4f63ea6231d",
+   "seconds": 3.55,
+   "heard": "How do I read a skeletal structure quickly?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Every corner and end is a carbon. Count the lines at each one and give it hydrogens to make four bonds. Anything that isn't C or H is written out.",
+   "hash": "f03de4413b6bbcc0",
+   "seconds": 8.52,
+   "heard": "Every corner and end is a carbon. Count the lines at each one and give it hydrogens to make four bonds. Anything that isn't C or H is written out.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "107 degrees, 108.5 degrees.",
+   "hash": "2d2532d8f11bd907",
+   "seconds": 4.18,
+   "heard": "107 degrees, 108.5 degrees.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Organophosphates, thiols, sulfides.",
+   "hash": "7ca60c869ce9a493",
+   "seconds": 3.6,
+   "heard": "Organophosphates, thiols, sulfides.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Opposite signs: antibonding, a node.",
+   "hash": "e85cf1497e3d24fc",
+   "seconds": 3.19,
+   "heard": "Opposite signs, anti-bonding, a node.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ethylene.",
+   "hash": "79683abd26dee897",
+   "seconds": 1.23,
+   "heard": "Ethylene.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "H on C left out.",
+   "hash": "4d9b058cef692fec",
+   "seconds": 1.75,
+   "heard": "H on C left out.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Short-term only.",
+   "hash": "50d41e05baaca3f8",
+   "seconds": 1.41,
+   "heard": "Short term only.",
+   "match": 1.0
+  }
+ }
+}

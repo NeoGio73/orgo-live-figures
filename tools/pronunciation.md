@@ -200,6 +200,10 @@ How the table is used:
 | s-cis | ess-sis | The s-cis conformation. Written "s cis", the voice can ramble; check s-cis lines by ear. The student's short question "And s-cis?" (14.4–14.6, conversation line 11) uses a take chosen by ear, spelled "And S, sis?" for that line only (kept in its narration.json). |
 | CH | C H | As in CH, CH two and CH three: read letter by letter, not as "ch". |
 | sp two | S P two | Hybridization, read letter by letter. |
+| sp | S P | As in sp hybrids. |
+| H2 | H two | |
+| pm | picometers | |
+| VB | V B | Valence bond theory. |
 | sp three | S P three | |
 | DEPT | Depped | The NMR method, said as a word that rhymes with "kept", not spelled out or read as "department". |
 | benzyne | ben-zyne | BEN-zine, rhyming with "wine", so it is not heard as benzene. Chosen by ear over "benz-eyen" and "benzyne" as written (January 2027). |

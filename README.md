@@ -61,7 +61,7 @@ These pages contain text adapted from the book, so they carry the book's
 license (see "License" below).
 
 Each page's slides and professor–student conversation can be read aloud. Pages
-with recorded narration (Chapters 12 to 31 so far) play the recordings; the
+with recorded narration (Chapters 1 and 12–31 so far) play the recordings; the
 others use the browser's built-in voice. The recordings are not covered by the
 Creative Commons license (see "License"). They were made with Fish Audio
 (model s2.1-pro). The professor and the slides use the Wise Professor voice,
@@ -69,9 +69,9 @@ and the student uses Luminous Expressive Female by Cheryl Gardner Coppe.
 
 | Section | What it is | Open |
 |---|---|---|
-| 1.1–1.5 Atoms, Orbitals and the Covalent Bond | Electron configurations and Lewis structures step by step, a bonds-per-atom chart, a naming drill, computed orbitals, and new-every-time practice | [ch01/learn-1-1](ch01/learn-1-1/) |
-| 1.6–1.9 Hybrid Orbitals: Methane, Ethane, Ethylene and Acetylene | The four hydrocarbons step by step, Table 1.2 as charts, computed bond orbitals and bond strengths, and new-every-time practice | [ch01/learn-1-6](ch01/learn-1-6/) |
-| 1.10–1.12 Hybridization Beyond Carbon, Molecular Orbitals and Drawing Structures | N, O, P and S compounds and skeletal structures step by step, a skeletal naming drill, LD₅₀ values as a chart, computed bond angles, charge maps and molecular orbitals, and new-every-time practice | [ch01/learn-1-10](ch01/learn-1-10/) |
+| 1.1–1.5 Atoms, Orbitals and the Covalent Bond | Electron configurations and Lewis structures step by step, a bonds-per-atom chart, a naming drill, computed orbitals, and new-every-time practice. Slides and conversation have recorded narration | [ch01/learn-1-1](ch01/learn-1-1/) |
+| 1.6–1.9 Hybrid Orbitals: Methane, Ethane, Ethylene and Acetylene | The four hydrocarbons step by step, Table 1.2 as charts, computed bond orbitals and bond strengths, and new-every-time practice. Slides and conversation have recorded narration | [ch01/learn-1-6](ch01/learn-1-6/) |
+| 1.10–1.12 Hybridization Beyond Carbon, Molecular Orbitals and Drawing Structures | N, O, P and S compounds and skeletal structures step by step, a skeletal naming drill, LD₅₀ values as a chart, computed bond angles, charge maps and molecular orbitals, and new-every-time practice. Slides and conversation have recorded narration | [ch01/learn-1-10](ch01/learn-1-10/) |
 | 2.1–2.3 Polar Covalent Bonds, Dipole Moments and Formal Charges | Electronegativity and Table 2.1 as charts, polarity and formal charges step by step, computed charge maps and dipole moments, and new-every-time practice | [ch02/learn-2-1](ch02/learn-2-1/) |
 | 2.4–2.6 Resonance | Resonance forms and the five rules step by step, the three-atom pattern for drawing forms, computed resonance hybrids, and new-every-time practice | [ch02/learn-2-4](ch02/learn-2-4/) |
 | 2.7–2.12 Acids and Bases, and Noncovalent Interactions | Table 2.3 as a chart, acid–base reactions step by step, computed conjugate bases, a Lewis acid–base complex and hydrogen-bond energies, an alkaloid naming drill, and new-every-time practice | [ch02/learn-2-7](ch02/learn-2-7/) |

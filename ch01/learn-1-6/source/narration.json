@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is hybridization real, or just a way of describing things?",
+   "hash": "2c3644c178ff67bc",
+   "seconds": 5.38,
+   "heard": "Is hybridization real, or just a way of describing things?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It's a model, but a good one. Carbon's geometry is real: tetrahedral, trigonal or linear. Hybrid orbitals are a way of building bonds that point in those directions. The live figure computes localized bond orbitals from the actual electron density, and they look just like the textbook's hybrids.",
+   "hash": "01cc41f314e430aa",
+   "seconds": 17.89,
+   "heard": "It's a model, but a good one. Carbon's geometry is real. Tetrahedral, trigonal, or linear. Hybrid orbitals are a way of building bonds that point in those directions. The live figure computes localized bond orbitals from the actual electron density, and they look just like the textbooks' hybrids.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is the triple bond so short?",
+   "hash": "5fd19cc8b2ebdc77",
+   "seconds": 3.4,
+   "heard": "Why is the triple bond so short?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Six electrons hold the two nuclei together instead of two, and the S P hybrids have 50% S character, so they hold electrons closer to carbon. Both pull the atoms together: 153, then 134, then 120 picometers.",
+   "hash": "8663a1ed74e38ada",
+   "seconds": 16.67,
+   "heard": "Six electrons hold the two nuclei together instead of two, and the SP hybrids have 50% s character, so they hold electrons closer to carbon. Both pulled the atoms together, 153, then 134, then 120 picometers.",
+   "match": 0.995
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And why are acetylene's C H bonds the strongest?",
+   "hash": "a3382b53bb2450c6",
+   "seconds": 4.86,
+   "heard": "And why are acetylene's C-H bonds the strongest?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same reason: more S character in the carbon hybrid, so a shorter, stronger bond to hydrogen. The computed bond energies in the live figure follow the same order as Table 1.2.",
+   "hash": "cbf3960be4ae44ca",
+   "seconds": 11.1,
+   "heard": "Same reason, more S character in the carbon hybrids, so a shorter, stronger bond to hydrogen. The computed bond energies in the live figure follow the same order as table 1.2.",
+   "match": 0.997
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Methane, ethane.",
+   "hash": "16ff72929a6fd553",
+   "seconds": 2.25,
+   "heard": "Methane, ethane.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Stronger bonds.",
+   "hash": "649687be5e1fe39b",
+   "seconds": 1.54,
+   "heard": "Stronger bonds.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ethylene, planar.",
+   "hash": "3dec47c346303e65",
+   "seconds": 1.78,
+   "heard": "Ethylene, planar.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Less than twice a single.",
+   "hash": "7e5f7b2e6f8af627",
+   "seconds": 1.83,
+   "heard": "Less than twice a single.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Acetylene, linear.",
+   "hash": "db8699f76f5dfeef",
+   "seconds": 1.96,
+   "heard": "Acetylene, linear.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "153, 134, 120 picometers.",
+   "hash": "263436fe26cfb877",
+   "seconds": 4.47,
+   "heard": "153, 134, 120 picometers.",
+   "match": 1.0
+  }
+ }
+}

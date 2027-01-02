@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does carbon share electrons instead of forming ions?",
+   "hash": "2f1554a548c227ea",
+   "seconds": 5.09,
+   "heard": "Why does carbon share electrons instead of forming ions?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "To reach an octet it would have to gain or lose four electrons, which costs far too much energy. Sharing gets it there: four covalent bonds give it eight electrons around it.",
+   "hash": "392b925b856ea96f",
+   "seconds": 9.85,
+   "heard": "To reach an octet, it would have to gain or lose four electrons, which cost far too much energy. Sharing gets it there. Four covalent bonds give it eight electrons around it.",
+   "match": 0.996
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What does it mean that orbital lobes have signs?",
+   "hash": "8ebde625166e748d",
+   "seconds": 4.05,
+   "heard": "What does it mean that orbital lobes have signs?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The wave function is positive in one lobe and negative in the other, like the two halves of a wave. When orbitals combine, same signs add and opposite signs cancel. That's the key to bonding and antibonding orbitals in Section 1.11; the live figure colors the signs red and blue.",
+   "hash": "9443ad8275880a5d",
+   "seconds": 17.71,
+   "heard": "The wave function is positive in one lobe and negative in the other, like the two halves of a wave. When orbitals combine, same signs add and opposite signs cancel. That's the key to bonding and anti-bonding orbitals in section 1.11. The live figure colors the signs red and blue.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the bond length is just where the atoms sit?",
+   "hash": "446d50c82f43b22c",
+   "seconds": 4.08,
+   "heard": "And the bond length is just where the atoms sit?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It's where the energy is lowest. Closer, the nuclei repel; farther, the shared electrons can't hold both. For H two that's 74 picometers, and getting there releases 436 kilojoules per mole.",
+   "hash": "43daf87af40a8fb2",
+   "seconds": 13.66,
+   "heard": "It's where the energy is lowest. Closer, the nuclei repel. Farther, the shared electrons can't hold both. For H2, that's 74 picometers, and getting there releases 436 kilojoules per mole.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Four bonds, chains and rings.",
+   "hash": "60baab9e520b3962",
+   "seconds": 2.35,
+   "heard": "Four bonds, chains and rings.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Isotopes differ in A.",
+   "hash": "c1b5c3d25bf97a30",
+   "seconds": 1.96,
+   "heard": "Isotopes differ in A.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Lobes have signs.",
+   "hash": "6b23310fd40e2848",
+   "seconds": 1.67,
+   "heard": "Lobes have signs.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Carbon: 1s2 2s2 2p2.",
+   "hash": "66f94cd5d36bfabf",
+   "seconds": 3.37,
+   "heard": "Carbon, 1s2, 2s2, 2p2.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "H 1, C 4, N 3, O 2.",
+   "hash": "8e8b63518290650e",
+   "seconds": 4.0,
+   "heard": "H1C4N3O2.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Valence bond theory.",
+   "hash": "3b3003f8ac2e19b4",
+   "seconds": 1.7,
+   "heard": "Valence bond theory.",
+   "match": 1.0
+  }
+ }
+}
