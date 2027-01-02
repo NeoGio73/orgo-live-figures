@@ -91,7 +91,8 @@ def plain(text):
     after a number read as a power (10¹¹ -> 10 to the 11), and superscript
     charges (K⁺, Mg²⁺) read as plus and minus; −78 °C is "minus 78 degrees
     Celsius"; locants such as 1,3 are read "one-three"; a range 3300–3500 is
-    "3300 to 3500", and cm⁻¹ is "inverse centimeters"."""
+    "3300 to 3500", and cm⁻¹ is "inverse centimeters"; 1→4 is "one-four",
+    another arrow "to", +66.5 "plus 66.5" and 180° "180 degrees"."""
     text = html.unescape(re.sub(r"<[^>]+>", "", text))
     text = text.replace("cm⁻¹", "inverse centimeters")
     text = re.sub(r"(?<=\d)–(?=\d)", " to ", text)                  # 3300–3500 -> 3300 to 3500
@@ -101,6 +102,10 @@ def plain(text):
     text = text.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789"))
     text = re.sub(r"−(?=\d)", "minus ", text).replace("°C", " degrees Celsius")
     text = re.sub(r"\b(\d),(\d)\b", lambda m: ONES[int(m.group(1))] + "-" + ONES[int(m.group(2))], text)  # 1,3 -> one-three
+    text = re.sub(r"\b(\d)→(\d)\b", lambda m: ONES[int(m.group(1))] + "-" + ONES[int(m.group(2))], text)  # 1→4 -> one-four
+    text = text.replace(" → ", " to ").replace("→", " to ")
+    text = re.sub(r"(?<![\w.])\+(?=\d)", "plus ", text)                  # +66.5 -> plus 66.5
+    text = re.sub(r"(?<=\d)°", " degrees", text)                          # 180° -> 180 degrees
     return text.replace("⁺", " plus").replace("⁻", " minus").strip()
 
 

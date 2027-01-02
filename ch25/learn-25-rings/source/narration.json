@@ -1,0 +1,203 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If glucose is an aldehyde, why doesn't it act like one most of the time?",
+   "hash": "a1abeb279495f1b1",
+   "seconds": 6.9,
+   "heard": "If glucose is an aldehyde, why doesn't it act like one most of the time?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because it's almost all ring. The C5 hydroxyl adds to the C1 aldehyde, giving a cyclic hemiacetal, the pyranose. Only a tiny fraction is open at any moment.",
+   "hash": "e8395b9d8576ea56",
+   "seconds": 11.34,
+   "heard": "Because it's almost all ring. The C5 hydroxyl adds to the C1 aldehyde, giving a cyclic hemiacetal, the pyranose. Only a tiny fraction is open at any moment.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And alpha and beta?",
+   "hash": "ef3b569c7bbc1577",
+   "seconds": 2.61,
+   "heard": "And alpha and beta?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Closing the ring makes C1 a new chirality center. In beta the C1 hydroxyl is equatorial, like every other group, so beta is favored, 63 to 37.",
+   "hash": "7530749cf53191cb",
+   "seconds": 11.08,
+   "heard": "Closing the ring makes C1 a new chirality center. In beta, the C1 hydroxyl is equatorial, like every other group. So beta is favored, 63 to 37.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Then why is there so much alpha? Axial groups are bad.",
+   "hash": "b1200d1dc1e212de",
+   "seconds": 6.32,
+   "heard": "Then why is there so much alpha? Axial groups are bad.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Good question, and the book doesn't go into it. An electronegative group on the carbon next to the ring oxygen is less unhappy axial than you'd expect. It's called the anomeric effect, and the live figure computes it.",
+   "hash": "61dedf325d0e28a3",
+   "seconds": 12.02,
+   "heard": "Good question, and the book doesn't go into it. An electronegative group on the carbon next to the ring oxygen is less unhappy axial than you'd expect. It's called the anomeric effect, and the live figure computes it.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What's mutarotation?",
+   "hash": "60a87ba5110b3ac6",
+   "seconds": 2.3,
+   "heard": "What's mutarotation?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Pure alpha starts at plus 112.2, pure beta at plus 18.7, and in water both drift to plus 52.6 as they open and close to the same equilibrium.",
+   "hash": "59ce77ef175f5c93",
+   "seconds": 11.81,
+   "heard": "Pure alpha starts at plus 112.2, pure beta at plus 18.7, and in water both drift to plus 52.6 as they open and close to the same equilibrium.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And a glycoside?",
+   "hash": "a31333f36102c3cb",
+   "seconds": 1.99,
+   "heard": "And a glycoside?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Swap the anomeric O H for O R and it's an acetal: locked, no mutarotation, no reducing-sugar test. If you want beta for sure, use Koenigs–Knorr; the C2 acetate blocks the bottom face.",
+   "hash": "810d93b33a3e0f1e",
+   "seconds": 13.35,
+   "heard": "Swap the anomer OH for OR, and it's an acetal. Locked, no mutarotation, no reducing sugar test. If you want beta for sure, use Koenigs-Knorr. The C2 acetate blocks the bottom face.",
+   "match": 0.979
+  },
+  "d11": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is fructose a reducing sugar if it's a ketone?",
+   "hash": "3cb3c40ced8c41a4",
+   "seconds": 6.09,
+   "heard": "Why is fructose a reducing sugar if it's a ketone?",
+   "match": 1.0
+  },
+  "d12": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In base it tautomerizes through an enediol into glucose and mannose, and those are aldehydes.",
+   "hash": "6e3e3b3457b3e2bd",
+   "seconds": 5.8,
+   "heard": "In base, it tautomerizes through an enedial into glucose and mannose, and those are aldehydes.",
+   "match": 0.987
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Like any alcohol and aldehyde.",
+   "hash": "2351d8e7077fd177",
+   "seconds": 2.14,
+   "heard": "Like any alcohol and aldehyde.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 25.5.",
+   "hash": "afbfef97ed031149",
+   "seconds": 1.99,
+   "heard": "Figure 25.5.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 25.6.",
+   "hash": "8d0f9ee83046f67e",
+   "seconds": 2.3,
+   "heard": "Figure 25.6.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Through the open chain.",
+   "hash": "b636b9d058786579",
+   "seconds": 1.54,
+   "heard": "Through the open chain.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "66% alpha with methanol and acid.",
+   "hash": "2717a5d5ecd5d397",
+   "seconds": 3.13,
+   "heard": "66% alpha with methanol and acid.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Neighboring-group effect.",
+   "hash": "86b6b9f22a38455f",
+   "seconds": 1.78,
+   "heard": "Neighboring group effect.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Enzymes to uronic.",
+   "hash": "5f30135bebe3026d",
+   "seconds": 2.04,
+   "heard": "Enzymes to uronic.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two C2 epimers from Kiliani–Fischer.",
+   "hash": "2f7f6db9ca7907f2",
+   "seconds": 2.95,
+   "heard": "2C2 epimers from Kiliani Fischer.",
+   "match": 1.0
+  }
+ }
+}

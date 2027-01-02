@@ -88,6 +88,7 @@ How the table is used:
 | C–OH | C O H | |
 | –OH | O H | A dash before a group is not read as "minus". |
 | C–OR′ | C O R prime | |
+| OR | O R | The alkoxy group, so it is not read as the word "or". |
 | O–C | O C | |
 | CoA | co-A | As in acetyl CoA. |
 | 1928–1945 | 1928 to 1945 | A range of years. |
@@ -121,6 +122,7 @@ How the table is used:
 | -ol | oll | The alcohol suffix; otherwise it can sound like "-al", the aldehyde suffix. |
 | basicity | bay-sis-ity | bay-SIS-ih-tee; plural basicities ("bay-sis-ities"). |
 | basicities | bay-sis-ities | |
+| glycal | gly-kal | GLY-kal, so it is not heard as glycol. |
 | solvation | sol-vay-shun | Otherwise heard as "salvation" or "salivation". |
 | silyl | sigh-lil | SIGH-lil, as in silyl ether. Chosen by ear over "sill-ill", "sil-il", "silil" and "sill-ul" (January 2027). |
 | enol | ee-nol | EE-nol. Also covers enols. |

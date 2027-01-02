@@ -1,0 +1,212 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are there exactly eight essential sugars?",
+   "hash": "cdf4d5c6ee44ccfc",
+   "seconds": 3.94,
+   "heard": "Why are there exactly eight essential sugars?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "They're the ones our cells use to build the sugar coat on membranes. The body can make them all from glucose, but getting them from food saves energy.",
+   "hash": "2904fa317aaa2ec6",
+   "seconds": 8.44,
+   "heard": "They're the ones our cells use to build the sugar coat on membranes. The body can make them all from glucose, but getting them from food saves energy.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Maltose and cellobiose are both two glucoses. Why can't I digest cellobiose?",
+   "hash": "39a50c05a7f393fd",
+   "seconds": 9.22,
+   "heard": "Maltose and cellobiose are both two glucoses. Why can't I digest cellobiose?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The link. Maltose is one-four-alpha, cellobiose one-four-beta, and our enzymes only cut alpha. Same reason we eat potatoes but not grass.",
+   "hash": "e9971697ca1344bb",
+   "seconds": 9.61,
+   "heard": "The link. Maltose is one for alpha, cellobiose one for beta. And our enzymes only cut alpha. Same reason we eat potatoes but not grass.",
+   "match": 0.991
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why isn't sucrose a reducing sugar?",
+   "hash": "9dda0bc268484308",
+   "seconds": 3.71,
+   "heard": "Why isn't sucrose a reducing sugar?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Both anomeric carbons are used in the link, C1 of glucose and C2 of fructose. There's no hemiacetal left to open to an aldehyde.",
+   "hash": "b0afbbd4500ad241",
+   "seconds": 8.91,
+   "heard": "Both anomeric carbons are used in the link, C1 of glucose and C2 of fructose. There's no hemiacetal left to open to an aldehyde.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And invert sugar?",
+   "hash": "ac54b525d5cd198c",
+   "seconds": 2.06,
+   "heard": "And invert sugar.",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hydrolyze sucrose and the rotation flips sign, from plus 66.5 to minus 22.0. Bees do it with invertase; that's honey.",
+   "hash": "054b043eb53107be",
+   "seconds": 9.51,
+   "heard": "Hydrolyzed sucrose and the rotation flip sign from plus 66.5 to minus 22.0. Bees do it with invertase. That's honey.",
+   "match": 0.992
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do chemists make polysaccharides if all the O H groups look alike?",
+   "hash": "b6a084c3cb3bbb96",
+   "seconds": 6.5,
+   "heard": "How do chemists make polysaccharides if all the OH groups look alike?",
+   "match": 0.966
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Protecting groups. In gly-kal assembly you protect, epoxidize the double bond, open it with the O H of the next gly-kal, and repeat, because the product is a gly-kal again.",
+   "hash": "50fe3da41aaa348d",
+   "seconds": 10.92,
+   "heard": "Protecting groups. In glycal assembly, you protect, epoxidize the double bond, open it with the OH of the next glycal, and repeat, because the product is a glycal again.",
+   "match": 0.963
+  },
+  "d11": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does honey taste sweeter than table sugar?",
+   "hash": "e57820cd3c74812a",
+   "seconds": 3.87,
+   "heard": "Why does honey taste sweeter than table sugar?",
+   "match": 1.0
+  },
+  "d12": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It's mostly fructose and glucose, and fructose is nearly twice as sweet as sucrose. Sweetness is always measured against sucrose, and it depends on concentration and on who's tasting.",
+   "hash": "949d4c176d225673",
+   "seconds": 11.05,
+   "heard": "It's mostly fructose and glucose, and fructose is nearly twice as sweet as sucrose. Sweetness is always measured against sucrose, and it depends on concentration and on who's tasting.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 25.10.",
+   "hash": "765c3f49058b445f",
+   "seconds": 1.99,
+   "heard": "Figure 25.10.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Fucose; glucosamine.",
+   "hash": "8fbec7694062263d",
+   "seconds": 2.22,
+   "heard": "Fucose, glucosamine.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Only maltose is digested.",
+   "hash": "e9af43ec0512a750",
+   "seconds": 2.14,
+   "heard": "Only maltose is digested.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "plus 66.5 to minus 22.0.",
+   "hash": "28ca1bb851aa3735",
+   "seconds": 3.81,
+   "heard": "Plus 66.5 to minus 22.0.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Glycogen: more branched.",
+   "hash": "a3e2524257c3ab59",
+   "seconds": 2.27,
+   "heard": "Glycogen, more branched.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Not digestible.",
+   "hash": "5b9936c3307a9251",
+   "seconds": 1.54,
+   "heard": "Not digestible.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Cancer-vaccine antigens.",
+   "hash": "bd51c04db1395119",
+   "seconds": 2.01,
+   "heard": "Cancer vaccine antigens.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Table 25.1.",
+   "hash": "68f81dd1748af604",
+   "seconds": 1.99,
+   "heard": "Table 25.1.",
+   "match": 1.0
+  },
+  "s09": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Chemistry Matters.",
+   "hash": "2c8cbfbc17d55c6c",
+   "seconds": 1.54,
+   "heard": "Chemistry matters.",
+   "match": 1.0
+  }
+ }
+}

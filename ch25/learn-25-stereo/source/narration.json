@@ -1,0 +1,176 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do we still use Fischer projections? They look old-fashioned.",
+   "hash": "8322683fe8643495",
+   "seconds": 5.41,
+   "heard": "Why do we still use Fisher projections? They look old-fashioned.",
+   "match": 0.99
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "They are old, from 1891, but sugars have so many chirality centers that a quick, standard drawing helps. Horizontal bonds come toward you, vertical bonds go away.",
+   "hash": "a811feac89131a58",
+   "seconds": 11.02,
+   "heard": "They are old, from 1891, but sugars have so many chirality centers that a quick standard drawing helps. Horizontal bonds come toward you. Vertical bonds go away.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And I can't rotate them?",
+   "hash": "b696b658a141120d",
+   "seconds": 2.48,
+   "heard": "And I can't rotate them?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "You can turn them 180 degrees, or hold one group and turn the other three. Turn one 90 degrees and you've drawn the enantiomer.",
+   "hash": "27b72083c36e31a1",
+   "seconds": 8.2,
+   "heard": "You can turn them 180 degrees, or hold one group and turn the other three. Turn one 90 degrees, and you've drawn the enantiomer.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So D-glucose rotates light to the right?",
+   "hash": "8ad258783e39928f",
+   "seconds": 4.57,
+   "heard": "So, D glucose rotates light to the right.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It happens to, but that's not what D means. D means the O H on the chirality center farthest from the carbonyl points right, like in D-glyceraldehyde. D-Fructose is D but levorotatory.",
+   "hash": "84e17efade7b0049",
+   "seconds": 12.02,
+   "heard": "It happens to, but that's not what D means. D means the OH on the chirality center farthest from the carbonyl points right, like in D glyceraldehyde. D fructose is D but levorotatory.",
+   "match": 0.986
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How am I supposed to remember all eight aldohexoses?",
+   "hash": "d599e1a33837baac",
+   "seconds": 4.62,
+   "heard": "How am I supposed to remember  all eight aldohexoses?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Fieser's trick: C5 all right, C4 four right then four left, C3 two and two, C2 alternating. Then the names: all altruists gladly make gum in gallon tanks. Glucose is the third.",
+   "hash": "efe586dbc065ffbc",
+   "seconds": 13.87,
+   "heard": "Feazars trick. C5, all right. C4, four right, then four left. C3, two and two. C2, alternating. Then the names. All altruists gladly make gum in gallon tanks. Glucose is the third.",
+   "match": 0.98
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And L-glucose is just glucose with C5 flipped?",
+   "hash": "53dd3e8a8fd1e71d",
+   "seconds": 6.11,
+   "heard": "And L glucose is just glucose with C5 flipped.",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No, every center is flipped. It's the mirror image. Flip only C5 and you get a different D or L sugar, L-idose.",
+   "hash": "5dcefc185d68f1bf",
+   "seconds": 8.8,
+   "heard": "No, every center is flipped. It's the mirror image. Flip only C5, and you get a different D or L sugar, L-Idose.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Glucose: aldohexose.",
+   "hash": "58180540d933d682",
+   "seconds": 2.35,
+   "heard": "Glucose, aldohexose.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sucrose, cellulose.",
+   "hash": "452fb393f9d93661",
+   "seconds": 2.35,
+   "heard": "Sucrose, cellulose.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Emil Fischer, 1891.",
+   "hash": "11c0283f95f59186",
+   "seconds": 3.03,
+   "heard": "Emil Fischer, 1891.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Or hold one, turn three.",
+   "hash": "5b4db1f10711e23a",
+   "seconds": 2.46,
+   "heard": "Or hold one, turn three.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Not the sign of rotation.",
+   "hash": "2ef08d4af4264654",
+   "seconds": 1.8,
+   "heard": "Not the sign of rotation.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 25.4.",
+   "hash": "88d6a3157c386bb0",
+   "seconds": 2.09,
+   "heard": "Figure 25.4.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Allose to talose.",
+   "hash": "50612097ac89b180",
+   "seconds": 1.78,
+   "heard": "Allos to Talos.",
+   "match": 0.923
+  }
+ }
+}
