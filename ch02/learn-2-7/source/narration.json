@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is a strong acid's conjugate base weak?",
+   "hash": "7e233224a57f7aed",
+   "seconds": 4.28,
+   "heard": "Why is a strong acid's conjugate base weak?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A strong acid lets go of H plus easily, which means its conjugate base doesn't hold H plus tightly. That's exactly what a weak base is. Chloride barely holds a proton; hydroxide holds one tightly, so water is a weak acid.",
+   "hash": "c91097e1e2d8e804",
+   "seconds": 14.39,
+   "heard": "A strong acid lets go of H+ easily, which means its conjugate base doesn't hold H+ tightly. That's exactly what a weak base is. Chloride barely holds a proton. Hydroxide holds one tightly, so water is a weak acid.",
+   "match": 0.976
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What makes acetate a weaker base than methoxide?",
+   "hash": "dc79afd7a5df61a2",
+   "seconds": 4.73,
+   "heard": "What makes acetate a weaker base than methoxide?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Acetate spreads its negative charge over two oxygens by resonance, so each oxygen carries less. The live figure computes the charges: you can see the difference between one oxygen holding it and two sharing it.",
+   "hash": "d83795deb22cf219",
+   "seconds": 12.93,
+   "heard": "Acetate spreads its negative charge over two oxygens by resonance, so each oxygen carries less. The live figure computes the charges. You can see the difference between one oxygen holding it and two sharing it.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How strong is a hydrogen bond compared with a covalent bond?",
+   "hash": "55d83c4e8ab73b0b",
+   "seconds": 5.75,
+   "heard": "How strong is a hydrogen bond compared with a covalent bond?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Much weaker. The computed water dimer holds together by about a twentieth of an O H bond's strength, but there are so many of them in water and in proteins that together they matter enormously.",
+   "hash": "a7bc894de87317b5",
+   "seconds": 11.49,
+   "heard": "Much weaker. The computed water dimer holds together by about a 20th of an OH bond strength, but there are so many of them in water and in proteins that together they matter enormously.",
+   "match": 0.974
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Conjugate pairs.",
+   "hash": "8a0297e9fdc363f1",
+   "seconds": 1.54,
+   "heard": "Conjugate pairs.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "P K A equals minus log K A.",
+   "hash": "3550c8dbc974ed6e",
+   "seconds": 3.16,
+   "heard": "pKa equals minus log Ka.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Products are weaker.",
+   "hash": "e7f4013deb1b8ee1",
+   "seconds": 1.8,
+   "heard": "Products are weaker.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Acetate, ee-nol-ate.",
+   "hash": "0512b4c07b5d2adb",
+   "seconds": 2.25,
+   "heard": "Acetate enolate.",
+   "match": 0.966
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "B F three plus ether.",
+   "hash": "214f6447fd3210e7",
+   "seconds": 2.06,
+   "heard": "BF3 plus ether.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Water, DNA.",
+   "hash": "70f42a7387d7a4ac",
+   "seconds": 1.96,
+   "heard": "Water, DNA.",
+   "match": 1.0
+  }
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If acetate doesn't flip between its two forms, why draw two?",
+   "hash": "5ec0a41941e57e88",
+   "seconds": 5.85,
+   "heard": "If acetate doesn't flip between its two forms, why draw two?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because a single line drawing can't show a bond and a half or half a negative charge on each oxygen. The two forms together describe the one real structure. The live figure shows it computed: two identical C O bonds and both oxygens equally red.",
+   "hash": "1e7232e8f8df433b",
+   "seconds": 15.28,
+   "heard": "Because a single line drawing can't show a bond and a half, or half a negative charge on each oxygen. The two forms together describe the one real structure. The live figure shows it computed. Two identical CO bonds, and both oxygens equally red.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I know which resonance form matters more?",
+   "hash": "7356a415c05f3e30",
+   "seconds": 5.38,
+   "heard": "How do I know which resonance form matters more?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Put negative charge on the more electronegative atom when you can. In the acetone anion, the form with the charge on oxygen counts for more, and the computed charges show oxygen carrying more of it.",
+   "hash": "0dd79bfb6ba67178",
+   "seconds": 11.02,
+   "heard": "Put negative charge on the more electronegative atom when you can. In the acetone anion, the form with the charge on oxygen counts for more, and the computer charges show oxygen carrying more of it.",
+   "match": 0.994
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the fastest way to find all the forms?",
+   "hash": "d78dd2978dffdefc",
+   "seconds": 4.08,
+   "heard": "And the fastest way to find all the forms?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Look for a multiple bond next to an atom with a p orbital: a lone pair, a single electron, or an empty orbital. Slide the double bond over and move the charge or electron to the other end. Repeat until you're back where you started.",
+   "hash": "a7e812c7c292fc21",
+   "seconds": 13.17,
+   "heard": "Look for a multiple bond next to an atom with a p orbital, a lone pair, a single electron, or an empty orbital. Slide the double bond over and move the charge or electron to the other end. Repeat until you're back where you started.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Neither drawing is right alone.",
+   "hash": "57a323bf1d0733d6",
+   "seconds": 2.04,
+   "heard": "Neither drawing is right alone.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No flipping.",
+   "hash": "4a9a3e16fa2e93e5",
+   "seconds": 1.23,
+   "heard": "No flipping.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Atoms stay put.",
+   "hash": "9b8934646d28ef77",
+   "seconds": 1.54,
+   "heard": "Atoms stay put.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Charge on oxygen.",
+   "hash": "144621294c6d27ef",
+   "seconds": 1.65,
+   "heard": "Charge on oxygen.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Three-atom groups.",
+   "hash": "b6bb21018e1df1c5",
+   "seconds": 1.65,
+   "heard": "Three atom groups.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Pentane-dye-own anion: 3.",
+   "hash": "5c9d927525bd0132",
+   "seconds": 2.46,
+   "heard": "Pentane dione anion 3.",
+   "match": 0.844
+  }
+ }
+}

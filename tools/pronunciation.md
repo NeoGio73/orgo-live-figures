@@ -150,6 +150,11 @@ How the table is used:
 | NADH | N A D H | |
 | pH | P H | |
 | π | pi | Greek letters are read by name. |
+| δ+ | delta plus | Partial charges. |
+| δ− | delta minus | |
+| −log | minus log | |
+| Ka | K A | |
+| DMSO | D M S O | |
 | ψ2* | psi two star | Orbital labels. |
 | ψ2 | psi two | |
 | ψ3 | psi three | |
@@ -174,6 +179,7 @@ How the table is used:
 | difunctional | die-functional | Two reactive groups; otherwise it can sound like "dysfunctional". |
 | di | die | The prefix said on its own, as in "mono, sesqui, di, tri". |
 | tri | try | |
+| pentanedione | pentane-dye-own | A dione is said DYE-own. |
 | -one | own | The ketone suffix, so it is not read as the number one. Confirmed by ear (January 2027). |
 | C–O | C O | |
 | NaBH4 | sodium borohydride | Common reagents are read by name, as chemists usually say them. |

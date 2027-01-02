@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If C H bonds are slightly polar, why is methane's dipole moment zero?",
+   "hash": "35733629cd7811bb",
+   "seconds": 7.21,
+   "heard": "If CH bonds are slightly polar, why is methane's dipole moment zero?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because a dipole moment is a vector sum. Methane's four C H bonds point to the corners of a tetrahedron, and their small polarities cancel exactly. The same happens for C O two, where two strongly polar C double bond O bonds point in opposite directions.",
+   "hash": "c7f72e0c96446185",
+   "seconds": 15.67,
+   "heard": "Because a dipole moment is a vector sum. Methane's four CH bonds point to the corners of a tetrahedron, and their small polarities cancel exactly. The same happens for CO2, where two strongly polar C double-bond O bonds point in opposite directions.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is a formal charge where the charge really is?",
+   "hash": "64fb582a355f4891",
+   "seconds": 4.0,
+   "heard": "Is a formal charge where the charge really is.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Not exactly. It's bookkeeping. In D M S O the oxygen really is electron-rich and the sulfur electron-poor, so the formal charges point the right way. Formal charges are bookkeeping, not measured charges: the live figure computes about plus 1.07 on sulfur and minus 0.91 on oxygen.",
+   "hash": "0651bc1594f26485",
+   "seconds": 19.8,
+   "heard": "Not exactly. It's bookkeeping. In DMSO, the oxygen really is electron-rich, and the sulfur electron-poor. So the formal charges point the right way. Formal charges are bookkeeping, not measure charges. The live figure computes about plus 1.07 on sulfur and minus 0.91 on oxygen.",
+   "match": 0.998
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So what do the colors on a charge map actually show?",
+   "hash": "94816757265dea14",
+   "seconds": 5.22,
+   "heard": "So, what do the colors on a charge map actually show?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The electrostatic potential at the molecule's surface: how a positive test charge would feel there. Red is attractive, electron-rich; blue is repulsive, electron-poor.",
+   "hash": "be8308d763c11c82",
+   "seconds": 10.84,
+   "heard": "The electrostatic potential at the molecule surface, how a positive test charge would feel there. Red is attractive, electron-rich. Blue is repulsive, electron-poor.",
+   "match": 0.996
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "delta minus there, delta plus on the other.",
+   "hash": "c517979e95e8cb30",
+   "seconds": 3.16,
+   "heard": "Delta minus there, delta plus on the other.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Up and to the right.",
+   "hash": "033d53bb859c0ebd",
+   "seconds": 1.57,
+   "heard": "Up and to the right.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Methanol versus methyllithium.",
+   "hash": "b983424947bb58d0",
+   "seconds": 2.3,
+   "heard": "Methanol versus methyllithium.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Bonds and lone pairs add.",
+   "hash": "930396f7500ecf90",
+   "seconds": 2.01,
+   "heard": "Bonds and loan pairs ad.",
+   "match": 0.923
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Polarities cancel.",
+   "hash": "86f63a0e47446c08",
+   "seconds": 1.67,
+   "heard": "Polarities cancel.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "D M S O: S plus, O minus.",
+   "hash": "5106c22b098ea656",
+   "seconds": 3.27,
+   "heard": "DMSO, S plus, O minus.",
+   "match": 1.0
+  }
+ }
+}
