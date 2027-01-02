@@ -112,11 +112,11 @@
   "s03": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Carothers, 1930.",
-   "hash": "42649c13890aa1fa",
-   "seconds": 1.96,
-   "heard": "Carruthers, 1930.",
-   "match": 0.936
+   "text": "Carothers, 1935.",
+   "hash": "bc6837251f993457",
+   "seconds": 2.66,
+   "heard": "Carruthers, 1935.",
+   "match": 0.945
   },
   "s04": {
    "who": "T",

@@ -140,7 +140,7 @@
    "short": "Stereo",
    "title": "E2 stereochemistry and cyclohexane rings",
    "text": {
-    "book": "<p>The anti periplanar requirement controls the stereochemistry of the alkene. <i>meso</i>-1,2-Dibromo-1,2-diphenylethane gives only (<i>E</i>)-1-bromo-1,2-diphenylethylene; the <i>Z</i> alkene would need syn periplanar geometry. Worked Example 11.5: line up H and Br anti in (1<i>S</i>,2<i>S</i>)-1,2-dibromo-1,2-diphenylethane, remove them, and keep everything else in place: the product is the <i>Z</i> alkene.</p><p>In a cyclohexane ring, anti periplanar means <b>trans-diaxial</b>: the H and the leaving group must both be axial (Figure 11.20). If either is equatorial, E2 can't happen, and this overrides Zaitsev's rule. Neomenthyl chloride reacts with ethoxide 200 times faster than menthyl chloride. In neomenthyl chloride's stable chair, the methyl and isopropyl groups are equatorial and the chlorine is axial: perfect for E2, and it gives the Zaitsev product, 1-menthene (the same alkene the book calls 3-menthene in Section 11.10). In menthyl chloride all three groups are equatorial; it must ring-flip to the high-energy chair with all three axial, and then only one hydrogen is trans-diaxial to the chlorine, so it gives the non-Zaitsev product, 2-menthene (Figure 11.21).</p>",
+    "book": "<p>The anti periplanar requirement controls the stereochemistry of the alkene. <i>meso</i>-1,2-Dibromo-1,2-diphenylethane gives only (<i>E</i>)-1-bromo-1,2-diphenylethylene; the <i>Z</i> alkene would need syn periplanar geometry. Worked Example 11.5: line up H and Br anti in (1<i>S</i>,2<i>S</i>)-1,2-dibromo-1,2-diphenylethane, remove them, and keep everything else in place: the product is the <i>Z</i> alkene.</p><p>In a cyclohexane ring, anti periplanar means <b>trans-diaxial</b>: the H and the leaving group must both be axial (Figure 11.20). If either is equatorial, E2 can't happen, and this overrides Zaitsev's rule. Neomenthyl chloride reacts with ethoxide 200 times faster than menthyl chloride. In neomenthyl chloride's stable chair, the methyl and isopropyl groups are equatorial and the chlorine is axial: perfect for E2, and it gives the Zaitsev product, 3-menthene. In menthyl chloride all three groups are equatorial; it must ring-flip to the high-energy chair with all three axial, and then only one hydrogen is trans-diaxial to the chlorine, so it gives the non-Zaitsev product, 2-menthene (Figure 11.21).</p>",
     "plain": "<p><b>Anti periplanar → specific alkene:</b> <i>meso</i> dibromide → <i>E</i>; (1<i>S</i>,2<i>S</i>) → <i>Z</i>.</p><p><b>Cyclohexane:</b> H and X both axial (trans-diaxial).</p><p><b>Menthyl vs neomenthyl:</b> 200× slower for menthyl (it must flip to an all-axial chair) and the non-Zaitsev product.</p>"
    },
    "examples": {
@@ -356,7 +356,7 @@
    "q": "Menthyl chloride + NaOEt gives:",
    "options": [
     "2-menthene",
-    "1-menthene",
+    "a mixture of 2- and 3-menthene",
     "3-menthene",
     "no alkene"
    ],
@@ -385,7 +385,7 @@
     "menthol"
    ],
    "a": 0,
-   "why": "Figure 11.23: about 68% 3-menthene (the alkene Section 11.9 calls 1-menthene).",
+   "why": "Figure 11.23: about 68% 3-menthene.",
    "part": "p4"
   },
   {
