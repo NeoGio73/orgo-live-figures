@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If acid chlorides are the best acyl donors, why doesn't my body use them?",
+   "hash": "3e6695f1bd7ac00e",
+   "seconds": 6.71,
+   "heard": "If acid chlorides are the best acyl donors, why doesn't my body use them?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "They'd react with water before they got anywhere. Cells use thioesters like acetyl co-A and acyl phosphates: stable enough to last in water, reactive enough to hand off an acyl group when an enzyme asks.",
+   "hash": "604bc8b6198d9e10",
+   "seconds": 13.45,
+   "heard": "They'd react with water before they got anywhere. Cells use thioesters like acetyl-CoA and acyl phosphates, stable enough to last in water, reactive enough to hand off an acyl group when an enzyme asks.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How does nylon connect to this chapter?",
+   "hash": "0cb00b7627d9a030",
+   "seconds": 3.21,
+   "heard": "How does nylon connect to this chapter?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Each nylon link is an amide bond, made by the same acyl substitution, just with molecules that have two reactive ends. Diacid plus diamine, over and over: a step-growth polymer.",
+   "hash": "06f7769d96028ff2",
+   "seconds": 12.04,
+   "heard": "Each nylon link is an amide bond, made by the same acyl substitution, just with molecules that have two reactive ends. Diacid plus diamine, over and over. A step-growth polymer.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Can IR tell an ester from an amide?",
+   "hash": "83878bd6f8e7e37d",
+   "seconds": 4.91,
+   "heard": "Can IR tell an ester from an amide?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Easily. The ester C double bond O is near seventeen thirty-five. An amide's is down at sixteen fifty to sixteen ninety, because nitrogen's lone pair weakens the C double bond O. An anhydride shows two bands, eighteen twenty and seventeen sixty.",
+   "hash": "a1322404b4172ef8",
+   "seconds": 16.07,
+   "heard": "Easily. The ester C double bond O is near 1735, and amides is down at 1650 to 1690, because nitrogen's lone pair weakens the C double bond O. Anhydride shows two bands, 1820 and 1760.",
+   "match": 0.992
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And penicillin?",
+   "hash": "391baec08226cae3",
+   "seconds": 1.93,
+   "heard": "And penicillin?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Its four-membered lactam is so strained that it acylates the enzyme bacteria need to build their walls. A nucleophilic acyl substitution, aimed at the enemy.",
+   "hash": "94e23570a38c7566",
+   "seconds": 9.8,
+   "heard": "Its four-membered lactam is so strained that it acylates the enzyme bacteria need to build their walls.  A nucleophilic acyl substitution  aimed at the enemy.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Stable but reactive enough.",
+   "hash": "c0db9449a2b0be47",
+   "seconds": 1.91,
+   "heard": "Stable but reactive enough.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 21.10.",
+   "hash": "dac7f0b02eeeca53",
+   "seconds": 2.01,
+   "heard": "Figure 21.10.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Carothers, 1930.",
+   "hash": "42649c13890aa1fa",
+   "seconds": 1.96,
+   "heard": "Carruthers, 1930.",
+   "match": 0.936
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Table 21.3.",
+   "hash": "4309be3bbc050367",
+   "seconds": 1.88,
+   "heard": "Table 21.3.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Aldehydes and ketones near 200.",
+   "hash": "eb27c636bd0ab1b8",
+   "seconds": 2.64,
+   "heard": "Aldehydes and ketones near 200.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Penicillin, 1928 to 1945.",
+   "hash": "961434d30d0dfdc0",
+   "seconds": 3.53,
+   "heard": "Penicillin, 1928 to 1945.",
+   "match": 1.0
+  }
+ }
+}

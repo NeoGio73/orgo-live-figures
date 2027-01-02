@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If an acid chloride is so reactive, why not just use the carboxylic acid?",
+   "hash": "03f31347f47307f5",
+   "seconds": 7.34,
+   "heard": "If an acid chloride is so reactive, why not just use the carboxylic acid?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because O H is a bad leaving group. You have to activate the acid first: protonate it with a strong acid, or turn the O H into something that leaves better, like the chlorosulfite from thionyl chloride.",
+   "hash": "adc050b11dacbd03",
+   "seconds": 12.07,
+   "heard": "Because OH is a bad leaving group. You have to activate the acid first. Protonate it with a strong acid, or turn the OH into something that leaves better, like the chlorosulfite from thionyl chloride.",
+   "match": 0.975
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Fischer esterification just mixes the acid and alcohol with H C L, though.",
+   "hash": "0a4b022da25fcb62",
+   "seconds": 7.21,
+   "heard": "Fischer esterification just mixes the acid and alcohol with HCl, though.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes, and it's an equilibrium with K near 1. You win by using the alcohol as the solvent. Run it with lots of water and it goes backward: that's ester hydrolysis.",
+   "hash": "2f10953ac7ebf319",
+   "seconds": 10.55,
+   "heard": "Yes, and it's an equilibrium with K near 1. You win by using the alcohol as a solvent. Run it with lots of water, and it goes backward. That's ester hydrolysis.",
+   "match": 0.984
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do we know which oxygen ends up where?",
+   "hash": "1c7bac441799b7a1",
+   "seconds": 4.02,
+   "heard": "How do we know which oxygen ends up where?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Label the methanol with oxygen-18. The label shows up in the ester, not in the water. So the acid loses its O H, and the alcohol loses only its H.",
+   "hash": "b013c00f29434a67",
+   "seconds": 10.42,
+   "heard": "Label the methanol with oxygen 18. The label shows up in the ester, not in the water. So the acid loses its OH, and the alcohol loses only its H.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And for a ketone from an acid chloride?",
+   "hash": "ae989e8852e817ee",
+   "seconds": 4.41,
+   "heard": "And for a ketone from an acid chloride?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A Grignard reagent won't stop: the ketone it makes reacts with the Grignard reagent too fast to be isolated. A Gilman reagent, lithium diorganocopper, stops at the ketone, and it only reacts with acid chlorides.",
+   "hash": "5b749c8e8148d3ef",
+   "seconds": 12.98,
+   "heard": "A Grignard reagent won't stop. The ketone it makes reacts with the Grignard reagent too fast to be isolated. A Gilman reagent, lithium diorganocopper, stops at the ketone, and it only reacts with acid chlorides.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Section 21.3.",
+   "hash": "d31d0ceb76e0a4c9",
+   "seconds": 2.12,
+   "heard": "Section 21.3.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Excess alcohol pushes it forward.",
+   "hash": "0539c88dd0d7468f",
+   "seconds": 2.61,
+   "heard": "Excess alcohol pushes it forward.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The acid's C O H breaks.",
+   "hash": "1e5380f061299c08",
+   "seconds": 2.35,
+   "heard": "The acid COH breaks.",
+   "match": 0.97
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The most versatile derivative.",
+   "hash": "6988172e98f07558",
+   "seconds": 1.96,
+   "heard": "The most versatile derivative.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Grignards add twice.",
+   "hash": "be5a464ebe83efe0",
+   "seconds": 1.91,
+   "heard": "Grin Yard's ad twice.",
+   "match": 0.909
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Half the anhydride is wasted.",
+   "hash": "aac75bd79ebcb399",
+   "seconds": 2.19,
+   "heard": "Half the anhydride is wasted.",
+   "match": 1.0
+  }
+ }
+}

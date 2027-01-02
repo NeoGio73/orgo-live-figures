@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is soap-making called saponification?",
+   "hash": "6b1dfd502c41c2d9",
+   "seconds": 5.3,
+   "heard": "Why is soap making called saponification?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Soap is made by boiling fat, which is a triple ester, with base. Hydroxide cleaves the ester bonds and you get the carboxylate salts. Those salts are soap.",
+   "hash": "bdd50a00b48d257f",
+   "seconds": 10.24,
+   "heard": "Soap is made by boiling fat, which is a triple ester, with base. Hydroxide cleaves the ester bonds, and you get the carboxylate salts. Those salts are soap.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Which bond breaks, the acyl C O or the alkyl O C?",
+   "hash": "ff46b128b4d4f24e",
+   "seconds": 6.24,
+   "heard": "Which bond breaks, the acyl CO or the alkyl OC?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Put oxygen-18 in the ether oxygen of ethyl propanoate and saponify it. The label comes out in the ethanol. So it's the acyl carbon to oxygen bond, just as the addition-elimination mechanism predicts.",
+   "hash": "1aad696d7e1462ee",
+   "seconds": 12.64,
+   "heard": "Put oxygen 18 in the ether oxygen of ethyl propanoate and saponify it. The label comes out in the ethanol, so it's the acyl carbon to oxygen bond, just as the addition elimination mechanism predicts.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Lithium aluminum hydride makes alcohols from esters, but amines from amides?",
+   "hash": "bd928eb32def6615",
+   "seconds": 8.1,
+   "heard": "Lithium aluminum hydride makes alcohols from esters, but amines from amides.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right, and that's unique to amides. In an ester the alkoxide leaves. In an amide the nitrogen hangs on and the oxygen leaves instead, bound to aluminum, giving an iminium ion that gets reduced again.",
+   "hash": "f296876bf4fd1449",
+   "seconds": 12.49,
+   "heard": "Right, and that's unique to amides. In an ester, the alkoxide leaves. In an amide, the nitrogen hangs on and the oxygen leaves instead, bound to aluminum, giving an iminium ion that gets reduced again.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are amides so hard to hydrolyze?",
+   "hash": "89b12d7ea76b57f7",
+   "seconds": 4.18,
+   "heard": "Why are amides so hard to hydrolyze?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The nitrogen's lone pair is shared with the C double bond O, which makes the carbonyl less reactive, and amide ion is a terrible leaving group. That's what keeps your proteins intact in water.",
+   "hash": "ecb52eaa12bc54fb",
+   "seconds": 10.97,
+   "heard": "The nitrogen's lone pair is shared with the C double bond O, which makes the carbonyl less reactive. An amide ion is a terrible leaving group. That's what keeps your proteins intact in water.",
+   "match": 0.997
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Less reactive than acid chlorides.",
+   "hash": "6941c57525340472",
+   "seconds": 2.38,
+   "heard": "Less reactive than acid chlorides.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The C O R prime bond breaks.",
+   "hash": "d9c0cb060de41ed5",
+   "seconds": 2.61,
+   "heard": "The C-O-R prime bond breaks.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "One equivalent, cold.",
+   "hash": "477b58bd2aaa0872",
+   "seconds": 1.99,
+   "heard": "One equivalent cold.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Triphenylmethanol, 96%.",
+   "hash": "eb0e6bc1cf6a2c5c",
+   "seconds": 3.19,
+   "heard": "Trifinylmethanol, 96%.",
+   "match": 0.923
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Proteins are amides.",
+   "hash": "baf9893af7439548",
+   "seconds": 1.78,
+   "heard": "Proteins are amides.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Only amides.",
+   "hash": "adfbd8861f3a2667",
+   "seconds": 1.49,
+   "heard": "Only amides.",
+   "match": 1.0
+  }
+ }
+}

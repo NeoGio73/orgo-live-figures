@@ -66,7 +66,19 @@ How the table is used:
 | 3300 | thirty-three hundred | |
 | 3400 | thirty-four hundred | |
 | 1050 | ten fifty | |
+| RC=O–Y | R C double bond O Y | The general acyl derivative. |
 | R–C=O | R C double bond O | |
+| C–OH | C O H | |
+| –OH | O H | A dash before a group is not read as "minus". |
+| C–OR′ | C O R prime | |
+| O–C | O C | |
+| CoA | co-A | As in acetyl CoA. |
+| 1928–1945 | 1928 to 1945 | A range of years. |
+| 1650 | sixteen fifty | Wavenumbers, as chemists say them. |
+| 1690 | sixteen ninety | |
+| 1735 | seventeen thirty-five | |
+| 1760 | seventeen sixty | |
+| 1820 | eighteen twenty | |
 | R–C | R C | |
 | CH2 | C H two | Written CH₂ on the pages; subscripts are read as plain digits. |
 | N2 | N two | |

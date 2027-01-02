@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do acid chlorides, esters and amides all count as one family?",
+   "hash": "b35fe5defbd8c622",
+   "seconds": 6.92,
+   "heard": "Why do acid chlorides, esters, and amides  all count as one family?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Each has an acyl group, R C double bond O, attached to a group that can leave: chloride, alkoxide, amide ion. That leaving group is what lets them do substitution.",
+   "hash": "7a792c8a0be00490",
+   "seconds": 10.76,
+   "heard": "Each has a nasel group, RC double bond O, attached to a group that can leave. Chloride, alkoxide, amide ion. That leaving group is what lets them do substitution.",
+   "match": 0.984
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And ketones can't?",
+   "hash": "2d5e227fe10a39b0",
+   "seconds": 2.46,
+   "heard": "And ketones can't?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right. A nucleophile adds to a ketone and the intermediate has nothing to kick out, so it just gets protonated. An acid derivative kicks out Y and re-forms the C double bond O. Addition, then elimination.",
+   "hash": "0fc734b2d56b09ad",
+   "seconds": 14.18,
+   "heard": "Right. A nucleophile adds to a ketone, and the intermediate has nothing to kick out, so it just gets protonated. An acid derivative kicks out Y and reforms the C double bond O. Addition, then the elimination.",
+   "match": 0.991
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So it's like S N two?",
+   "hash": "c40a654ddeb9b7b0",
+   "seconds": 4.23,
+   "heard": "So it's like SN2.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same overall swap, completely different path. S N two is one backside step. This goes through a tetrahedral intermediate, in two steps.",
+   "hash": "a6796c0a796b74c3",
+   "seconds": 9.61,
+   "heard": "Same overall swap, completely different path. SN2 is one backside step. This goes through a tetrahedral intermediate in two steps.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is an acid chloride so much more reactive than an amide?",
+   "hash": "6ee75b9d239cb38b",
+   "seconds": 5.25,
+   "heard": "Why is an acid chloride  so much more reactive than an amide?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Chlorine pulls electron density off the carbonyl carbon, so nucleophiles love it. Nitrogen pushes its lone pair into the C double bond O, which calms it down. That's why proteins, which are amides, survive in water, and why you can go from an acid chloride down to an amide but never back up.",
+   "hash": "349f3f46c529d090",
+   "seconds": 18.26,
+   "heard": "Chlorine pulls electron density off the carbonyl carbon, so nucleophiles love it. Nitrogen pushes its lone pair into the C double bond O, which calms it down. That's why proteins, which are amides, survive in water, and why you can go from an acid chloride down to an amide, but never back up.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "All share R C double bond O Y.",
+   "hash": "8afdf4afd9295e37",
+   "seconds": 3.08,
+   "heard": "All share RC double bond OY.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The ending tells you the class.",
+   "hash": "8f8f3b63e7da7e85",
+   "seconds": 1.99,
+   "heard": "The ending tells you the class.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two steps, not S N two.",
+   "hash": "a021796770cb0109",
+   "seconds": 2.51,
+   "heard": "Two steps, not SN2.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "That's Chapter 19.",
+   "hash": "4e42295d195f0239",
+   "seconds": 1.91,
+   "heard": "That's chapter 19.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Polarization sets the order.",
+   "hash": "2327e5f4c429b18a",
+   "seconds": 2.19,
+   "heard": "Polarization sets the order.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 21.3.",
+   "hash": "a9e52e7bfdc179c8",
+   "seconds": 1.85,
+   "heard": "Figure 21.3.",
+   "match": 1.0
+  }
+ }
+}
