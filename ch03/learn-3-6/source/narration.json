@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If ethane has a 12 kilojoules per mole barrier, does it ever get stuck in one conformation?",
+   "hash": "925d99ea0b890860",
+   "seconds": 8.15,
+   "heard": "If ethane has a 12 kilojoules per mole barrier, does it ever get stuck in one conformation?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No. At room temperature there's plenty of thermal energy to cross 12 kilojoules per mole, so it rotates billions of times a second. It just spends most of its time near staggered.",
+   "hash": "c4d6c2f8b9ff9537",
+   "seconds": 10.29,
+   "heard": "No. At room temperature, there's plenty of thermal energy to cross 12 kilojoules per mole, so it rotates billions of times a second. It just spends most of its time near staggered.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Where do numbers like 4.0 and 6.0 kilojoules per mole come from?",
+   "hash": "6cedb4d176fbfba1",
+   "seconds": 7.0,
+   "heard": "Where do numbers like 4.0 and 6.0 kilojoules per mole come from?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "From dividing measured barriers among the eclipsing interactions. The live figure recomputes the whole energy curves of ethane, propane and butane, so you can see how well the simple bookkeeping holds.",
+   "hash": "55a299a97bc140e1",
+   "seconds": 11.15,
+   "heard": "From dividing measured barriers among the eclipsing interactions, the live figure recomputes the whole energy curves of ethane, propane, and butane, so you can see how well the simple bookkeeping holds.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is gauche higher if nothing is eclipsed?",
+   "hash": "f897f6b3ee183159",
+   "seconds": 6.16,
+   "heard": "Why is gauche higher if nothing is eclipsed?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The two methyls are only 60 degrees apart, so their hydrogens bump. That's steric strain, a different cause from the torsional strain of eclipsing.",
+   "hash": "11d3ed9f1eb57656",
+   "seconds": 8.8,
+   "heard": "The two methyls are only 60 degrees apart, so their hydrogens bump. That's steric strain, a different cause from the torsional strain of eclipsing.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Interconvert rapidly.",
+   "hash": "bdb87be4c9b355a0",
+   "seconds": 1.91,
+   "heard": "Interconvert rapidly.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Torsional strain.",
+   "hash": "f386f48481daf26d",
+   "seconds": 1.59,
+   "heard": "Torsional strain.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two H H plus one.",
+   "hash": "2145c494c1fbf2cb",
+   "seconds": 2.27,
+   "heard": "2HH+1.",
+   "match": 0.8
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Steric strain.",
+   "hash": "2f9ab0f6cd9c2590",
+   "seconds": 1.49,
+   "heard": "Steric strain.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Torsional plus steric.",
+   "hash": "396edb3bd02d11f3",
+   "seconds": 1.83,
+   "heard": "Torsional plus steric.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Branching stops knock.",
+   "hash": "f40d3fc17982e03e",
+   "seconds": 1.78,
+   "heard": "Branching stops knock.",
+   "match": 1.0
+  }
+ }
+}

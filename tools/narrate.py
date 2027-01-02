@@ -92,7 +92,7 @@ def plain(text):
     charges (K⁺, Mg²⁺) read as plus and minus; −78 °C is "minus 78 degrees
     Celsius"; locants such as 1,3 are read "one-three"; a range 3300–3500 is
     "3300 to 3500", and cm⁻¹ is "inverse centimeters"; 1→4 is "one-four",
-    another arrow "to", +66.5 "plus 66.5", 180° "180 degrees", 5′ "5 prime", 20 Å "20 angstroms", and " + ", " ≈ " and " = " are read
+    another arrow "to", +66.5 "plus 66.5", 180° "180 degrees", 5′ "5 prime", 20 Å "20 angstroms", C≡C is "C triple bond C", H⟷H is "H H", and " + ", " ≈ " and " = " are read
     "plus", "about" and "equals"."""
     text = html.unescape(re.sub(r"<[^>]+>", "", text))
     text = text.replace("cm⁻¹", "inverse centimeters")
@@ -110,6 +110,8 @@ def plain(text):
     text = re.sub(r"(?<=\d)°", " degrees", text)                          # 180° -> 180 degrees
     text = re.sub(r"(?<=\d)′", " prime", text)                            # 5′ -> 5 prime
     text = re.sub(r"\s?Å", " angstroms", text)                            # 20 Å -> 20 angstroms
+    text = re.sub(r"(?<=\w)≡(?=\w)", " triple bond ", text)              # C≡C -> C triple bond C
+    text = re.sub(r"(?<=\w)⟷(?=\w)", " ", text)                          # H⟷H eclipsing -> H H
     text = text.replace(" + ", " plus ").replace(" ≈ ", " about ").replace(" = ", " equals ")
     return text.replace("⁺", " plus").replace("⁻", " minus").strip()
 

@@ -180,6 +180,8 @@ How the table is used:
 | di | die | The prefix said on its own, as in "mono, sesqui, di, tri". |
 | tri | try | |
 | pentanedione | pentane-dye-own | A dione is said DYE-own. |
+| -oic | oh-ick | As in -oic acid. |
+| sec | seck | As in sec-butyl, not "second". |
 | -one | own | The ketone suffix, so it is not read as the number one. Confirmed by ear (January 2027). |
 | C–O | C O | |
 | NaBH4 | sodium borohydride | Common reagents are read by name, as chemists usually say them. |

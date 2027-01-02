@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Do I really have to memorize all of Table 3.1?",
+   "hash": "ad26c91206fcec68",
+   "seconds": 4.31,
+   "heard": "Do I really have to memorize  all of table 3.1?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Learn to recognize them, yes. Almost every chapter after this one is about one or two of these groups, and the name endings, oll, al, own, oh-ick acid, tell you the group at a glance.",
+   "hash": "13ecbbac1efebe96",
+   "seconds": 12.02,
+   "heard": "Learn to recognize them, yes. Almost every chapter after this one is about one or two of these groups. And the name endings, \"ol\", \"al\", \"one\", \"oic acid\", tell you the group at a glance.",
+   "match": 0.982
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does it matter that the carbonyl carbon is delta plus?",
+   "hash": "d6ab248935945c15",
+   "seconds": 5.25,
+   "heard": "Why does it matter that the carbonyl carbon is delta plus?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because electron-rich reagents attack it there. The live figure shows every carbonyl carbon is electron-poor, but how much depends on what's attached: compare acetic acid with acetaldehyde.",
+   "hash": "66a62153743835ce",
+   "seconds": 11.39,
+   "heard": "Because electron-rich reagents attack it there. The live figure shows every carbonyl carbon is electron poor. But how much depends on what's attached. Compare acetic acid with acetaldehyde.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And alkenes have no polar bond at all?",
+   "hash": "cc53400586504361",
+   "seconds": 3.55,
+   "heard": "And alkenes have no polar bond at all.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The C double bond C itself isn't polar, but its pi electrons sit above and below the bond, an electron-rich region. That's what B R two reacts with.",
+   "hash": "b8c738c8cf056ea4",
+   "seconds": 9.61,
+   "heard": "The C double bond C itself isn't polar, but its pi electrons sit above and below the bond, an electron-rich region. That's what Br2 reacts with.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Nearly the same in every molecule.",
+   "hash": "1c9a8a0af27ee2ac",
+   "seconds": 2.27,
+   "heard": "Nearly the same in every molecule.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "C double bond C, C triple bond C, benzene ring.",
+   "hash": "4f10fb03c6b47219",
+   "seconds": 4.47,
+   "heard": "C double bond C, C triple bond C, benzene ring.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Carbon delta plus.",
+   "hash": "1fef7643a1be69bf",
+   "seconds": 1.7,
+   "heard": "Carbon Delta Plus.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Most organic molecules.",
+   "hash": "19da4306ab90a868",
+   "seconds": 2.01,
+   "heard": "Most organic molecules...",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Aldehyde to acid chloride.",
+   "hash": "6d44c0315c09170c",
+   "seconds": 2.14,
+   "heard": "Aldehyde to acid chloride.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Oxygen delta minus.",
+   "hash": "dc592b39c8e39478",
+   "seconds": 1.96,
+   "heard": "Oxygen delta minus.",
+   "match": 1.0
+  }
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I know I've found the longest chain?",
+   "hash": "51ca65e5a76356c9",
+   "seconds": 3.74,
+   "heard": "How do I know I've found the longest chain?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Trace every path from one end carbon to another, turning corners at branches. The drawing often hides it: the longest chain in two-six-dimethyloctane isn't the one drawn straight.",
+   "hash": "ed5934b60346d85b",
+   "seconds": 10.81,
+   "heard": "Trace every path from one end carbon to another, turning corners at branches. The drawing often hides it. The longest chain in 2,6-dimethyl octane isn't the one drawn straight.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does branching lower the boiling point if the formula is the same?",
+   "hash": "4f8e9011953ed450",
+   "seconds": 5.64,
+   "heard": "Why does branching lower the boiling point if the formula is the same?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Dispersion forces depend on how much surface two molecules can press together. A branched molecule is more like a ball and has less surface. The live figure computes each isomer's surface area, and the order matches the boiling points.",
+   "hash": "d6f8f0364fb621e7",
+   "seconds": 13.87,
+   "heard": "Dispersion forces depend on how much surface two molecules can press together. A branch molecule is more like a ball and has less surface. The live figure computes each isomer's surface area, and the order matches the boiling points.",
+   "match": 0.995
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is iso part of the alphabetizing but seck isn't?",
+   "hash": "77dec42c67fd2fcd",
+   "seconds": 5.17,
+   "heard": "Is ISO part of the alphabetizing, but SEC isn't?",
+   "match": 0.987
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right. Isopropyl goes under i; seck-butyl and tert butyl go under b. Die-, try- and tetra- don't count for simple groups, but a complex substituent is alphabetized by the first letter of its whole name: one-two-dimethylpropyl goes under d.",
+   "hash": "7a2e5e4d5575c1a0",
+   "seconds": 16.17,
+   "heard": "Right. Isopropyl goes under I. Sec-butyl and tert-butyl go under B. Di, tri, and tetra don't count for simple groups, but a complex substituent is alphabetized by the first letter of its whole name. 1,2-dimethylpropyl goes under D.",
+   "match": 0.989
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Saturated hydrocarbons.",
+   "hash": "8b3a4137932a775b",
+   "seconds": 2.35,
+   "heard": "Saturated hydrocarbons.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Constitutional isomers.",
+   "hash": "692ffb112a4e2546",
+   "seconds": 2.12,
+   "heard": "Constitutional isomers.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Isopropyl, tert butyl.",
+   "hash": "dffb7115f5ae5023",
+   "seconds": 2.27,
+   "heard": "Isopropyl, tert-butyl.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "R equals rest of molecule.",
+   "hash": "43a7d7e8744b3c85",
+   "seconds": 2.19,
+   "heard": "R equals rest of molecule.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Alphabetical order.",
+   "hash": "269108cfded11f14",
+   "seconds": 1.59,
+   "heard": "Alphabetical order.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Less surface area.",
+   "hash": "13161324eb5c8b1c",
+   "seconds": 1.62,
+   "heard": "Less surface area.",
+   "match": 1.0
+  }
+ }
+}
