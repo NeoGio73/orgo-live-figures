@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "I always get confused when the H isn't at the back.",
+   "hash": "80ba36a114ca2a66",
+   "seconds": 4.39,
+   "heard": "I always get confused when the H isn't at the back.",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two ways out. Turn the drawing in your head, or read 1 to 2 to 3 as drawn and reverse the answer if group 4 points toward you. Try the R and S drill: every drawing comes in both configurations.",
+   "hash": "1a29738e809d8da9",
+   "seconds": 11.91,
+   "heard": "Two ways out. Turn the drawing in your head, or read one to two to three as drawn and reverse the answer if group four points toward you. Try the R and S drill. Every drawing comes in both configurations.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How can enantiomers have identical properties but diastereomers not?",
+   "hash": "91a346ccaf0f5a9c",
+   "seconds": 6.97,
+   "heard": "How can enantiomers have identical properties, but diastereomers not?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Enantiomers are mirror images, so every distance and angle inside them is the same, and so is their energy. Diastereomers have different internal distances. The live figure shows it: the computed energies and dipoles of (R,R)- and (S,S)-tartaric acid match, the meso form's don't.",
+   "hash": "d043cff6ecec87e2",
+   "seconds": 17.66,
+   "heard": "Enantiomers are mirror images, so every distance and angle inside them is the same, and so is their energy. Diastereomers have different internal distances. The live figure shows it. The computed energies and dipoles of RR and SS tartaric acid match. The meso forms don't.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is a meso compound optically active?",
+   "hash": "9717f1e90942f5dc",
+   "seconds": 3.58,
+   "heard": "Is a meso compound optically active?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No. It's achiral overall, so alpha D is 0, even though each chirality center by itself is handed.",
+   "hash": "87c31188b79dd3e5",
+   "seconds": 7.29,
+   "heard": "No, it's a chiral overall, so alpha D is zero, even though each chirality center by itself is handed.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "B R greater than C L greater than S greater than P greater than O greater than N greater than C greater than H.",
+   "hash": "e1dd2a92111082c2",
+   "seconds": 7.97,
+   "heard": "BR greater than CL greater than S greater than P greater than O greater than N greater than C greater than H.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "First difference wins.",
+   "hash": "96456f626db4c4ea",
+   "seconds": 1.88,
+   "heard": "First difference wins.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "C H O is C with O, O, H.",
+   "hash": "1de7a9162baff551",
+   "seconds": 3.29,
+   "heard": "CHO is C with OOH.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Steering wheel.",
+   "hash": "3049162c25ddf30a",
+   "seconds": 1.52,
+   "heard": "Steering wheel.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Not mirror images.",
+   "hash": "c59780a6e588e6d3",
+   "seconds": 1.7,
+   "heard": "Not mirror images.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Tartaric acid.",
+   "hash": "63bac3d7545dd324",
+   "seconds": 1.57,
+   "heard": "Tactaric acid.",
+   "match": 0.917
+  }
+ }
+}

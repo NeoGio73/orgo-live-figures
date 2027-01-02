@@ -61,7 +61,7 @@ These pages contain text adapted from the book, so they carry the book's
 license (see "License" below).
 
 Each page's slides and professor–student conversation can be read aloud. Pages
-with recorded narration (Chapters 1–4 and 12–31 so far) play the recordings; the
+with recorded narration (Chapters 1–5 and 12–31 so far) play the recordings; the
 others use the browser's built-in voice. The recordings are not covered by the
 Creative Commons license (see "License"). They were made with Fish Audio
 (model s2.1-pro). The professor and the slides use the Wise Professor voice,
@@ -81,9 +81,9 @@ and the student uses Luminous Expressive Female by Cheryl Gardner Coppe.
 | 4.1–4.3 Cycloalkanes: Names, Cis–Trans Isomers and Ring Strain | Naming and cis–trans isomers step by step, strain energies as a chart, and new-every-time practice. Slides and conversation have recorded narration | [ch04/learn-4-1](ch04/learn-4-1/) |
 | 4.4–4.6 Conformations of Cycloalkanes and the Cyclohexane Chair | Small rings and chair drawings step by step, bond strengths as a chart, computed ring shapes and bent bonds, and new-every-time practice. Slides and conversation have recorded narration | [ch04/learn-4-4](ch04/learn-4-4/) |
 | 4.7–4.9 Substituted Cyclohexanes and Polycyclic Molecules | Chair conformations step by step, Table 4.1 as a chart, a ring naming drill, computed polycyclic molecules, and new-every-time practice. Slides and conversation have recorded narration | [ch04/learn-4-7](ch04/learn-4-7/) |
-| 5.1–5.4 Enantiomers, Chirality and Optical Activity | Chirality and optical activity step by step (with the specific-rotation worked example in full), Table 5.1 as a chart, computed mirror images, and new-every-time practice | [ch05/learn-5-1](ch05/learn-5-1/) |
-| 5.5–5.7 R and S, Diastereomers and Meso Compounds | The sequence rules, diastereomers and meso compounds step by step, an R/S drill with every structure in both configurations, Table 5.3 as a chart, computed diastereomers, and new-every-time practice | [ch05/learn-5-5](ch05/learn-5-5/) |
-| 5.8–5.12 Racemates, Chirality at N, P and S, Prochirality and Chiral Drugs | Resolution, isomers, prochirality and chiral drugs step by step, a stereoisomer naming drill, computed inversion barriers and ibuprofen enantiomers, and new-every-time practice | [ch05/learn-5-8](ch05/learn-5-8/) |
+| 5.1–5.4 Enantiomers, Chirality and Optical Activity | Chirality and optical activity step by step (with the specific-rotation worked example in full), Table 5.1 as a chart, computed mirror images, and new-every-time practice. Slides and conversation have recorded narration | [ch05/learn-5-1](ch05/learn-5-1/) |
+| 5.5–5.7 R and S, Diastereomers and Meso Compounds | The sequence rules, diastereomers and meso compounds step by step, an R/S drill with every structure in both configurations, Table 5.3 as a chart, computed diastereomers, and new-every-time practice. Slides and conversation have recorded narration | [ch05/learn-5-5](ch05/learn-5-5/) |
+| 5.8–5.12 Racemates, Chirality at N, P and S, Prochirality and Chiral Drugs | Resolution, isomers, prochirality and chiral drugs step by step, a stereoisomer naming drill, computed inversion barriers and ibuprofen enantiomers, and new-every-time practice. Slides and conversation have recorded narration | [ch05/learn-5-8](ch05/learn-5-8/) |
 | 6.1–6.3 Kinds of Reactions, Mechanisms and Polar Reactions | The kinds of reactions, mechanisms and nucleophiles and electrophiles step by step, computed charge maps, and new-every-time practice | [ch06/learn-6-1](ch06/learn-6-1/) |
 | 6.4–6.6 HBr Addition, Curved Arrows and Radical Reactions | HBr addition, the four curved-arrow rules and radical chain reactions step by step, a computed energy diagram, and new-every-time practice | [ch06/learn-6-4](ch06/learn-6-4/) |
 | 6.7–6.11 Equilibria, Bond Strengths, Energy Diagrams and Biological Reactions | ΔG° = −RT ln K worked with full units, Table 6.3 and drug sources as charts, energy diagrams step by step, computed thermodynamics and bond strengths, and new-every-time practice | [ch06/learn-6-7](ch06/learn-6-7/) |

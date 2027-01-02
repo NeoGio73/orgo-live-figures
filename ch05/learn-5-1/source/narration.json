@@ -1,0 +1,135 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If enantiomers have the same melting point and boiling point, are they really different compounds?",
+   "hash": "1bef9bc5d023b0d4",
+   "seconds": 8.05,
+   "heard": "If enantiomers have the same melting point and boiling point, are they really different compounds?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. They're as different as your left and right hands: same size, same parts, but no rotation turns one into the other. They differ whenever something else is handed, polarized light, or an enzyme, or your nose.",
+   "hash": "f5607a2095a4b7df",
+   "seconds": 13.32,
+   "heard": "Yes, they're as different as your left and right hands. Same size, same parts, but no rotation turns one into the other. They differ whenever something else is handed, polarized light, or an enzyme, or your nose.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I check for a symmetry plane quickly?",
+   "hash": "ee8b65ffb63e78ab",
+   "seconds": 3.84,
+   "heard": "How do I check for a symmetry plane quickly?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Look first for a carbon with four different groups. If there's exactly one, the molecule is chiral. Symmetry planes matter most when there are two or more centers, which is the meso case in Section 5.7.",
+   "hash": "0cc15cfeb3be39bd",
+   "seconds": 12.09,
+   "heard": "Look first for a carbon with four different groups. If there's exactly one, the molecule is chiral. Symmetry planes matter most when there are two or more centers, which is the meso case in section 5.7.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Can the live figure prove two enantiomers don't superimpose?",
+   "hash": "5fc3ec250439c577",
+   "seconds": 5.2,
+   "heard": "Can the live figure prove two enantiomers don't superimpose?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It tries: it takes the computed (R)-lactic acid and its mirror image and finds the rotation that lines them up best. Some atoms stay apart. For propanoic acid the same test lines them up exactly.",
+   "hash": "c5850d17a923a50d",
+   "seconds": 12.49,
+   "heard": "It tries. It takes the computed R-lactic acid and its mirror image and finds the rotation that lines them up best. Some atoms stay apart. For propanoic acid, the same test lines them up exactly.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Not identical.",
+   "hash": "064e53c65c2de09e",
+   "seconds": 1.46,
+   "heard": "Not identical.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Lactic acid.",
+   "hash": "1de9d797237ef19a",
+   "seconds": 1.52,
+   "heard": "Lactic acid.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Coffee mug versus hand.",
+   "hash": "f8d0efb7eeaedd16",
+   "seconds": 1.96,
+   "heard": "Coffee mug versus hand.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Five-bromo-decane.",
+   "hash": "d7780fe016f71290",
+   "override": {
+    "page_text": "5-Bromodecane.",
+    "say": "Five-bromo-decane."
+   },
+   "seconds": 1.85,
+   "heard": "5-bromodecane.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sodium D line.",
+   "hash": "b45ace9cc24a0ce4",
+   "seconds": 1.7,
+   "heard": "Sodium D-line.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Enantiomers discovered.",
+   "hash": "af51fa977fbb8914",
+   "seconds": 1.99,
+   "heard": "An enantiomer is discovered.",
+   "match": 0.933
+  }
+ }
+}

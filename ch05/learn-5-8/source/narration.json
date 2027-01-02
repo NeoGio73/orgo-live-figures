@@ -1,0 +1,135 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If an amine's nitrogen is a chirality center, why doesn't it count?",
+   "hash": "33ac5b8908373058",
+   "seconds": 6.4,
+   "heard": "If an amine's nitrogen is a chirality center, why doesn't it count?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It counts in principle. But the nitrogen flips through a flat transition state, like an umbrella turning inside out, faster than anyone can separate the two forms. The live figure computes how high that flip's barrier is for nitrogen, phosphorus and sulfur.",
+   "hash": "cf037bc389801b90",
+   "seconds": 15.26,
+   "heard": "It counts in principle, but the nitrogen flips through a flat transition state, like an umbrella turning inside out, faster than anyone can separate the two forms. The Leif figure computes how high that flip's barrier is for nitrogen, phosphorus, and sulfur.",
+   "match": 0.99
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How does a barrier turn into 'hours at 100  degrees Celsius'?",
+   "hash": "0a84bbee034d7e10",
+   "seconds": 5.46,
+   "heard": "How does a barrier turn into hours at 100 degrees Celsius?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The rate falls off exponentially with the barrier. The figure turns each computed barrier into a half-life at room temperature and at 100  degrees Celsius, so you can check the book's statements against the numbers.",
+   "hash": "139d7fb2fbb1279d",
+   "seconds": 11.83,
+   "heard": "The rate falls off exponentially with the barrier. The figure turns each computed barrier into a half life at room temperature and at 100 degrees Celsius. So you can check the book statements against the numbers.",
+   "match": 0.997
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why would a company sell a racemate if only one enantiomer works?",
+   "hash": "1da481f8a3955336",
+   "seconds": 5.9,
+   "heard": "Why would a company sell a race made if only one enantiomer works?",
+   "match": 0.981
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Making a single enantiomer is harder and costs more. Enantioselective synthesis, Chapter 19, is how chemists get around that.",
+   "hash": "3055d43e0efdec8b",
+   "seconds": 8.31,
+   "heard": "Making a single enantiomer is harder and costs more. Enantioselective synthesis, chapter 19, is how chemists get around that.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "plus-minus.",
+   "hash": "d7459016c5938af9",
+   "seconds": 1.44,
+   "heard": "Plus minus.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Separate, then free the acid.",
+   "hash": "fa77c97fac7087f9",
+   "seconds": 2.74,
+   "heard": "Separate, then free the acid.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Phosphines and sulfonium salts don't.",
+   "hash": "b7bfde559c2cbdb7",
+   "seconds": 2.61,
+   "heard": "Phosphines and sulfonium salts don't.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sigh: counterclockwise.",
+   "hash": "7aa3506c0b8d868f",
+   "override": {
+    "page_text": "Si: counterclockwise.",
+    "say": "Sigh: counterclockwise."
+   },
+   "seconds": 2.35,
+   "heard": "Sigh, counterclockwise.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hand and glove.",
+   "hash": "e06d8df00d78b615",
+   "seconds": 1.31,
+   "heard": "Hand and glove.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Enantioselective synthesis.",
+   "hash": "0faa5248f96eb2ef",
+   "seconds": 2.17,
+   "heard": "Enantioselective synthesis.",
+   "match": 1.0
+  }
+ }
+}

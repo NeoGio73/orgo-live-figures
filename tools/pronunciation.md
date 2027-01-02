@@ -134,6 +134,11 @@ How the table is used:
 | C16 | C sixteen | |
 | B6 | B six | As in vitamin B6. |
 | C=N | C double bond N | |
+| −CH=O | C H O | The aldehyde group in a priority ranking. |
+| C(O,O,H) | C with O, O, H | Cahn–Ingold–Prelog substituent sets. |
+| R/S | R and S | |
+| [α]D | alpha D | Specific rotation. |
+| (±) | plus-minus | The racemic label. |
 | HDL | H D L | |
 | CoA | co-A | As in acetyl CoA. |
 | 1928–1945 | 1928 to 1945 | A range of years. |
