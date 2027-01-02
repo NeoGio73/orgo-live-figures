@@ -60,9 +60,9 @@ Maintained by John Picione, Daytona State College.
 These pages contain text adapted from the book, so they carry the book's
 license (see "License" below).
 
-Each page's slides and professor–student conversation can be read aloud. Every
-page plays recorded narration except the original Section 10.4 page, which
-uses the browser's built-in voice. The recordings are not covered by the
+Each page's slides and professor–student conversation are read aloud from
+recorded narration; if a recording can't load, the browser's built-in voice
+reads instead. The recordings are not covered by the
 Creative Commons license (see "License"). They were made with Fish Audio
 (model s2.1-pro). The professor and the slides use the Wise Professor voice,
 and the student uses Luminous Expressive Female by Cheryl Gardner Coppe.
@@ -97,7 +97,7 @@ and the student uses Luminous Expressive Female by Cheryl Gardner Coppe.
 | 9.5–9.8 Reduction, Cleavage, Acidity and Alkylation of Alkynes | Lindlar and Li/NH₃ reductions, cleavage, acidity and alkylation step by step, Table 9.1 as a chart, computed hydrogenation steps, acidities and anion maps, and new-every-time practice. Slides and conversation have recorded narration | [ch09/learn-9-5](ch09/learn-9-5/) |
 | 9.9 An Introduction to Organic Synthesis | Retrosynthesis and three worked syntheses step by step, the art of synthesis, and new-every-time practice. Slides and conversation have recorded narration | [ch09/learn-9-9](ch09/learn-9-9/) |
 | 10.1–10.3 Alkyl Halides: Names, Radical Halogenation and Allylic Bromination | A naming drill, Table 10.1 and C–H bond strengths as charts, radical chlorination and NBS bromination step by step, a halogenation explorer, the computed halomethanes and allyl radical, and new-every-time practice. Slides and conversation have recorded narration | [ch10/learn-10-1](ch10/learn-10-1/) |
-| 10.4 Stability of the Allyl Radical | The section as one page students can tailor: two reading styles (textbook or plain language), examples matched to an interest (sports, music, food, gaming, health and medicine, cars and racing), the allyl radical live figure in place, check-yourself questions, a step-through worked example, fill-in slides, a narrated professor–student conversation, a mind map, and a quiz | [ch10/learn-10-4](ch10/learn-10-4/) |
+| 10.4 Stability of the Allyl Radical | The section as one page students can tailor: two reading styles (textbook or plain language), examples matched to an interest (sports, music, food, gaming, health and medicine, cars and racing), the allyl radical live figure in place, check-yourself questions, a step-through worked example, fill-in slides, a narrated professor–student conversation, a mind map, and a quiz. Slides and conversation have recorded narration | [ch10/learn-10-4](ch10/learn-10-4/) |
 | 10.5–10.8 From Alcohols to Organometallics, Oxidation and Reduction | Alcohol conversions, Grignard and Gilman reagents, Suzuki–Miyaura coupling and oxidation levels step by step, a reaction explorer, natural organohalides, the computed methylmagnesium iodide, and new-every-time practice. Slides and conversation have recorded narration | [ch10/learn-10-5](ch10/learn-10-5/) |
 | 11.1–11.3 Nucleophilic Substitution and the S<sub>N</sub>2 Reaction | Walden's discovery, Figure 11.4 step by step, the computed S<sub>N</sub>2 path, transition-state charge maps and steric barriers, Table 11.1, an S<sub>N</sub>2 explorer, a will-it-work planner, and new-every-time practice. Slides and conversation have recorded narration | [ch11/learn-11-sn2](ch11/learn-11-sn2/) |
 | 11.4–11.6 The S<sub>N</sub>1 Reaction and Biological Substitutions | Figures 11.9 and 11.14 step by step, computed carbocation energies and charge maps, an S<sub>N</sub>1 explorer, an S<sub>N</sub>1-or-S<sub>N</sub>2 planner (Worked Example 11.3), and new-every-time practice. Slides and conversation have recorded narration | [ch11/learn-11-sn1](ch11/learn-11-sn1/) |

@@ -1,0 +1,257 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "So, what did you notice about the allyl radical when you turned the three D model?",
+   "hash": "2402bb4ce9acc6d0",
+   "seconds": 4.49,
+   "heard": "So what did you notice about the allyl radical when you turned the 3D model?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "It's flat, and there are three p orbitals lined up next to each other.",
+   "hash": "53f62d51ae6d15eb",
+   "seconds": 5.93,
+   "heard": "It's flat, and there are three p orbitals lined up next to each other.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Good. And why does that make it stable?",
+   "hash": "508e46dae2dafebe",
+   "seconds": 2.93,
+   "heard": "Good. And why does that make it stable?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Because the unpaired electron isn't stuck on one carbon. It can spread out over the whole chain.",
+   "hash": "3820776fc5c08ed2",
+   "seconds": 8.12,
+   "heard": "Because the unpaired electron isn't stuck on one carbon. It can spread out over the whole chain.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly. Now, the book draws it two ways, with the double bond on the left or on the right. What's actually happening there?",
+   "hash": "08270e554df81ee9",
+   "seconds": 7.81,
+   "heard": "Exactly. Now, the book draws it two ways, with the double bond on the left or on the right. What's actually happening there?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "I thought the double bond flips back and forth really fast between the two positions.",
+   "hash": "6c1bdf7eec135aa7",
+   "seconds": 6.22,
+   "heard": "I thought the double bond flips back and forth really fast between the two positions.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "That's the most common mistake with resonance, so I'm glad you said it out loud. Nothing flips. The radical is one structure all the time, a blend of the two drawings. Both carbon-carbon bonds are the same, about one and a half bonds each.",
+   "hash": "dfeb25cc654569d8",
+   "seconds": 13.95,
+   "heard": "That's the most common mistake with resonance, so I'm glad you said it out loud. Nothing flips. The radical is one structure all the time, a blend of the two drawings. Both carbon-carbon bonds are the same, about one and a half bonds each.",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Then why draw two pictures at all?",
+   "hash": "e090ece2d5a90f33",
+   "seconds": 3.37,
+   "heard": "Then why draw two pictures at all?",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because a line can't show half a bond, and a dot can't sit on two atoms at once. Each drawing is incomplete, and together they describe the real thing.",
+   "hash": "66bd511ff7ff485d",
+   "seconds": 9.2,
+   "heard": "Because a line can't show half a bond, and a dot can't sit on two atoms at once. Each drawing is incomplete, and together they describe the real thing.",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "OK. So is the unpaired electron spread over all three carbons equally?",
+   "hash": "af97bb9980368c38",
+   "seconds": 7.0,
+   "heard": "Okay, so is the unpaired electron spread over  all three carbons equally?",
+   "match": 0.983
+  },
+  "d11": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Good question, and the answer is no. Look at psi 2, the orbital that holds the unpaired electron. It has a node right on the middle carbon.",
+   "hash": "cd5bfb6b59f3229f",
+   "seconds": 8.83,
+   "heard": "Good question, and the answer is no. Look at psi 2, the orbital that holds the unpaired electron. It has a node right on the middle carbon.",
+   "match": 1.0
+  },
+  "d12": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So the electron is only on the two ends?",
+   "hash": "2ddfabc5588b2fc6",
+   "seconds": 4.0,
+   "heard": "So the electron is only on the two ends?",
+   "match": 1.0
+  },
+  "d13": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right, half on each end. The resonance drawings agree: the dot is only ever on C1 or C3, never on C2.",
+   "hash": "58b4703546c3e159",
+   "seconds": 8.18,
+   "heard": "Right. Half on each end. The resonance drawings agree. The dot is only ever on C1 or C3, never on C2.",
+   "match": 1.0
+  },
+  "d14": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And that's why bromine can end up at either end in the N B S reaction.",
+   "hash": "2164ca325862de4a",
+   "seconds": 7.31,
+   "heard": "And that's why bromine can end up at  either end in the NBS reactions.",
+   "match": 0.991
+  },
+  "d15": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. With 1-ock-teen, which product do you think wins?",
+   "hash": "1a49dcfc95ece5a4",
+   "seconds": 4.49,
+   "heard": "Yes. With 1-octene, which product do you think wins?",
+   "match": 0.965
+  },
+  "d16": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Maybe the one with bromine on the inside carbon, since it's more substituted?",
+   "hash": "017d0739dce73be3",
+   "seconds": 6.37,
+   "heard": "Maybe the one with bromine on the inside carbon, since it's more substituted.",
+   "match": 1.0
+  },
+  "d17": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "That's a reasonable guess, but it's the other one. The primary end is less crowded, so bromine attaches there more often, and 1-bromo-2-ock-teen is the major product.",
+   "hash": "301548be2cdead41",
+   "seconds": 10.34,
+   "heard": "That's a reasonable guess, but it's the other one. The primary end is less crowded, so bromine attaches there more often, and 1-bromo-2-octene is the major product.",
+   "match": 0.989
+  },
+  "d18": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Less hindered end wins. Got it.",
+   "hash": "1931e1f6f0de1325",
+   "seconds": 4.68,
+   "heard": "Less hindered end wins. Got it.",
+   "match": 1.0
+  },
+  "d19": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "One last thing to try: take the quiz, and use the mind map if you want to see how all the pieces connect.",
+   "hash": "971c72db2422220e",
+   "seconds": 6.27,
+   "heard": "One last thing to try. Take the quiz and use the mind map if you want to see how all the pieces connect.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "An allylic carbon is the s p 3 carbon right next to a carbon carbon double bond. Pull the hydrogen off that carbon and you get an allyl radical, and it turns out to be more stable than an ordinary alkyl radical. This section explains why, and what that means for reactions.",
+   "hash": "5e93dc5376789145",
+   "seconds": 15.93,
+   "heard": "An allylic carbon is the sp3 carbon right next to a carbon-carbon double bond. Pull the hydrogen off that carbon and you get an allyl radical. And it turns out to be more stable than an ordinary alkyl radical. This section explains why and what that means for reactions.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "All three carbons of the allyl radical are s p 2 hybridized. That leaves each one with a p orbital, and the three p orbitals stand side by side, overlapping into one pi system that runs across the whole chain.",
+   "hash": "3a1a21ffca9dd012",
+   "seconds": 12.8,
+   "heard": "All three carbons of the allyl radical are sp2 hybridized. That leaves each one with a p orbital, and the three p orbitals stand side by side, overlapping into one pi system that runs across the whole chain.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "We can draw the allyl radical two ways, with the double bond on the left or on the right. Those are resonance forms. The real radical is one blended structure, the resonance hybrid. It does not flip between the two drawings.",
+   "hash": "096bc3696a6b1329",
+   "seconds": 12.88,
+   "heard": "We can draw the allyl radical two ways, with the double bond on the left or on the right. Those are resonance forms. The real radical is one blended structure, the resonance hybrid. It does not flip between the two drawings.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In the molecular orbital picture, the unpaired electron sits in psi 2. Psi 2 has a node at the middle carbon, so the unpaired electron is shared by the two end carbons, C1 and C3, and is not found on C2.",
+   "hash": "0f469cf5f86d1193",
+   "seconds": 13.17,
+   "heard": "In the molecular orbital picture, the unpaired electron sits in psi 2. Psi 2 has a node at the middle carbon, so the unpaired electron is shared by the two end carbons, C1 and C3, and is not found on C2.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the unpaired electron is on both ends, bromine can attach at either end. An unsymmetrical alkene like 1-ock-teen gives two products. The major product is 1-bromo-2-ock-teen, because the primary end of the radical is less hindered.",
+   "hash": "be3b492036542a0a",
+   "seconds": 14.73,
+   "heard": "Because the unpaired electron is on both ends, bromine can attach at either end. An unsymmetrical alkene like 1-octene gives two products. The major product is 1-bromo-2-octene, because the primary end of the radical is less hindered.",
+   "match": 0.985
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Allylic bromides are useful starting materials. Treat one with base, it loses H B r, and you get a diene. Cyclohexene becomes one-three-cyclohexadiene this way in two steps.",
+   "hash": "5487fe4bcaa43a8b",
+   "seconds": 11.47,
+   "heard": "Allylic bromides are useful starting materials. Treat one with base, it loses HBr, and you get a diene. Cyclohexene becomes 1,3-cyclohexadiene this way in two steps.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "To sum up: the allyl radical is stable because its unpaired electron is delocalized over three carbons. That electron lives on the two end carbons, and so bromine can react at either end, which gives mixtures when the two ends are different.",
+   "hash": "757c384b3d5815f4",
+   "seconds": 13.77,
+   "heard": "To sum up, the allyl radical is stable because its unpaired electron is delocalized over three carbons. That electron lives on the two end carbons, and so bromine can react at either end, which gives mixtures when the two ends are different.",
+   "match": 1.0
+  }
+ }
+}

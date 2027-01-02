@@ -234,6 +234,7 @@ How the table is used:
 | enolize | ee-nol-ize | Also covers enolizes. |
 | enolized | ee-nol-ized | |
 | enolization | ee-nol-ization | |
+| octene | ock-teen | OCK-teen, so it is not heard as octane. |
 | cumene | kyoo-meen | KYOO-meen; otherwise heard as "cumin". |
 | tert-butoxide | tert butoxide | Without the hyphen the voice says "tert" cleanly. |
 | tert-butyl | tert butyl | |
