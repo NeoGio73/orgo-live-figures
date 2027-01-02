@@ -1,0 +1,176 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why isn't isopropylamine a secondary amine? The nitrogen is on a secondary carbon.",
+   "hash": "90160e3178d3b44b",
+   "seconds": 8.41,
+   "heard": "Why isn't isopropylamine a secondary amine? The nitrogen is on a secondary carbon.",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Amines are classified differently from alcohols. Count the carbon groups on the nitrogen itself. 2-Propylamine has one, so it's primary.",
+   "hash": "50bc4e1e7b026f44",
+   "seconds": 8.7,
+   "heard": "Amines are classified differently from alcohols. Count the carbon groups on the nitrogen itself. 2-propylamine has one, so it's primary.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And an amine with three different groups is chiral, but we can't separate the enantiomers?",
+   "hash": "3d39f784b7e64225",
+   "seconds": 6.84,
+   "heard": "And an amine with three different groups is chiral, but we can't separate the enantiomers.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right. The nitrogen flips through a flat transition state, like an umbrella in the wind. The barrier is only about 25 kilojoules per mole, so it happens constantly at room temperature.",
+   "hash": "527b26b290499150",
+   "seconds": 10.74,
+   "heard": "Right. The nitrogen flips through a flat transition state, like an umbrella in the wind. The barrier is only about 25 kilojoules per mole, so it happens constantly at room temperature.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I compare bay-sis-ities?",
+   "hash": "46925a552a578ddc",
+   "seconds": 2.85,
+   "heard": "How do I compare basicities?",
+   "match": 0.936
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Look at the P K A of the ammonium ion. Bigger means the amine holds on to the proton more tightly, so it's the stronger base. Alkylamines sit at 10 to 11, aniline at 4.6, pyrrole at 0.4.",
+   "hash": "ce92ebad7c624918",
+   "seconds": 13.82,
+   "heard": "Look at the pKa of the ammonium ion. Bigger means the amine holds on to the proton more tightly, so it's the stronger base. Alkyl amines sit at 10 to 11, aniline at 4.6, pyrrole at 0.4.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is aniline so much weaker?",
+   "hash": "dd1c9079d598f22a",
+   "seconds": 3.06,
+   "heard": "Why is aniline so much weaker?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Its lone pair is shared with the ring. That stabilizes neutral aniline, and protonation throws that stabilization away. Same idea for amides, only stronger: the carbonyl takes the lone pair.",
+   "hash": "dc77aa96e56602b5",
+   "seconds": 12.04,
+   "heard": "Its lone pair is shared with the ring. That stabilizes neutral aniline, and protonation throws that stabilization away. Same idea for amides, only stronger. The carbonyl takes the lone pair.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And in the body?",
+   "hash": "bc750fab4f0e029c",
+   "seconds": 1.75,
+   "heard": "And in the body?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "At P H 7.3 an alkylamine with P K A near 10.6 is essentially all protonated. That's why we draw amino acids with N H three plus.",
+   "hash": "e814a74d8d8b5aae",
+   "seconds": 9.9,
+   "heard": "At pH 7.3, an alkyl amine with pKa near 10.6 is essentially all protonated. That's why we draw amino acids with NH3+.",
+   "match": 0.983
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Not on carbon.",
+   "hash": "b7dfd5bd6bcc4ef0",
+   "seconds": 1.57,
+   "heard": "Not on carbon.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Section 24.1.",
+   "hash": "22c79d53e868c1dd",
+   "seconds": 2.01,
+   "heard": "Section 24.1.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Barrier about 25 kilojoules per mole.",
+   "hash": "5976d2dc67983c8e",
+   "seconds": 2.85,
+   "heard": "Barrier about 25 kilojoules per mole.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Table 24.1.",
+   "hash": "b5133aa58f7e2e2a",
+   "seconds": 1.99,
+   "heard": "Table 24.1.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Resonance.",
+   "hash": "8d35729372808a62",
+   "seconds": 1.23,
+   "heard": "Resonance.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 24.5.",
+   "hash": "9b77499c6e04a575",
+   "seconds": 2.01,
+   "heard": "Figure 24.5.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Henderson–Hasselbalch.",
+   "hash": "2a6bd462e5744f04",
+   "seconds": 1.75,
+   "heard": "Henderson Hasselbalch.",
+   "match": 1.0
+  }
+ }
+}

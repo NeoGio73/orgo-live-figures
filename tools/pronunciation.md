@@ -45,6 +45,18 @@ How the table is used:
 | CHO | C H O | The aldehyde group. |
 | ortho/para | ortho-para | The slash is not read. |
 | NaOH | N A O H | |
+| kJ/mol | kilojoules per mole | |
+| –NH3 | N H three | As in –NH₃⁺, read "N H three plus". |
+| NH3 | N H three | |
+| NH2 | N H two | |
+| H2/Pt | H two and platinum | |
+| SnCl2 | S N C L two | |
+| Br2 | B R two | |
+| sp2 | S P two | Written without a space. |
+| sp3 | S P three | |
+| 33% s | 33 percent S | As in "33% s character". |
+| s character | S character | |
+| 3500 | thirty-five hundred | |
 | PBr3 | P B R three | |
 | D2O | D two O | |
 | HX | H X | |
@@ -107,6 +119,8 @@ How the table is used:
 | LiAlH4 | lithium aluminum hydride | |
 | SOCl2 | thionyl chloride | |
 | -ol | oll | The alcohol suffix; otherwise it can sound like "-al", the aldehyde suffix. |
+| basicity | bay-sis-ity | bay-SIS-ih-tee; plural basicities ("bay-sis-ities"). |
+| basicities | bay-sis-ities | |
 | solvation | sol-vay-shun | Otherwise heard as "salvation" or "salivation". |
 | silyl | sigh-lil | SIGH-lil, as in silyl ether. Chosen by ear over "sill-ill", "sil-il", "silil" and "sill-ul" (January 2027). |
 | enol | ee-nol | EE-nol. Also covers enols. |

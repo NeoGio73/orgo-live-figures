@@ -1,0 +1,158 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Pyrrole and pyridine both have an aromatic nitrogen. Why is one basic and the other not?",
+   "hash": "8fa5a181be8bfacd",
+   "seconds": 8.25,
+   "heard": "Pyrrole and pyridine both have an aromatic nitrogen. Why is one basic and the other not?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Where the lone pair lives. In pyrrole it's in a p orbital, part of the six pi electrons. Protonate it and the aromaticity is gone. In pyridine the lone pair sits in an S P two orbital in the plane of the ring, outside the pi system, so it's free to take a proton.",
+   "hash": "3e67693f393f20ab",
+   "seconds": 15.99,
+   "heard": "Where the lone pair lives. In pyrrole, it's in a p orbital, part of the six pi electrons. Protonate it, and the aromaticity is gone. In pyridine, the lone pair sits in an sp2 orbital in the plane of the ring, outside the pi system, so it's free to take a proton.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Then why is pyridine still weaker than an ordinary amine?",
+   "hash": "3ddd7fb184b84885",
+   "seconds": 4.91,
+   "heard": "Then why is pyridine still weaker than an ordinary amine?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "S P two has 33 percent S character, S P three 25%. More S character holds the electrons closer to the nucleus, so they're less available. Pyridinium is 5.25; alkylammonium ions are around 10.6.",
+   "hash": "a3b202a08ff79d74",
+   "seconds": 15.23,
+   "heard": "SP2 has 33% S character, SP3 25%. More S character holds the electrons closer to the nucleus, so they're less available. Pyridinium is 5.25. Alkylammonium ions are around 10.6.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And pyrrole reacts with electrophiles faster than benzene?",
+   "hash": "838e9d76ef6bd1ec",
+   "seconds": 4.47,
+   "heard": "And pyrrole reacts with electrophiles faster than benzene?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Much faster. The nitrogen's lone pair makes the ring carbons electron-rich. Attack at C2 gives an intermediate with three resonance forms, attack at C3 only two, so C2 wins.",
+   "hash": "e00c6b728efe2bac",
+   "seconds": 12.46,
+   "heard": "Much faster. The nitrogen's lone pair makes the ring carbons electron-rich. Attack at C2 gives an intermediate with three resonance forms. Attack at C3 only two. So C2 wins.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I spot an amine in a spectrum?",
+   "hash": "f05888163f57c1ba",
+   "seconds": 4.55,
+   "heard": "How do I spot an amine in a spectrum?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "IR first: two N H bands for a primary amine, one for a secondary. In the mass spectrum, an odd molecular ion means an odd number of nitrogens, and look for alpha cleavage next to the nitrogen.",
+   "hash": "0668a245032bf865",
+   "seconds": 13.3,
+   "heard": "IR first. Two NH bands for a primary amine, one for a secondary. In the mass spectrum, an odd molecular ion means an odd number of nitrogens, and look for alpha cleavage next to the nitrogen.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Not basic: P K A 0.4.",
+   "hash": "3ee109ebebb273b3",
+   "seconds": 3.08,
+   "heard": "Not basic, pKa 0.4.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Three resonance forms.",
+   "hash": "3e227357c9d0bfc1",
+   "seconds": 1.78,
+   "heard": "Three resonance forms.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "S P two, 33 percent S.",
+   "hash": "fa1ca89f8a5cac93",
+   "seconds": 3.16,
+   "heard": "SP2, 33% S.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "B R two, 300  degrees Celsius, 30%.",
+   "hash": "8a7829a187bce4d0",
+   "seconds": 3.94,
+   "heard": "BR2, 300 degrees Celsius, 30%.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Purine: three basic N.",
+   "hash": "97c2715da92a0fd6",
+   "seconds": 2.59,
+   "heard": "Purine, three basic N.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "thirty-three hundred to thirty-five hundred inverse centimeters.",
+   "hash": "9b79304bc476c2de",
+   "seconds": 3.37,
+   "heard": "3300 to 3500 inverse centimeters.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Nitrogen rule.",
+   "hash": "ecfb2c62cbf460b3",
+   "seconds": 1.59,
+   "heard": "Nitrogen rule.",
+   "match": 1.0
+  }
+ }
+}

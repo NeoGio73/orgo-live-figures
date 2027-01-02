@@ -90,8 +90,11 @@ def plain(text):
     subscript and superscript digits made plain (CH₂ -> CH2), a superscript
     after a number read as a power (10¹¹ -> 10 to the 11), and superscript
     charges (K⁺, Mg²⁺) read as plus and minus; −78 °C is "minus 78 degrees
-    Celsius"; locants such as 1,3 are read "one-three"."""
+    Celsius"; locants such as 1,3 are read "one-three"; a range 3300–3500 is
+    "3300 to 3500", and cm⁻¹ is "inverse centimeters"."""
     text = html.unescape(re.sub(r"<[^>]+>", "", text))
+    text = text.replace("cm⁻¹", "inverse centimeters")
+    text = re.sub(r"(?<=\d)–(?=\d)", " to ", text)                  # 3300–3500 -> 3300 to 3500
     sup = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
     text = re.sub(r"(?<=\d)(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)",            # 10¹¹ -> 10 to the 11
                   lambda m: " to the " + ("minus " if m.group(1) else "") + m.group(2).translate(sup), text)

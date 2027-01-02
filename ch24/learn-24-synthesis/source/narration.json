@@ -1,0 +1,158 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why can't I just make a primary amine by adding ammonia to an alkyl halide?",
+   "hash": "1a6d3ea51c7a1edc",
+   "seconds": 7.03,
+   "heard": "Why can't I just make a primary amine by adding ammonia to an alkyl halide?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "You can, but the product amine is a nucleophile too, so it reacts with more alkyl halide. Even with excess ammonia, 1-bromooctane gives only 45% octylamine and about as much dioctylamine.",
+   "hash": "006b3a5d52bd7b82",
+   "seconds": 13.14,
+   "heard": "You can, but the product amine is a nucleophile too, so it reacts with more alkyl halide. Even with excess ammonia, 1-bromooctane gives only 45% octylamine and about as much diethylamine.",
+   "match": 0.988
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So azide fixes that?",
+   "hash": "0bd5b9f87b41421c",
+   "seconds": 3.29,
+   "heard": "Sozide. Fixes that?",
+   "match": 0.968
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. The alkyl azide isn't nucleophilic, so it reacts once. Then lithium aluminum hydride reduces it to the amine. Just remember small organic azides are explosive.",
+   "hash": "069c0c1638d07096",
+   "seconds": 11.34,
+   "heard": "Yes, the alkyl azide isn't nucleophilic, so it reacts once. Then lithium aluminum hydride reduces it to the amine. Just remember, small organic azides are explosive.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does the Hofmann elimination break Zaitsev's rule?",
+   "hash": "08e585408cbc60de",
+   "seconds": 4.91,
+   "heard": "Why does the Hoffman elimination break Zaitsev's rule?",
+   "match": 0.978
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The leaving group is a whole trialkylamine, huge. The base can't reach the hindered hydrogens, so it takes the most accessible ones, and you get the less substituted alkene.",
+   "hash": "4d8d5019425ecc3c",
+   "seconds": 10.37,
+   "heard": "The leaving group is a whole trialkylamine, huge. The base can't reach the hindered hydrogens, so it takes the most accessible ones, and you get the less substituted alkene.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What makes diazonium salts so useful?",
+   "hash": "a6a5e5cd76e9b64a",
+   "seconds": 4.13,
+   "heard": "What makes diazonium salts so useful?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "N two is a superb leaving group. Make the diazonium ion from an arylamine, then swap it for chlorine, bromine, iodine, cyanide, hydroxide or even hydrogen. You can use the amino group to steer other groups, then remove it.",
+   "hash": "c0a1d3087cfd8a07",
+   "seconds": 13.51,
+   "heard": "N2 is a superb leaving group. Make the diazonium ion from an aryl amine, then swap it for chlorine, bromine, iodine, cyanide, hydroxide, or even hydrogen. You can use the amino group to steer other groups, then remove it.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "H two and platinum or S N C L two for nitroarenes.",
+   "hash": "0589e9554fb6f151",
+   "seconds": 4.39,
+   "heard": "H2 and platinum or SNCl2 for nitroarenes.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "45% octylamine.",
+   "hash": "1fdc9c2c38ec468a",
+   "seconds": 2.38,
+   "heard": "45% octylamine.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Reacts once.",
+   "hash": "82cc8010063596b5",
+   "seconds": 1.33,
+   "heard": "Reacts once.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sodium borohydride, one pot.",
+   "hash": "63f191ebca11c04f",
+   "seconds": 2.72,
+   "heard": "Sodium borohydride, one part.",
+   "match": 0.936
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "C O two leaves.",
+   "hash": "f23f0361c5a3a645",
+   "seconds": 1.8,
+   "heard": "CO2 leaves.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Steric.",
+   "hash": "fdff4184cb751f76",
+   "seconds": 1.36,
+   "heard": "Steric.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sandmeyer and friends.",
+   "hash": "1559a4c601482d82",
+   "seconds": 1.78,
+   "heard": "Sandmeyer and friends.",
+   "match": 1.0
+  }
+ }
+}
