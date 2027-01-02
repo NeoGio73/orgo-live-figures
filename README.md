@@ -177,7 +177,10 @@ https://neogio73.github.io/orgo-live-figures/ch10/allyl-radical/
 
 ## Using a figure in a course
 
-Each figure's `index.html` is a single self-contained page. A page that embeds a
+Each figure is its folder, not just its `index.html`: most figures load data
+files kept beside the page (such as `data/*.js` or `pi_data.js`), and adapted
+pages load their recordings from `audio/`. Link to or embed the folder's
+address on the site, or copy the whole folder. A page that embeds a
 figure can open it on a chosen view, for example
 `ch10/allyl-radical/?view=spin` (views: `res`, `p`, `mo`, `spin`; add `&mo=1` to
 pick an orbital), or switch views later with
@@ -332,10 +335,10 @@ Copyright 2026 John Picione.
   (Rice University), which is licensed under
   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The
   adapted text, examples, questions, slides, conversation, and mind map on
-  these pages (the content files in each page's `source` folder, such as
-  `content.js` or `content.json`) are shared under the same license, as it
-  requires. Each page carries the OpenStax attribution and a note of the
-  changes made. The adapted text was written with the help of generative AI.
+  these pages (each page's `source/content.json`) are shared under the same
+  license, as it requires. Each page carries the OpenStax attribution and a
+  note of the changes made. The adapted text was written with the help of
+  generative AI.
   The recorded narration (each page's `audio` folder) is **not** covered by
   this license. It reads the adapted text in synthetic voices made with Fish
   Audio and is used under [Fish Audio's Terms of Use](https://fish.audio/terms).

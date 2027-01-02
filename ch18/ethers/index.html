@@ -625,7 +625,8 @@ var HERE = "ch18/ethers";
     c.figures.forEach(function (f) { figs.push({ path: f.path, label: f.title, ch: c.n }); });
   });
   var embedded = window.parent !== window;
-  try {
+  // remember where the reader is, but not for a figure shown inside another page
+  if (!embedded) try {
     var seen = JSON.parse(localStorage.getItem("ly-visited") || "[]");
     if (seen.indexOf(HERE) < 0) { seen.push(HERE); localStorage.setItem("ly-visited", JSON.stringify(seen)); }
     localStorage.setItem("ly-last", HERE);

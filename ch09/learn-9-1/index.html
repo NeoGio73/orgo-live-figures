@@ -1463,7 +1463,7 @@ window.LFurl = function (params) {
   function playClip(id, text, who, done) {
     if (AUDIO[id]) {
       var a = new Audio("audio/" + id + ".mp3"), fell = false;
-      var fallback = function () { if (fell) return; fell = true; speak(text, who, done); };
+      var fallback = function () { if (fell || clip !== a) return; fell = true; clip = null; speak(text, who, done); };   // not after Stop or a newer clip
       a.addEventListener("ended", function () { if (clip === a) clip = null; if (done) done(); });
       a.addEventListener("error", fallback);
       clip = a;
@@ -1477,7 +1477,9 @@ window.LFurl = function (params) {
 
   // ================= slides =================
   var si = 0;
-  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, "").replace(/[\-–−]/g, "").replace(/^the/, ""); }
+  // typed answers: subscripts and superscripts count as digits, Greek letters as their names, and ° × · are ignored (H2O = H₂O, pi = π)
+  var FOLD = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9", "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "ₙ": "n", "⁺": "+", "⁻": "", "°": "", "×": "x", "·": "", "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "π": "pi", "σ": "sigma", "ψ": "psi", "λ": "lambda", "μ": "mu", "ν": "nu" };
+  function norm(s) { return String(s).toLowerCase().replace(/[₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹ₙ⁺⁻°×·αβγδπσψλμν]/g, function (c) { return FOLD[c]; }).replace(/\s+/g, "").replace(/[\-–−]/g, "").replace(/^the/, ""); }
   function renderSlide() {
     var sl = L.slides[si];
     var body = sl.body.replace(/\{\{([^}]+)\}\}/g, function (m, a) { return '<input class="blank" aria-label="blank" data-ans="' + a.replace(/"/g, "&quot;") + '">'; });
@@ -1514,10 +1516,12 @@ window.LFurl = function (params) {
     each(tr.querySelectorAll(".line"), function (x) { x.classList.toggle("now", Number(x.getAttribute("data-i")) === i); });
     var cur = tr.querySelector(".line.now"); if (cur) cur.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
+  var convo = 0;   // each run of the conversation has its own number; an older run stops when a newer one starts
   function playFrom(i) {
     if (!synth && !haveAudio) return;
-    stopAudio(); playing = true;
+    stopAudio(); playing = true; var run = ++convo;
     (function go(k) {
+      if (run !== convo) return;
       if (!playing || k >= L.dialogue.length) { playing = false; mark(-1); return; }
       mark(k); playClip("d" + pad(k + 1), L.dialogue[k].text, L.dialogue[k].who, function () { go(k + 1); });
     })(i);
@@ -1644,7 +1648,8 @@ var HERE = "ch09/learn-9-1";
     c.figures.forEach(function (f) { figs.push({ path: f.path, label: f.title, ch: c.n }); });
   });
   var embedded = window.parent !== window;
-  try {
+  // remember where the reader is, but not for a figure shown inside another page
+  if (!embedded) try {
     var seen = JSON.parse(localStorage.getItem("ly-visited") || "[]");
     if (seen.indexOf(HERE) < 0) { seen.push(HERE); localStorage.setItem("ly-visited", JSON.stringify(seen)); }
     localStorage.setItem("ly-last", HERE);

@@ -278,7 +278,7 @@
     noteP(box, "Table 28.1. AUG (Met) also starts a protein; UAA, UAG and UGA are stop codons.");
     function look() {
       var c = (inp.value || "").toUpperCase().replace(/T/g, "U");
-      wrap.querySelectorAll("td[data-c]").forEach(function (td) { td.style.background = td.getAttribute("data-c") === c ? "var(--accent-soft, #d9efee)" : ""; });
+      wrap.querySelectorAll("td[data-c]").forEach(function (td) { td.style.background = td.getAttribute("data-c") === c ? "color-mix(in srgb, var(--accent) 22%, transparent)" : ""; });
       out.textContent = AA[c] ? " " + c + " → " + AA[c] + (c === "AUG" ? " (start)" : "") : (c.length === 3 ? " not a codon (use U, C, A, G)" : "");
     }
     inp.addEventListener("input", look); look();

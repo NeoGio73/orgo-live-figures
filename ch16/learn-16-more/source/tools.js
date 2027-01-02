@@ -17,6 +17,12 @@
     var tx = p[0] + dx / L * 32, ty = p[1] + dy / L * 27 + 5;
     return C16line(p, e) + '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + (Math.abs(dx) < 5 ? "middle" : dx > 0 ? "start" : "end") + '" style="font:600 14px var(--font-ui);fill:' + (hl ? "var(--accent)" : "currentColor") + '">' + label + "</text>";
   }
+  // what a screen reader announces for a ring drawn without its own label: its groups and their carbons
+  function ring16Label(subs) {
+    var ks = Object.keys(subs || {}).sort(function (a, b) { return a - b; });
+    if (!ks.length) return "benzene ring";
+    return "benzene ring with " + ks.map(function (k) { return String(subs[k]).replace(/<[^>]+>/g, "").replace(/"/g, "") + " on carbon " + k; }).join(", ");
+  }
   // A benzene ring (Kekulé form) with groups {pos: label}; opt.mark = {pos: "text"} small marks inside.
   function ring16(subs, opt) {
     opt = opt || {};
@@ -28,7 +34,7 @@
       s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8.5" style="fill:' + (opt.markColor || "var(--accent)") + ';opacity:.18"/><text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle" style="font:700 11px var(--font-ui);fill:var(--accent)">' + opt.mark[k] + "</text>";
     });
     if (opt.numbers) P.forEach(function (p, i) { s += '<text x="' + (cx + (p[0] - cx) * 0.55).toFixed(1) + '" y="' + (cy + (p[1] - cy) * 0.55 + 4).toFixed(1) + '" text-anchor="middle" style="font:500 11px var(--font-ui);fill:var(--muted)">' + (i + 1) + "</text>"; });
-    return '<svg viewBox="0 0 ' + W + " " + H + '" style="width:' + W + 'px;max-width:100%;color:var(--ink)" role="img" aria-label="' + (opt.label || "substituted benzene ring") + '">' + s + "</svg>";
+    return '<svg viewBox="0 0 ' + W + " " + H + '" style="width:' + W + 'px;max-width:100%;color:var(--ink)" role="img" aria-label="' + (opt.label || ring16Label(subs)) + '">' + s + "</svg>";
   }
   // A cyclohexadienyl ion: ring carbon 1 is sp3 and carries top-left label A and top-right label B
   // (e.g. "H" and "Br"). form 0, 1, 2 puts the charge on carbon 2, 4 or 6. sign +1 (arenium ion,

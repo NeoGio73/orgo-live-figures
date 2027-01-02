@@ -1,8 +1,8 @@
 """Build every figure's index.html from its template.
 
 Each figure keeps a template at <chapter>/<figure>/source/figure.template.html.
-The build inlines three things so that every published figure is one
-self-contained file:
+The build inlines these into each page (figures may still load data files kept
+beside the page, and adapted pages load recordings from audio/):
   /*SHARED_CSS*/        -> shared/base.css
   /*SHARED_JS*/         -> shared/viewer.js
   /*SHARED_EMBED*/      -> shared/embed.js

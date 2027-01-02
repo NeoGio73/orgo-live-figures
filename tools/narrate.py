@@ -94,7 +94,7 @@ def plain(text):
     "3300 to 3500", and cm⁻¹ is "inverse centimeters"; 1→4 is "one-four",
     another arrow "to", +66.5 "plus 66.5", 180° "180 degrees", 5′ "5 prime", 20 Å "20 angstroms", C≡C is "C triple bond C", H⟷H is "H H", and " + ", " ≈ " " = ", " > " and " < " are
     read "plus", "about", "equals", "greater than" and "less than"."""
-    text = html.unescape(re.sub(r"<[^>]+>", "", text))
+    text = html.unescape(re.sub(r"</?[A-Za-z][^<>]*>", "", text))        # real tags only: a lone "<" (CH3 < CH2) stays
     text = text.replace("cm⁻¹", "inverse centimeters")
     text = re.sub(r"(?<=\d)–(?=\d)", " to ", text)                  # 3300–3500 -> 3300 to 3500
     sup = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
@@ -102,7 +102,7 @@ def plain(text):
                   lambda m: " to the " + ("minus " if m.group(1) else "") + m.group(2).translate(sup), text)
     text = text.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789"))
     text = re.sub(r"−(?=\d)", "minus ", text).replace("°C", " degrees Celsius")
-    text = re.sub(r"\b(\d),(\d)\b", lambda m: ONES[int(m.group(1))] + "-" + ONES[int(m.group(2))], text)  # 1,3 -> one-three
+    text = re.sub(r"\b\d(?:,\d)+\b", lambda m: "-".join(ONES[int(d)] for d in m.group(0).split(",")), text)  # 1,3,5 -> one-three-five
     text = re.sub(r"\[(\w+-\w+)\]", r"\1", text)                          # [three-three] sigmatropic -> three-three
     text = re.sub(r"\b(\d)→(\d)\b", lambda m: ONES[int(m.group(1))] + "-" + ONES[int(m.group(2))], text)  # 1→4 -> one-four
     text = text.replace(" → ", " to ").replace("→", " to ")
@@ -253,7 +253,8 @@ def main():
         man_path = page / "source" / "narration.json"
         man = json.loads(man_path.read_text()) if man_path.exists() else {}
         clips = man.get("clips", {})
-        (page / "audio").mkdir(exist_ok=True)
+        if not a.dry_run:
+            (page / "audio").mkdir(exist_ok=True)
         todo = lines(page)
         print(f"{page.relative_to(root)}: {len(todo)} lines")
         for cid, who, text in todo:
