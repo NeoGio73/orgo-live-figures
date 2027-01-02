@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Where do the two carbons of acetyl co-A go in the cycle?",
+   "hash": "473852d253ede6b7",
+   "seconds": 5.25,
+   "heard": "Where do the two carbons of acetyl-CoA go in the cycle?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two C O two leave in steps 3 and 4, but they actually come from the oxaloacetate part. The acetyl carbons stay on and leave in later turns. Count the carbons and it balances: two in, two out per turn.",
+   "hash": "674914ac6205c152",
+   "seconds": 13.14,
+   "heard": "Two CO2 leave in steps three and four, but they actually come from the oxaloacetate part. The acetyl carbons stay on and leave in later turns. Count the carbons and it balances. Two in, two out per turn.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does the cycle need oxygen if O two never appears in it?",
+   "hash": "efe4ce2c73550ce1",
+   "seconds": 5.96,
+   "heard": "Why does the cycle need oxygen if O2 never appears in it?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because it makes N A D H and F A D H two, and those have to be reoxidized to keep going. The electron-transport chain does that, and it hands the electrons to oxygen.",
+   "hash": "9999a361bbf07b72",
+   "seconds": 10.06,
+   "heard": "Because it makes NADH and FADH2, and those have to be reoxidized to keep going. The electron transport chain does that, and it hands the electrons to oxygen.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why can't we make glucose from fatty acids?",
+   "hash": "095873da1b6ad352",
+   "seconds": 5.46,
+   "heard": "Why can't we make glucose from fatty acids?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Fatty acids give acetyl co-A, and each turn of the cycle takes in two carbons and gives off two as C O two, so there's no net gain of oxaloacetate to make glucose from. So higher organisms start gluconeogenesis from three-carbon pieces: lactate, alanine, and glycerol, the part of a fat that isn't a fatty acid.",
+   "hash": "dfa14249ed15b72c",
+   "seconds": 20.3,
+   "heard": "Fatty acids give acetyl-CoA, and each turn of the cycle takes in two carbons and gives off two as CO2, so there's no net gain of oxaloacetate to make glucose from. So higher organisms start gluconeogenesis from three carbon pieces: lactate, alanine, and glycerol, the part of a fat that isn't a fatty acid.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What does P L P actually do?",
+   "hash": "c5f7c8c15d5abfd5",
+   "seconds": 3.19,
+   "heard": "What does PLP actually do?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It forms an imine with the amino acid. Its protonated pyridine ring then soaks up the electrons when the alpha proton comes off, so the C double bond N can move and the nitrogen ends up on the pyridoxamine.",
+   "hash": "07f0f788655c18ff",
+   "seconds": 13.24,
+   "heard": "It forms an imine with the amino acid. Its protonated pyridine ring then soaks up the electrons when the alpha proton comes off, so the C double bond N can move, and the nitrogen ends up on the pyridoxamine.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do statins fit in?",
+   "hash": "38aee2bb73539f3f",
+   "seconds": 2.4,
+   "heard": "How do statins fit in?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Their dihydroxy acid end mimics the H M G part of H M G-co-A, so they sit in the enzyme's active site and block it. The live figure shows atorvastatin there in the crystal structure, with its hydrogen bonds.",
+   "hash": "303a5b424b0a79df",
+   "seconds": 13.27,
+   "heard": "Their dihydroxy acid end mimics the HMG part of HMG-CoA, so they sit in the enzyme's active site and block it. The live figure shows atorvastatin there in the crystal structure, with its hydrogen bonds.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Krebs, 1937.",
+   "hash": "906f6474409b1272",
+   "seconds": 2.74,
+   "heard": "Krebs 1937.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Isocitrate, alpha-ketoglutarate.",
+   "hash": "a17c81e07cb578be",
+   "seconds": 2.82,
+   "heard": "Isocitrate, alpha-ketoglutarate.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Needs O two.",
+   "hash": "09808663ae0f7972",
+   "seconds": 1.36,
+   "heard": "Needs O2.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Biotin, G T P.",
+   "hash": "a6274f2610c2aae2",
+   "seconds": 2.3,
+   "heard": "Biotin, GTP.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A T P too high in energy.",
+   "hash": "56befbb7fb162881",
+   "seconds": 2.27,
+   "heard": "ATP too high in energy.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "P L P, vitamin B six.",
+   "hash": "14e4843fee242722",
+   "seconds": 2.64,
+   "heard": "PLP, vitamin B6.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Imine tautomerization.",
+   "hash": "c1643fac7d3c2f05",
+   "seconds": 2.09,
+   "heard": "Imine tautomerization.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Rate-limiting step.",
+   "hash": "50880f1ad3b3be7d",
+   "seconds": 1.62,
+   "heard": "Rate limiting step.",
+   "match": 1.0
+  }
+ }
+}

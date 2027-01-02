@@ -120,6 +120,20 @@ How the table is used:
 | FPP | F P P | |
 | GPP | G P P | |
 | LDL | L D L | |
+| ATP | A T P | |
+| ADP | A D P | |
+| GTP | G T P | |
+| NADPH | N A D P H | |
+| FADH2 | F A D H two | |
+| FAD | F A D | |
+| ACP | A C P | |
+| PLP | P L P | |
+| PFK | P F K | |
+| HMG | H M G | |
+| O2 | O two | |
+| C16 | C sixteen | |
+| B6 | B six | As in vitamin B6. |
+| C=N | C double bond N | |
 | HDL | H D L | |
 | CoA | co-A | As in acetyl CoA. |
 | 1928–1945 | 1928 to 1945 | A range of years. |
@@ -155,6 +169,7 @@ How the table is used:
 | -ol | oll | The alcohol suffix; otherwise it can sound like "-al", the aldehyde suffix. |
 | basicity | bay-sis-ity | bay-SIS-ih-tee; plural basicities ("bay-sis-ities"). |
 | basicities | bay-sis-ities | |
+| ylide | ill-ide | ILL-id; otherwise the voice says "eyelid". |
 | ligase | lie-gase | LIE-gace, the enzyme. |
 | glycal | gly-kal | GLY-kal, so it is not heard as glycol. |
 | solvation | sol-vay-shun | Otherwise heard as "salvation" or "salivation". |

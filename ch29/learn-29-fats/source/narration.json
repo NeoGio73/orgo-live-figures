@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is A T P called the energy currency?",
+   "hash": "9fff8cfbe2c8ab5a",
+   "seconds": 4.21,
+   "heard": "Why is ATP called the energy currency?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Catabolism earns it and anabolism spends it. A T P is a phosphoric anhydride, so it can hand a phosphate group to an alcohol, and that transfer is favorable enough to pull other reactions along.",
+   "hash": "e2cca9a083ec440f",
+   "seconds": 12.02,
+   "heard": "Catabolism earns it, and anabolism spends it. ATP is a phosphoric anhydride, so it can hand a phosphate group to an alcohol, and that transfer is favorable enough to pull other reactions along.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How can adding A T P make an uphill reaction go?",
+   "hash": "d41237d2d9ebfc05",
+   "seconds": 4.7,
+   "heard": "How can adding ATP make an uphill reaction go?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Coupling. Glucose plus phosphate is uphill by 13.8 kilojoules per mole, but A T P hydrolysis is downhill by 30.5 kilojoules per mole. Couple them through a shared intermediate and the total is minus 16.7.",
+   "hash": "36e7aed74e16a13f",
+   "seconds": 14.52,
+   "heard": "Coupling. Glucose plus phosphate is uphill by 13.8 kilojoules per mole, but ATP hydrolysis is downhill by 30.5 kilojoules per mole. Couple them through a shared intermediate, and the total is minus 16.7.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does M G two plus matter?",
+   "hash": "3bb80fe90959229b",
+   "seconds": 3.29,
+   "heard": "Why does MG2+ matter?",
+   "match": 0.9
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A T P's phosphates carry four negative charges, which repel an incoming nucleophile. M G two plus sits on the oxygens and cancels some of that charge. The live figure shows the charge map with and without it.",
+   "hash": "b81822194e07af2d",
+   "seconds": 14.05,
+   "heard": "ATP's phosphates carry four negative charges, which repel an incoming nucleophile. Mg2+ sits on the oxygens and cancels some of that charge. The live figure shows the charge map with and without it.",
+   "match": 0.988
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is fatty-acid synthesis just beta-oxidation backward?",
+   "hash": "0839b94d5ad138f6",
+   "seconds": 5.07,
+   "heard": "Is fatty acid synthesis just beta oxidation backward?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No, and it can't be, or one direction would be uphill. Synthesis uses A C P instead of co-A, makes the R alcohol instead of S, and uses N A D P H where beta-oxidation uses F A D. And it adds carbons from malonyl, losing C O two to drive the Claisen.",
+   "hash": "77f4f5d9f9177034",
+   "seconds": 17.79,
+   "heard": "No, and it can't be, or one direction would be uphill. Synthesis uses ACP instead of CoA, makes the R alcohol instead of S, and uses NADPH where beta-oxidation uses FAD. And it adds carbons from malonyl, losing CO2 to drive the claisen.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are natural fatty acids even-numbered?",
+   "hash": "cf373a9d205a0c7a",
+   "seconds": 4.78,
+   "heard": "Why are natural fatty acids  even numbered?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because they're built two carbons at a time from acetyl co-A.",
+   "hash": "2b18b4035debd2f3",
+   "seconds": 4.05,
+   "heard": "Because they're built two carbons at a time from acetyl-CoA.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same organic reactions.",
+   "hash": "71aaaafd5d7b2e2b",
+   "seconds": 1.91,
+   "heard": "Same organic reactions.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 29.2.",
+   "hash": "f1d53f3b56f9b2f1",
+   "seconds": 1.93,
+   "heard": "Figure 29.2.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Energy currency.",
+   "hash": "c4f76782ec086223",
+   "seconds": 1.54,
+   "heard": "Energy currency.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Glucose plus A T P.",
+   "hash": "a22f713ae0b554d7",
+   "seconds": 2.3,
+   "heard": "Glucose plus ATP.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 29.3.",
+   "hash": "97efb8fbd3fd1b4b",
+   "seconds": 1.91,
+   "heard": "Figure 29.3.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two carbons per pass.",
+   "hash": "bb276d4e467da8b4",
+   "seconds": 1.99,
+   "heard": "Two carbons per pass.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 29.7.",
+   "hash": "ed70057ed6946e14",
+   "seconds": 2.17,
+   "heard": "Figure 29.7.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Up to C sixteen.",
+   "hash": "4779fdc39c9ad6c7",
+   "seconds": 1.65,
+   "heard": "Up to C16.",
+   "match": 1.0
+  }
+ }
+}
