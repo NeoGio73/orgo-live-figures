@@ -1,0 +1,140 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does putting magnesium on the carbon change everything?",
+   "hash": "9111730c1bf82196",
+   "seconds": 4.52,
+   "heard": "Why does putting magnesium on the carbon change everything?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In R X the halogen pulls electrons away, so carbon is delta plus and gets attacked. Magnesium is less electronegative than carbon, so in R M G X the carbon pulls electrons toward itself and becomes delta minus: a nucleophile and a strong base. The live figure puts CH3I and CH3MgI on one color scale so you can see the flip.",
+   "hash": "5213490210fa3bea",
+   "seconds": 22.88,
+   "heard": "In RX, the halogen pulls electrons away, so carbon is delta plus and gets attacked. Magnesium is less electronegative than carbon, so in RMGX, the carbon pulls electrons toward itself and becomes delta minus, a nucleophile and a strong base. The live figure puts CH3I and CH3MgI on one color scale so you can see the flip.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Then why can't I make a Grignard reagent in water?",
+   "hash": "0d097136f7217637",
+   "seconds": 4.96,
+   "heard": "Then why can't I make a Grignard reagent in water?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because it's a carbanion, the conjugate base of an alkane with a P K A of 44 or more. Water is a far stronger acid and protonates it instantly to the alkane.",
+   "hash": "e3af3101f1a4de18",
+   "seconds": 10.34,
+   "heard": "Because it's a carbanion, the conjugate base of an alkane with a pKa of 44 or more. Water is a far stronger acid and protonates it instantly to the alkane.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I tell oxidation from reduction in organic reactions?",
+   "hash": "ca75bb782adf0f9d",
+   "seconds": 6.3,
+   "heard": "How do I tell oxidation from reduction in organic reactions?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Count bonds to carbon. Gaining bonds to O, N or halogen, or losing bonds to H, is oxidation; the reverse is reduction. If both happen, as in H B R addition, it's neither.",
+   "hash": "ae7291e3dc685328",
+   "seconds": 12.51,
+   "heard": "Count bonds to carbon. Gaining bonds to O, N, or halogen, or losing bonds to H is oxidation. The reverse is reduction. If both happen, as in HBr addition, it's neither.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Mild, high yield.",
+   "hash": "9a87ff4a01803124",
+   "seconds": 1.72,
+   "heard": "Mild high yield.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Fluorides rarely react.",
+   "hash": "4305868ad4981b22",
+   "seconds": 1.93,
+   "heard": "Fluorides rarely react.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A carbanion; keep it dry.",
+   "hash": "76530c9b4e9165e2",
+   "seconds": 2.46,
+   "heard": "A carbanion, keep it dry.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A new C C bond.",
+   "hash": "95d8b8e9863e11c2",
+   "seconds": 1.7,
+   "heard": "A new CC bond.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Catalytic palladium.",
+   "hash": "c068c3f95034b5fc",
+   "seconds": 1.72,
+   "heard": "Catalytic palladium.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "More C H: reduction.",
+   "hash": "87f75ab8d5010140",
+   "seconds": 1.93,
+   "heard": "More CH reduction.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Many defensive.",
+   "hash": "481ab6d3babda96d",
+   "seconds": 1.65,
+   "heard": "Many defensive.",
+   "match": 1.0
+  }
+ }
+}

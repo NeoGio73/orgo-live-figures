@@ -155,6 +155,9 @@ How the table is used:
 | 1760 | seventeen sixty | |
 | 1820 | eighteen twenty | |
 | R–C | R C | |
+| R–Mg–X | R M G X | A Grignard reagent. |
+| R–X | R X | An alkyl halide. |
+| NBS | N B S | N-bromosuccinimide. |
 | CH2 | C H two | Written CH₂ on the pages; subscripts are read as plain digits. |
 | N2 | N two | |
 | Mg2 | M G two | As in Mg²⁺, read "M G two plus". |

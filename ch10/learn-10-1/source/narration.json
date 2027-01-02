@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If radical chlorination gives mixtures, why learn it?",
+   "hash": "bbaa944c78f5db8b",
+   "seconds": 5.22,
+   "heard": "If radical chlorination gives mixtures, why learn it?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the selectivity tells you about radical stability. Divide each product percentage by the number of hydrogens that could give it, and you see tertiary beats secondary beats primary, the same order as the C H bond strengths.",
+   "hash": "b586f1e7f176c6f0",
+   "seconds": 12.56,
+   "heard": "Because the selectivity tells you about radical stability. Divide each product percentage by the number of hydrogens that could give it, and you see tertiary beats secondary beats primary, the same order as the CH bond strengths.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And N B S doesn't just add bromine across the double bond?",
+   "hash": "9bc8208b30a77756",
+   "seconds": 6.32,
+   "heard": "And NBS  doesn't just add bromine across the double bond.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "N B S keeps B R two at a very low level, enough to trap the allylic radical in step 3 but not enough for addition to compete. The allylic C H is the weakest C H bond in the molecule, at 370 kilojoules per mole, so that's where the hydrogen comes off.",
+   "hash": "8cdac3b19b315ae7",
+   "seconds": 16.27,
+   "heard": "NBS keeps BR2 at a very low level, enough to trap the allylic radical in step three, but not enough for addition to compete. The allylic CH is the weakest CH bond in the molecule at 370 kilojoules per mole, so that's where the hydrogen comes off.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do I sometimes get two products?",
+   "hash": "75f260c947420594",
+   "seconds": 3.55,
+   "heard": "Why do I sometimes get  two products?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The allylic radical's unpaired electron is spread over both ends. The live figure's spin density shows it: bromine can end up at either end.",
+   "hash": "70fabbb29e337693",
+   "seconds": 8.52,
+   "heard": "The allylic radical's unpaired electron is spread over both ends. The live figure's spin density shows it. Bromine can end up at either end.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Organohalides are common in nature.",
+   "hash": "40da6465c5e69640",
+   "seconds": 2.56,
+   "heard": "Organohalides are common in nature.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Number from the nearer end.",
+   "hash": "da63bc4d8bbc511b",
+   "seconds": 1.78,
+   "heard": "Number from the near end.",
+   "match": 0.952
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Polar, carbon delta plus.",
+   "hash": "f7d5f684b47d69bb",
+   "seconds": 2.09,
+   "heard": "Polar carbon delta plus.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Self-sustaining.",
+   "hash": "3727e4ca75904b67",
+   "seconds": 1.59,
+   "heard": "Self-sustaining.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Weaker C H reacts faster.",
+   "hash": "12c45781538ffa6d",
+   "seconds": 2.25,
+   "heard": "Weaker C-H reacts faster.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Weakest C H, 370 kilojoules per mole.",
+   "hash": "2e8d6ff25611d6b6",
+   "seconds": 4.08,
+   "heard": "Weakest, CH, 370 kilojoules per mole.",
+   "match": 1.0
+  }
+ }
+}

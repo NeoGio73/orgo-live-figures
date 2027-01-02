@@ -85,10 +85,10 @@
   "d08": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Right, as long as there's a benzylic hydrogen. Any chain becomes a carboxylic acid. And NBS puts a bromine on that same benzylic carbon.",
-   "hash": "3c5e9fe600da94ea",
-   "seconds": 8.54,
-   "heard": "Right, as long as there's a benzylic hydrogen, any chain becomes a carboxylic acid. And NBS puts a bromine on that same benzylic carbon.",
+   "text": "Right, as long as there's a benzylic hydrogen. Any chain becomes a carboxylic acid. And N B S puts a bromine on that same benzylic carbon.",
+   "hash": "c6244ba96d85d7d7",
+   "seconds": 8.86,
+   "heard": "Right. As long as there's a benzylic hydrogen, any chain becomes a carboxylic acid. And NBS puts a bromine on that same benzylic carbon.",
    "match": 1.0
   },
   "d09": {
@@ -148,11 +148,11 @@
   "s05": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "NBS gives benzylic bromides.",
-   "hash": "a3085debbde3ba87",
-   "seconds": 2.43,
-   "heard": "NBS gives benzylic bromides.",
-   "match": 1.0
+   "text": "N B S gives benzylic bromides.",
+   "hash": "9822798a81cfad8b",
+   "seconds": 2.61,
+   "heard": "NBS gives benzilic bromides.",
+   "match": 0.958
   },
   "s06": {
    "who": "T",
