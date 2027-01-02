@@ -1,0 +1,158 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does isobutylene need acid but styrene works with butyllithium?",
+   "hash": "bdf509c49a35dc42",
+   "seconds": 7.0,
+   "heard": "Why does isobutylene need acid, but styrene works with butyllithium?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It depends on what the chain end can stand. A cationic chain end is a carbo-cat-ion, so it needs electron donors; isobutylene's two methyls give a tertiary cation. An anionic chain end is a carbanion, which needs something to spread the negative charge, like styrene's ring, a nitrile or an ester.",
+   "hash": "dda24d08b8b7c46d",
+   "seconds": 19.57,
+   "heard": "It depends on what the chain end can stand. A cationic chain end is a carbocation, so it needs electron donors. Isobutylene's two methyls give a tertiary cation. An anionic chain end is a carbanion, which needs something to spread the negative charge, like styrene's ring, a nitrile, or an ester.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is super glue so fast?",
+   "hash": "f90c1ad25a50b748",
+   "seconds": 2.95,
+   "heard": "Why is super glue so fast?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Its double bond carries two electron-withdrawing groups, a nitrile and an ester, so even water is nucleophilic enough to start the chain. The live figure shows its LUMO, the lowest of four monomers, and the least negative C H two carbon.",
+   "hash": "c5754ff83fae8405",
+   "seconds": 14.68,
+   "heard": "Its double bond carries two electron-withdrawing groups, a nitrile and an ester, so even water is nucleophilic enough to start the chain. The live figure shows its LUMO, the lowest of four monomers, and the least negative CH2 carbon.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What's the point of controlling tacticity?",
+   "hash": "2c597bf7bd66ea54",
+   "seconds": 4.44,
+   "heard": "What's the point of controlling tacticity?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Regular chains pack together. Isotactic polypropylene is crystalline and tough; atactic is soft and gummy. Ziegler–Natta catalysts let you choose.",
+   "hash": "2c255718e884c3c5",
+   "seconds": 9.53,
+   "heard": "Regular chains pack together. Isotactic polypropylene is crystalline and tough. Atactic is soft and gummy. Ziegler-Natta catalysts let you choose.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the helix in the live figure?",
+   "hash": "ac6402ef6981720f",
+   "seconds": 2.9,
+   "heard": "And the helix in the live figure?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Held as a flat zigzag, isotactic chains crowd their methyls, all on one side. Let the chain relax and it twists into a helix, which is how it packs in the crystal.",
+   "hash": "ec48483318e636c4",
+   "seconds": 10.48,
+   "heard": "Held as a flat zigzag, isotactic chains crowd their methyls all on one side. Let the chain relax and it twists into a helix, which is how it packs in the crystal.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Synthetic or biological.",
+   "hash": "446c5b3807879881",
+   "seconds": 2.17,
+   "heard": "Synthetic or biological?",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Radical, cationic or anionic.",
+   "hash": "614915d043b86367",
+   "seconds": 2.82,
+   "heard": "Radical, cationic or anionic.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Isobutylene, B F three.",
+   "hash": "4c89e37e60d0cb93",
+   "seconds": 2.25,
+   "heard": "Isobutylene BF3.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Super glue.",
+   "hash": "b3929c40f9f469f1",
+   "seconds": 1.25,
+   "heard": "Super glue.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same side, alternating, random.",
+   "hash": "5c068d4106e97e51",
+   "seconds": 2.93,
+   "heard": "Same side, alternating, random.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Linear, stereocontrolled.",
+   "hash": "976e8ffcb785feab",
+   "seconds": 2.06,
+   "heard": "Linear stereo controlled.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Saran, S B R, A B S.",
+   "hash": "9cf046149f8b0756",
+   "seconds": 3.24,
+   "heard": "Seran, S-B-R-A-B-S.",
+   "match": 0.909
+  }
+ }
+}

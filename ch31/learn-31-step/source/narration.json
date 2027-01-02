@@ -1,0 +1,140 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What's the real difference between chain growth and step growth?",
+   "hash": "084a525dce5cc914",
+   "seconds": 5.22,
+   "heard": "What's the real difference between chain growth and step growth?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In chain growth, a reactive end adds monomers one after another, so long chains appear early. In step growth, any two molecules with the right groups can join, monomer to monomer, dimer to dimer, and long chains form only near the end.",
+   "hash": "eaf0b9f2141ba6ad",
+   "seconds": 14.71,
+   "heard": "In chain growth, a reactive end adds monomers one after another, so long chains appear early. In step growth, any two molecules with the right groups can join, monomer to monomer, dimer to dimer, and long chains form only near the end.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does water make polyurethane foam?",
+   "hash": "cb601340e66f0d0e",
+   "seconds": 3.63,
+   "heard": "Why does water make polyurethane foam?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Water adds to an isocyanate just as an alcohol does, but the product is a carbamic acid, which falls apart into an amine and C O two. The gas blows the bubbles while the polymer sets.",
+   "hash": "cf4be0e390f39d4d",
+   "seconds": 11.34,
+   "heard": "Water adds to an isocyanate just as an alcohol does, but the product is a carbamic acid, which falls apart into an amine and CO2. The gas blows the bubbles while the polymer sets.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How can metathesis make a polymer if it just swaps partners?",
+   "hash": "38d50835dfcc342b",
+   "seconds": 5.25,
+   "heard": "How can metathesis make a polymer if it just swaps partners?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Pull something out of the equilibrium. In romp, opening a strained ring releases energy, so ring-opening wins. In ad-met, ethylene leaves as a gas, so the chain keeps growing.",
+   "hash": "7ba0f48d2bab32d6",
+   "seconds": 10.92,
+   "heard": "Pull something out of equilibrium. In ROMP, opening a strained ring releases energy, so ring opening wins. In ADMET, ethylene leaves as a gas, so the chain keeps growing.",
+   "match": 0.989
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two die-functional monomers.",
+   "hash": "0e68bf354f93f846",
+   "seconds": 1.96,
+   "heard": "Two difunctional monomers.",
+   "match": 0.979
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Polyamides.",
+   "hash": "c477271e450b573c",
+   "seconds": 1.44,
+   "heard": "Polyamides.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Lexan, helmets.",
+   "hash": "7459c221be0da87c",
+   "seconds": 2.22,
+   "heard": "Lexan helmets.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Spandex, foam.",
+   "hash": "93a447ebbafacec1",
+   "seconds": 2.3,
+   "heard": "Spandex foam.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Bubbles.",
+   "hash": "ee209241492453ab",
+   "seconds": 1.18,
+   "heard": "Bubbles.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Grubbs, Schrock, Chauvin.",
+   "hash": "b42820f9d2e2ae94",
+   "seconds": 2.46,
+   "heard": "Grubbs, Shrock, Chauvin.",
+   "match": 0.974
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "R C M closes rings.",
+   "hash": "1cde43ed7e07287e",
+   "seconds": 2.06,
+   "heard": "RCM closes rings.",
+   "match": 1.0
+  }
+ }
+}

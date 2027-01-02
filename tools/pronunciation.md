@@ -155,6 +155,13 @@ How the table is used:
 | ψ3 | psi three | |
 | MO | M O | Molecular orbital. |
 | KH | K H | Potassium hydride. |
+| BF3 | B F three | |
+| SBR | S B R | Polymer abbreviations, letter by letter. |
+| ABS | A B S | |
+| PMMA | P M M A | |
+| RCM | R C M | Ring-closing metathesis. |
+| ROMP | romp | Said as a word, like ADMET. |
+| ADMET | ad-met | |
 | α,β | alpha, beta | |
 | α | alpha | |
 | β | beta | |
@@ -164,6 +171,7 @@ How the table is used:
 | 2720 | twenty-seven twenty | |
 | 2820 | twenty-eight twenty | |
 | -al | al | The aldehyde suffix. |
+| difunctional | die-functional | Two reactive groups; otherwise it can sound like "dysfunctional". |
 | di | die | The prefix said on its own, as in "mono, sesqui, di, tri". |
 | tri | try | |
 | -one | own | The ketone suffix, so it is not read as the number one. Confirmed by ear (January 2027). |

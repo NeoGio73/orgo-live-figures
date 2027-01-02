@@ -1,0 +1,140 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If polymers react like small molecules, why do they behave so differently?",
+   "hash": "df188d0367beef06",
+   "seconds": 6.4,
+   "heard": "If polymers react like small molecules, why do they behave so differently?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Size. A chain thousands of units long touches its neighbors at thousands of points, so van der Waals forces add up. Whether chains can line up, crystallites, or stay tangled, amorphous, decides most of the properties.",
+   "hash": "1914110c5fef6213",
+   "seconds": 13.37,
+   "heard": "Size. A chain thousands of units long touches its neighbors at thousands of points, so van der Waal's forces add up. Whether chains can line up, crystallites, or stay tangled, amorphous, decides most of the properties.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What makes rubber stretchy?",
+   "hash": "ed206f22d09a4dee",
+   "seconds": 3.6,
+   "heard": "What makes rubber stretchy?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Three things: a low glass transition so the chains move at room temperature, a few cross-links so they don't slide apart, and irregular chains that won't crystallize. Natural rubber's sis double bonds give it that irregularity; gutta-percha's trans double bonds don't.",
+   "hash": "23ae6fa8698361ff",
+   "seconds": 15.12,
+   "heard": "Three things. A low glass transition so the chains move at room temperature. A few cross links so they don't slide apart. And irregular chains that won't crystallize. Natural rubber cis double bonds give it that irregularity. Gutta percha's trans double bonds don't.",
+   "match": 0.993
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are the biodegradable ones all polyesters?",
+   "hash": "f2299ee0347523f6",
+   "seconds": 4.28,
+   "heard": "Why are the biodegradable ones all polyesters?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the ester link is a weak point water can attack, just as in ester hydrolysis in Chapter 21. A polyethylene chain has nothing like that, which is why breaking it down needs hydrogen and a catalyst.",
+   "hash": "f1acc20ad7bc3788",
+   "seconds": 12.85,
+   "heard": "Because the ester link is a weak point water can attack, just as in ester hydrolysis in chapter 21. A polyethylene chain has nothing like that, which is why breaking it down needs hydrogen and a catalyst.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Size and packing.",
+   "hash": "5880d23283e880d9",
+   "seconds": 1.7,
+   "heard": "Size and packing.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Linear polyethylene.",
+   "hash": "73460581c92022b8",
+   "seconds": 1.8,
+   "heard": "Linear polyethylene.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "P M M A is amorphous.",
+   "hash": "1010aa6a3f746d0f",
+   "seconds": 2.27,
+   "heard": "PMMA is amorphous.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "By behavior.",
+   "hash": "f89bc3cd512ed2ef",
+   "seconds": 1.28,
+   "heard": "By behavior.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Trans gutta-percha isn't.",
+   "hash": "3f307923f9b60c50",
+   "seconds": 2.27,
+   "heard": "Transgutapercha isn't.",
+   "match": 0.974
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "One giant molecule.",
+   "hash": "37a0b5361bdeae77",
+   "seconds": 1.91,
+   "heard": "One giant molecule.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ester hydrolysis.",
+   "hash": "4cba4643bfea568a",
+   "seconds": 1.78,
+   "heard": "Ester hydrolysis.",
+   "match": 1.0
+  }
+ }
+}

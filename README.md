@@ -61,7 +61,7 @@ These pages contain text adapted from the book, so they carry the book's
 license (see "License" below).
 
 Each page's slides and professor–student conversation can be read aloud. Pages
-with recorded narration (Chapters 12 to 30 so far) play the recordings; the
+with recorded narration (Chapters 12 to 31 so far) play the recordings; the
 others use the browser's built-in voice. The recordings are not covered by the
 Creative Commons license (see "License"). They were made with Fish Audio
 (model s2.1-pro). The professor and the slides use the Wise Professor voice,
@@ -161,9 +161,9 @@ and the student uses Luminous Expressive Female by Cheryl Gardner Coppe.
 | 30.1–30.4 Molecular Orbitals and Electrocyclic Reactions | Electrocyclic reactions of the octatrienes, hexadienes and dimethylcyclobutenes step by step, an electrocyclic product explorer, the computed π molecular orbitals of butadiene and hexatriene, the computed conrotatory opening of cis-3,4-dimethylcyclobutene, and new-every-time practice. Slides and conversation have recorded narration | [ch30/learn-30-orbitals](ch30/learn-30-orbitals/) |
 | 30.5–30.6 Cycloaddition Reactions | Diels–Alder and [2 + 2] cycloadditions step by step, a cycloaddition product explorer, and new-every-time practice. Slides and conversation have recorded narration | [ch30/learn-30-cycloadditions](ch30/learn-30-cycloadditions/) |
 | 30.7–30.9 Sigmatropic Rearrangements and the Rules | [1,5] hydrogen shifts, the Claisen, Cope and oxy-Cope rearrangements, phenylalanine and vitamin D biosynthesis step by step, a sigmatropic product explorer, the computed Cope (chair and boat) and Claisen transition states, the TECA rules, and new-every-time practice. Slides and conversation have recorded narration | [ch30/learn-30-sigmatropic](ch30/learn-30-sigmatropic/) |
-| 31.1–31.3 Chain-Growth Polymers, Tacticity and Copolymers | Radical, cationic, anionic and Ziegler–Natta polymerization step by step, proton affinities and polyethylene grades as charts, tacticity and copolymer naming drills, a polymerization explorer, computed carbocations, monomers and polypropylene chains, and new-every-time practice | [ch31/learn-31-chain](ch31/learn-31-chain/) |
-| 31.4–31.6 Step-Growth Polymers and Olefin Metathesis | Nylons, polycarbonates, polyurethanes and olefin metathesis (ROMP, ADMET, RCM) step by step, a step-growth and metathesis explorer, and new-every-time practice | [ch31/learn-31-step](ch31/learn-31-step/) |
-| 31.7 Polymer Structure, Properties and Degradable Polymers | Crystallinity, the four kinds of polymers, rubber against gutta-percha and Bakelite step by step, a recycling-code naming drill, degradable polyesters, and new-every-time practice | [ch31/learn-31-properties](ch31/learn-31-properties/) |
+| 31.1–31.3 Chain-Growth Polymers, Tacticity and Copolymers | Radical, cationic, anionic and Ziegler–Natta polymerization step by step, proton affinities and polyethylene grades as charts, tacticity and copolymer naming drills, a polymerization explorer, computed carbocations, monomers and polypropylene chains, and new-every-time practice. Slides and conversation have recorded narration | [ch31/learn-31-chain](ch31/learn-31-chain/) |
+| 31.4–31.6 Step-Growth Polymers and Olefin Metathesis | Nylons, polycarbonates, polyurethanes and olefin metathesis (ROMP, ADMET, RCM) step by step, a step-growth and metathesis explorer, and new-every-time practice. Slides and conversation have recorded narration | [ch31/learn-31-step](ch31/learn-31-step/) |
+| 31.7 Polymer Structure, Properties and Degradable Polymers | Crystallinity, the four kinds of polymers, rubber against gutta-percha and Bakelite step by step, a recycling-code naming drill, degradable polyesters, and new-every-time practice. Slides and conversation have recorded narration | [ch31/learn-31-properties](ch31/learn-31-properties/) |
 
 The figures and pages are published with GitHub Pages. The Contents page,
 <https://neogio73.github.io/orgo-live-figures/>, lists every chapter's adapted
