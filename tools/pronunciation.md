@@ -90,6 +90,14 @@ How the table is used:
 | C–OR′ | C O R prime | |
 | OR | O R | The alkoxy group, so it is not read as the word "or". |
 | O–C | O C | |
+| C–N | C N | |
+| HF | H F | |
+| PITC | P I T C | Phenyl isothiocyanate (Edman degradation). |
+| DCC | D C C | |
+| Rh | rhodium | The metal, as in a chiral Rh catalyst. |
+| Ala | al-uh | Three-letter amino-acid codes, as chemists say them: AL-uh. |
+| Ser | sir | |
+| Leu | loo | |
 | CoA | co-A | As in acetyl CoA. |
 | 1928–1945 | 1928 to 1945 | A range of years. |
 | 1650 | sixteen fifty | Wavenumbers, as chemists say them. |

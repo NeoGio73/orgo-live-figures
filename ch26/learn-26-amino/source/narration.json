@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do amino acids melt so high? Alanine is a tiny molecule.",
+   "hash": "4a3e4081a399bee8",
+   "seconds": 6.77,
+   "heard": "Why do amino acids melt so high? Alanine is a tiny molecule.",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because it's a salt. In the solid and in water it's a zwitterion, with a plus and a minus charge in the same molecule, so the crystal is held together like sodium chloride.",
+   "hash": "5ed04c7b18933b6a",
+   "seconds": 10.16,
+   "heard": "Because it's a salt. In the solid and in water, it's a zwitterion with a plus and a minus charge in the same molecule. So the crystal is held together like sodium chloride.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Is that true in the gas phase too?",
+   "hash": "39d695f586f80bd5",
+   "seconds": 2.9,
+   "heard": "Is that true in the gas phase too?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No, and the live figure shows it: without water to stabilize the charges, the zwitterion isn't even stable; the proton jumps back to the carboxylate.",
+   "hash": "2bb447707fa53fa9",
+   "seconds": 9.43,
+   "heard": "No, and the live figure shows it. Without water to stabilize the charges, the zwitterion isn't even stable. The proton jumps back to the carboxylate.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is histidine basic if only one nitrogen can take a proton?",
+   "hash": "2286787f9c11ee5c",
+   "seconds": 6.16,
+   "heard": "Why is histidine basic if only  one nitrogen can take a proton?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "One is enough. The other nitrogen's lone pair is part of the aromatic ring, so using it would wreck the aromaticity. And with a side-chain P K A of 6.00, histidine is mostly not protonated at P H 7.3.",
+   "hash": "a750013c739a6dca",
+   "seconds": 13.87,
+   "heard": "One is enough. The other nitrogen's lone pair is part of the aromatic ring, so using it would wreck the aromaticity. And with a side chain pKa of 6.00, histidine is mostly not protonated at pH 7.3.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I get the pI?",
+   "hash": "28d9f91f660be675",
+   "seconds": 2.27,
+   "heard": "How do I get the PI?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Find the two P K A values on either side of the zwitterion and average them. For a neutral side chain that's P K A one and two; for an acidic side chain the two lowest; for a basic one the two highest.",
+   "hash": "7904d1065b835f96",
+   "seconds": 12.15,
+   "heard": "Find the two pKa values on either side of the zwitterion and average them. For a neutral side chain, that's pKa 1 and 2. For an acidic side chain, the two lowest. For a basic one, the two highest.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the syntheses?",
+   "hash": "d076d0b603a10a2c",
+   "seconds": 1.88,
+   "heard": "And the synthesis?",
+   "match": 0.933
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Bromination then ammonia, amidomalonate, reductive amination: all give a racemic mixture. To get just the S enantiomer, use a chiral rhodium catalyst, as Knowles did.",
+   "hash": "17074b54169e2763",
+   "seconds": 11.83,
+   "heard": "Bromination then ammonia, amidal malonate, reductive amination, all give a racemic mixture. To get just the S enantiomer, use a chiral rhodium catalyst as Knowles did.",
+   "match": 0.989
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Near P H 7.",
+   "hash": "b21748b7b871b6f1",
+   "seconds": 2.04,
+   "heard": "Near PH7.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Amphiprotic.",
+   "hash": "6370ac4d3106722e",
+   "seconds": 1.44,
+   "heard": "Amphiprotic.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Table 26.1.",
+   "hash": "0d4f400db241f055",
+   "seconds": 1.99,
+   "heard": "Table 26.1.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Like L sugars.",
+   "hash": "3d7cc7d1bac25047",
+   "seconds": 1.49,
+   "heard": "Like L. Sugars.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Mostly unprotonated at P H 7.3.",
+   "hash": "770a343cfda64a2e",
+   "seconds": 3.27,
+   "heard": "Mostly unprotonated at pH 7.3.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Alanine 6.01.",
+   "hash": "eb8f1e9cfe9e6ecb",
+   "seconds": 2.12,
+   "heard": "Alanine 6.01.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 26.3.",
+   "hash": "a54e368389a1c78f",
+   "seconds": 2.04,
+   "heard": "Figure 26.3.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Knowles: chiral rhodium to S.",
+   "hash": "4d2b80c0def76dc8",
+   "seconds": 2.38,
+   "heard": "Knowles, chiral rhodium to S.",
+   "match": 1.0
+  }
+ }
+}

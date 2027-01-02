@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Where do the numbers for the alpha helix come from, 3.6 residues and 5.4 angstroms?",
+   "hash": "9bb4dc56e59133b0",
+   "seconds": 8.28,
+   "heard": "Where do the numbers for the alpha helix come from? 3.6 residues and 5.4 angstroms.",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "From X-ray structures of real proteins. In the live figure we built a helix of ten alanines, let it relax with a calculation, and measured it. It comes out very close.",
+   "hash": "3d70471ca1f47379",
+   "seconds": 10.29,
+   "heard": "From X-ray structures of real proteins. In the live figure, we built a helix of 10 alanines, let it relax with the calculation, and measured it. It comes out very close.",
+   "match": 0.985
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What actually holds the helix together?",
+   "hash": "8abdfd0960ad9bfa",
+   "seconds": 3.29,
+   "heard": "What actually holds the helix together?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hydrogen bonds: each N H points up the coil to the C double bond O four residues back. In a beta sheet the hydrogen bonds go sideways, between strands.",
+   "hash": "3c63051140bc717b",
+   "seconds": 10.0,
+   "heard": "Hydrogen bonds. Each NH points up the coil to the C double bond O4 residues back. In a beta sheet, the hydrogen bonds go sideways, between strands.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does cooking an egg turn it white?",
+   "hash": "f3c1dcc9e68275e5",
+   "seconds": 3.5,
+   "heard": "Why does cooking an egg turn it white?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Heat breaks the weak forces that hold the albumins folded. They unfold, tangle together and coagulate. The sequence is still there, but the shape is gone, and it doesn't come back.",
+   "hash": "ba0cefc821a3f5c8",
+   "seconds": 10.53,
+   "heard": "Heat breaks the weak forces that hold the albumens folded. They unfold, tangle together, and coagulate. The sequence is still there, but the shape is gone, and it doesn't come back.",
+   "match": 0.993
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How can an enzyme be 10 to the 17th times faster?",
+   "hash": "4bffb82cb44d6cd9",
+   "seconds": 5.25,
+   "heard": "How can an enzyme be 10 to the 17th times faster?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It binds the transition state far more tightly than the substrate, which lowers the activation energy. And it puts acids and bases exactly where they're needed, like the aspartate and histidine in citrate synthase.",
+   "hash": "33581d8ebe096010",
+   "seconds": 11.83,
+   "heard": "It binds the transition state far more tightly than the substrate, which lowers the activation energy. And it puts acids and bases exactly where they're needed, like the aspartate and histidine in citrate synthase.",
+   "match": 1.0
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is acetyl co-A a thioester and not an ordinary ester?",
+   "hash": "70bdd343194d0bbb",
+   "seconds": 7.84,
+   "heard": "Why is acetyl-CoA a thioester and not an ordinary ester?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Good question; the book doesn't say. A thioester's alpha hydrogens come off more easily, so the ee-nol forms more readily. The live figure compares the two.",
+   "hash": "9377980be5b36564",
+   "seconds": 10.42,
+   "heard": "Good question. The book doesn't say. A thioester's alpha hydrogens come off more easily, so the enol forms more readily. The live figure compares the two.",
+   "match": 0.996
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Most enzymes are globular.",
+   "hash": "e2544d6a1432504c",
+   "seconds": 2.09,
+   "heard": "Most enzymes are globular.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Section 26.9.",
+   "hash": "e61e4fc8520bc8d0",
+   "seconds": 2.12,
+   "heard": "Section 26.9.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right-handed.",
+   "hash": "b719a10d7334131e",
+   "seconds": 1.25,
+   "heard": "Right-handed.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 26.7.",
+   "hash": "875a8829874cf519",
+   "seconds": 2.06,
+   "heard": "Figure 26.7.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Weak forces to easy to denature.",
+   "hash": "d354303e13f8266b",
+   "seconds": 2.66,
+   "heard": "Weak forces too easy to denature.",
+   "match": 0.981
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Up to 10 to the 17 faster.",
+   "hash": "df740ca87d9b1dc6",
+   "seconds": 2.3,
+   "heard": "Up to 10 to 17 faster.",
+   "match": 0.941
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Table 26.2.",
+   "hash": "f4b060a17c5c63da",
+   "seconds": 2.09,
+   "heard": "Table 26.2.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 26.11.",
+   "hash": "3ac9fe165b843d83",
+   "seconds": 2.59,
+   "heard": "Figure 26.11.",
+   "match": 1.0
+  }
+ }
+}

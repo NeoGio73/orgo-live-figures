@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Isn't al-uh-sir the same as sir-al-uh? Same two amino acids.",
+   "hash": "3314cd52074d9280",
+   "seconds": 8.39,
+   "heard": "Isn't \"ol a sir\" the same as \"sir ol a\"? Same two amino acids.",
+   "match": 0.884
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No. The amide joins a carboxyl to an amine, so the order matters. We always write the free amino end, the N terminus, on the left.",
+   "hash": "2b20e85df479efa1",
+   "seconds": 9.35,
+   "heard": "No, the amide joins a carboxyl to an amine, so the order matters. We always write the free amino end, the N terminus, on the left.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is the peptide bond flat?",
+   "hash": "6b42f16efff499ac",
+   "seconds": 3.42,
+   "heard": "Why is the peptide bond flat?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The nitrogen's lone pair is shared with the carbonyl, so the C N bond is partly double. The live figure twists it 90 degrees and shows how much energy that costs and how the bond lengthens.",
+   "hash": "8efc512e487f55e8",
+   "seconds": 11.26,
+   "heard": "The nitrogen's lone pair is shared with the carbonyl, so the CN bond is partly double. The live figure twists at 90 degrees and shows how much energy that costs and how the bond lengthens.",
+   "match": 0.994
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How does Edman degradation know which end to cut?",
+   "hash": "028b480ecd4e8c88",
+   "seconds": 4.21,
+   "heard": "How does Edman degradation know which end to cut?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "P I T C reacts with the free amino group, and only the N terminus has one. Then acid snips off that residue as a ring, which you identify, and you go around again.",
+   "hash": "0fee0dda1d4ca1f5",
+   "seconds": 9.93,
+   "heard": "PITC reacts with the free amino group, and only the N terminus has one. Then acid snips off that residue as a ring, which you identify, and you go around again.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do we need all those protecting groups to make a dipeptide?",
+   "hash": "5ea78dbb542844b9",
+   "seconds": 4.96,
+   "heard": "Why do we need all those protecting groups to make a dipeptide?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Mix alanine, leucine and D C C and you get al-uh-loo, loo-al-uh, al-uh-al-uh, loo-loo and longer chains. Block every end except the two you want to join and only one amide can form.",
+   "hash": "d5daf45ed858ff5e",
+   "seconds": 14.08,
+   "heard": "Mix alanine, leucine, and DCC, and you get al, uh, lu, lu, al, uh, al, al, lu, lu, and longer chains. Block every end except the two you want to join, and only one amide can form.",
+   "match": 0.939
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And Merrifield?",
+   "hash": "9cd7ad98f6384ca7",
+   "seconds": 1.7,
+   "heard": "And Merrifield?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same chemistry, but the chain is tied to a plastic bead, so you just wash away the excess after every step. Robots do it now.",
+   "hash": "780791a0778252c2",
+   "seconds": 7.92,
+   "heard": "Same chemistry, but the chain is tied to a plastic bead. So you just wash away the excess after every step. Robots do it now.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Al-uh-sir versus sir-al-uh.",
+   "hash": "7d03baa13e53a8f4",
+   "seconds": 3.55,
+   "heard": "El Sir versus Sir El...",
+   "match": 0.778
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "N H anti to C double bond O.",
+   "hash": "f91bb922117c240b",
+   "seconds": 2.9,
+   "heard": "NH anti to C double bond O.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Insulin: two bridges.",
+   "hash": "221493388b47b30b",
+   "seconds": 2.01,
+   "heard": "Insulin, two bridges.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Composition, not order.",
+   "hash": "2421030390b3e7cc",
+   "seconds": 2.43,
+   "heard": "Composition, not order.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Up to 50 cycles.",
+   "hash": "3c314bd6d6e8a8aa",
+   "seconds": 1.67,
+   "heard": "Up to 50 cycles.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Overlap the fragments.",
+   "hash": "400037f61eda3754",
+   "seconds": 1.75,
+   "heard": "Overlap the fragments.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Then D C C.",
+   "hash": "a289b664e7911fec",
+   "seconds": 1.67,
+   "heard": "Then DCC.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "H F at the end.",
+   "hash": "b37a459149ff14c8",
+   "seconds": 1.54,
+   "heard": "HF at the end.",
+   "match": 1.0
+  }
+ }
+}
