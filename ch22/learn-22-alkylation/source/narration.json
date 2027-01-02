@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is alkylating an ee-nol-ate such a big deal?",
+   "hash": "8d2a86d0dae6765a",
+   "seconds": 4.73,
+   "heard": "Why is alkylating an enolate such a big deal?",
+   "match": 0.986
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because it makes a carbon–carbon bond. Most reactions so far just swap functional groups. This one joins two pieces of carbon skeleton.",
+   "hash": "034c4c8b599df8a2",
+   "seconds": 8.2,
+   "heard": "Because it makes a carbon-carbon bond. Most reactions so far just swap functional groups. This one joins two pieces of carbon skeleton.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What can go wrong?",
+   "hash": "17d79bd77f3177a8",
+   "seconds": 2.9,
+   "heard": "What can go wrong?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It's an S N two reaction, so the halide has to cooperate: methyl, primary, allylic or benzylic. A tertiary halide just eliminates, and aryl and vinyl halides don't react.",
+   "hash": "14a7b6b6db57a9ef",
+   "seconds": 11.31,
+   "heard": "It's an SN2 reaction, so the halide has to cooperate. Methyl, primary, allylic or benzylic. A tertiary halide just eliminates, and aryl and vinyl halides don't react.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I tell malonic ester from acetoacetic ester in a synthesis question?",
+   "hash": "6fdd97398192df0b",
+   "seconds": 6.87,
+   "heard": "How do I tell malonic ester from astoacetic ester in a synthesis question?",
+   "match": 0.976
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Look at the product. A carboxylic acid with a new C H two in front of it: malonic ester, two carbons added. A methyl ketone: acetoacetic ester, three carbons added. Then count back to find the alkyl halide.",
+   "hash": "d2b8519ed3c2a434",
+   "seconds": 14.52,
+   "heard": "Look at the product. A carboxylic acid with a new CH2 in front of it. Malonic ester, two carbons added. A methyl ketone, acetoacetic ester, three carbons added. Then count back to find the alkyl halide.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do those esters lose C O two at the end?",
+   "hash": "a695d7c6bf91b175",
+   "seconds": 4.65,
+   "heard": "Why do those esters lose CO2 at the end?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "After hydrolysis there's a carbonyl two atoms from the C O two H. That lets the molecule break apart through a six-membered ring, giving C O two and an ee-nol, which tautomerizes. A plain carboxylic acid can't do that.",
+   "hash": "1d3c53926c9c9faf",
+   "seconds": 14.13,
+   "heard": "After hydrolisis, there's a carbonyl two atoms from the CO2H that lets the molecule break apart through a six-membered ring, giving CO2 and an enol, which tautomerizes. A plain carboxylic acid can't do that.",
+   "match": 0.991
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Methyl, primary, allylic, benzylic.",
+   "hash": "4b492c97ba9c58f9",
+   "seconds": 3.58,
+   "heard": "Methyl, primary, allylic, benzylic.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two carbons added.",
+   "hash": "65c0180aa4c5cb0a",
+   "seconds": 1.8,
+   "heard": "Two carbons added.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Cyclic, through an ee-nol.",
+   "hash": "ad57850404302b3d",
+   "seconds": 2.25,
+   "heard": "Cyclic through an enol.",
+   "match": 0.974
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A methyl ketone, three carbons added.",
+   "hash": "866092a333e94ef1",
+   "seconds": 2.98,
+   "heard": "A methyl ketone, three carbons added.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ketones, esters, nitriles; not aldehydes.",
+   "hash": "fb137178d05e3e4e",
+   "seconds": 3.24,
+   "heard": "Ketones, esters, nitriles, not aldehydes.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Since 1904.",
+   "hash": "c185b6e329ec03bc",
+   "seconds": 1.7,
+   "heard": "Since 1904.",
+   "match": 1.0
+  }
+ }
+}

@@ -95,7 +95,7 @@ def plain(text):
     text = re.sub(r"(?<=\d)(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)",            # 10¹¹ -> 10 to the 11
                   lambda m: " to the " + ("minus " if m.group(1) else "") + m.group(2).translate(sup), text)
     text = text.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789"))
-    return text.replace("⁺", " plus").replace("⁻", " minus")
+    return text.replace("⁺", " plus").replace("⁻", " minus").strip()
 
 
 def spoken(text):

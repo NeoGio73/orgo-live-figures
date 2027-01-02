@@ -59,6 +59,9 @@ How the table is used:
 | C=C | C double bond C | |
 | CO2H | C O two H | The carboxyl group. |
 | CO2 | C O two | |
+| minusCX3 | C X three minus | The anion ⁻CX₃, written with the charge in front. |
+| CX3 | C X three | |
+| LDA | L D A | Lithium diisopropylamide, by its letters. |
 | σ | sigma | |
 | 1710 | seventeen ten | Wavenumbers, as chemists say them. |
 | 2250 | twenty-two fifty | |
@@ -104,6 +107,11 @@ How the table is used:
 | -ol | oll | The alcohol suffix; otherwise it can sound like "-al", the aldehyde suffix. |
 | solvation | sol-vay-shun | Otherwise heard as "salvation" or "salivation". |
 | silyl | sigh-lil | SIGH-lil, as in silyl ether. Chosen by ear over "sill-ill", "sil-il", "silil" and "sill-ul" (January 2027). |
+| enol | ee-nol | EE-nol. Also covers enols. |
+| enolate | ee-nol-ate | |
+| enolize | ee-nol-ize | Also covers enolizes. |
+| enolized | ee-nol-ized | |
+| enolization | ee-nol-ization | |
 | cumene | kyoo-meen | KYOO-meen; otherwise heard as "cumin". |
 | tert-butoxide | tert butoxide | Without the hyphen the voice says "tert" cleanly. |
 | tert-butyl | tert butyl | |

@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "A C H bond being acidic sounds wrong. Why is acetone's alpha hydrogen acidic at all?",
+   "hash": "90179a05c58f9041",
+   "seconds": 8.96,
+   "heard": "A C-H bond being acidic sounds wrong. Why is acetone's alpha hydrogen acidic at all?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Look at what's left behind. The carbanion sits next to a C double bond O, so its charge spreads onto the oxygen by resonance. That's worth 40 powers of ten compared with ethane.",
+   "hash": "8e401d6c3b5ea251",
+   "seconds": 10.74,
+   "heard": "Look at what's left behind. The carbaniun sits next to a C double bond O, so its charge spreads onto the oxygen by resonance. That's worth 40 powers of 10 compared with ethane.",
+   "match": 0.993
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Then why can't I just use sodium ethoxide?",
+   "hash": "4e25de1c47eb84b9",
+   "seconds": 4.47,
+   "heard": "Then why can't I just use sodium ethoxide?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ethanol is more acidic than acetone, 16 versus about 19, so the equilibrium lies on the ketone side: about 0.1% ee-nol-ate. L D A's conjugate acid is up at 36, so with L D A it goes all the way.",
+   "hash": "66dd35bae5fc58b0",
+   "seconds": 15.1,
+   "heard": "Ethanol is more acidic than acetone, 16 versus about 19. So the equilibrium lies on the ketone side, about 0.1% enolate. LDA's conjugate acid is up at 36. So with LDA, it goes all the way.",
+   "match": 0.997
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And malonic ester works with ethoxide?",
+   "hash": "1f2aef9fecf87ce7",
+   "seconds": 3.89,
+   "heard": "And malonic ester works with ethoxide.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Its P K A is 13, below ethanol's, because two carbonyls share the charge. That's why the malonic ester synthesis uses plain sodium ethoxide.",
+   "hash": "5343a27340036d9f",
+   "seconds": 9.67,
+   "heard": "Its pKa is 13 below ethanol's, because two carbonyls share the charge. That's why the malonic ester synthesis uses plain sodium ethoxide.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why doesn't base-promoted bromination stop after one bromine?",
+   "hash": "18150d9ba6d4a299",
+   "seconds": 6.64,
+   "heard": "Why doesn't base-promoted bromination stop after one bromine?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The bromine pulls electrons and makes the remaining alpha hydrogens more acidic, so the product is deprotonated faster than the starting ketone. A methyl ketone keeps going until it loses C X three minus in the haloform reaction.",
+   "hash": "4796b1f737b35ee9",
+   "seconds": 14.79,
+   "heard": "The bromine pulls electrons and makes the remaining alpha hydrogens more acidic, so the product is deprotonated faster than the starting ketone. A methyl ketone keeps going until it loses CX3- in the haloform reaction.",
+   "match": 0.987
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A factor of 10 to the 40.",
+   "hash": "c2b9836468156095",
+   "seconds": 2.22,
+   "heard": "A factor of 10 to the 40.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Resonance.",
+   "hash": "8d35729372808a62",
+   "seconds": 1.52,
+   "heard": "Resonance.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ethoxide: only 0.1% for acetone.",
+   "hash": "e1622da757482def",
+   "seconds": 3.68,
+   "heard": "Ethoxide, only 0.1% for acetone.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two carbonyls share the charge.",
+   "hash": "091ac7e1e63e89fc",
+   "seconds": 2.14,
+   "heard": "Two carbonyls share the charge.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 22.6.",
+   "hash": "0279bf08a1fb5e21",
+   "seconds": 1.99,
+   "heard": "Figure 22.6.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "C X three minus leaves.",
+   "hash": "1f948c9f494e39c5",
+   "seconds": 2.35,
+   "heard": "CX-3 minus leaves.",
+   "match": 1.0
+  }
+ }
+}
