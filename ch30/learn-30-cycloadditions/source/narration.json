@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is the Diels–Alder so easy but two alkenes won't react?",
+   "hash": "7bb7340f72eb16c7",
+   "seconds": 7.21,
+   "heard": "Why is the deals alder so easy, but two Elkins won't react?",
+   "match": 0.923
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Check the end lobes. The diene's LUMO and the alkene's HOMO match on the same face at both ends, so they bond suprafacially. For two alkenes, one HOMO and one LUMO match only if one partner bonds from opposite faces, antarafacially, and a two-carbon pi bond can't twist that far.",
+   "hash": "d9601e3da17d1d91",
+   "seconds": 16.74,
+   "heard": "Check the end lobes. The diene's lumo and the alkene's homo match on the same face at both ends, so they bond superfacially. For two alkenes, one homo and one lumo match only if one partner bonds from opposite faces, enter a facially, and a two carbon pi bond can't twist that far.",
+   "match": 0.986
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So light fixes it?",
+   "hash": "37b8ebefc87354fd",
+   "seconds": 2.17,
+   "heard": "So light fixes it?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Light puts an electron into psi two star, which becomes the HOMO. Its lobes match the other alkene's LUMO on the same face, so the suprafacial path opens. That's why cyclobutanes are made photochemically.",
+   "hash": "d0651a232923d9ab",
+   "seconds": 12.96,
+   "heard": "Light puts an electron into pi2 star, which becomes the homo. Its lobes match the other alkenes lumo on the same face, so the super facial path opens. That's why cyclobutanes are made photochemically.",
+   "match": 0.991
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Does it matter which partner gives the HOMO?",
+   "hash": "db4f9b1814f44b53",
+   "seconds": 3.63,
+   "heard": "Does it matter which partner gives the homo?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Not for predicting the stereochemistry. In a Diels–Alder, diene HOMO with dienophile LUMO or the other way round gives the same answer.",
+   "hash": "d4109c249e21d5d1",
+   "seconds": 9.01,
+   "heard": "Not for predicting the stereochemistry. In a Diels, Alder, dien homo with dienophile luma, or the other way around, gives the same answer.",
+   "match": 0.982
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Orbital symmetry decides.",
+   "hash": "1204ba4d3f25c4cb",
+   "seconds": 2.32,
+   "heard": "Orbital symmetry decides.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sis stays sis.",
+   "hash": "6327eb54a9c1febf",
+   "seconds": 1.67,
+   "heard": "Sis stays sis.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Cyclobutanes.",
+   "hash": "8862789da06c872c",
+   "seconds": 1.85,
+   "heard": "Cyclobutanes.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Antarafacial needs a twist.",
+   "hash": "f482ba42c2499f6a",
+   "seconds": 2.12,
+   "heard": "Antrifacial needs a twist.",
+   "match": 0.933
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "End lobes only.",
+   "hash": "4e5a3baf402bce5c",
+   "seconds": 1.7,
+   "heard": "End lobes only.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Light reverses it.",
+   "hash": "2ae17ff52c8855de",
+   "seconds": 1.59,
+   "heard": "Light reverses it.",
+   "match": 1.0
+  }
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I read a name like three-three?",
+   "hash": "f77094b10699144a",
+   "seconds": 3.27,
+   "heard": "How do I read a name like 3-3?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Find the sigma bond that breaks. Number outward from it in each of the two pieces, starting at 1 for the atoms of that bond. The new sigma bond forms between the atoms with those numbers, so three-three joins atom 3 of one piece to atom 3 of the other.",
+   "hash": "28b225da609757c6",
+   "seconds": 15.18,
+   "heard": "Find the sigma bond that breaks. Number outward from it in each of the two pieces, starting at one for the atoms of that bond. The new sigma bond forms between the atoms with those numbers. So 3-3 joins atom 3 of one piece to atom 3 of the other.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do we know the Claisen is really concerted?",
+   "hash": "64dee73d19da8d6e",
+   "seconds": 3.34,
+   "heard": "How do we know the Claisen is really concerted?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The 14C label. If the allyl group just fell off and came back, the label could end up at either end. It always ends up at the far end, which is what a six-membered cyclic transition state requires.",
+   "hash": "32a2808242836662",
+   "seconds": 11.52,
+   "heard": "The 14C label. If the allyl group just fell off and came back, the label could end up at either end. It always ends up at the far end, which is what a six-membered cyclic transition state requires.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Do I have to memorize three tables?",
+   "hash": "4f04d96c27b5f633",
+   "seconds": 3.37,
+   "heard": "Do I have to memorize three tables?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No, just TECA: thermal and even gives conrotatory or antarafacial. Light flips it, an odd number of pairs flips it, and both together flip it back.",
+   "hash": "f85822d68b73a07e",
+   "seconds": 10.4,
+   "heard": "No, just tecca. Thermal and even gives can rotatory or antarafacial. Light flips it, an odd number of pairs flips it, and both together flip it back.",
+   "match": 0.987
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And vitamin D fits the rules?",
+   "hash": "dedb1f69a85db92c",
+   "seconds": 3.08,
+   "heard": "And vitamin D fits the rules.",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. The ring-opening uses three electron pairs and light, so it's conrotatory. The one-seven H shift that follows involves four pairs and runs on its own heat, so TECA says antarafacial, which a seven-atom chain is long enough to manage.",
+   "hash": "1d2eafc2449cc2ab",
+   "seconds": 15.49,
+   "heard": "Yes, the ring opening uses three electron pairs and light, so it's Conradatory. The 1-7 H shift that follows involves four pairs and runs on its own heat. So, Tecca says, enter a facial, which a seven-atom chain is long enough to manage.",
+   "match": 0.976
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Across a pi system.",
+   "hash": "3169346461c6de83",
+   "seconds": 1.67,
+   "heard": "across a pie system.",
+   "match": 0.968
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "one-three is unknown.",
+   "hash": "586a2b5f8197a257",
+   "seconds": 1.78,
+   "heard": "One three is unknown.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "14C shows transposition.",
+   "hash": "b4f3abda27c4d1b8",
+   "seconds": 2.72,
+   "heard": "14C shows transposition.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Oxy-Cope: K H, then acid.",
+   "hash": "53c9d3271b2932c1",
+   "seconds": 3.6,
+   "heard": "Oxycope, KH, then acid.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "On the way to phenylalanine.",
+   "hash": "979945097f24fefe",
+   "seconds": 1.88,
+   "heard": "On the way to phenylalanine.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Flip one, flip the result.",
+   "hash": "903fcf26fde7de20",
+   "seconds": 2.3,
+   "heard": "Flip one, flip the result.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In your skin.",
+   "hash": "3c1da980faadb5c3",
+   "seconds": 1.25,
+   "heard": "In your skin.",
+   "match": 1.0
+  }
+ }
+}

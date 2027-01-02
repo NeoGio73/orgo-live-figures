@@ -103,6 +103,7 @@ def plain(text):
     text = text.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789"))
     text = re.sub(r"−(?=\d)", "minus ", text).replace("°C", " degrees Celsius")
     text = re.sub(r"\b(\d),(\d)\b", lambda m: ONES[int(m.group(1))] + "-" + ONES[int(m.group(2))], text)  # 1,3 -> one-three
+    text = re.sub(r"\[(\w+-\w+)\]", r"\1", text)                          # [three-three] sigmatropic -> three-three
     text = re.sub(r"\b(\d)→(\d)\b", lambda m: ONES[int(m.group(1))] + "-" + ONES[int(m.group(2))], text)  # 1→4 -> one-four
     text = text.replace(" → ", " to ").replace("→", " to ")
     text = re.sub(r"(?<![\w.])\+(?=\d)", "plus ", text)                  # +66.5 -> plus 66.5

@@ -150,6 +150,11 @@ How the table is used:
 | NADH | N A D H | |
 | pH | P H | |
 | π | pi | Greek letters are read by name. |
+| ψ2* | psi two star | Orbital labels. |
+| ψ2 | psi two | |
+| ψ3 | psi three | |
+| MO | M O | Molecular orbital. |
+| KH | K H | Potassium hydride. |
 | α,β | alpha, beta | |
 | α | alpha | |
 | β | beta | |

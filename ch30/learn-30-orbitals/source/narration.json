@@ -1,0 +1,158 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do we only look at the end lobes?",
+   "hash": "ec4184fc70162caa",
+   "seconds": 3.53,
+   "heard": "Why do we only look at the end lobes?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the ends are where the new sigma bond forms. The inner lobes just rearrange into pi bonds; the question is whether the two end lobes can overlap with matching signs.",
+   "hash": "7a9c7e2f9c50097c",
+   "seconds": 9.8,
+   "heard": "Because the ends are where the new sigma bond forms. The inner lobes just rearrange into pi bonds. The question is whether the two end lobes can overlap with matching signs.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the HOMO decides it?",
+   "hash": "4a679cdb9905d97e",
+   "seconds": 2.51,
+   "heard": "And the homo decides it?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. Its electrons are the most loosely held, so they're the ones that move. In butadiene's HOMO, psi two, the end lobes on the top face have opposite signs, so the ends have to twist the same way, conrotatory, to bring like lobes together.",
+   "hash": "2716f4fd3c9543f8",
+   "seconds": 15.31,
+   "heard": "Yes, its electrons are the most loosely held, so they're the ones that move. In Butadiene's homo psi 2, the end lobes on the top face have opposite signs, so the ends have to twist the same way, conrotatory, to bring like lobes together.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And a triene is different?",
+   "hash": "4671fbac32334973",
+   "seconds": 2.8,
+   "heard": "And a triene is different?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Its HOMO, psi three, has matching end lobes on the same face, so the ends turn opposite ways: disrotatory. Each extra double bond flips the pattern, which is the odd-even rule.",
+   "hash": "f03af05960bc3546",
+   "seconds": 11.34,
+   "heard": "It's homo. Side three has matching end lobes on the same face, so the ends turn opposite ways. Disrotatory. Each extra double bond flips the pattern, which is the odd-even rule.",
+   "match": 0.989
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What does light do?",
+   "hash": "607d849f64e83ff6",
+   "seconds": 2.4,
+   "heard": "What does light do?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It lifts an electron into the next orbital up, which becomes the new HOMO, with the opposite end symmetry. So the photochemical reaction always goes the other way from the thermal one.",
+   "hash": "fd1c050a40c977bd",
+   "seconds": 10.48,
+   "heard": "It lifts an electron into the next orbital up, which becomes the new homo, with the opposite end symmetry. So the photochemical reaction always goes the other way from the thermal one.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No intermediates.",
+   "hash": "753751d04b5b5d2e",
+   "seconds": 1.62,
+   "heard": "No intermediates.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "One M O per carbon.",
+   "hash": "96462db664b4bf0e",
+   "seconds": 2.14,
+   "heard": "One MO per carbon.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Fukui.",
+   "hash": "a93d3b6473ac1284",
+   "seconds": 1.44,
+   "heard": "Fukui.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A new sigma bond between the ends.",
+   "hash": "e23f95442c1e12f4",
+   "seconds": 2.46,
+   "heard": "A new sigma bond between the ends.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Like lobes must meet.",
+   "hash": "11f87ab56923b8c8",
+   "seconds": 1.8,
+   "heard": "Like lobes must meet.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ground-state HOMO.",
+   "hash": "47d7929cc5baa020",
+   "seconds": 1.65,
+   "heard": "Ground state homo.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Excited-state HOMO.",
+   "hash": "9135afef0e92d6c6",
+   "seconds": 1.99,
+   "heard": "Excited state homo.",
+   "match": 1.0
+  }
+ }
+}
