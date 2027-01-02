@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How did anyone know there was a bromonium ion in 1937, if they couldn't see it?",
+   "hash": "2ba39f16920fc7df",
+   "seconds": 9.64,
+   "heard": "How did anyone know there was a bromonium ion in 1937 if they couldn't see it?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "From the stereochemistry. Cyclopentene gives only the trans dibromide, and a flat carbo-cat-ion can't explain that. A bridged ion that blocks one face can. Olah later made them in solution and studied them directly.",
+   "hash": "d737f28a34b77b8f",
+   "seconds": 13.84,
+   "heard": "From the stereochemistry.  Cyclopentene gives only the trans dibromide. Any flat carbocation can't explain that.  A bridged ion that blocks one face can. Olah later made them in solution and studied them directly.",
+   "match": 0.991
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And why does water go to the more substituted carbon in a halohydrin?",
+   "hash": "1216648d1cc33d97",
+   "seconds": 5.69,
+   "heard": "And why does water go to the more substituted carbon in a halo hydrin?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the bromonium ion isn't symmetric when the carbons differ. The figure computes it: with more alkyl groups on one carbon, the bromine sits farther from that carbon, which holds more of the positive charge, so water attacks there.",
+   "hash": "46de08ccdaf47293",
+   "seconds": 13.95,
+   "heard": "Because the bromonium ion isn't symmetric when the carbons differ. The figure computes it. With more alkyl groups on one carbon, the bromine sits farther from that carbon, which holds more of the positive charge, so water attacks there.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So hydroboration is the opposite?",
+   "hash": "842ac69cf96bfef4",
+   "seconds": 3.34,
+   "heard": "So, hydroboration is the opposite.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Its result is. There's no carbo-cat-ion at all: B and H add together through one transition state. The figure finds both possible transition states for propene and shows the one with boron on the end carbon is lower.",
+   "hash": "e2353bf809302fe1",
+   "seconds": 13.09,
+   "heard": "Its result is, there's no carbocation at all. B and H add together through one transition state. The figure finds both possible transition states for propene and shows the one with boron on the end carbon is lower.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The reverse of addition.",
+   "hash": "fa4a2d884fa8fc13",
+   "seconds": 1.7,
+   "heard": "The reverse of addition.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Cyclopentene gives only trans.",
+   "hash": "259bbdbf4a33d9e7",
+   "seconds": 2.64,
+   "heard": "Cyclopentene gives only trans.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "O H on the more substituted carbon.",
+   "hash": "0c1247c8a50f5365",
+   "seconds": 2.53,
+   "heard": "OH on the more substituted carbon.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Mercuric acetate then sodium borohydride.",
+   "hash": "6ff6b2581071c502",
+   "seconds": 3.27,
+   "heard": "Mercuric acetate, then sodium borohydride.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "B H three then H two O two, O H minus.",
+   "hash": "4bebdbbd023d1edb",
+   "seconds": 3.76,
+   "heard": "BH3, then H2O2, OH-",
+   "match": 0.894
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Pick by where you want the O H.",
+   "hash": "ccdeca8b465c19e0",
+   "seconds": 2.22,
+   "heard": "Pick by where you want DOH.",
+   "match": 0.909
+  }
+ }
+}

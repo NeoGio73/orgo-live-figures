@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How much energy does polymerization give off?",
+   "hash": "2f8a6a24802be0c2",
+   "seconds": 3.68,
+   "heard": "How much energy does polymerization give off?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A lot, for each monomer: a pi bond becomes a sigma bond. The figure computes it per ethylene unit, and also the ceiling temperature, where the entropy lost by locking monomers into a chain cancels the heat released.",
+   "hash": "a9328b950d7d8334",
+   "seconds": 13.48,
+   "heard": "A lot for each monomer. A pi bond becomes a sigma bond. The figure computes it per ethylene unit, and also the ceiling temperature, where the entropy lost by locking monomers into a chain cancels the heat released.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is the 2-bute-a-nol from 1-butene racemic but isocitrate from aconitase isn't?",
+   "hash": "e21aa84827506c20",
+   "seconds": 7.47,
+   "heard": "Why is the two butanol from one butene racemic, but isocitrate from aconitase isn't?",
+   "match": 0.993
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Nothing in the flask is chiral for 1-butene, so water attacks both faces of the flat cation equally. Aconitase is a chiral protein: it holds sis-aconitate so only one face is open.",
+   "hash": "d05bdd9414e5eba9",
+   "seconds": 12.09,
+   "heard": "Nothing in the flask is chiral for 1-buteene, so water attacks both faces of the flat cation equally. Aconitase is a chiral protein. It holds cis-aconitate, so only one face is open.",
+   "match": 0.99
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Are all those terpenes really made of isoprene?",
+   "hash": "767edb3b757aada7",
+   "seconds": 4.02,
+   "heard": "Are all those terpenes really made of isoprene?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Their skeletons can be divided into isoprene units, which is the isoprene rule. But the actual building blocks in cells are isopentenyl and dimethylallyl diphosphate, not isoprene.",
+   "hash": "c681f00da86038c4",
+   "seconds": 11.23,
+   "heard": "Their skeletons can be divided into isoprene units, which is the isoprene rule, but the actual building blocks in cells are isopentenyl and dimethylallyl diphosphate, not isoprene.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Benzoyl peroxide starts it.",
+   "hash": "1864a55922de4d7a",
+   "seconds": 2.09,
+   "heard": "Benzoyl peroxide starts it.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Substituents on alternating carbons.",
+   "hash": "53539868ecaf734c",
+   "seconds": 2.9,
+   "heard": "Substituents on alternating carbons.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Prostaglandin H two.",
+   "hash": "5121b7a8373cecf5",
+   "seconds": 1.93,
+   "heard": "Prostaglandin H2.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Mirror-image transition states.",
+   "hash": "2fe6b2cd0b24e5f5",
+   "seconds": 2.32,
+   "heard": "Mirror image transition states.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "4-Methyl-2-hexanol.",
+   "hash": "990ff2d43ec49974",
+   "seconds": 2.06,
+   "heard": "4-methyl-2-hexanol.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Mono C ten, sesqui C fifteen.",
+   "hash": "2e7ab7da888fd4ba",
+   "seconds": 3.32,
+   "heard": "Mono C10, sesqui C15.",
+   "match": 1.0
+  }
+ }
+}

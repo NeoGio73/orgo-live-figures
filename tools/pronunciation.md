@@ -203,6 +203,13 @@ How the table is used:
 | C–O | C O | |
 | NaBH4 | sodium borohydride | Common reagents are read by name, as chemists usually say them. |
 | LiAlH4 | lithium aluminum hydride | |
+| Hg(OAc)2 | mercuric acetate | |
+| OsO4 | osmium tetroxide | |
+| O3 | ozone | |
+| BH3 | B H three | |
+| H2O2 | H two O two | |
+| C10 | C ten | |
+| C15 | C fifteen | |
 | SOCl2 | thionyl chloride | |
 | -ol | oll | The alcohol suffix; otherwise it can sound like "-al", the aldehyde suffix. |
 | basicity | bay-sis-ity | bay-SIS-ih-tee; plural basicities ("bay-sis-ities"). |

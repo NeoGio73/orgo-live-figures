@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are there two ways to make a diol?",
+   "hash": "096a339bbc6d3154",
+   "seconds": 3.24,
+   "heard": "Why are there two ways to make a diol?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because they give different stereochemistry. Osmium tetroxide puts both O H groups on the same face, a sis diol. Epoxidation followed by acid opening puts them on opposite faces, a trans diol.",
+   "hash": "44090144bf573fc9",
+   "seconds": 12.96,
+   "heard": "Because they give different stereochemistry. Osmium tetroxide puts both OH groups on the same face, a cis-diol. Epoxidation followed by acid opening puts them on opposite faces, a trans-diol.",
+   "match": 0.981
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "The book says a carbene looks like a carbo-cat-ion. How alike are they?",
+   "hash": "9ca72651fbf6c4e2",
+   "seconds": 7.21,
+   "heard": "The book says a carbene looks like a carbo cation. How alike are they?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Both have an empty p orbital, which shows up blue on a charge map. The live figure computes both maps side by side, and you can see the difference: the carbene also has a red lone pair in the plane.",
+   "hash": "15a88b57426c2018",
+   "seconds": 11.34,
+   "heard": "Both have an empty p orbital, which shows up blue on a charge map. The live figure computes both maps side by side, and you can see the difference. The carbene also has a red lone pair in the plane.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And how much energy do these additions give off?",
+   "hash": "c0344da3a6efd90c",
+   "seconds": 3.76,
+   "heard": "And how much energy do these additions give off?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The figure computes each one with ethylene. Most release a lot of heat, because a pi bond, the weakest part of the double bond, is traded for two sigma bonds.",
+   "hash": "195ff8d20d84f29f",
+   "seconds": 9.98,
+   "heard": "The figure computes each one with ethylene. Most release a lot of heat because a pi bond, the weakest part of the double bond, is traded for two sigma bonds.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "H two with palladium on carbon or platinum oxide, syn.",
+   "hash": "a9daf6dd28b1c2d6",
+   "seconds": 4.34,
+   "heard": "H2 with palladium on carbon or platinum oxide. Sin.",
+   "match": 0.977
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Syn, one step.",
+   "hash": "12e037312681badd",
+   "seconds": 2.12,
+   "heard": "Sin, one step.",
+   "match": 0.9
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two routes, two outcomes.",
+   "hash": "9cedb33429c2fad9",
+   "seconds": 2.01,
+   "heard": "Two roots, two outcomes.",
+   "match": 0.923
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ozone then zinc.",
+   "hash": "bc6cce666c62645a",
+   "seconds": 1.96,
+   "heard": "Ozone, then zinc.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Like a carbo-cat-ion, with a twist.",
+   "hash": "b2e4c96b4b664bc2",
+   "seconds": 2.95,
+   "heard": "Like a carbocation, with a twist.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Sis stays sis.",
+   "hash": "6327eb54a9c1febf",
+   "seconds": 1.67,
+   "heard": "Cis stays cis.",
+   "match": 0.818
+  }
+ }
+}
