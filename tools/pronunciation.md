@@ -75,7 +75,7 @@ How the table is used:
 | 2720 | twenty-seven twenty | |
 | 2820 | twenty-eight twenty | |
 | -al | al | The aldehyde suffix. |
-| -one | own | The ketone suffix, so it is not read as the number one. |
+| -one | own | The ketone suffix, so it is not read as the number one. Confirmed by ear (January 2027). |
 | C–O | C O | |
 | NaBH4 | sodium borohydride | Common reagents are read by name, as chemists usually say them. |
 | LiAlH4 | lithium aluminum hydride | |
