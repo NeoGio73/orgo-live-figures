@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How can the slowest-looking substrate be the fastest?",
+   "hash": "ab955a7b03f60237",
+   "seconds": 4.23,
+   "heard": "How can the slowest-looking substrate be the fastest?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because it's not doing S N two at all. Tert butyl bromide just falls apart by itself into a tertiary carbo-cat-ion and bromide. Water only shows up afterward.",
+   "hash": "7c28a18282578d39",
+   "seconds": 10.03,
+   "heard": "Because it's not doing SN2 at all. tert-Butyl bromide just falls apart by itself into a tertiary carbocation and bromide. Water only shows up afterward.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So that's why the rate doesn't care about the water?",
+   "hash": "2342b42211304a5d",
+   "seconds": 3.63,
+   "heard": "So that's why the rate doesn't care about the water?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right. The slow step is the bond breaking. Once the carbo-cat-ion is there, it grabs the first nucleophile it meets.",
+   "hash": "356ed9074f279ab4",
+   "seconds": 7.47,
+   "heard": "Right. The slow step is the bond breaking. Once the carbocation is there, it grabs the first nucleophile it meets.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the product should be racemic, since the carbo-cat-ion is flat?",
+   "hash": "bd1e5fd6541ddbe2",
+   "seconds": 7.11,
+   "heard": "And the product should be racemic, since the carbocation ion is flat.",
+   "match": 0.972
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Mostly. But the bromide hasn't drifted away yet when the water arrives, so it blocks one side a little. That gives a bit of extra inversion, like 60:40 instead of 50:50.",
+   "hash": "6562bbaeb2ecfe3a",
+   "seconds": 11.42,
+   "heard": "Mostly. But the bromide hasn't drifted away yet when the water arrives, so it blocks one side a little. That gives a bit of extra inversion, like 60-40 instead of 50-50.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Does this happen in living things?",
+   "hash": "49c0ab402f3f5730",
+   "seconds": 3.0,
+   "heard": "Does this happen in living things?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "All the time. Plants make geraniol by S N one reactions where diphosphate is the leaving group. And when your body makes adrenaline, it uses an S N two methylation with SAM.",
+   "hash": "79591d2057b3ae18",
+   "seconds": 11.21,
+   "heard": "All the time. Plants make gerennial by SN1 reactions where diphosphate is the leaving group, and when your body makes adrenaline, it uses an SN2 methylation with SAM.",
+   "match": 0.982
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The nucleophile isn't in the slow step.",
+   "hash": "ae403f546fb9156b",
+   "seconds": 2.51,
+   "heard": "The nucleophile isn't in the slow step.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Then fast addition.",
+   "hash": "6dcf7d24bf92ac44",
+   "seconds": 1.57,
+   "heard": "Then fast edition.",
+   "match": 0.903
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ion pairs.",
+   "hash": "e26dbc57abd0b2d7",
+   "seconds": 1.41,
+   "heard": "Ion pairs.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Resonance.",
+   "hash": "8d35729372808a62",
+   "seconds": 1.59,
+   "heard": "Resonance.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Water 100,000 times ethanol.",
+   "hash": "943aedc6955329bc",
+   "seconds": 2.69,
+   "heard": "Water 100,000 times ethanol.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "SAM methylates by S N two.",
+   "hash": "6c68ad6e2f2f1145",
+   "seconds": 2.8,
+   "heard": "SAM methylates by SN2.",
+   "match": 1.0
+  }
+ }
+}

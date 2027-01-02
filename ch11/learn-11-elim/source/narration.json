@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I know if I'll get substitution or elimination?",
+   "hash": "89e9787405533aa8",
+   "seconds": 5.36,
+   "heard": "How do I know if I'll get substitution or elimination?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Look at the substrate and the reagent. A strong base with a secondary or tertiary halide will usually pull off a proton: E two. A good nucleophile that isn't very basic, on a primary carbon, substitutes: S N two.",
+   "hash": "113a6510e957f2ad",
+   "seconds": 14.11,
+   "heard": "Look at the substrate and the reagent. A strong base with a secondary or tertiary halide will usually pull off a proton, E2. A good nucleophile that isn't very basic on a primary carbon substitutes SN2.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And Zaitsev's rule picks which alkene?",
+   "hash": "e13b90019cf1aade",
+   "seconds": 3.66,
+   "heard": "And Zaitsev's rule picks which alkene?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The more substituted one, usually. More alkyl groups on the double bond make it more stable. 2-Bromobutane gives 81% 2-butene.",
+   "hash": "7bd853e11c319536",
+   "seconds": 8.93,
+   "heard": "The more substituted one, usually. More alkyl groups on the double bond make it more stable. 2-bromobutane gives 81% 2-butene.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "But menthyl chloride breaks that rule.",
+   "hash": "1448cc0a99db2476",
+   "seconds": 3.68,
+   "heard": "But menthyl chloride  breaks that rule.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because E two needs the H and the C L anti periplanar, which in a chair means both axial. Menthyl chloride has to flip into a chair with everything axial, and then only one hydrogen lines up. So it's 200 times slower, and you get the less substituted alkene.",
+   "hash": "e2a5a74af352329a",
+   "seconds": 15.91,
+   "heard": "Because E2 needs the H and the Cl anti-periplanar, which in a chair means both axial. Menthyl chloride has to flip into a chair with everything axial, and then only one hydrogen lines up. So it's 200 times slower, and you get the less substituted alkene.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do we know the C H bond breaks in the slow step?",
+   "hash": "a73622741be860ec",
+   "seconds": 4.21,
+   "heard": "How do we know the CH bond breaks in the slow step?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Swap the H for D. The C D compound reacts 7.11 times slower. If the C H bond weren't breaking in the slow step, as in E one, you'd see no difference.",
+   "hash": "38aff6e4294583c7",
+   "seconds": 11.02,
+   "heard": "Swap the H for D. The CD compound reacts 7.11 times slower. If the CH bond weren't breaking in the slow step, as in E1, you'd see no difference.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "81:19 and 70:30.",
+   "hash": "e796cab2605c254e",
+   "seconds": 2.69,
+   "heard": "81-19 and 70-30.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Like S N two.",
+   "hash": "d85c550599d9d10a",
+   "seconds": 1.67,
+   "heard": "Like SN2.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "C H breaks in the slow step.",
+   "hash": "c7c1144e7e7c924c",
+   "seconds": 2.3,
+   "heard": "CH breaks in the slow step.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Trans-diaxial in rings.",
+   "hash": "e8ff35984cc322e4",
+   "seconds": 2.06,
+   "heard": "Trans-diaxial in rings.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Zaitsev product.",
+   "hash": "56813f890e0a8fc3",
+   "seconds": 1.57,
+   "heard": "Zaitsev product.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Common in cells.",
+   "hash": "3bbe74c1f8e27742",
+   "seconds": 1.46,
+   "heard": "Common in cells.",
+   "match": 1.0
+  }
+ }
+}

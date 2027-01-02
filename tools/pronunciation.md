@@ -178,6 +178,7 @@ How the table is used:
 | −log | minus log | |
 | Ka | K A | |
 | DMSO | D M S O | |
+| DMF | D M F | |
 | ψ2* | psi two star | Orbital labels. |
 | ψ2 | psi two | |
 | ψ3 | psi three | |

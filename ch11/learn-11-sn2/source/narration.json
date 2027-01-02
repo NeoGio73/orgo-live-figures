@@ -1,0 +1,153 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How did anyone figure out that substitution flips the carbon? You can't see it.",
+   "hash": "99fb34cb43ae7a09",
+   "seconds": 6.48,
+   "heard": "How did anyone figure out that substitution flips the carbon? You can't see it.",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Walden saw that a cycle of reactions turned one enantiomer of malic acid into the other. So some step had to invert the carbon. Later, chemists used tosylates, where only one step touches the bond to the chirality center. That step had to be the inversion.",
+   "hash": "4d5c12ffbecc4ba3",
+   "seconds": 15.86,
+   "heard": "Walden saw that a cycle of reactions turned one enantiomer of malic acid into the other. So some step had to invert the carbon. Later, chemists used tosylates, where only one step touches the bond to the chirality center. That step had to be the inversion.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And why does it invert?",
+   "hash": "f44441c438080a10",
+   "seconds": 2.43,
+   "heard": "And why does it invert?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The nucleophile comes in on the opposite side from the leaving group. At the transition state, the three other groups are flat, like an open umbrella seen edge-on. As the leaving group goes, they keep going, and the umbrella has turned inside out.",
+   "hash": "c683647ce19b57be",
+   "seconds": 14.42,
+   "heard": "The nucleophile comes in on the opposite side from the leaving group. At the transition state, the three other groups are flat, like an open umbrella seen edge-on. As the leaving group goes, they keep going, and the umbrella has turned inside out.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Then why doesn't tert butyl bromide do it?",
+   "hash": "8c96f81a6898dc32",
+   "seconds": 3.42,
+   "heard": "Then why doesn't tert-butyl bromide do it?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Three methyl groups crowd the backside. The nucleophile can't get close enough, so the transition state is too high. Methyl is wide open, primary is fine, secondary is slow, tertiary is shut.",
+   "hash": "9a2a5e8006a15d2b",
+   "seconds": 12.33,
+   "heard": "Three methyl groups crowd the backside. The nucleophile can't get close enough, so the transition state is too high. Methyl is wide open. Primary is fine. Secondary is slow. Tertiary is shut.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What about the solvent?",
+   "hash": "44e68e322cb054e2",
+   "seconds": 2.12,
+   "heard": "What about the solvent?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Water and alcohols hydrogen-bond to the anion and calm it down. D M S O or D M F wrap the cation instead, so the anion is bare and eager. Same reaction, much faster.",
+   "hash": "cefd19f4e4577af5",
+   "seconds": 11.94,
+   "heard": "Water and alcohols hydrogen bond to the anion and calm it down. DMSO or DMF wrap the cation instead, so the anion is bare and eager. Same reaction, much faster.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A nucleophile replaces a leaving group.",
+   "hash": "c003278687ea861c",
+   "seconds": 3.03,
+   "heard": "A nucleophile replaces a leaving group.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Toe-sil-ate cycles showed which one.",
+   "hash": "f3979087e9c10d8f",
+   "override": {
+    "page_text": "Tosylate cycles showed which one.",
+    "say": "Toe-sil-ate cycles showed which one."
+   },
+   "seconds": 2.51,
+   "heard": "Tosylate cycles showed which one.",
+   "match": 0.947
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Rate equals k times R X times nucleophile.",
+   "hash": "bebcb1777e90bba4",
+   "seconds": 3.45,
+   "heard": "Rate equals K times RX times nucleophile.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The umbrella flips.",
+   "hash": "f55ce12f93700d7a",
+   "seconds": 1.7,
+   "heard": "The umbrella flips.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Tertiary: no S N two.",
+   "hash": "6ea541c3c566b767",
+   "seconds": 2.64,
+   "heard": "Tertiary, no SN2.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "D M S O, D M F, acetonitrile.",
+   "hash": "4afd79611fc7a219",
+   "seconds": 3.74,
+   "heard": "DMSO, DMF, acetonitrile.",
+   "match": 1.0
+  }
+ }
+}
