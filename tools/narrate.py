@@ -109,6 +109,7 @@ def plain(text):
     text = re.sub(r"(?<![\w.])\+(?=\d)", "plus ", text)                  # +66.5 -> plus 66.5
     text = re.sub(r"(?<=\d)°", " degrees", text)                          # 180° -> 180 degrees
     text = re.sub(r"(?<=\d)′", " prime", text)                            # 5′ -> 5 prime
+    text = re.sub(r"(?<=\d)×", " times", text)                            # 100,000× -> 100,000 times
     text = re.sub(r"\s?Å", " angstroms", text)                            # 20 Å -> 20 angstroms
     text = re.sub(r"(?<=\w)≡(?=\w)", " triple bond ", text)              # C≡C -> C triple bond C
     text = re.sub(r"(?<=\w)⟷(?=\w)", " ", text)                          # H⟷H eclipsing -> H H

@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does sis-2-butene give off more heat than trans when hydrogenated? They make the same butane.",
+   "hash": "a33ce9efcf36c190",
+   "seconds": 9.01,
+   "heard": "Why does cis-2-butene give off more heat than trans when hydrogenated? They make the same butane.",
+   "match": 0.988
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly because they make the same product. The sis isomer starts higher in energy, so it has farther to fall. The difference in the heats is the difference in stability.",
+   "hash": "a89003d03e8d410d",
+   "seconds": 9.95,
+   "heard": "Exactly because they make the same product. The cis isomer starts higher in energy, so it has farther to fall. The difference in the heats is the difference in stability.",
+   "match": 0.993
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "The book says the two measurements disagree a bit, 4 versus 2.8 kilojoules per mole.",
+   "hash": "e8469935fde042c3",
+   "seconds": 8.75,
+   "heard": "The book says the two measurements disagree a bit. Four versus 2.8 kilojoules per mole.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right: one is an enthalpy, the other a free energy, and calorimetry is hard. The live figure recomputes every alkene in Table 7.2, so you can see how closely theory follows the stability order.",
+   "hash": "3641437101bc4c67",
+   "seconds": 12.17,
+   "heard": "Right. One is an enthalpy, the other a free energy, and calorimetry is hard. The left figure recomputes every alkene in table 7.2, so you can see how closely theory follows the stability order.",
+   "match": 0.988
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So Markovnikov's rule is really about carbo-cat-ions?",
+   "hash": "4fcde5ca3340d118",
+   "seconds": 5.41,
+   "heard": "So, Markovnikov's rule is really about carbocations?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Yes. The proton goes where it leaves the more stable cation behind. The next page shows how much more stable a tertiary cation is, computed.",
+   "hash": "ab471a86819d0036",
+   "seconds": 9.01,
+   "heard": "Yes, the proton goes where it leaves the more stable cation behind. The next page shows how much more stable a tertiary cation is computed.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "2.8 kilojoules per mole at room temperature.",
+   "hash": "e1097e415425451e",
+   "seconds": 3.16,
+   "heard": "2.8 kilojoules per mole at room temperature.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Table 7.2.",
+   "hash": "e90b259b3fc63abd",
+   "seconds": 1.65,
+   "heard": "Table 7.2.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Hyperconjugation and S P three–S P two bonds.",
+   "hash": "d0eedd1e9f571c04",
+   "seconds": 4.26,
+   "heard": "Hyperconjugation and sp3, sp2 bonds.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Carbo-cat-ion intermediate.",
+   "hash": "2a01397778728519",
+   "seconds": 2.35,
+   "heard": "Carbo cation intermediate.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "1869.",
+   "hash": "c174602e70328410",
+   "seconds": 1.7,
+   "heard": "1869.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Tertiary over primary.",
+   "hash": "a9e69dad4a8ae45f",
+   "seconds": 1.91,
+   "heard": "Tertiary over primary.",
+   "match": 1.0
+  }
+ }
+}

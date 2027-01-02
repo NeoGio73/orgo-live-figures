@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why can't a double bond just rotate like a single bond?",
+   "hash": "f5a53fd28233c2da",
+   "seconds": 4.73,
+   "heard": "Why can't a double bond just rotate like a single bond?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the pi bond only exists while the two p orbitals are parallel. Twist one end by 90 degrees and they don't overlap at all: the pi bond is gone. So the barrier is roughly the strength of the pi bond.",
+   "hash": "6a2d633371003a79",
+   "seconds": 12.12,
+   "heard": "Because the pi bond only exists while the two p orbitals are parallel. Twist one end by 90 degrees, and they don't overlap at all. The pi bond is gone. So the barrier is roughly the strength of the pi bond.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "The book says about 350 kilojoules per mole. Is that measured?",
+   "hash": "e4bcf8d0cc549424",
+   "seconds": 7.44,
+   "heard": "The book says about 350 kilojoules per mole. Is that measured?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It's an estimate. The live figure computes the twist directly. It uses a method that can describe the twisted molecule properly, because at 90 degrees the two pi electrons sit in separate orbitals, which ordinary methods get badly wrong.",
+   "hash": "0d4a372c0c2948bf",
+   "seconds": 14.21,
+   "heard": "It's an estimate. The live figure computes the twist directly. It uses a method that can describe the twisted molecule properly, because at 90 degrees, the two pi electrons sit in separate orbitals, which ordinary methods get badly wrong.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And when do I use E and Z instead of sis and trans?",
+   "hash": "414c0ec7314820f6",
+   "seconds": 7.37,
+   "heard": "And when do I use E and Z  instead of cis and trans?",
+   "match": 0.974
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "E and Z always work; sis and trans only work cleanly for disubstituted alkenes. Rank the two groups on each carbon, and look at whether the winners are on the same side.",
+   "hash": "ecf64456de2aa0c2",
+   "seconds": 10.55,
+   "heard": "E and Z always work. Cis and trans only work cleanly for disubstituted alkenes. Rank the two groups on each carbon and look at whether the winners are on the same side.",
+   "match": 0.993
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ethylene ripens fruit; lycopene colors tomatoes.",
+   "hash": "17e4c404ebbea0d4",
+   "seconds": 3.68,
+   "heard": "Ethylene ripens fruit. Lycopene colors tomatoes.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Endothermic, but delta S is large.",
+   "hash": "827f4d1a01bb9f06",
+   "seconds": 3.03,
+   "heard": "Endothermic, but delta S is large.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Add X, ignore O, subtract N.",
+   "hash": "1bcd7e17529f04e1",
+   "seconds": 2.95,
+   "heard": "Add X, ignore O, subtract N.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Vinyl, allyl, methylene.",
+   "hash": "a8f710dade21a30f",
+   "seconds": 2.82,
+   "heard": "Vinyl, allyl, methylene.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Both carbons need two different groups.",
+   "hash": "eb49c37fe7fa0a9f",
+   "seconds": 2.59,
+   "heard": "Both carbons need two different groups.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Rank with the sequence rules.",
+   "hash": "f3268612886d25c6",
+   "seconds": 2.14,
+   "heard": "Rank with the sequence rules.",
+   "match": 1.0
+  }
+ }
+}

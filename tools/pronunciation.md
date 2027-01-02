@@ -51,6 +51,10 @@ How the table is used:
 | NH3 | N H three | |
 | NH2 | N H two | |
 | H2/Pt | H two and platinum | |
+| Pd/C | palladium on carbon | |
+| PtO2 | platinum oxide | |
+| 50% s. | 50 percent S. | A slide ending "50% s." (s character). |
+| k[RX][Nu] | k times R X times nucleophile | The SN2 rate law. |
 | SnCl2 | S N C L two | |
 | Br2 | B R two | |
 | sp2 | S P two | Written without a space. |

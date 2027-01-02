@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do we know a tertiary cation is more stable? We can't put one in a bottle.",
+   "hash": "7b8f5d26d4ab8224",
+   "seconds": 6.53,
+   "heard": "How do we know a tertiary cation is more stable? We can't put one in a bottle.",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "One way is to measure how much energy it takes to pull a chloride off the alkyl chloride in the gas phase. The figure computes those four dissociations, from methyl to tert butyl, so you can see the steps between them.",
+   "hash": "64027f1430278077",
+   "seconds": 12.02,
+   "heard": "One way is to measure how much energy it takes to pull a chloride off the alkyl chloride in the gas phase. The figure computes those four dissociations from methyl to tert-butyl, so you can see the steps between them.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why are the gas-phase numbers so big?",
+   "hash": "f77298dab8db6609",
+   "seconds": 3.53,
+   "heard": "Why are the gas phase numbers so big?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because nothing helps separate the charges. In water the ions are surrounded by solvent and the cost drops a lot, but the order stays the same.",
+   "hash": "c011580e9f00c7f2",
+   "seconds": 8.25,
+   "heard": "Because nothing helps separate the charges. In water, the ions are surrounded by solvent, and the cost drops a lot, but the order stays the same.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the Hammond postulate just says the transition state looks like whatever it's closest to in energy?",
+   "hash": "ac2678c2a8292cb9",
+   "seconds": 8.02,
+   "heard": "And the Hammond postulate just says the transition state  looks like whatever it's closest to in energy.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "That's it. Protonating an alkene is uphill, so the transition state looks like the cation, and anything that helps the cation helps the transition state. That's why the tertiary cation forms faster.",
+   "hash": "ac78b4321f637eca",
+   "seconds": 12.07,
+   "heard": "That's it. Protonating an alkene is uphill, so the transition state looks like the cation, and anything that helps the cation helps the transition state. That's why the tertiary cation forms faster.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Six valence electrons.",
+   "hash": "d30daae45c93eab9",
+   "seconds": 1.91,
+   "heard": "Six valence electrons.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "From R–C L dissociation energies.",
+   "hash": "c342630e07386af8",
+   "seconds": 2.69,
+   "heard": "From RCL dissociation energies.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Parallel C H bonds feed the empty p.",
+   "hash": "d8f93c98c92d0155",
+   "seconds": 3.24,
+   "heard": "Parallel CH bonds feed the empty P.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Endergonic: like the product.",
+   "hash": "71ed40ed2ead6756",
+   "seconds": 2.69,
+   "heard": "Endergonic, like the product.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "2 degrees becomes 3 degrees.",
+   "hash": "38aacfc5f2d4ea9b",
+   "seconds": 2.53,
+   "heard": "Two degrees becomes three degrees.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Rapamycin from Easter Island soil.",
+   "hash": "9320b08c39618c92",
+   "seconds": 2.74,
+   "heard": "Rapamycin from Easter Island soil.",
+   "match": 1.0
+  }
+ }
+}
