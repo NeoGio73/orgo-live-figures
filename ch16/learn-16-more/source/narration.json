@@ -121,9 +121,9 @@
   "s02": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Only ortho and para groups can stabilize the anion.",
-   "hash": "d60d6899420afefe",
-   "seconds": 3.5,
+   "text": "Only ortho and para groups can stabilize the an-ion.",
+   "hash": "a884d324be9a6149",
+   "seconds": 3.58,
    "heard": "Only ortho and para groups can stabilize the anion.",
    "match": 1.0
   },

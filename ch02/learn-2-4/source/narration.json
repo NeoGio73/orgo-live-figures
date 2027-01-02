@@ -49,11 +49,11 @@
   "d04": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Put negative charge on the more electronegative atom when you can. In the acetone anion, the form with the charge on oxygen counts for more, and the computed charges show oxygen carrying more of it.",
-   "hash": "0dd79bfb6ba67178",
-   "seconds": 11.02,
-   "heard": "Put negative charge on the more electronegative atom when you can. In the acetone anion, the form with the charge on oxygen counts for more, and the computer charges show oxygen carrying more of it.",
-   "match": 0.994
+   "text": "Put negative charge on the more electronegative atom when you can. In the acetone an-ion, the form with the charge on oxygen counts for more, and the computed charges show oxygen carrying more of it.",
+   "hash": "1d43a991b6309508",
+   "seconds": 11.73,
+   "heard": "Put negative charge on the more electronegative atom when you can. In the acetone anion, the form with the charge on oxygen counts for more, and the computed charges show oxygen carrying more of it.",
+   "match": 1.0
   },
   "d05": {
    "who": "S",
@@ -121,11 +121,11 @@
   "s06": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Pentane-dye-own anion: 3.",
-   "hash": "5c9d927525bd0132",
-   "seconds": 2.46,
-   "heard": "Pentane dione anion 3.",
-   "match": 0.844
+   "text": "Pentane-dye-own an-ion: 3.",
+   "hash": "2cca947bde046263",
+   "seconds": 3.21,
+   "heard": "Pentene dione enion, three point.",
+   "match": 0.68
   }
  }
 }

@@ -58,10 +58,10 @@
   "d05": {
    "who": "S",
    "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
-   "text": "And the anion maps?",
-   "hash": "26700876b5670e59",
-   "seconds": 2.22,
-   "heard": "And the anion maps?",
+   "text": "And the an-ion maps?",
+   "hash": "c713c6187268122a",
+   "seconds": 4.21,
+   "heard": "And the anion maps.",
    "match": 1.0
   },
   "d06": {
@@ -85,11 +85,11 @@
   "s02": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Set at the vy-nil-ic anion.",
-   "hash": "a068e546e698e212",
-   "seconds": 2.27,
-   "heard": "Set it to vinylic anion.",
-   "match": 0.769
+   "text": "Set at the vy-nil-ic an-ion.",
+   "hash": "56aeb0bc50443fa7",
+   "seconds": 2.14,
+   "heard": "Set it to vinyllic anion.",
+   "match": 0.75
   },
   "s03": {
    "who": "T",

@@ -85,10 +85,10 @@
   "d08": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "Big rings of oxygens that hold a cation, like 18-crown-6 with K plus. The salt then dissolves in nonpolar solvents, and the anion, with no cation around it, reacts much faster.",
-   "hash": "6f75f5ef9d16c39b",
-   "seconds": 11.89,
-   "heard": "Big rings of oxygens that hold a cation, like 18-crown-6 with K+. The salt then dissolves in non-polar solvents, and the anion, with no cation around it, reacts much faster.",
+   "text": "Big rings of oxygens that hold a cation, like 18-crown-6 with K plus. The salt then dissolves in nonpolar solvents, and the an-ion, with no cation around it, reacts much faster.",
+   "hash": "136a53fabec84f86",
+   "seconds": 12.56,
+   "heard": "Big rings of oxygens that hold a cation, like 18 crown 6 with K+. The salt then dissolves in non-polar solvents, and the anion, with no cation around it, reacts much faster.",
    "match": 0.986
   },
   "s01": {

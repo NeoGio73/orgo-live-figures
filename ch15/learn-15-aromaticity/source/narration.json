@@ -175,9 +175,9 @@
   "s06": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "The cyclopentadienyl anion and the cycloheptatrienyl cation each have six pi electrons.",
-   "hash": "db48a3d9d2a7884e",
-   "seconds": 6.19,
+   "text": "The cyclopentadienyl an-ion and the cycloheptatrienyl cation each have six pi electrons.",
+   "hash": "ca7e95cf14c979c4",
+   "seconds": 6.06,
    "heard": "The cyclopentadienyl anion and the cycloheptatrienyl cation each have six pi electrons.",
    "match": 1.0
   },

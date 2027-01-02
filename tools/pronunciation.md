@@ -23,6 +23,7 @@ How the table is used:
 
 | On the page | Read aloud as | Note |
 |---|---|---|
+| anion | an-ion | AN-eye-on, matching carbocation; chosen by ear over "an-eye-on" and "AN-eye-un" (January 2027). Also covers anions. |
 | carbocation | carbo-cat-ion | CAR-bo-CAT-eye-on. Chosen by ear over "carbo-cation" and "car-bo-cat-eye-on" (December 2026). |
 | butanal | butan-al | Otherwise it can sound like butanol. |
 | butanol | bute-a-nol | BYOOT-uh-nol. Chosen by ear (December 2026); "butte-a-nol" was close, and "byoo-tuh-nol", "byoo-tuh-nawl" and "beauty-nol" were wrong. Also fixes 2-butanol. |
