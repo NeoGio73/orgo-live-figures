@@ -28,7 +28,8 @@ def cut(s, start, end, new):
 
 s = base
 s = s.replace("<title>Chapter 12: Infrared Spectroscopy — Study It Your Way</title>", f"<title>{cfg['title']} — Study It Your Way</title>")
-s = s.replace("Organic Chemistry, Sections 12.5–12.8 ·", f"Organic Chemistry, Sections {cfg['sections']} ·")
+word = "Sections" if "–" in cfg["sections"] else "Section"      # a page on one section says "Section 10.4"
+s = s.replace("Organic Chemistry, Sections 12.5–12.8 ·", f"Organic Chemistry, {word} {cfg['sections']} ·")
 s = s.replace('aria-label="Mind map of infrared spectroscopy"', f'aria-label="Mind map of {cfg["mapLabel"]}"')
 s = s.replace('"ly-12-ir"', f'"{cfg["store"]}"')
 s = s.replace('<script id="spectra" type="application/json">/*DATA:ir_spectra.json*/</script>\n', "")
