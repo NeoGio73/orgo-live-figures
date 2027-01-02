@@ -60,9 +60,9 @@ Maintained by John Picione, Daytona State College.
 These pages contain text adapted from the book, so they carry the book's
 license (see "License" below).
 
-Each page's slides and professor–student conversation can be read aloud. Pages
-with recorded narration (Chapters 1–31 so far) play the recordings; the
-others use the browser's built-in voice. The recordings are not covered by the
+Each page's slides and professor–student conversation can be read aloud. Every
+page plays recorded narration except the original Section 10.4 page, which
+uses the browser's built-in voice. The recordings are not covered by the
 Creative Commons license (see "License"). They were made with Fish Audio
 (model s2.1-pro). The professor and the slides use the Wise Professor voice,
 and the student uses Luminous Expressive Female by Cheryl Gardner Coppe.
