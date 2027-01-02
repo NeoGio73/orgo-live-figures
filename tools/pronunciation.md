@@ -18,6 +18,7 @@ How the table is used:
 - When two rows could apply to the same words, the longer one wins.
 - Bond names such as C–H are written with an en dash, as on the pages.
 - A spelling that starts a sentence is given a capital letter.
+- To put a "|" in a cell, write it as "\|".
 - The Note column is for people; the script ignores it.
 
 | On the page | Read aloud as | Note |
@@ -98,6 +99,15 @@ How the table is used:
 | Ala | al-uh | Three-letter amino-acid codes, as chemists say them: AL-uh. |
 | Ser | sir | |
 | Leu | loo | |
+| Thr | threo | |
+| Gly | gly | |
+| Pro | pro | |
+| ↔ | pairs with | As in a codon and its anticodon, UUC ↔ GAA. |
+| UUC | U U C | Codons are read letter by letter. |
+| GAA | G A A | |
+| AAG | A A G | |
+| AluI | Alu one | The restriction enzyme. |
+| AG\|CT | A G, cut, C T | The bar marks where the enzyme cuts. |
 | Ca2 | C A two | As in Ca²⁺. |
 | Na plus/K plus | N A plus and K plus | Written Na⁺/K⁺. |
 | C20 | C twenty | |
@@ -145,6 +155,7 @@ How the table is used:
 | -ol | oll | The alcohol suffix; otherwise it can sound like "-al", the aldehyde suffix. |
 | basicity | bay-sis-ity | bay-SIS-ih-tee; plural basicities ("bay-sis-ities"). |
 | basicities | bay-sis-ities | |
+| ligase | lie-gase | LIE-gace, the enzyme. |
 | glycal | gly-kal | GLY-kal, so it is not heard as glycol. |
 | solvation | sol-vay-shun | Otherwise heard as "salvation" or "salivation". |
 | silyl | sigh-lil | SIGH-lil, as in silyl ether. Chosen by ear over "sill-ill", "sil-il", "silil" and "sill-ul" (January 2027). |

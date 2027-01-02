@@ -63,8 +63,8 @@ def load_guide(path=GUIDE):
     Each row also covers the word with a capital first letter and with a
     plural s, as the guide describes.
     """
-    rows = [[c.strip().strip("`") for c in ln.strip().strip("|").split("|")]
-            for ln in path.read_text().splitlines() if ln.lstrip().startswith("|")]
+    rows = [[c.strip().strip("`").replace("\\|", "|") for c in re.split(r"(?<!\\)\|", ln.strip()[1:-1])]
+            for ln in path.read_text().splitlines() if ln.lstrip().startswith("|")]   # "\|" is a pipe in a cell
     sep = next(i for i, r in enumerate(rows) if all(set(c) <= set("-: ") for c in r))
     table = {}
     for r in rows[sep + 1:]:
@@ -92,7 +92,7 @@ def plain(text):
     charges (K⁺, Mg²⁺) read as plus and minus; −78 °C is "minus 78 degrees
     Celsius"; locants such as 1,3 are read "one-three"; a range 3300–3500 is
     "3300 to 3500", and cm⁻¹ is "inverse centimeters"; 1→4 is "one-four",
-    another arrow "to", +66.5 "plus 66.5" and 180° "180 degrees"."""
+    another arrow "to", +66.5 "plus 66.5", 180° "180 degrees", 5′ "5 prime" and 20 Å "20 angstroms"."""
     text = html.unescape(re.sub(r"<[^>]+>", "", text))
     text = text.replace("cm⁻¹", "inverse centimeters")
     text = re.sub(r"(?<=\d)–(?=\d)", " to ", text)                  # 3300–3500 -> 3300 to 3500
@@ -106,6 +106,8 @@ def plain(text):
     text = text.replace(" → ", " to ").replace("→", " to ")
     text = re.sub(r"(?<![\w.])\+(?=\d)", "plus ", text)                  # +66.5 -> plus 66.5
     text = re.sub(r"(?<=\d)°", " degrees", text)                          # 180° -> 180 degrees
+    text = re.sub(r"(?<=\d)′", " prime", text)                            # 5′ -> 5 prime
+    text = re.sub(r"\s?Å", " angstroms", text)                            # 20 Å -> 20 angstroms
     return text.replace("⁺", " plus").replace("⁻", " minus").strip()
 
 

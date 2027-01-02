@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What's the difference between a nucleoside and a nucleotide?",
+   "hash": "45866e6eefd61118",
+   "seconds": 5.15,
+   "heard": "What's the difference between a nucleoside and a nucleotide?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "One phosphate. A nucleoside is a sugar and a base; add a phosphate on the sugar and it's a nucleotide, the monomer of DNA and RNA.",
+   "hash": "c5c78c05c524590f",
+   "seconds": 9.77,
+   "heard": "One phosphate. A nucleoside is a sugar and a base. Add a phosphate on the sugar, and it's a nucleotide, the monomer of DNA and RNA.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And DNA versus RNA?",
+   "hash": "603f3f4fb0f399d3",
+   "seconds": 4.31,
+   "heard": "And DNA versus RNA?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two differences in the pieces: DNA's sugar has no oxygen at C2 prime, and DNA uses thymine where RNA uses uracil. Thymine is just uracil with a methyl group.",
+   "hash": "ce5704022ac43072",
+   "seconds": 11.0,
+   "heard": "Two differences in the pieces. DNA's sugar has no oxygen at C2 prime, and DNA uses thymine where RNA uses uracil. Thymine is just uracil with a methyl group.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do we always write sequences from the 5 prime end?",
+   "hash": "1d00308d1592d71a",
+   "seconds": 4.86,
+   "heard": "Why do we always write sequences from the five prime end?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It's the convention, and it matches the direction cells make the chains, 5 prime to 3 prime. Every chain has a phosphate end and a 3 prime-O H end, so the direction matters.",
+   "hash": "bdd4d05577e78a92",
+   "seconds": 10.89,
+   "heard": "It's a convention, and it matches the direction cells make the chains, five prime to three prime. Every chain has a phosphate end and a three prime OH end, so the direction matters.",
+   "match": 0.972
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does G only pair with C?",
+   "hash": "64393591cb917139",
+   "seconds": 4.18,
+   "heard": "Why does G only pair with C?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Their edges match. G presents a C double bond O and two N H groups that line up with C's N H, N and C double bond O: three hydrogen bonds. A and T line up two. The live figure computes both pairs and their charge maps.",
+   "hash": "53cdb39134a852d3",
+   "seconds": 15.44,
+   "heard": "Their edges match. G presents a C double bond O and two NH groups that line up with C's NH, N and C double bond O. Three hydrogen bonds. A and T line up too. The live figure computes both pairs and their charge maps.",
+   "match": 0.994
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "So that's why A equals T in every species?",
+   "hash": "d693985e9d47c791",
+   "seconds": 4.91,
+   "heard": "So that's why A equals T in every species?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly. Every A on one strand has a T across from it on the other, so the counts must match, even when the overall makeup differs a lot between species.",
+   "hash": "5a47eb4f2978712f",
+   "seconds": 9.64,
+   "heard": "Exactly. Every A on one strand has a T across from it on the other, so the counts must match, even when the overall makeup differs a lot between species.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Like proteins from amino acids.",
+   "hash": "f989cee42ed55ca3",
+   "seconds": 2.27,
+   "heard": "Like proteins from amino acids.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Joined at the anomeric carbon.",
+   "hash": "a433c0a815300f12",
+   "seconds": 2.01,
+   "heard": "Joined at the anameric carbon.",
+   "match": 0.96
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Primes number the sugar.",
+   "hash": "66f5166272d7bea7",
+   "seconds": 1.75,
+   "heard": "Prime's number the sugar.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Uracil replaces thymine.",
+   "hash": "d10dc7eba649d324",
+   "seconds": 2.25,
+   "heard": "Uracil replaces thymine.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Written 5 prime to 3 prime.",
+   "hash": "d53404fedcc64bc8",
+   "seconds": 2.35,
+   "heard": "Written five prime to three prime.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 28.3.",
+   "hash": "6d3d4fd360e9d6a9",
+   "seconds": 1.96,
+   "heard": "Figure 28.3.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "20 angstroms wide, 34 angstroms per turn.",
+   "hash": "230087cb9c447487",
+   "seconds": 3.34,
+   "heard": "20 angstroms wide, 34 angstroms per turn.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Replication, transcription, translation.",
+   "hash": "f4e1e23c430d9d90",
+   "seconds": 2.85,
+   "heard": "Replication, transcription, translation.",
+   "match": 1.0
+  }
+ }
+}

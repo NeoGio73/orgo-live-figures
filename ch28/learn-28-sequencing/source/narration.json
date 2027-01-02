@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How can a chain-stopping nucleotide tell you the sequence?",
+   "hash": "4887913e59885223",
+   "seconds": 4.78,
+   "heard": "How can a chain-stopping nucleotide tell you the sequence?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because it stops chains at random places, you get fragments of every length, each ending in a dyed letter. Line them up by length and read the colors in order: that's the sequence.",
+   "hash": "8fdc113619ab22ff",
+   "seconds": 10.42,
+   "heard": "Because it stops chains at random places, you get fragments of every length, each ending in a died letter. Line them up by length and read the colors in order. That's the sequence.",
+   "match": 0.993
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does the DMT group come off so easily?",
+   "hash": "0e6a8b1bf789c9e4",
+   "seconds": 3.94,
+   "heard": "Why does the DMT group come off so easily?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "It leaves as a cation, by an S N one reaction, and the dimethoxytrityl cation is extremely stable: tertiary, benzylic three times over, with two methoxy groups donating electrons. The live figure computes how much those methoxy groups help.",
+   "hash": "bd80a6fd922d8038",
+   "seconds": 15.65,
+   "heard": "It leaves as a cation by an SN1 reaction, and the dimethoxy trityl cation is extremely stable. Tertiary benzylic three times over, with two methoxy groups donating electrons. The live figure computes how much those methoxy groups help.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do they protect the bases but not thymine?",
+   "hash": "efc3a677af188b13",
+   "seconds": 4.34,
+   "heard": "Why do they protect the bases, but not Thymon?",
+   "match": 0.959
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Adenine, guanine and cytosine have free N H two groups that would react with the phosphoramidite. Thymine has none.",
+   "hash": "5cbc50c3dfb36a63",
+   "seconds": 7.11,
+   "heard": "Adenine, guanine, and cytosine have free NH2 groups that would react with the phosphorimidate. Thymine has none.",
+   "match": 0.979
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How does PCR make a billion copies so fast?",
+   "hash": "faa21345d84d488c",
+   "seconds": 4.34,
+   "heard": "How does PCR make a billion copies so fast?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Each cycle doubles the DNA. Thirty doublings is two to the thirtieth, about a billion, in about an hour. In practice it's less, because each cycle isn't perfect.",
+   "hash": "ae68c194c329a51d",
+   "seconds": 10.84,
+   "heard": "Each cycle doubles the DNA. 30 doublings is 2 to the 30th, about a billion in about an hour. In practice, it's less, because each cycle isn't perfect.",
+   "match": 0.988
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And why does it need a special polymerase?",
+   "hash": "a38b175aee252041",
+   "seconds": 3.27,
+   "heard": "And why does it need a special polymerase?",
+   "match": 1.0
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Every cycle heats the DNA to 95  degrees Celsius to separate the strands. Most enzymes would be destroyed; Taq polymerase, from a hot-spring bacterium, survives.",
+   "hash": "eca997ff46844a00",
+   "seconds": 11.0,
+   "heard": "Every cycle heats the DNA to 95 degrees Celsius to separate the strands. Most enzymes would be destroyed. TAC polymerase from a hot spring bacterium survives.",
+   "match": 0.993
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Alu one: A G, cut, C T.",
+   "hash": "4d21cf82fa1313b3",
+   "seconds": 3.92,
+   "heard": "Alu 1, AG cut CT.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No 3 prime-O H, chain stops.",
+   "hash": "f466357fd555cec1",
+   "seconds": 2.72,
+   "heard": "No 3-prime OH, chain stops.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 28.9.",
+   "hash": "53998b70c0391a86",
+   "seconds": 1.93,
+   "heard": "Figure 28.9.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Like Merrifield.",
+   "hash": "051b8186338be0fa",
+   "seconds": 1.44,
+   "heard": "Like Merrifield.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Over 99% per coupling.",
+   "hash": "3720c9b9df0730e8",
+   "seconds": 2.46,
+   "heard": "Over 99% per coupling.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Up to 200 nucleotides.",
+   "hash": "44cd6a39ef6001d6",
+   "seconds": 2.04,
+   "heard": "Up to 200 nucleotides.",
+   "match": 1.0
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Taq polymerase.",
+   "hash": "00c45db00592fe69",
+   "seconds": 1.72,
+   "heard": "Tack polymerase.",
+   "match": 0.889
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "About 82 billion to 1.",
+   "hash": "d227714b20cc872e",
+   "seconds": 2.4,
+   "heard": "About 82 billion to one.",
+   "match": 1.0
+  }
+ }
+}

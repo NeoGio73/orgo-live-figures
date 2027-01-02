@@ -1,0 +1,185 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is replication called semiconservative?",
+   "hash": "da4da56cc1bd81cc",
+   "seconds": 5.07,
+   "heard": "Why is replication called semi-conservative?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Each new double helix keeps one of the old strands and pairs it with a new one. Half the original is conserved in each copy.",
+   "hash": "5a0b1ed3fdb03d17",
+   "seconds": 7.42,
+   "heard": "Each new double helix keeps one of the old strands and pairs it with a new one. Half the original is conserved in each copy.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "What's the actual reaction when a nucleotide is added?",
+   "hash": "7f4bbcc8264ec22a",
+   "seconds": 4.96,
+   "heard": "What's the actual reaction when a nucleotide is added?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The 3 prime-O H at the end of the growing chain attacks the first phosphorus of a nucleoside triphosphate, and diphosphate leaves. It's a nucleophilic substitution at phosphorus, and it's why chains only grow 5 prime to 3 prime.",
+   "hash": "e135ced50e570762",
+   "seconds": 13.4,
+   "heard": "The 3-prime OH at the end of the growing chain attacks the first phosphorus of a nucleoside triphosphate, and diphosphate leaves. It's a nucleophilic substitution at phosphorus, and it's why chains only grow 5-prime to 3-prime.",
+   "match": 0.99
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "If transcription copies the antisense strand, why does the mRNA match the sense strand?",
+   "hash": "dc5f97b8f9545e21",
+   "seconds": 8.12,
+   "heard": "If transcription copies the antisense strand, why does the mRNA match the sense strand?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the complement of a complement is the original. The only change is U wherever the sense strand has T.",
+   "hash": "8c12da4e7c952729",
+   "seconds": 6.5,
+   "heard": "Because the complement of a complement is the original. The only change is U wherever the sense strand has T.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I translate a DNA sequence?",
+   "hash": "55ec2ec0ac86f747",
+   "seconds": 3.45,
+   "heard": "How do I translate a DNA sequence?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Write the mRNA, five prime to three prime, then cut it into threes from the start and look each one up in the codon table. Worked Example 28.2 gives loo-threo-sir-gly-sir-pro.",
+   "hash": "c70796ae6413a598",
+   "seconds": 11.89,
+   "heard": "Write the mRNA 5' to 3', then cut it into threes from the start and look each one up in the codon table. Worked example 28.2 gives leu-threo, ser-gly-ser-pro.",
+   "match": 0.939
+  },
+  "d09": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does the anticodon look backward?",
+   "hash": "464cf0f8a7503690",
+   "seconds": 3.5,
+   "heard": "Why does the Entacodon look backward?",
+   "match": 0.935
+  },
+  "d10": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The two strands pair antiparallel, but we always write sequences five prime to three prime. So the anticodon for U U C is written G A A, not A A G.",
+   "hash": "15821ac435bfd6cb",
+   "seconds": 10.87,
+   "heard": "The two strands pair antiparallel, but we always write sequences five prime to three prime, so the antagonist for UUC is written GAA, not AAG.",
+   "match": 0.96
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Semiconservative.",
+   "hash": "d20ea016a4bef10f",
+   "seconds": 1.65,
+   "heard": "Semiconservative.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Growth 5 prime to 3 prime.",
+   "hash": "040cbf5be950918d",
+   "seconds": 2.51,
+   "heard": "grows five prime to three prime.",
+   "match": 0.943
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Joined by lie-gase.",
+   "hash": "4233a0118f4b3534",
+   "seconds": 1.59,
+   "heard": "Joined by Lygys.",
+   "match": 0.786
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "All single-stranded.",
+   "hash": "d1d9e7e6537756b0",
+   "seconds": 1.78,
+   "heard": "All single-stranded.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Promoter, bubble, 5 prime to 3 prime.",
+   "hash": "0f8976445196a23a",
+   "seconds": 3.58,
+   "heard": "Promoter, bubble, 5 prime to 3 prime.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Spliceosomes.",
+   "hash": "ed766bd657b67df9",
+   "seconds": 1.46,
+   "heard": "Splicosomes.",
+   "match": 0.957
+  },
+  "s07": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Table 28.1.",
+   "hash": "b2afca3c1fb73fa6",
+   "seconds": 1.72,
+   "heard": "Table 28.1.",
+   "match": 1.0
+  },
+  "s08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "U U C pairs with G A A.",
+   "hash": "892a6370d553171c",
+   "seconds": 2.72,
+   "heard": "UUC pairs with GAA.",
+   "match": 1.0
+  }
+ }
+}
