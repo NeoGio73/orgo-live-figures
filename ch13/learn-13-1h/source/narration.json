@@ -157,11 +157,11 @@
   "s02": {
    "who": "T",
    "voice": "Wise Professor",
-   "text": "A few landmarks: alkyl hydrogens near one, hydrogens on carbons bonded to oxygen from three point three to four point five, vinylic four point five to six point five, aromatic six point five to eight, and aldehydes near ten.",
-   "hash": "3ea73080bceb6285",
-   "seconds": 14.42,
-   "heard": "A few landmarks. Alkyl hydrogens near one, hydrogens on carbons bonded to oxygen from 3.3 to 4.5, vinylic 4.5 to 6.5, aromatic 6.5 to 8, and aldehydes near 10.",
-   "match": 1.0
+   "text": "A few landmarks: alkyl hydrogens near one, hydrogens on carbons bonded to oxygen from three point three to four point five, vy-nil-ic four point five to six point five, aromatic six point five to eight, and aldehydes near ten.",
+   "hash": "3d85a51846b347f3",
+   "seconds": 14.71,
+   "heard": "A few landmarks. Alkyl hydrogens near 1, hydrogens on carbons bonded to oxygen from 3.3 to 4.5, vinyl 4.5 to 6.5, aromatic 6.5 to 8, and aldehydes near 10.",
+   "match": 0.983
   },
   "s03": {
    "who": "T",

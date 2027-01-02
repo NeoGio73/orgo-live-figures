@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is the first hydrogenation step more exothermic than the second?",
+   "hash": "1ac6f86b5d6bc004",
+   "seconds": 7.44,
+   "heard": "Why is the first hydrogenation step more exothermic than the second?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The figure computes both steps for three alkynes. Turning the triple bond into a double bond releases more heat than turning the double bond into a single bond, partly because the first pi bond broken, one of the alkyne's two, is weaker than the pi bond left in the alkene.",
+   "hash": "1bd81868b193560f",
+   "seconds": 15.46,
+   "heard": "The figure computes both steps for three alkanes. Turning the triple bond into a double bond releases more heat than turning the double bond into a single bond, partly because the first pi bond broken, one of the alkynes, too, is weaker than the pi bond left in the alkene.",
+   "match": 0.991
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Do P K A values like 60 for methane actually mean anything? Nobody can measure that in water.",
+   "hash": "4bc3a77973403196",
+   "seconds": 8.96,
+   "heard": "Do pKa values like 60 for methane actually mean anything? Nobody can measure that in water.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Good point: they're estimates on an extended scale. The figure sidesteps water by computing the energy to remove H plus in the gas phase. It gives the same order, with ammonia landing between ethylene and acetylene, which is exactly why amide works on acetylene and not ethylene.",
+   "hash": "7f01a84bf2b83086",
+   "seconds": 16.72,
+   "heard": "Good point. Their estimates on an extended scale. The figure sidesteps water by computing the energy to remove H+ in the gas phase. It gives the same order, with ammonia landing between ethylene and acetylene, which is exactly why amide works on acetylene and not ethylene.",
+   "match": 0.984
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the anion maps?",
+   "hash": "26700876b5670e59",
+   "seconds": 2.22,
+   "heard": "And the anion maps?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Same color scale for all three. The acetylide's lone pair, held in an S P orbital close to the nucleus, looks the least spread out.",
+   "hash": "8dcb1759606a1739",
+   "seconds": 8.33,
+   "heard": "Same color scale for all three. The acetylide's lone pair, held in an SP orbital close to the nucleus, looks the least spread out.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Palladium on calcium carbonate, poisoned.",
+   "hash": "e102d7117a27d3ff",
+   "seconds": 2.95,
+   "heard": "Palladium on calcium carbonate, poisoned.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Set at the vy-nil-ic anion.",
+   "hash": "a068e546e698e212",
+   "seconds": 2.27,
+   "heard": "Set it to vinylic anion.",
+   "match": 0.769
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Rarely used.",
+   "hash": "2b3d95713333a281",
+   "seconds": 1.78,
+   "heard": "Rarely used.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Methane 60, ethylene 44.",
+   "hash": "afe7af824bda4197",
+   "seconds": 3.06,
+   "heard": "Methane 60, ethylene 44.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "S P: 50 percent S.",
+   "hash": "cc6b3d8cf7bd7267",
+   "seconds": 2.19,
+   "heard": "SP 50% S.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Otherwise elimination.",
+   "hash": "1d81bd9c3bd238c2",
+   "seconds": 1.72,
+   "heard": "Otherwise, elimination.",
+   "match": 1.0
+  }
+ }
+}

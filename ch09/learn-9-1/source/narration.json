@@ -1,0 +1,131 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do alkyne additions need more complicated mechanisms than alkenes?",
+   "hash": "4d19d14c048181a6",
+   "seconds": 5.77,
+   "heard": "Why do alkyne additions need more complicated mechanisms than alkene's?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Because the simple route would go through a vy-nil-ic cation, with only one carbon group to support the positive charge. The figure computes what that costs, next to Chapter 7's alkyl cations, and how much more the simplest vy-nil-ic cation costs.",
+   "hash": "f8106ee21d61ab17",
+   "seconds": 14.58,
+   "heard": "Because the simple route would go through a vinylic cation with only one carbon group to support the positive charge. The figure computes what that costs next to chapter seven's alkyl cations and how much more the simplest vinylic cation costs.",
+   "match": 0.98
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the negative belt around acetylene?",
+   "hash": "71265efb0f880100",
+   "seconds": 2.98,
+   "heard": "And the negative belt around acetylene.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Two pi bonds at right angles add up to a cylinder of electrons around the C triple bond C axis. The computed charge map shows it as a red belt with blue hydrogens at the ends.",
+   "hash": "e527c94eff3f028b",
+   "seconds": 10.24,
+   "heard": "Two pi bonds at right angles add up to a cylinder of electrons around the C triple bond C axis. The computed charge map shows it as a red belt with blue hydrogens at the ends.",
+   "match": 1.0
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why don't we ever see the ee-nol?",
+   "hash": "199835ec899467fd",
+   "seconds": 3.06,
+   "heard": "Why don't we ever see the Eno?",
+   "match": 0.957
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The keto form is much more stable, so the ee-nol rearranges as soon as it forms. Chapter 22 comes back to how much more stable.",
+   "hash": "e6441f5aa68468b9",
+   "seconds": 8.39,
+   "heard": "The keto form is much more stable, so the enol rearranges as soon as it forms. Chapter 22 comes back to how much more stable.",
+   "match": 0.995
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Enynes: the double bond wins ties.",
+   "hash": "8015d27a7b1c3036",
+   "seconds": 2.98,
+   "heard": "Innings. The double bond wins ties.",
+   "match": 0.873
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Vicinal dihalide plus strong base.",
+   "hash": "40ee574757e84376",
+   "seconds": 2.66,
+   "heard": "Vicinal dihalide plus strong base.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Linear, S P.",
+   "hash": "96925e95bccebd72",
+   "seconds": 2.09,
+   "heard": "Linear SP.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Vy-nil-ic cations are hard to form.",
+   "hash": "089cc3345da63a5e",
+   "seconds": 2.59,
+   "heard": "Vinilic cations are hard to form.",
+   "match": 0.963
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Keto–ee-nol tautomerism.",
+   "hash": "3012f14bfde17c0c",
+   "seconds": 2.38,
+   "heard": "Keto-enol tautomerism.",
+   "match": 0.974
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Complementary.",
+   "hash": "ec2211e4879cba5b",
+   "seconds": 1.36,
+   "heard": "Complimentary.",
+   "match": 0.923
+  }
+ }
+}

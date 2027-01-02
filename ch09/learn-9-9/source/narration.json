@@ -1,0 +1,113 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "How do I know which reaction to pick when I work backward?",
+   "hash": "a6e818d4f9a8ffbe",
+   "seconds": 4.96,
+   "heard": "How do I know  which reaction to pick  when I work backward?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Look at the functional group in the target and list every way you know to make it. Then check each against the limits: a secondary halide won't alkylate an acetylide, an internal alkene whose two ends are equally substituted gives a mixture with H B R, and so on.",
+   "hash": "db8d8e0f2dddeddb",
+   "seconds": 15.99,
+   "heard": "Look at the functional group in the target and list every way you know to make it. Then check each against the limits. A secondary halide won't alkylate an acelyide. An internal alkene whose two ends are equally substituted gives a mixture with HBr, and so on.",
+   "match": 0.993
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why did they bother making vitamin B twelve if bacteria make it?",
+   "hash": "6a642d8697d79cb4",
+   "seconds": 5.9,
+   "heard": "Why did they bother making vitamin B12 if bacteria make it?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Partly the challenge, but mostly because hard syntheses discover new chemistry. The B twelve work helped uncover the rules for pericyclic reactions, a whole chapter of this book.",
+   "hash": "e3bd2569c968d236",
+   "seconds": 10.08,
+   "heard": "Partly the challenge, but mostly because hard syntheses discover new chemistry. The B12 work helped uncover the rules for pericyclic reactions, a whole chapter of this book.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "And to learn.",
+   "hash": "caceb29cfc17a51c",
+   "seconds": 1.25,
+   "heard": "And to learn.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Retrosynthesis.",
+   "hash": "0577f1a3d8066e35",
+   "seconds": 1.65,
+   "heard": "Retro synthesis.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Lindlar.",
+   "hash": "a58f8c7f32bf72d5",
+   "seconds": 1.62,
+   "heard": "Lindler.",
+   "match": 0.857
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Markovnikov H B R.",
+   "hash": "fec3b76790f6a001",
+   "seconds": 2.27,
+   "heard": "Markovnikov HBr.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "B H three, then H two O two.",
+   "hash": "67ba1e38be545fa2",
+   "seconds": 3.03,
+   "heard": "BH3, then H2O2.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "And pericyclic reactions came of it.",
+   "hash": "955723da0c4e3f75",
+   "seconds": 2.56,
+   "heard": "And pericyclic reactions came of it.",
+   "match": 1.0
+  }
+ }
+}

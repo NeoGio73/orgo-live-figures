@@ -52,6 +52,9 @@ How the table is used:
 | NH2 | N H two | |
 | H2/Pt | H two and platinum | |
 | Pd/C | palladium on carbon | |
+| Pd | palladium | |
+| CaCO3 | calcium carbonate | |
+| B12 | B twelve | As in vitamin B12. |
 | PtO2 | platinum oxide | |
 | 50% s. | 50 percent S. | A slide ending "50% s." (s character). |
 | k[RX][Nu] | k times R X times nucleophile | The SN2 rate law. |
@@ -214,6 +217,7 @@ How the table is used:
 | -ol | oll | The alcohol suffix; otherwise it can sound like "-al", the aldehyde suffix. |
 | basicity | bay-sis-ity | bay-SIS-ih-tee; plural basicities ("bay-sis-ities"). |
 | basicities | bay-sis-ities | |
+| vinylic | vy-nil-ic | vy-NIL-ic; otherwise heard as "vanillic". |
 | ylide | yeelide | YEE-lide, chosen by ear over "ill-ide" and "ylide" as written (January 2027). |
 | ligase | lie-gase | LIE-gace, the enzyme. Confirmed by ear (January 2027). |
 | glycal | gly-kal | GLY-kal, so it is not heard as glycol. Confirmed by ear (January 2027). |
