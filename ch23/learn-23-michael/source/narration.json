@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why does a Michael donor attack the beta carbon instead of the carbonyl carbon?",
+   "hash": "6de645ce319a216b",
+   "seconds": 5.83,
+   "heard": "Why does a Michael donor attack the beta carbon instead of the carbonyl carbon?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "In an alpha, beta-unsaturated carbonyl the C double bond C and C double bond O are conjugated, so the beta carbon carries some of the carbonyl's positive character. A soft, stabilized ee-nol-ate prefers that end, and the product is a new ee-nol-ate that just picks up a proton.",
+   "hash": "10c3cd5f986aa1c3",
+   "seconds": 17.06,
+   "heard": "In an alpha, beta unsaturated carbonyl, the C double bond C and C double bond O are conjugated. So the beta carbon carries some of the carbonyl's positive character. A soft stabilized enolate prefers that end, and the product is a new enolate that just picks up a proton.",
+   "match": 0.995
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why do we need a beta-dicarbonyl donor?",
+   "hash": "a43f75b80e13cc2b",
+   "seconds": 3.58,
+   "heard": "Why do we need a beta-dicarbonyl donor?",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Its ee-nol-ate is stable enough to form with ethoxide and selective enough to do clean conjugate addition. A plain ketone ee-nol-ate is harder to control.",
+   "hash": "76d809eea943e7e6",
+   "seconds": 9.46,
+   "heard": "Its enolate is stable enough to form with ethoxide and selective enough to do clean conjugate addition. A plain ketone enolate is harder to control.",
+   "match": 0.992
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And that's where enamines come in?",
+   "hash": "4a32c038c760535a",
+   "seconds": 3.58,
+   "heard": "And that's where enamines come in.",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Right. Make an enamine from a simple ketone and a secondary amine. It's neutral and easy to handle, but its alpha carbon is nucleophilic like an ee-nol-ate's. Add it to the enone, hydrolyze, and you have the Michael product of a plain ketone. That's the Stork reaction.",
+   "hash": "bb7b17bb4d1b71f4",
+   "seconds": 17.08,
+   "heard": "Right. Make an enamin from a simple ketone and a secondary amine. It's neutral and easy to handle, but its alpha carbon is nucleophilic like an enolates. Add it to the enone, hydrolyze, and you have the Michael product of a plain ketone. That's the Stork reaction.",
+   "match": 0.995
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Does any of this happen in my body?",
+   "hash": "0daaa2d563191c46",
+   "seconds": 3.94,
+   "heard": "Does any of this happen in my body?",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Constantly. Aldolases make and break sugars, fatty acids are built by Claisen condensations, and glycolysis splits fructose with a retro-aldol. Biochemistry is carbonyl chemistry.",
+   "hash": "942867fba86c87d5",
+   "seconds": 12.56,
+   "heard": "Constantly. Aldolase is make and break sugars. Fatty acids are built by claisen condensations, and glycolysis splits fructose with a retro aldol. Biochemistry is carbonyl chemistry.",
+   "match": 0.997
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Conjugate addition.",
+   "hash": "f17ee3e6e76c90ed",
+   "seconds": 1.72,
+   "heard": "Conjugate addition.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Worked Example 23.5.",
+   "hash": "082b4fe5a07c8c0a",
+   "seconds": 2.46,
+   "heard": "Worked example 23.5.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "N's lone pair.",
+   "hash": "e02fa808d8924c81",
+   "seconds": 1.8,
+   "heard": "N's lone pair.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Michael addition of a ketone.",
+   "hash": "b411c81465191897",
+   "seconds": 2.09,
+   "heard": "Michael addition of a ketone.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Estrone.",
+   "hash": "68ff218d0cc29909",
+   "seconds": 1.2,
+   "heard": "Estrone.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Biochemistry is carbonyl chemistry.",
+   "hash": "ebd29c2a0e5fae71",
+   "seconds": 2.4,
+   "heard": "Biochemistry is carbonyl chemistry.",
+   "match": 1.0
+  }
+ }
+}

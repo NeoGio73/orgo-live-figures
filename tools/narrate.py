@@ -89,12 +89,15 @@ def plain(text):
     """The page's text without markup: tags dropped, entities decoded,
     subscript and superscript digits made plain (CH₂ -> CH2), a superscript
     after a number read as a power (10¹¹ -> 10 to the 11), and superscript
-    charges (K⁺, Mg²⁺) read as plus and minus."""
+    charges (K⁺, Mg²⁺) read as plus and minus; −78 °C is "minus 78 degrees
+    Celsius"; locants such as 1,3 are read "one-three"."""
     text = html.unescape(re.sub(r"<[^>]+>", "", text))
     sup = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
     text = re.sub(r"(?<=\d)(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)",            # 10¹¹ -> 10 to the 11
                   lambda m: " to the " + ("minus " if m.group(1) else "") + m.group(2).translate(sup), text)
     text = text.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789"))
+    text = re.sub(r"−(?=\d)", "minus ", text).replace("°C", " degrees Celsius")
+    text = re.sub(r"\b(\d),(\d)\b", lambda m: ONES[int(m.group(1))] + "-" + ONES[int(m.group(2))], text)  # 1,3 -> one-three
     return text.replace("⁺", " plus").replace("⁻", " minus").strip()
 
 

@@ -53,6 +53,8 @@ How the table is used:
 | HI | H I | Hydrogen iodide, so it is not read as "hi". |
 | E1 | E one | |
 | E2 | E two | |
+| E1cB | E one C B | |
+| vs | versus | |
 | SN1 | S N one | |
 | SN2 | S N two | |
 | C=O | C double bond O | |

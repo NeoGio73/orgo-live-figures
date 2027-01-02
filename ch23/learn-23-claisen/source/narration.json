@@ -1,0 +1,149 @@
+{
+ "model": "s2.1-pro",
+ "voices": {
+  "T": {
+   "name": "Wise Professor",
+   "id": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+   "speed": 1.0
+  },
+  "S": {
+   "name": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "id": "57bdc0132f1d4e658a3e0f418d4d939d",
+   "speed": 0.95
+  }
+ },
+ "processing": {
+  "lead_s": 0.1,
+  "tail_s": 0.35,
+  "loudnorm": "I=-16:TP=-1.5:LRA=11",
+  "mp3": "64k mono 44.1 kHz"
+ },
+ "clips": {
+  "d01": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why is a mixed aldol usually useless?",
+   "hash": "5dc98a3796506ab6",
+   "seconds": 3.66,
+   "heard": "Why is a mixed aldol usually useless?",
+   "match": 1.0
+  },
+  "d02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "If both partners can be donors and both can be acceptors, you get every combination: two symmetrical aldols and two mixed ones. The trick is to give one partner only one possible role.",
+   "hash": "207d34211980093d",
+   "seconds": 11.1,
+   "heard": "If both partners can be donors and both can be acceptors, you get every combination. Two symmetrical aldols and two mixed ones. The trick is to give one partner only one possible role.",
+   "match": 1.0
+  },
+  "d03": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Like benzaldehyde, which has no alpha hydrogens.",
+   "hash": "dd76ef964bfc272a",
+   "seconds": 4.86,
+   "heard": "Like benzaldehyde, which has no alpha hydrogens.",
+   "match": 1.0
+  },
+  "d04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Exactly. It can only accept. Or use a partner so much more acidic, like ethyl acetoacetate, that it's the only ee-nol-ate in the flask.",
+   "hash": "cab14d92dcdf5e44",
+   "seconds": 9.51,
+   "heard": "Exactly. It can only accept. Or use a partner so much more acidic, like ethyl acetoacetate, that it's the only enolate in the flask.",
+   "match": 0.995
+  },
+  "d05": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "Why doesn't two-five-hexanedione make the three-membered ring?",
+   "hash": "1c0db999653272b2",
+   "seconds": 5.07,
+   "heard": "Why doesn't 2,5-hexanedione make the three-membered ring?",
+   "match": 1.0
+  },
+  "d06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Every step is reversible, so the reaction settles at equilibrium, and a cyclopropene is badly strained. The cyclopentenone is far more stable, so that's what you get.",
+   "hash": "d72e4a042957498d",
+   "seconds": 10.55,
+   "heard": "Every step is reversible, so the reaction settles at equilibrium, and a cyclopropene is badly strained. The cyclopentenone is far more stable, so that's what you get.",
+   "match": 1.0
+  },
+  "d07": {
+   "who": "S",
+   "voice": "Luminous Expressive Female (Cheryl Gardner Coppe)",
+   "text": "And the Claisen needs a full equivalent of base because…",
+   "hash": "5f24cd7c66d7160e",
+   "seconds": 5.51,
+   "heard": "And the Claisen needs a full equivalent of base, because...",
+   "match": 1.0
+  },
+  "d08": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "The condensation step itself isn't very favorable. But the product has a hydrogen between two carbonyls, P K A about 11, and ethoxide rips it off. That deprotonation is what drives the reaction, and it uses up the base.",
+   "hash": "e3efccdb4ce801b6",
+   "seconds": 14.39,
+   "heard": "The condensation step itself isn't very favorable, but the product has a hydrogen between two carbonyls, pKa about 11, and ethoxide rips it off. That deprotonation is what drives the reaction, and it uses up the base.",
+   "match": 1.0
+  },
+  "s01": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Otherwise four products.",
+   "hash": "4baaff62dd7f400d",
+   "seconds": 1.83,
+   "heard": "Otherwise, four products.",
+   "match": 1.0
+  },
+  "s02": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Figure 23.4.",
+   "hash": "55fca69231544546",
+   "seconds": 2.06,
+   "heard": "Figure 23.4.",
+   "match": 1.0
+  },
+  "s03": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Ethyl acetoacetate, 75%.",
+   "hash": "1a7e8d335e579c3c",
+   "seconds": 3.6,
+   "heard": "Ethyl acetoacetate, 75%.",
+   "match": 1.0
+  },
+  "s04": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "A full equivalent of base.",
+   "hash": "6ed6956a65d76670",
+   "seconds": 1.93,
+   "heard": "A full equivalent of base.",
+   "match": 1.0
+  },
+  "s05": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "No alpha hydrogens.",
+   "hash": "3ea181965be8f38f",
+   "seconds": 1.7,
+   "heard": "No alpha hydrogens.",
+   "match": 1.0
+  },
+  "s06": {
+   "who": "T",
+   "voice": "Wise Professor",
+   "text": "Then alkylate, decarboxylate.",
+   "hash": "9a85ff7ff2efb389",
+   "seconds": 2.93,
+   "heard": "Then alkylate, decarboxylate.",
+   "match": 1.0
+  }
+ }
+}
